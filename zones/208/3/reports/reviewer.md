@@ -1,5 +1,7 @@
 # Review of 208/3, Quicksand Caves, after the zone review
 
+> Out of date since 2027-01-01: the sand pit at K-6. Its rim is whole and has a red one-way arrow, as people drop in and cannot climb out. Akaden's remarks `pit-rim-whole` and `pit-drop-arrow` say so.
+
 All 21 cells looked at. The six findings F001 to F006 are fixed. No new ones.
 
 ## Where my last review was wrong

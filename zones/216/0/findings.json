@@ -53,6 +53,34 @@
     "whole": "Beside the original only the listed places, the exit names and arrows, the two teleport names and the banner differ; all 65 high hills are here. The game map and the walkable floor show no other way, water or building. New is the maw's name Valkurm Dunes, as N-02 asks. The sea's name touches no coast, only its box does. The drops the tool lists as new are thin low frames or cliff faces beside a drawn wall"
    },
    "summary": "The map follows its original and changes only what the game changed: four exits and a tunnel end at a wall with nothing behind them, and the huts, the lookout, the nation's banner and the old exit names are gone. The change of the original is taken over: all its high hills and the open landing by the lake are here. Nothing new is wrong; the marker position of F001 is still off."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T07:17Z",
+   "reviewed": {
+    "decor.svg": "678ec1a3585af00c8b417a6b9273ab1586760830",
+    "drawing.svg": "69b9b5524321919d2fd0480069990a5063a81a92",
+    "labels.json": "c35cc7901f95547b0ef964ac7c8473f3fa7ae172",
+    "map.svg": "7625edbd09bac5aede707b380d762b01e2bf862c"
+   },
+   "coverage": {
+    "S1": "the old exit way ends in a closed tip; its last 6 px are the tunnel stub that the texture still has. No dashes, name or arrow behind",
+    "S2": "empty paper where the original has the nation's banner; right, as N-16 does not name this map",
+    "S3": "empty paper, the banner's east half is gone too; right",
+    "S4": "the name Escha - Ru'Aun and its leader are gone; the brief has no such exit here. Walls, bridge and river as on the original",
+    "S5": "empty paper and the top of high-hill-16; nothing left of the banner",
+    "S6": "empty paper, nothing left of the banner",
+    "S7": "the tunnel, its name and the hut are gone; wall-24 closes the way where the texture's floor ends at y 896. Flat ground where the hut stood",
+    "S8": "the cove is closed all round and wall-17 follows the foot of the rock in the height map; no exit name or arrow. F001 is a matter of the marker",
+    "S9": "the way ends in a closed tip just past the mouth, nothing drawn behind it",
+    "S10": "places 9, 11 and 12: flat ground at the level of the floor round it; only thin low frames remain, too small to draw. Rightly unchanged",
+    "S11": "the way ends in a closed tip just past the mouth, nothing drawn behind it",
+    "S12": "the hut is out and its ground is plain floor; the small object and fence of place 10 were never drawn",
+    "S13": "the lookout and its ladder are out; the texture shows none, and the shore is as on the original",
+    "whole": "beside the original only the listed changes show. No other way, wall, road, water or building differs in the texture, game map or walkable floor. No exits, so no arrows; Valkurm Dunes is the only name near the maw"
+   },
+   "summary": "The map follows its original and differs only where the game does: four exits and the tunnel in G-7 end at a wall with nothing behind them, and the huts, the lookout, the nation's banner and the old names are gone. Ways, water, hills, trees and names are otherwise those of the original. Nothing new is wrong; the marker position of F001 is still off."
   }
  ],
  "findings": [
@@ -90,6 +118,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Looked again: the brief still has the marker at (1440, 874), on the bank south of wall-17, and the wall still follows the foot of the rock. It is for data; no role has to act."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The brief still has the marker at (1440, 874), on or just outside the south wall of the cove, while the height map has the foot of the rock at about y 870. The wall is right. It is for data; no role has to act."
     }
    ]
   }

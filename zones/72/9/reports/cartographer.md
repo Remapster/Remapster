@@ -1,24 +1,23 @@
-# Alzadaal Undersea Ruins, map 72/9, round r1
+# Alzadaal Undersea Ruins, map 72/9, regeneration run, round r0
 
-F002 is fixed: the two free-standing columns in the south of the hall are drawn, on their traced lines, with no floor inside. Nothing else changed since r0.
+The low terrace south of the hall now has pale outer walls, as ticket-2026-12-31 asks. Nothing else in the drawing changed.
 
-## Drawn
+## Remark
 
-- The corridor and the hall, with straight built walls on the traced lines. The game map's shape is kept.
-- Three doorways in the corridor at their true width, each as one cross wall. The game map has none.
-- The ledge across the hall, with its round tongue. The game map leaves it out; the drop is 4.7 yalms. The two short gaps in the traced line are closed.
-- The arcade as one bowed line from (963, 1117) through (1024, 1144) to (1085, 1117).
-- The way past the exit to Caedarva Mire: straight on for 36 px, then faded.
+- ticket-2026-12-31: done. The one wall line round the hall and the terrace, wall-t362f0, is cut at the corners (971, 1084) and (1077, 1084). Its terrace part, wall-t362f0.2, has `data-unreached="1"`. The hall keeps wall-t362f0 in the west and wall-t362f0.1 in the east, both at full strength. The two hall pieces run on 4 px over the ledge line, to (975, 1084) and (1073, 1084), because compose otherwise sets a dark stub on the top of each pale side. No line looks moved. The ledge and the floor are as they were, and there is no arrow.
 
-## Left out on purpose
+## Handoff
 
-- The terrace, its parapet, the arcade's pillars and the rocks south of the hall: scenery.
+- New: pale-terrace.
+- Put right: ledge-in-hall said that people can drop into the south part. They cannot, as an unseen wall stands on the edge. The notes on the red arrow are gone, as the arrow is.
+
+## Left out on purpose, as before
+
+- The ground outside the arcade, its pillars and the rocks south of it: scenery.
 - The bend of corridor behind the exit, up to a closed double door.
 - The floor doors _20r and _20s: far off this map, with no floor near them.
-- The drops of 1.6 yalms the check still lists: feet of the pillars along the walls.
 
 ## Unsure
 
+- The two columns on the terrace, wall-t73159 and wall-t38336, keep their full colour, as the remark names the outer walls only. F-03 by itself would make them pale too. Compare them with the other maps of the zone.
 - Whether people ever walk the bend behind the exit. If they do, it belongs on the map.
-- Whether the red arrow at the ledge keeps clear of the west column. The decorator is told.
-- How people leave the south of the hall. The data shows no way up.

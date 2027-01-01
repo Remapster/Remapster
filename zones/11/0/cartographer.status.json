@@ -59,19 +59,37 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "9ab24cc79c923dd97aa0e424bd8d09f33d522fc6",
+    "edges.geojson": "77e93fe7d1e3c5871da74ed7a11beb825c7a3dec",
+    "features.geojson": "907046c33470b7ec06e1a793486b3e8d6a7ee347",
+    "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+    "trim.json": "d62fc29e21976bb61a064cfaa85d0019e4b457f0",
+    "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "cave-outlines",
-   "text": "The large uneven outlines are caves; the walkways cross them high over a deep drop. The data has no closed cave wall, so the outlines follow the game map and meet the tunnels at the rock mouths in the data. The space inside is left as paper, as on the game map: it is not floor, and it is not marked as a pit. Some outlines end in the open because the game map fades them out there.",
+   "text": "The large uneven outlines are caves; the walkways cross them high over a deep drop. The data has no closed cave wall, so the outlines follow the game map and meet the tunnels at the rock mouths in the data. The space inside is left as paper, as on the game map: it is not floor, and it is not marked as a pit. Some outlines end in the open because the game map fades them out there. Since ticket-2026-12-31 all of them, wall-87 to wall-123, have data-unreached=\"1\" and are pale on purpose (F-03): no floor of walkable.geojson or reachable.geojson lies in the caves, and the game map gives them no floor colour. The walls of the walkways and tunnels keep full strength, also at I-11, where the brief calls a walkway out of reach: that is a way on the game map.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -83,14 +101,14 @@
     ]
    },
    "id": "green-cave",
-   "text": "The game map fills this cave with green. No water surface is in the data, only a plane 60 yalm down. The outline is drawn as a cave wall; the fill is the decorator's to decide.",
+   "text": "The game map fills this cave with green. No water surface is in the data, only a plane 60 yalm down. The outline is drawn as a cave wall; the fill is the decorator's to decide. Its outline, wall-104 to wall-107, is pale like those of the other caves (ticket-2026-12-31 names H-11). If a remark or an editor makes this cave a pond, look at the strength of its outline again.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -151,7 +169,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-drop",
    "applies_to": {
     "box": [
      1408,
@@ -160,6 +177,7 @@
      1334
     ]
    },
+   "id": "hall-drop",
    "text": "Drawn as hall-drop-k10 asks: the upper floor ends in a ledge at x 1427 (ledge-124), and the lower hall at -20 shows from there to x 1456, down to y 1328. The three gratings are not drawn as floor. The way at x 1420 to 1427, y 1322 to 1334 is the ramp from the lower hall to the south, open to it at y 1322 to 1328. The dashed ledge-8 is the west end of the lower hall, under the platform.",
    "for": [
     "decorator",
@@ -170,7 +188,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "hall-way-back",
    "applies_to": {
     "box": [
      1398,
@@ -179,6 +196,7 @@
      1345
     ]
    },
+   "id": "hall-way-back",
    "text": "hall-drop-k10 says nobody gets back up from the lower hall. The heights and the 3D view disagree. A ramp climbs from the lower hall at 1412,1306 (-20) north to the deck at 1412,1288 (-14), and a second flight at 1416 to 1424, 1290 to 1300 goes from that deck to the platform (-12). A second way goes south by the ramp at 1424,1322 to 1334, west along y 1340 to the deck at 1404,1336 (-14), and north to the west walk (-12). No line of stops.geojson lies across the north ramp. I have not tried it in the game. The drop and its ledge hold either way, but the red arrow depends on it: E-09 has none where a ramp in the same hall leads back up. Please try the north ramp in the game.",
    "for": [
     "editor",
@@ -190,8 +208,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "hall-east-exit",
-   "meant": true,
    "applies_to": {
     "box": [
      1456,
@@ -200,6 +216,8 @@
      1326
     ]
    },
+   "id": "hall-east-exit",
+   "meant": true,
    "text": "By hall-drop-k10 the gratings are no way across, so exit z0ba and the east walk are cut off from the other exits. From the walk's edge at x 1456 the ground falls 8 yalm to the lower hall. Whether people can drop there too was not said in the remark, and I found no proof.",
    "for": [
     "decorator",
@@ -219,6 +237,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "cave-falls",
+   "applies_to": {
+    "box": [
+     965,
+     1310,
+     1055,
+     1400
+    ]
+   },
+   "text": "stops.geojson has nine short drops, 0.5 to 7 yalms wide, where its walker falls 32 to 40 yalms from a walkway: eight at the hub of the green cave, one in the hall at 1412,1301. They end on the flat black planes at -52 and -60, which the surveyor calls no floor (pit-planes), and no floor data lies there. I take them for small gaps between the unseen walls that line the walkways, and drew the caves as out of reach. Nobody has tried it in the game. If people can fall in at the hub, the outlines there need full strength (F-03).",
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -282,6 +319,22 @@
    },
    "outputs": {
     "drawing.svg": "821ac2eea7d7175bf2d0bb3b7b586c6e6e106ced"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "9ab24cc79c923dd97aa0e424bd8d09f33d522fc6",
+    "edges.geojson": "77e93fe7d1e3c5871da74ed7a11beb825c7a3dec",
+    "features.geojson": "907046c33470b7ec06e1a793486b3e8d6a7ee347",
+    "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+    "trim.json": "d62fc29e21976bb61a064cfaa85d0019e4b457f0",
+    "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+   },
+   "outputs": {
+    "drawing.svg": "70f3984f69c495ea86b15ddfcb10194826528b08"
    }
   }
  ]

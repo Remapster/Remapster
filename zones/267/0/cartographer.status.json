@@ -162,14 +162,14 @@
     ]
    },
    "id": "ice-ledge",
-   "text": "The line across the east field is a low wall of ice, about 1 to 3 yalms high on its north side, where the game map has a dark line too. The data joins the floor over it. Tried in the game on 2026-12-27: people get over it from south to north only, at most places along it, and nowhere from north to south.",
+   "text": "The line across the east field is a wall of ice, and it is closed from side to side (wall-65). Nobody gets over it, from either side: the field north of it is the den of Kumhau, and players get in only with a key item (remark den-closed, Akaden, 2027-01-01). The data joins the floor over the line; that says nothing against it. A tester got over it from the south on 2026-12-27 on our own test server; this no longer counts.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -368,14 +368,14 @@
    },
    "id": "field-behind-ice",
    "meant": true,
-   "text": "The field behind the ice is closed all round in the drawing on purpose (remark snow-bank-closed). The only way in is over the ice line from the south, and there is no way out on foot. People do get in, so its walls have full strength.",
+   "text": "The field behind the ice, the den of Kumhau, is closed all round in the drawing on purpose (remarks den-closed and snow-bank-closed). Players are carried in from the ??? in I-6 with a key item: compose draws the red dashed line and the key from zones/267/jumps.json. How they leave is not known. People do get in, so its walls and floor have full strength.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {

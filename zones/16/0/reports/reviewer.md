@@ -1,8 +1,8 @@
-# Review r0 of map 16/0, Promyvion - Holla (regeneration for the Spire, the ruin door and the grid signs)
+# Review r0 of map 16/0, Promyvion - Holla (regeneration for the name Hall of Transference)
 
-All 67 cells were looked at. The five new remarks are followed, and the pits and yard fences of the earlier remarks are still there. There is no new finding. F001 and F006 (low, for compose) and F004 (low, for the editors) stay open. Nothing sends the map back.
+All 67 cells were looked at. The new remark ticket-2026-12-31 is followed: the teleport in J-7 has its name. F004 is fixed with that. There is no new finding. F001 and F006 (low, for compose) stay open. Nothing sends the map back.
 
-The routes on the South-East Island and to the Spire were walked again on this map. On the other islands I looked at the ways in the zoom 2 pictures; the lines on the narrow gaps of the fence yard are kept from the last run, and the fill test was not run again.
+The whole map and its drawn part at zoom 2 were looked at again. Only the route past J-7 was walked anew; the other route lines are kept from the last runs, and the fill test on the fence yard was not run again.
 
 ## Routes
 
@@ -12,7 +12,7 @@ The routes on the South-East Island and to the Spire were walked again on this m
 - Gate to the Spire to the north-east arm (M-8) and the east spur (M-9), by L-8, L-9, M-10: clear.
 - South-East Island to the round platform (K-10), by gate _0gc in J-10: open, a dead end explained by its sign.
 - West Island, gate end (C-6) to the east end (G-7), by D-6, E-6, F-7: clear; also to F-5 and D-7, past both pits.
-- Middle Island, H-7 to I-5 and J-7, round the pit: clear. The device in J-7 has no name (F004).
+- Middle Island, H-7 to I-5 and J-7, round the pit: clear. The device in J-7 now has the name Hall of Transference: its leader crosses the south edge and reads as a leader, not as a wall.
 - North-East Island, J-4 to K-3, L-4 and M-6: clear; the strip beside the pit at K-5/a3 is narrow.
 - South-West Island, E-9 and F-8 to the west side (F-9): only by the gap near 834,1077, about 10 px wide and easy to see.
 - South-West Island, west side (F-9, G-11) to the gate (H-10) and I-9: open south of the pit, past the new fences in G-10, on both sides of them. A fill test on the drawn lines agrees.
@@ -30,4 +30,6 @@ The routes on the South-East Island and to the Spire were walked again on this m
 - **wall-96.** The texture and height maps show a low, narrow thing there, not a row of fence. The remark says it was tried in the game and blocks the way, so I took it as right.
 - **wall-94 and wall-79** lie 3 px apart and look like one thick line at 962,1210. Both are where the remark and the texture map have them.
 - **wall-64 to wall-84.** The remark does not say that these were tried one by one. wall-64 and wall-65 decide the way to the north-west.
-- **Hall of Transferrence.** The position is set by hand, and four more devices of the same kind have no exit in the list.
+- **Hall of Transference, way out or arrival.** The marker carries zone 14 and is set by hand; the data has an event box on the device but does not say what it does. I took it as a way out. Nobody tried it in the game for this review.
+- **Hall of Transference, lettering.** I could not compare it with 20/0, which is not in this folder. I judged it by N-02 and the sheet.
+- **Hall of Transference, place.** The name stands about 70 px below the device, between two islands. The leader makes clear what it belongs to. `svgq.py labels` prints a clearance of 0 px to wall-ta0d58 but calls the label clear; in the picture the nearest line is well over 3 px away.

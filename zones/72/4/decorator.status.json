@@ -81,12 +81,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "26039861183d4fe2f04e9a8602998341a754d90b",
+    "drawing.svg": "d4dc7086548cb74507eb025d2a5394a2955029ea",
+    "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+    "features.geojson": "dc4d48839bb4483e746b9795e884132ae657a1a9",
+    "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+    "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+    "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "name-and-title",
-   "text": "Silver Sea Remnants is a label at (1024, 384), as F005 asks. If compose ever puts the same name in the line under the title (F004), only one of the two is needed.",
    "applies_to": {
     "box": [
      830,
@@ -95,6 +112,8 @@
      430
     ]
    },
+   "id": "name-and-title",
+   "text": "Silver Sea Remnants is a label at (1024, 384), as F005 asks. If compose ever puts the same name in the line under the title (F004), only one of the two is needed.",
    "for": [
     "reviewer"
    ],
@@ -103,8 +122,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "no-drop-arrow",
-   "text": "The ledge between the hall and the low court has no one-way arrow on purpose: remark no-drop-low-hall says nobody can drop there, and stops.geojson has an unseen wall along the whole ledge. It replaces what F006 asked for.",
    "applies_to": {
     "box": [
      956,
@@ -113,16 +130,16 @@
      954
     ]
    },
+   "id": "no-drop-arrow",
+   "text": "The ledge between the hall and the low court has no one-way arrow on purpose: remark no-drop-low-hall says nobody can drop there, and stops.geojson has an unseen wall along the whole ledge. It replaces what F006 asked for. The outer walls of the low court are now pale (remark ticket-2026-12-31); the ledge stays in full colour, and nothing of the decor lies in the court.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "stairs-width",
-   "text": "The five stair lines run from x 1014 to 1034, nearly wall to wall, as remark stairs-full-width asks. It goes before F002, which had them at x 1018 to 1030. In the texture the treads fill only the middle, about x 1018 to 1030; the height map climbs over the full width.",
    "applies_to": {
     "box": [
      1008,
@@ -131,6 +148,8 @@
      1136
     ]
    },
+   "id": "stairs-width",
+   "text": "The five stair lines run from x 1014 to 1034, nearly wall to wall, as remark stairs-full-width asks. It goes before F002, which had them at x 1018 to 1030. In the texture the treads fill only the middle, about x 1018 to 1030; the height map climbs over the full width.",
    "for": [
     "reviewer"
    ],
@@ -139,8 +158,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "hall-landmarks",
-   "text": "The three teleporter platforms and the four column bases are not on the game map. They come from the texture and height maps. The platforms are the stencil teleporter-aht-urhgan at 20 px, below its own 24 px, as remark platform-stencil asks. The west and east markers lie about 4 px beside the middle of their platforms; the platforms stand where the data has them.",
    "applies_to": {
     "box": [
      968,
@@ -149,6 +166,8 @@
      1024
     ]
    },
+   "id": "hall-landmarks",
+   "text": "The three teleporter platforms and the four column bases are not on the game map. They come from the texture and height maps. The platforms are the stencil teleporter-aht-urhgan at 20 px, below its own 24 px, as remark platform-stencil asks. The west and east markers lie about 4 px beside the middle of their platforms; the platforms stand where the data has them.",
    "for": [
     "reviewer"
    ],
@@ -157,8 +176,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "name-at-south-way",
-   "text": "Silver Sea Remnants stands twice on purpose: map.name is the name the game map prints for the whole map, teleport-remnants names the way to zone 76 (F010). It has no exit arrow, as F010 asks.",
    "applies_to": {
     "box": [
      795,
@@ -167,12 +184,32 @@
      1150
     ]
    },
+   "id": "name-at-south-way",
+   "text": "Silver Sea Remnants stands twice on purpose: map.name is the name the game map prints for the whole map, teleport-remnants names the way to zone 76 (F010). It has no exit arrow, as F010 asks.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "dark-stub-at-pale-walls",
+   "text": "For compose, not the drawing: where the two pale side walls of the low court meet the ledge, at (971, 930) and (1077, 930), the preview shows a dark stub about 2 px high on top of the ledge. In preview/map.svg it is the small corner piece that compose adds to wall-ted8fb and wall-t95e85 at the shared end point: it also runs up along the pale wall, in full colour. It is hard to see at normal size, and may be on the other maps of the zone with the same pale walls.",
+   "applies_to": {
+    "box": [
+     966,
+     924,
+     1082,
+     936
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -262,6 +299,24 @@
    "outputs": {
     "decor.svg": "f571a689d5ec08c9f26a446dd6795df30cc84d0a",
     "labels.json": "72b3160d93bdc53850b1c58415268aa6643d529f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "26039861183d4fe2f04e9a8602998341a754d90b",
+    "drawing.svg": "d4dc7086548cb74507eb025d2a5394a2955029ea",
+    "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+    "features.geojson": "dc4d48839bb4483e746b9795e884132ae657a1a9",
+    "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+    "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+    "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+   },
+   "outputs": {
+    "decor.svg": "f571a689d5ec08c9f26a446dd6795df30cc84d0a",
+    "labels.json": "39733d68deac768aff042574b7915da6c4d2e2a5"
    }
   }
  ]

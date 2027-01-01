@@ -1,34 +1,40 @@
 import json
 p='out/review-delta.json'; d=json.load(open(p))
-d["summary"]="The ways, walls, stairs and heights agree with the data, and the way from the platform to Promyvion - Mea reads at once. One fault: Tahrongi Canyon is named twice for the same teleport, and the second leader runs out through the hall's wall."
-d["new"]=[{"role":"decorator","cell":"H-11/c3","box":[960,1284,1318,1450],"ids":["teleport.tahrongi","teleport.teleporter:117"],"severity":"medium","category":"wrong",
-"title":"Tahrongi Canyon is named twice for one teleport",
-"text":"The finished map has two labels Tahrongi Canyon with two leaders, both from the disc at (1024,1412). teleport.tahrongi, from labels.json, stands in the hall at about (1052,1300). teleport.teleporter:117, from the list names in exits.json, stands outside the hall east of (1140,1434); its leader crosses ledge-tacde2 and then the hall's wall wall-t876f8 at about (1132,1430), two lines where N-11 allows one more than its own. It looks like two places, or like a way out through the east wall, which is closed there. Right: one name with one leader. The place in the hall is the better one: it keeps clear of all lines and its leader crosses only the platform's ledge. Give that label the id teleport.teleporter:117, so that it stands for the one from exits.json, and see in the preview that only one is left. If both still show, say so in the handoff for compose. svgq labels and leaders do not show the fault, as they read labels.json only. Also in: H-10, I-10, I-11."}]
-json.dump(d,open(p,'w'),indent=1)
-open('out/report.md','w').write("""# Review r0 of map 14/3, Hall of Transference
+d["summary"]="Hall, stage and corridor are now natural floor and uneven walls, which fits the rough stone in 3D. Ways, walls, stairs and names are clean. The side devices are the same model as on 14/1, but whether they are drawn alike is unchecked: the drawing of 14/1 is not in the sandbox."
+d["remarks"]={"cartographer:ticket-2026-12-31":"followed: all floors and walls are natural, and 3D shows the same rough stone in hall, stage and corridor. The outline of the side devices fits this map's data; it could not be compared with the drawing of 14/1, see the new finding for data",
+"decorator:ticket-2026-12-31":"open in one point: the plates are unchanged, as the drawing of 14/1 is in no sandbox. In 3D the west device and its counterpart on 14/1 are the same model; see the new finding for data"}
+d["new"]=[{"role":"data","cell":"H-9/a3","box":[936,1110,1112,1170],"ids":["plate-west","plate-east","wall-t89c92","wall-tbe842","wall-1","wall-2","wall-3","wall-4"],
+"severity":"low","category":"design","title":"Side devices not yet compared with their drawing on 14/1",
+"text":"ticket-2026-12-31 wants the two side devices beside the stairs drawn as on 14/1 (Z-01). Nobody in this run could check it: the finished map of 14/1 is in no role's sandbox. In 3D the west device here and its counterpart on 14/1 are the same model: rock back, two arms, round dark plate with the same pattern, same steps in front. Here each is a closed rock back with bare paper, two tapering arms and a plain brown circle of radius 12 px without fill. Please hold this beside 14/1. If that map draws them so, nothing is to do; if not, give the cartographer (back and arms) and the decorator (plates) the shapes of 14/1. No fault is seen on this map itself. Also in: I-9."}]
+d["changes"]=[]
+json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
+open('out/report.md','w').write('''# Review r0 of map 14/3, Hall of Transference (regeneration ticket)
 
-One finding: Tahrongi Canyon is named twice (decorator, medium). All 19 cells were looked at.
+All 19 cells looked at. One new finding, low, for the editors (`data`): the side devices still have to be compared with the drawing of 14/1. Nothing goes back to a role.
+
+## The ticket
+
+- Natural hall and corridor: done, and right. Every floor is natural ground and every wall natural. In 3D the hall, stage, stair parapets and corridor have the same rough, mottled stone without joints.
+- Side devices as on 14/1: not settled. I found the 14/1 hall in 3D (`mg view --of 1`) and its counterpart of the west device is the same model. The finished map of 14/1 is not in the sandbox, so I could not compare the two drawings.
 
 ## Routes
 
-- South platform to Promyvion - Mea: H-11, H-10, H-9, H-8, H-7, H-6, H-5, H-4. Down the short steps, through the hall, up the wide stairs, through door _0e2, along the corridor to the arrow. Open and clear all the way. Raised: the second Tahrongi Canyon and its leader through the east wall.
-- Promyvion - Mea to Tahrongi Canyon: the same way back. The stage and its parapets read as closed to the hall, the stairs as the way down.
-- Round the hall: G-9, G-10, G-11, H-12, I-11, I-10, I-9. The wall is closed all round and has no opening that is none. Pillars and columns read as solid.
-- Side recesses: G-8 and I-8. Closed by a ledge to the hall. In the 3D view it is a rock step with no way up, as the handoff side-recesses says.
+- South platform to Promyvion - Mea: H-11, H-10, H-9, H-8, H-7, H-6, H-5, H-4. Down the short steps, through the hall, up the wide stairs, through door _0e2, along the corridor to the arrow. Open and clear all the way.
+- Promyvion - Mea to Tahrongi Canyon: the same way back. The stage reads as closed to the hall, the stairs as the way down. The name stands once, with one leader (F001 stays fixed).
+- Round the hall: G-9, G-10, G-11, G-12, H-12, I-12, I-11, I-10, I-9. The wall is closed all round; pillars and columns read as solid.
+- Side recesses: G-8 and I-8. Closed by a ledge to the hall, no way up seen.
 
 There is no game map to compare with.
 
 ## Cleared up
 
-- stops.png colours the south platform as out of reach. The height map has steps there, rising by up to about 0.3 yalm per 2 px from 80.6 to 82.5 yalm, so it is drawn as reached.
-- lint lists two loose ends of ledge-tacde2: they are the open foot of the platform's steps.
-- doors lists _0e2, _0e7 and _0e8: see the words on H-8, H-9 and I-9.
-- The stage lies about 5 yalms over the hall and has the same tone. One step of tone is 15 yalms, so that is as meant.
+- lint: the two loose ends of ledge-tacde2 are the open foot of the platform's steps.
+- doors: _0e2 has the clear width between its jambs; _0e7 and _0e8 lie on the rock backs of the side devices and are no doorways.
+- drops, labels, leaders and decor-check are clean. stops.geojson has no lines.
 
 ## Unsure
 
-- Built or natural (W-01): in 3D the hall has uneven rock walls and a rough stone floor, but the corridor has the same stone, and stairs and vault are worked. I left it as built, with the handoff built-lines. An editor may see it otherwise.
-- The grille door at y 608 in the corridor: whether it opens for players is not known (handoff corridor-door). Open is right if the exit lies behind it.
+- Whether 14/1 draws the side devices as this map does (see the finding).
+- The grille door at y 608 in the corridor: whether it opens for players is not known (handoff corridor-door).
 - Whether anybody gets into the side recesses. If not, their lines should be paler (F-03) or the ground bare paper (F-05).
-- The hand-set markers for the teleporter (1027,1087) and the zone (1027,831) do not fit the brief's table of exits. The names follow the table.
-""")
+''')

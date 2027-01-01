@@ -1,32 +1,30 @@
-# Hall of Transference, map 14/2, round r0
+# Hall of Transference, map 14/2, round r0 (regeneration ticket)
 
-There was no feedback and no finding to answer, and there is no game map to compare with. Shapes come from the traced lines, the height map and the 3D views.
+There is no open finding. One remark, ticket-2026-12-31: it holds in both parts, and both are carried out.
 
-## Drawn
+## ticket-2026-12-31
 
-- The hall, with its wall and half-columns as traced, four round columns and the back pieces of the two machines.
-- The round platform in the west (about 1.8 yalm high) with its ledge, open at the steps.
-- The big stairs and the landing as plain floor between their side walls, up to the door _0e1, which is open at its true width.
-- The corridor east, open at its end and fading towards Promyvion - Dem.
+I set 3D views of 14/2 beside views of 14/1 and 14/3 from the matching spots. The devices, the stairs and the side spaces look the same in all three halls; 14/1 lies about 40 yalm lower, 14/3 about 40 yalm higher and turned to face north. The floor data and height maps here are of 14/2 only, so the other two halls were compared by 3D view alone.
 
-## Moved or left out on purpose
+- **Devices.** Each has a wall about 2.5 yalm high round the east side of its disc, which comes to a point behind it. The drawing had only a narrow tongue there. It is now a pointed shell, `wall-td4a2f` and `wall-t6c7a0`. The ring is the decorator's.
+- **Side spaces.** They are real: floor at 43.2, about 14 square yalm each as drawn, reaching east behind the pillar. They are now floor with an outline, `wall-101` and `wall-102`. The sill towards the hall and the rim towards the landing stay closed lines.
+- The remark's places lie about 59 px north of these things in this drawing (the discs are at 894,960 and 894,1088). I took the things it describes, not the px.
 
-- The traced lines across the top of the big stairs and across the foot of the platform steps are gone: people walk there.
-- The traced line across the corridor at the honeycomb gate is left out, as an exit lies behind it.
-- The two dark recesses beside the landing are left out; the hall wall runs along their sill.
-- The corridor walls run straight past nooks and narrowings of 2 to 4 px.
-- The hollow under the stairs is not drawn.
+Nothing else in the drawing changed.
 
 ## Unsure
 
+- I cannot see the drawings of 14/1 and 14/3 from here, only their halls. The shapes follow the data and the remark's words; whether they match those two drawings line for line is for the reviewer to compare.
+- Whether anybody can get from the landing into the side spaces. If not, their outer lines should be paler (F-03), on 14/1 too.
 - Whether the honeycomb gate at x 1433 to 1443 opens. If it never does, the map may have to end there.
-- The hand-set markers at 1334,1087 (outside the corridor) and 965,1087 (a corner of the hall) look misplaced.
-- Natural or built: I drew rough stone as natural; the hall is regular enough that built lines could be argued for.
-- Whether people can get from the landing into the side recesses.
+- Natural or built lines: the stone is rough and drawn as natural, but the hall is very regular.
+
+## Settled since the last run
+
+- The two markers that looked misplaced now stand at 635,1024 and 1502,1024, both on drawn floor. That question is gone from the handoff.
 
 ## What the checks still report
 
-- One island: the data has no zone line, so the check knows no exit.
-- Doors _0e5 and _0e6 shut: they are half-yalm parts of the machines.
+- Three islands, all meant: the data has no zone line, so the check knows no exit, and the two side spaces are closed.
+- Doors _0e5 and _0e6: half-yalm parts of the devices, no doorways.
 - Two loose ends at the platform rails, free on purpose.
-- Drops: the corridor's last 32 px, where compose draws the walls; the gate; and the edges of the side recesses.

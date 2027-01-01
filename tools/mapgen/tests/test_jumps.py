@@ -49,16 +49,17 @@ class ReadTests(unittest.TestCase):
         self.assertEqual([b.split(':')[0] for b in bad], ['jump 2', 'jump one', 'jump same', 'jump 5', 'jump 6', 'jump b', 'jump n'])
 
     def test_the_zones_that_have_jumps(self):
-        """Riverne: 37 jumps, 14 of them from map to map, and 9 that need an item, each at one end only. Mount Zhayolm: one, with a key item."""
+        """Riverne: 37 jumps, 14 of them from map to map, and 9 that need an item, each at one end only. Mount Zhayolm and Kamihr Drifts: one each, with a key item."""
         zones = {}
-        for zone in (29, 30, 61):
+        for zone in (29, 30, 61, 267):
             zones[zone], bad = jumps.read(os.path.join(REPO, 'zones', str(zone)))
             self.assertEqual(bad, [])
         ends = [j['ends'] for j in zones[29] + zones[30]]
         self.assertEqual((len(ends), sum(a['map'] != b['map'] for a, b in ends)), (37, 14))
         needs = [[e['needs'] for e in two if 'needs' in e] for two in ends]
         self.assertEqual(sorted(needs), [[]] * 28 + [['item']] * 9)
-        self.assertEqual([e.get('needs') for j in zones[61] for e in j['ends']], ['key item', None])
+        for zone in (61, 267):
+            self.assertEqual([e.get('needs') for j in zones[zone] for e in j['ends']], ['key item', None])
 
 
 class LineTests(unittest.TestCase):

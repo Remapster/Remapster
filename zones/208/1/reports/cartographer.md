@@ -1,5 +1,7 @@
 # Quicksand Caves, map 208/1, round r0 of the regeneration
 
+> Out of date since 2027-01-01: the south ends of the great hall and the square hall. There is no open sand below the halls. People drop onto a shelf, and from it to the west or to the east, and the two sides are not joined. Akaden's remarks `hall-south-shelves` and `hall-south-three-arrows` say how it is drawn now.
+
 ## This round
 
 - hall-south-edges-whole, done: the south edge of the great hall (ledge-1) and of the square hall (ledge-4) runs on by the points in the remark to the start of ledge-t33952 and ledge-tdee9b. Neither has a gap now. The edges of the floors on both sides (floor-6, floor-11, floor-12, floor-17) follow the new lines. The slabs below keep their ledges, and the sand between them is open floor.

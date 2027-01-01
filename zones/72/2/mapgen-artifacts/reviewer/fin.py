@@ -1,13 +1,9 @@
 import json
-p='out/review-delta.json'
-d=json.load(open(p))
-d['summary']="The map is clean and every hall, doorway and corridor can be followed. The red arrow at the north ledge is gone with the ledge whole, and the three platforms are the asked stencil at the asked places. No findings; whether the low court should have paler lines is a question for the editors, in the report."
-d['remarks']={"decorator:no-drop-north-ledge":"followed","decorator:platform-stencil":"followed"}
-c=d['coverage']
-c['F-8']="west side of the upper bend, one clean corner, joined to the west chamber"
-c['F-9']="west half of the west chamber; its north and south doorways are open and the walls join"
-c['G-9']="middle corridor, south chamber and lower bend; each doorway is an open gap in one wall line"
-c['H-9']="door _20o is open, the six stair lines run nearly wall to wall, the corridor ends in a wall; the new small name Arrapago Remnants stands clear beside it, as N-02 asks"
-c['H-7']+="; the low court is out of reach by the data and floor on the game map, so by F-03 its line strength is the editors' to decide (report)"
-c['H-8']+="; _20u, which doors lists, is a lid in the floor at the south door and needs no opening"
+p='out/review-delta.json'; d=json.load(open(p))
+d['summary']="The terrace beyond the great hall now has a pale outer wall, as Akaden decided; the ledge, the hall's walls and the floor are unchanged and no arrow came back. Every hall, doorway and corridor can be followed. One low finding for compose: a tiny dark stub at each foot of the pale wall."
+d['remarks']={"cartographer:ticket-2026-12-31":"followed"}
+d['new']=[{"role":"compose","cell":"H-7/a4","box":[969,928,973,933],"ids":["wall-t9f1eb"],"severity":"low","category":"design",
+"title":"Dark stubs at the two feet of the pale terrace wall",
+"text":"Where the pale wall-t9f1eb meets the ledge at (971, 932) and (1077, 932), its last 2 px or so above the ledge line are in full ink, from about y 929 to the ledge. Seen at full size they are two dark dots on the ledge. drawing.svg has the whole wall pale in one piece, so the stubs are not in the drawing; the cartographer's handoff terrace-foot-stubs puts them down to the corner patch of compose. Right is a wall that stays at half strength down to the edge of the ledge line (F-03), with the join still closed (W-04). Both feet are in H-7; other maps with such a pale terrace may have the same."}]
+d['changes']=[]
 json.dump(d,open(p,'w'),indent=1)

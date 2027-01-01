@@ -1,5 +1,7 @@
 # Report of the decorator, map 208/3 (Quicksand Caves), r1
 
+> Out of date since 2027-01-01: the sand pit at K-6. Its rim is whole and has a red one-way arrow, as people drop in and cannot climb out. Akaden's remarks `pit-rim-whole` and `pit-drop-arrow` say so.
+
 ## This round
 - F003, fixed: the two rock stencils in the upper cave are taken out. The cartographer now draws the rocks as closed outlines.
 - The drawing changed at the sand pit, the caved-in side passage and the ways past the exits. The plates and labels still fit, so they stay as they were.

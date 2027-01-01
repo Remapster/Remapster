@@ -1,50 +1,50 @@
 {
   "labels": [
     {
-      "id": "exit.promyvion_dem",
-      "type": "exit",
-      "link": 18,
       "anchor": {
         "map": [
           1528,
           1024
         ]
       },
-      "label": {
-        "text": "Promyvion - Dem",
-        "offset": [
-          76,
-          0
-        ],
-        "align": "left",
-        "valign": "middle"
-      },
       "arrow": {
         "angle": 0,
         "gap": 4,
         "length": 44
       },
-      "note": "brief: exits table, Promyvion - Dem (18), set by hand at the east end of the corridor"
+      "id": "exit.promyvion_dem",
+      "label": {
+        "align": "left",
+        "offset": [
+          76,
+          0
+        ],
+        "text": "Promyvion - Dem",
+        "valign": "middle"
+      },
+      "link": 18,
+      "note": "brief: exits table, Promyvion - Dem (18), set by hand at the east end of the corridor",
+      "type": "exit"
     },
     {
-      "id": "way.konschtat_highlands",
-      "type": "door",
       "anchor": {
         "map": [
           633,
           1024
         ]
       },
+      "id": "way.konschtat_highlands",
       "label": {
-        "text": "Konschtat Highlands",
+        "align": "center",
         "offset": [
           126,
           -2.6
         ],
-        "align": "center",
+        "text": "Konschtat Highlands",
         "wrap": 130
       },
-      "note": "brief: exits table, Konschtat Highlands (108), set by hand on the round platform; a teleport, so in the type door with no arrow (N-02). Wrapped at the foot of the platform steps, as one line fits nowhere near without crossing a wall"
+      "note": "brief: exits table, Konschtat Highlands (108), set by hand on the round platform; a teleport, so in the type door with no arrow (N-02). Wrapped at the foot of the platform steps, as one line fits nowhere near without crossing a wall",
+      "type": "door"
     }
   ],
   "units": "px"

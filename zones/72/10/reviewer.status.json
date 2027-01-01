@@ -196,6 +196,100 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1857",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "56c0748f4ff6584c734d4ac8add37f29a41c1c5a",
+      "drawing.svg": "0f6ad625fee209bcdaf32b353cef63728579e896",
+      "labels.json": "d601a9f01cfaa34cdaf9ff99fff06791a33bfcba",
+      "map.svg": "3477e4eacbcb06686c353247f85b3d6f07341ecd"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-8/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "A short dark stub tops each pale terrace wall"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The two sides of the way to Caedarva Mire narrow unevenly"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "774679fda695",
+      "decorator:no-drop-low-hall": "92d108726964",
+      "decorator:platform-stencil": "24eee752561c"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:no-drop-low-hall",
+     "decorator:platform-stencil"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "774679fda695",
+     "decorator:no-drop-low-hall": "92d108726964",
+     "decorator:platform-stencil": "24eee752561c"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4ae0ec87735560cf09eb9ffc5b2a485cb255e5ab",
+      "frame.json": "92e56f204eaa00b9c590e9ef2eaa418e14bed671",
+      "walkable.geojson": "47be0f9050527fb4f34f41fdc932843ec4afc42b"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "4f52d6a8320cf8d0656ac75e2b718c26b1ce7580",
+      "edges.geojson": "b6933cde500e9e009f0ed51246e96921b4013b35",
+      "features.geojson": "4ae0ec87735560cf09eb9ffc5b2a485cb255e5ab",
+      "frame.json": "92e56f204eaa00b9c590e9ef2eaa418e14bed671",
+      "trim.json": "efc99c10cb0d5eb6cf060f72dc1736464dd66ea6",
+      "walkable.geojson": "47be0f9050527fb4f34f41fdc932843ec4afc42b"
+     },
+     "decorator": {
+      "decorator.feedback.json": "e6473aef22018f5619aecea30d0e1f312181a961",
+      "drawing.svg": "0f6ad625fee209bcdaf32b353cef63728579e896",
+      "edges.geojson": "b6933cde500e9e009f0ed51246e96921b4013b35",
+      "features.geojson": "4ae0ec87735560cf09eb9ffc5b2a485cb255e5ab",
+      "frame.json": "92e56f204eaa00b9c590e9ef2eaa418e14bed671",
+      "trim.json": "efc99c10cb0d5eb6cf060f72dc1736464dd66ea6",
+      "walkable.geojson": "47be0f9050527fb4f34f41fdc932843ec4afc42b"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -243,6 +337,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 4 started: regeneration ticket #1857; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

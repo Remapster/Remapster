@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "fa4643017c97507e1221172a0c59e53960fd1d77",
+    "edges.geojson": "5b304f1328c998ae1ff78a18a2a263394544c494",
+    "features.geojson": "32cc359cb3be2d5ffddcbac389617f9e05165f6b",
+    "frame.json": "775c7c0447da1c4d6d2a6c4807ffd9b54609c91a",
+    "trim.json": "7a3037f30cffbe541c2e84b4018e8aafa1bb4b41",
+    "walkable.geojson": "e17773f747e0b7d9bd154ea581bf20cc466805ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-doorway",
-   "text": "The exit to Bhaflau Thickets (z20a) is a doorway 4 yalms wide in a corridor 15 yalms wide. The two short walls at x 864 are its sides and the way between them is open; svgq reach calls the exit shut only because its zone line is wider than the doorway. The floor past it is a short straight piece: the bend to the south in the data is left out, as on the game map.",
    "applies_to": {
     "box": [
      826,
@@ -33,7 +49,9 @@
      1106
     ]
    },
+   "id": "exit-doorway",
    "meant": true,
+   "text": "The exit to Bhaflau Thickets (z20a) is a doorway 4 yalms wide in a corridor 15 yalms wide. The two short walls at x 864 are its sides and the way between them is open; svgq reach calls the exit shut only because its zone line is wider than the doorway. The floor past it is a short straight piece: the bend to the south in the data is left out, as on the game map.",
    "for": [
     "decorator",
     "reviewer"
@@ -43,8 +61,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "sunken-east",
-   "text": "The hall's east part lies 5 yalms below the hall. The line at x 1084 and round the platform with the basin is that drop, without stairs or ramp, so this floor is walled off on purpose. The game map leaves the drop out. Whether players can get down there is not settled, so its lines are not lightened and no arrow is called for.",
    "applies_to": {
     "box": [
      1084,
@@ -53,18 +69,18 @@
      1088
     ]
    },
+   "id": "sunken-east",
    "meant": true,
+   "text": "The hall's east part is a low terrace 5 yalms below the hall that nobody can reach: an unseen wall stands along its edge, both ways (tried in the game, 2026-12-27; stops.geojson has it too). By ticket-2026-12-31 its outer wall, wall-t36b5b, has data-unreached=\"1\" and is pale on purpose, as on the zone's other maps. The ledge at x 1084 and round the platform with the basin, the hall's walls and the floor keep full strength, and no red arrow belongs here. The game map leaves the drop out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "doorways",
-   "text": "The corridor has four doorways, each 4 yalms wide, drawn as pairs of short walls at x 992, x 928, y 1056 and x 864. The game map draws the corridor without them.",
    "applies_to": {
     "box": [
      860,
@@ -73,6 +89,8 @@
      1102
     ]
    },
+   "id": "doorways",
+   "text": "The corridor has four doorways, each 4 yalms wide, drawn as pairs of short walls at x 992, x 928, y 1056 and x 864. The game map draws the corridor without them.",
    "for": [
     "decorator",
     "reviewer"
@@ -82,8 +100,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-arc",
-   "text": "The outer arc is the end of the walkable floor, as on the game map. In the data it is a row of arches with a balcony and parapet behind it that nobody can walk on; these are left out, and so are the pillar stumps along the arc.",
    "applies_to": {
     "box": [
      1108,
@@ -92,6 +108,8 @@
      1118
     ]
    },
+   "id": "east-arc",
+   "text": "The outer arc is the end of the walkable floor, as on the game map. In the data it is a row of arches with a balcony and parapet behind it that nobody can walk on; these are left out, and so are the pillar stumps along the arc.",
    "for": [
     "decorator",
     "reviewer"
@@ -101,8 +119,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pillars",
-   "text": "The two small circles are the big round pillars on the lower floor, about 5 yalms across. The game map does not draw them. They are neither holes nor pits.",
    "applies_to": {
     "box": [
      1088,
@@ -111,17 +127,17 @@
      1058
     ]
    },
+   "id": "pillars",
+   "text": "The two small circles are the big round pillars on the lower floor, about 5 yalms across. The game map does not draw them. They are neither holes nor pits. They keep full strength though they stand on the pale terrace: ticket-2026-12-31 lightens its outer walls only.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "corridor-stairs",
-   "text": "Plain floor here is a flight of stairs across the whole corridor, from 0 yalms in the east up to 4 in the west. Stairs to draw.",
    "applies_to": {
     "box": [
      948,
@@ -130,6 +146,8 @@
      1036
     ]
    },
+   "id": "corridor-stairs",
+   "text": "Plain floor here is a flight of stairs across the whole corridor, from 0 yalms in the east up to 4 in the west. Stairs to draw.",
    "for": [
     "decorator"
    ],
@@ -138,8 +156,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "basins",
-   "text": "Two round basins stand on the hall's floor, centred near 1066,982 and 1092,1024; the floor runs on under them.",
    "applies_to": {
     "box": [
      1054,
@@ -148,6 +164,8 @@
      1036
     ]
    },
+   "id": "basins",
+   "text": "Two round basins stand on the hall's floor, centred near 1066,982 and 1092,1024; the floor runs on under them.",
    "for": [
     "decorator"
    ],
@@ -170,6 +188,22 @@
    },
    "outputs": {
     "drawing.svg": "f8a8f0fc06f0e79d47bdf4db6e275ce0b9d9b5b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "fa4643017c97507e1221172a0c59e53960fd1d77",
+    "edges.geojson": "5b304f1328c998ae1ff78a18a2a263394544c494",
+    "features.geojson": "32cc359cb3be2d5ffddcbac389617f9e05165f6b",
+    "frame.json": "775c7c0447da1c4d6d2a6c4807ffd9b54609c91a",
+    "trim.json": "7a3037f30cffbe541c2e84b4018e8aafa1bb4b41",
+    "walkable.geojson": "e17773f747e0b7d9bd154ea581bf20cc466805ec"
+   },
+   "outputs": {
+    "drawing.svg": "7ccafcccfcb0ca818f8820ffab6f052dd2877c61"
    }
   }
  ]

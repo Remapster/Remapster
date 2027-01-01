@@ -82,6 +82,93 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #2096",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "37c87c580841cd358dc8754f1710b5d5fb2d9f56",
+      "drawing.svg": "593959a95d9ff1605ee4bd6e355a281f42374ddc",
+      "labels.json": "c036ef0e503f5276dd95ea32a67bb880411db8fe",
+      "map.svg": "cb421117580a1a439d18619997e252cfecc51077"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "F-9",
+       "severity": "high",
+       "category": "wrong",
+       "title": "Two names mark ways into Dynamis that are not here"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "37c87c580841cd358dc8754f1710b5d5fb2d9f56",
+      "drawing.svg": "593959a95d9ff1605ee4bd6e355a281f42374ddc",
+      "labels.json": "b4da0715e7ff4e35ab04e834fcadc31c780b096f",
+      "map.svg": "fe9812edd5550a9be9ec9f1daedf40dfc83ccc1e"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fb27e77f959fea9a252faf9c4daf31c6b69aca8d",
+      "frame.json": "eee88f228a227072ff50a66b76f5fa3617b53fd4",
+      "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+     },
+     "cartographer": {
+      "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+      "features.geojson": "fb27e77f959fea9a252faf9c4daf31c6b69aca8d",
+      "frame.json": "eee88f228a227072ff50a66b76f5fa3617b53fd4",
+      "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+      "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+     },
+     "decorator": {
+      "drawing.svg": "593959a95d9ff1605ee4bd6e355a281f42374ddc",
+      "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+      "features.geojson": "fb27e77f959fea9a252faf9c4daf31c6b69aca8d",
+      "frame.json": "eee88f228a227072ff50a66b76f5fa3617b53fd4",
+      "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+      "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -104,6 +191,26 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 2 started: regeneration ticket #2096; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 r0: open for the roles: 1 high, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

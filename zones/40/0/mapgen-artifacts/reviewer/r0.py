@@ -1,38 +1,40 @@
 import json
-json.dump({"format":"remapster-review-delta/1",
-"summary":"The map reads well and follows its original. The tunnel at F-6 and the cave at K-6 are now gone, as the remarks ask, and the cliff runs on unbroken across both mouths. The closings at D-7, F-10 and I-9 stand. No new finding.",
-"remarks":{"cartographer:f6-tunnel-shut":"followed","cartographer:k6-cave-shut":"followed"},
-"coverage":{
-"S1":"The F-6 tunnel is gone, floor and dashed sides. wall-2 runs on by (759,737) and (764,736) to (770,736) and meets wall-tb8434 there without a gap; the floor ends along it. The loose rock wall-62 stands free in front. Nothing is drawn behind.",
-"S2":"The K-6 cave is gone, floor and dashed sides. wall-t040ba.1 runs on by (1385,815), (1383,809) and (1385,806) to the coast line at (1391,807) and joins it. The small corner of beach before it is asked for by the remark. Nothing is drawn behind.",
-"S3":"The D-7 way is still closed at the new rocks, about (559,853); both walls meet there and nothing is drawn behind.",
-"S4":"The F-10 cave, its exit, name and arrow are gone. The cliff wall-tb4765 runs down to the shore and joins it; the pale wall-t47443 is as in the original.",
-"S5":"The I-9 way is still closed along the fence at y 1104, from wall-tb7e8e to wall-te83aa, joined at (1162,1105). Nothing is drawn behind.",
-"whole":"Beside the original, the game map, the texture and the walkable floor: coast, islets, roads, hills, landmarks and names are the same. All five exits are closed, with no exit name, arrow or leader left. The covered way at G-10 is as in the original: the table lists no change there, stops.geojson has no unseen wall, and in 3D I saw none across either end."},
-"new":[],"changes":[]},open('out/review-delta.json','w'),indent=1)
-open('out/report.md','w').write("""# Review r0 of 40/0, Dynamis - Buburimu (fifth loop, regeneration ticket #757)
+new=[
+{"role":"decorator","cell":"I-9/b1","box":[1146,1093,1304,1215],"ids":["dynamis-buburimu"],"severity":"medium","category":"wrong",
+"title":"The map names a way into itself at I-9",
+"text":"The label dynamis-buburimu, \"Dynamis - Buburimu\" with its leader and dot at (1150,1097), came over from the original, where it names the way from Buburimu Peninsula into Dynamis (N-02). This map is Dynamis - Buburimu itself: its link goes to zone 40, its own zone. A player reads it as a way on to another place, and the leader runs over the wall that closes I-9 onto the empty land behind. The game differs here: the brief's table of exits has no way into zone 40, only Buburimu Peninsula (118) at the marker (1142,1110). Right: the label and its leader are gone from labels.json, with nothing in their place; your handoff i9-closed-at-fence says too that no name belongs there. The wall and the road stay as they are."},
+{"role":"decorator","cell":"F-7/b3","box":[572,769,753,923],"ids":["teleport.maw_abyssea_right:215"],"severity":"medium","category":"wrong",
+"title":"The map names a maw to Abyssea that its data does not have",
+"text":"The label teleport.maw_abyssea_right:215, \"Abyssea - Attohwa\" with its leader and dot at (749,919), came over from the original, where it names the Cavernous Maw of Buburimu Peninsula (N-02). This zone's data has no such teleport: the brief's tables of exits and markers, exits.json and features.geojson list none, only the dynamis_threshold at I-9, and the game map, the texture and the 3D view show nothing at the spot but ground and rock. So the name promises a way out that is not here (T-04: an event is drawn as it is in the event). Right: the label and its leader are gone from labels.json, with nothing in their place."}]
+cov={
+"S1":"The F-6 tunnel is gone; wall-2 runs on across its mouth and meets wall-tb8434 without a gap. The loose rock wall-62 stands free in front, as the remark asks. Nothing behind.",
+"S2":"The K-6 cave is gone; wall-t040ba.1 runs round the small corner of beach to the coast line and joins it, as the remark asks. Nothing behind.",
+"S3":"The D-7 way ends at the new rocks, about (559,853), where wall-tccfd0 and wall-td1b43 meet. Nothing behind. The name Abyssea - Attohwa at the picture's edge is raised at F-7.",
+"S4":"The F-10 cave, its name and arrow are gone; wall-tb4765 runs down to the shore and joins wall-te314c. The pale wall-t47443 is as in the original.",
+"S5":"wall-tb7e8e closes I-9 along the fence and meets wall-te83aa; 3D shows the fence from rock to rock. But the label dynamis-buburimu, new from the original, has its dot here and its leader over that wall: raised.",
+"whole":"Coast, islets, roads, hills, landmarks and ground are as on the original, and the five closed ways have no exit name or arrow. Two names new from the original do not hold in this zone: Dynamis - Buburimu (I-9) and Abyssea - Attohwa (F-7), both raised. The other five names are right. The covered way at G-10 is as in the original."}
+json.dump({"format":"remapster-review-delta/1","summary":"The drawing is right: all five ways that are gone here are closed, and the rest follows the original. Two names that came over from the original are wrong in this zone: Dynamis - Buburimu names a way into the map itself, and Abyssea - Attohwa a maw that this zone's data does not have.","remarks":{},"coverage":cov,"new":new,"changes":[]},open("out/review-delta.json","w"),indent=1)
+p="out/report.md";s=open(p).read()
+i=s.index("## Routes")
+s="""# Review r0 of 40/0, Dynamis - Buburimu (sixth loop, regeneration ticket #2087)
 
-No new finding, and nothing is open. Both new remarks are followed: the tunnel at F-6 (f6-tunnel-shut) and the cave at K-6 (k6-cave-shut) are gone, and the cliff closes both mouths. This replaces what my earlier reports said of the two: they had let them stand.
+Two new findings, both medium and for the decorator. Two names came over from the original, Buburimu Peninsula, and are wrong here:
 
-## Routes
+- **"Dynamis - Buburimu" at I-9** names a way into the map it stands on.
+- **"Abyssea - Attohwa" at F-7** names a maw that this zone's data does not have.
 
-The first review of an alternate walks only near its spots.
+The drawing itself has no new fault. The closings at D-7, F-6, F-10, I-9 and K-6 stand.
 
-- Main floor by I-8 to the south gate, I-9: closed by a wall along the fence. The road stops short of it, as in the texture. Clear.
-- Outpost, E-7, to the end of the way at D-7: closed at the new rocks. Clear.
-- F-7 by the ledge with its red arrow to F-6 and round to G-6: the cliff runs on past the loose rock, with no opening. Clear.
-- Beach at K-7 to the headland at K-6: the cliff meets the coast line; a corner of a few px is left before it, as the remark asks. Clear.
-- Khoonta Dunes, G-9, to the headland and shore at F-10: the cave is gone, the cliff closes to the shore. Clear.
-- Beach at G-9 by the covered way at G-10 to the beach at H-9: open, as in the original. Clear, with the doubt below.
+"""+s[i:]
+s=s.replace("as in the texture. Clear.","as in the texture. The name Dynamis - Buburimu with its leader over that wall is raised.")
+s=s.replace("- Outpost, E-7, to","- Outpost, E-7, by the road to F-7: the name Abyssea - Attohwa points at bare ground by the cliff; raised.\n- Outpost, E-7, to")
+s=s.replace("## What I am unsure of\n","""## What I am unsure of
 
-## What I am unsure of
-
-- **The covered way at G-10**, (882,1217) to (914,1225). It is the only sea cave left on this map. No data shows it shut: no change is listed there, stops.geojson has no line there, and I saw nothing across it in 3D. But the simulated walker started south of the I-9 fence and never got to the main floor, so reachable.geojson and stops.geojson say little about this place. The brief calls the way and the beach at (848,1195) out of reach for the same reason. If the way is shut in the game, people who drop onto that beach could not leave it. The remarks do not say that anybody tried it; it is worth a try in the game.
-- **The fence at I-9.** I know of nobody who tried it in the game. If people can pass it, the way comes back.
-
-## What the tools flag and I let stand
-
-- reach, doors, labels, leaders, decor-check: nothing but what the approved original has too. reach calls the main floor an island, as the map has no exits.
-- drops: 17 beside walked floor are not in the original's list, the tallest 1.3 yalm and all short. I read the list and looked close only at the two by the rocks of F-6. I raised none.
-- gone.md: its two spots are the tunnel and the cave, which are meant to go.
-""")
+- **The maw at F-7.** No data of this zone lists it, and 3D shows none, but a maw may be a character of the game and not part of the ground, so the 3D view alone proves nothing. I know of nobody who looked in the game.
+- **A name for the way out at I-9.** The brief lists Buburimu Peninsula (118) at the marker (1142,1110), set by hand. The remark gone-exit-i9 closes the way, and the handoffs want no name there, so I ask for none. Whether the maps of Dynamis should name their way out is for the editors.""",1)
+a=s.index("- drops: ");s=s[:a]+"""- drops: 17 beside walked floor are not in the original's list, the tallest 1.3 yalm and all short. I read the list this time and cropped none of them.
+- labels and leaders pass the two wrong names: they check only where a name stands.
+- gone.md: nothing is gone.
+"""
+s=s.replace("I saw nothing across it in 3D.","an earlier review saw nothing across it in 3D.").replace("and I saw nothing across it in 3D","and an earlier review saw nothing across it in 3D")
+open(p,"w").write(s)

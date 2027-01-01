@@ -62,6 +62,30 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "ddb88c8f628f402c0cd59065e67d55967115f686",
+    "drawing.svg": "844b1f8faa56ce825dc519f9ea93b555af974e4f",
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "200f6928a557ef2dc8988f5f04175f079d5b4c26",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -75,13 +99,13 @@
     ]
    },
    "id": "nyzul-isle-name",
-   "text": "Nyzul Isle is the only name the game map prints besides the title. It stands under the title there and names the whole map, not a spot in the open land. If mapgen's title takes it in as a second line, the label goes.",
+   "text": "Nyzul Isle in H-3 is the only name the game map prints besides the title. It stands under the title there and names the whole map, not a spot in the open land. The remarks staging-point-name and nyzul-isle-at-the-stair say that it stays.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -103,7 +127,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "platforms-and-pillars",
    "applies_to": {
     "box": [
      800,
@@ -112,6 +135,7 @@
      1240
     ]
    },
+   "id": "platforms-and-pillars",
    "text": "The game map draws none of these. The six teleporter platforms are the stencil teleporter-aht-urhgan at 20 px, as platform-stencil asks; their blue disc comes with the stencil and is no water. The two round and two three-sided pillar bases in the chambers and the four round bases in the east hall come from the texture map and keep the paper colour.",
    "for": [
     "reviewer"
@@ -121,7 +145,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "whitegate-name",
    "applies_to": {
     "box": [
      1300,
@@ -130,13 +153,50 @@
      1200
     ]
    },
-   "text": "New by N-02: the platform in the east hall has the name Aht Urhgan Whitegate, type door. The brief's table of exits has a Runic Portal to that zone on each side of the platform, at (1351, 1061) and (1351, 1129), set by hand; that both mean this platform is my reading. The third entry to that zone, (1180, 1105), is the marker assault_seal, with no word on a portal, so it has no name.",
+   "id": "whitegate-name",
+   "text": "By N-02 the platform in the east hall has the name Aht Urhgan Whitegate, type door. The brief's table of exits has a Runic Portal to that zone on each side of the platform, at (1351, 1061) and (1351, 1129), set by hand; that both mean this platform is my reading. The third entry to that zone, (1180, 1105), is the marker assault_seal, with no word on a portal, so it has no name.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
+  },
+  {
+   "id": "nyzul-isle-at-the-stair",
+   "applies_to": {
+    "box": [
+     1100,
+     1000,
+     1220,
+     1080
+    ]
+   },
+   "text": "The name Nyzul Isle north of the covered way follows the remark nyzul-isle-at-the-stair. On one line it is 123 px wide and would cross the walls at x 1100 and x 1219, so it has two lines. Its anchor is at y 1036 in place of about 1045, as the second line would otherwise touch the north wall of the way at y 1076. That the name stands three times on the map, with H-3 and the staging point, is what the remark asks.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "staging-point-grid-line",
+   "applies_to": {
+    "box": [
+     1415,
+     1045,
+     1600,
+     1120
+    ]
+   },
+   "text": "The check svgq labels reports the grid line y 1088 through Nyzul Isle / Staging Point. The remark staging-point-name sets this place, so it stays.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -208,6 +268,42 @@
    "outputs": {
     "decor.svg": "1e8e87fa279c71971748912af44d5a46b2d9c906",
     "labels.json": "c27ce7e4bfcf228231435d57849b4e5f0ac61594"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "ddb88c8f628f402c0cd59065e67d55967115f686",
+    "drawing.svg": "e39480accd64831eddd0430f71c28df64004fb49",
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "200f6928a557ef2dc8988f5f04175f079d5b4c26",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   },
+   "outputs": {
+    "decor.svg": "3a642a261c6b4d5fe880d624c20e82bb8324091f",
+    "labels.json": "f65c35d7ee21bf2276e35acb29410bbeee8706d0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "ddb88c8f628f402c0cd59065e67d55967115f686",
+    "drawing.svg": "844b1f8faa56ce825dc519f9ea93b555af974e4f",
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "200f6928a557ef2dc8988f5f04175f079d5b4c26",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   },
+   "outputs": {
+    "decor.svg": "3a642a261c6b4d5fe880d624c20e82bb8324091f",
+    "labels.json": "70841e98a072e1cf5a2b609254308799a2ab2bca"
    }
   }
  ]

@@ -1,21 +1,22 @@
 # 190/2, round r0
 
-F003: fixed. The courtyard's walls and those of the way south stand on grass, so they are now natural and uneven, as the finding says 190/1 has them. Their points are the same. The lines at the stairs stand on laid stone and stay straight. Nothing else in the drawing changed.
+What was asked:
 
-F002 (for compose): in the preview the free wall ends at (1026, 1010) and (1086, 1010) now taper, as natural walls do.
+- ticket-2026-12-31: done, it holds. The data ends the grass of the way south of the courtyard in a straight edge at y 1214. It lists no exit and no passage there. In the 3D view of the whole zone there is a gap right behind the edge, and then only a separate piece of far scenery. The game map does not draw the way at all. So a wall line from (1027, 1214) to (1039, 1214) now closes it (E-01). It is natural and as pale as the sides of the way, as nobody can reach it. It is part of `wall-7`; no other line or floor changed.
+- strange-apparatus-room: kept as it is. In the preview the way north at E-8 runs on through the small hall into the round chamber, with laid floor, built walls and an open door. I could not compare it with 190/14, which is not in this folder.
 
-The drawing as a whole:
+The handoff entry `south-way-open` is now `south-way-closed`.
 
-- Tunnels: natural walls and floor on level 0, from the traced lines, simplified. The two stairways and the tiles at the door are laid floor.
-- Courtyard: one floor on level 1, with natural walls; the tunnel walls under it are dashed. Its free-standing walls are drawn, which the game map does not do. It is closed to the south; the way south behind it has paler walls, as nobody can reach it.
+The checks at the end: exits and the door are open. The four loose ends are the free walls inside the courtyard, which taper on purpose (W-10). The list of drops has 15 short ones without a line. All are under 2 yalms high and about 3 yalms long at most, in the tunnels. I read them as shelves at the foot of the walls (W-05), from the list and not from a close look at each. Five more, up to 8 yalms, have a drawn line just off them. All of this is as it was before.
+
+The drawing as a whole, unchanged:
+
+- Tunnels: natural walls and floor on level 0. The two stairways and the tiles at the door are laid floor.
+- Courtyard: one floor on level 1, with natural walls; the tunnel walls under it are dashed. Its free-standing walls are drawn, which the game map does not do.
 - Door _5a1: an opening of 10 px (6 yalms) in a built wall.
-- Passages to 190/1 and 190/14: open, with a short way past each.
-
-Left out on purpose: the two short cave ends at (950, 928) and (1226, 1120), closed off by rock with nothing behind; the game map leaves them out too. Buttresses on the courtyard's walls and small nooks.
+- Left out on purpose: the two short cave ends at (950, 928) and (1226, 1120), closed off by rock with nothing behind.
 
 Unsure:
-- How close the courtyard now looks to those of 190/1: that map is not in this folder.
-- The two wall ends at (1048, 1094) and (1064, 1094), on both sides of an opening, now taper too. W-10 keeps full width only at openings in built walls.
-- Whether the rock in the mouth of those two cave ends, and at the way to 190/14, opens in the game.
-- What the way south of the courtyard is for. Players cannot reach it from the courtyard, and it is left open where the data ends.
-- One traced id stands on each long line; several short traced lines were joined into it.
+
+- What the way south was meant for. The surveyor thought it might be a way out of the zone that the data does not list. I found no sign of one, but have not tried it in the game.
+- Whether the rock in the mouth of the two cave ends left out opens in the game.

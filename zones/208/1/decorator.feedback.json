@@ -3,18 +3,18 @@
  "role": "decorator",
  "remarks": [
   {
-   "id": "hall-south-drop-arrows",
-   "by": "Remy",
-   "at": "2026-12-29",
+   "id": "hall-south-three-arrows",
+   "by": "Akaden",
+   "at": "2027-01-01",
    "kind": "draw",
-   "text": "I-7 and E-10, the same two edges: a red one-way arrow across each, from the hall down to the sand (E-09). Great hall: at (1206,877), pointing down (south), about K 0.5. Square hall: at (694,1261), pointing down (south), about K 0.5. Both lie in the open middle, between the broken slabs. The slabs themselves get none.",
-   "why": "Remy's tries in the game of 2026-12-29; an editor's word counts more: people drop down here, 11 of 12 in the great hall and 8 of 8 in the square hall, and find no way back up. So the way in from Eastern Altepa Desert and the way to Cloister of Tremors work in one direction only at these places.",
+   "text": "The map already shows this; keep it, and when the map is drawn again, draw it again. I-7 to J-7 and E-10 to F-10, the same two places: three small red one-way arrows (E-09) at each, K 0.37. Great hall: from the hall down to the shelf at (1200,877), pointing south; from the shelf down to the west at (1165,892), pointing west; from the shelf down to the east at (1240,888), pointing east. Square hall: the same at (688,1261), (653,1276) and (728,1272). They must read apart at map size and leave the shelf's floor in view.",
+   "why": "Akaden, 2027-01-01: \"You can't go west <-> east beyond the first drop. You drop onto a shelf, then drop left/right to go where you need to go.\" Tried in the game the same day, at both places alike: hall to shelf 5 of 5, shelf to the west 2 of 2, shelf to the east 3 of 3; back up or across, from west to east or from east to west, none in 9 straight walks and a search of 45 walks from each side. In the collision the hall lies at 8.0 yalms, the shelf at 3.6 to 5.7, the ground beside it at about 1 to 2; the square hall is the same model, 8 yalms lower. The walkable data joins hall, shelf and both sides into one piece, and the older remarks took that for open sand. stops.geojson has the shelf's drops.",
    "applies_to": {
     "box": [
-     165.0,
-     212.5,
-     308.75,
-     321.25
+     155.0,
+     208.5,
+     326.5,
+     327.5
     ]
    },
    "units": "map"

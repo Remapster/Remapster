@@ -1,22 +1,20 @@
-# Decorator, map 72/4, round r1 (regeneration ticket)
+# Decorator, map 72/4, round r0 (regeneration ticket of 2026-12-31)
 
-## Round r1
-- **F010**: There is a second label "Silver Sea Remnants", type door, west of the south way: right-aligned, its text from x 797 to 1004, middle at y 1122, with no arrow and no leader. It is clear of the west chamber and the way's wall (10 px), and lies between two horizontal grid lines. map.name is unchanged.
+No open findings. decor.svg and labels.json are unchanged: what the ticket asks for lies in the floorplan, and the decor still fits it.
 
-## Round r0
+## The ticket
+- The outer walls of the low court in H-7 are pale in the cartographer's drawing and in the preview. The ledge and the walls of the hall are in full colour.
+- No red arrow is there, and nothing of the decor lies in the court.
 
-No open findings. Three remarks, all followed.
-
-- **no-drop-low-hall**: The arrow drop-1 was already gone from the file I was given; I checked that no one-way arrow is left in the decor or the preview. The ledge line runs through without a gap.
-- **stairs-full-width**: The five stair lines now run from x 1014 to 1034, at y 1110, 1115, 1120, 1125 and 1130 as before.
-- **platform-stencil**: The three platforms are the stencil teleporter-aht-urhgan, upright, 20 px square, with their middles at (982, 950), (1066, 950) and (1024, 923). The old squares teleporter-west, teleporter-east and teleporter-middle are out. The new ids are platform-west, platform-east and platform-middle.
-
-## As before
-The four column bases and the label map.name are unchanged. There is no water.
+## The remarks, checked again
+- **no-drop-low-hall**: no arrow in the decor or the preview; the ledge line has no gap.
+- **platform-stencil**: three stencils teleporter-aht-urhgan, upright, 20 px square, middles at (982, 950), (1066, 950) and (1024, 923).
+- **stairs-full-width**: five lines from x 1014 to 1034, at y 1110, 1115, 1120, 1125 and 1130.
 
 ## Checked
-The preview beside the texture map and the game map. decor-check and labels report nothing.
+The preview of the whole map beside the game map, and the hall beside the texture map. decor-check, labels and leaders report nothing. There is no water.
 
 ## Unsure
-- stairs-full-width goes against the earlier F002. In the texture the treads fill only about x 1018 to 1030; the height map climbs over the full width. I followed the remark.
-- If compose also puts the name under the title (F004), map.name is one too many. The label at the south way stays either way.
+- Where the pale side walls meet the ledge, at (971, 930) and (1077, 930), compose leaves a dark stub about 2 px high. It is not in the drawing or the decor; it is in the handoff for the reviewer.
+- The two columns in the low court keep full lines, as the remark names the outer walls only. I see only this map, so I cannot tell whether the other maps of the zone do the same.
+- stairs-full-width goes against the earlier F002: in the texture the treads fill only about x 1018 to 1030. The remark goes first.

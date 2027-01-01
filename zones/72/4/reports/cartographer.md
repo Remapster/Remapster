@@ -1,6 +1,9 @@
-# Report, map 72/4, round r1
+# Report, map 72/4, round r0 of the regeneration ticket
 
-Round r0 drew the whole map new from the traced lines. Round r1 answers two findings, F001 and F009: the two free-standing columns of the low court, at (996, 922) and (1052, 922), are now drawn. Nothing else changed.
+The map was finished before; this round changes one thing, for the remark ticket-2026-12-31.
+
+## The remark
+- ticket-2026-12-31, done: the outer walls of the low court (H-7) are pale now, as nobody gets there. These are three lines, wall-1 (the curved north wall), wall-tb05b3 and wall-t11b8c (the short sides), each with data-unreached="1". The ledge, the walls of the hall and the floor are as they were. No arrow was added.
 
 ## What is drawn
 - The hall, the low court north of it, the two side ways, three square chambers, the way between the middle and the east chamber, and the way behind the south door. All floor is laid, all walls are built.
@@ -16,6 +19,7 @@ Round r0 drew the whole map new from the traced lines. Round r1 answers two find
 - No line round the low platforms, the column bases of the hall, posts and half pillars. The drops the check still lists are pillar feet and the low steps in the court.
 
 ## Unsure
-- How people leave the low court: no stairs or ramp are in the data. If it can only be jumped into, a red arrow (E-09) may fit.
+- At the foot of the two pale side walls, (971, 932) and (1077, 932), the preview shows a dark stub about 2 px long. It comes from the way compose joins lines, not from the drawing, so it is left for the reviewer to judge.
+- The two columns in the low court, at (996, 922) and (1052, 922), keep full lines: the remark asks for the outer walls only, while F-03 speaks of every wall of such a part. The other maps of the zone are not in this folder, so whether they look the same there is for the reviewer to compare.
 - Whether door _20n opens for players. The marker assault_seal stands behind it, so the way is drawn at full strength.
 - Whether the south way should count as a room (R-02). The data names no room there, so it is floor with walls.

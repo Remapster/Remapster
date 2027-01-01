@@ -124,6 +124,113 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1868",
+   "new_remarks": [
+    "decorator:ticket-2026-12-31",
+    "decorator:stream-drops"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "b2ca197965726c8b8db06239f94bd05c2374c1a1",
+      "drawing.svg": "5a52ff16903080478c3dd0a4ff07724faaf4c134",
+      "labels.json": "6aedf3d11b92484f301e45d2cf8c592bbe861366",
+      "map.svg": "8003f221778dd37573b8f34ac4cc7b92b97431e1"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "C-8/b3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The neck west of Skyrend looks open, but boulders close it"
+      }
+     ],
+     "remarks": {
+      "decorator:stream-drops": "83bcdcad27b6",
+      "decorator:ticket-2026-12-31": "6e89b910024e"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "b2ca197965726c8b8db06239f94bd05c2374c1a1",
+      "drawing.svg": "0b8ee3941472dcc863efeeb5d4c8cf149fe16659",
+      "labels.json": "51c56ceb91c214a5328eec3d14989926f7d63a60",
+      "map.svg": "41023551548b2d89ab89ad714c431b63d1616ee5"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:stream-drops": "83bcdcad27b6",
+      "decorator:ticket-2026-12-31": "6e89b910024e"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r1: no open medium+",
+    "seen": [
+     "decorator:ticket-2026-12-31",
+     "decorator:stream-drops"
+    ],
+    "remarks": {
+     "decorator:ticket-2026-12-31": "6e89b910024e",
+     "decorator:stream-drops": "83bcdcad27b6"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "1a0d15c1d98369fc037fe81c6c88fb72136c53e3",
+      "frame.json": "9a48007401dae3db9bc637d37c783f094dd8af21",
+      "walkable.geojson": "b7f101a2feee52951d22dca620150399aa96fa0d"
+     },
+     "cartographer": {
+      "edges.geojson": "cc0f449dff3b2dd25c409828da92cff3e3ba3938",
+      "features.geojson": "1a0d15c1d98369fc037fe81c6c88fb72136c53e3",
+      "frame.json": "9a48007401dae3db9bc637d37c783f094dd8af21",
+      "trim.json": "9e58dea704cd392affd4a71b279f18410f6444a0",
+      "walkable.geojson": "b7f101a2feee52951d22dca620150399aa96fa0d"
+     },
+     "decorator": {
+      "decorator.feedback.json": "c918da2ac8c2a0557b3b793af04d73bd352c18b3",
+      "drawing.svg": "0b8ee3941472dcc863efeeb5d4c8cf149fe16659",
+      "edges.geojson": "cc0f449dff3b2dd25c409828da92cff3e3ba3938",
+      "features.geojson": "1a0d15c1d98369fc037fe81c6c88fb72136c53e3",
+      "frame.json": "9a48007401dae3db9bc637d37c783f094dd8af21",
+      "trim.json": "9e58dea704cd392affd4a71b279f18410f6444a0",
+      "walkable.geojson": "b7f101a2feee52951d22dca620150399aa96fa0d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -146,6 +253,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 2 started: regeneration ticket #1868; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

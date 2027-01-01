@@ -3,18 +3,18 @@
  "role": "cartographer",
  "remarks": [
   {
-   "id": "hall-south-edges-whole",
-   "by": "Remy",
-   "at": "2026-12-29",
+   "id": "hall-south-shelves",
+   "by": "Akaden",
+   "at": "2027-01-01",
    "kind": "draw",
-   "text": "I-7 and E-10, the caved-in south ends of the great hall and the square hall: each hall's edge is one ledge without a gap. Great hall: lead ledge-1 on from (1190,873) by (1198,877) (1206,877) (1213,874) (1217,862) to the start of ledge-t33952 at (1233,864). Square hall: lead ledge-4 on from (678,1257) by (686,1261) (694,1261) (701,1258) (710,1250) to the start of ledge-tdee9b at (721,1248). The slabs below keep their own ledges, and the sand between them stays open floor.",
-   "why": "Remy's tries in the game of 2026-12-29; an editor's word counts more: the halls lie 5 to 7 yalms above the sand. Great hall: the tester dropped down 11 of 12 times and never got up, in 24 straight walks and in searches of 72 and 184 walks, which ended about 2 yalms below the hall. Square hall: down 8 of 8, up 0 of 12, and none in a search of 152 walks. So the open middle is no way up. A drop people cannot walk up has a line without a gap (W-05).",
+   "text": "The map already shows this; keep it, and when the map is drawn again, draw it again. I-7 to J-7 and E-10 to F-10, the caved-in south ends of the great hall and the square hall, both drawn alike. Each has three levels. (1) The hall, whose south edge is one ledge without a gap: ledge-1 with ledge-t33952, and ledge-4 with ledge-tdee9b. (2) A shelf below it, a floor of its own: floor-29 and floor-31. It has a ledge in the west, ledge-9 and ledge-11, and one in the east, ledge-10 and ledge-12, each from the hall's edge to the south wall. Great hall, west: M1166,880 L1167,886 L1164,892 L1166,900 L1165,910. East: M1233,864 L1231,870 L1227,876 L1231,882 L1240,888 L1246,893 L1250,900 L1254,910. Square hall: the same 512 px further left and 384 px further down. (3) The lower ground in the west and in the east of the shelf, two floors that do not touch: floor-11 and floor-30, floor-17 and floor-32. Never join them: there is no open sand below the halls, and nobody gets from west to east or back. The three broken slabs on and beside the shelf are left out, as they hide the drops; the one at the east wall stays.",
+   "why": "Akaden, 2027-01-01: \"You can't go west <-> east beyond the first drop. You drop onto a shelf, then drop left/right to go where you need to go.\" Tried in the game the same day, at both places alike: hall to shelf 5 of 5, shelf to the west 2 of 2, shelf to the east 3 of 3; back up or across, from west to east or from east to west, none in 9 straight walks and a search of 45 walks from each side. In the collision the hall lies at 8.0 yalms, the shelf at 3.6 to 5.7, the ground beside it at about 1 to 2; the square hall is the same model, 8 yalms lower. The walkable data joins hall, shelf and both sides into one piece, and the older remarks took that for open sand. stops.geojson has the shelf's drops.",
    "applies_to": {
     "box": [
      155.0,
-     212.5,
-     315.0,
-     317.5
+     208.5,
+     326.5,
+     327.5
     ]
    },
    "units": "map"

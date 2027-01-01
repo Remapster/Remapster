@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6dda1576a64723618bdec726ff3b2e75466a01de",
+    "drawing.svg": "6077fe45aee26d125a5a9a2b587f3fdbca4a4fe7",
+    "edges.geojson": "3516f2e36d0fc892fd38af95a1a6e93e7647933a",
+    "features.geojson": "8c2eb983faa9f0740f9fd2edfd77f0709a3203f2",
+    "frame.json": "c98a02abf7ffac08614e08338a8d9d73b1397717",
+    "trim.json": "aa3ba69306b9780fda70742a84f029e33b9f5d0f",
+    "walkable.geojson": "c403207ca1f01a90226ad30f6522b37586c8409e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "konschtat-label",
-   "text": "Konschtat Highlands is taken for a teleport on the round platform: small pale type, no arrow, wall closed (N-02). The place is set by hand in the data and the teleporter marker stands elsewhere, at 965,1087, so the spot is not certain. The name is 72 px from the middle of the platform with no leader: it stands at the foot of the steps, and a leader would run along them.",
    "applies_to": {
     "box": [
      603,
@@ -34,6 +51,8 @@
      1058
     ]
    },
+   "id": "konschtat-label",
+   "text": "Konschtat Highlands is taken for a teleport on the round platform: small pale type, no arrow, wall closed (N-02). The place is set by hand in the data and the teleporter marker stands elsewhere, at 965,1087, so the spot is not certain. The name is 72 px from the middle of the platform with no leader: it stands at the foot of the steps, and a leader would run along them.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +61,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "machine-discs",
-   "text": "The two machines are drawn as a paper-filled base with a disc, joined to the back pieces of the floorplan. The disc is about half a yalm over the floor, and people may be able to step on it; the paper fill marks a landmark, not a closed place. The ring high above each and the fins at the sides are left out.",
    "applies_to": {
     "box": [
      872,
@@ -52,17 +69,17 @@
      1116
     ]
    },
+   "id": "machine-discs",
+   "text": "ticket-2026-12-31: each machine is now one paper-filled ring, 12 px in radius round 894,960 and 894,1088, in front of the pointed shell of the floorplan. The old wider base with its open arc is gone, as it ran over the shell. The real plate is about 13.5 px in radius; at 14 px the ring touches the inner line of the shell, so it is a little smaller. Seen in 3D from above, 14/1 and 14/3 have the same machine. Their finished drawings are not in this sandbox: please compare the ring's size and its single line with theirs. The plate is half a yalm over the floor, and people may be able to step on it; the paper fill marks a landmark, not a closed place. The ring high above each and the fins at the sides are left out.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "corridor-gates",
-   "text": "No gate is drawn at x 1039 or at x 1433 to 1443. Both ways are left open, as the way to Promyvion - Dem leads through them. Whether the second gate opens in the game is not known.",
    "applies_to": {
     "box": [
      1034,
@@ -71,6 +88,8 @@
      1048
     ]
    },
+   "id": "corridor-gates",
+   "text": "No gate is drawn at x 1039 or at x 1433 to 1443. Both ways are left open, as the way to Promyvion - Dem leads through them. Whether the second gate opens in the game is not known.",
    "for": [
     "reviewer"
    ],
@@ -95,6 +114,24 @@
    "outputs": {
     "decor.svg": "b7db7739e74148edd1ba8599d158b25a34faa03a",
     "labels.json": "e2c2a944b679f47b32d2ffb13486ad7e9ab36770"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6dda1576a64723618bdec726ff3b2e75466a01de",
+    "drawing.svg": "6077fe45aee26d125a5a9a2b587f3fdbca4a4fe7",
+    "edges.geojson": "3516f2e36d0fc892fd38af95a1a6e93e7647933a",
+    "features.geojson": "8c2eb983faa9f0740f9fd2edfd77f0709a3203f2",
+    "frame.json": "c98a02abf7ffac08614e08338a8d9d73b1397717",
+    "trim.json": "aa3ba69306b9780fda70742a84f029e33b9f5d0f",
+    "walkable.geojson": "c403207ca1f01a90226ad30f6522b37586c8409e"
+   },
+   "outputs": {
+    "decor.svg": "1f09e975387377477a78ccaa91908dd043359f29",
+    "labels.json": "14a3ab194288e7c2ca539422fb0a57ae1d2abcc0"
    }
   }
  ]

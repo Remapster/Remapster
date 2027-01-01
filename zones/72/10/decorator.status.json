@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -62,11 +62,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e6473aef22018f5619aecea30d0e1f312181a961",
+    "drawing.svg": "0f6ad625fee209bcdaf32b353cef63728579e896",
+    "edges.geojson": "b6933cde500e9e009f0ed51246e96921b4013b35",
+    "features.geojson": "4ae0ec87735560cf09eb9ffc5b2a485cb255e5ab",
+    "frame.json": "92e56f204eaa00b9c590e9ef2eaa418e14bed671",
+    "trim.json": "efc99c10cb0d5eb6cf060f72dc1736464dd66ea6",
+    "walkable.geojson": "47be0f9050527fb4f34f41fdc932843ec4afc42b"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-arrow-low-hall",
    "applies_to": {
     "box": [
      961,
@@ -75,17 +88,16 @@
      1146
     ]
    },
-   "text": "No red one-way arrow stands at the ledge in the hall, on purpose (remark no-drop-low-hall): an unseen wall stops people there both ways, as stops.geojson has it too. The ledge line stays whole. The cartographer's note hall-ledge still says that people can drop down here; that no longer holds. The low south part is thus floor nobody reaches, yet its walls have full lines. Whether they should be paler (F-03) is for the reviewer and the cartographer to decide.",
+   "id": "no-arrow-low-hall",
+   "text": "No red one-way arrow stands at the ledge in the hall, on purpose (remark no-drop-low-hall): an unseen wall stops people there both ways, as stops.geojson has it too. The ledge line stays whole. Nobody reaches the low terrace south of it, so its outer walls are pale on purpose (the cartographer's ticket-2026-12-31, F-03, Z-01), while the ledge, the walls of the hall and the two pillars keep their full ink. The decor has nothing on the terrace.",
    "for": [
-    "reviewer",
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "teleporter-landmarks",
    "applies_to": {
     "box": [
      968,
@@ -94,6 +106,7 @@
      1107
     ]
    },
+   "id": "teleporter-landmarks",
    "text": "The three teleporter platforms are the stencil teleporter-aht-urhgan at 20 px instead of its own 24 px, as the remark platform-stencil asks. The game map leaves them out. Their blue-grey discs are the stencil's own colour, not water. The dark floor grilles are left out: they are plain floor.",
    "for": [
     "reviewer"

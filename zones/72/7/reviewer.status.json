@@ -206,6 +206,100 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1847",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "f4aabcbc427f26ad0b2cc65f3f4f5f314d7cf0c9",
+      "drawing.svg": "48cc04e00593687c38bca49f8b1002c5b912fc23",
+      "labels.json": "9f5bdfda7da146bd6421482264867fe2e70c5e46",
+      "map.svg": "d4d3509a6b28bceca282c46dcf38407425a0309b"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "data",
+       "cell": "H-8/a1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The marker teleporter_c stands where there is no platform"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "G-8/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "A dark stub at each end of the pale terrace wall"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "ea3addd53d66",
+      "decorator:no-drop-low-hall": "cc0f3a3d57f9",
+      "decorator:platform-stencil": "e5abc81f4244"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:no-drop-low-hall",
+     "decorator:platform-stencil"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "ea3addd53d66",
+     "decorator:no-drop-low-hall": "cc0f3a3d57f9",
+     "decorator:platform-stencil": "e5abc81f4244"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "1f35fc3ee72b5a0d5c34903fbc0e1acc67c31c9c",
+      "frame.json": "90d2e278a9d796056db50f990d6e6646f283d9ca",
+      "walkable.geojson": "8a1570f1f95e16d8e196388e0b79038244dbd3f8"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "82b4802c335e88130cb5f82c26a104d56fa766d7",
+      "edges.geojson": "408a157aae12396ca12b579b2b83a1ba851cc6e4",
+      "features.geojson": "1f35fc3ee72b5a0d5c34903fbc0e1acc67c31c9c",
+      "frame.json": "90d2e278a9d796056db50f990d6e6646f283d9ca",
+      "trim.json": "d7de90bbfc9faf9c349f361f9584b9bd13ffa000",
+      "walkable.geojson": "8a1570f1f95e16d8e196388e0b79038244dbd3f8"
+     },
+     "decorator": {
+      "decorator.feedback.json": "f490d284bdc0127beb1b9cb2a631f04be45fa68c",
+      "drawing.svg": "48cc04e00593687c38bca49f8b1002c5b912fc23",
+      "edges.geojson": "408a157aae12396ca12b579b2b83a1ba851cc6e4",
+      "features.geojson": "1f35fc3ee72b5a0d5c34903fbc0e1acc67c31c9c",
+      "frame.json": "90d2e278a9d796056db50f990d6e6646f283d9ca",
+      "trim.json": "d7de90bbfc9faf9c349f361f9584b9bd13ffa000",
+      "walkable.geojson": "8a1570f1f95e16d8e196388e0b79038244dbd3f8"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -253,6 +347,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 4 started: regeneration ticket #1847; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

@@ -62,11 +62,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a825e19b1fc2b83a01e5f5d57e66696c842ef2dc",
+    "drawing.svg": "a4dcdc0e303f5f7dfc953189b313ec0a7c9f0cae",
+    "edges.geojson": "696a18545c469ddf985f4277098fe720cd48c957",
+    "features.geojson": "80f26a633c91b8c3aa5acba93b4bc399c3da9aab",
+    "frame.json": "bb2e22cd12fcff01bd2d3e0479c4299e19cce2a2",
+    "trim.json": "459981fd362b4dfe62435341a4bee948223a1085",
+    "walkable.geojson": "b355b7a6842e4d9ccdf5ac625eb5a67511f5d3ff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-arrow-north-ledge",
    "applies_to": {
     "box": [
      955,
@@ -75,17 +93,17 @@
      975
     ]
    },
-   "text": "The north ledge has no red arrow, and this is meant: remark no-drop-north-ledge says that an unseen wall stops people there, and stops.geojson shows the same wall. F003 and the notes north-drop and north-ledge, which ask for an arrow, no longer hold. The ledge line stays whole.",
+   "id": "no-arrow-north-ledge",
+   "text": "The north ledge has no red arrow, and this is meant: remark no-drop-north-ledge says that an unseen wall stops people there, and stops.geojson shows the same wall. F003 and the note north-drop no longer hold on this point. The ledge line stays whole. The terrace beyond it has pale outer walls in the drawing (ticket-2026-12-31), and the decor puts nothing on it.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "platform-stencils",
    "applies_to": {
     "box": [
      968,
@@ -94,6 +112,7 @@
      964
     ]
    },
+   "id": "platform-stencils",
    "text": "The three platforms are the stencil teleporter-aht-urhgan, as remark platform-stencil asks. Width and height are 22 px, so that the drawn square measures about 20 px; the stencil has a margin inside its own 24 px. Its disc is blue-grey by the stencil's own drawing and is no pond (F002).",
    "for": [
     "reviewer"
@@ -103,7 +122,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "hall-things-not-on-game-map",
    "applies_to": {
     "box": [
      960,
@@ -112,6 +130,7 @@
      1152
     ]
    },
+   "id": "hall-things-not-on-game-map",
    "text": "The three platforms, the four columns and the south stairs are not on the game map. They come from the texture, the heights and the 3D view, and help players find their way. The flat floor ornaments are left out on purpose.",
    "for": [
     "reviewer"
@@ -121,7 +140,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "arrapago-remnants-name",
    "applies_to": {
     "box": [
      840,
@@ -130,6 +148,7 @@
      420
     ]
    },
+   "id": "arrapago-remnants-name",
    "text": "The game map prints Arrapago Remnants as a second line under its title. It is a place label at that spot, as it names the whole map and no single hall. The preview shows no title: if the finished map's title carries this name or reaches down to y 384, take the label out.",
    "for": [
     "reviewer"
@@ -139,17 +158,36 @@
    "at": "2026-12-27"
   },
   {
-   "id": "arrapago-remnants-door",
    "applies_to": {
     "feature": "door.arrapago-remnants"
    },
-   "text": "New in this run, asked for by no remark: the small name beside the south door. The brief lists the exit to Arrapago Remnants at (1028, 1098), set by hand, and N-02 wants the zone's name beside such a place. I took it for a teleport, as the corridor behind the door is shut; so it has no exit arrow. The name now stands twice on the map. If once is enough, take this one out.",
+   "id": "arrapago-remnants-door",
+   "text": "The small name beside the south door was added in the run of 2026-12-31, asked for by no remark, and is unchanged. The brief lists the exit to Arrapago Remnants at (1028, 1098), set by hand, and N-02 wants the zone's name beside such a place. I took it for a teleport, as the corridor behind the door is shut; so it has no exit arrow. The name stands twice on the map. If once is enough, take this one out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
+  },
+  {
+   "id": "pale-wall-feet",
+   "applies_to": {
+    "box": [
+     966,
+     924,
+     1082,
+     936
+    ]
+   },
+   "text": "In the preview the pale wall wall-t9f1eb has a short dark piece of about 3 px at each foot, at (971, 930) and (1077, 930), where it meets the ledge. It shows only when enlarged. I did not look for the cause; it is in no shape of the decor.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -221,6 +259,24 @@
    "outputs": {
     "decor.svg": "010376f71bcf535d23d7b23af27b9644b53a6a72",
     "labels.json": "9d56949b4e1f69b958d7e027203d36f1b292e7e6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a825e19b1fc2b83a01e5f5d57e66696c842ef2dc",
+    "drawing.svg": "a4dcdc0e303f5f7dfc953189b313ec0a7c9f0cae",
+    "edges.geojson": "696a18545c469ddf985f4277098fe720cd48c957",
+    "features.geojson": "80f26a633c91b8c3aa5acba93b4bc399c3da9aab",
+    "frame.json": "bb2e22cd12fcff01bd2d3e0479c4299e19cce2a2",
+    "trim.json": "459981fd362b4dfe62435341a4bee948223a1085",
+    "walkable.geojson": "b355b7a6842e4d9ccdf5ac625eb5a67511f5d3ff"
+   },
+   "outputs": {
+    "decor.svg": "010376f71bcf535d23d7b23af27b9644b53a6a72",
+    "labels.json": "0a8722e5c21af71aba594d06a49104a9ad4a83fb"
    }
   }
  ]

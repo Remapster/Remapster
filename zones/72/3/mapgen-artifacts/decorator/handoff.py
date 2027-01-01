@@ -1,8 +1,8 @@
 import json
 p='out/handoff.json'
-h=[e for e in json.load(open(p)) if e['id'] not in('arrow-slanted','basins-and-column-bases')]
-h+=[
-{"id":"platforms-and-column-bases","for":["reviewer"],"applies_to":{"box":[968,1024,1080,1136]},"text":"The three teleporter platforms (ids teleporter.*) and the four low three-cornered column bases (column-base.*) are not on the game map; the texture and the height map show them. The platforms are the stencil teleporter-aht-urhgan at 20 px in place of its own 24, as platform-stencil asks. Its grey-blue disc belongs to the stencil and is no water, so F001 and F003 no longer describe how they look."},
-{"id":"no-arrow-at-court","for":["reviewer","cartographer"],"applies_to":{"box":[955,1065,1070,1150]},"text":"There is no one-way arrow at the ledge between the hall and the low court, on purpose: no-drop-court says nobody can drop there. The ledge line stays whole. stops.geojson has an unseen wall along the same edge."},
-{"id":"remnants-named-twice","for":["reviewer"],"applies_to":{"box":[1010,950,1236,992]},"text":"Bhaflau Remnants stands on the map twice, on purpose. The large one is where the game map prints it, under the title. The small pale one (door.bhaflau-remnants) names the way to that zone at (1026, 966), as N-02 asks since 2026-12-30. It has no arrow, as the brief gives the exit no id. If one name is enough, the small one is the one to take out."}]
-json.dump(h,open(p,'w'),indent=1)
+h=json.load(open(p))
+for e in h:
+    if e['id']=='no-arrow-at-court':
+        e['text']+=" The outer wall of the court is pale since ticket-2026-12-31; nothing of the decor lies on the court, so the decor has nothing to make pale."
+h.append({"id":"dark-ends-at-court-wall","for":["reviewer","cartographer"],"applies_to":{"box":[964,1110,1084,1124]},"text":"In the preview, zoomed in 5 times, the pale outer wall of the court begins with a dark end about 3 px long at (971, 1118) and (1077, 1118), right under the ledge. It is hard to see at normal size. Nothing of the decor lies there. Perhaps it comes from the way the full and the pale line meet; if so, the other maps of the zone may have it too."})
+json.dump(h,open(p,'w'),indent=1,ensure_ascii=False)
