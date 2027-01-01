@@ -1,16 +1,16 @@
 # Decorator, map 79/2, r0
 
-The map is ready for its entrance signs, and the runic portal has its name.
+One bush moved; everything else is as it was on master.
 
-- **F012**, done: the hand-drawn arrow of z27c is out.
-- **F015**, done: Aht Urhgan Whitegate, small and pale, north of the hollow in I-9, with a leader. Three bushes moved 3 to 6 px to let the leader through.
-- **F013**, done: the bushes by the signs 9, 3 and 5 moved or are smaller, a few px clear by the positions in the finding.
-- **bushes-not-hills**, kept: still 82 bushes, in clumps where the game map draws its clusters. The one by the sign 9 stands up to about 30 px farther west.
-- **g9-drop-arrow**, kept: one-way-3 has its middle at px x 928, unchanged.
+- **F016**, done: bush-23 is a little smaller and lower. About 3 px of land show between its top leaf and the coast. A comparison of the preview before and after shows a change only round this bush.
+- **camp-gate**, kept: two thin lines across the way at y 1151, plain between them. The handoff still said that the gate is not drawn; that is put right.
+- **staging-point-name**, kept: the name stands on the sea east of the camp, with its leader to the camp's floor.
+- **periqia-name**, kept: the name stands north of the bushes, with its leader to the open end of the way.
+- **bushes-not-hills**, kept: 82 bushes, no hills or mountains.
+- **g9-drop-arrow**, kept: one-way-3 has its middle at px x 928.
 
 ## Unsure
 
-- My preview draws no signs, so I have not seen the gaps between bushes and signs. They need a look on the finished map.
-- If the sign 3 moves to the end of its way at 911,834 (F014, compose), bush-7 and perhaps bush-8 have to make way. I left them.
-- The place of the runic portal is not exact in the data; the leader's dot stands on the hollow's floor beside the tent.
+- The leader of Dvucca Isle / Staging Point runs over the lowest leaf tips of bush-62 and bush-63. I left it, as the remark says to keep it as drawn.
+- My preview draws no signs: it shows the Arrapago Reef names in their place, and one lies over Aht Urhgan Whitegate and touches Periqia. The gap between bush-23 and the sign 5, and these two names, need a look on the finished map.
 - The drops in F-6 and F-7 are judged from the heights; I know of no test of them in the game.
