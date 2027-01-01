@@ -1,15 +1,28 @@
-# Review r0 after the zone review, 275/3, Outer Ra'Kaznar [U1]
+# Review r0, regeneration ticket, 275/3, Outer Ra'Kaznar [U1]
 
-All 21 cells looked at. F002 and F003 are fixed, nothing new. F001 (low, compose) stays open: the two ramp ledges of the west hall still end square instead of in a point (W-10).
+All 21 cells looked at. The ticket's point is done: ledge-t92829 runs from the west wall at (1046,797) to (1118,797) and down to the south wall at (1118,870), on the sheer drop of the height map. Both ends meet the walls, and the red arrow has not moved and still crosses the line. F001 is fixed: the two ramp ledges of the west hall now narrow at their free ends. One new finding, low, for compose: small ragged specks of tone just east of the moved ledge.
+
+## Routes
+
+- North-east round room (J-5) to the north-east hall: I-5, I-6. Clear.
+- North-east hall, high part to low part: I-6, H-6, I-7. The line and the arrow read as a drop one way; the arrow's tail is on the high floor, its tip on the low one.
+- Low part to the passage to 275/2 at (860,837): H-7, G-7, G-6. Clear. The same round room leads back up to the hall's west doorway by G-6 and H-6, so nobody is stuck below.
+- North-east hall to the ring of four round rooms: I-7, I-8, H-8, H-9, I-9. Clear; door _7m8 is open.
+- Ring to the passage to 275/0 at (1180,1288): I-9, I-10. Clear.
+- Ring to the west hall and its passage to 275/0 at (924,1336): H-9, G-9, G-10, G-11. Clear.
+- West hall, down the ramp to the passage to 275/9 at (772,1312): G-10, F-10. Clear; the ramp is open between its two ledges.
+- West hall to the passage to 275/2 at (668,1144): F-10, E-10, E-9. Clear.
 
 ## Unsure
 
-- **One-way drop in the north-east hall.** The arrow is drawn because the other maps of the zone have it at the same drop. That people can drop in there is still not tested in the game, as far as the handoffs say.
-- **Drops in the west hall.** Its two side ledges have no arrow, though the zone review says the hall of 275/4 has them. The small arrow does not fit here: the floor above the ledges is 7 to 15 px deep and the tail needs about 28 px. An editor may want both halls alike.
-- **Width of the corridors.** They now follow the walkable floor, as the zone review asked. The cartographer says the walls stand about 3 px further in on each side in the 3D view. My last report found the narrower drawing supported there, for one round room; the wider one matches the floor data and the game map.
+- **The arrow on the moved ledge.** The line now passes behind the barbs of its head, no longer through its tail. It reads well, and the remark asks for the arrow to stay. About 8 px further west it would sit more evenly across the line.
+- **One-way drop in the north-east hall.** As far as the handoffs say, nobody has tried it in the game.
+- **Other maps of the zone.** The remark says 275/1, 275/6 and 275/7 have the line on the same drop. This folder has only 275/3, so I could not compare them.
 
 ## Looked at and left
 
-- The drops the check lists without a line are those of the last review: the foot of the sunken part's bank, and small detail.
-- The two closed terraces of the west hall and the tone steps in the climbing corridors: as in the last review, both are meant.
-- The ways past the passages at (668,1144) and (860,837) are as narrow as their doors; in the 3D view a wide floor of the next map begins right behind them.
+- The drops the check lists without a line at the north-east hall are the bank above the ledge and its pointed shapes: one line for the bank is what the remark asks. The one at (783,1270) in the west hall is small detail, as in the last review.
+- The loose ends the check lists are the free ends of the two ramp ledges, which are meant.
+- The two closed terraces of the west hall are meant, and have no arrows because the ramp in the same hall leads back up (E-09).
+- The hard tone steps at (668,1176) and (739,1248) are the shades of a long climb (H-02).
+- The west hall's passages to 275/9 and 275/0 are not on the game map, but are doors in the data.
