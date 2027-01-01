@@ -56,6 +56,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2e7fbd6d0546cd8efca5029852acd957b5ace94f",
+    "drawing.svg": "137f79b672b5c9e4ea98cfb0f03dbdce2a7cbef7",
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "62669a5bb4c44b78c42603a724893191ef27ca91"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -91,7 +110,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "middle-exit-box",
    "applies_to": {
     "box": [
      990,
@@ -100,6 +118,7 @@
      1088
     ]
    },
+   "id": "middle-exit-box",
    "text": "svgq.py labels reports the box of the middle Quicksand Caves (exit.zone_line:z36a) on the court and the tunnel, and svgq.py leaders reports its leader on its own label. Both measure one box round the wide first line and the lines under it. The letters are set to the right and are clear of the court, the tunnel, the pit ledge-4 and the leader.",
    "for": [
     "reviewer"
@@ -109,7 +128,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "south-exit-leader-start",
    "applies_to": {
     "box": [
      970,
@@ -118,6 +136,7 @@
      1386
     ]
    },
+   "id": "south-exit-leader-start",
    "text": "The leader of the south Quicksand Caves (exit.zone_line:z368) starts at the east corner of the tunnel's mouth, 979,1236, on the end of the court's wall. From the middle of the mouth it would cross the dashed side as well as the cliff, two lines.",
    "for": [
     "reviewer"
@@ -127,10 +146,10 @@
    "at": "2026-12-30"
   },
   {
-   "id": "pond-edge-layer",
    "applies_to": {
     "feature": "pond.garidav.edge"
    },
+   "id": "pond-edge-layer",
    "text": "The edge of the pond is on decorations, not on water: under the floor, the straight pieces of the hole in floor-1 would cut it. The water itself reaches about 2 px under the floor.",
    "for": [
     "reviewer"
@@ -138,6 +157,43 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "id": "middle-exit-leader-end",
+   "applies_to": {
+    "box": [
+     990,
+     998,
+     1023,
+     1040
+    ]
+   },
+   "text": "F006 is still open. The leader of the middle Quicksand Caves (exit.zone_line:z36a) cannot end at 1022,1008 in labels.json: a leader always runs on to a point 8.4 px outside the box round all lines of the label, and 1022,1008 lies inside that box. With a bend there it goes on down across the court and the tunnel, or back to the left. It needs a leader in compose that may end at its last point, or that measures the first line alone. A line in decor.svg would look right, but the label would then have no leader of its own.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "north-exit-arrow",
+   "applies_to": {
+    "box": [
+     1138,
+     592,
+     1160,
+     690
+    ]
+   },
+   "text": "The arrow of the north exit (exit.zone_line:z362) starts at 1149,677, just outside the cliff wall-2, and not at the end of the drawn tunnel at 1158,732. This is meant: the ticket asks for an arrow clear of the cliff line. The game map draws its arrow clear of the cliff too, about 50 px further east.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -190,6 +246,24 @@
    "outputs": {
     "decor.svg": "72aac088967d258cfca332130bce0030824cb505",
     "labels.json": "31824dc39e79e773384c3e6fd65c22e6baf48a4e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2e7fbd6d0546cd8efca5029852acd957b5ace94f",
+    "drawing.svg": "137f79b672b5c9e4ea98cfb0f03dbdce2a7cbef7",
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "62669a5bb4c44b78c42603a724893191ef27ca91"
+   },
+   "outputs": {
+    "decor.svg": "72aac088967d258cfca332130bce0030824cb505",
+    "labels.json": "8371ce1021a047d84f5f2adfacad4a116a1fa2a6"
    }
   }
  ]

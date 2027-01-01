@@ -1,20 +1,20 @@
 # Decorator, map 114/0, regeneration run, round r0
 
-The ticket asks for exit names whose second line, the map's number, stands clear. No remarks were open.
+Remark ticket-2026-12-31 asks for two small things. One is done, one is not.
 
 ## Changed
-- F003, the middle Quicksand Caves: wrapped and set to the right of the sunken court. Name and number are clear of the sand pits, the court, the tunnel and the grid lines.
-- F004, the north-east and south Quicksand Caves: each stands between two grid lines, with its number.
-- F005, the exits under the desert: the middle and south Quicksand Caves and Cloister of Tremors have no arrow on the sand any more. A leader takes each name to its tunnel's mouth. Cloister of Tremors moved to the west side of the court.
-- F002, the pond: its edge is a soft curve through the same points, and the water reaches a little under the floor.
+- I-5, the north exit to Western Altepa Desert: its arrow no longer crosses the cliff line. It now starts at 1149,677, just outside the cliff and in line with the tunnel, and points straight up. The name did not move.
 
-Everything else is as it was: palms, tent, boulders, steps, and the names of the other exits, the outpost and the oasis.
+## Not changed
+- F006, H-8, the leader of the middle Quicksand Caves: it still ends at 991,998. The label format has no way to end it under the Q. A leader always runs on to the edge of the box round the whole label, and 1022,1008 is inside that box. With a bend there, the line goes on across the court and the tunnel. A higher end, beside the middle of the Q, looked worse.
+
+Everything else is as it was.
 
 ## Unsure of
-- The leader of the south Quicksand Caves is long, about 155 px. Inside the cliffs I found no place for the name that does not seem to name another tunnel.
-- Its leader starts at the corner of the tunnel's mouth, on the end of the wall. From the middle of the mouth it would cross two lines.
-- The middle of the map is fuller than before: Cloister of Tremors, Quicksand Caves and The Oasis of Garidav stand round one court.
-- `svgq.py labels` and `svgq.py leaders` still report the middle Quicksand Caves. They measure one box round all its lines; the letters are clear.
+- The north arrow leaves a gap of about 55 px to the end of the dashed tunnel, with the cliff line between them. The game map has its arrow about 50 px further east. I tried that place too, but there the arrow stands apart from its tunnel.
+- F006 could be drawn as a plain line in decor.svg. I did not do that: the label would then have no leader of its own, and the line would not move with it. Whether that is good enough is for the editors.
 
 ## From before
+- The leader of the south Quicksand Caves is long, about 155 px, and starts at the corner of the tunnel's mouth.
+- `svgq.py labels` and `svgq.py leaders` still report the middle Quicksand Caves. They measure one box round all its lines; the letters are clear.
 - The small rocks near 1140 720 and the fallen stones at the middle court are left out: the game map does not show them.
