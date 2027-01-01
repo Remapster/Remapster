@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "248/0",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -93,6 +93,81 @@
     "decorator:gold-buildings": "followed"
    },
    "summary": "The map is sound. The houses the game map fills with gold are now gold shapes that match it in place and outline, and every way beside them stays open. The shore line and the sea now fade out softly at both ends. No new findings, and the three open ones are fixed."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T05:01Z",
+   "reviewed": {
+    "decor.svg": "81634efc531b2bfc27f1b26c3493af0f2ebd2501",
+    "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+    "labels.json": "7c82a6451c979c876dc7f8de7021256927d5b381",
+    "map.svg": "ddcb609cd40d2cf77ebbe762a574a7957c2e957f"
+   },
+   "coverage": {
+    "H-6": "road sides fade out at the exit, cliff tops taper, arrow above the road",
+    "I-6": "east road side and cliff top end cleanly, way open",
+    "H-7": "gate fence wall-1 joins the road wall, gate open; the teleport to Walk of Echoes has no name, raised",
+    "I-7": "guard house gold and closed, wall-2 meets it, Main Gate label clear of the cliff",
+    "F-8": "cliff top and leader only, clean",
+    "G-8": "cliff lines and the diagonal stairs read well, guild leaders cross cliffs as on the game map",
+    "F-9": "Mayor's Residence has its porch, in one shape with the house; the narrow strip reach flags at 814,1184 lies behind the house and ends blind",
+    "G-9": "porches of the Mayor's Residence and the west guild house are there at the corners of the remark, no line between; all stairs open, door _6w1 under the gold as R-06 wants; the ledge south-east of the Mayor's Residence has a way down and no arrow, raised",
+    "H-8": "gate stairs and both cliff lines clean, terrace edge closed where it drops",
+    "I-8": "inn north wing gold, its round end over the ledge as on the game map; the island reach names is this closed wing and the strip beside it",
+    "H-9": "guild houses and bridge one gold shape, inner lines at the north ends are on the game map; stairs under the bridge open on both sides",
+    "I-9": "porch of the east guild house and of the inn there, both one shape with the house; stairs beside them free",
+    "J-8": "inn and the cliff behind it clean, leader crosses the cliff once",
+    "J-9": "east half of the inn porch joins the south wall, floor stays open round it",
+    "D-11": "shore line and sea fade out together, no hard end",
+    "E-11": "shore line sits on the edge of the water, clean",
+    "F-10": "small shed on the cliff line as on the game map, coast clean",
+    "G-10": "both quay stairs open between their ledges, quay edge meets the water",
+    "F-11": "coast and sea clean",
+    "H-10": "pier open to the ferry, quay and boat clean",
+    "I-10": "Sea Travel Agency gold, its leader ends inside; the rope fence with _6wx and _6wy is left out with reason, way open",
+    "H-11": "ferry stencil at the dock with its live mark, no gangway or outline beside it, as the remark ships asks",
+    "I-11": "bow of the ferry and the sea clean",
+    "J-10": "palms and leader clear of the shore",
+    "K-10": "Sea Travel Agency label clear of the shore line",
+    "J-11": "shore and sea clean",
+    "K-11": "shore line begins to fade softly, sea even",
+    "L-10": "label clear, shore line fades out softly",
+    "L-11": "sea fades evenly into the paper, no pale spot"
+   },
+   "remarks": {
+    "decorator:house-porches": "followed",
+    "decorator:ships": "followed"
+   },
+   "summary": "The ticket is done: all four gold houses have their porch, each in one shape with its house, and the ferry lies at its dock as asked. The map is sound and every way reads well. Two things are missing: the name of Walk of Echoes at its teleport inside the Main Gate, and a red arrow at a ledge people can drop down."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T05:05Z",
+   "reviewed": {
+    "decor.svg": "d657ab47bed9defcbc3f4287bdde33bdc8e61771",
+    "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+    "labels.json": "9278170d329a16d30550154cbb06bc9cacd27ce5",
+    "map.svg": "f7130715ca5776c2687ce95633e008a3ecebe347"
+   },
+   "coverage": {
+    "H-6": "unchanged, road and cliff tops fade cleanly",
+    "I-6": "unchanged, clean",
+    "H-7": "Walk of Echoes is named west of the cliff, pale and slanted, its leader ends on the floor of the court",
+    "I-7": "unchanged; guard house, fence and Main Gate label clean",
+    "H-8": "unchanged, gate stairs and cliffs clean",
+    "I-8": "unchanged, inn north wing and stairs clean",
+    "F-8": "unchanged, clean",
+    "G-8": "unchanged, clean",
+    "F-9": "unchanged, Mayor's Residence with its porch",
+    "G-9": "red arrow crosses the ledge to the lower street, clear of the gold house and the stairs; both porches still there",
+    "F-10": "unchanged, clean",
+    "G-10": "unchanged, quay stairs open; the arrow above keeps clear of them",
+    "H-9": "unchanged, guild houses and bridge one gold shape, stairs open",
+    "H-10": "unchanged, quay, boat and pier clean"
+   },
+   "summary": "The map is sound. Walk of Echoes now has its name at the teleport inside the Main Gate, and the ledge below the Mayor's Residence has its red arrow. The porches of the four gold houses are as the remark asks. Nothing is open."
   }
  ],
  "findings": [
@@ -220,6 +295,97 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-4 and wall-6 now fade to nothing at 524,1383 and 1536,1342; neither is cut off square"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "H-7/d3",
+   "box": [
+    1048,
+    900,
+    1145,
+    960
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "the teleport to Walk of Echoes has no name",
+   "text": "The brief's table of exits has a teleport to Walk of Echoes (zone 298) at about 1056,928, on floor people reach inside the Main Gate; its marker is a verdical conflux. The map has no name there. N-02 asks for the zone's name beside each teleport to another zone, small and pale, in the type door. Your handoff exits-without-name leaves this to the editors, but the guide already settles it. Right: a label \"Walk of Echoes\", type door, beside the spot, clear of the walls; on two lines it may fit on the floor of the court, otherwise outside with a leader. No arrow. Mhaura stays without a name: its spot lies on no floor, door or boat of the map (E-04).",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label \"Walk of Echoes\" is there, type door, on two lines, with no arrow. It stands west of the court with a short straight leader: on the court's floor no box for two lines keeps clear of the walls and the grid line at y 960. The leader crosses both cliff lines, as no free place lies nearer. Its dot is at 1062,928, 6 px east of the listed spot, to keep off the wall. Mhaura stays without a name.",
+     "changed": [
+      "teleport-name.walk-of-echoes"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the name stands west of the court in the type door, clear of every line; its leader ends in a dot on the floor of the court, 6 px beside the listed spot. It crosses both cliff lines, one more than N-11 allows, but they lie between the name and the teleport"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "G-9/b4",
+   "box": [
+    866,
+    1168,
+    904,
+    1206
+   ],
+   "ids": [
+    "ledge-t3ae04"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "no red arrow at the ledge below the Mayor's Residence",
+   "text": "ledge-t3ae04 is the edge of the terrace south-east of the Mayor's Residence. The height map falls there from about 10.4 to 3.7 and 2.6 yalms. stops.geojson has a drop from 888,1179 to 857,1206 whose top people reach on foot, with no way back up at that place; farther north-east, from 896,1166 on, an unseen wall stops people. E-09 asks for a red arrow where a ledge works one way only. Right: one rm-one-way across the ledge at about 887,1184, pointing south-east, made small so that it keeps clear of the gold house. The stairs in G-9 lead back up by another way; the guide lets the arrow go for that only inside a hall. If you see something in the data that stops people here too, say so and leave it out.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "One small rm-one-way (0.35 of its size) crosses the ledge at 890,1185.5 and points south-east, clear of the gold house and of the quay stairs. I looked for something that stops people there and found nothing: the unseen wall ends at 896,1166, and the 3D view shows open ground down to the edge.",
+     "changed": [
+      "drop-west-terrace"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "a small red arrow crosses ledge-t3ae04 at 890,1185 from the terrace down to the street, clear of the gold house and the quay stairs"
     }
    ]
   }

@@ -1,217 +1,244 @@
 {
- "labels": [
-  {
-   "anchor": {
-    "map": [
-     1078.04,
-     818.32
-    ]
-   },
-   "arrow": {
-    "angle": 270.0,
-    "gap": 92,
-    "length": 84
-   },
-   "id": "exit.zone_line:z6w0",
-   "label": {
-    "align": "center",
-    "offset": [
-     0,
-     -192
-    ],
-    "text": "Valkurm Dunes",
-    "valign": "bottom",
-    "wrap": 320
-   },
-   "link": {
-    "zone": 103
-   },
-   "note": "exits.json: the exit label compose generates (rid:z6w0>z2v5)",
-   "style": "label.exit.field",
-   "type": "exit"
-  },
-  {
-   "anchor": {
-    "map": [
-     1074,
-     1130
-    ]
-   },
-   "id": "guild.weavers",
-   "label": {
-    "align": "right",
-    "offset": [
-     -362,
-     -234
-    ],
-    "text": "Weavers' Guild Salesroom",
-    "valign": "middle",
-    "wrap": 300
-   },
-   "leader": {
-    "attach": "right",
-    "points": [
-     [
-      -234,
-      -234
-     ]
-    ],
-    "shape": "elbow",
-    "start": "dot"
-   },
-   "note": "gamemap: printed at (556, 909), on two lines there too",
-   "room": 481,
-   "type": "building"
-  },
-  {
-   "anchor": {
-    "map": [
-     976,
-     1144
-    ]
-   },
-   "id": "guild.fishermen",
-   "label": {
-    "align": "right",
-    "offset": [
-     -246,
-     -120
-    ],
-    "text": "Fishermen's Guild Salesroom",
-    "valign": "middle",
-    "wrap": 330
-   },
-   "leader": {
-    "attach": "right",
-    "points": [
-     [
-      -56,
-      -120
-     ]
-    ],
-    "shape": "elbow",
-    "start": "dot"
-   },
-   "note": "gamemap: printed at (591, 1037), on two lines there too",
-   "room": 480,
-   "type": "building"
-  },
-  {
-   "anchor": {
-    "map": [
-     838,
-     1175
-    ]
-   },
-   "id": "house.mayor",
-   "label": {
-    "align": "right",
-    "offset": [
-     -222,
-     0
-    ],
-    "text": "Mayor's Residence",
-    "valign": "middle",
-    "wrap": 200
-   },
-   "leader": {
-    "attach": "right",
-    "points": [
-     [
-      -100,
-      0
-     ]
-    ],
-    "shape": "elbow",
-    "start": "dot"
-   },
-   "note": "gamemap: printed at (512, 1213), on two lines there too; moved up to clear the grid line at y 1216",
-   "room": 484,
-   "type": "building"
-  },
-  {
-   "anchor": {
-    "map": [
-     1210,
-     1114
-    ]
-   },
-   "id": "inn.shepherds-muster",
-   "label": {
-    "align": "left",
-    "offset": [
-     174,
-     -120
-    ],
-    "text": "Shepherd's Muster",
-    "valign": "middle"
-   },
-   "leader": {
-    "attach": "left",
-    "points": [
-     [
-      120,
-      -120
-     ]
-    ],
-    "shape": "elbow",
-    "start": "dot"
-   },
-   "note": "gamemap: printed at (1578, 961); moved down off the grid line at y 960",
-   "room": 482,
-   "type": "building"
-  },
-  {
-   "anchor": {
-    "map": [
-     1110,
-     1254
-    ]
-   },
-   "id": "shop.sea-travel-agency",
-   "label": {
-    "align": "left",
-    "offset": [
-     234,
-     38
-    ],
-    "text": "Sea Travel Agency",
-    "valign": "middle"
-   },
-   "leader": {
-    "attach": "left",
-    "points": [
-     [
-      38,
-      38
-     ]
-    ],
-    "shape": "elbow",
-    "start": "dot"
-   },
-   "note": "gamemap: printed at (1534, 1292)",
-   "type": "building"
-  },
-  {
-   "anchor": {
-    "map": [
-     1081,
-     886
-    ]
-   },
-   "id": "gate.main",
-   "label": {
-    "align": "left",
-    "offset": [
-     99,
-     -28
-    ],
-    "text": "Main Gate",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1286, 858), in italics and as large as the other names, so a place and not a door",
-   "type": "place"
-  }
- ],
- "units": "px"
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          1078.04,
+          818.32
+        ]
+      },
+      "arrow": {
+        "angle": 270.0,
+        "gap": 92,
+        "length": 84
+      },
+      "id": "exit.zone_line:z6w0",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          -192
+        ],
+        "text": "Valkurm Dunes",
+        "valign": "bottom",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 103
+      },
+      "note": "exits.json: the exit label compose generates (rid:z6w0>z2v5)",
+      "style": "label.exit.field",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1074,
+          1130
+        ]
+      },
+      "id": "guild.weavers",
+      "label": {
+        "align": "right",
+        "offset": [
+          -362,
+          -234
+        ],
+        "text": "Weavers' Guild Salesroom",
+        "valign": "middle",
+        "wrap": 300
+      },
+      "leader": {
+        "attach": "right",
+        "points": [
+          [
+            -234,
+            -234
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (556, 909), on two lines there too",
+      "room": 481,
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          976,
+          1144
+        ]
+      },
+      "id": "guild.fishermen",
+      "label": {
+        "align": "right",
+        "offset": [
+          -246,
+          -120
+        ],
+        "text": "Fishermen's Guild Salesroom",
+        "valign": "middle",
+        "wrap": 330
+      },
+      "leader": {
+        "attach": "right",
+        "points": [
+          [
+            -56,
+            -120
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (591, 1037), on two lines there too",
+      "room": 480,
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          838,
+          1175
+        ]
+      },
+      "id": "house.mayor",
+      "label": {
+        "align": "right",
+        "offset": [
+          -222,
+          0
+        ],
+        "text": "Mayor's Residence",
+        "valign": "middle",
+        "wrap": 200
+      },
+      "leader": {
+        "attach": "right",
+        "points": [
+          [
+            -100,
+            0
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (512, 1213), on two lines there too; moved up to clear the grid line at y 1216",
+      "room": 484,
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          1210,
+          1114
+        ]
+      },
+      "id": "inn.shepherds-muster",
+      "label": {
+        "align": "left",
+        "offset": [
+          174,
+          -120
+        ],
+        "text": "Shepherd's Muster",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "left",
+        "points": [
+          [
+            120,
+            -120
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (1578, 961); moved down off the grid line at y 960",
+      "room": 482,
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          1110,
+          1254
+        ]
+      },
+      "id": "shop.sea-travel-agency",
+      "label": {
+        "align": "left",
+        "offset": [
+          234,
+          38
+        ],
+        "text": "Sea Travel Agency",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "left",
+        "points": [
+          [
+            38,
+            38
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (1534, 1292)",
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          1081,
+          886
+        ]
+      },
+      "id": "gate.main",
+      "label": {
+        "align": "left",
+        "offset": [
+          99,
+          -28
+        ],
+        "text": "Main Gate",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1286, 858), in italics and as large as the other names, so a place and not a door",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          1062,
+          928
+        ]
+      },
+      "id": "teleport-name.walk-of-echoes",
+      "label": {
+        "align": "right",
+        "offset": [
+          -57,
+          0
+        ],
+        "text": "Walk of Echoes",
+        "valign": "middle",
+        "wrap": 91
+      },
+      "leader": {
+        "attach": "right",
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "brief: table of exits, Walk of Echoes (298) at (1056, 928); outside the court, where its two lines do not fit clear of the walls and the grid line at y 960",
+      "type": "door"
+    }
+  ],
+  "units": "px"
 }

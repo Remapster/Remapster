@@ -144,6 +144,123 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1697",
+   "new_remarks": [
+    "decorator:ships",
+    "decorator:house-porches"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "81634efc531b2bfc27f1b26c3493af0f2ebd2501",
+      "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+      "labels.json": "7c82a6451c979c876dc7f8de7021256927d5b381",
+      "map.svg": "ddcb609cd40d2cf77ebbe762a574a7957c2e957f"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "H-7/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "the teleport to Walk of Echoes has no name"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "G-9/b4",
+       "severity": "low",
+       "category": "missing",
+       "title": "no red arrow at the ledge below the Mayor's Residence"
+      }
+     ],
+     "remarks": {
+      "decorator:gold-buildings": "be233dc9764e",
+      "decorator:house-porches": "b2311e03e4e6",
+      "decorator:ships": "462c39cf6c07"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d657ab47bed9defcbc3f4287bdde33bdc8e61771",
+      "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+      "labels.json": "9278170d329a16d30550154cbb06bc9cacd27ce5",
+      "map.svg": "f7130715ca5776c2687ce95633e008a3ecebe347"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:gold-buildings": "be233dc9764e",
+      "decorator:house-porches": "b2311e03e4e6",
+      "decorator:ships": "462c39cf6c07"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "decorator:gold-buildings",
+     "decorator:ships",
+     "decorator:house-porches"
+    ],
+    "remarks": {
+     "decorator:gold-buildings": "be233dc9764e",
+     "decorator:ships": "462c39cf6c07",
+     "decorator:house-porches": "b2311e03e4e6"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+      "frame.json": "15f915cce2b3b2ea067332ef01cfbc29012f90a2",
+      "walkable.geojson": "602767be1044ffe86b71151aa5c91cd12d6ade76"
+     },
+     "cartographer": {
+      "edges.geojson": "9d355500c8ef84aec75a90de3804d824f8beff3a",
+      "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+      "frame.json": "15f915cce2b3b2ea067332ef01cfbc29012f90a2",
+      "trim.json": "69ce403ef36c570a0ffad56978a6c165059968b0",
+      "walkable.geojson": "602767be1044ffe86b71151aa5c91cd12d6ade76"
+     },
+     "decorator": {
+      "decorator.feedback.json": "c1a263eb39f55c088e586f3e8e4aff150c10e174",
+      "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+      "edges.geojson": "9d355500c8ef84aec75a90de3804d824f8beff3a",
+      "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+      "frame.json": "15f915cce2b3b2ea067332ef01cfbc29012f90a2",
+      "trim.json": "69ce403ef36c570a0ffad56978a6c165059968b0",
+      "walkable.geojson": "602767be1044ffe86b71151aa5c91cd12d6ade76"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -176,6 +293,26 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1697; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }
