@@ -41,6 +41,13 @@ class ColourNames(unittest.TestCase):
                 name = colours.mixed(text, ('ground', 'floor', 'road', 'paper'), (('ground_edge',), ('light', 'shadow')))
                 self.assertLess(np.abs(value(colours, name) - P.rgb(text) * 255).max(), N.FAR, (theme, text, name))
 
+    def test_a_colour_of_the_style_that_is_a_mix_has_its_value(self):
+        colours = N.Colours(TOKENS, 'default')
+        for name, mix in N.MIXES.items():
+            self.assertLessEqual(np.abs(value(colours, mix) - P.rgb(TOKENS['palette'][name]['value']) * 255).max(), 0.5, name)
+        root, left = named('<path class="rm-f-mesh"/>', css='.rm-f-mesh{fill:#dfc796}')
+        self.assertEqual((root[1].get('class'), left), ('rm-f-mesh fill-road-rock-50', set()))
+
     def test_what_is_far_from_every_mix_has_no_name(self):
         self.assertIsNone(N.Colours(TOKENS, 'default').mixed('#2040ff', ('ground',), (('ground_edge',), ('light', 'shadow'))))
 

@@ -386,7 +386,7 @@ def _piece_from_px(piece, doc, wrong):
 
 # No role draws with them (style guide): compose's two, the stencils', and two that only older decor has.
 SHADES = ('floor_edge', 'pit', 'mountain_wash', 'edge_glow', 'water_city',
-          'wave_red', 'wave_green', 'wave_blue', 'wave_purple')
+          'wave_red', 'wave_green', 'wave_blue', 'wave_purple', 'mesh', 'mesh_ground')
 
 
 def role_css(css, had=''):

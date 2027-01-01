@@ -9,6 +9,23 @@
    "kind": "draw",
    "text": "If a wood stands round the open ground of this map and stops people there, draw it all round the rim, although the game has no map that shows it. If the data shows no such wood, there is nothing to do.",
    "why": "Akaden, 2026-12-31, on Reisenjima Henge: in a zone without a game map, a wood that stands round an arena is drawn, on all of its maps. This goes before T-06 here."
+  },
+  {
+   "id": "mesh-marks-at-edges",
+   "by": "Remy",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "Put 27 marks of net, the stencils mesh-edge-1 to mesh-edge-4, along the outer edge of the islands, in their own size. Each stands outside the floor with its foot on the edge and points away from the floor, turned clockwise about its foot, so that it fits the shore. An entry gives the cell, the middle of the foot in px, the number of the stencil and the degrees it is turned; an m means mirrored. area-east: K-8 (1352, 990) 2, 242 m; L-9 (1479, 1145) 4, 224; K-10 (1420, 1267) 2, 346 m; K-11 (1466, 1443) 2, 60; M-10 (1647, 1311) 1, 76 m; M-8 (1652, 1066) 1, 89 m; L-8 (1586, 974) 1, 13. area-south: H-9 (963, 1160) 2, 332; F-9 (776, 1182) 2, 11; E-9 (680, 1182) 2, 243; F-10 (807, 1243) 4, 228; F-11 (779, 1361) 1, 270 m; H-10 (996, 1338) 4, 221 m; H-11 (1071, 1408) 1, 76 m. area-north: J-4 (1263, 575) 2, 312; I-5 (1121, 595) 2, 349 m; H-6 (980, 726) 1, 280; G-7 (883, 895) 2, 138 m; H-6 (1068, 788) 1, 180 m; I-6 (1181, 778) 2, 52 m; I-5 (1146, 665) 4, 136. area-west: E-5 (614, 684) 1, 6 m; D-6 (494, 762) 2, 301 m; C-7 (395, 877) 1, 269; D-8 (449, 975) 2, 203 m; D-8 (516, 976) 2, 41; E-7 (590, 885) 1, 180 m. If the edge line has moved a little, move the foot with it and turn the mark to the new shore. No mark lies on floor or touches a name or another mark. Put none anywhere else.",
+   "why": "Akaden asked for it on 2026-12-31: Apollyon gets marks along the edges of its islands, as Promyvion has its grid signs, but in the look they have on the hand-drawn maps of Apollyon. Remy chose the places. The marks are decoration and stand for nothing in the data. This goes before T-06 here.",
+   "applies_to": {
+    "box": [
+     81.25,
+     126.25,
+     430.5,
+     378.25
+    ]
+   },
+   "units": "map"
   }
  ]
 }

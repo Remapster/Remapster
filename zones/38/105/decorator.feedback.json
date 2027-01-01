@@ -9,6 +9,23 @@
    "kind": "draw",
    "text": "If a wood stands round the open ground of this map and stops people there, draw it all round the rim, although the game has no map that shows it. If the data shows no such wood, there is nothing to do.",
    "why": "Akaden, 2026-12-31, on Reisenjima Henge: in a zone without a game map, a wood that stands round an arena is drawn, on all of its maps. This goes before T-06 here."
+  },
+  {
+   "id": "mesh-marks-at-edges",
+   "by": "Remy",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "Put 26 marks of net, the stencils mesh-edge-1 to mesh-edge-4, along the outer edge of the islands, in their own size. Each stands outside the floor with its foot on the edge and points away from the floor, turned clockwise about its foot, so that it fits the shore. An entry gives the cell, the middle of the foot in px, the number of the stencil and the degrees it is turned; an m means mirrored. field-west: C-9 (384, 1108) 1, 283 m; D-10 (478, 1298) 2, 257 m; D-11 (569, 1381) 2, 238; E-11 (613, 1458) 2, 148; E-10 (665, 1308) 1, 77 m; D-8 (548, 1051) 4, 132 m; E-8 (678, 987) 2, 122 m. field-south: H-10 (1026, 1265) 2, 338; G-11 (958, 1403) 1, 286 m; H-10 (1030, 1337) 4, 136 m; I-11 (1144, 1379) 2, 236; J-11 (1249, 1363) 1, 90; J-10 (1223, 1241) 4, 135 m; I-9 (1194, 1172) 2, 15. field-north: F-5 (746, 614) 1, 236; G-5 (884, 667) 4, 226 m; G-6 (851, 772) 2, 299; G-6 (949, 788) 1, 181; I-7 (1136, 890) 2, 213; H-5 (1049, 635) 2, 102; G-5 (862, 588) 1, 1. field-east: J-6 (1321, 710) 1, 236; K-7 (1443, 884) 1, 179 m; L-8 (1516, 974) 2, 313; M-7 (1627, 834) 2, 85 m; K-5 (1412, 684) 1, 354. If the edge line has moved a little, move the foot with it and turn the mark to the new shore. No mark lies on floor or touches a name or another mark. Put none anywhere else.",
+   "why": "Akaden asked for it on 2026-12-31: Apollyon gets marks along the edges of its islands, as Promyvion has its grid signs, but in the look they have on the hand-drawn maps of Apollyon. Remy chose the places. The marks are decoration and stand for nothing in the data. This goes before T-06 here.",
+   "applies_to": {
+    "box": [
+     78.5,
+     129.5,
+     424.25,
+     382.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }
