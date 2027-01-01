@@ -1,10 +1,16 @@
-# Decorator's report, 271/7 Cirdas Caverns [U], r1
+# Decorator's report, 271/7 Cirdas Caverns [U], r0 of the ticket run
 
-**F001, fixed.** The cliff ledge-1 now has a red one-way arrow at (1056, 1088), pointing west, from the upper floor down to the lower one. It has the full size, because its head is narrower than the way (L-06).
+**ticket-2026-12-31, carried out on this map.** The red one-way arrow at (1056, 1088) is now the red two-way arrow, one head on each level (E-09, T-03). Its id is `climb.ledge-1`, before `drop.ledge-1`. It has the full size and keeps at least 2 px free of the walls.
 
-**Otherwise nothing is drawn.** The game map shows only the walls of the cave, and its title. It has no names, water or landmarks, and the brief lists no exits. `labels.json` stays empty.
+- Seen here, in 3D: one ivy strand is fixed on the top edge of ledge-1 and hangs down the face to near its foot. The surveyor's note says its mesh is named climbivy. E-09 gives a rock face with a vine as its example of a climb.
+- Not seen: Cirdas Caverns 270/1. It is not in my folder and `mg view` refuses it. That its five climbs have two-way arrows is taken from the remark, and I could not compare the strands.
+- Not done: 271/12. It is not in my folder. By F001 it has the same drop twice, `drop.west-pocket` and `drop.south`; they need the same change in that map's own run.
 
-**Looked at and left out**
+This replaces the one-way arrow that finding F001 asked for.
+
+**Nothing else changed.** The game map shows only the walls of the cave, and its title. It has no names, water or landmarks, and the brief lists no exits. `labels.json` stays empty.
+
+**Looked at in the earlier run and left out**
 
 - The way down to the passage to 271/2 (-20 to -30 yalms): bare earth without treads, a ramp, so no stair lines (F-08).
 - Roots, mushrooms and plants in the cave: no stencils in a dungeon (L-09), and the game map shows none.
@@ -12,5 +18,4 @@
 
 **Unsure**
 
-- Whether people can climb the ivy on the cliff back up. The data does not say. The arrow rests on the finding and on the same drops on map 12.
-- Whether the arrows on map 12 have the same size: that map is not in this folder.
+- Whether players climb the ivy both ways. No data here proves it; the arrow rests on the strand, its mesh name, E-09 and the remark.

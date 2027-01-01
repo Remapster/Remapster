@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "08548b1a90cab45c26a58b617188acc57b00c0c0",
+    "drawing.svg": "f080bd56ead2eb1f43a7303e810e13bd2f1b02f0",
+    "edges.geojson": "d5f147dfbf1bcc5ccbd5bd1c769de03c6606ed05",
+    "features.geojson": "ef5dcf84ef6f68ee5871b96e991e1336b8c594b8",
+    "frame.json": "bb16b061af1856f65414edd59740ab38843a4174",
+    "trim.json": "9d71c979c13c29cda6ececedbdb497758d5f5487",
+    "walkable.geojson": "ed788e6b0bc65eef6836cfb459be5f4ade626a0c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "little-to-add",
-   "text": "decor.svg has only the red arrow at the cliff, and labels.json is empty, on purpose. The game map draws only the cave walls here: no name but the title, no water, no landmark. The brief lists no exit and no water. The roots, mushrooms and plants in the cave get no stencil (L-09).",
    "applies_to": {
     "box": [
      820,
@@ -52,16 +69,16 @@
      1264
     ]
    },
+   "id": "little-to-add",
+   "text": "decor.svg has only the red two-way arrow at the cliff, and labels.json is empty, on purpose. The game map draws only the cave walls here: no name but the title, no water, no landmark. The brief lists no exit and no water. The roots, mushrooms and plants in the cave get no stencil (L-09).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "ramp-not-stairs",
-   "text": "The floor falls from -20 to -30 yalms towards the passage to 271/2. The texture and the 3D view show bare earth with no treads, so it is a ramp and stays plain floor (F-08).",
    "applies_to": {
     "box": [
      852,
@@ -70,6 +87,8 @@
      972
     ]
    },
+   "id": "ramp-not-stairs",
+   "text": "The floor falls from -20 to -30 yalms towards the passage to 271/2. The texture and the 3D view show bare earth with no treads, so it is a ramp and stays plain floor (F-08).",
    "for": [
     "reviewer"
    ],
@@ -78,22 +97,22 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cliff-arrow",
-   "text": "The red arrow at ledge-1 follows finding F001, for the same sign as on map 12. The data does not say whether people can climb the ivy at (1056, 1088) back up. If an editor knows that they can, the arrow is wrong here, and at the same drops on map 12 too. The arrow has the full size (L-06). Its size on map 12 is not in this folder: please compare the two.",
+   "id": "cliff-climb",
    "applies_to": {
     "box": [
      990,
      1064,
-     1100,
+     1122,
      1112
     ]
    },
+   "text": "The one-way arrow drop.ledge-1 is now the two-way arrow climb.ledge-1, for ticket-2026-12-31 (E-09, T-03). It replaces what F001 asked for. Seen in 3D here: one ivy strand, fixed on the top edge of ledge-1 and hanging to near the foot; the surveyor names its mesh climbivy. Not seen: 270/1 is not in this folder and mg view refuses it, so that its climbs have the same strand and two-way arrows is taken from the remark. No data here proves that players climb it both ways. Please compare with 270/1 if you can. 271/12 is not in this folder either: F001 says its drop.west-pocket and drop.south have the same rope and one-way arrows, so they need the same change in that map's own run.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -128,6 +147,24 @@
    },
    "outputs": {
     "decor.svg": "c39722eb4794818c159ef2fc73aa0cd2aff158b3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "08548b1a90cab45c26a58b617188acc57b00c0c0",
+    "drawing.svg": "f080bd56ead2eb1f43a7303e810e13bd2f1b02f0",
+    "edges.geojson": "d5f147dfbf1bcc5ccbd5bd1c769de03c6606ed05",
+    "features.geojson": "ef5dcf84ef6f68ee5871b96e991e1336b8c594b8",
+    "frame.json": "bb16b061af1856f65414edd59740ab38843a4174",
+    "trim.json": "9d71c979c13c29cda6ececedbdb497758d5f5487",
+    "walkable.geojson": "ed788e6b0bc65eef6836cfb459be5f4ade626a0c"
+   },
+   "outputs": {
+    "decor.svg": "3fc2856efef89bf6f45d132eb1e1e9e377286fa4",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
