@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 124" width="400" height="124">
+<title>A locked gate: the sack on the side that needs the item, none on the side it opens from freely</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-ink{fill:#432206}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-gate_locked{fill:#d8971a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style>
+<defs class="stencils">
+<symbol id="rm-sack.light" viewBox="0 0 48 48" style="overflow:visible"><g class="rm-glow rm-c-one_way_light" fill="none" stroke-linecap="round" stroke-linejoin="round" style="mix-blend-mode:screen"><path stroke-width="8" stroke-opacity="0.0624" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/><path stroke-width="7.04" stroke-opacity="0.159" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/><path stroke-width="6.08" stroke-opacity="0.225" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/><path stroke-width="5.12" stroke-opacity="0.243" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/><path stroke-width="4.16" stroke-opacity="0.135" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/></g></symbol>
+<symbol id="rm-sack" viewBox="0 0 48 48" style="overflow:visible"><path class="rm-f-one_way_light" d="M20 14.4 H28 V19.4 H20 Z"/><path class="rm-f-one_way" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z"/><path class="rm-f-one_way" d="M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/></symbol>
+</defs>
+<rect class="back" width="100%" height="100%"/>
+<svg width="400" height="98"><rect class="rm-f-paper" width="400" height="98"/>
+<path class="rm-f-floor_field" d="M-4 14L40 16L90 36H240L300 12L404 8V90L300 88L240 62H90L40 84L-4 86Z"/>
+<use href="#rm-sack.light" x="195" y="31" width="36" height="36"/>
+<path class="rm-s-wall" d="M-4 14L40 16L90 36H240L300 12L404 8M-4 86L40 84L90 62H240L300 88L404 90"/>
+<path class="rm-f-gate_locked" d="M182 37.5H188V60.5H182Z"/>
+<path class="rm-f-ink" d="M180.5 36H182V62H180.5ZM188 36H189.5V62H188Z"/>
+<use href="#rm-sack" x="195" y="31" width="36" height="36"/>
+</svg>
+<text class="cap" x="0" y="116">Opens freely</text>
+<text class="cap" x="188" y="116">Needs an item</text>
+</svg>

@@ -1,22 +1,15 @@
-# Decorator, map 194/3, round r2
+# Decorator, map 194/3, round r0 (regeneration ticket)
 
-## Findings
+## Remarks
 
-- F002, fixed: Marguerite Tower is a place label under the south chamber.
-- F003, fixed: the circles on the six platforms are gone; their steps stay.
+- false-wall-label, done: "False Wall" stands on the free paper south-east of the false wall, in the small door type. Its slanted leader ends at the ring's wall line, just south of the stairs. The label covers no wall, floor or stairs.
 
-## Drawn
+## Unchanged
 
-- Entrance stairs: five flights with their landings, from the height map. Fewer treads than there are steps (F-08).
-- Platforms of the magic devices: two treads each for the flight up the front.
-- Round room: the stone dome, as two circles. The game map does not show it.
+- The stairs, the platforms' steps, the dome, East Sarutabaruta and Marguerite Tower are as they were.
 - No water: none shows on this map.
-
-## Labels
-
-- East Sarutabaruta stands where the game map prints it, its arrow pointing north from the end of the stairs.
-- Marguerite Tower: the game map prints it under the title; here it stands by the drawing.
 
 ## Unsure
 
-- The way to the room at I-8 and the round room is hidden under the stairs, through a false wall. R-07 allows a label only where the game map or a remark names the door, so I set none. An editor may want one.
+- The false wall lies under the entrance stairs, so the leader ends 13 px south of it, as the remark asks. `svgq.py leaders` reports this end, as it lies on a wall line.
+- The ways to the north and south chambers go through false walls too (_5e1, _5e2). The remark names only the one at I-8, so these two have no label. Their openings show on the map.

@@ -141,6 +141,54 @@
     "cartographer:passage-at-gate-k5": "followed"
    },
    "summary": "The passage at the gate in K-5 is as the remark asks: the chamber and the blind tunnel are gone, and a short open way goes on west and fades out. All ways and both doors are open, walls join, and every pool lies where the texture has it. Two low points are left: the two lava lakes are filled as pits, which W-12 no longer wants, and the ragged tone step in the north tunnel."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T03:34Z",
+   "reviewed": {
+    "decor.svg": "914503a9bb1030b7eba2c3f0fd311d76665e11e1",
+    "drawing.svg": "93cd64fa9d26fd3c41f97036d491ce4c9713991d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "61e71a697086ce49a4a9ed6662d32c7aa4fb70c3"
+   },
+   "coverage": {
+    "K-4": "gate at 1376,576 open between its frames, the short way west fades out and stays open; clean",
+    "J-5": "only the faint end of the short way reaches it, no chamber or blind tunnel; clean",
+    "K-5": "tunnel walls whole from the gate to the south, no closed end at 1344,692 any more; the tone step of F002 is in c2",
+    "J-6": "north hall with its three pools closed and brown, ways west, south and north-east open, walls join; clean",
+    "K-6": "only the south wall of the tunnel into the hall, whole and joined; clean",
+    "H-6": "only the corner of the west way in d4, wall whole; clean",
+    "I-6": "round chamber with its brown pool wall-29, room to walk round it, both ways open; clean",
+    "H-7": "west way runs south along wall-5, whole; clean",
+    "I-7": "cross way open between the west and the middle way, all corners rounded and joined; clean",
+    "F-7": "north wall of the west way in the last row, whole; clean",
+    "G-7": "north wall of the way to the centre hall, whole and joined to wall-5; clean",
+    "F-8": "tunnel turns south and south-west, open and of even width; clean",
+    "G-8": "south wall of the same way, one small notch in c1, natural; clean",
+    "J-7": "round chamber with pool wall-27, way north and way west open round it; clean",
+    "I-8": "round chamber with pool wall-26, ways north and west open round it; clean",
+    "J-8": "only the corner of the wall in a1, whole; clean",
+    "E-8": "tunnel comes down to the west hall in d3 and d4, open; clean",
+    "E-9": "west hall with pools wall-20 and wall-21, room to walk round both, open north and south; clean",
+    "F-9": "only the east wall of the west hall touches it in a2, whole; clean",
+    "H-8": "centre hall with pools wall-14 to wall-16 and wall-18, every way out open, the east way open between wall-18 and wall-19; clean",
+    "H-9": "south end of the centre hall closed, wall-17 and wall-19 at their places, the way down to the twin pools open; clean",
+    "I-9": "round chamber with pool wall-28, ways north and west open round it; clean",
+    "E-10": "way south from the west hall open, west side of the round chamber with pool wall-25; clean",
+    "F-10": "tunnel east to the lava hall open; the north of the west lake, wall-8, now has the ochre of the land, closed line, its rock kept, as lava-lakes asks",
+    "G-9": "no floor here, bare land as in the data; clean",
+    "G-10": "tunnel open from the twin pools to the path, no wall across; the north of the east lake, wall-9, has the ochre of the land, closed line and its rock kept, as lava-lakes asks",
+    "H-10": "twin pools wall-31 and wall-32 still brown up to the cave wall, the rock bridge between them open; clean",
+    "F-11": "west lake, wall-8, without brown: the ochre of the land, closed line, its three rocks and the leaning one kept, the path beside it open; as lava-lakes asks",
+    "G-11": "east lake, wall-9, without brown, closed line and rocks kept, the path open at its narrowest by the leaning rock; as lava-lakes asks",
+    "F-12": "round south chamber, closed where the ground ends, no exit there in the data; the low shelf at 794-804, 1582 is a bank at the wall's foot and needs no line; clean",
+    "G-12": "door at 832,1504 open between its frames, tunnel sides whole; clean"
+   },
+   "remarks": {
+    "cartographer:lava-lakes": "followed"
+   },
+   "summary": "The two lava lakes are no longer brown: they show the ochre of the land inside their closed lines, with their rocks and the path between them, as the remark lava-lakes asks. The passage at the gate in K-5 is still as its remark asks, all ways and both doors are open, and the small pools are brown pits at their places. Only a slight edge in the tone of the north tunnel is left, low, for compose."
   }
  ],
  "findings": [
@@ -249,6 +297,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "softer in the middle of the tunnel now, but the tone still breaks off in a hard edge at the west wall, 1401-1403, 633, and the light scrap at the east wall, 1420-1423, 630-637, is still there"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the tone now changes evenly in the middle of the tunnel and the light scrap at the east wall is gone, but along both walls a strip 1 to 2 px wide still breaks off in a hard edge, at 1401-1402, 631 and at 1416-1418, 627"
     }
    ]
   },
@@ -458,7 +513,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The two lava lakes are filled as pits",
@@ -470,6 +525,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-pit is off wall-8 and wall-9, as the remark lava-lakes now asks. Both lakes show the ochre of the land, with no fill and no floor. Their lines, the rocks in them and the path between them are as they were. The small pools stay pits, as the remark says. The hall of 62/2 is that map's own change and I cannot see it from here.",
+     "changed": [
+      "wall-8",
+      "wall-9"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-8 and wall-9 have no data-pit any more and both lakes show the ochre of the land, with no fill and no floor; their lines are closed, the rocks and the path between them are there, and the small pools stayed brown, as the remark lava-lakes asks"
     }
    ]
   }
