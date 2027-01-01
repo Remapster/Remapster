@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "0df6a16dad5a4175c58c42befebdd704137a62ef",
+    "edges.geojson": "af19ca5016d4b6c5536cce08fee156801a9c7996",
+    "features.geojson": "c6d19367bed9183e23198830171dcf3b9fd99c6a",
+    "frame.json": "df7768641a29d23db50d9790ebd8f943dc387776",
+    "trim.json": "c19ad1c0105148ccf97eaff6522c9787f5a7d503",
+    "walkable.geojson": "29b073f3e60fb9ce0d66298ebfc517de299c3e92"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "shafts",
-   "text": "The two hexagons are the warp shafts, drawn as pits (data-pit). The ramp and the ring in the middle are floor on floor-L1. The six sloping pieces round each shaft are its lower wall, so they are inside the pit. The floor data has a flat square at the bottom of each shaft (140 and 156 yalms). Nothing is drawn there in the game and no way on from it was found. Editor: please confirm that nobody walks at the bottom.",
    "applies_to": {
     "box": [
      855,
@@ -33,6 +49,8 @@
      1363
     ]
    },
+   "id": "shafts",
+   "text": "The two hexagons are the warp shafts, drawn as pits (data-pit). The ramp and the ring in the middle are floor on floor-L1. The six sloping pieces round each shaft are its lower wall, so they are inside the pit. The floor data has a flat square at the bottom of each shaft (140 and 156 yalms). Nothing is drawn there in the game and no way on from it was found. Editor: please confirm that nobody walks at the bottom.",
    "for": [
     "decorator",
     "reviewer",
@@ -43,8 +61,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "shaft-east",
-   "text": "The same as 'shafts', for the east shaft. The brief calls its lower part out of reach.",
    "applies_to": {
     "box": [
      1053,
@@ -53,6 +69,8 @@
      1363
     ]
    },
+   "id": "shaft-east",
+   "text": "The same as 'shafts', for the east shaft. The brief calls its lower part out of reach.",
    "for": [
     "decorator",
     "reviewer",
@@ -63,8 +81,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "arrival",
-   "text": "The west ring is where people arrive from map 37/127; the data marks it as arrival only. It has no opening in the wall and no way past it. The east ring has an event spot in the data (e11o); where it leads is not in this folder.",
    "applies_to": {
     "box": [
      897,
@@ -73,6 +89,8 @@
      1309
     ]
    },
+   "id": "arrival",
+   "text": "The west ring is where people arrive from map 37/127; the data marks it as arrival only. It has no opening in the wall and no way past it. The east ring has an event spot in the data (e11o); where it leads is not in this folder.",
    "for": [
     "decorator"
    ],
@@ -81,8 +99,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "door-11o",
-   "text": "The opening at door _11o is 18 px, the true width of the arch, as at the other gates; the data's box (37 px) covers the frame too. svgq doors reports it as narrow. The door has closed leaves in the 3D view and is drawn open. The space behind it leads to the warp ring, so it is hall floor and no room.",
    "applies_to": {
     "box": [
      1270,
@@ -91,6 +107,8 @@
      1318
     ]
    },
+   "id": "door-11o",
+   "text": "The opening at door _11o is 18 px, the true width of the arch, as at the other gates; the data's box (37 px) covers the frame too. svgq doors reports it as narrow. The door has closed leaves in the 3D view and is drawn open. The space behind it leads to the warp ring, so it is hall floor and no room.",
    "for": [
     "reviewer",
     "editor"
@@ -100,8 +118,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "sealed-gates",
-   "text": "Gate pictures on the outer walls are sealed: on the west half at (640,646), (514,772), (560,738), (560,806), (606,696), (606,848), (674,1207) and (717,1250), and mirrored on the east half. The data has no door or exit at any of them, so the wall runs straight past and their shallow recesses are left out.",
    "applies_to": {
     "box": [
      510,
@@ -110,6 +126,8 @@
      1260
     ]
    },
+   "id": "sealed-gates",
+   "text": "Gates on the outer walls are sealed: on the west half at (640,646), (514,772), (563,735), (563,809), (603,695), (603,848), (677,1207) and (717,1247), and mirrored on the east half. The data has no door or exit at any of them, so the wall is closed. At the six side gates it steps back about 11 px to the gate, 33 px wide (F002, ticket-2026-12-31). The two end gates lie in the line of the wall already. None of these recesses is a way on.",
    "for": [
     "decorator",
     "reviewer"
@@ -119,8 +137,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "ramps",
-   "text": "Slopes without steps, plain floor: from 160 up to 166 yalms at x 660-734, y 746-798; from 166 down to 162 at x 870-909, y 746-798 and y 1002-1054; from 160 down to 158 at x 576-614, y 1230-1254 and x 672-696, y 1310-1348; all mirrored on the east half. Ledges beside them end in the open where the drop falls under about half a yalm: the loose ends that lint reports are meant.",
    "applies_to": {
     "box": [
      510,
@@ -129,6 +145,8 @@
      1350
     ]
    },
+   "id": "ramps",
+   "text": "Slopes without steps, plain floor: from 160 up to 166 yalms at x 660-734, y 746-798; from 166 down to 162 at x 870-909, y 746-798 and y 1002-1054; from 160 down to 158 at x 576-614, y 1230-1254 and x 672-696, y 1310-1348; all mirrored on the east half. Ledges beside them end in the open where the drop falls under about half a yalm: the loose ends that lint reports are meant.",
    "for": [
     "decorator",
     "reviewer"
@@ -138,8 +156,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "central-square",
-   "text": "The four lines round the middle of the central hall are a step of 0.8 to 1 yalm, too high to walk up. The four corners between them are the ways up and down.",
    "applies_to": {
     "box": [
      945,
@@ -148,6 +164,8 @@
      980
     ]
    },
+   "id": "central-square",
+   "text": "The four lines round the middle of the central hall are a step of 0.8 to 1 yalm, too high to walk up. The four corners between them are the ways up and down.",
    "for": [
     "reviewer"
    ],
@@ -156,8 +174,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "balconies",
-   "text": "The balconies at E-8 and K-8 lie at 166 yalms over the hall floor at 160. The dashed line is the foot of the wall under each. An unseen wall runs along the edge in both directions, so nobody drops down: no arrow. No unseen wall or ledge in stops.geojson can be crossed.",
    "applies_to": {
     "box": [
      586,
@@ -166,6 +182,8 @@
      1082
     ]
    },
+   "id": "balconies",
+   "text": "The balconies at E-8 and K-8 lie at 166 yalms over the hall floor at 160. The dashed line is the foot of the wall under each. An unseen wall runs along the edge in both directions, so nobody drops down: no arrow. No unseen wall or ledge in stops.geojson can be crossed.",
    "for": [
     "decorator",
     "reviewer"
@@ -175,17 +193,18 @@
    "at": "2026-12-31"
   },
   {
-   "id": "chambers",
-   "text": "The four small chambers at F-7, F-9, J-7 and J-9 stand at 166 yalms. They have windows over the hall beside them (160 yalms), not doors, so their walls are closed there; shallow window bays are left out.",
    "applies_to": {
     "box": [
-     684,
-     918,
-     750,
-     1138
+     670,
+     905,
+     763,
+     1151
     ]
    },
+   "id": "chambers",
+   "text": "The four small chambers at F-7, F-9, J-7 and J-9 stand at 166 yalms, and each has three bays, drawn to their back (F001, ticket-2026-12-31). The last 7 to 9 px of each bay are a sill 1 yalm high; it is a narrow shelf at the foot of a wall, so it has no line of its own (W-05). The bay towards the balcony hall (160 yalms) is an open window over its sill, not a door: the chamber and the hall share one wall line there, x 670 (east half x 1378), closed on purpose. The sill itself is at x 675-682. The other two bays of each chamber are blind niches. East half: mirrored about x 1024.",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -207,6 +226,22 @@
    },
    "outputs": {
     "drawing.svg": "1d94cade6c2b8693de9d5ff0795e5dc03d2260c4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "0df6a16dad5a4175c58c42befebdd704137a62ef",
+    "edges.geojson": "af19ca5016d4b6c5536cce08fee156801a9c7996",
+    "features.geojson": "c6d19367bed9183e23198830171dcf3b9fd99c6a",
+    "frame.json": "df7768641a29d23db50d9790ebd8f943dc387776",
+    "trim.json": "c19ad1c0105148ccf97eaff6522c9787f5a7d503",
+    "walkable.geojson": "29b073f3e60fb9ce0d66298ebfc517de299c3e92"
+   },
+   "outputs": {
+    "drawing.svg": "4a52072eb4fd01e4e4cc0986dad502dd53ae3dfc"
    }
   }
  ]
