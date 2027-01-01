@@ -1,0 +1,7 @@
+{"summary":"The map now names the way into Dynamis, small and pale with a leader, as dynamis-name asks, and the road passes below rock.13. Every exit and named place can be found and its way is open. One low finding: the dot of Abyssea - Attohwa stands right beside a cliff line.",
+"coverage":{"I-11":"west coast south of Mhaura closed, land inside stays paper; clean","J-11":"coast strip joins the coast at its foot, inner edge pale; clean","I-12":"south coast in one closed line; clean","J-12":"southern tip closed, as on the game map; clean"},
+"remarks":{"decorator:dynamis-name":"followed"},
+"new":[{"role":"decorator","cell":"F-7/b3","box":[742,908,762,930],"ids":["teleport.maw_abyssea_right:215"],"severity":"low","category":"design",
+"title":"The dot of Abyssea - Attohwa stands right beside the cliff line",
+"text":"The leader of Abyssea - Attohwa ends in a dot at (749, 919), 5 px from the middle of the cliff line wall-t5ffe2, so dot and line almost touch and the dot reads as a knot on the cliff. N-11 wants a dot well inside its shape, never right beside a line. The brief marks this place as set by hand, not exact, so a few px do not matter. Right: the dot at about (757, 925), where svgq.py leaders finds 14 px of free floor, still north of the road; the name stays where it is, so its offset from the new anchor becomes (-90, -131)."}],
+"changes":[{"id":"F012","status":"fixed","why":"road.main bends south from x 845 to 900 and its north edge runs at y 879; rock.13 ends at y 878 above it and the road reads unbroken, as in the texture"}]}

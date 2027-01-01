@@ -1,16 +1,14 @@
 # Buburimu Peninsula, map 118/0, r0
 
-Ticket:
-- The new cliff lines of the floorplan stay as they are. No peak, rock, road or label had to move for them.
-- New: a small red one-way arrow, drop.hill-road, on the cliff that now shuts the hill road in F-6. It points south, the way people can jump down.
-
 Feedback:
-- labels-bibiki-onzozo: was done in the last run and still holds. Both labels have the numbers as given, and every other label is where it was.
+- dynamis-name: done. "Dynamis - Buburimu" stands small and pale, type door, on two lines on the empty land east of the way to Mhaura (I-9 to J-9). A leader runs from it to a dot in the way.
+- labels-bibiki-onzozo: was done in an earlier run and still holds. No other label moved.
 
-Findings: none open. Kept: F001, F006 and F007.
+Findings:
+- F012, fixed: the road bends 3 px south below the small rock at (874, 875), as the trail does in the texture. The rock stays.
+- Kept: F001, F006 and F007.
 
 Unsure:
-- The drop in F-6 comes from the simulated walker and the height map; nobody tried it in the game.
-- The banks in J-7, J-8 and E-9 can be jumped down too. They have no arrow, because people walk round both their ends.
-- The small rock at (874, 875) touches the soft north edge of the road by about 2 px. The road does not break off, so both stay.
-- The arrowhead of Bibiki Bay lies on the shore line, as the remark asks. The leader of Outpost crosses two cliff lines, one more than N-11 allows; it is as on the game map, and the remark keeps that label in place.
+- The point given for the way into Dynamis, (1165, 1100), is set by hand and lies on the cliff line. The dot stands about 15 px west of it, in the middle of the way.
+- The name stands about 60 px below that point, near the arrow to Mhaura: closer by, the cliffs leave no room for it in its size.
+- The drop in F-6 (drop.hill-road) comes from the simulated walker and the height map; nobody tried it in the game.

@@ -63,6 +63,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c6f147583ef08034222786f1de36463dbad2c3f4",
+    "drawing.svg": "1efbb40df47c9244eb12923c5b18d417c81dc66d",
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "161ba949095143a85419cacf9e59780dded6a874",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "e3d5980c6647230753aa364adf495df2717fa571"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -139,7 +158,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "hill-road-drop",
    "applies_to": {
     "box": [
      728,
@@ -148,6 +166,7 @@
      806
     ]
    },
+   "id": "hill-road-drop",
    "text": "The cliff wall-10 now shuts the hill road in F-6 (bank-f6-whole), so it has a red one-way arrow (E-09), pointing south. stops.geojson has a drop there from about 40 to 33 yalm. Nobody tried this drop in the game: the simulated walker found it. People get back up by the way round the north of the mountain.",
    "for": [
     "reviewer",
@@ -158,7 +177,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "open-banks-no-arrow",
    "applies_to": {
     "box": [
      643,
@@ -167,6 +185,7 @@
      1142
     ]
    },
+   "id": "open-banks-no-arrow",
    "text": "No red arrows at the banks wall-6, ledge-t0541c, ledge-tf4a77 and ledge-t7b5a6, though stops.geojson has drops at three of them (not at ledge-tf4a77): people walk round both ends of each, so no way is one-way there. The headland in G-9 has none either, as nobody can stand on it (headland-closed-off).",
    "for": [
     "reviewer"
@@ -174,6 +193,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1144,
+     1090,
+     1306,
+     1216
+    ]
+   },
+   "id": "dynamis-label",
+   "text": "Dynamis - Buburimu (dynamis-name) stands on two lines on the empty land east of the way to Mhaura, as the cliffs leave no room for it closer by. Meant: the dot of its leader is at (1150, 1097), in the middle of the way, about 15 px west of the point given, which lies on the cliff line wall-te83aa. The leader crosses that one line.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -246,6 +283,24 @@
    "outputs": {
     "decor.svg": "b4a8a892ee475e7f234d3b1cfc5ad0e2923d6667",
     "labels.json": "83f034b0aaae62a1c584eaa41a24087f26b87d46"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c6f147583ef08034222786f1de36463dbad2c3f4",
+    "drawing.svg": "1efbb40df47c9244eb12923c5b18d417c81dc66d",
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "161ba949095143a85419cacf9e59780dded6a874",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "e3d5980c6647230753aa364adf495df2717fa571"
+   },
+   "outputs": {
+    "decor.svg": "285a96ecc74919fb0ff96068b3c6d3d329075889",
+    "labels.json": "1cbcf7fd0a95e092013d97434b3685cc537dbd45"
    }
   }
  ]
