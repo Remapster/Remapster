@@ -52,6 +52,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e4089bae1f6651336286a0a9543847a7fe19a85b",
+    "drawing.svg": "6eaac96db3900dab05db48c7a5a25d8abd9134e3",
+    "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
+    "features.geojson": "f697ebdabdf3d63118f9867820b2a00fe0601df3",
+    "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "540292a438c1b108b59674c2e853bdc288fad8f6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -162,6 +181,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1030,
+     1000,
+     1682,
+     1215
+    ]
+   },
+   "id": "dynamis-names",
+   "text": "The two Dynamis names are not on the game map; the remark dynamis-name asks for them. Dynamis - Bastok stands outside the Mog Court, as the court is too narrow for it, and its leader crosses the court's east wall once. The dot of Dynamis - Bastok [D] is 8 px east of the hourglass, to keep clear of the steps.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -198,6 +235,24 @@
    "outputs": {
     "decor.svg": "c0a7c24e645a771ae9a25a821cf04536860c7f59",
     "labels.json": "68e60e2ed9ca82c5a8f0da088397dfcbbbf4b695"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e4089bae1f6651336286a0a9543847a7fe19a85b",
+    "drawing.svg": "6eaac96db3900dab05db48c7a5a25d8abd9134e3",
+    "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
+    "features.geojson": "f697ebdabdf3d63118f9867820b2a00fe0601df3",
+    "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "540292a438c1b108b59674c2e853bdc288fad8f6"
+   },
+   "outputs": {
+    "decor.svg": "c0a7c24e645a771ae9a25a821cf04536860c7f59",
+    "labels.json": "9d15bf1d7784b12016f93cf38bb1ac06a8b6aade"
    }
   }
  ]
