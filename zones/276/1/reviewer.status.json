@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -256,7 +256,31 @@
    "new_remarks": [
     "decorator:teleport-names-follow"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "3646123b91cd513043cc534c31e17f1f7b80686f",
+      "drawing.svg": "db6defa344cc11eee82184062e93f89b1675667b",
+      "labels.json": "2581e5506e84b86ce873bbd3ac066a816fad84eb",
+      "map.svg": "88108dab16fbd501ddcdd887eb7deed624e4eb54"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:bridge-piece-i11": "eeee9e4df6e4",
+      "cartographer:east-hall-draw": "bc0091932b8c",
+      "cartographer:east-hall-unreached": "ab85e5c32add",
+      "cartographer:west-shaft-pit": "c43503f38c3d",
+      "decorator:teleport-names-follow": "1a2ffb67d89e",
+      "decorator:west-shaft-label": "a8f9252acd0a",
+      "reviewer:east-hall-unreached": "9eb70158e354",
+      "reviewer:west-shaft-pit": "26bfcc9983e0",
+      "surveyor:east-hall-in-data": "15f0a98d1116"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -265,7 +289,58 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "surveyor:east-hall-in-data",
+     "cartographer:east-hall-draw",
+     "cartographer:bridge-piece-i11",
+     "cartographer:west-shaft-pit",
+     "cartographer:east-hall-unreached",
+     "decorator:west-shaft-label",
+     "decorator:teleport-names-follow",
+     "reviewer:west-shaft-pit",
+     "reviewer:east-hall-unreached"
+    ],
+    "remarks": {
+     "surveyor:east-hall-in-data": "15f0a98d1116",
+     "cartographer:east-hall-draw": "bc0091932b8c",
+     "cartographer:bridge-piece-i11": "eeee9e4df6e4",
+     "cartographer:west-shaft-pit": "c43503f38c3d",
+     "cartographer:east-hall-unreached": "ab85e5c32add",
+     "decorator:west-shaft-label": "a8f9252acd0a",
+     "decorator:teleport-names-follow": "1a2ffb67d89e",
+     "reviewer:west-shaft-pit": "26bfcc9983e0",
+     "reviewer:east-hall-unreached": "9eb70158e354"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fc1ea0730ad10df559acfea313e705526a856974",
+      "frame.json": "c3bfc52d0388b63461386ff2bb7bd288126df78f",
+      "surveyor.feedback.json": "6ba26ab7b35d0f83821ee64e007f1c17e74f3b04",
+      "walkable.geojson": "4a5a9ed15e4f90bf98bd389f85af53a0af742b2b"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "d1493e58776a2cc7ad02e1cdf35b2ff6dcf2fdb7",
+      "edges.geojson": "85b85306171d77bd487b2811ade44f0e6f9cc0a9",
+      "features.geojson": "fc1ea0730ad10df559acfea313e705526a856974",
+      "frame.json": "c3bfc52d0388b63461386ff2bb7bd288126df78f",
+      "trim.json": "c46e04b35e7973f1f80ee9cb45787ec64a92b7b4",
+      "walkable.geojson": "4a5a9ed15e4f90bf98bd389f85af53a0af742b2b"
+     },
+     "decorator": {
+      "decorator.feedback.json": "d38baf4c70410394631a55218e9281b0442fef32",
+      "drawing.svg": "db6defa344cc11eee82184062e93f89b1675667b",
+      "edges.geojson": "85b85306171d77bd487b2811ade44f0e6f9cc0a9",
+      "features.geojson": "fc1ea0730ad10df559acfea313e705526a856974",
+      "frame.json": "c3bfc52d0388b63461386ff2bb7bd288126df78f",
+      "trim.json": "c46e04b35e7973f1f80ee9cb45787ec64a92b7b4",
+      "walkable.geojson": "4a5a9ed15e4f90bf98bd389f85af53a0af742b2b"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -318,6 +393,16 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 4 started: regeneration ticket #2031; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
