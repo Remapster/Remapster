@@ -1,4 +1,4 @@
-"""The jumps of a zone (SPEC 58, style guide E-13 and E-14): the data, the red lines and keys compose draws, and the addon's version."""
+"""The jumps of a zone (SPEC 58, style guide E-13 and E-14): the data, the red lines, keys and sacks compose draws, and the addon's version."""
 import json
 import math
 import os
@@ -17,8 +17,8 @@ from tools.mapgen.tests.test_rendered import Repository
 TOKENS = json.load(open(os.path.join(REPO, 'assets', 'style', 'tokens.json'), encoding='utf-8'))
 SVG = '{http://www.w3.org/2000/svg}'
 MAP_ID = int(os.path.basename(zone_dir(KEY, REPO)))
-OWN = {'id': 'own', 'ends': [{'map': MAP_ID, 'at': [400, 600]}, {'map': MAP_ID, 'at': [700, 640], 'key': True}]}
-AWAY = {'id': 'away', 'ends': [{'map': MAP_ID, 'at': [900, 600]}, {'map': MAP_ID + 1, 'at': [900, 760], 'key': True}]}
+OWN = {'id': 'own', 'ends': [{'map': MAP_ID, 'at': [400, 600]}, {'map': MAP_ID, 'at': [700, 640], 'needs': 'key item'}]}
+AWAY = {'id': 'away', 'ends': [{'map': MAP_ID, 'at': [900, 600]}, {'map': MAP_ID + 1, 'at': [900, 760], 'needs': 'item'}]}
 OTHER = {'id': 'other', 'ends': [{'map': MAP_ID + 1, 'at': [1, 2]}, {'map': MAP_ID + 1, 'at': [30, 40]}]}
 
 
@@ -43,20 +43,22 @@ class ReadTests(unittest.TestCase):
     def test_what_cannot_be_drawn_is_named_and_the_rest_is_drawn(self):
         end = {'map': 1, 'at': [10, 20]}
         good, bad = self.read(doc(OWN, 'x', {'id': 'one', 'ends': [end]}, {'id': 'same', 'ends': [end, end]}, {'ends': [end, {'map': 1, 'at': [10, 4000]}]},
-                                  {'ends': [end, {'map': '2', 'at': [1, 2]}]}, {'id': 'b', 'ends': [end, {'map': 1, 'at': [1, 2]}], 'bend': 'no'}, OWN))
-        self.assertEqual([j['id'] for j in good], ['jump.own', 'jump.own-8'])          # no id twice in map.svg
-        self.assertEqual([b.split(':')[0] for b in bad], ['jump 2', 'jump one', 'jump same', 'jump 5', 'jump 6', 'jump b'])
+                                  {'ends': [end, {'map': '2', 'at': [1, 2]}]}, {'id': 'b', 'ends': [end, {'map': 1, 'at': [1, 2]}], 'bend': 'no'},
+                                  {'id': 'n', 'ends': [end, {'map': 1, 'at': [1, 2], 'needs': 'a scale'}]}, OWN))
+        self.assertEqual([j['id'] for j in good], ['jump.own', 'jump.own-9'])          # no id twice in map.svg
+        self.assertEqual([b.split(':')[0] for b in bad], ['jump 2', 'jump one', 'jump same', 'jump 5', 'jump 6', 'jump b', 'jump n'])
 
-    def test_the_two_riverne_sites(self):
-        """35 jumps, 13 of them from map to map, and 7 keys, each at one end only."""
-        both = []
-        for zone in (29, 30):
-            good, bad = jumps.read(os.path.join(REPO, 'zones', str(zone)))
+    def test_the_zones_that_have_jumps(self):
+        """Riverne: 37 jumps, 14 of them from map to map, and 9 that need an item, each at one end only. Mount Zhayolm: one, with a key item."""
+        zones = {}
+        for zone in (29, 30, 61):
+            zones[zone], bad = jumps.read(os.path.join(REPO, 'zones', str(zone)))
             self.assertEqual(bad, [])
-            both += good
-        ends = [j['ends'] for j in both]
-        self.assertEqual((len(both), sum(a['map'] != b['map'] for a, b in ends)), (35, 13))
-        self.assertEqual(sorted(sum(e.get('key', False) for e in two) for two in ends), [0] * 28 + [1] * 7)
+        ends = [j['ends'] for j in zones[29] + zones[30]]
+        self.assertEqual((len(ends), sum(a['map'] != b['map'] for a, b in ends)), (37, 14))
+        needs = [[e['needs'] for e in two if 'needs' in e] for two in ends]
+        self.assertEqual(sorted(needs), [[]] * 28 + [['item']] * 9)
+        self.assertEqual([e.get('needs') for j in zones[61] for e in j['ends']], ['key item', None])
 
 
 class LineTests(unittest.TestCase):
@@ -97,7 +99,7 @@ class ComposeTests(unittest.TestCase):
     def root(self):
         return etree.fromstring(self.with_jumps.encode())
 
-    def test_the_lines_of_this_map_and_their_keys(self):
+    def test_the_lines_of_this_map_and_their_marks(self):
         root = self.root()
         group = by_id(root, jumps.GROUP)
         self.assertEqual(group.getparent().get('id'), 'decorations.gen')
@@ -105,11 +107,14 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual([e.get('id') for e in lines], ['jump.own', 'jump.away'])
         self.assertIn('mix-blend-mode:multiply', lines.get('style'))
         self.assertTrue(all(e.get('class') == 'rm-m-jump' for e in lines))
-        key, = group.iter(f'{SVG}use')                      # the key at the end on the other map stands there
-        size, middle = TOKENS['stencils']['key']['size_px'], TOKENS['stencils']['key']['anchor_px']
-        self.assertEqual([(float(key.get(a)) * 4 + m, float(key.get(s)) * 4) for a, s, m in zip('xy', ('width', 'height'), middle)],
-                         [(700, size[0]), (640, size[1])])
-        self.assertIsNotNone(by_id(root, 'rm-key'))
+        marks = []                                          # also at the end that lies on the other map
+        for use in group.iter(f'{SVG}use'):
+            name = use.get('href')[len('#rm-'):]
+            size, middle = (TOKENS['stencils'][name][k] for k in ('size_px', 'anchor_px'))
+            self.assertEqual([float(use.get(s)) * 4 for s in ('width', 'height')], size)
+            marks.append((use.get('id'), *(float(use.get(a)) * 4 + m for a, m in zip('xy', middle))))
+            self.assertIsNotNone(by_id(root, f'rm-{name}'))
+        self.assertEqual(marks, [('jump.own.key1', 700, 640), ('jump.away.sack1', 900, 760)])
         self.assertEqual((self.report['jumps'], self.report['jump_problems']), (2, ['jump bad: `ends` are not two places']))
 
     def test_a_map_without_jumps_stays_as_it_was(self):
@@ -117,20 +122,21 @@ class ComposeTests(unittest.TestCase):
         root = self.root()
         group = by_id(root, jumps.GROUP)
         group.getparent().remove(group)
-        for i in ('rm-key', 'rm-key.light', 'rm-key.fade', 'steps.gen.light'):
+        for i in ('steps.gen.light', *(f'rm-{n}{part}' for n in jumps.NEEDS.values() for part in ('', '.light', '.fade'))):
             for e in [e for e in [by_id(root, i)] if e is not None]:
                 e.getparent().remove(e)
         # the torn edge clips a group with something multiplied in it piece by piece (edge.py)
         bare = lambda r: re.sub(r'<rm:mapgen [^>]*>| clip-path="url\(#rm-clip-torn\)"|\s+', '', etree.tostring(r, encoding='unicode'))              # noqa: E731
         self.assertEqual(bare(root), bare(etree.fromstring(self.without.encode())))
 
-    def test_the_glow_of_a_key_is_that_of_the_arrows_and_under_every_line(self):
+    def test_the_glow_of_a_mark_is_that_of_the_arrows_and_under_every_line(self):
         root = self.root()
-        light = [e for e in by_id(root, 'steps.gen.light').iter(f'{SVG}use')]
-        key, = by_id(root, jumps.GROUP).iter(f'{SVG}use')
-        self.assertEqual([(e.get('href'), e.get('x'), e.get('y')) for e in light], [('#rm-key.light', key.get('x'), key.get('y'))])
-        self.assertFalse(any('rm-glow' in (e.get('class') or '') for e in by_id(root, 'rm-key').iter()))
-        self.assertTrue(any('rm-glow' in (e.get('class') or '') for e in by_id(root, 'rm-key.light').iter()))
+        light = [(e.get('href'), e.get('x'), e.get('y')) for e in by_id(root, 'steps.gen.light').iter(f'{SVG}use')]
+        marks = list(by_id(root, jumps.GROUP).iter(f'{SVG}use'))
+        self.assertEqual(sorted(light), sorted((m.get('href') + '.light', m.get('x'), m.get('y')) for m in marks))
+        for name in jumps.NEEDS.values():
+            self.assertFalse(any('rm-glow' in (e.get('class') or '') for e in by_id(root, f'rm-{name}').iter()))
+            self.assertTrue(any('rm-glow' in (e.get('class') or '') for e in by_id(root, f'rm-{name}.light').iter()))
 
     def test_no_light_lies_on_a_dash(self):
         """The red is multiplied, so it would sink into the light."""
@@ -144,13 +150,13 @@ class ComposeTests(unittest.TestCase):
             self.assertLess(g.buffer(-0.05).intersection(red).area, 0.02 * red.area)
             self.assertGreater(g.area, 0)
 
-    def test_the_addon_gets_lines_and_keys_as_shapes(self):
+    def test_the_addon_gets_lines_and_marks_as_shapes(self):
         self.assertIsNone(self.report['addon_problem'])
         path = os.path.join(self.b.zone, 'map.svg')
         root = etree.fromstring(addon.build(path)[0].encode())
         lines = [e for e in root.iter(f'{SVG}path') if 'rm-m-jump' in (e.get('class') or '')]
         self.assertEqual(['stroke-one_way' in e.get('class') for e in lines], [True, True])
-        self.assertTrue(any(e.get('href') == '#rm-key' for e in root.iter(f'{SVG}use')))
+        self.assertLessEqual({'#rm-key', '#rm-sack'}, {e.get('href') for e in root.iter(f'{SVG}use')})
 
 
 class TicketTests(Repository):
@@ -166,7 +172,7 @@ class TicketTests(Repository):
         self.assertEqual(maps({'ends': [end(0, 1), end(0, 9)]}), ['900/0'])
         self.assertEqual(maps({'ends': [end(0, 1), end(0, 9)], 'note': 'x'}), [])
         self.assertEqual(maps({'ends': [end(0, 1), end(0, 9)]}, {'ends': [end(0, 1), end(1, 9)]}), ['900/0', '900/1'])
-        self.assertEqual(maps({'ends': [end(0, 1), end(0, 9)]}, {'ends': [end(0, 1), end(1, 9, key=True)]}), ['900/1'])
+        self.assertEqual(maps({'ends': [end(0, 1), end(0, 9)]}, {'ends': [end(0, 1), end(1, 9, needs='item')]}), ['900/0', '900/1'])
         self.assertEqual(maps(), ['900/0', '900/1'])
 
 
