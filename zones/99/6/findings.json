@@ -134,6 +134,27 @@
     "whole": "Against the original only the listed changes, the two bulges gone on the east wall (handoff bulges) and the way north that is closed (F003) differ. The passage at I-8 is open. No exits and no names here, as the data has none. The south gallery has no arrow, as the remark no-gallery-arrow asks."
    },
    "summary": "The zone's own changes (west walkway with its chamber, round deck with tower and bridge, closed low ways west and north) are drawn as the last run left them and fit the data. One thing is wrong: the original's arrow drop.island came along with the regeneration and stands on the deck where nothing drops, right behind drop.spur-west."
+  },
+  {
+   "loop": 5,
+   "round": 1,
+   "at": "2027-01-01T07:38Z",
+   "reviewed": {
+    "decor.svg": "9d06fa5755c56c88ef83d4b47305020a0a196aa3",
+    "drawing.svg": "aabebdf4c13f44f51290fd6ec39a24eaafdc25d1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8cf047a5a682b5fbd5e22f5711991123a7aae5d6"
+   },
+   "coverage": {
+    "G-7": "Bare paper but for the closed end of the low way west at its east edge; nothing is drawn behind it, which is right.",
+    "H-7": "The low way west ends at its wall, dashed under the gallery; the north spur has its one arrow.",
+    "I-7": "The low way north is closed at y 896, its dashed sides reach the gallery's edge; clean.",
+    "G-8": "West walkway and chamber with cut corners, unchanged; _2rz is an object inside the chamber and needs no opening.",
+    "H-8": "drop.island is gone; the west spur has one arrow and its north wall is whole again. Deck, tower foot and south spur are unchanged.",
+    "I-8": "The bridge joins the gallery, the shore is dashed under it, and the passage is open; clean.",
+    "I-9": "Corner tower closed, the passage's way on fades out; clean."
+   },
+   "summary": "The original's arrow drop.island is out, and each of the deck's three spurs has exactly one red arrow at its end. Nothing else in the drawing or decoration changed, and nothing new was found."
   }
  ],
  "findings": [
@@ -414,7 +435,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 5,
    "raised": 0,
    "title": "drop.island is a second arrow on the west spur, where nothing drops",
@@ -436,6 +457,13 @@
      "changed": [
       "drop.island"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop.island is out and the west spur shows one arrow, drop.spur-west, at its end; the spur's north wall is no longer faded. The other two arrows are unchanged. It is no duplicate of F005: that one asked for the missing arrows at the spurs' ends, this one for a wrong extra arrow to go, and F005 stays fixed."
     }
    ]
   }
