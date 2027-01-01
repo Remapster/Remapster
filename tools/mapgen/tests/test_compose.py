@@ -1753,6 +1753,35 @@ class ComposeTests(unittest.TestCase):
         self.assertLess(grey_at(fade, 248, 67), 30)
         self.assertEqual(grey_at(fade, 248, 68), 255)                            # the wall goes on
 
+    def test_an_arm_of_a_way_that_a_wall_closes_does_not_fade(self):
+        """193/14: past the passage the way forks. The south arm is a dead end with a wall across it and keeps its floor, its sides
+        and that wall; the north one leads on and fades."""
+        fork = ('<g id="context"><path id="way" class="rm-f-floor_built" d="M220,60 L236,60 L236,30 L290,30 L290,40 L246,40 L246,100 L{0},100 L{0},110 '
+                'L236,110 L236,80 L220,80 Z"/></g>')
+        end = lambda d: f'<path id="end" class="rm-m-wall_built" d="{d}"/>'
+        for x in (290, 300, 276):                                                # the closed arm as long as the open one, longer, shorter
+            for d, shut in ((f'M{x},101 L{x},109', True), (f'M240,110 L{x},110 L{x},100 L250,100', True),
+                            (f'M240,110 L{x},110', False), (f'M{x},100 L{x + 4},100 L{x + 4},110 L{x},110 Z', False)):      # its side; a pit's edge
+                draw = PLAIN.replace('<g id="walls">', fork.format(x) + '<g id="walls">').replace('</g>\n</svg>', end(d) + '</g>\n</svg>')
+                root, _ = self.fade_of(draw)
+                fade = by_id(root, 'rm-way-fade').find(f'{{{compose.NS["svg"]}}}image')
+                if not shut:
+                    self.assertLess(grey_at(fade, 289 if x < 290 else x - 1, 35 if x < 290 else 105), 20, (x, d))
+                    continue
+                self.assertEqual([grey_at(fade, u, 105) for u in (242, 260, x - 1)], [255] * 3, (x, d))
+                self.assertEqual(grey_at(fade, x, 105), 255, (x, d))             # the wall itself
+                self.assertLess(grey_at(fade, 289, 35), 5, (x, d))
+                walls = shapely.union_all([shapely.LineString(ring) for e in by_id(root, 'walls.gen').iter() if e.get('d') and e.get('class') == 'rm-m-wall_built'
+                                           for ring, _ in SR.element_rings(e) if len(ring) > 1])
+                for y in (100, 110):                                             # its sides go on to that wall
+                    self.assertLess(max(walls.distance(shapely.Point(u, y)) for u in np.arange(250, x + 0.5, 1)), 1.1, (x, d, y))
+
+    def test_a_way_whose_only_end_is_closed_does_not_fade(self):
+        """223/0: the stairs down end at a wall."""
+        root = self.exit_of(walls='<path id="end" class="rm-m-wall_built" d="M300,60 L300,80"/>')
+        fade = by_id(root, 'rm-way-fade').find(f'{{{compose.NS["svg"]}}}image')
+        self.assertEqual([grey_at(fade, u, 70) for u in (221, 260, 285, 299)], [255] * 4)
+
     def test_a_room_has_a_floor(self):
         """R-01, F-02: the cartographer draws only its outline, open at its doors; compose lays the floor under all drawn
         floor, through the door to the street. None where the street's own floor is under the room, and none under gold."""
