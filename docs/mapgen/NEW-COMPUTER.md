@@ -43,7 +43,7 @@ One map at a time needs this much:
 | small outdoor map | 8 GB | 26 to 36 minutes |
 | large outdoor map | 8 GB | 36 to 53 minutes, the very largest perhaps longer |
 
-One map is drawn by one session at a time, so allowing more sessions does not make it faster. Measured on one Linux computer; Windows has not been measured yet and may take longer.
+One map is drawn by one session at a time, so allowing more sessions does not make it faster. Measured on one Linux computer. On Windows there is one run so far: Rabao, a town, took 20 minutes on 2026-12-23 ([HISTORY](HISTORY.md)). Other maps may take longer there.
 
 **You have mapgen from before 2026-12-27?** The repository has moved, and its history is new, so an old folder cannot be updated. Rename the old folder and do step 2: Claude makes a new one. Then tell Claude where the old folder is, and to copy its `local.settings.json` and the unsaved drafts of the map editor, `build/edit/drafts`, into the new one. Keep the old folder until that is done.
 
