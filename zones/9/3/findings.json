@@ -115,6 +115,25 @@
     "F-10": "second flight of stairs, the way fades out past the zone line, then the brown arrow and the name Beaucedine Glacier; all clear of each other"
    },
    "summary": "The map reads well and its walls, floors, doors, stairs, exit and names sit on the data. The one thing the ticket asks for is not there yet: the round drop in the hall has no red arrow, as no role has run since. The brown shade in the four closed necks is gone."
+  },
+  {
+   "loop": 5,
+   "round": 1,
+   "at": "2027-01-01T03:54Z",
+   "reviewed": {
+    "decor.svg": "96f708b6c3137bb5c29df10107481e1bc082afb6",
+    "drawing.svg": "dac73e25255b33eac46f1e617c83de38dcc3016d",
+    "labels.json": "9c7cded04486e78a9fd4ffdb69ee1f20113e16a2",
+    "map.svg": "0d759ed17adb267ceeb7d8215e1ace200da11bb7"
+   },
+   "coverage": {
+    "H-7": "unchanged and clean: the passage south at (1056,953) stays clear of the new arrow; the neck at (1056,890) is closed, the square hole has no arrow",
+    "G-8": "unchanged and clean: openings clear, the neck at (864,1030) closed, the door at (890,1056) open",
+    "H-8": "one small red arrow crosses wall-41 at about (1045,985), tail on the ledge, head in the dark part, clear of the walls; the ledge beside it can still be walked",
+    "I-8": "unchanged and clean: doors open, the neck at (1158,1056) closed, the square hole has no arrow",
+    "H-9": "unchanged and clean: doors open, the neck at (992,1158) closed, the square hole has no arrow"
+   },
+   "summary": "The round drop in the hall now has its one red arrow, from the ledge into the dark part, with floor free on both sides. Nothing else changed: walls, floors, doors, stairs, exit and names sit on the data and read well. Nothing is left open."
   }
  ],
  "findings": [
@@ -242,7 +261,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The round drop in the hall has no red arrow",
@@ -277,6 +296,13 @@
      "changed": [
       "hall-drop-arrow"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "hall-drop-arrow is the only red arrow on the map. It crosses wall-41 at (1045,985) and points to the middle of the hall, its tail on the ledge in front of the north passage and its head in the dark part. It touches no other wall and leaves floor free on both sides. The three square holes have none. This is what W-11 and the ticket ask for."
     }
    ]
   }
