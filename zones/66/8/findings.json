@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "66/8",
- "next_id": 9,
+ "next_id": 12,
  "rounds": [
   {
    "loop": 1,
@@ -80,6 +80,45 @@
     "J-10": "bare paper but for the faded end of the way to 66/3; clean"
    },
    "summary": "The map shows every hall, tunnel, ramp and passage of the data, now with the log bridges at the hall corners and dashed ways past the passages, as on the other maps of the zone. A player can find the way through it. One small blemish is left: a tree in front of a tunnel mouth."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:34Z",
+   "reviewed": {
+    "decor.svg": "f16a737652171edab6dd033b3955d6a71a5d27c6",
+    "drawing.svg": "5172638b19c5cc827fec462114955ec2ff2abd1e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "674f0d3ed5dffde106885dd75ab8aa6eb86740e9"
+   },
+   "coverage": {
+    "H-5": "bare paper but for the faded end of the way to 66/9; clean",
+    "I-5": "bare paper, the faded end of the way to 66/9 touches its corner; clean",
+    "H-6": "tunnels of the north loop are closed on both sides and join, the way to 66/9 runs on and fades",
+    "I-6": "the north bend is whole, the way to 66/9 has solid sides past its gate; jar-cell stands clear of the wall, its door _jup is part of the jar and needs no opening",
+    "F-6": "bare paper but for the faded end of the way to 66/7; clean",
+    "G-6": "north-west chamber is closed, ledge-34 is a short bank that runs out into a slope, as its handoff says",
+    "F-7": "way to 66/7 is dashed past the gate and fades; north-west corner of the west hall joins",
+    "G-7": "ledge-30 crosses the way, a wing of drop-west lies on it; the bridges of the west hall here have no inner edge; the east stub is a closed end",
+    "H-7": "north gate _1up and its way are open and lead into the middle hall; ledge-32 and ledge-33 are the short banks of the handoff; the hall bridges here lack their inner edge",
+    "I-7": "ledge-31 crosses the way and the head of drop-east lies over it; way to 66/9 is dashed and open; bridges without inner edge",
+    "H-8": "corner steps are closed by their ledges; the mound nobody can climb is filled as floor and lightest on top; the mouths to the side tunnels are open",
+    "I-8": "tunnel between the halls is open at both mouths; tree-2 stands clear on the floor; bridges without inner edge",
+    "J-7": "north-east corner of the east hall joins; the dashed way to 66/9 fades out before the cell edge",
+    "J-8": "bay of the east hall is closed and its ramp is open between ledge-7 and ledge-8; floor-17 and floor-22 lack the inner edge",
+    "F-8": "west bay closed; the ramp between ledge-1 and ledge-2 is open at G-8; floor-9 and floor-14 lack their inner edge",
+    "G-8": "west hall reads well, tree-1 is clear of every line, tunnel to the middle hall open; its bridges lack their inner edge",
+    "F-9": "west side of the dashed way to 66/7, clean",
+    "G-9": "south-west way is open from the west hall to the south hall, ledge-36 a short bank of the handoff; bridges at both halls without inner edge",
+    "H-9": "tree-3 stands with its tip in the tunnel mouth from the middle hall (F008); the ramp between ledge-13 and ledge-14 is open; bridges without inner edge",
+    "G-10": "south-west corner of the south hall joins, otherwise bare paper",
+    "H-10": "south bay is closed by wall-9; floor-25 and floor-31 lack their inner edge",
+    "I-9": "ways from the east hall and south hall meet and run on south, all open; bridges of both halls here lack their inner edge",
+    "I-10": "way south widens and turns to 66/3, open; its sides past the gate are solid, those to 66/7 dashed",
+    "J-9": "way from the east hall to the stub to 66/9 is open, its sides past the gate are solid, those to 66/7 dashed; ledge-37 is a short bank",
+    "J-10": "bare paper but for the faded end of the way to 66/3; clean"
+   },
+   "summary": "Every hall, tunnel, ramp and passage of the data is at its place and a player can find the way through. The three faults of the ticket are still there: tree-3 in a tunnel mouth, bridges without an inner edge, and one-way arrows too large for their place. The sides of three of the six ways past the passages have also gone back to solid, and the mound in the middle hall is filled as floor."
   }
  ],
  "findings": [
@@ -391,6 +430,13 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The ways past all six passages have dashed sides that fade out."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "It came back: floor-3 (66/9, north), floor-6 (66/3) and floor-7 (66/9, south-east) now have data-covered=\"no\" and solid sides, while floor-2, floor-4 and floor-5 are dashed. In 3D I looked at the gates of 66/3, of 66/9 at (1088, 738) and (1280, 1122), and of 66/7 at (832, 862): all are the same wooden gate in a rock tunnel. E-02 has dashed sides at a gate, and Z-01 one look for one kind of thing. Right: data-covered=\"yes\" on floor-3, floor-6 and floor-7 too."
     }
    ],
    "role": "cartographer",
@@ -413,7 +459,7 @@
    "category": "design",
    "title": "The ways past the passages have solid sides, other maps have them dashed",
    "text": "Solid here: all six ways out, to 66/3, 66/7 and 66/9. 66/6, 66/7 and 66/9 draw the same kind of way dashed, so one tunnel changes its look from map to map. Each passage of this zone is a tunnel through rock with a door in it, and rock over the way means dashed sides (E-02, Z-01). Set data-covered=\"yes\" in place of \"no\" on these floors.",
-   "status": "fixed"
+   "status": "open"
   },
   {
    "id": "F005",
@@ -593,6 +639,138 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so: the tip of tree-3, at about (1024, 1143), stands between the wall corners (1018, 1144) and (1030, 1144), and the crown fills the ground before the mouth. Move it clear of the mouth and of all lines, or leave it out. The ticket asks for the same."
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "cartographer",
+   "cell": "G-7/a4",
+   "box": [
+    820,
+    940,
+    1228,
+    1226
+   ],
+   "ids": [
+    "floor-8",
+    "floor-9",
+    "floor-10",
+    "floor-11",
+    "floor-12",
+    "floor-13",
+    "floor-14",
+    "floor-15",
+    "floor-16",
+    "floor-17",
+    "floor-18",
+    "floor-19",
+    "floor-20",
+    "floor-21",
+    "floor-22",
+    "floor-23",
+    "floor-24",
+    "floor-25",
+    "floor-26",
+    "floor-27",
+    "floor-28",
+    "floor-29",
+    "floor-30",
+    "floor-31",
+    "floor-32",
+    "floor-33",
+    "floor-34",
+    "floor-35",
+    "floor-36",
+    "floor-37",
+    "floor-38",
+    "floor-39"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The log bridges have no edge towards the hall",
+   "text": "At each of the 32 log bridges the ledge line stops on both sides, so the light floor lies between two open, round line ends, and the edge of the bridge itself has no line. At floor-8, for example, ledge-38 ends at (844, 957) and ledge-42 at (851, 957), with nothing between them. In the heights the bridge lies about 4 yalms over the corner step beside it (about 2.8 against -1.4), so people drop there and do not walk (W-05), and F-07 gives a bridge solid edges. Right: one solid line along the inner edge of each bridge, the side towards the hall, which joins the two ledge ends, as the ticket describes it for 66/4 at (944, 861) and the other maps of the zone (Z-01). The way along the bridge, from the raised corner to the terrace, stays open, and the faint lines under it stay. The handoff log-bridges calls the gap meant because people walk across; they walk along the bridge, not over this edge. Also in: H-7, I-7, F-8, G-8, H-8, I-8, J-8, G-9, H-9, I-9, H-10.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "decorator",
+   "cell": "G-7/c2",
+   "box": [
+    886,
+    870,
+    906,
+    910
+   ],
+   "ids": [
+    "drop-west",
+    "drop-east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The one-way arrows are too large for their narrow place",
+   "text": "Both arrows stand at 65 % size, and their heads, about 14 px wide, leave no floor free. The west wing of drop-west, at about (889, 889), lies on ledge-30 and its light border reaches the corner with wall-22. The east wing of drop-east, at about (1159, 895), lies over ledge-31, so the edge it crosses is hard to see. E-09 wants a smaller arrow in a narrow corridor, with about 2 px free on both sides. Right: a size of about 40 to 45 %, the tail on the high side in the south, the shaft across the ledge and the whole head on the low ground in the north, clear of wall and ledge. F001 moved drop-west at the same size; that was not enough. Also in: I-7, about (1151, 899).",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "role": "cartographer",
+   "cell": "H-8/c3",
+   "box": [
+    1000,
+    1000,
+    1044,
+    1045
+   ],
+   "ids": [
+    "floor-1",
+    "ledge-27",
+    "ledge-28",
+    "ledge-29"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The mound in the middle hall is filled as floor",
+   "text": "The mound rises from the ground at about 0 in steep faces to steps at about 4.5 and 8 yalms and a top at about 19. In 3D every side is a sheer bank, and no way up was found, as the handoff middle-terraces says too. The map fills it with floor, lightest on top, so it reads as a place to stand on. F-05 has bare paper inside raised ground that nobody can get onto, also where the data has ground on it, and W-08 the same for a rock people walk round. Right: the floor is left out inside the outer outline, ledge-27 with the outer side of ledge-28. The lines can stay as they are.",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",
