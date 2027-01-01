@@ -49,6 +49,32 @@
     "J-9": "the circle is gone; the end of Dahlia Tower stands on plain paper, clear of the hall's wall"
    },
    "summary": "The tower's name now stands under the large hall, and the six platforms are drawn plainly with their steps. The map is clean and complete, and every spot can be reached. One blemish stays open: the narrow doorways of the two gates are drawn as wide as the corridor."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T03:54Z",
+   "reviewed": {
+    "decor.svg": "c51752bfabe0a56e8d446fc6b81161a2db48d082",
+    "drawing.svg": "056dead41b07fe5f075134c0d88eac2c5c435008",
+    "labels.json": "6ae73503fcd29168fd92ee97a511a6ecdddbbbcd",
+    "map.svg": "b9415b24c8a0c7ed02495e389a6d0b2c5b14341b"
+   },
+   "coverage": {
+    "G-7": "The way out to West Sarutabaruta fades out to the north, the arrow goes on from its end; no line across.",
+    "G-8": "Entrance stairs, turn chamber and the stairs to the east are closed at the sides and open along the way.",
+    "H-8": "wall-911 closes the corridor at (992, 1024) from side wall to side wall and pokes out on neither side; the floor goes on at full strength north and south of it. Platform open at its steps, as meant; the rest is clean.",
+    "I-8": "Door _5e6 is open between its two short wall ends, the hall and its pillars are closed shapes. wall-912 on the border to I-9 meets both side walls.",
+    "H-9": "South-west and south middle chambers and their corridors are whole; the platform is open only at its steps, as meant.",
+    "I-9": "wall-912 closes the corridor at (1120, 1088) from side wall to side wall, floor at full strength on both sides; Dahlia Tower is clear of every line.",
+    "J-8": "Door _5e7 is open between its two short wall ends; hall, chamber and corridor join without a gap.",
+    "K-8": "The round chamber is open to its corridor; the machine is the closed landmark in its middle. The drops listed at its foot are the machine itself.",
+    "J-9": "The south-east corner of the hall is closed, the platform open only at its steps; Dahlia Tower is clear."
+   },
+   "remarks": {
+    "cartographer:barred-gates": "followed"
+   },
+   "summary": "Both gates of fixed bars are now wall lines from side wall to side wall, as the remark barred-gates asks, with full floor on both sides. All chambers, the hall and the round chamber are still reached by the other ways. The map is clean and complete; nothing is open."
   }
  ],
  "findings": [
@@ -68,7 +94,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "The doorways of the two gates are drawn as wide as the corridor",
@@ -98,6 +124,13 @@
       "wall-911",
       "wall-912"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "The wish for short wall ends with an opening was wrong: the remark barred-gates says that the bars never open, so there is no doorway to show. wall-911 (986 to 998, y 1024) and wall-912 (1114 to 1126, y 1088) close both corridors from wall to wall, as E-01 asks."
     }
    ]
   },
