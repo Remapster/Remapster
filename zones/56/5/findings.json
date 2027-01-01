@@ -107,6 +107,32 @@
     "decorator:no-drop-banks": "followed: no arrow on either bank, and ledge-3 and ledge-2 run on without a gap"
    },
    "summary": "The ticket is carried out: all four cave rocks follow the heights, with bare paper inside, and the arena banks have no arrow and no gap. All ways are open and the map matches the game map. What is missing is the line at six short rock ledges on the slopes of the arena, which I overlooked in the earlier reviews; one passage also has solid sides where the other three are dashed."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T04:52Z",
+   "reviewed": {
+    "decor.svg": "4266f7976b956b730e05c623081cb463c3ae817f",
+    "drawing.svg": "32cccb26958518ee356490e7f11289c45125720e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0e84cff1590cc5410d783724339de36d5116eb53"
+   },
+   "coverage": {
+    "G-6": "unchanged: passage to 56/2 open, fading, dashed",
+    "G-7": "decks, steps, pillars and tunnels as before, all clean",
+    "H-7": "ledge-33 and ledge-34 stand on the two rock steps, ends tapered and open, the way round each free; ledge-7 and its rock unchanged",
+    "I-7": "ledge-12, its rock, the deck and the pillars as before; the mouth towards 56/3 is open",
+    "J-7": "the passage to 56/3 has dashed, fading sides like the other three now; dead end at wall-26 closed",
+    "G-8": "unchanged: dead-end cave and long tunnel whole",
+    "F-9": "passage to 56/6 open, dashed and fading; only the hand-drawn wobble of its sides differs",
+    "G-9": "ledge-20 with its rock, the decks and the pillars as before, clean",
+    "H-8": "ledge-31 and ledge-32 follow the two bowed rock steps, both ends open with room to walk round; banks, bridge and pits as before, no arrow on the banks",
+    "I-8": "no change in the drawing; tunnels, pillar cave and dead-end cave whole",
+    "H-9": "ledge-35 and ledge-36 stand on their rock steps with open ends; ledge-15, its rock and the heap wall-8 as before",
+    "I-9": "decks with their steps and the passage to 56/7 as before"
+   },
+   "summary": "The six rock ledges on the arena's slopes have their lines, and the passage to 56/3 is dashed like the other three. The ticket's changes at the four cave rocks are still there, and all ways are open. Only the missing shadow at the foot of some ledges is left, low and for compose."
   }
  ],
  "findings": [
@@ -374,6 +400,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still so: the ground at the foot of ledge-7 (991,878) is #e5c17d as before, where the first drawing had #ddb774, and the other three ledges show no more than the height tone. At the foot of ledge-3 the shadow is there, #dbb472."
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "No change: the ground at the foot of ledge-7 (991,878) is still #e5c17d, and the same as before at ledge-12, ledge-15 and ledge-20. The new ledges show it too: at 992,943, below ledge-34 with its drop of about 2 yalm, the ground is #e4c17d with and without the line, so it got no shadow (H-06). Also in: H-8 and H-9, ledge-31, ledge-32, ledge-33, ledge-35 and ledge-36, where the low side is no darker to the eye than before the lines came."
     }
    ]
   },
@@ -448,7 +481,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Six rock ledges on the slopes of the arena have no line",
@@ -475,6 +508,13 @@
       "ledge-35",
       "ledge-36"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-31 to ledge-36 stand on the six steps of the height map, within 1 to 3 px of my points. Their ends are tapered and open, and one can walk round each, also between ledge-33 and the north wall."
     }
    ]
   },
@@ -493,7 +533,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The passage to 56/3 has solid sides, the other three are dashed",
@@ -515,6 +555,13 @@
      "changed": [
       "floor-6"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The sides past floor-6 are dashed and fade out, as at the other three passages."
     }
    ]
   }
