@@ -48,8 +48,25 @@
    "by": "Akaden",
    "at": "2026-12-31",
    "kind": "draw",
-   "text": "The map already shows this: two small red one-way arrows (E-09, L-06), size 0.3, each across the step in a short tunnel. K-7, drop.k7-tunnel, at px (1366,945), pointing west. F-10, drop.f10-tunnel, at px (752,1302), pointing north. Keep them as they are, and when the map is drawn again, draw them again at the same places. The lower mouths, at (1391,947) and (751,1327), get no arrow. K-8, the pale terrace south of the cliff at about (1464,1020), gets no arrow either: nobody gets onto it.",
-   "why": "Akaden, 2026-12-31, said yes to checking this place in the game's data and adding the arrow where the way is one-way. Measured the same day in the collision, with the simulated walker; not tried in the game. People come up from the low valley through the tunnel and drop over a step that stands across its whole width, 1.0 yalm high or more on the far side. From the high ground nobody gets over it. The steps at the lower mouths rise by less than 0.4 yalm each, and people climb up to 0.5. The terrace in K-8 lies 16 yalms above the valley, and no way in the data leads to it."
+   "text": "The map already shows this: two small red one-way arrows (E-09, L-06), size 0.3, each across the step in a short tunnel. K-7, drop.k7-tunnel, at px (1366,945), pointing west. F-10, drop.f10-tunnel, at px (752,1302), pointing north. Keep them as they are, and when the map is drawn again, draw them again at the same places. The lower mouths, at (1391,947) and (751,1327), get no arrow. K-8, the pale terrace south of the cliff at about (1464,1020), gets no arrow of its own either: nobody gets onto it. That holds for the terrace only; the cave under it has its arrow, see k8-cave.",
+   "why": "Akaden, 2026-12-31, said yes to checking this place in the game's data and adding the arrow where the way is one-way. Measured the same day in the collision, with the simulated walker; not tried in the game. People come up from the low valley through the tunnel and drop over a step that stands across its whole width, 1.0 yalm high or more on the far side. From the high ground nobody gets over it. The steps at the lower mouths rise by less than 0.4 yalm each, and people climb up to 0.5. The terrace in K-8 lies 16 yalms above the valley, and no way in the data leads to it. Tried in the game the same day: a lip stops people along the terrace's whole edge."
+  },
+  {
+   "id": "k8-cave",
+   "by": "Akaden",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "The map already shows this: K-8, a small red one-way arrow (E-09, L-06), drop.k8-cave, across the cliff at the mouth of the small cave under the pale terrace, at px (1459,1012), pointing north, size 0.3. Keep it as it is, also though no way into the cave is known, and when the map is drawn again, draw it again at the same place. The cave gets no name. The two wells at its south end get no water: they are only 4 to 5 px wide.",
+   "why": "Akaden, 2026-12-31: draw the small cave with its one-way arrow north. Tried in the game the same day: from inside, people walk out north and drop about 4 yalms onto the field, 3 of 3 times; from the field nobody gets back up, 12 walks over the whole width of the mouth. The game's data marks the wells as a fishing spot. The map's other three caves with such wells show no water either.",
+   "applies_to": {
+    "box": [
+     361.5,
+     249,
+     368,
+     256
+    ]
+   },
+   "units": "map"
   }
  ]
 }
