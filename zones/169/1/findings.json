@@ -195,6 +195,47 @@
     "decorator:fountain-arrow-smaller": "followed: size 0.3, with floor on both sides of the head"
    },
    "summary": "The three new remarks are followed: the two ways past the exits in F-5 stand apart, each name belongs to its own way, and the red arrow is small enough for its corridor. All ways are open and match the game map. What is left is low and for compose."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2027-01-01T04:06Z",
+   "reviewed": {
+    "decor.svg": "d003aa8e89b4dca641e30d6960d5e108a095e5e4",
+    "drawing.svg": "f703c71bf7e8d8a0bd909b108165228b645b6f3b",
+    "labels.json": "714f7182e5f0c2b0769c95f140cd6a7dd052ae5e",
+    "map.svg": "a722cb0346e5cf3e2bf10067d50573c03ad3ca6e"
+   },
+   "coverage": {
+    "F-5": "the two ways past the exits stand apart, both fade out, and the small red arrow crosses ledge-9 with floor round its head; only the thick spots at y 648 (F016) are left",
+    "G-5": "the corridor turns south with closed corners, open all the way",
+    "F-6": "the Ruins' arrow starts below its way and points south; the leader of the northern Full Moon Fountain runs clear of it and the name reads well",
+    "G-6": "the corridor meets the canal walkway, the alcove gate is open, the pond at (922,736) is gone and plain floor lies there",
+    "G-7": "way past z4p4: inner corner still slants at (858,934) (F008), outer wall pale from its corner (F010); the grid line y 832 runs between the two lines of the name, through no letter",
+    "H-6": "bed runs on plain under the small bridge at (992,800), no pond and no shore; the bridge's two edges are solid, its ends open",
+    "I-6": "canal end with its steps and the stairs down to the bed are open at door _4p1",
+    "H-7": "ring and bed join cleanly, stairs at (988,913) open, alcove gate _4p9 open",
+    "I-7": "bed plain under the bridge at (1120,928), the pond and its shores are gone; the junctions are closed and clean",
+    "J-7": "the canal runs under the walkway at (1325,928) and on to map 2, the side way south to the chamber is open; clean",
+    "K-7": "the way past to 169/2 fades out evenly on both sides, no name, as a passage",
+    "F-8": "stairs, chamber and the way into the hall are open; door _4pb fills its corridor but for 2 px, so no jambs, as settled; thick spots at y 1017 (F016)",
+    "E-9": "round chamber with its pillar, reached by the narrow bed from the hall; clean",
+    "F-9": "hall as before: cross walkways, basins and channel join cleanly, all doors open, no pond in the small hollows; the 1.1 yalm steps without a line are the low walls left out on purpose",
+    "G-8": "narrow bed bends cleanly into the canal end under the walkway, stairs at door _4p2 open",
+    "H-8": "narrow beds and the round chamber are open, pillar as on map 2; clean",
+    "G-9": "canal, walkways and the bridge at (851,1120) join cleanly, corridor to the hall open",
+    "H-9": "canal corner, stairs at door _4p3 and the way under the walkway to map 2 are open; clean",
+    "I-8": "bed plain under the bridge at (1184,1056), the pond and its shores are gone; the ring's corner over the narrow bed is clean",
+    "J-8": "ring corner and the octagon chamber closed and open where they should be",
+    "I-9": "the pond at (1114,1120) is gone, plain floor behind ledge-2; alcove gate _4pa and the passage fade are fine",
+    "J-9": "stairs at door _4p4 open, both passages to map 2 fade out open and without names",
+    "H-10": "only the south tip of the bay at door _4p3, closed; nothing else"
+   },
+   "remarks": {
+    "cartographer:canal-is-dry": "followed: floor lies again under and beside the three small bridges, in the tone of the bed, with no shore lines; the two sunk ends are plain floor behind their ledge",
+    "decorator:canal-is-dry": "followed: no pond and no water edge is left in decor.svg or on the map"
+   },
+   "summary": "The map is sound: every way is open, the exits read clearly, and no water is left. The canal bed runs on as plain floor under the three small bridges, and the two sunk canal ends are plain floor too. Only three low blemishes for compose are still there."
   }
  ],
  "findings": [
@@ -604,6 +645,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "no change in G-7: the inner corner past z4p4 still slants from x 852 to the corner at (858,934)"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change in G-7: the inner corner past z4p4 still slants from x 852 to the corner at (858,934)"
     }
    ]
   },
@@ -702,6 +750,13 @@
     },
     {
      "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change: the outer side of floor-20 is pale from its corner (870,922) on, the inner side is at full strength up to about x 852"
+    },
+    {
+     "loop": 5,
      "round": 0,
      "by": "reviewer",
      "status": "open",
@@ -983,6 +1038,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change: at zoom 3 the edge pixel is 80,46,17 at y 648 against 152,121,74 at y 640 and 656; in F-8 it is 91,58,24 at y 1018 against 152,121,74 at y 1024"
     }
    ]
   }
