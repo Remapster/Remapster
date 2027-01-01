@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "8c846bc7d4ba232a14b3ccb2cf38662618b02f8e",
+    "drawing.svg": "9da3d2249b7bcf5150fb0c49c895dd46fb29d337",
+    "edges.geojson": "05d5d4ff439f5c1870027e3e91f6bbfe733e6afa",
+    "features.geojson": "4d8122c517762f3ec2c8e5d1f35d159a97a59d6b",
+    "frame.json": "e3b7062d19a36a6735822334bd54fa8529f61d8f",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "53ae6cc096f9c67a7a53f0e6d781929ce277089f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "names-gone",
-   "text": "Five names of the original are left out on purpose (N-15): Bat's Lair Inn, Deegis's Armour, Boytz's Knickknacks, Alchemists' Guild and Chocobo Stables. The rooms behind them are gone from this zone's data (places 1 to 6 and 8 to 13 of the brief's table). The 3D views looked at show bare wall or shut doors. The gold shapes stay as in the original.",
    "applies_to": {
     "box": [
      976,
@@ -34,6 +51,8 @@
      1232
     ]
    },
+   "id": "names-gone",
+   "text": "Five names of the original are left out on purpose (N-15): Bat's Lair Inn, Deegis's Armour, Boytz's Knickknacks, Alchemists' Guild and Chocobo Stables. The rooms behind them are gone from this zone's data (places 1 to 6 and 8 to 13 of the brief's table). The 3D views looked at show bare wall or shut doors. The gold shapes stay as in the original.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +61,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "stables-yard",
-   "text": "The yard of the Chocobo Stables can still be walked into, but the building behind it is shut and its rooms are gone. The name was the building's, so it went. If the yard counts as the named place, the name could come back.",
    "applies_to": {
     "box": [
      1156,
@@ -52,6 +69,8 @@
      1232
     ]
    },
+   "id": "stables-yard",
+   "text": "The yard of the Chocobo Stables can still be walked into, but the building behind it is shut and its rooms are gone. The name was the building's, so it went. If the yard counts as the named place, the name could come back.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "names-kept",
-   "text": "Ore Street, South Gate, Depot and South Auction House keep their names and places: a street, a gate and two landmarks that the brief's table does not list as changed. South Gate is the name of the gate itself, not of the closed way behind it. The brief calls the raised floor of the auction house out of reach; its table lists no change there, and the 3D view shows its steps open.",
    "applies_to": {
     "box": [
      773,
@@ -70,6 +87,8 @@
      1345
     ]
    },
+   "id": "names-kept",
+   "text": "Ore Street, South Gate, Depot and South Auction House keep their names and places: a street, a gate and two landmarks that the brief's table does not list as changed. South Gate is the name of the gate itself, not of the closed way behind it. The brief calls the raised floor of the auction house out of reach; its table lists no change there, and the 3D view shows its steps open.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "new-ground-undrawn",
-   "text": "Places 1, 2, 3, 11 and 12 of the table: the new ground is roof eaves and door canopies over the walkways, marked as not floor by the surveyor. Place 7 is at street height beside the drawn wall. Nothing is drawn for them.",
    "applies_to": {
     "box": [
      976,
@@ -88,6 +105,8 @@
      1128
     ]
    },
+   "id": "new-ground-undrawn",
+   "text": "Places 1, 2, 3, 11 and 12 of the table: the new ground is roof eaves and door canopies over the walkways, marked as not floor by the surveyor. Place 7 is at street height beside the drawn wall. Nothing is drawn for them.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +115,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "depot-water-undrawn",
-   "text": "The data has water in the channel round the north and east of the Depot, and the brief lists it. The approved original draws none there, and the table lists no change at this place, so it stays without water here too. If it is wanted, it belongs on both maps.",
    "applies_to": {
     "box": [
      780,
@@ -106,12 +123,32 @@
      964
     ]
    },
+   "id": "depot-water-undrawn",
+   "text": "The data has water in the channel round the north and east of the Depot, and the brief lists it. The approved original draws none there, and the table lists no change at this place, so it stays without water here too. If it is wanted, it belongs on both maps.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "threshold-name",
+   "applies_to": {
+    "box": [
+     826,
+     1216,
+     1000,
+     1248
+    ]
+   },
+   "text": "Bastok Mines stands in the type door beside the threshold at (991, 1224), after remark ticket-2026-12-31 and N-02; it answers F001. It is west of the wall because the floor there has no clear place for it. It has no arrow, no leader, and the wall stays shut: it names a teleport, not an opening. The position of the threshold is set by hand and not exact.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -130,6 +167,24 @@
    "outputs": {
     "decor.svg": "014f270b97dd375463bb585a4db879630b568e40",
     "labels.json": "68cf915c684210e49d3fda5271d9235269a19724"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "8c846bc7d4ba232a14b3ccb2cf38662618b02f8e",
+    "drawing.svg": "9da3d2249b7bcf5150fb0c49c895dd46fb29d337",
+    "edges.geojson": "05d5d4ff439f5c1870027e3e91f6bbfe733e6afa",
+    "features.geojson": "4d8122c517762f3ec2c8e5d1f35d159a97a59d6b",
+    "frame.json": "e3b7062d19a36a6735822334bd54fa8529f61d8f",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "53ae6cc096f9c67a7a53f0e6d781929ce277089f"
+   },
+   "outputs": {
+    "decor.svg": "014f270b97dd375463bb585a4db879630b568e40",
+    "labels.json": "74cbecd506e2ad67b4942fcddf040957187fee25"
    }
   }
  ]
