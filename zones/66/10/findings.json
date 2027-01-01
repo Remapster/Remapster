@@ -95,6 +95,37 @@
     "J-10": "Door _1uk stands in an open tunnel; the bend is clean."
    },
    "summary": "The ways, banks and passages are right and the map reads well. Both faults of the ticket are still there, as no role has run: all 37 log bridges lie between open line ends, and the red arrow in the east cave reaches over its ledge. New: the two east halls have no ramp, yet no red arrow says that their banks lead down only."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T04:29Z",
+   "reviewed": {
+    "decor.svg": "45b1cf7abb82023846871eb58731567031cdf7e3",
+    "drawing.svg": "ac17640b44fc26a4a526675951d09b3fdaa80bde",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d9a6cfeee8551237b5ea7204d44947315a17a013"
+   },
+   "coverage": {
+    "G-6": "The four log bridges are closed towards the hall by a solid ledge, the stubs are gone and the ledge walk runs on open along the wall.",
+    "H-6": "The four log bridges are closed towards the hall, no stubs left. The cave bank ledge-258 still ends free where the slope goes round it.",
+    "F-7": "Unchanged: the passage to 66/9 is open with dashed sides, the cave bend is clean.",
+    "G-7": "All log bridges (floor-51 to floor-54) are closed towards the hall, no stubs. The ramp at 872,858 and the tunnel east are still open.",
+    "F-8": "All log bridges (floor-170, 171, 173, 176) are closed towards the hall, no stubs. The passage to 66/6 is open.",
+    "G-8": "All log bridges (floor-169, 172, 174, 175) are closed towards the hall, no stubs. The ramp at 855,1046 is still open.",
+    "H-7": "Both log bridges (floor-120, 121) are closed towards the hall, no stubs. The straight tunnels are open as before.",
+    "I-7": "The log bridges are closed towards the hall, no stubs. one-way-ne-hall crosses the ledge with its head on the low floor, clear of wall and tree; the way east is open.",
+    "H-8": "The log bridges are closed towards the hall, no stubs. Terrace rims and tunnels are as before.",
+    "I-8": "The log bridges are closed towards the hall, no stubs. one-way-se-hall starts on the ledge walk and points down to the low floor, just clear of tree-7.",
+    "G-9": "Unchanged: the bend of the south tunnel is open and clean.",
+    "H-9": "The log bridge floor-253 is closed towards the hall, no stubs. The gap with no log at 1074,1118 is as it was.",
+    "H-10": "Unchanged: the passage to 66/6 is open and fades, the tunnel is clean.",
+    "I-9": "Log bridges floor-252 and floor-254 are closed towards the hall, no stubs. Door _1uj stands in an open tunnel.",
+    "J-9": "one-way-cave is smaller and crosses the ledge squarely: head wholly on the low side, tail on the high side, free of the walls. The ledge shows on both sides of it.",
+    "I-10": "Unchanged: the tunnel and its dead end are clean.",
+    "J-10": "Unchanged: door _1uk stands in an open tunnel, the bend is clean."
+   },
+   "summary": "Both faults of the ticket are put right: each of the 37 log bridges is closed towards its hall by a solid ledge, with no stubs left, and the red arrow in the east cave is smaller and lies clear of ledge and walls. The two east halls now show by one small arrow each that their banks lead down only. No new finding."
   }
  ],
  "findings": [
@@ -487,7 +518,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The 37 log bridges lie between open line ends and have solid stubs to the wall",
@@ -597,6 +628,13 @@
       "ledge-220",
       "ledge-221"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At all 37 log bridges the two ledges now share an end point and run along the bridge's inner edge, and the 56 stubs are gone; the ledge walk is open along the wall. No way people walk was shut by it. It is no duplicate of F001, which was about the bridges being missing and stays fixed: they are all there."
     }
    ]
   },
@@ -615,7 +653,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The red arrow in the east cave is too large for its place: its head reaches over the ledge",
@@ -637,6 +675,13 @@
      "changed": [
       "one-way-cave"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow has K 0.45 and crosses ledge-t46d28 nearly squarely. Measured on the finished map, its head lies wholly on the low side, its tail on the high side, with more than 2 px free to the walls, and the ledge shows on both sides of it."
     }
    ]
   },
@@ -656,7 +701,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The two east halls have no ramp, and no red arrow shows that their banks lead down only",
@@ -679,6 +724,13 @@
       "one-way-ne-hall",
       "one-way-se-hall"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way-ne-hall and one-way-se-hall each start on the ledge walk, cross its ledge and point down to the low floor, clear of the wall and the trees. It is no duplicate of F004, which was about the trees and stays fixed."
     }
    ]
   }
