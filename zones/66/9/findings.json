@@ -139,6 +139,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "Not changed: hut-deck still has both short sides, at x 1079 and x 1097, in solid brown from the terrace ledge to the hut, darker than the plank edges beside them. The reach check counts the strip at (1079,1062) as closed by ink. The 3D view, looked at again, shows open ground between the posts. The ticket asks for it too: make the two sides no stronger than the plank edges, or leave them out where they cross the terrace (W-04). hut-body, hut-dome and hut-chimney stay as they are."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The solid sides are gone. The west side at x 1079 is now a faint line, 2 px at 40 %, thinner than the plank edges and about as pale. The east side at x 1097 is left out: it ran about 1 px beside the plank edge at x 1100 and the two made one thick bar; the deck ends about there in the texture. The front is left out too, as it lay on ledge-150. The reach check no longer names the strip at (1079,1062) as closed by ink. hut-body, hut-dome and hut-chimney are as they were.",
+     "changed": [
+      "hut-deck"
+     ]
     }
    ]
   },
@@ -173,6 +183,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The trees stand on the moved trunk outlines: tree-1 at 907,915, tree-2 at 1153,915, tree-3 at 1148,967, tree-6 at 955,1234. tree-4 went 4 px down to 1023,978, with its foot still inside its outline. tree-5 was clear and stays. Measured against drawing.svg with the width of the lines, every tree is at least 2 px clear of every line but its own outline; tree-3 is as clear of the outline of tree-2 above it. Size unchanged, no tree left out.",
+     "changed": [
+      "tree-1",
+      "tree-2",
+      "tree-3",
+      "tree-4",
+      "tree-6"
+     ]
     }
    ]
   },

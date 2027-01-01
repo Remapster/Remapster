@@ -1,14 +1,19 @@
 # Decorator, map 66/9, round r0
 
-One remark was new, hut-on-deck-h8. No findings were open.
+The ticket asks for trees and a deck that no longer hide the way. The run of 2026-12-31 had moved none of the trees in my files; the cartographer had moved four trunk outlines.
+
+## Findings
+
+- F002: fixed. Trees 1, 2, 3 and 6 stand on the moved trunk outlines, and tree 4 is 4 px further down. Every tree is at least 2 px clear of every line but its own trunk outline. None had to be left out.
+- F001: fixed. Of the deck only its west side is left, as a faint line no stronger than the plank edges. Its east side is the plank edge right beside it, its front the ledge.
 
 ## Remarks
 
-- hut-on-deck-h8: drawn, but its comparison with the other maps is open. The hut has its long front, the round tower with the chimney, and the wooden deck at the east end. The drawings of 66/3 and 66/7 are not in my folder, so I could not copy theirs. The shape is traced from this map's texture and 3D view.
+- hut-on-deck-h8: the hut stays as drawn, with a fainter deck. Its comparison with 66/3 and 66/7 is still open, as their drawings are not in my folder.
 
 ## Kept from the last run
 
-- The pool in the room at the north end (I-5), as a pond, and six conifers on the trunks in the two yards.
+- The pool in the room at the north end (I-5), as a pond, and tree 5.
 - No labels: the game map prints only its title, and there are no exits.
 - No stairs and no one-way arrows: the slopes are ramps, and ramps lead back up from the ledges.
 - The small stall below the hut is not drawn: the game map does not show it and no remark asks for it.
@@ -16,6 +21,6 @@ One remark was new, hut-on-deck-h8. No findings were open.
 ## Unsure of
 
 - Whether the hut looks the same as on 66/3 and 66/7. Someone who can see all three maps has to compare them.
-- The deck's two short sides cross the terrace way. People walk under the deck, so it has no fill, but the lines could be taken for a barrier.
+- Whether the one faint line still says "deck". If not, it can go: the hut reads without it.
+- Trees 2 and 3 now stand close, one above the other. They do not touch.
 - The hut covers a piece of the cliff wall, on purpose. decor-check names it.
-- Four of the six conifers pass over a piece of ledge.
