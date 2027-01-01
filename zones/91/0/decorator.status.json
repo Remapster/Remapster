@@ -75,6 +75,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "b7d2129ade8906916461f729d1548e5dc9958c5b",
+    "drawing.svg": "fa65e80d233fcab46c59518e5210e295b2df3cd2",
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
+    "walkable.geojson": "fd2eb6d98888d8684293064ecaf68726c15529d1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -188,7 +207,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "partings-arrow",
    "applies_to": {
     "box": [
      556,
@@ -197,6 +215,7 @@
      1326
     ]
    },
+   "id": "partings-arrow",
    "text": "The red arrow across ledge-4 follows the remark partings-drop-arrow: at (576, 1297), pointing north, 0.4 of its size. It stands on the vertical grid line at x 576, because the remark gives that spot. Nobody tried the drop in the game as far as I know.",
    "for": [
     "reviewer"
@@ -206,7 +225,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "crystal-chains-laid",
    "applies_to": {
     "box": [
      1328,
@@ -215,6 +233,7 @@
      1370
     ]
    },
+   "id": "crystal-chains-laid",
    "text": "chain.1 to chain.5 have the points of the remark crystal-ridges-as-chains; compose lays the links. Short bits of the walls under them show past the links where the walls run on to the cliff, by up to 10 px. The way round the north tip of chain.5 at (1388, 1289) is open on purpose (crystal-way-round). chain.4 in K-9 has no wall under it.",
    "for": [
     "reviewer",
@@ -223,6 +242,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "id": "shut-gates-marked",
+   "applies_to": {
+    "box": [
+     1074,
+     605,
+     1500,
+     1752
+    ]
+   },
+   "text": "By the remark ticket-2026-12-31 the nine gates _2j0 to _2j8 have the mark of R-03, two thin lines from wall to wall (gate.2j0.1 to gate.2j8.2). In mg view _2j0 to _2j4 have shut wooden leaves and _2j5 to _2j8 a grille down to the ground. The lines stand 2.5 px apart, as every way there is narrower than 12 px. All are plain: the remark names plain for gates opened by examining them, and nothing in the data here says how these nine open. Question to the editor: does any of them need a key or an item, or never open? The exit doors _2j9 and _2ja have no mark.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -293,6 +331,24 @@
    "outputs": {
     "decor.svg": "704da002df1520faaed1980117ebae82d7af5b86",
     "labels.json": "959bc7148641a4f9a758522a95aefd52477280fc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "b7d2129ade8906916461f729d1548e5dc9958c5b",
+    "drawing.svg": "fa65e80d233fcab46c59518e5210e295b2df3cd2",
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
+    "walkable.geojson": "fd2eb6d98888d8684293064ecaf68726c15529d1"
+   },
+   "outputs": {
+    "decor.svg": "1eee35c4b181f87e82fcd4c1a169f846079372ae",
+    "labels.json": "66075b1876a9f1c2aaa4a62a2cd8d49c22e6df93"
    }
   }
  ]
