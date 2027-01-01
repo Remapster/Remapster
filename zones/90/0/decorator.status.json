@@ -44,6 +44,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "07e19c463b0d1bba4a75e0fe09822ab687011bab",
+    "drawing.svg": "0f868092cae8a200134658821672497e40d8c66c",
+    "edges.geojson": "40026dbfb1206446995bb1ebe8eba740c4f36a1b",
+    "features.geojson": "df8c975e41f45e5de1fd4d0253f62bcb78ecc9d9",
+    "frame.json": "535f471f1ff80f44a3d28f58aeb8ec0468383b41",
+    "trim.json": "d2a722cc63bbd6ca3edf4b890fab05e14d0fdecf",
+    "walkable.geojson": "25c59ec31de44bf790d4d360baed4f542ab54535"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -88,13 +107,13 @@
     ]
    },
    "id": "gates-drawn",
-   "text": "The four gates are landmarks: two paper blocks each, with the way open at the door. The game map draws none; they are new in the data and stand across the ways to the exits. They lie over the walls on purpose, as the gates run on over the banks, so decor-check names them. The gap is drawn 6 px wide, a little wider than the door (4 px), so that it stays open between the outlines. The round towers beside the gates at I-11 and L-11 are left out as small.",
+   "text": "The four gates are landmarks: two paper blocks each. The game map draws none; they are new in the data and stand shut across the ways to the exits. Two thin ink lines close each gap (R-03, F003), plain between them, as the ticket says that a player opens these gates by examining them. The gap is drawn 6 px wide, a little wider than the door (4 px). Each pair lies within 1 px of its door's y, so that no line sticks out past the blocks. Blocks and lines lie over walls and floor on purpose, as the gates run on over the banks, so decor-check names the blocks. The round towers beside the gates at I-11 and L-11 are left out as small.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -207,11 +226,11 @@
    "at": "2026-12-28"
   },
   {
-   "id": "road-in-bay",
-   "text": "road.southwest-bay follows the line of road-in-bay-f11, 8 px wide with rounded ends. The texture shows the track about 3 to 5 px wide; the width is the one the remark asks for and that of the other roads. It joins no other road on purpose.",
    "applies_to": {
     "feature": "road.southwest-bay"
    },
+   "id": "road-in-bay",
+   "text": "road.southwest-bay follows the line of road-in-bay-f11, 8 px wide with rounded ends. The texture shows the track about 3 to 5 px wide; the width is the one the remark asks for and that of the other roads. It joins no other road on purpose.",
    "for": [
     "reviewer"
    ],
@@ -220,8 +239,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "maw-name",
-   "text": "The label teleport.maw_present_left:90, Pashhow Marshlands [S], came over from the original and is taken out: on this map it named the zone itself, and its leader ran through the right name. The maw here leads to Pashhow Marshlands (109), as exits.json has it. That name keeps its place and has the original's leader, as it stands 87 px from the maw. Its dot is 5.6 px from wall-4, as on the approved original.",
    "applies_to": {
     "box": [
      1300,
@@ -230,6 +247,8 @@
      1045
     ]
    },
+   "id": "maw-name",
+   "text": "The label teleport.maw_present_left:90, Pashhow Marshlands [S], came over from the original and is taken out: on this map it named the zone itself, and its leader ran through the right name. The maw here leads to Pashhow Marshlands (109), as exits.json has it. That name keeps its place and has the original's leader, as it stands 87 px from the maw. Its dot is 5.6 px from wall-4, as on the approved original.",
    "for": [
     "reviewer"
    ],
@@ -290,6 +309,24 @@
    "outputs": {
     "decor.svg": "a81ab00024e670b7bae23439ff3651396cf3e2be",
     "labels.json": "a6db1171d1b26f0c026747a7eadaf05a018a3715"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "07e19c463b0d1bba4a75e0fe09822ab687011bab",
+    "drawing.svg": "0f868092cae8a200134658821672497e40d8c66c",
+    "edges.geojson": "40026dbfb1206446995bb1ebe8eba740c4f36a1b",
+    "features.geojson": "df8c975e41f45e5de1fd4d0253f62bcb78ecc9d9",
+    "frame.json": "535f471f1ff80f44a3d28f58aeb8ec0468383b41",
+    "trim.json": "d2a722cc63bbd6ca3edf4b890fab05e14d0fdecf",
+    "walkable.geojson": "25c59ec31de44bf790d4d360baed4f542ab54535"
+   },
+   "outputs": {
+    "decor.svg": "11f6a4979f4426e8bc5c57369f20addfb4acd00f",
+    "labels.json": "c7d2377bb8c242a71aab85fa40c8a96bcb19eaf2"
    }
   }
  ]

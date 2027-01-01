@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "90/0",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -67,6 +67,75 @@
     "decorator:road-in-bay-f11": "followed"
    },
    "summary": "The new parts of this zone are in place: the north area, the two ways to Grauberg [S] with their gates, the tower at K-6 and the closed way at E-12. The rest is as on the original. The road in the bay at F-11 and the boulders at H-5 are now right, and nothing new was found."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:27Z",
+   "reviewed": {
+    "decor.svg": "a81ab00024e670b7bae23439ff3651396cf3e2be",
+    "drawing.svg": "0f868092cae8a200134658821672497e40d8c66c",
+    "labels.json": "a6db1171d1b26f0c026747a7eadaf05a018a3715",
+    "map.svg": "3fc24fb737f9a059f0fa106929c053db226829a0"
+   },
+   "coverage": {
+    "S1": "west edge of the new north area, one clean wall; right",
+    "S2": "the way in from G-5 is open and clear; the two boulder circles lie in the gap of door _2i4 and cover most of it, as the rocks do in the game",
+    "S3": "north area closed all round, road on its track, two small rocks as closed outlines; right",
+    "S4": "north bay and its rock are closed and clean; right",
+    "S5": "the gap between the two blocks of gate.rolanberry is open floor, though door _2i0 stands shut in 3D from side to side: new finding, R-03. The rest of the way is right.",
+    "S6": "hut on the south bank, clear of the way; sheet: height and texture show it there. The fences and posts of place 13 are too small to draw",
+    "S7": "tower drawn on open floor, old guard house and its name gone, pool edge meets the walls; right",
+    "S8": "no change drawn: the sheet shows only the same banks and ways as the original; the new objects are small and off the floor, so leaving them out is right",
+    "S9": "the maw's leader ends on its round hollow in the height map, as on the original; place 14 is a small tower past the bank, rightly left out",
+    "S10": "new bay and its road lie as in texture and heights; places 10 and 17 are small things on the bank, rightly left out. The gate at its south end is in S15",
+    "S11": "the gap between the two blocks of gate.beadeaux is open floor, though door _2i1 stands shut in 3D from side to side: new finding, R-03. The rest of the way is right.",
+    "S12": "wall-10 closes the way at the palisade and nothing is drawn behind it (E-11); right",
+    "S13": "place 11 lies on the bank top in the sheet, no floor and no way there; rightly left out",
+    "S14": "the way past the exit bends west and fades, the arrow points south below it; right. A short fence at about 850,1419 takes a quarter of the way, rightly left out",
+    "S15": "the gap between the two blocks of gate.grauberg-west is open floor, though door _2i3 stands shut in 3D from side to side: new finding, R-03. The rest of the way is right.",
+    "S16": "the gap between the two blocks of gate.grauberg-east is open floor, though door _2i2 stands shut in 3D from side to side: new finding, R-03. The rest of the way is right.",
+    "whole": "beside the original, the game map, the texture and the floor: no further way, wall, road or water differs. All four exit arrows point out of their ways and each name is the nearest to its tip. Only the shut gates are missing"
+   },
+   "summary": "The new parts of this zone are in place and the rest is as on the original. What the ticket asks for is not drawn yet: the four gates on the ways to the exits stand shut in the game and still look open on the map."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T04:41Z",
+   "reviewed": {
+    "decor.svg": "11f6a4979f4426e8bc5c57369f20addfb4acd00f",
+    "drawing.svg": "0f868092cae8a200134658821672497e40d8c66c",
+    "labels.json": "c7d2377bb8c242a71aab85fa40c8a96bcb19eaf2",
+    "map.svg": "e14c85df32fdfd01382305349110f0b2c87b7654"
+   },
+   "coverage": {
+    "K-4": "two thin lines now close the gap of gate.rolanberry from block to block; walls and floor go on through, the rest is as before",
+    "J-5": "wall-3 is clean and closed, nothing changed",
+    "K-5": "road, rocks and walls as before, all clean",
+    "L-4": "the exit way fades out and its arrow starts past it, clear of lines",
+    "L-5": "wall-2 is one clean line, nothing changed",
+    "J-9": "road, rocks and walls as before, clean",
+    "K-9": "both ways at the south side stay open, road clean",
+    "J-10": "way to K-10 open, shore meets wall-9; unchanged",
+    "K-10": "two thin lines close the gap of gate.beadeaux; the loop of ways north of it is open and unchanged",
+    "L-9": "the narrow way bends through open and clean, unchanged",
+    "L-10": "east edge of the bay is one clean wall, unchanged",
+    "F-10": "roads, rocks and walls as before, clean",
+    "G-10": "road end and wall-8 as before, clean",
+    "F-11": "bay, its road and the fading way past the exit as before",
+    "G-11": "two thin lines close the gap of gate.grauberg-west; the way south of it goes on as before",
+    "H-10": "road and walls as before, clean",
+    "I-10": "road clear of the walls, shore of Hexmarsh as before",
+    "H-11": "two thin lines close the gap of gate.grauberg-east; walls and floor go on south of it",
+    "I-11": "way from the shore to the gate open, wall-9 meets the shore; unchanged",
+    "J-11": "Hexmarsh closed by its wall, name clear of it; unchanged",
+    "K-11": "the bend south of gate.beadeaux goes on with walls and floor, unchanged",
+    "L-11": "exit way fades out, its arrow starts past it, clear of lines",
+    "H-12": "way past the exit bends east and fades as before",
+    "I-12": "arrow south stands clear below the fading way, unchanged"
+   },
+   "summary": "The four gates on the ways to the exits now read as shut: two thin lines cross each gap from block to block, as the ticket and R-03 ask. Blocks, walls and floor are as before, and nothing new was found."
   }
  ],
  "findings": [
@@ -164,6 +233,59 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the larger circle is centred on the gap at 998,657.5 and the smaller stands beside it on the floor; they read as rocks in the narrowest part of the way"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "K-4/c4",
+   "box": [
+    1406,
+    540,
+    1444,
+    551
+   ],
+   "ids": [
+    "gate.rolanberry",
+    "gate.beadeaux",
+    "gate.grauberg-east",
+    "gate.grauberg-west"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "The four shut gates look like open gaps",
+   "text": "All four gates stand shut across the only way to their exit, but the map shows an open gap of 6 px between two blocks, so a player thinks the way is free. mg view from both sides shows a grille in the stone arch of _2i0 at K-4 (1425,547), and from the front a spiked leaf from side to side in _2i1 at K-10 (1456,1338), _2i2 at H-11 (1072,1436) and _2i3 at G-11 (849,1408). R-03 (2026-12-31) wants a gate that stands shut across an open way as two thin lines.\nRight: at each gate two closed rm-f-ink shapes on decorations, each 1.5 px thick, straight from west to east across the gap, with 2.5 px between them, as the way is narrower than 12 px there. They run from the inner edge of one block to that of the other and touch both: x 1422 to 1428 for gate.rolanberry, 1453 to 1459 for gate.beadeaux, 1069 to 1075 for gate.grauberg-east, 852 back to 846 for gate.grauberg-west. Centre each pair on its door's y, moved by up to 1 px where a line would else stick out past the blocks. Leave the space between the lines plain: these gates open when a player examines them, as the ticket says. The blocks, walls and floor stay as they are.\nAlso in: K-10/d4, H-11/d3, G-11/a2.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each of the four gates now has two closed rm-f-ink lines across its gap, 1.5 px thick with 2.5 px between them, from the inner edge of one block to that of the other, plain between. 3D views show a grille in _2i0 and a spiked leaf from side to side in the other three. The pair is centred on y 546 at gate.rolanberry, 1339 at gate.beadeaux and 1407 at gate.grauberg-west, each 1 px from its door so that no line sticks out past the blocks, and on the door's own y 1436 at gate.grauberg-east. Blocks, walls and floor are as they were.",
+     "changed": [
+      "gate.rolanberry-shut",
+      "gate.grauberg-west-shut",
+      "gate.grauberg-east-shut",
+      "gate.beadeaux-shut"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "at zoom 16 each of the four gaps has two straight ink lines 1.5 px thick, 2.5 px apart, touching both blocks and sticking out past neither; the space between is plain and walls and floor go on through"
     }
    ]
   }
