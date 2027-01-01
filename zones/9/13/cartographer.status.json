@@ -41,6 +41,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "af89292fe9c5af3cc4c65494926231bb36389c7a",
+    "edges.geojson": "0b79bcd025764734ede4585a62e79597192b2b6e",
+    "features.geojson": "3b6afdb7742ce73d929c1daae8a2b72277ace5f7",
+    "frame.json": "c7eaeee0d4d84c31b08093c2b7ed454e6110dace",
+    "trim.json": "755ceb5600f3535d4717a0a3c5789c652fc7418e",
+    "walkable.geojson": "2d43c0b062a53eb71d7bbb0947c90ebf82021a86"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -214,6 +232,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-22"
+  },
+  {
+   "id": "round-halls",
+   "applies_to": {
+    "box": [
+     898,
+     834,
+     1150,
+     958
+    ]
+   },
+   "text": "The walls of the two round halls are now true arcs of radius 58 px, and the floor's edge follows the same arcs (remark round-halls-smooth). The ends at the corridors are where they were. The rings of the two lift platforms in the middle, and the short bends of the corridor walls at (918, 935) and (1130, 935), keep their straight pieces on purpose: the remark says that everything else stays.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -260,6 +297,22 @@
    },
    "outputs": {
     "drawing.svg": "828874fa68df75ee694a199c37571180425ba870"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "af89292fe9c5af3cc4c65494926231bb36389c7a",
+    "edges.geojson": "0b79bcd025764734ede4585a62e79597192b2b6e",
+    "features.geojson": "3b6afdb7742ce73d929c1daae8a2b72277ace5f7",
+    "frame.json": "c7eaeee0d4d84c31b08093c2b7ed454e6110dace",
+    "trim.json": "755ceb5600f3535d4717a0a3c5789c652fc7418e",
+    "walkable.geojson": "2d43c0b062a53eb71d7bbb0947c90ebf82021a86"
+   },
+   "outputs": {
+    "drawing.svg": "472e279085769bd16f9dc61458a3df02b4197a35"
    }
   }
  ]
