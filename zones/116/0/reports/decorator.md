@@ -1,6 +1,22 @@
 # Decorator, map 116/0
 
-## This run (regeneration ticket: the map numbers under exit names, #92)
+## This run (regeneration ticket: changed feedback on the towers)
+There were no findings to answer. Decor and labels already follow all four remarks, so neither file was changed. I compared the preview with the game map.
+
+Remarks:
+- **horutoto-towers-on-their-place**: holds. The three towers are the stencil in its own size, 40 by 53 px, with the middle of the foot at (976,440), (1328,952) and (1232,1400). No stairs and no wall seen from above.
+- **horutoto-towers-leaders**: holds. The three names have a leader and no arrow, with the dots at (976,434), (1328,946) and (1232,1394) and the courses the remark describes.
+- **lake-name-beside-lake**: holds. The name stands at (612,1152), two centred lines, no leader.
+- **banner-windurst**: holds. The banner stands at (120,983), at 80 % of its size; the search still finds no place for the full size. There is no small label windurst.
+
+The label check, the leader check and the decor check are clean. In handoff.json only the wording of one-way-arrows-new changed, as the arrows are no longer new.
+
+Unsure:
+- The six one-way arrows rest on the simulated walker and the height map, not on a test in the game.
+- The banner is about 660 px from the Windurst exit; the lake's name has its given place between them.
+
+# Earlier run of 2026-12-30
+## Ticket (regeneration ticket: the map numbers under exit names, #92)
 There were no findings to answer.
 
 Remarks:

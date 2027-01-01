@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster" width="2048" height="2048" viewBox="0 0 512 512">
-<metadata><rm:mapgen map="243/0" zone="243" map_id="0" file_id="5492" off_x="-256" off_y="-256" scale="4" vectors="1" tool="tools/mapgen compose" drawing="4f2d46c8a7158da7" tokens="7bd3bd0e937d16cc" level="none"/></metadata>
+<metadata><rm:mapgen map="243/0" zone="243" map_id="0" file_id="5492" off_x="-256" off_y="-256" scale="4" vectors="1" tool="tools/mapgen compose" drawing="4f2d46c8a7158da7" tokens="e6f5816bccc4ee1c" level="none"/></metadata>
 <defs><style id="rm-tokens">/* Generated from assets/style/tokens.json by tools/style/build.py. Change the tokens, not this block. */
 /* Strokes in px at 2048, for stencils and the preview: rm-s-NAME */
 .rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -15,6 +15,7 @@
 .rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
 .rm-s-jump{fill:none;stroke:#9c2f2a;stroke-width:6;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:12.6 6.9}
+.rm-s-barrier{fill:none;stroke:#432206;stroke-width:1.25;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
 .rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
@@ -35,6 +36,7 @@
 .rm-m-slope{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-m-wood{fill:none;stroke:#7e522e;stroke-width:0.375;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
 .rm-m-jump{fill:none;stroke:#9c2f2a;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:3.15 1.725}
+.rm-m-barrier{fill:none;stroke:#432206;stroke-width:0.3125;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-room_below{fill:none;stroke:#432206;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:1.25 0.75}
 .rm-m-grid{fill:none;stroke:#d9d0bb;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-ruler{fill:none;stroke:#b0888a;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
@@ -82,7 +84,11 @@
 .rm-f-wave_green{fill:#86c06c}
 .rm-f-wave_blue{fill:#4672bc}
 .rm-f-wave_purple{fill:#9a6fa8}
+.rm-f-mesh{fill:#dfc796}
+.rm-f-mesh_ground{fill:#a48557}
 .rm-f-one_way{fill:#9c2f2a}
+.rm-f-barrier{fill:#94452e}
+.rm-f-gate_locked{fill:#d8971a}
 .rm-f-one_way_light{fill:#fff3cf}
 .rm-c-paper{stroke:#edd08e}
 .rm-c-floor_built{stroke:#f1daa4}
@@ -123,7 +129,11 @@
 .rm-c-wave_green{stroke:#86c06c}
 .rm-c-wave_blue{stroke:#4672bc}
 .rm-c-wave_purple{stroke:#9a6fa8}
+.rm-c-mesh{stroke:#dfc796}
+.rm-c-mesh_ground{stroke:#a48557}
 .rm-c-one_way{stroke:#9c2f2a}
+.rm-c-barrier{stroke:#94452e}
+.rm-c-gate_locked{stroke:#d8971a}
 .rm-c-one_way_light{stroke:#fff3cf}
 /* Labels in px at 2048: rm-t-NAME */
 .rm-t-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:38px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
@@ -368,7 +378,7 @@
 <g id="decorations.art" inkscape:groupmode="layer" inkscape:label="decorations.art"/>
 </g>
 <g id="labels" inkscape:groupmode="layer" inkscape:label="labels"><g id="labels.gen">
-<g id="exit.zone_line:z6r0.arrow"><path class="rm-m-leader" d="M256.00,345.02 L256.00,352.52"/><path class="rm-f-label" d="M256.00,356.02 L254.12,350.77 L256.00,352.27 L257.88,350.77 Z"/></g><g id="exit.residential:zmrm.leader"><path class="rm-m-leader" d="M295.25,317.00 L371.25,350.50 L379.15,350.50"/><circle class="rm-f-label" cx="295.25" cy="317.00" r="0.6"/></g><g id="exit.residential:zmrm.arrow"><path class="rm-m-leader rm-c-label_residential" d="M295.25,321.00 L295.25,327.60"/><path class="rm-f-label_residential" d="M295.25,331.10 L293.38,325.85 L295.25,327.35 L297.12,325.85 Z"/></g><g id="agent:auction-house.leader"><path class="rm-m-leader" d="M199.25,262.50 L146.00,226.50 L119.45,226.50"/><circle class="rm-f-label" cx="199.25" cy="262.50" r="0.6"/></g><g id="agent:embassy-sandoria.leader"><path class="rm-m-leader" d="M232.50,296.00 L172.50,349.75 L110.95,349.75"/><circle class="rm-f-label" cx="232.50" cy="296.00" r="0.6"/></g><g id="agent:embassy-bastok.leader"><path class="rm-m-leader" d="M264.50,318.50 L161.75,406.25 L134.70,406.25"/><circle class="rm-f-label" cx="264.50" cy="318.50" r="0.6"/></g><g id="agent:embassy-windurst.leader"><path class="rm-m-leader" d="M281.75,284.00 L385.00,314.25 L394.30,314.25"/><circle class="rm-f-label" cx="281.75" cy="284.00" r="0.6"/></g><use id="labels.glow" xlink:href="#labels.text" href="#labels.text" filter="url(#rm-label-glow)" opacity="0.52" style="mix-blend-mode:screen"/><g id="labels.text"><text id="exit.zone_line:z6r0" class="rm-mt-exit_city" text-anchor="middle"><tspan x="256.00" y="367.12">Upper Jeuno</tspan></text><text id="exit.residential:zmrm" class="rm-mt-exit rm-f-label_residential" text-anchor="start" style="fill:#5d5477"><tspan x="381.25" y="353.65">Residential</tspan><tspan x="381.25" y="364.67">Area</tspan></text><text id="agent:palace" class="rm-mt-building" text-anchor="middle"><tspan x="256.00" y="108.97">Grand Duke Palace</tspan></text><text id="agent:quadrangle" class="rm-mt-region" text-anchor="middle"><tspan x="245.00" y="263.05">Quadrangle</tspan></text><text id="agent:auction-house" class="rm-mt-building" text-anchor="start"><tspan x="62.50" y="220.72">Upper</tspan><tspan x="62.50" y="229.65">Auction House</tspan></text><text id="agent:embassy-sandoria" class="rm-mt-building" text-anchor="start"><tspan x="66.75" y="352.23">Embassy of</tspan><tspan x="66.75" y="361.15">San d'Oria</tspan></text><text id="agent:embassy-bastok" class="rm-mt-building" text-anchor="start"><tspan x="90.50" y="408.73">Embassy of</tspan><tspan x="90.50" y="417.65">Bastok</tspan></text><text id="agent:embassy-windurst" class="rm-mt-building" text-anchor="start"><tspan x="396.00" y="316.73">Embassy of</tspan><tspan x="396.00" y="325.65">Windurst</tspan></text></g></g>
+<g id="exit.zone_line:z6r0.arrow"><path class="rm-m-leader" d="M256.00,345.02 L256.00,352.52"/><path class="rm-f-label" d="M256.00,356.02 L254.12,350.77 L256.00,352.27 L257.88,350.77 Z"/></g><g id="exit.residential:zmrm.leader"><path class="rm-m-leader" d="M295.25,317.00 L371.25,350.50 L379.15,350.50"/><circle class="rm-f-label" cx="295.25" cy="317.00" r="0.6"/></g><g id="exit.residential:zmrm.arrow"><path class="rm-m-leader rm-c-label_residential" d="M295.25,321.00 L295.25,327.60"/><path class="rm-f-label_residential" d="M295.25,331.10 L293.38,325.85 L295.25,327.35 L297.12,325.85 Z"/></g><g id="agent:auction-house.leader"><path class="rm-m-leader" d="M199.25,262.50 L146.00,226.50 L119.45,226.50"/><circle class="rm-f-label" cx="199.25" cy="262.50" r="0.6"/></g><g id="agent:embassy-sandoria.leader"><path class="rm-m-leader" d="M232.50,296.00 L172.50,349.75 L110.95,349.75"/><circle class="rm-f-label" cx="232.50" cy="296.00" r="0.6"/></g><g id="agent:embassy-bastok.leader"><path class="rm-m-leader" d="M264.50,318.50 L161.75,406.25 L134.70,406.25"/><circle class="rm-f-label" cx="264.50" cy="318.50" r="0.6"/></g><g id="agent:embassy-windurst.leader"><path class="rm-m-leader" d="M281.75,284.00 L385.00,314.25 L394.30,314.25"/><circle class="rm-f-label" cx="281.75" cy="284.00" r="0.6"/></g><g id="agent:dynamis-jeuno.leader"><path class="rm-m-leader" d="M282.50,297.50 L328.75,313.25 L334.45,313.32"/><circle class="rm-f-label" cx="282.50" cy="297.50" r="0.6"/></g><g id="agent:dynamis-jeuno-d.leader"><path class="rm-m-leader" d="M203.75,282.75 L181.75,282.75 L181.75,273.02"/><circle class="rm-f-label" cx="203.75" cy="282.75" r="0.6"/></g><use id="labels.glow" xlink:href="#labels.text" href="#labels.text" filter="url(#rm-label-glow)" opacity="0.52" style="mix-blend-mode:screen"/><g id="labels.text"><text id="exit.zone_line:z6r0" class="rm-mt-exit_city" text-anchor="middle"><tspan x="256.00" y="367.12">Upper Jeuno</tspan></text><text id="exit.residential:zmrm" class="rm-mt-exit rm-f-label_residential" text-anchor="start" style="fill:#5d5477"><tspan x="381.25" y="353.65">Residential</tspan><tspan x="381.25" y="364.67">Area</tspan></text><text id="agent:palace" class="rm-mt-building" text-anchor="middle"><tspan x="256.00" y="108.97">Grand Duke Palace</tspan></text><text id="agent:quadrangle" class="rm-mt-region" text-anchor="middle"><tspan x="245.00" y="263.05">Quadrangle</tspan></text><text id="agent:auction-house" class="rm-mt-building" text-anchor="start"><tspan x="62.50" y="220.72">Upper</tspan><tspan x="62.50" y="229.65">Auction House</tspan></text><text id="agent:embassy-sandoria" class="rm-mt-building" text-anchor="start"><tspan x="66.75" y="352.23">Embassy of</tspan><tspan x="66.75" y="361.15">San d'Oria</tspan></text><text id="agent:embassy-bastok" class="rm-mt-building" text-anchor="start"><tspan x="90.50" y="408.73">Embassy of</tspan><tspan x="90.50" y="417.65">Bastok</tspan></text><text id="agent:embassy-windurst" class="rm-mt-building" text-anchor="start"><tspan x="396.00" y="316.73">Embassy of</tspan><tspan x="396.00" y="325.65">Windurst</tspan></text><text id="agent:dynamis-jeuno" class="rm-mt-door" text-anchor="start"><tspan x="335.75" y="315.27">Dynamis -</tspan><tspan x="335.75" y="322.10">Jeuno</tspan></text><text id="agent:dynamis-jeuno-d" class="rm-mt-door" text-anchor="start"><tspan x="156.75" y="263.27">Dynamis -</tspan><tspan x="156.75" y="270.10">Jeuno [D]</tspan></text></g></g>
 <g id="labels.art" inkscape:groupmode="layer" inkscape:label="labels.art"/>
 </g>
 <g id="ornaments" inkscape:groupmode="layer" inkscape:label="ornaments"><g id="ornaments.gen">

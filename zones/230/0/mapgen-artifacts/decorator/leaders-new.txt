@@ -1,0 +1,70 @@
+leaders: NOT OK, 4 of 11: shop.tavern crosses 3 lines: floor-54, wall-t223bb, wall-t942c3 (floor-54: its own room's outline) (one line may be crossed: its own room's outline, or the street edge); shop.grocery crosses 7 lines: floor-58, wall-12, wall-7, wall-t01cb5, wall-t14db2, wall-tccbd9, wall-tf32f9 (floor-58: its own room's outline) (one line may be crossed: its own room's outline, or the street edge), runs along stairs.garden (stairs) for 21 px; auction.south ends on no drawn floor, crosses 2 lines: wall-t4cc2d, wall-tcf75e (one line may be crossed: its own room's outline, or the street edge); door.dynamis has its dot 6 px from tree.lion-n: 1598,712 has 14 px free, crosses 2 lines: tree.lion-n, wall-t942c3 (one line may be crossed: its own room's outline, or the street edge)
+place.manor  "Count Caffaule's / Manor"  straight, 192.1 px, 0 bends, from 218,774
+    end: floor floor-59; door door._6e0 13.8 px away; room outline floor-59
+    ends on room 335's data floor
+    crosses 1 line: floor-59 (floor-59: its own room's outline)
+    crossing interiors floor-59 at 218,749
+shop.tavern  "Lion Springs / Tavern"  straight, 367.6 px, 1 bends, from 1435,711
+    end: floor floor-54; door door._6en 32.5 px away; room outline floor-54; markers restaurant
+    ends on room 329's data floor
+    crosses 3 lines: floor-54, wall-t223bb, wall-t942c3 (floor-54: its own room's outline) (one line may be crossed: its own room's outline, or the street edge)
+    crossing walls wall-t223bb at 1651,640
+    crossing interiors floor-54 at 1482.2,663.8
+    crossing walls wall-t942c3 at 1713,640
+shop.blades  "Helbort's / Blades"  straight, 419.5 px, 2 bends, from 1395,892
+    end: floor floor-56; door door._6eo 43.3 px away; room outline floor-56
+    ends on room 331's data floor
+    crosses 1 line: floor-56 (floor-56: its own room's outline)
+    crossing interiors floor-56 at 1375,872
+shop.armour  "Rosel's Armour / Shop"  straight, 506.3 px, 2 bends, from 1398,966
+    end: floor floor-57; door door._6eq 38.9 px away; room outline floor-57
+    ends on room 332's data floor
+    crosses 1 line: floor-57 (floor-57: its own room's outline)
+    crossing interiors floor-57 at 1380,948
+shop.grocery  "Raimbroy's / Grocery"  straight, 290.1 px, 0 bends, from 700,950
+    end: floor floor-58; door door._6e8 52.6 px away; room outline floor-58; markers restaurant
+    ends on room 333's data floor
+    crosses 7 lines: floor-58, wall-12, wall-7, wall-t01cb5, wall-t14db2, wall-tccbd9, wall-tf32f9 (floor-58: its own room's outline) (one line may be crossed: its own room's outline, or the street edge)
+    runs along stairs.garden (stairs) for 21 px
+    crossing walls wall-tccbd9 at 700,781
+    crossing walls wall-12 at 700,819
+    crossing walls wall-tf32f9 at 700,833
+    crossing walls wall-t01cb5 at 700,844
+    crossing walls wall-7 at 700,884
+    crossing walls wall-t14db2 at 700,908
+    crossing interiors floor-58 at 700,920
+guild.tanners  "Tanners' Guild"  straight, 221.6 px, 1 bends, from 555,1057
+    end: floor floor-53; door door._6e7 24.8 px away; room outline floor-53; markers tanner
+    ends on room 326's data floor
+    crosses 1 line: floor-53 (floor-53: its own room's outline)
+    crossing interiors floor-53 at 530,1082
+shop.sundries  "Taumila's Sundries"  straight, 251.2 px, 1 bends, from 690,1100
+    end: floor floor-55; door door._6ea 40.8 px away; room outline floor-55
+    ends on room 330's data floor
+    crosses 1 line: floor-55 (floor-55: its own room's outline)
+    crossing interiors floor-55 at 672,1118
+auction.south  "South Auction / House"  straight, 272.6 px, 1 bends, from 1064,1255
+    end: no drawn floor; door door._6ey 139.8 px away
+    ends on no drawn floor
+    crosses 2 lines: wall-t4cc2d, wall-tcf75e (one line may be crossed: its own room's outline, or the street edge)
+    crossing walls wall-t4cc2d at 1044.5,1274.5
+    crossing walls wall-tcf75e at 1031.5,1287.5
+stables  "Chocobo Stables"  straight, 193.2 px, 1 bends, from 1130,1398
+    end: floor floor-33; door door._6ey 15.3 px away; room outline (none found)
+    ends on room 328's data floor (the room its anchor is in or near: no `room` given)
+    crosses 1 line: stables.back
+    also crosses its own building's lines, which is fine: stables, wall-tcf75e
+    crossing walls wall-tcf75e at 1130,1420
+    crossing landmarks stables at 1130,1409
+    crossing decorations stables.back at 1130,1470
+door.dynamis  "Dynamis - San d'Oria"  straight, 83.5 px, 0 bends, from 1606,716
+    end: floor floor-35; door door._6en 133.2 px away
+    has its dot 6 px from tree.lion-n: 1598,712 has 14 px free
+    crosses 2 lines: tree.lion-n, wall-t942c3 (one line may be crossed: its own room's outline, or the street edge)
+    crossing decorations tree.lion-n at 1609,716.4
+    crossing walls wall-t942c3 at 1656.3,722.3
+door.dynamis-d  "Dynamis - / San d'Oria [D]"  straight, 100.1 px, 0 bends, from 1355,1242
+    end: floor floor-19, floor-20; door door._6ey 264.4 px away
+    crosses 1 line: wall-t455fb
+    crossing walls wall-t455fb at 1355,1256
+11 leaders. Rules: ends on its room's data floor; crosses at most one line (its own outline, or the street edge); never along a line (<4 px for >16 px) nor beside another leader (<12 px)
