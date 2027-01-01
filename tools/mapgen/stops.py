@@ -107,7 +107,7 @@ def seeds(bundle, client, ground, part, on_floor):
     boxes = [b for b in reach.rid_boxes(client, bundle.frame()['zone']) if b.kind in ('z', '_', '@')]
     of = None if alternate.of_its_own(bundle) else alternate.original(bundle)
     if of and not any(b.kind == 'z' for b in boxes):          # Dynamis: where the original's are
-        boxes += [b for b in reach.rid_boxes(client, int(of.split('/')[0])) if b.kind == 'z']
+        boxes += [b for b in reach.lent_boxes(bundle, client, of) if b.kind == 'z']
     tree, out = cKDTree(np.stack([ground.x, ground.n], 1)), []
     for b in boxes + reach.extra_seeds(load_settings(bundle.map)):
         at = np.array(tree.query_ball_point((b.x, b.n), math.hypot(b.size[0], b.size[2]) / 2 + 2), int)

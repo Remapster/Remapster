@@ -3,7 +3,7 @@
  "trims": [
   {
    "name": "island",
-   "why": "the whole island: beaches, sand clearings and the ways between them",
+   "why": "the whole island: sandy glades and beaches, joined by ways that run under the overgrown rock",
    "target": [
     {
      "source": "main"
@@ -11,77 +11,36 @@
    ],
    "ops": [
     {
-     "op": "cut",
-     "above": 2,
-     "why": "the rock walls lean over the sand and close to tunnels between the clearings; the jungle ground lies on top of them"
-    },
-    {
-     "op": "drop",
-     "names": [
-      "_par_w1",
-      "_par_w10",
-      "_par_w11",
-      "_par_w12",
-      "_par_w13",
-      "_par_w2",
-      "_par_w2b",
-      "_par_w3",
-      "_par_w4",
-      "_par_w7",
-      "_par_w8",
-      "_par_w9",
-      "_rz_yasi_m",
-      "_yu_w03_h",
-      "_yu_w27_h",
-      "_yu_w27b_h",
-      "_yu_w30_h",
-      "_yu_w34_h"
-     ],
-     "why": "bushes, palms and hanging plants over the sand: no floor, the decorator draws trees as stencils"
-    },
-    {
      "op": "notfloor",
-     "box": [
-      200,
-      225,
-      305,
-      350
+     "names": [
+      "rz_sima_st1_m"
      ],
      "h": [
       12.5,
       14.5
      ],
-     "why": "small ledges in the leaning rock walls, 10 yalms over the sand: nobody gets up there"
+     "why": "narrow ledges high on the overhanging rock walls, about 10 yalms over the sand and with no way up"
     },
     {
      "op": "notfloor",
      "names": [
       "rz_iwa1_m",
       "rz_iwa2_m",
-      "rz_iwa3_m",
-      "rz_isi1",
-      "rz_isi2",
-      "rz_isi3"
-     ],
-     "why": "tops of boulders with steep sides, on the sand and in the shallows: people walk round them"
-    },
-    {
-     "op": "drop",
-     "names": [
-      "rz_iwa1_m",
-      "rz_iwa2_m",
       "rz_iwa3_m"
      ],
-     "why": "the boulders on the sand: the floor goes on under them, and the game map does not draw them"
+     "why": "tops of boulders with steep sides, 1 to 7 yalms over the sand"
     },
     {
-     "op": "keep",
+     "op": "notfloor",
      "names": [
-      "rz_isi1",
-      "rz_isi2",
-      "rz_isi3"
+      "cam_kabe"
      ],
-     "why": "the rocks in the shallows off the beaches: no floor under them"
+     "why": "the small awning over the end of the pier: a canopy top, with the deck under it"
+    },
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the overgrown rock over the ways, its overhanging walls, and the palm crowns"
     },
     {
      "op": "keep",
@@ -89,7 +48,7 @@
       "kazan01",
       "kazan02"
      ],
-     "why": "the mountains the game map draws; no floor under them"
+     "why": "the two mountains the game map draws; no floor under them"
     },
     {
      "op": "keep",
@@ -98,7 +57,16 @@
       "koji_m1",
       "koji_s1"
      ],
-     "why": "the small isles in the water, which the game map draws; no floor under them"
+     "why": "the islets the game map draws; no floor under them"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "rz_cl_coi1_m",
+      "rz_cl_coo1_m",
+      "rz_cl_st1_m"
+     ],
+     "why": "the land round the water, whose edge is the shore the game map draws"
     }
    ]
   }
