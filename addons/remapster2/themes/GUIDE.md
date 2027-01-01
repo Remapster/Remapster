@@ -181,7 +181,7 @@ The maps are green now, and the rocks are gone from them. What you leave out is 
 | `stairs`, `drawing`, `trail` | the steps of stairs, the outlines of what is drawn on the ground, and dashed lines for ways under something |
 | `water`, `water-edge`, `water-line`, `pond` | seas, lakes and rivers, their edges, waves, and small ponds |
 | `grass`, `tree`, `palm`, `canopy`, `rock`, `mountain`, `crystal` | what grows or stands there |
-| `one-way`, `one-way-edge` | the arrows where one can only go one way, and the edge around them |
+| `one-way`, `one-way-edge` | the arrows where one can only go one way, and the edge around them; `one-way` also the bars where a barrier closes a way |
 | `way-out`, `way-home` | the arrows at the ways to other maps and to the Residential Area, and the names there when they have no plate |
 | `shadow`, `light` | the darkest and the lightest shade of the ground |
 | `grid` | the lines between the cells. On a dark paper they make everything lighter, on a light one darker, so walls show through them |

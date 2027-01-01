@@ -1587,6 +1587,7 @@ Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on
 - What compose draws of it by itself, the ground's darker edge, the shadow at drops and the tapered line ends: section 39.
 - Water in a city has the colour of the sea (S-03, Spalose, 2026-12-23), and `measure.py water` writes `rm-f-water` on every map. The class `rm-f-water_city` stays for older decor, in that same colour, and no role is offered it.
 - A road in the open is a filled band of ~~`rm-f-floor_built`~~ `rm-f-road` (section 39) in the decor (Spalose, 2026-12-23), no longer two dashed lines. It is a decoration: no tool takes it for floor.
+- A barrier that always closes a way (E-15; Akaden, 2026-12-31) is a bar in the decor, `rm-f-barrier rm-s-barrier` on `decorations`, where a remark asks for it. It is a drawing instruction: no tool looks for such barriers, and none takes the bar for a wall.
 - The brief says city, world, dungeon or battlefield, and what most walls there are. Only a city has "streets".
 - The share of walls along the main directions (L12) is asked of a city only.
 - The decorator's classes leave out `floor_edge` and `pit` (compose's), `mountain_wash` (the stencils'), `edge_glow` and `water_city` (older maps'), unless the map's decor has them from before.
