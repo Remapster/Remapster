@@ -75,6 +75,38 @@
     "whole": "Beside the original the four closings, their exit labels and five building names differ, all rightly. Two names that should differ do not: Dynamis - Bastok (K-8, L-8) and Dynamis - Bastok [D] (H-9, I-9) are ways in from Bastok Mines and do not belong here; raised. No other way, wall, road, water or building differs on the game map, texture or walkable floor. Auction house porch (H-8): called out of reach, but open steps lead up on the texture and the game map, so it stays floor. The ground out of reach at E-8 is under gold shapes, as on the game map."
    },
    "summary": "The four gone exits are closed and five buildings nobody can enter here have lost their names, all rightly. The update of the original brought two labels for the ways into Dynamis, which are wrong on the Dynamis map itself. The one way out, to Bastok Mines, has no name."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T06:55Z",
+   "reviewed": {
+    "decor.svg": "014f270b97dd375463bb585a4db879630b568e40",
+    "drawing.svg": "9faac5bb4c678e3d2b2918247a59d09c29b095cd",
+    "labels.json": "f0129ad6d926fb66d1369b837654755561930458",
+    "map.svg": "0dd7ada13ab25c1e013539df17d198ed6edd6ccd"
+   },
+   "coverage": {
+    "J-7": "Unchanged and clean: walkway, sunken street and gold blocks as before.",
+    "K-7": "Unchanged and clean; gold blocks without a name, as it should be.",
+    "J-8": "Unchanged and clean: open way east to the Mog Court.",
+    "K-8": "door.dynamis is gone. The dot of Bastok Mines lies on clear floor, far from every wall, and its leader runs clear of the lines beside it.",
+    "G-8": "Unchanged: Depot with its covered way and yard, as on the original.",
+    "G-9": "Unchanged: the leader of South Auction House crosses three lines, as on the approved original.",
+    "H-8": "Unchanged: auction house porch with open steps, kept as floor as in r0.",
+    "I-8": "Unchanged: east half of the auction house and its steps, clean.",
+    "H-9": "The name door.dynamis_d is gone without a trace; square and steps are whole.",
+    "I-9": "Dot, leader and name of door.dynamis_d are gone; the floor beside the steps is clear, the stables are unchanged.",
+    "L-8": "Bastok Mines stands east of the court in the door type, small and pale, clear of every line and between two grid lines. Its leader crosses the shut east wall only; no exit arrow, rightly.",
+    "L-9": "Unchanged: court corner and the cliff line south of it, clean.",
+    "M-9": "Empty paper but for the tapered end of the cliff line, as on the original.",
+    "J-9": "Unchanged: stables without a name, forecourt open to the north, street wall as on the data.",
+    "K-9": "Unchanged: south side of the Mog Court, closed and clean.",
+    "J-10": "Unchanged: south wall of the stables and the cliff line below it.",
+    "H-10": "Unchanged: south gate closed between its towers, South Gate clear of all lines.",
+    "I-10": "Unchanged: foot of the steps, street wall and cliff line, clean."
+   },
+   "summary": "The two names of the ways into Dynamis are gone and the way out to Bastok Mines has its name. The four closings and the five building names that were taken out stay right. Nothing is open."
   }
  ],
  "findings": [
@@ -94,7 +126,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Two labels name ways into Dynamis on the Dynamis map itself",
@@ -117,6 +149,13 @@
       "door.dynamis",
       "door.dynamis_d"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both labels are gone with leaders and dots, in labels.json and on the finished map at K-8, L-8, H-9 and I-9; the floor there is whole."
     }
    ]
   },
@@ -132,7 +171,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The way out to Bastok Mines has no name",
@@ -154,6 +193,13 @@
      "changed": [
       "door.bastok_mines"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Bastok Mines stands east of the Mog Court in the door type, with no arrow. Its dot lies on clear floor 27 px from the marker, and its leader crosses the east wall only. Whether people only arrive there is a question for the editors, in the report."
     }
    ]
   }
