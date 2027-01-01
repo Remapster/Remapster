@@ -100,6 +100,30 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4d4f7b3ca83027bb95ade8c31c74ea512fd7fa02",
+    "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+    "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+    "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+    "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+    "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+    "walkable.geojson": "807135bc37e4412711c7a7c7916c6567f386b0d4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -187,13 +211,14 @@
     ]
    },
    "id": "gate-i9",
-   "text": "The wooden gate (door _271) in I-9 is not drawn: the game map does not show it, and a line across the way would read as closed.",
+   "text": "The camp's outer gate (door _271) in I-9 is drawn as camp-gate by the remark camp-gate: two thin lines across the way, plain between them, as a player opens it by examining it. The game map does not show it. The walls stay open at it and the floor goes on.",
    "for": [
-    "reviewer"
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -205,7 +230,7 @@
     ]
    },
    "id": "bushes",
-   "text": "By the remark bushes-not-hills all hills and both mountains are gone, also mountain-1 and mountain-2, which F009 had asked for: the remark goes before the finding. 82 bushes stand in clumps where the game map draws its clusters. Four clusters are moved or left out: those at 925,845 and 865-920,815 are one clump east of the tunnel of z27g; those at 920,910 and 1225,1008 have no bushes of their own. For the signs (F013) the clump at 890-948, 934-1015 stands up to about 30 px west of the game map's cluster, and bush-11 is a small bush now.",
+   "text": "By the remark bushes-not-hills all hills and both mountains are gone, also mountain-1 and mountain-2, which F009 had asked for: the remark goes before the finding. 82 bushes stand in clumps where the game map draws its clusters. Four clusters are moved or left out: those at 925,845 and 865-920,815 are one clump east of the tunnel of z27g; those at 920,910 and 1225,1008 have no bushes of their own. For the signs (F013) the clump at 890-948, 934-1015 stands up to about 30 px west of the game map's cluster, and bush-11 is a small bush now. bush-23 is 10 % smaller than the stencil and stands about 5 px lower, clear of the coast (F016).",
    "for": [
     "reviewer"
    ],
@@ -214,8 +239,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "signs-not-in-preview",
-   "text": "The decorator's preview draws no signs: it still shows the Arrapago Reef names and arrows. There the name of z27a lies on Aht Urhgan Whitegate and the arrow of z27e touches bush-10. On the finished map the signs take their place. The bushes were set clear of the signs by the positions in F012 to F014, not by sight; please check them on the finished map.",
    "applies_to": {
     "box": [
      790,
@@ -224,6 +247,8 @@
      1110
     ]
    },
+   "id": "signs-not-in-preview",
+   "text": "The decorator's preview draws no signs: it still shows the Arrapago Reef names and arrows. There the name of z27a lies on Aht Urhgan Whitegate and on the leader of Periqia, its arrow on the name Periqia, and the arrow of z27e touches bush-10. On the finished map the signs take their place. The bushes were set clear of the signs by the positions in F012, F013 and F016, not by sight; please check them on the finished map.",
    "for": [
     "reviewer"
    ],
@@ -232,8 +257,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "portal-name",
-   "text": "Aht Urhgan Whitegate (portal.whitegate, type door) is written by hand from the brief's exit at 1188,1121. If mapgen adds a label teleport. for the same portal, mine goes. Its dot stands on the floor west of the tent, as the portal's place is not exact and the tent stands on it.",
    "applies_to": {
     "box": [
      1105,
@@ -242,9 +265,29 @@
      1125
     ]
    },
+   "id": "portal-name",
+   "text": "Aht Urhgan Whitegate (portal.whitegate, type door) is written by hand from the brief's exit at 1188,1121. If mapgen adds a label teleport. for the same portal, mine goes. Its dot stands on the floor west of the tent, as the portal's place is not exact and the tent stands on it.",
    "for": [
     "reviewer",
     "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1185,
+     1070,
+     1535,
+     1142
+    ]
+   },
+   "id": "staging-point-leader",
+   "text": "Dvucca Isle / Staging Point stands where the remark staging-point-name puts it, so the grid line y 1088 runs through its first line. Its leader crosses the camp's wall and the coast, and runs over the lowest leaf tips of bush-62 and bush-63 (x 1259 to 1289, y 1129 to 1132). I left all of it, as the remark says to keep it as drawn. If the editors want the leader clear of the leaves, those two bushes would have to move up a few px.",
+   "for": [
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -356,6 +399,42 @@
    "outputs": {
     "decor.svg": "0b1c513c402c3d04b2317c584109d06d489c03d2",
     "labels.json": "b365b438482c002199d18cf23f9a8ac9ea3a868d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4d4f7b3ca83027bb95ade8c31c74ea512fd7fa02",
+    "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+    "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+    "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+    "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+    "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+    "walkable.geojson": "807135bc37e4412711c7a7c7916c6567f386b0d4"
+   },
+   "outputs": {
+    "decor.svg": "3dfebfee4f69cd7b48dcf9d54cf7dfbbdd655fe8",
+    "labels.json": "a74247b7f0940e8450d43f7c49de858fda6290a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4d4f7b3ca83027bb95ade8c31c74ea512fd7fa02",
+    "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+    "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+    "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+    "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+    "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+    "walkable.geojson": "807135bc37e4412711c7a7c7916c6567f386b0d4"
+   },
+   "outputs": {
+    "decor.svg": "fa5738f3a1121f5ba56c43a6031bfb476f647bcf",
+    "labels.json": "61631b833c0011a6c1144491df2942ccdccac5ec"
    }
   }
  ]

@@ -604,6 +604,97 @@
      }
     }
    }
+  },
+  {
+   "loop": 7,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1998",
+   "new_remarks": [
+    "decorator:camp-gate",
+    "decorator:staging-point-name",
+    "decorator:periqia-name"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "fa5738f3a1121f5ba56c43a6031bfb476f647bcf",
+      "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+      "labels.json": "61631b833c0011a6c1144491df2942ccdccac5ec",
+      "map.svg": "1c6f3cfecf7f5358c354878ca90e62b31009206d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "O-1/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The coast wall-2 fades away with the water"
+      }
+     ],
+     "remarks": {
+      "decorator:bushes-not-hills": "755ac1f444a7",
+      "decorator:camp-gate": "547ab26c6508",
+      "decorator:g9-drop-arrow": "deea6347c938",
+      "decorator:periqia-name": "25688508b3b2",
+      "decorator:staging-point-name": "fdade57ba068"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:g9-drop-arrow",
+     "decorator:bushes-not-hills",
+     "decorator:camp-gate",
+     "decorator:staging-point-name",
+     "decorator:periqia-name"
+    ],
+    "remarks": {
+     "decorator:g9-drop-arrow": "deea6347c938",
+     "decorator:bushes-not-hills": "755ac1f444a7",
+     "decorator:camp-gate": "547ab26c6508",
+     "decorator:staging-point-name": "fdade57ba068",
+     "decorator:periqia-name": "25688508b3b2"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "walkable.geojson": "807135bc37e4412711c7a7c7916c6567f386b0d4"
+     },
+     "cartographer": {
+      "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+      "walkable.geojson": "807135bc37e4412711c7a7c7916c6567f386b0d4"
+     },
+     "decorator": {
+      "decorator.feedback.json": "4d4f7b3ca83027bb95ade8c31c74ea512fd7fa02",
+      "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+      "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+      "walkable.geojson": "807135bc37e4412711c7a7c7916c6567f386b0d4"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -701,6 +792,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 6 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 7 started: regeneration ticket #1998; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 7 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 7 completed: r0: no open medium+"
   }
  ]
 }

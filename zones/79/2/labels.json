@@ -248,30 +248,29 @@
         "valign": "middle"
       },
       "leader": {
+        "attach": "bottom",
         "points": [],
         "shape": "straight",
-        "start": "dot",
-        "attach": "bottom"
+        "start": "dot"
       },
       "note": "brief: exit to Aht Urhgan Whitegate (50), Runic Portal, at (1188, 1121); the game map prints no name. N-02: small and pale, type door. North of the hollow, as there is no room beside it; the dot stands on the hollow's floor west of the tent",
       "type": "door"
     },
     {
-      "id": "region.dvucca-isle-staging-point",
-      "type": "region",
       "anchor": {
         "map": [
           1190,
           1134
         ]
       },
+      "id": "region.dvucca-isle-staging-point",
       "label": {
-        "text": "Dvucca Isle\nStaging Point",
+        "align": "left",
         "offset": [
           172,
           -29
         ],
-        "align": "left",
+        "text": "Dvucca Isle\nStaging Point",
         "valign": "middle"
       },
       "leader": {
@@ -279,27 +278,28 @@
         "shape": "straight",
         "start": "dot"
       },
-      "note": "feedback: staging-point-name; not on the game map"
+      "note": "feedback: staging-point-name; not on the game map",
+      "type": "region"
     },
     {
-      "id": "region.periqia",
-      "type": "region",
       "anchor": {
         "map": [
           1102,
           1074
         ]
       },
+      "id": "region.periqia",
       "label": {
-        "text": "Periqia",
+        "align": "center",
         "offset": [
           -32,
           -109
         ],
-        "align": "center",
+        "text": "Periqia",
         "valign": "middle"
       },
       "leader": {
+        "attach": "bottom",
         "points": [
           [
             0,
@@ -307,10 +307,10 @@
           ]
         ],
         "shape": "straight",
-        "start": "dot",
-        "attach": "bottom"
+        "start": "dot"
       },
-      "note": "feedback: periqia-name; a way only an Assault leads through (N-01), no arrow; not on the game map"
+      "note": "feedback: periqia-name; a way only an Assault leads through (N-01), no arrow; not on the game map",
+      "type": "region"
     }
   ],
   "units": "px"
