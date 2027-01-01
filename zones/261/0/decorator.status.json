@@ -56,6 +56,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9372daa3801c1cebb2d6f5d9407b14de94d74b8b",
+    "drawing.svg": "fad93530fef39c1e821dba2677ab76009d75053c",
+    "edges.geojson": "5714b45884d5ae29dbdcd8fc98ec643b155fb8c6",
+    "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+    "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+    "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d",
+    "walkable.geojson": "58a4f4d6e3493cc919b32e8d615848c2fb169da2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -132,8 +151,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-middle-wood-end",
-   "text": "The game map carries this wood on to the south-east, to about (1090, 1340). The outline covers that end, but compose sets no tree there: the crowns of tree-adoulin are wide and the walls are near. A larger outline, tried in this round, changed nothing.",
    "applies_to": {
     "box": [
      1050,
@@ -142,6 +159,44 @@
      1348
     ]
    },
+   "id": "south-middle-wood-end",
+   "text": "The game map carries this wood on to the south-east, to about (1090, 1340). The outline covers that end, but compose sets no tree there: the crowns of tree-adoulin are wide and the walls are near. A larger outline, tried in this round, changed nothing.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "giant-tree-foot",
+   "applies_to": {
+    "box": [
+     942,
+     631,
+     983,
+     669
+    ]
+   },
+   "text": "The foot of giant-tree is at (963, 667), 6 px north of the (963, 673) in F004 and ticket-2026-12-31, on purpose. At (963, 673) the lower crown of rm-tree-adoulin lies on wall-3 and hides about 22 px of it. At 667 the crown ends above the wall and the foot is still on the floor, inside the ring of the real trunk. About 10 px of wall-3 stay hidden, nearly all behind the trunk. Hiding none of it needs the foot near (949, 702), about 32 px from the real tree.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "sih-gates-teleport",
+   "applies_to": {
+    "box": [
+     844,
+     1608,
+     904,
+     1668
+    ]
+   },
+   "text": "No name at the point near (874, 1638), which ticket-2026-12-31 asks about as a perhaps. The brief's table of exits marks it: people only arrive here, \"Teleport from\" Sih Gates. N-02 gives places of arrival no name. The mark was set by hand; if an editor knows that people leave from there, it needs \"Sih Gates\" as type door.",
    "for": [
     "reviewer"
    ],
@@ -199,6 +254,24 @@
    },
    "outputs": {
     "decor.svg": "8b82150c32f764b1b08b7b535b9219089265ebe2",
+    "labels.json": "c8d2f1cf704d25c3d29a8439533d3d804471e8e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9372daa3801c1cebb2d6f5d9407b14de94d74b8b",
+    "drawing.svg": "fad93530fef39c1e821dba2677ab76009d75053c",
+    "edges.geojson": "5714b45884d5ae29dbdcd8fc98ec643b155fb8c6",
+    "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+    "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+    "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d",
+    "walkable.geojson": "58a4f4d6e3493cc919b32e8d615848c2fb169da2"
+   },
+   "outputs": {
+    "decor.svg": "af56283fbeaeb32c0ef93b9898549e1bcb87a333",
     "labels.json": "c8d2f1cf704d25c3d29a8439533d3d804471e8e2"
    }
   }

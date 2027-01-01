@@ -194,6 +194,87 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1723",
+   "new_remarks": [
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "af56283fbeaeb32c0ef93b9898549e1bcb87a333",
+      "drawing.svg": "fad93530fef39c1e821dba2677ab76009d75053c",
+      "labels.json": "c8d2f1cf704d25c3d29a8439533d3d804471e8e2",
+      "map.svg": "f554a07f4e8aa8592e70765c589d137ea587c124"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "K-10/a2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The south coast is pale along its whole length"
+      }
+     ],
+     "remarks": {
+      "cartographer:arena-closed": "dbbb27919754",
+      "decorator:ticket-2026-12-31": "f9572dbde43e"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:arena-closed",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:arena-closed": "dbbb27919754",
+     "decorator:ticket-2026-12-31": "f9572dbde43e"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+      "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+      "walkable.geojson": "58a4f4d6e3493cc919b32e8d615848c2fb169da2"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "e9e3df8e0f1f70e543b364bcb14795c9414eac78",
+      "edges.geojson": "5714b45884d5ae29dbdcd8fc98ec643b155fb8c6",
+      "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+      "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+      "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d",
+      "walkable.geojson": "58a4f4d6e3493cc919b32e8d615848c2fb169da2"
+     },
+     "decorator": {
+      "decorator.feedback.json": "9372daa3801c1cebb2d6f5d9407b14de94d74b8b",
+      "drawing.svg": "fad93530fef39c1e821dba2677ab76009d75053c",
+      "edges.geojson": "5714b45884d5ae29dbdcd8fc98ec643b155fb8c6",
+      "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+      "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+      "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d",
+      "walkable.geojson": "58a4f4d6e3493cc919b32e8d615848c2fb169da2"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -231,6 +312,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1723; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
