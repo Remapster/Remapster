@@ -1,14 +1,12 @@
 # Report of the decorator, 127/0, round r0
 
-A run for changed feedback: three remarks, no findings. Only the ends of the four walls of crystal changed.
+A run for a regeneration ticket: one new remark and one open finding. Only the four rock fills changed.
 
-- **west-hall-crystal-ends**: done. The two straight lines are gone; the sides of crystal-west-hall meet in uneven points at 954,968 and 1150,1108. The long sides beside the hall are as they were. The wall ends at 970,998 and 1121,1106 meet the crystal's edge.
-- **east-hall-crystal-ends**: done. The two upright lines are gone; the sides of crystal-east-hall meet at 1222,1133 and 1396,1135. The sides between x 1254 and 1369 are as they were. The wall ends at 1254,1144 and 1369,1145 are covered.
-- **north-crystal-ends**: done. crystal-north-west narrows to 458,870 and 549,850, crystal-north-east to 675,846 and 800,846. The outlines run through the ends of wall-5 to wall-9, so no gap is left. Middle parts, paper colour and half opacity are kept.
+- **ticket-2026-12-31**, boulders (**F004**): done. rock-1 to rock-4 are taken out. The four boulders in the halls show bare paper inside their outlines, which are as they were. The boulder at 1004,1036 is closed by the edge of crystal-west-hall, with no gap.
+- **ticket-2026-12-31**, trunk (F005): the cartographer's, and already in the floorplan as wall-16. The preview shows a small closed outline with paper inside and floor free all round it. Nothing to add from the decorator.
+- **west-hall-crystal-ends**, **east-hall-crystal-ends**, **north-crystal-ends**: done in the run of 2026-12-30. The four crystals are unchanged and still cover the wall ends.
 
-Not changed: the four rock fills in the halls and the exit label "Qufim Island" with its arrow. The label check is clean. decor-check names three rock fills and crystal-north-west on wall-6, all intended (see the handoff).
+The exit label "Qufim Island" and its arrow are unchanged. The label and leader checks are clean. decor-check names only crystal-north-west on wall-6, which is intended (see the handoff).
 
 Unsure of:
-- The points of crystal-north-east are short and rather blunt: the cliff lines end only 4 to 8 px from the points the remark gives. Slimmer points would need those cliff lines to end nearer the middle of the crystal, or points farther out.
-- The south-east point of crystal-west-hall has a nearly level lower side, as it runs from the wall end at 1121,1106 to 1150,1108.
-- Whether the rock fill in the boulders is wanted, as the game map has no boulders.
+- The points of crystal-north-east are still short and rather blunt, as the cliff lines end only a few px from the points the remark gives.

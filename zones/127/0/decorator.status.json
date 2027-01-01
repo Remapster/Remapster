@@ -39,11 +39,29 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a80a97a827eb4d79fde52331baf47fec2a4743bc",
+    "drawing.svg": "2391e7027afe0cfb082ce54d3d91840b55eafc69",
+    "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
+    "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+    "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+    "trim.json": "43a284dcc1b063b868dd523191d4aa5e75528e10",
+    "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "crystal-pointed-ends",
    "applies_to": {
     "box": [
      456,
@@ -52,6 +70,7 @@
      1160
     ]
    },
+   "id": "crystal-pointed-ends",
    "text": "All four walls of crystal end in points on purpose, by the remarks west-hall-crystal-ends, east-hall-crystal-ends and north-crystal-ends. The texture map shows square ends; the remarks and L-01 go before it here. The middle parts follow the texture map as before. The points of crystal-north-east are short and rather blunt, because its sides must pass through the wall ends only a few px from the points the remark gives.",
    "for": [
     "reviewer"
@@ -106,14 +125,14 @@
      1206
     ]
    },
-   "id": "rock-fills",
-   "text": "rock-1 to rock-4 fill the four boulder loops in the halls with the rock colour, to show why nobody walks there. The game map leaves the boulders out. decor-check may name them on their own ledge lines: the fill ends under the line on purpose.",
+   "id": "boulders-bare-paper",
+   "text": "The four boulders in the halls have no fill, by ticket-2026-12-31 and F-05: bare paper inside the cartographer's outlines. The game map leaves the boulders out. The one at 1004,1036 stands half behind crystal-west-hall: its outline is open there, and the crystal's edge closes it. In the preview no gap and no straight floor edge shows.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -167,6 +186,24 @@
    },
    "outputs": {
     "decor.svg": "9ef7f7af269abb298e3b36f605b0cc8016a94b89",
+    "labels.json": "bd8cdb9264363b6036584f15c15177ba59e487e3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a80a97a827eb4d79fde52331baf47fec2a4743bc",
+    "drawing.svg": "2391e7027afe0cfb082ce54d3d91840b55eafc69",
+    "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
+    "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+    "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+    "trim.json": "43a284dcc1b063b868dd523191d4aa5e75528e10",
+    "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+   },
+   "outputs": {
+    "decor.svg": "df5380d1b7e600773ac02dfeecc7df4638c90f0e",
     "labels.json": "bd8cdb9264363b6036584f15c15177ba59e487e3"
    }
   }
