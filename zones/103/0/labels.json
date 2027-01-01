@@ -205,6 +205,87 @@
       },
       "note": "gamemap: printed at (776, 1585); position and line breaks as given in water-names.json",
       "type": "sea"
+    },
+    {
+      "anchor": {
+        "map": [
+          1152,
+          1123
+        ]
+      },
+      "id": "teleport.maw_abyssea_left:216",
+      "label": {
+        "align": "center",
+        "offset": [
+          -16,
+          -75
+        ],
+        "text": "Abyssea -\nMisareaux",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "bottom",
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "link": {
+        "zone": 216
+      },
+      "note": "exits.json: the zone that the maw abyssea left here leads to; feedback ticket-2026-12-31: moved from the land in the southeast onto the sand north of Siren Sands, wrapped, so that the leader crosses no line; its dot moved 8 px off the cliff line onto the sand",
+      "type": "door"
+    },
+    {
+      "anchor": {
+        "map": [
+          1216.0,
+          1159.0
+        ]
+      },
+      "id": "teleport.swirling_vortex:24",
+      "label": {
+        "align": "left",
+        "offset": [
+          39,
+          -17
+        ],
+        "text": "Lufaise\nMeadows",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 24
+      },
+      "note": "exits.json: the zone that the swirling vortex here leads to",
+      "type": "door"
+    },
+    {
+      "id": "teleport.dynamis:39",
+      "type": "door",
+      "anchor": {
+        "map": [
+          937,
+          930
+        ]
+      },
+      "label": {
+        "align": "right",
+        "offset": [
+          -22,
+          -129
+        ],
+        "text": "Dynamis -\nValkurm",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "bottom",
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "link": {
+        "zone": 39
+      },
+      "note": "feedback: dynamis-name, the way into Dynamis at (944, 908); the dot is on the sand in front of it, clear of the cliff line"
     }
   ],
   "units": "px"

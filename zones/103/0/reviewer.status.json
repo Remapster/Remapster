@@ -358,6 +358,90 @@
      }
     }
    }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1873",
+   "new_remarks": [
+    "decorator:ticket-2026-12-31",
+    "decorator:dynamis-name"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "719c8e0748be7ed1673fa3f173d9c5d151c3eb8b",
+      "drawing.svg": "cb920d3a46bb098d9d25fef45ce367f77fda982c",
+      "labels.json": "8f35a07ef048276c138d19cfedd4a151e5225216",
+      "map.svg": "85ad1fd4a9f16956814ea19033996345dae1a7fc"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "I-9/b1",
+       "severity": "low",
+       "category": "readability",
+       "title": "the Abyssea leader is squeezed between Siren Sands and the cliff"
+      }
+     ],
+     "remarks": {
+      "decorator:dynamis-name": "b2ffcc7bc075",
+      "decorator:selbina-label": "dd3ba88355a6",
+      "decorator:ticket-2026-12-31": "6d8cd7473fc9"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:selbina-label",
+     "decorator:ticket-2026-12-31",
+     "decorator:dynamis-name"
+    ],
+    "remarks": {
+     "decorator:selbina-label": "dd3ba88355a6",
+     "decorator:ticket-2026-12-31": "6d8cd7473fc9",
+     "decorator:dynamis-name": "b2ffcc7bc075"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6020bd952806cba5904f5b18cf1a762f904f8881",
+      "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+      "walkable.geojson": "af064eea3ae9a78bebec75f94c2b12b59def9228"
+     },
+     "cartographer": {
+      "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+      "features.geojson": "6020bd952806cba5904f5b18cf1a762f904f8881",
+      "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+      "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+      "walkable.geojson": "af064eea3ae9a78bebec75f94c2b12b59def9228"
+     },
+     "decorator": {
+      "decorator.feedback.json": "cf2a0c4c7865a015abf282ac285488e76a377320",
+      "drawing.svg": "cb920d3a46bb098d9d25fef45ce367f77fda982c",
+      "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+      "features.geojson": "6020bd952806cba5904f5b18cf1a762f904f8881",
+      "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+      "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+      "walkable.geojson": "af064eea3ae9a78bebec75f94c2b12b59def9228"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -430,6 +514,21 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 4 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 5 started: regeneration ticket #1873; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }
