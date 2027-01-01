@@ -1,6 +1,6 @@
 # Review r0, map 182/102
 
-One finding, low, for the cartographer: the bare earth at the three broken edges has the laid floor's colour (F-01).
+No new finding. F001 is fixed: the bare earth at the three broken edges has the natural colour (floor-2 at H-5 and I-5, floor-4 at F-10, G-9 and G-10, floor-3 at I-10, I-11, J-10 and J-11). Each piece follows the pale earth of the texture map, with no line towards the paving. The ticket's remark is followed.
 
 ## Routes
 
@@ -13,16 +13,16 @@ The map has no exit that leads out and no named place, so the walk started on th
 - Main hall to the bridge stub in the east: G-9, H-9. Closed at the unseen wall. The map alone does not say why it ends, but the data has no way on.
 - Main hall to the round chamber: G-10, H-10, I-10, I-11, J-10, J-11. Open; the rim is closed.
 
-There is no game map to lay beside it. The trees and the pointed stones were compared with the 3D view.
+There is no game map to lay beside it. The trees and the pointed stones were compared with the texture map; the 3D view was used in the run of 2026-12-31, not in this one.
 
 ## Checks
 
-- lint, doors, labels and leaders: nothing. reach: one closed piece, meant (closed-map); the reason holds.
+- lint, drops, doors, labels and leaders: nothing. reach: one closed piece, meant (closed-map); the reason holds.
 - decor-check lists the six pointed stones on the wall line: they stand on the rim, so that is right.
-- drops: those beside walked floor are the parapet of the round chamber and the feet of the stones, just outside the drawn line.
 - The large unreached floor at -31.95 and -49.95 yalm is a flat plane with nothing drawn on it, by the surveyor's handoff; no picture of the halls shows it.
 
 ## Unsure
 
+- The smaller patches of earth inside the halls (H-5 to H-6, H-6, G-8, F-9 to G-9, G-10, I-10 to I-11) keep the laid floor's colour. F001 allowed that and the ticket names only the three edges. Read strictly, F-01 would colour them too; the one at H-6 (about 1045,755) even touches the south wall. An editor may want them alike.
+- The title says "Map #1", while the brief calls this Remapster map 2. The number comes from zone.json and can differ from the other numbers, so it is not raised.
 - The east hall with the fountain, far below, is left out. The floor data has nothing there (F-04, T-06), so I agree. An editor who wants it as a part nobody can reach (F-03) would have to say so.
-- Whether the earth at the edges is large enough for its own colour. The cartographer left it out on purpose, as it could read as a stain.
