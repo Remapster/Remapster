@@ -43,7 +43,7 @@
  "handoff": [
   {
    "id": "no-labels",
-   "text": "labels.json has no entries, on purpose. The game map prints no place name here, only the title, which mapgen adds. The brief lists no exit to another zone, only ways to other maps of this zone, and those get no label (E-04).",
+   "text": "Since 2026-12-31 the map has one name, \"Strange Apparatus\" beside the round chamber (remark strange-apparatus, E-16). Otherwise it has none on purpose: the game map prints no place name here, only the title, which mapgen adds. The brief lists no exit to another zone, only ways to other maps of this zone, and those get no label (E-04).",
    "applies_to": {
     "box": [
      440,
@@ -56,12 +56,12 @@
     "reviewer"
    ],
    "units": "px",
-   "by": "decorator",
+   "by": "coordinator",
    "at": "2026-12-31"
   },
   {
    "id": "chamber-machine",
-   "text": "The shape in the middle of the round chamber is new: a large machine with a basin in front and a pillar on each side, which people walk round. It is in the game's 3D shapes, not on this map's game map, which leaves out the whole chamber. Its outline is measured from views straight down at its foot, exact to about 1 to 2 px, and simplified. Remark round-chamber-whole does not mention it. It has no name, as no file here gives one. Map 197/14 shows the same chamber and could not be seen from here: if it draws the machine otherwise or not at all, the two maps should agree (Z-01).",
+   "text": "The thing in the middle of the round chamber is the Strange Apparatus. Since 2026-12-31 it is the stencil rm-strange-apparatus with its name beside the chamber (remark strange-apparatus, E-16), in place of an outline of its own. The game map of this map leaves out the whole chamber. 197/14 draws it in the same way.",
    "applies_to": {
     "box": [
      1366,
@@ -74,7 +74,7 @@
     "reviewer"
    ],
    "units": "px",
-   "by": "decorator",
+   "by": "coordinator",
    "at": "2026-12-31"
   },
   {
