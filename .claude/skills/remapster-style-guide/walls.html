@@ -10,11 +10,11 @@
 <article id="W-01">
 <img src="pics/walls.svg" alt>
 <p><b>Lines follow the ground.</b> Beside brick, tile or planks a wall is built and straight. Beside rock, sand, grass or snow it is natural and uneven. This goes by the ground at each place, whatever the map's type. <i>(Akaden, 2026-12-17 and 2026-12-22)</i>
-<p class="how">Built: <code>rm-s-wall_built: #432206, 3 px</code>. Natural: <code>rm-s-wall: #432206, 3 px</code>, drawn as a plain line; compose shifts it a little to and fro, rounds its corners and makes it 2.25 to 3 px wide. <i>(Spalose, 2026-12-23)</i> The floor's edge runs exactly along the wall line, so that no corner of it shows on the other side. A closed natural outline of up to 16 px, round a tree trunk or a small rock, is about 1.75 px wide, so that the hole stays open. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Built: <code>rm-s-wall_built: #432206, 3 px</code>. Natural: <code>rm-s-wall: #432206, 3 px</code>, drawn as a plain line; compose shifts it a little to and fro, rounds its corners and makes it 2.25 to 3 px wide. The floor's edge runs exactly along the wall line, so that no corner of it shows on the other side. A closed natural outline of up to 16 px, round a tree trunk or a small rock, is about 1.75 px wide, so that the hole stays open. <i>(Spalose, 2026-12-23)</i>
 </article>
 <article id="W-04">
 <img src="pics/joins.svg" alt>
-<p>Walls reach their corners and join. A line that meets another ends inside it: nothing pokes out on the far side, and no gap stays. <i>(Spalose, 2026-12-23)</i> Where a thinner or lighter line meets a wall, the wall lies on top. <i>(Spalose, 2026-12-23)</i> No wall crosses a way people walk.
+<p>Walls reach their corners and join. A line that meets another ends inside it: nothing pokes out on the far side, and no gap stays. Where a thinner or lighter line meets a wall, the wall lies on top. <i>(Spalose, 2026-12-23)</i> No wall crosses a way people walk.
 <p class="how">End the line on the other one. compose closes what is up to 6 px short, cuts what is up to 4 px too long, and leaves openings. It also puts the lighter lines under the walls.
 </article>
 <article id="W-05">
@@ -23,7 +23,7 @@
 <img src="pics/ledge-gap.svg" alt>
 <p>A ledge has a gap only where the full-size height map shows a smooth slope, with no sharp edge, from its top to its foot. The walkable data does not tell: it fills narrow steep strips in, so a cliff can look walkable. <i>(Spalose, 2026-12-29)</i>
 <img src="pics/tried-ledge.svg" alt>
-<p>When an editor has tried in the game whether people can get up or down a ledge, the feedback of one map says so. That holds for the same place on the zone's other maps too. <i>(Spalose, 2026-12-29)</i>
+<p>What an editor has tried in the game, whether people can get up or down a ledge, is in the feedback of one map and holds for the same place on the zone's other maps too. <i>(Spalose, 2026-12-29)</i>
 <img src="pics/low-shelf.svg" alt>
 <p>A shelf up to about 2 yalms high, or a steep bank, that runs along the foot of a wall and is no more than 10 px wide has no line of its own; a wider one has its ledge: Kuftal Tunnel (174/15, G-9). <i>(Akaden and Spalose, 2026-12-30)</i>
 <img src="pics/low-stage.svg" alt>
@@ -39,16 +39,16 @@
 </article>
 <article id="W-08">
 <img src="pics/fences.svg" alt>
-<p>A hole in the floor under 9 square yalms, such as round a post or planter, is no wall. A hole people can fall through is not meant, however small: it is drawn and filled (<a href="#W-11">W-11</a>). Free-standing fences, stone walls and other thin things are left out when they are small. They are drawn when they are big, or when there are many and they change how a player walks through the zone. A sunken channel, such as a canal below street level, has one line along each long side, from end to end. <i>(Spalose, 2026-12-23)</i>
+<p>A hole in the floor under 9 square yalms, such as round a post or planter, is no wall. A hole people can fall through is not meant, however small: it is drawn and filled (<a href="#W-11">W-11</a>). Free-standing fences, stone walls and other thin things are left out when small, drawn when big, or when there are many that change how a player walks through the zone. A sunken channel, such as a canal below street level, has one line along each long side, from end to end. <i>(Spalose, 2026-12-23)</i>
 <img src="pics/thin-walls.svg" alt>
 <p>A thin wall that only the collision data has, such as along a row of plants, is drawn where people cannot walk through it, single posts not. It has floor on both sides; only ground closed in all round has none. <i>(Spalose, 2026-12-29)</i>
 </article>
 <article id="W-10">
 <img src="pics/tapers.svg" alt>
-<p>A wall line that ends in the open tapers to a point, like a pen stroke. It is never cut off square. Where it meets another line, and on both sides of a door or another opening in a built wall, it keeps its full width to the end. <i>(Spalose, 2026-12-23)</i> A short built wall, such as a ruin's, tapers over a shorter stretch and only to half its width. <i>(Spalose, 2026-12-28)</i> The end of a ledge narrows to a point too where a stair or a wall only runs beside it; ends at an opening stay wide. <i>(Akaden, 2026-12-29)</i>
+<p>A wall line that ends in the open tapers to a point, like a pen stroke, never cut off square. Where it meets another line, and on both sides of a door or another opening in a built wall, it keeps its full width to the end. <i>(Spalose, 2026-12-23)</i> A short built wall, such as a ruin's, tapers over a shorter stretch and only to half its width. <i>(Spalose, 2026-12-28)</i> The end of a ledge narrows to a point too where a stair or a wall only runs beside it; ends at an opening stay wide. <i>(Akaden, 2026-12-29)</i>
 <p class="how">Draw a plain line and no point by hand: compose tapers its last 28 px, or a quarter of a built wall under 112 px. An end within 6 px of another line counts as meeting it, so end a line on the one it joins.
 <img src="pics/arc-end.svg" alt>
-<p>The open end of a landmark's long line, such as the arc of a tower or a ring that is not closed, tapers to a point over its last 28 px, as a wall's open end does. A closed ring, and an end that meets another line, stay as they are. <i>(Spalose, 2026-12-29)</i>
+<p>The open end of a landmark's long line, such as the arc of a tower or an open ring, tapers to a point over its last 28 px. A closed ring, and an end that meets another line, stay as they are. <i>(Spalose, 2026-12-29)</i>
 <p class="how">Waiting for compose: do not draw it by hand.
 </article>
 <article id="W-11">
@@ -56,7 +56,7 @@
 <p>A hole that people can drop through is filled darker than the shadow below a ledge, <i>(Spalose, 2026-12-26)</i> right up to its line all the way round. <i>(Spalose, 2026-12-25)</i> A hole is a place inside the floor, or against its wall, where the ground drops away and floor people walk lies below, on this map or another of the zone, such as the small square holes in the rooms of Pso'Xja. It gets no red arrow (<a href="exits.html#E-09">E-09</a>), but for the round drop below. With no such floor below it is a pit (<a href="#W-12">W-12</a>); with water in it, it is water.
 <p class="check">Can a player drop in here and walk on below?
 <p class="check">Zoomed in on the hole: is there no strip of floor between the fill and the line?
-<p class="how">Draw its outline as one closed <code>rm-s-wall</code> or <code>rm-s-wall_built</code> with <code>data-hole="1"</code>, and take its floor out. compose fills it, and says so when the outline is open or the mark is on something else; nobody adds a fill, a tone or an edge by hand. An outline round rock, a pillar or a post is no hole and does not get the mark. The fill: <code>shading.hole</code> in the tokens.
+<p class="how">Draw its outline as one closed <code>rm-s-wall</code> or <code>rm-s-wall_built</code> with <code>data-hole="1"</code>, and take its floor out. compose fills it, and says so when the outline is open or the mark is on something else; nobody adds a fill, a tone or an edge by hand. An outline round rock, a pillar or a post is no hole and gets no mark. The fill: <code>shading.hole</code> in the tokens.
 <img src="pics/round-drop.svg" alt>
 <p>A round drop with ledges inside shows its ledges on every floor, dark only in the open part between them, and has exactly one red arrow, also on the floor where the ledges lead away: Castle Zvahl Baileys (161/2, G-7; 161/15). <i>(Akaden, 2026-12-30)</i>
 </article>
@@ -72,8 +72,8 @@
 <p>A deep hollow with a dry bottom that nobody can walk in is a pit too, also where the game map tints it like water: the three on Beaucedine Glacier (J-7, H-9, G-10). <i>(Spalose, 2026-12-29)</i>
 <p class="check">Does the data have water in each hollow that is green?
 <img src="pics/wet-hollow.svg" alt>
-<p>A hollow with terrain 8 (shallow water) or 9 (deep water) at its bottom in the floor data is water, also when the 3D view shows bare ground there: a pond, and no pit. <i>(Akaden, 2026-12-31)</i> The 3D view does not have this water. The brief lists these hollows. In the game such water can look black from a few steps away and show only at the rim, as in the pits of Korroloka Tunnel (173). The number misleads only where a sheet of ice or snow lies over the water: that hollow stays a pit.
-<p class="check">Is each hollow in the brief's table "Hollows with water" a pond, and none of them brown?
+<p>A hollow with terrain 8 (shallow water) or 9 (deep water) at its bottom in the floor data is a pond, and no pit, also when the 3D view, which does not have this water, shows bare ground there. <i>(Akaden, 2026-12-31)</i> The brief lists these hollows. In the game such water can look black from a few steps away and show only at the rim, as in the pits of Korroloka Tunnel (173). The number misleads only where a sheet of ice or snow lies over the water: that hollow stays a pit.
+<p class="check">Is each hollow in the brief's table "Hollows with water" a pond, and none brown?
 <p class="how">The cartographer draws the edge as one closed wall line without a mark and leaves the floor out of it; the decorator fills it with <code>rm-f-pond</code> (<a href="water.html#S-03">S-03</a>).
 <p class="how">Draw it as a hole (<a href="#W-11">W-11</a>), with <code>data-pit="1"</code> in place of <code>data-hole</code>: one closed wall line round the open part, along the bridge where there is one. A platform that stands free in it is a second closed part of the same path. compose lays on <code>rm-f-pit: #926332, 80 %</code>; nobody draws that fill by hand.
 <img src="pics/crack.svg" alt>
@@ -85,7 +85,7 @@
 </article>
 <article id="S-04">
 <img src="pics/pond.svg" alt>
-<p>The shore has a line where ground meets water. <i>(Spalose, 2026-12-23)</i> The cartographer draws it. <b>Coast</b> is every line between land and sea, also where nobody can walk: the outline of the whole land. It looks like a natural wall. <i>(Spalose, 2026-12-23)</i> Beside the floor it is a wall, <code>rm-s-wall</code>. The edges of ponds and basins inside the floor are the decorator's.
+<p>The shore has a line where ground meets water. The cartographer draws it. <b>Coast</b> is every line between land and sea, also where nobody can walk: the outline of the whole land. It looks like a natural wall. <i>(Spalose, 2026-12-23)</i> Beside the floor it is a wall, <code>rm-s-wall</code>. The edges of ponds and basins inside the floor are the decorator's.
 <p>Where players walk into the water to cross a river, the shore is a much lighter line, so that the way does not look shut. <i>(Spalose, 2026-12-28)</i>
 <p class="how">Give the shore line there a piece of its own with <code>data-landing="1"</code>; compose makes it lighter.
 </article>
