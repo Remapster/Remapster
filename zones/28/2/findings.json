@@ -128,6 +128,47 @@
     "K-11": "end of the unreached low way, paler, open where the data stops, meant"
    },
    "summary": "The map is drawn as at the last review, and compose alone ran: none of the four ways that rubble closes has its wall line yet, and the dark stubs at the south crossing are still there. The rest is clean, every reached spot can be walked to, and the fallen slab in the north way rightly has no line. The front of the low platform in the great hall has a line that the newer part of W-05 leaves out."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2027-01-01T03:53Z",
+   "reviewed": {
+    "decor.svg": "dc521cbf1feba586ff321086d12e7798b5916ec8",
+    "drawing.svg": "32866773c5c83e629b8fed3a18bcebd23f85dc57",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "dce979b818a2ced9a05f52d3585ac3e4c0daeee2"
+   },
+   "coverage": {
+    "I-5": "corner of the low way and its stairs clean, as before",
+    "J-5": "full line wall-417 now closes the low way at the far side of the heap, chest side stays open; pale ways behind kept",
+    "I-6": "stairs and upper pits clean, as before",
+    "J-6": "full line across the upper way at y 819, corners joined, rocks clear of it behind; stairs clean",
+    "K-5": "pale end of the unreached low way, open at the data edge, meant",
+    "K-6": "pale corner of the unreached low way, joined",
+    "I-7": "lower pits and the way between them clean, as before",
+    "J-7": "wall join at (1293, 832) does not show, corner clean; game-map shapes on the niches as before",
+    "I-8": "long way and mouth of the north way clean",
+    "J-8": "six game-map shapes on the closed niches, as before",
+    "K-7": "recess and stairs of the great hall clean, as before",
+    "L-7": "ledge-2 is gone, north wall runs on unbroken",
+    "K-8": "door _0s6 open, wide stairs clean",
+    "L-8": "platform is plain floor now, its shadow gone too; the two short stairs, desk and seat stay",
+    "K-9": "door _0s7 open, recess clean, as before",
+    "L-9": "ledge-3 is gone, south wall runs on unbroken",
+    "H-9": "inner hall clean, as before",
+    "I-9": "upper two pits and the ways between clean",
+    "H-10": "stairs and door _0s5 open, as before",
+    "I-10": "full line across the foot of the stairs at y 1325, both corners joined, the blob is gone; rocks clear behind it, pale way goes on",
+    "J-9": "game-map shapes and corner of the climb clean, as before",
+    "J-10": "stairs clean; the join at (1293, 1300) hardly shows; full lines run on over the pale low way",
+    "K-10": "pale corner of the unreached low way, joined",
+    "H-11": "south hall with its furniture clean, as before",
+    "I-11": "pale corner of the low way joined, third rock clear of wall and stairs",
+    "J-11": "stubs gone, the upper way runs past as plain full lines and is closed at y 1363; rocks clear before the line; pale way beyond kept",
+    "K-11": "pale end of the unreached low way, open at the data edge, meant"
+   },
+   "summary": "The map has what the ticket asks for: each of the four ways that rubble fills has a full wall line across it, the ways behind stay pale, and the fallen slab in the north way has no line. The stubs at the south crossing are gone, and the low platform in the great hall is plain floor. Nothing is left open."
   }
  ],
  "findings": [
@@ -147,7 +188,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two dark stubs stick out sideways at the south crossing",
@@ -180,6 +221,13 @@
       "wall-413",
       "wall-t1433e"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 14 both edges of the upper way run past the low way as plain full lines to y 1363, with no stub at (1264, 1357) or (1296, 1357). The blob at (1139, 1325) is gone too: the line turns there into the one across the way."
     }
    ]
   },
@@ -203,7 +251,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Four ways closed by rubble have no wall line",
@@ -230,6 +278,13 @@
       "wall-t1433e",
       "wall-417"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Full lines now lie across all four ways: y 819 in J-6, y 1325 in I-10, x 1293 in J-5 and y 1363 in J-11. Each meets both side walls, the floor and paler lines behind are kept, both chests stay on the open side, and the slab at (815, 832) has no line."
     }
    ]
   },
@@ -250,7 +305,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The low platform in the great hall has a wall line",
@@ -274,6 +329,13 @@
       "ledge-2",
       "ledge-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1, ledge-2 and ledge-3 are gone and the platform is plain floor; the short stairs still show the step. The cartographer's reading of W-05, any platform up to about 1.5 yalms, fits its picture."
     }
    ]
   }
