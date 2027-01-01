@@ -1,11 +1,17 @@
-# Review r0, map 151/15 (ticket #429)
+# Review r1, map 151/15 (ticket #1815)
 
-The map has what the ticket asks for. F001 (shrine statue) is fixed. One new finding, medium, for compose: the one-way arrow's pale border washes out the ledge and the walls in the narrow east corridor (I-8, I-9). It goes to the editors and sends no role back.
+The map has what the ticket asks for. The one-way arrow in the east corridor of the ring (I-9) has 0.3 of its size, in the same place and direction: it stands clear of both walls, and the ledge shows on both sides of its shaft. F003 is fixed, F002 was fixed in r0. Nothing else changed on the map, and there is no new finding.
 
-Unsure of:
+## Routes
 
-- **Trapdoor room (I-8)**: a closed outline with no sign that its way out is a trapdoor (_47d) in its floor. The rules leave out such signs, so this is no finding. How people get in is not clear from the data I have: if nobody can, F-03 would give its walls half their opacity.
-- **Dashes under that room**: the end of the low corridor is only 12 px wide there, so its dashes are few and the two corner ones look notched. I left it as too small to raise.
-- **Pool in the big hall**: drawn as a pond after the brief and the texture. The game map shows plain floor there.
-- **Way to the Altar Room (F-10)**: the old map drew a bent, dashed way further west. It is now a short piece that fades, as E-02 allows; the game map also fades it out there.
-- **Open ends at (864, 704) and (1248, 1344)**: passages to 151/6 and 151/5, without a label, as E-04 asks.
+- Passage to 151/6 to the ring: G-6, G-5, H-5, H-6, H-7, H-8. Clear; the stairs read as stairs.
+- Ring, north side to the Altar Room by the west: H-8, G-8, G-9, H-9, H-10, G-10. Clear; the name and arrow stand at the road's end.
+- Ring, south side to the north side by the east corridor: H-10, I-10, I-9, I-8. One way, north only. Walked again in r1: the arrow and the ledge read clearly (F003 fixed).
+- Ring to the big hall and the shrine: G-9, G-8, H-8, H-9. Clear; the shrine room is a dead end with its statue.
+- Passage to 151/5 up the low east corridor: J-10, J-11, I-11, I-10, I-9, I-8. It ends under the trapdoor room, with no sign why; the rules leave such signs out (R-07).
+
+## Unsure of
+
+- **Size of the arrow**: at 0.3, the smallest allowed, about 1.3 px stay free on each side, not the 2 px of E-09. The corridor has 9 px of free floor, so 2 px cannot be had within the rule.
+- **Trapdoor room (I-8)**: how people get in is not clear from the data. If nobody can, F-03 would give its walls half their opacity. Not raised, as in the last review.
+- **Pool in the big hall**: a pond by the brief and the texture; the game map shows plain floor there.

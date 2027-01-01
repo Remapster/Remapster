@@ -133,6 +133,93 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1815",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ec3bd94f05f758b673505fd9f986f5776af8552b",
+      "drawing.svg": "43ceddecc0b6c401324df776cb21e070025b5209",
+      "labels.json": "46b9ed0f11626409dd0318a113927a70ec45a3a4",
+      "map.svg": "3bef04d912569325ddb92014dcb3ebe5b4208282"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-9/a1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "the one-way arrow touches both walls of the corridor and hides the ledge"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "e61e9c8d6932b4d6f4e3acbf152261c0aa997602",
+      "drawing.svg": "43ceddecc0b6c401324df776cb21e070025b5209",
+      "labels.json": "a1c40c20d15143e39222714182a074cd53e89508",
+      "map.svg": "6ccef4fbd53ab563a3fd40b2c087e14be928a165"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "03112c0556dc5b887d3d0dc43c4a0fcadd570f42",
+      "frame.json": "f4d8872b3299f37052a2ced319fca1eef990f108",
+      "walkable.geojson": "f0bea0b34efaf39a3409fd9d03e68b2a12898994"
+     },
+     "cartographer": {
+      "edges.geojson": "8da4bafe21044426120a4c792a0ac1c41a146083",
+      "features.geojson": "03112c0556dc5b887d3d0dc43c4a0fcadd570f42",
+      "frame.json": "f4d8872b3299f37052a2ced319fca1eef990f108",
+      "trim.json": "2645f7b385b7777d3f1f01527316fb7789fd26a2",
+      "walkable.geojson": "f0bea0b34efaf39a3409fd9d03e68b2a12898994"
+     },
+     "decorator": {
+      "drawing.svg": "43ceddecc0b6c401324df776cb21e070025b5209",
+      "edges.geojson": "8da4bafe21044426120a4c792a0ac1c41a146083",
+      "features.geojson": "03112c0556dc5b887d3d0dc43c4a0fcadd570f42",
+      "frame.json": "f4d8872b3299f37052a2ced319fca1eef990f108",
+      "trim.json": "2645f7b385b7777d3f1f01527316fb7789fd26a2",
+      "walkable.geojson": "f0bea0b34efaf39a3409fd9d03e68b2a12898994"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -165,6 +252,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1815; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }
