@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "25fa1c681f336f4138815df1ab05b3720c15580c",
+    "drawing.svg": "a0669c49aadf5b0aa4a7ce353ef129498318ecc6",
+    "edges.geojson": "b05acd243a0e8ab29bacb21da26cf60014a7659c",
+    "features.geojson": "584865f2463c448f22f415492bb3c4c5cc6418db",
+    "frame.json": "5eebd80eb13f0e41c61d0b63672a519bcf00ba9f",
+    "trim.json": "c0ad7b86b931e95d8fecc3ba684b12809d355c3d",
+    "walkable.geojson": "3eb2ac44f391a4d58509a0cee826e4059133ae42"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tahrongi-teleport",
-   "text": "Tahrongi Canyon is named at the round south platform, small and pale with a leader and no arrow (N-02), as people leave there by teleport and the hall wall is closed. The data has an event area of 2.5 by 2.5 yalm (e0e6) exactly in the middle of the platform, and the brief's table of exits has it there too. The hand-set teleporter marker at the top of the stairs (1027, 1087) looks misplaced.",
    "applies_to": {
     "box": [
      992,
@@ -52,6 +69,8 @@
      1446
     ]
    },
+   "id": "tahrongi-teleport",
+   "text": "Tahrongi Canyon is named at the round south platform, small and pale with a leader and no arrow (N-02), as people leave there by teleport and the hall wall is closed. The data has an event area of 2.5 by 2.5 yalm (e0e6) exactly in the middle of the platform, and the brief's table of exits has it there too. The hand-set teleporter marker at the top of the stairs (1027, 1087) looks misplaced.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "promyvion-exit",
-   "text": "Promyvion - Mea has an exit name and arrow at the north end of the corridor, though the data has no zone line for it (E-04). Its place is that of the brief's table of exits; the hand-set zone marker stands farther south, at (1027, 831), in the plain corridor. The label has no id from exits.json, because that file is empty.",
    "applies_to": {
     "box": [
      992,
@@ -70,6 +87,8 @@
      620
     ]
    },
+   "id": "promyvion-exit",
+   "text": "Promyvion - Mea has an exit name and arrow at the north end of the corridor, though the data has no zone line for it (E-04). Its place is that of the brief's table of exits; the hand-set zone marker stands farther south, at (1027, 831), in the plain corridor. The label has no id from exits.json, because that file is empty.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "stair-lines",
-   "text": "The wide flight has 11 treads about 9.5 px apart. Its lines stand 5 px apart, as F-08 asks, so there are more lines than treads.",
    "applies_to": {
     "box": [
      1003,
@@ -88,12 +105,32 @@
      1188
     ]
    },
+   "id": "stair-lines",
+   "text": "The wide flight has 11 treads about 9.5 px apart. Its lines stand 5 px apart, as F-08 asks, so there are more lines than treads.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "side-devices",
+   "applies_to": {
+    "box": [
+     936,
+     1110,
+     1112,
+     1170
+    ]
+   },
+   "text": "For ticket-2026-12-31: in 3D the west device here and its counterpart on 14/1 are the same model (rock back, two arms, dark round plate, ring on top, same place beside the stairs; the hall of 14/1 is turned 90 degrees clockwise). Their drawing is NOT matched with 14/1: the finished map 14/1 is not in the decorator's sandbox. The plates are unchanged, a plain brown circle each (plate-west, plate-east: rm-s-decoration, r 12, no fill). Please compare them with the plates on 14/1. If they differ, send a finding with the shapes of 14/1 (class, fill, radius, inner lines) and they will be copied here.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -129,6 +166,24 @@
    "outputs": {
     "decor.svg": "305268d77df9dc2c1e40f8a5077eca7b137f404b",
     "labels.json": "7b8c2b37b64ee1fc2c8a5d646fe336847709f513"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "25fa1c681f336f4138815df1ab05b3720c15580c",
+    "drawing.svg": "a0669c49aadf5b0aa4a7ce353ef129498318ecc6",
+    "edges.geojson": "b05acd243a0e8ab29bacb21da26cf60014a7659c",
+    "features.geojson": "584865f2463c448f22f415492bb3c4c5cc6418db",
+    "frame.json": "5eebd80eb13f0e41c61d0b63672a519bcf00ba9f",
+    "trim.json": "c0ad7b86b931e95d8fecc3ba684b12809d355c3d",
+    "walkable.geojson": "3eb2ac44f391a4d58509a0cee826e4059133ae42"
+   },
+   "outputs": {
+    "decor.svg": "305268d77df9dc2c1e40f8a5077eca7b137f404b",
+    "labels.json": "8c12bbcba7a08241a056f5fde37041024a39a662"
    }
   }
  ]
