@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -172,7 +172,32 @@
    "new_remarks": [
     "decorator:west-stairs-go-on"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "5390f6feecc9e5c3808afd590fbde000eb52ca3a",
+      "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606",
+      "labels.json": "eb9c33a00af89fdefa7f77a09b001a5008ce1c5a",
+      "map.svg": "1b3799b4a62330ce06bbb275f6f6af771aa43198"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "I-9/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The basin has the colour of rivers, not of ponds"
+      }
+     ],
+     "remarks": {
+      "decorator:west-stairs-go-on": "077ed5cc4918"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -181,7 +206,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:west-stairs-go-on"
+    ],
+    "remarks": {
+     "decorator:west-stairs-go-on": "077ed5cc4918"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+      "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+      "walkable.geojson": "6a1ff067e02744460589d5a9f6b3b471cfe2cd09"
+     },
+     "cartographer": {
+      "edges.geojson": "6766903d13030efe35e43312cfcad2510936f5f1",
+      "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+      "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+      "trim.json": "96dd74d160c5831baa59394be15fb5e9ee593be8",
+      "walkable.geojson": "6a1ff067e02744460589d5a9f6b3b471cfe2cd09"
+     },
+     "decorator": {
+      "decorator.feedback.json": "6526a468fdd78a7acdadf9326062fab406071725",
+      "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606",
+      "edges.geojson": "6766903d13030efe35e43312cfcad2510936f5f1",
+      "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+      "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+      "trim.json": "96dd74d160c5831baa59394be15fb5e9ee593be8",
+      "walkable.geojson": "6a1ff067e02744460589d5a9f6b3b471cfe2cd09"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -224,6 +282,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1809; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
