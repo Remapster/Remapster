@@ -24,7 +24,7 @@
    "by": "Remy",
    "at": "2026-12-29",
    "kind": "draw",
-   "text": "I-6, the narrow way over the snow bank between the field in I-6 and the field behind the ice. Nobody walks it, players are carried past it with a key item: close it at both feet of the bank. West: a natural wall line (rm-s-wall) from wall-te7b6f at (1194,816) to wall-tc954e at (1194,826). East: the same from (1238,816) to (1238,826). The way between the two lines stays drawn, but as a part nobody can reach (F-03): split off the pieces of wall-te7b6f and wall-tc954e between x 1194 and 1238 and put data-unreached=\"1\" on both; the floor stays as it is. No one-way arrow at either line. The field behind the ice then has only the way in over the ice from the south, and no way out on foot. That is meant.",
+   "text": "I-6, the narrow way over the snow bank between the field in I-6 and the field behind the ice. Nobody walks it, players are carried past it with a key item: close it at both feet of the bank. West: a natural wall line (rm-s-wall) from wall-te7b6f at (1194,816) to wall-tc954e at (1194,826). East: the same from (1238,816) to (1238,826). The way between the two lines stays drawn, but as a part nobody can reach (F-03): split off the pieces of wall-te7b6f and wall-tc954e between x 1194 and 1238 and put data-unreached=\"1\" on both; the floor stays as it is. No one-way arrow at either line. The field behind the ice then has no way in or out on foot. That is meant.",
    "why": "Remy's tries in the game of 2026-12-29; an editor's word counts more: the client's own collision stopped the tester. The bank rises about 4 yalms at both feet, more than people can climb. From the field in the west 0 of 14 lines got up, from the field in the east 0 of 13, and none of 8 directions at either foot. Set down on the bank, the tester could drop to either field, but no way up is known. By the players' guide the field behind is the arena of Kumhau, and players enter it with the key item Anti-glaciation gear. So both feet are drops people cannot walk up (W-05), and the data of the walkable floor runs over them only because it counts the climb in small steps.",
    "applies_to": {
     "box": [
@@ -49,6 +49,23 @@
      253.0,
      325.0,
      264.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "den-closed",
+   "by": "Akaden",
+   "at": "2027-01-01",
+   "kind": "draw",
+   "text": "The map has been drawn like this since 2027-01-01, so nothing is to do as long as it looks so: keep it. J-6 to K-7, the field behind the ice is the den of Kumhau. The line of the ice (wall-65) is a plain wall (rm-s-wall), closed from side to side, so that the den and the field south of it do not join. The den's walls and floor stay at full strength, without data-unreached, since players do get in. The short lines of the ice spires stay. The two lines at the feet of the snow bank in I-6 stay too (snow-bank-closed).",
+   "why": "Akaden, 2027-01-01: \"Pretty sure you can't drop into Kumhau's Den (a wildskeeper reive battlefield)\". BG-Wiki says the same: players enter only through the ??? in I-6, with the key item Anti-glaciation gear. Their word counts more than the try of 2026-12-27, when a tester got over the ice on our own test server.",
+   "applies_to": {
+    "box": [
+     308.0,
+     202.0,
+     345.0,
+     238.0
     ]
    },
    "units": "map"
