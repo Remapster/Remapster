@@ -25,6 +25,32 @@
     "H-9": "only the open end of the sealed south stub reaches in; nothing else is drawn, and the data has nothing"
    },
    "summary": "The map matches the data and the game map: halls, corridors, terraces, both doors and the passage are in place, and every way people walk is open. The hidden chamber and six sealed corridor ends are added to what the game map shows. Only a blemish at the open ends of the sealed corridors is left, and that one is for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:50Z",
+   "reviewed": {
+    "decor.svg": "94e67ee893c69d97f80ef20d9d37a8f74e6205a8",
+    "drawing.svg": "284c79795008a3d4b0300718dd34d5cc09722814",
+    "labels.json": "1d9e6cef8b332b7be7489e2a750c3b710c6f2d95",
+    "map.svg": "8aa8953f9901bf1c0dec5ba98d2b9c7457d0ff25"
+   },
+   "coverage": {
+    "H-6": "west part of the north hall: corners join, the sealed end is pale and the hall wall runs across it",
+    "I-6": "east part of the north hall: corners join, the sealed end is pale and the hall wall runs across it",
+    "I-7": "east chamber joins both corridors, the passage to map 3 is open and fades out; the 1.1 yalm drops at x 1101 are low raises along the west wall, no line needed (W-05)",
+    "G-7": "north terrace, porch steps, door _min open and the way to the Throne Room fading; the sealed end is pale; the dais has its outline; no arrow on the terrace edge, see the remark; the 1.2 yalm drops are the round platform (W-05)",
+    "G-8": "south terrace closed by full lines, the dais has its outline; the sealed end is pale; no arrow on the terrace edge, see the remark; the 1.2 yalm drops are the round platform (W-05)",
+    "H-7": "ledge-1 and ledge-2 meet the walls, the way between them is open, door _mio and the hidden chamber are open",
+    "H-8": "corridor openings and the corner of the south hall join; ledge-2 meets wall-2; the sealed end is pale",
+    "I-8": "east part of the south hall: corners join, the corridor from the east chamber is open, the sealed end is pale",
+    "H-9": "only the last px of the sealed end's pale lines, cut off square (F001)"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed: checked against the data, and left without arrows as the remark asks where it does not hold. True: both edges drop 3.7 to 3.9 yalm, no railing shows in 3D, and no way back up is known. Not shown: that people get up there. All six drops in stops.geojson have their top as not reached, both terraces are out of reach in the brief, and the events e4i6 and e4i7 name no target or arrival. The hand-set arrival from 162/3 is in the east chamber at (1127, 929). An editor who knows the game must say whether people are brought up; if so, each edge needs one small arrow."
+   },
+   "summary": "The map matches the data and the game map: halls, corridors, terraces, both doors and the passage are in place, and every way people walk is open. The two terrace edges have no red arrow: the data does not show that people get up there, so the ticket's condition is not met and the question goes to an editor. Only the low finding F001, for compose, stays open."
   }
  ],
  "findings": [
@@ -66,6 +92,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "looked at again at zoom 8 at I-6, and at G-7 and G-8: the pale lines still end square, about 1.5 px past their floor. It is for compose and low."
     }
    ]
   }

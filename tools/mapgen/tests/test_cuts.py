@@ -3,13 +3,14 @@ import math
 import os
 import tempfile
 import unittest
+from types import SimpleNamespace
 
-from shapely.geometry import LineString, Polygon
+from shapely.geometry import LineString, Point, Polygon
 
 from tools import zonedata
 from tools.mapgen import features as F
 from tools.mapgen import walkable
-from tools.mapgen.check import unseeded_doors
+from tools.mapgen.check import containment, unseeded_doors
 from tools.mapgen.tests.soup import HAVE_RECAST, Soup, box, frame, run
 
 
@@ -86,18 +87,31 @@ class PureTests(unittest.TestCase):
         self.assertEqual([m['origin'] for m in out], ['hand', 'hand', 'generated'])
         self.assertEqual(out[2]['zone'], 244)                                 # another destination is kept
 
-    def test_generated_markers_come_from_their_place_in_the_world(self):
+    def test_markers_come_from_their_place_in_the_world(self):
+        """Also on a map with a frame of our own: the old addon's pixels are those of its picture, in another frame (202/0, 2026-12-31)."""
         with tempfile.TemporaryDirectory() as repo:
             os.makedirs(os.path.join(repo, 'zones', '7'))
-            os.makedirs(os.path.join(repo, 'addons', 'remapster', 'metadata', 'zones'))
-            with open(os.path.join(repo, 'addons', 'remapster', 'metadata', 'zones', '7.json'), 'w') as fh:
-                fh.write('{"maps": [{"markers": []}]}')
+            old = os.path.join(repo, 'addons', 'remapster', 'metadata', 'zones')
+            os.makedirs(old)
+            with open(os.path.join(old, '7.json'), 'w') as fh:
+                fh.write('{"maps": [{"markers": [{"marker": "protocrystal", "x": 1048, "y": 1072}, {"marker": "homepoint_1", "x": 9, "y": 9}]}]}')
+
+            def write(name, *rows):
+                with open(zonedata.path(7, name, repo), 'w') as fh:
+                    fh.write(zonedata.text(name, 7, rows))
             row = {'marker': 'zone', 'x': 10, 'y': -20, 'z': 0, 'to': {'zone': 8}, 'ref': 'a'}
-            with open(zonedata.path(7, zonedata.GENERATED_EXITS, repo), 'w') as fh:
-                fh.write(zonedata.text(zonedata.GENERATED_EXITS, 7, [{**row, 'map': 3}, {**row, 'map': 4}, {**row, 'map': None}]))
-            frame = {'zone': 7, 'map_id': 3, 'remapster_map': 1, 's': 0.8, 'record': {'off_x': -100, 'off_y': -50}}
-            (got,), size = F.load_markers(frame, repo)
-            self.assertEqual((got['x'], got['y'], got['zone'], got['origin'], size), (432, 264, 8, 'generated', 2048))
+            write(zonedata.GENERATED_EXITS, *({**row, 'map': i} for i in (3, 4, None)))
+            write(zonedata.EXITS, {'marker': 'protocrystal', 'map': 3, 'x': 20, 'y': -30, 'to': {'zone': 7, 'map': 4}})
+            write(zonedata.MARKERS, {'marker': 'homepoint_1', 'map': 3, 'x': 50, 'y': 10}, {'marker': 'homepoint_2', 'map': 4, 'x': 0, 'y': 0},
+                  {'marker': 'inn', 'map': None, 'position': 'not converted', 'old_floor': 1, 'old_x': 4, 'old_y': 4})
+            for remapster in (1, None):                                       # whether the old addon has the map makes no difference
+                frame = {'zone': 7, 'map_id': 3, 'remapster_map': remapster, 's': 0.8, 'record': {'off_x': -100, 'off_y': -50}}
+                got = [(m['marker'], m['x'], m['y'], m.get('zone'), m['origin']) for m in F.load_markers(frame, repo)]
+                self.assertEqual(got, [('homepoint_1', 560, 168, None, 'hand'), ('protocrystal', 464, 296, 7, 'hand'),
+                                       ('zone', 432, 264, 8, 'generated')])
+                client = SimpleNamespace(rid_boxes=lambda zone: [])
+                _, marks = containment(frame, client, Point(140, 42).buffer(1), None, None, repo)
+                self.assertEqual([(m['marker'], m['at'], m['ok']) for m in marks], [('homepoint_1', [140.0, 42.0], True)])
 
     def test_exit_direction_and_map_angle(self):
         b = box('z', 10, 10, 0, 2.0, 10.0, 10.0)               # thin along x

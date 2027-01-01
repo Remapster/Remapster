@@ -75,6 +75,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "81a4de100c598cd370f66498131ebd2153d63b89",
+    "drawing.svg": "2361b7c3824d3fbd968bcb0b3d35707dad9ab64d",
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "a35f4707c6bf08967a55e29f855ae4c641f1d4f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -102,18 +121,17 @@
      1256,
      900,
      1302,
-     926
+     927
     ]
    },
-   "id": "pool-east-left-out",
-   "text": "The smaller east pool is not drawn: the game map shows plain ground there, and water is drawn where the game map shows it. The texture map shows the same dark surface as in the west pool, so the two pools now look different. If it should be water, the floor first needs a hole there, which is the cartographer's work; the pond can follow.",
+   "id": "pool-east-pond",
+   "text": "The smaller east pool is now drawn as a pond with its edge, in the same classes as the west pool, on the shore of the cartographer's floor hole, as ticket-2026-12-31 asks (W-12, L-01). This replaces pool-east-left-out of 2026-12-23. The game map shows plain ground there, so this is a known difference from it. The brief lists the water as deep, its bed about 1.2 yalms under the floor beside it, and the texture map shows the same dark bed as in the west pool. The stalagmites in it are left out, as in the west pool.",
    "for": [
-    "reviewer",
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -255,6 +273,24 @@
    },
    "outputs": {
     "decor.svg": "71c8e0ef4ab8018d0195c78287714a9031a03b9d",
+    "labels.json": "c47a77279b65a3dffc794dcb3b1862d28c42514c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "81a4de100c598cd370f66498131ebd2153d63b89",
+    "drawing.svg": "2361b7c3824d3fbd968bcb0b3d35707dad9ab64d",
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "a35f4707c6bf08967a55e29f855ae4c641f1d4f8"
+   },
+   "outputs": {
+    "decor.svg": "197e5b324f758f50c52a525d55950dfdafcd2cb7",
     "labels.json": "c47a77279b65a3dffc794dcb3b1862d28c42514c"
    }
   }

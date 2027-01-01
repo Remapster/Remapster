@@ -34,6 +34,41 @@
     "I-10": "the passage at (1088, 1248) is open and fades; clean"
    },
    "summary": "The cave reads at once and has the composition of the game map: all ten passages are open, the walls join, and the pits, the raised floor and the one-way drop fit the heights. Only one blemish: a ledge curls into the south way up to the raised floor."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:41Z",
+   "reviewed": {
+    "decor.svg": "127c7b98a7b5f4e1af573b877f3ae1a25a342996",
+    "drawing.svg": "8d9befe4b0209ad2ffa41840032876c9be1e892c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "29b5ffce29a87cd7d321bc929ab7fa7ae80c3197"
+   },
+   "coverage": {
+    "F-8": "The two clefts are closed pits, 16 to 24 yalms deep in the heights, and the chamber wall meets both. Clean.",
+    "G-8": "The remark is followed: ledge-t0e3f5 ends at (903, 1073) and the south way up is open 10 px wide. East way up open, ledges join the chamber wall, middle cleft a pit. Clean.",
+    "F-9": "Tunnel to 129/9 open and fading, both walls run into the chamber. Clean.",
+    "G-9": "South wall of the chamber unbroken, tunnel to 129/14 opens east. Clean.",
+    "F-7": "Tunnel to 129/6 open, fades out at its end. Clean.",
+    "G-7": "Both tunnels open into the chamber, walls join. Clean.",
+    "H-7": "Ways to 129/7 open at (960, 928) and (1056, 960), both fading. Clean.",
+    "I-7": "Tunnel bends south into the chamber, walls closed on both sides, branch east open. Clean.",
+    "H-8": "Chamber between unbroken walls, way north open. The stone pillars are 5 to 8 px wide, too small for an outline. Clean.",
+    "I-8": "Both tunnels open into their chambers. The low rock face at about (1087, 1082) is a steep slope of about 2 yalms in 3 px, and the simulated walker is not stopped there: no line needed. Clean.",
+    "J-7": "Tunnel to 129/8 open and fading, niche in the north wall as on the game map. Clean.",
+    "J-8": "Tunnel opens into the east chamber; the cleft is a closed pit that the chamber wall meets, narrow at its neck but readable. Clean.",
+    "I-9": "The ledge crosses the tunnel from wall to wall with its small red arrow pointing south to the low side; all ways join. Clean.",
+    "J-9": "Tunnel to 129/15 open and fading. Clean.",
+    "H-9": "Tunnel from 129/14 fades in on the west; the bend south has both walls joined. Clean.",
+    "H-10": "Way to 129/14 open in the south-west, side way east open. Clean.",
+    "I-10": "Tunnel to 129/15 open and fading. Clean.",
+    "I-6": "Tunnel to 129/7 open to the north, fades out. Clean."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The cave reads at once and has the composition of the game map: all ten passages are open, the walls join, and the pits, the raised floor and the one-way drop fit the heights. The ticket's change is in: the south way up to the raised floor is now open over its true width. Nothing new to raise."
   }
  ],
  "findings": [
@@ -52,7 +87,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-t0e3f5 curls into the south way up",
@@ -64,6 +99,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "ledge-t0e3f5 now ends at (903, 1073). The heights agree: at x 903 the edge is still 2.1 yalms at y 1072 and gone at y 1073, and the slope runs smoothly from -0.4 to 3.5 yalms between about x 904 and 912. The opening is now 10 px wide between the two lines, (903, 1073) to (913, 1075).",
+     "changed": [
+      "ledge-t0e3f5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-t0e3f5 now ends at (903, 1073) and no longer turns across the foot of the slope. The opening is 10 px wide between the two lines, and the heights there rise smoothly from -0.4 to about 3 yalms between x 906 and 912."
     }
    ]
   }

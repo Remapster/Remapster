@@ -18,13 +18,15 @@ from PIL import Image
 from scipy import ndimage
 from shapely.geometry import Point, Polygon
 
+from tools import zonedata
+
 from . import collision, imgio, refs
 from . import made as MADE
 from . import criteria as CR
 from . import svgread as SR
 from .compose import gen_ids
 from .bundle import polygons, union
-from .frame import project, remapster_entry
+from .frame import project
 from . import structure as ST
 from .walkable import floor_mask, poc_polygon
 
@@ -263,12 +265,11 @@ def containment(frame, client, area, tris, floor, repo='.'):
         zone_lines.append({'id': b.id, 'link': b.link, 'at': [round(c.x, 1), round(c.y, 1)], 'distance': round(d, 2),
                            'floor_map_id': mid, 'tested': mid == frame['map_id'],
                            'ok': d <= ZONE_SLACK or mid != frame['map_id']})
-    entry = remapster_entry(frame, repo)
     markers = []
-    for m in entry.get('markers') or ():
-        if not m.get('marker', '').startswith(MARKER_KINDS):
+    for m in zonedata.placed(frame['zone'], repo):
+        if m['map'] != frame['map_id'] or not m['marker'].startswith(MARKER_KINDS):
             continue
-        p = Point(m['x'] * 512 / entry.get('width', 2048), m['y'] * 512 / entry.get('height', 2048))
+        p = Point(project(frame, m['x'], m['y']))
         d = float(area.distance(p))
         markers.append({'marker': m['marker'], 'at': [round(p.x, 1), round(p.y, 1)], 'distance': round(d, 2),
                         'ok': d <= MARKER_SLACK})

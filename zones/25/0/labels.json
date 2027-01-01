@@ -169,12 +169,6 @@
       "type": "sea"
     },
     {
-      "id": "exit.riverne-a01",
-      "type": "exit",
-      "style": "label.exit",
-      "link": {
-        "zone": 30
-      },
       "anchor": {
         "map": [
           482,
@@ -186,86 +180,92 @@
         "gap": 0,
         "length": 76
       },
+      "id": "exit.riverne-a01",
       "label": {
-        "text": "Riverne - Site #A01",
+        "align": "left",
         "offset": [
           -385,
           64
         ],
-        "align": "left",
+        "text": "Riverne - Site #A01",
         "valign": "middle",
         "wrap": 420
       },
-      "note": "feedback: riverne-exit-names; brief: exits to Riverne - Site #A01, zone 30; one arrow for both, on the A01 name"
+      "link": {
+        "zone": 30
+      },
+      "note": "feedback: riverne-exit-names; brief: exits to Riverne - Site #A01, zone 30; one arrow for both, on the A01 name",
+      "style": "label.exit",
+      "type": "exit"
     },
     {
-      "id": "exit.riverne-b01",
-      "type": "exit",
-      "style": "label.exit",
-      "link": {
-        "zone": 29
-      },
       "anchor": {
         "map": [
           482,
           804
         ]
       },
+      "id": "exit.riverne-b01",
       "label": {
-        "text": "Riverne - Site #B01",
+        "align": "left",
         "offset": [
           -385,
           116
         ],
-        "align": "left",
+        "text": "Riverne - Site #B01",
         "valign": "middle",
         "wrap": 420
       },
-      "note": "feedback: riverne-exit-names; brief: exits to Riverne - Site #B01, zone 29; one arrow for both, on the A01 name"
+      "link": {
+        "zone": 29
+      },
+      "note": "feedback: riverne-exit-names; brief: exits to Riverne - Site #B01, zone 29; one arrow for both, on the A01 name",
+      "style": "label.exit",
+      "type": "exit"
     },
     {
-      "id": "door.qufim-island",
-      "type": "door",
       "anchor": {
         "map": [
           847,
           893
         ]
       },
+      "id": "door.qufim-island",
       "label": {
-        "text": "Qufim Island",
+        "align": "center",
         "offset": [
           8,
           43
         ],
-        "align": "center",
+        "text": "Qufim Island",
         "valign": "middle"
       },
-      "note": "brief: exits, teleport to Qufim Island (126) at (847, 893), the swirling vortex; named by N-02"
+      "note": "brief: exits, teleport to Qufim Island (126) at (847, 893), the swirling vortex; named by N-02",
+      "type": "door"
     },
     {
-      "id": "door.escha-ruaun",
-      "type": "door",
       "anchor": {
         "map": [
           896,
           632
         ]
       },
+      "id": "door.escha-ruaun",
       "label": {
-        "text": "Escha -\nRu'Aun",
+        "align": "center",
         "offset": [
-          -121,
+          -133,
           18
         ],
-        "align": "center",
+        "text": "Escha -\nRu'Aun",
         "valign": "middle"
       },
       "leader": {
         "shape": "straight",
         "start": "dot"
       },
-      "note": "brief: exits, teleport to Escha - Ru'Aun (289) at (899, 620), the undulating confluence; named by N-02. In two lines with a leader, since no box fits in the narrow valley; the dot stands on the floor just south of the marker"
+      "note": "brief: exits, teleport to Escha - Ru'Aun (289) at (899, 620), the undulating confluence; named by N-02. In two lines with a leader, since no box fits in the narrow valley; the dot stands on the floor just south of the marker",
+      "type": "door"
     }
   ],
   "units": "px"

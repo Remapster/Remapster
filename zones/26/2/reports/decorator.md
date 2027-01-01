@@ -36,3 +36,14 @@ One remark, no findings. labels.json is unchanged; decor.svg has one new shape.
 - Unsure: the arrow crosses the edge inside y 1164 to 1171, but its head is 9 px high, so the lower wing reaches y 1173 and touches the edge line. Only a shorter arrow would avoid that.
 - `svgq.py leaders` still reports the leader of Breakaway Bridge, as before; see handoff `bridge-leader`.
 - What the earlier rounds list as unsure still holds.
+
+# Regeneration run of 2026-12-31, third ticket, r0
+
+One new remark and one finding. Only the fill of three shapes in decor.svg changed; labels.json is unchanged.
+
+- ticket-2026-12-31 and F008, the fishing cave: done. `water.channel-west`, `water.channel-middle` and `water.pool` have the pond's fill, `rm-f-pond`. It is a pond and no river: the brief lists all three as hollows with water, the game map tints them green, and the texture shows the dark water ending where the east tunnel begins.
+- ticket-2026-12-31, the plank bridge: the cartographer's part. In the preview at zoom 6 both edges are straight and even. The five treads, the red arrow and the leader of Breakaway Bridge still fit the new pit lines, so nothing of mine had to move.
+- ramp-drop-arrow (Bev): still as asked, unchanged.
+- Unsure: the piece of water in the east tunnel is drawn after the game map; the texture shows bare ground there. It is part of `water.pool` and took the pond's fill with it.
+- `svgq.py leaders` still reports the leader of Breakaway Bridge; see handoff `bridge-leader`. `decor-check` and `labels` are clean.
+- What the earlier rounds list as unsure still holds.

@@ -1,11 +1,12 @@
-# Review r0 of map 26/2, Tavnazian Safehold, regeneration ticket (ramp arrow)
+# Review r0 of map 26/2, Tavnazian Safehold, regeneration ticket (pond colour, bridge edges)
 
-All 27 cells were looked at. The remark ramp-drop-arrow is followed. F006 is fixed. F004 (compose, low) and F007 (cartographer, low) stay open. One new finding, low, for the decorator: the colour of the water in the fishing cave.
+All 27 cells were looked at. Both wishes of the ticket are on the map. F007 and F008 are fixed. F004 (compose, low) stays open. No new finding.
 
 ## The ticket
 
-- **ramp-drop-arrow:** one small red one-way arrow across the ramp's edge at (1048, 1168), pointing east, about 23 px long, tail on the ramp and head over the pit. The arrow's shaft crosses the edge at y 1168. The lower wing of the head reaches about y 1173, 2 px past the stretch the remark names, but over the pit; it misleads nobody.
-- Pit, ramp and lines are as they were: drawing.svg and labels.json are the files of the last review.
+- **Fishing cave (F-9, G-9):** channel-west, channel-middle and pool have the pond's fill. The fade at the east end is still there.
+- **Plank bridge (H-9, I-9):** one straight built line of 3 px on both sides, with the brown up to it. wall-41 and wall-42 are built lines now, also along the rock, where their bends are curves.
+- **ramp-drop-arrow (Bev, earlier run):** still followed. The arrow crosses the ramp's edge at about (1048, 1168), its head over the pit.
 
 ## Routes
 
@@ -19,14 +20,16 @@ All 27 cells were looked at. The remark ramp-drop-arrow is followed. F006 is fix
 
 ## Unsure of
 
-- **Pit or hole.** Bev's try in the game says that people fall off the ramp into the shaft and do not get back up. By W-11 that would make the west side a hole, with the lighter fill. The remark says the pit stays as it is, and feedback goes before the style guide, so I raise nothing. An editor may want to settle it, also for the east side.
-- **Colour of the fishing cave's water.** The brief calls the three hollows ponds, so I ask for the pond's colour. The water also runs on into a tunnel, which would speak for a river.
-- **Map 26/3.** Whether it shows the same drop with an arrow was not checked, as its drawing is not in this folder.
+- **Pit or hole.** Bev's try in the game says that people fall off the ramp into the shaft and do not get back up. By W-11 that would make the west side a hole, with the lighter fill. The remark ramp-drop-arrow says the pit stays as it is, and feedback goes before the style guide, so I raise nothing. An editor may want to settle it, also for the east side (handoff bridge-pit-or-hole).
+- **Built line along rock.** W-01 asks for a natural line beside rock. The pit's outline is built all the way round, because one closed outline has one class. I accept it, as it is what makes the bridge's edge even.
+- **Pond that runs into a tunnel.** The pool's east end fades out like a river's. The ticket allows either reading; the brief and the game map's green speak for a pond.
 - **West tunnel of the fishing cave.** Still drawn dry, though the game map gives it a faint green; the data has dry floor there.
+- **Map 26/3.** Whether it shows the same drop with an arrow was not checked, as its drawing is not in this folder.
 
 ## Flagged by the tools, and fine
 
-- Reach: the way to 26/1 at (1151, 1141) and those to 26/3 at (1106, 1210) and (1108, 1094) have no floor. They are on the rock rim or at the shaft's edge, not at an opening. The two islands are the handoffs lower-passages and west-tunnel.
+- Reach: the way to 26/1 at (1151, 1141) and those to 26/3 at (1101, 1100), (1106, 1210) and (1108, 1094) have no floor. The one at (1101, 1100) is new in the list: the pit's line by the bridge moved by a px or two, and the point now lies just inside the brown. They are on the rock rim or at the shaft's edge, not at an opening. The two islands are the handoffs lower-passages and west-tunnel.
 - Doors _0q0, _0qk, _0ql: a gate people walk through, open without a line.
 - Leader of Breakaway Bridge: crosses three lines, as the game map's does. It reads well on the brown. The tool also says it runs along wall-42; the picture shows only two slanted crossings.
 - Drops: 7 without a line, the tallest 2.4 yalms. Six are counters, tables and crates of the shops in the west halls, seen in the texture. The seventh, 1.2 yalms long at (1016, 1096), is a bump of 1.6 yalms on the ring's inner edge.
+- Unseen walls of stops.geojson near the ramp to 26/3 (1031 to 1045, 1177 to 1196) and the stairs to 26/1 (1119 to 1143, 1182 to 1201): they stand at about 36 yalms, on the rock rim 14 yalms above the ring, and close neither way.
