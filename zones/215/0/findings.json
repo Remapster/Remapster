@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "215/0",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -178,6 +178,37 @@
     "K-10": "unchanged: wall-715 stands free, hills and rocks closed, ways dark"
    },
    "summary": "The west end of floor-457 is put right: it ends at the ledge's edge with its cliff line along it. Nothing else changed since the last review, and there is no new fault."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T05:49Z",
+   "reviewed": {
+    "decor.svg": "a8b114e44f3375dd0536cc2693d4e1ba319c7490",
+    "drawing.svg": "c40491f9b82e26a72d8973e3cdbbb2d8f179d695",
+    "labels.json": "b883fb4752f563df3614f45756aceb3f88f2f5de",
+    "map.svg": "32a2604a899fd1d6ec7ac42a398474f79b4cb036"
+   },
+   "coverage": {
+    "S1": "both mended places match the original; the dark ground reaches the lines. ledge-5 at (756,1031) is hidden by ways-west, raised",
+    "S2": "outline, rocks and the tunnel mouth at F-6 are clean, the ways dark up to the walls",
+    "S3": "wall-t97330.1 runs clean to the tunnel mouth; ledge-5 shows in the ids only, raised with S1",
+    "S4": "the short tunnel at G-6 and the north tunnel at H-7 end closed, nothing drawn behind them, as their exits are gone",
+    "S5": "west half of the Tor and the maze beside it: hills closed, gas marks across their gaps, the changed bulges follow the heights",
+    "S6": "north edge of the east plain is clean; the Tor's leader crosses walls as on the original",
+    "S7": "east half of the Tor with its ledges, the maze and the boulders at (1470,1124) closed; nothing wrong seen",
+    "S8": "south-west maze clean, all hills closed; the leader of Kabhukka's Claws is the original's",
+    "S9": "the tunnel at G-10 ends closed at y 1257; the name Buburimu Peninsula is the Maw's, small and pale, clear of all lines",
+    "S10": "wall-571 and wall-712 as in the last run; gas-12 touches wall-712 but shuts its gap as meant",
+    "S11": "south maze clean, hills closed, gas-7 across its gap",
+    "S12": "wall-715 stands free with ground all round; the way at (1419,1193) that reach calls closed is narrow but open, about 3 px clear between its lines, as on the original; wall-518 follows the foot of the hill in the heights",
+    "whole": "same plains, chasm, tunnels and hills as the original; only the three exits with their names and arrows are gone and the Maw's name is new. No road, water or building of this zone is left out"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: wall-682 is a closed rock of its own, and wall-627 meets the plain's edge in one point on each side",
+    "decorator:ticket-2026-12-31": "followed: ways-west reaches the new lines at both places, with no pale patch and no wall covered there"
+   },
+   "summary": "Both mended places of the west plain are on the map and match the original. One line is hidden: the dark ground ways-west lies over ledge-5 in F-8, where the original leaves it visible. The rest of the map is as it was approved."
   }
  ],
  "findings": [
@@ -348,7 +379,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 1,
    "title": "Two mended wall spots of 7/0 are not on this map yet",
@@ -386,6 +417,13 @@
       "wall-t97330",
       "wall-t97330.1"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Compared with the original at zoom 16 and 12: wall-682 is a small closed rock with the gap west of it open, wall-t43ee9.1 runs on in one line, and wall-627 meets wall-t97330.1 in (767,969) and wall-t97330 in (757,973) with no stub."
     }
    ]
   },
@@ -404,7 +442,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 1,
    "title": "The dark ground follows the two mended wall spots of the west plain",
@@ -430,6 +468,44 @@
      "changed": [
       "ways-west"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ways-west goes all round wall-682 and fills the gap west of it, and runs up to wall-627 and the plain's edge as far as the tunnel mouth at (808,962). No pale patch and no covered wall there."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "F-8/b3",
+   "box": [
+    753,
+    1025,
+    759,
+    1037
+   ],
+   "ids": [
+    "ways-west",
+    "ledge-5"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "ways-west hides the ledge line ledge-5",
+   "text": "ledge-5 is in drawing.svg, from (755,1027) to (756,1035), and joins the rocks wall-639 and wall-636. On the finished map ways-west lies over it, so the gap between the two rocks looks like an open way. Your handoff ledge-5-hidden says the approved original has the same overlap. It does not: in original.svg its ways-west leaves a gap along the line, and the line shows at full strength. The heights of 215/0 call for it too: along y 1032 the ground rises from 8.9 yalm at x 755 to 10.9 at x 756.5, along y 1034 from 8.9 at x 754.5 to 11.2 at x 756, with a sharp edge, which is more than the 1 yalm people can walk up (W-05). Right looks like this: ways-west has a gap along ledge-5 as wide as its composed line, from wall-639 to wall-636, and reaches the line from both sides, so that no pale strip shows. The cartographer's line stays as it is.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
