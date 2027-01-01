@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -152,7 +152,32 @@
    "new_remarks": [
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "e58827d21d0c909e1197924cd40f6324a1b8a969",
+      "drawing.svg": "8723ac50c42a9230e418a28835307bac03cbda43",
+      "labels.json": "1a15421e4b8b874e37ce4aed45fd6b39b32cbeda",
+      "map.svg": "9cf7308d2f7670c35774ba23ab90467c7508ba57"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-7/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Five passages are drawn open where a pile of rock stands"
+      }
+     ],
+     "remarks": {
+      "decorator:ticket-2026-12-31": "2884644fd41b"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -161,7 +186,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "decorator:ticket-2026-12-31": "2884644fd41b"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+      "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+      "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+     },
+     "cartographer": {
+      "edges.geojson": "0d2abb1a82ac79d99cddb7e81418e9f292d1dee9",
+      "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+      "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+      "trim.json": "586aad2732d062fbe4dd797bcc9637cad7a211f3",
+      "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+     },
+     "decorator": {
+      "decorator.feedback.json": "2885828268bf94e90386ad63b092e06e61cac127",
+      "drawing.svg": "8723ac50c42a9230e418a28835307bac03cbda43",
+      "edges.geojson": "0d2abb1a82ac79d99cddb7e81418e9f292d1dee9",
+      "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+      "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+      "trim.json": "586aad2732d062fbe4dd797bcc9637cad7a211f3",
+      "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -199,6 +257,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1804; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
