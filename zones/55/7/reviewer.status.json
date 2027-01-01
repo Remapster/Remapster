@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -145,7 +145,33 @@
     "cartographer:ticket-2026-12-31",
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "a1277bf83d58041e8ab67bcc4e3470fbd5a0a896",
+      "drawing.svg": "0ec10c316471e490358349fae0382a2cd663439f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "921fddc820dd0ce66669c36d9efb3115d28b0dd4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "E-9/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The west way to 55/6 has dashed sides, the like way to 55/10 solid ones"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "a328f121687a",
+      "decorator:ticket-2026-12-31": "a328f121687a"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -156,7 +182,43 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "a328f121687a",
+     "decorator:ticket-2026-12-31": "a328f121687a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+      "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+      "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "f4bbe94a895d1e4361243b5a507eb954ccfdad64",
+      "edges.geojson": "c4de5ed728c1c7f41e6b48fb36e02612c8181810",
+      "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+      "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+      "trim.json": "7718128f71e5af4b553b26cbae31271b8a3c7cb7",
+      "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+     },
+     "decorator": {
+      "decorator.feedback.json": "06266fa30e7011d17c7249f198838cafd5b2174f",
+      "drawing.svg": "0ec10c316471e490358349fae0382a2cd663439f",
+      "edges.geojson": "c4de5ed728c1c7f41e6b48fb36e02612c8181810",
+      "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+      "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+      "trim.json": "7718128f71e5af4b553b26cbae31271b8a3c7cb7",
+      "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -194,6 +256,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1837; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
