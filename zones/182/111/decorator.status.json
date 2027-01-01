@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "282e27504463c26007b879ce31cfb4a39f49bbcb",
+    "drawing.svg": "617ff9a715f355502511071d8d43cfebe730092e",
+    "edges.geojson": "d29cb546e90285c02989deb291ebb2610b271529",
+    "features.geojson": "bd9bd071cb53bdf43542b12939f67425606f56ea",
+    "frame.json": "fa6afaed25ab0895e46edfad1b686af2158d6eb3",
+    "trim.json": "a76e8ac860aa7d1857ff743d8851d360a0c6db89",
+    "walkable.geojson": "08263582999c031884a51858a5049a69ec24fe6f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose. The map has no game map, no zone exit and no named place in the data. The conflux at J-5 leads to a map of the same zone, and it is a marker, so it has no name in the drawing (N-02).",
    "applies_to": {
     "box": [
      1320,
@@ -34,6 +51,8 @@
      672
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The map has no game map, no zone exit and no named place in the data. The conflux at J-5 leads to a map of the same zone, and it is a marker, so it has no name in the drawing (N-02).",
    "for": [
     "reviewer"
    ],
@@ -42,8 +61,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "trees-over-rim",
-   "text": "The trees on the earth patches at J-7 and J-9 stand about where the 3D view has them, right at the broken edge. Their crowns therefore reach over the wall line. Moving them clear of it would put them on the paving.",
    "applies_to": {
     "box": [
      1275,
@@ -52,6 +69,8 @@
      1195
     ]
    },
+   "id": "trees-over-rim",
+   "text": "The trees on the earth patches at J-7 and J-9 stand about where the 3D view has them, right at the broken edge. Their crowns therefore reach over the wall line. Moving them clear of it would put them on the paving.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "rim-spires",
-   "text": "The ten small kite shapes outside the round rims of J-5 and G-6 are tall stone spires on the parapet, in the texture map and the 3D view. They are landmarks, not floor and not exits. The far ruins, the pillars beside the stairs and the ruined wall on the rim of J-11 are left out.",
    "applies_to": {
     "box": [
      665,
@@ -70,16 +87,16 @@
      890
     ]
    },
+   "id": "rim-spires",
+   "text": "The ten small kite shapes outside the round rims of J-5 and G-6 are tall stone spires on the parapet, in the texture map and the 3D view. They are landmarks, not floor and not exits. The far ruins, the pillars beside the stairs and the ruined wall on the rim of J-11 are left out. The eight spires at the corners of the bays are in the entry bay-spires.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "fountain-braces",
-   "text": "decor-check lists the four braces of the fountain on wall-100. This is meant: they are stone bars that reach over the rim and the water's edge.",
    "applies_to": {
     "box": [
      788,
@@ -88,12 +105,32 @@
      1345
     ]
    },
+   "id": "fountain-braces",
+   "text": "decor-check lists the four braces of the fountain on wall-100. This is meant: they are stone bars that reach over the rim and the water's edge.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "bay-spires",
+   "text": "The eight small squares at the outer corners of the four bays (G-6 north, fountain terrace north and south, J-9 south) are tall stone spires, asked for in F001 and ticket-2026-12-31. Their real feet are about 19 px wide and reach about 6 px over the corner of the bay; they are drawn 13 px wide on purpose, so that they end at the corner.",
+   "applies_to": {
+    "box": [
+     785,
+     656,
+     1399,
+     1424
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -111,6 +148,24 @@
    },
    "outputs": {
     "decor.svg": "ac8aa3a7d5e3463edad9cf607dd3c2b3fba224c3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "282e27504463c26007b879ce31cfb4a39f49bbcb",
+    "drawing.svg": "617ff9a715f355502511071d8d43cfebe730092e",
+    "edges.geojson": "d29cb546e90285c02989deb291ebb2610b271529",
+    "features.geojson": "bd9bd071cb53bdf43542b12939f67425606f56ea",
+    "frame.json": "fa6afaed25ab0895e46edfad1b686af2158d6eb3",
+    "trim.json": "a76e8ac860aa7d1857ff743d8851d360a0c6db89",
+    "walkable.geojson": "08263582999c031884a51858a5049a69ec24fe6f"
+   },
+   "outputs": {
+    "decor.svg": "a484fd83c76d34538e9dcf8e1e0f077958446bf7",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
