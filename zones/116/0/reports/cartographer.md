@@ -1,6 +1,21 @@
-# East Sarutabaruta, 116/0, run of 2026-12-30, round r0
+# East Sarutabaruta, 116/0, run of 2026-12-31, round r0
 
 ## This round
+- horutoto-towers-no-floor: already so in the drawing I got, and left so. At all three places the field runs on, with no room, ring, doorway or stairs, and the cliff line is unbroken north of the north tower and east of the east tower.
+- west-way-open-end: still holds. floor-1 ends at x 667, open from (667,531) to (667,550).
+- One change of my own: the 32 drawn rocks and three long ridges had floor inside their outlines. They are solid rock that nobody gets onto, so the floor now has a hole in each and bare paper shows there (F-05). No line moved. It touches floor-4, floor-5 and floor-6 only.
+- Every line of stops.geojson has a drawn line within 6 px, by a script; I did not look at each one.
+
+## Unsure in this round
+- The parts of the brief that name the trims `field` and `stairs` do not fit my folder, which has L0 and L1 and no walls.svg. So nothing was compared with the traced lines.
+- svgq finish lists 164 drops with no line. The tallest, 4.7 to 13 yalms, are the hidden tower stairs, left out as the remark asks. The others are 2.9 yalms or less; I did not look at each.
+- The 13 loose ends are the known open ends: the west way, five terrace ends, the land behind the ponds and the coast.
+- With the floor gone from the rocks, compose's shadow round them, strongest at the three ridges before, is much fainter. The large closed cliff masses look the same way. If the editors want the stronger shadow (H-06) back, that is a matter for compose.
+- A slight step in the floor's tone still shows at x 684 on the west way. It comes from compose.
+
+# From the run of 2026-12-30
+
+## Round r0
 - west-way-open-end: done. floor-1 ends at x 667, open from (667,531) to (667,550); only its points west of there are gone. After the cut compose drew no sides beside the short way, so I let wall-10 and wall-11 run on along it to its end.
 - F006: fixed. The three stairways past the towers have the covered mark and two dashed sides each, 6 px apart (wall-101 to wall-106). The mark alone gave no sides in the preview, so the lines are drawn by hand.
 - The ticket's names with a map number are the decorator's work. No wall was moved for them.

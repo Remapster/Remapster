@@ -1,6 +1,6 @@
 finish: NOT OK, 2 of 4 checks to look at
   lint: NOT OK, 4 loose ends
-  reach: OK: nothing but 4 places a handoff says are meant
+  reach: OK: nothing but 6 places a handoff says are meant
   doors: OK: all 0 doors open
   drops: NOT OK, 588 beside walked floor with no drawn line, the tallest 14.9 yalm (83 more with a line just off, 0 elsewhere)
 
@@ -12,16 +12,20 @@ loose end: ledge-ta7dc4.1: a free end at 1014,1097, no other wall within 6 px an
 out/drawing.svg: 4 loose ends
 
 == reach ==
-reach: OK: nothing but 4 places a handoff says are meant
-  meant: island 802.7 yalm² at J-11/d2 (bounded by lines changed this round: wall-239, wall-246) (meant: cave-south-east-reach)
-  meant: island 406.6 yalm² at I-8/b4 (bounded by lines changed this round: wall-243, wall-245) (meant: cave-east-reach)
+reach: OK: nothing but 6 places a handoff says are meant
+  meant: island 802.7 yalm² at J-11/d2 (meant: cave-south-east-reach)
+  meant: island 774.2 yalm² at I-9/c1 (meant: cave-step-east)
+  meant: island 406.6 yalm² at I-8/b4 (meant: cave-east-reach)
   meant: island 146.1 yalm² at J-11/b3 (meant: pond-bank)
-  meant: island 50.4 yalm² at K-11/b2 (bounded by lines changed this round: wall-239) (meant: cave-south-east-reach)
+  meant: island 142.6 yalm² at J-11/d1 (meant: cave-step-south-east)
+  meant: island 50.4 yalm² at K-11/b2 (meant: cave-south-east-reach)
 out/drawing.svg: reach from the exits (openings under 0.8 px count as shut)
-  island 802.7 yalm² at J-11/d2, box 1315.5 1384 1388.5 1407.5, cells J-11 K-11; walls round it: wall-174, wall-239, wall-240, wall-246, wall-58, wall-67, wall-68; bounded by lines changed this round: wall-239, wall-246
-  island 406.6 yalm² at I-8/b4, box 1138.5 1072 1173 1095.5, cells I-8 I-9; walls round it: wall-241, wall-242, wall-243, wall-245, wall-25, wall-65; bounded by lines changed this round: wall-243, wall-245
+  island 802.7 yalm² at J-11/d2, box 1315.5 1384 1388.5 1407.5, cells J-11 K-11; walls round it: wall-174, wall-239, wall-240, wall-246, wall-58, wall-67, wall-68
+  island 774.2 yalm² at I-9/c1, box 1155.5 1079.5 1205 1119.5, cells I-8 I-9; walls round it: ledge-2, ledge-3, wall-241, wall-243, wall-245, wall-57, wall-65, wall-66; ledge-2 shuts it (about level by the height maps); ledge-239 shuts it (people can only drop out of it there, 3.1 yalm, not get in)
+  island 406.6 yalm² at I-8/b4, box 1138.5 1072 1173 1095.5, cells I-8 I-9; walls round it: wall-241, wall-242, wall-243, wall-245, wall-25, wall-65
   island 146.1 yalm² at J-11/b3, box 1243.5 1411.5 1258 1424.5, cells J-11; walls round it: wall-52, wall-7, wall-t7fad6.1
-  island 50.4 yalm² at K-11/b2, box 1383.5 1385.5 1392.5 1393.5, cells K-11; walls round it: wall-174, wall-239, wall-240, wall-58; bounded by lines changed this round: wall-239
+  island 142.6 yalm² at J-11/d1, box 1324 1367.5 1332 1383.5, cells J-11; walls round it: ledge-4, ledge-5, wall-244, wall-58, wall-67; ledge-4 shuts it (about level by the height maps); ledge-240 shuts it (people can only drop out of it there, 3.1 yalm, not get in)
+  island 50.4 yalm² at K-11/b2, box 1383.5 1385.5 1392.5 1393.5, cells K-11; walls round it: wall-174, wall-239, wall-240, wall-58
   exit z3g0 to zone 123: reachable  at 736,880 F-7/a2
   exit z3g2 to zone 123: reachable  at 640,944 E-7/b4
   exit z3g4 to zone 123: reachable  at 552,1202.7 D-9/d4
@@ -41,7 +45,7 @@ out/drawing.svg: reach from the exits (openings under 0.8 px count as shut)
   not a split: ledge-238, the edge of an upper floor drawn over lower floor
   not a split: wall-t99bfd.1, the edge of an upper floor drawn over lower floor
   not a split: ledge-t3401f, the edge of an upper floor drawn over lower floor
-  12 exits, 0 not reachable; 4 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 6 lines of another level split nothing
+  12 exits, 0 not reachable; 6 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 6 lines of another level split nothing
 
 == doors ==
 doors: OK: all 0 doors open

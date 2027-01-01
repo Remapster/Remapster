@@ -1,0 +1,101 @@
+labels: NOT OK, 5 of 21: place.pikemans-way grid line y=1088 (the line between rows 8 and 9) runs through it; place.victory-square 1.2 px from ledge-1 (under 3), 1.2 px from ledge-2 (under 3), 1.2 px from ledge-t0da93 (under 3), 1.2 px from ledge-t9607c (under 3); place.westgate grid line y=1216 (the line between rows 9 and 10) runs through it, 2.5 px from lawn.gate-w (under 3); place.eastgate grid line y=1216 (the line between rows 9 and 10) runs through it; place.cavalry-way grid line y=1088 (the line between rows 8 and 9) runs through it
+exit.zone_line:z6e2  "West Ronfaure"  box 392.2 1407.4 655.6 1451.5  OK
+    exit, class exit (42 px), anchor 789.2 1271.76
+    clearance 108.2 px (to label auction.south)
+exit.zone_line:z6e0  "East Ronfaure"  box 1648.3 1407.1 1896.6 1451.2  OK
+    exit, class exit (42 px), anchor 1515.08 1271.52
+    clearance 192.3 px (to walls wall-tbc503)
+exit.zone_line:z6e4  "Northern / San d'Oria"  box 1046 602 1258 702.8  OK
+    exit, class exit_city (48 px), anchor 1152 902.5
+    clearance 46.9 px (to label shop.armour)
+exit.residential:zmr0  "Residential / Area"  box 1699 341.1 1898.8 429.3  OK
+    exit, class exit (42 px), anchor 1679.76 560.68
+    clearance 128.2 px (to walls wall-t223bb)
+place.manor  "Count Caffaule's / Manor"  box 149 503.7 387.5 575.1  OK
+    building, class building (34 px), anchor 218 774, room 335, on room 335
+    leader 218,774 218,581.9
+    clearance 116.9 px (to walls wall-t75d5f)
+place.pikemans-way  "Pikeman's Way"  box 787.8 998.6 970.4 1181.2  NOT OK
+    grid line y=1088 (the line between rows 8 and 9) runs through it
+    touches stairs stairs.street-w
+    place, class area (36 px), anchor 881 1088
+    clearance 0 px (to stairs stairs.street-w)
+place.watchdog-alley  "Watchdog / Alley"  box 950 853.8 1096.6 929.4  OK
+    place, class area (36 px), anchor 865 930
+    clearance 6.8 px (to walls wall-t6880b)
+place.victory-square  "Victory Square"  box 1059.6 991.2 1244.4 1024.8  NOT OK
+    1.2 px from ledge-1 (under 3)
+    1.2 px from ledge-2 (under 3)
+    1.2 px from ledge-t0da93 (under 3)
+    1.2 px from ledge-t9607c (under 3)
+    touches stairs stairs.victory-e
+    touches stairs stairs.victory-w
+    region, class region (32 px), anchor 1152 1005.6
+    clearance 0 px (to stairs stairs.victory-w)
+place.westgate  "Westgate"  box 772.7 1167.5 893.5 1288.3  NOT OK
+    grid line y=1216 (the line between rows 9 and 10) runs through it
+    2.5 px from lawn.gate-w (under 3)
+    touches stairs stairs.gate-w
+    place, class area (36 px), anchor 835 1226
+    clearance 0 px (to decorations lawn.gate-w)
+place.eastgate  "Eastgate"  box 1414.1 1171.1 1527.7 1284.7  NOT OK
+    grid line y=1216 (the line between rows 9 and 10) runs through it
+    touches stairs stairs.gate-e
+    place, class area (36 px), anchor 1469 1226
+    clearance 0 px (to decorations lawn.gate-e)
+place.lion-square  "Lion Square"  box 1620 789.8 1790.9 827.6  OK
+    place, class area (36 px), anchor 1560 806
+    clearance 9.8 px (to walls wall-t942c3)
+place.squire-alley  "Squire Alley"  box 1702 895.8 1871.1 933.6  OK
+    place, class area (36 px), anchor 1630 955
+    clearance 4.4 px (to interiors floor-63)
+place.cavalry-way  "Cavalry Way"  box 1345.3 1010.3 1504.5 1169.5  NOT OK
+    grid line y=1088 (the line between rows 8 and 9) runs through it
+    touches stairs stairs.block-w
+    touches stairs stairs.street-e
+    place, class area (36 px), anchor 1423 1088
+    clearance 0 px (to walls ledge-t9c3d0)
+shop.tavern  "Lion Springs / Tavern"  box 1778 607.7 1959.1 679.1  OK
+    its leader crosses the wall wall-t223bb
+    its leader crosses the wall wall-t942c3
+    building, class building (34 px), anchor 1435 711, room 329, on room 329
+    leader 1435,711 1506,640 1773.2,640
+    clearance 65 px (to walls wall-t942c3)
+shop.blades  "Helbort's / Blades"  box 1398 466.7 1532.9 538.1  OK
+    building, class building (34 px), anchor 1395 892, room 331, on room 331
+    leader 1395,892 1375,872 1375,499 1393.2,499
+    clearance 77.4 px (to decorations tree.residential)
+shop.armour  "Rosel's Armour / Shop"  box 1080.7 483.7 1300 555.1  OK
+    building, class building (34 px), anchor 1398 966, room 332, on room 332
+    leader 1398,966 1335,903 1335,516 1304.8,516
+    clearance 46.9 px (to label exit.zone_line:z6e4)
+shop.grocery  "Raimbroy's / Grocery"  box 607 581.7 772.2 653.1  OK
+    its leader crosses the wall wall-12
+    its leader crosses the wall wall-7
+    its leader crosses the wall wall-t01cb5
+    its leader crosses the wall wall-t14db2
+    its leader crosses the wall wall-tccbd9
+    its leader crosses the wall wall-tf32f9
+    building, class building (34 px), anchor 700 950, room 333, on room 333
+    leader 700,950 700,659.9
+    clearance 68.9 px (to interiors floor-62)
+guild.tanners  "Tanners' Guild"  box 154.7 1136.7 368 1172.4  OK
+    building, class building (34 px), anchor 555 1057, room 326, on room 326
+    leader 555,1057 460,1152 372.8,1152
+    clearance 52.3 px (to label shop.sundries)
+shop.sundries  "Taumila's Sundries"  box 216.7 1224.7 492 1260.4  OK
+    building, class building (34 px), anchor 690 1100, room 330, on room 330
+    leader 690,1100 550,1240 496.8,1240
+    clearance 52.3 px (to label guild.tanners)
+auction.south  "South Auction / House"  box 775.4 1479.7 981 1551.1  OK
+    its leader crosses the wall wall-t4cc2d
+    its leader crosses the wall wall-tcf75e
+    building, class building (34 px), anchor 1064 1255
+    leader 1064,1255 932,1387 932,1472.9
+    clearance 101.6 px (to walls wall-tcf75e)
+stables  "Chocobo Stables"  box 1192 1518.7 1428.5 1554.4  OK
+    its leader crosses the wall wall-tcf75e
+    building, class building (34 px), anchor 1130 1398, on room 328
+    leader 1130,1398 1130,1534 1187.2,1534
+    clearance 52.3 px (to decorations stables.back)
+16 of 21 labels clear of grid lines, walls, room outlines, decoration (by 3 px), the frame's edge and water

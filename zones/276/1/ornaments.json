@@ -14,37 +14,37 @@
     "version": "4",
     "rules": "docs/ornaments/ornament-rules.yaml",
     "client": "2026-11-27",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "orphans": []
   },
   "generated": [
     {
-      "id": "agent:exit.outer-rakaznar",
-      "type": "exit",
       "anchor": {
         "map": [
           291.25,
           222
         ]
       },
+      "id": "agent:exit.outer-rakaznar",
       "label": {
-        "text": "Outer Ra'Kaznar",
+        "align": "center",
         "offset": [
           -11.25,
           29.25
         ],
-        "align": "center",
+        "text": "Outer Ra'Kaznar",
         "valign": "middle"
       },
       "leader": {
+        "attach": "top",
         "points": [],
         "shape": "straight",
-        "start": "dot",
-        "attach": "top"
+        "start": "dot"
       },
       "link": {
         "zone": 274
       },
+      "type": "exit",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
@@ -53,23 +53,23 @@
       }
     },
     {
-      "id": "agent:teleport-moh",
-      "type": "door",
       "anchor": {
         "map": [
           229.75,
           63.5
         ]
       },
+      "id": "agent:teleport-moh",
       "label": {
-        "text": "Moh Gates",
+        "align": "left",
         "offset": [
           8.75,
           -1.5
         ],
-        "align": "left",
+        "text": "Moh Gates",
         "valign": "middle"
       },
+      "type": "door",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
@@ -78,23 +78,23 @@
       }
     },
     {
-      "id": "agent:teleport-woh",
-      "type": "door",
       "anchor": {
         "map": [
-          117.75,
-          240
+          117,
+          238
         ]
       },
+      "id": "agent:teleport-woh",
       "label": {
-        "text": "Woh Gates",
+        "align": "right",
         "offset": [
           -10.25,
           -4.5
         ],
-        "align": "right",
+        "text": "Woh Gates",
         "valign": "middle"
       },
+      "type": "door",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
@@ -103,23 +103,23 @@
       }
     },
     {
-      "id": "agent:teleport-sih",
-      "type": "door",
       "anchor": {
         "map": [
-          422.25,
-          192.75
+          421,
+          190
         ]
       },
+      "id": "agent:teleport-sih",
       "label": {
-        "text": "Sih Gates",
+        "align": "left",
         "offset": [
           8.25,
           -2.75
         ],
-        "align": "left",
+        "text": "Sih Gates",
         "valign": "middle"
       },
+      "type": "door",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
@@ -128,23 +128,23 @@
       }
     },
     {
-      "id": "agent:teleport-dho",
-      "type": "door",
       "anchor": {
         "map": [
           277,
           383.75
         ]
       },
+      "id": "agent:teleport-dho",
       "label": {
-        "text": "Dho Gates",
+        "align": "right",
         "offset": [
           -9.5,
           -1.75
         ],
-        "align": "right",
+        "text": "Dho Gates",
         "valign": "middle"
       },
+      "type": "door",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",

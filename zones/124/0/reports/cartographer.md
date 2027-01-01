@@ -1,24 +1,21 @@
-# Yhoator Jungle, cartographer, r0 of the run of 2026-12-31, second run
+# Yhoator Jungle, cartographer, r0 of the run of 2027-01-01
 
-There were no findings. I worked on the one new remark and left the rest of the drawing as it was.
+One finding and one new remark. Six lines are gone from the drawing; nothing else in it changed.
+
+## Finding
+- **F012**: fixed. The old end walls wall-120, wall-135, wall-159, wall-171, wall-176 and wall-197 are out. Each lay point for point on its pond's closed outline, which is now the only edge. In the preview the edge of all six ponds is even at zoom 16, and the dashed sides still end on it.
 
 ## Remarks
-- **hollows-with-water**: done.
-  - The eight outlines at the ends of the tunnels and caves (wall-76 to wall-81, wall-240, wall-242) have no pit mark any more, so compose does not fill them brown. Their lines did not move.
-  - Two new ponds: wall-245 in I-9, x 1153 to 1161, y 1094 to 1108, and wall-246 in J-11, x 1313 to 1321, y 1382 to 1396. That is 1 to 2 px larger than the water the remark gives. The dashed side and the paper floor of each cave end on the pond. The bulge of paper floor that stood there is gone.
-  - The clearing's floor is cut out inside the two new ponds and inside wall-242, where it used to run on.
-  - The four round holes stay as they were.
-  - The handoff asks the decorator for the pond colour at each of the ten and takes back the older notes on dry pits.
-- **tunnels-dashed**: only its wording changed (the ends are ponds now). The tunnels are as before.
-- **temple-broken-stairs**, **h8-clearing-sides**: done in earlier runs, unchanged.
+- **cave-step-ledges** (new): the two ledges, ledge-239 in I-8 and ledge-240 in J-11, were already in the drawing at the places the remark gives. I kept them as they are. Two new handoff entries say that they are meant and that the red arrow over each stays.
+- **hollows-with-water**: as before. The ten pond outlines did not move.
+- **tunnels-dashed**, **temple-broken-stairs**, **h8-clearing-sides**: done in earlier runs, unchanged.
 
 ## Unsure
-- I could not see the water. The 3D view shows a sunken, green-tinted hollow at both new places, which fits. Their size comes from the remark.
-- The brief's table of hollows with water does not list the ponds in I-8, I-9 and at the side of the cave in J-11. I followed the remark.
-- The new ponds stand 2 px from the nearest round hole, so the lines nearly touch.
-- In an earlier run I took the tunnel mouths from the texture map and checked only a few in 3D.
+- My preview has no water, so I have not seen the six ponds with their green. They stay small, about 11 to 14 px across.
+- The step at the two cave mouths was measured in the data and not tried in the game, as the remark says.
+- The brief's table of hollows with water does not list the ponds in I-8, I-9 and at the side of the cave in J-11. They follow the remark.
 - Whether people inside the eastern and southern temples can drop out over the ledges at their fronts comes from the data and was not tried in the game.
 
 ## Still open from before
-- `svgq finish` still says NOT OK for two checks. Lint names the same four loose ends, all ledges that end in the open in the swamps and at H-8. Drops lists 588 places with no line beside walked floor (589 before). I did not go through that list.
+- `svgq finish` says NOT OK for two checks, with the same results as before this round. Lint names four loose ends, all ledges that end in the open in the swamps and at H-8. Drops lists 588 places with no line beside walked floor; I did not go through that list.
 - The south-western corridor of the south-eastern temple, ending at (1235, 1509), has no zone line in the data and is drawn closed.

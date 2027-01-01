@@ -70,6 +70,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d38baf4c70410394631a55218e9281b0442fef32",
+    "drawing.svg": "db6defa344cc11eee82184062e93f89b1675667b",
+    "edges.geojson": "85b85306171d77bd487b2811ade44f0e6f9cc0a9",
+    "features.geojson": "fc1ea0730ad10df559acfea313e705526a856974",
+    "frame.json": "c3bfc52d0388b63461386ff2bb7bd288126df78f",
+    "trim.json": "c46e04b35e7973f1f80ee9cb45787ec64a92b7b4",
+    "walkable.geojson": "4a5a9ed15e4f90bf98bd389f85af53a0af742b2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -92,7 +111,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "exit-label",
    "applies_to": {
     "box": [
      824,
@@ -101,6 +119,7 @@
      1032
     ]
    },
+   "id": "exit-label",
    "text": "Drawn as the remark west-shaft-label asks: the outline west-square is gone, so the shaft has the cartographer's line only. The name Outer Ra'Kaznar stands on one line south-east of the shaft, its middle at (1120, 1008), with a straight leader from a dot at (1165, 888) on the corridor's floor. The exit has no arrow on purpose. The place round (1120, 888) is free for the later sign of the lift; the leader is 45 px from it. The name keeps the exit type, as the remark asks for no other. The data has no zone line there, so exits.json is empty and the label is added by hand from the brief's list of exits.",
    "for": [
     "reviewer"
@@ -110,7 +129,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "four-gates-named",
    "applies_to": {
     "box": [
      319,
@@ -119,13 +137,14 @@
      1544
     ]
    },
-   "text": "To check: Moh Gates (919, 254), Woh Gates (471, 960), Sih Gates (1689, 771) and Dho Gates (1108, 1535) now have their names, small and pale, beside their end chambers. No remark asks for them: N-02 gives a teleport to another zone that zone's name. The brief lists all four as 'Teleport to', 'people only leave here'. Their marker is called zone_from, which could also mean a place of arrival; N-02 gives those no name. If they are places of arrival, take out the labels teleport-moh, teleport-woh, teleport-sih and teleport-dho. The teleporters to map 276/2 have no name, as they stay inside the zone.",
+   "id": "four-gates-named",
+   "text": "Moh Gates (919, 254), Woh Gates (468, 952), Sih Gates (1684, 760) and Dho Gates (1108, 1535) have their names, small and pale, beside their end chambers (N-02). Woh Gates and Sih Gates moved with their markers in this run, as the remark teleport-names-follow asks: only the anchors changed, by (-3, -8) and (-5, -11) px, and the names kept their offsets. Both therefore stand a little higher beside their chambers than before, and Sih Gates is 5 px from the chamber's wall, where it was 10; that is over the 3 px of the rule. The teleporters to map 276/2 have no name, as they stay inside the zone.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -179,6 +198,24 @@
    "outputs": {
     "decor.svg": "3646123b91cd513043cc534c31e17f1f7b80686f",
     "labels.json": "8f3591bb17682f819ab99852a8798ad0e6bf7250"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d38baf4c70410394631a55218e9281b0442fef32",
+    "drawing.svg": "db6defa344cc11eee82184062e93f89b1675667b",
+    "edges.geojson": "85b85306171d77bd487b2811ade44f0e6f9cc0a9",
+    "features.geojson": "fc1ea0730ad10df559acfea313e705526a856974",
+    "frame.json": "c3bfc52d0388b63461386ff2bb7bd288126df78f",
+    "trim.json": "c46e04b35e7973f1f80ee9cb45787ec64a92b7b4",
+    "walkable.geojson": "4a5a9ed15e4f90bf98bd389f85af53a0af742b2b"
+   },
+   "outputs": {
+    "decor.svg": "3646123b91cd513043cc534c31e17f1f7b80686f",
+    "labels.json": "2581e5506e84b86ce873bbd3ac066a816fad84eb"
    }
   }
  ]

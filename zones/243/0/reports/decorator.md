@@ -1,5 +1,19 @@
 # Decorator, map 243/0
 
+## Run of 2027-01-01, round r0 (regeneration ticket: the ways into Dynamis)
+
+No findings. One remark, done:
+
+- **dynamis-name**: both names are added, in the type door, each on two lines with a leader, as neither fits beside its point.
+  - Dynamis - Jeuno stands at about (1395, 1268), east of the plaza between the arc and the inner ring. Its dot is at (1130, 1190), on the bridge.
+  - Dynamis - Jeuno [D] stands at about (680, 1060), west of the auction house. Its dot is at (815, 1131), in the dead end with the hourglass.
+- Nothing else changed: all other labels and the decor are as they were, and F001, F002, F008, F009 and F010 stay as the last run left them.
+
+**Unsure**
+- The name Dynamis - Jeuno is some 220 px from its place, and its leader crosses four lines. Nearer, the paper is cut up by the Embassy of Windurst leader and the arc.
+- `svgq labels` reports that this name crosses the inner ring and the arc. Only the empty corners of its text box do; in the preview the letters keep about 5 px or more from both.
+- The points under "Unsure" below still hold, except the one about the missing Dynamis names, which the remark settled.
+
 ## Run of 2026-12-30, round r0 (regeneration ticket: the Quadrangle's openings)
 
 No findings and no feedback for the decorator.
