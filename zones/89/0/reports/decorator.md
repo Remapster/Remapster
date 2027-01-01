@@ -37,3 +37,9 @@ No remarks and no findings were open.
 
 **Unsure**
 - Whether the three gates open when examined. The remark says plain for such a gate, and the data here does not say how they open. If one needs a key or an item, it wants the yellow fill and perhaps a sack.
+
+# r1
+
+- The floorplan changed in one place: boulders close the neck west of Skyrend at x 380, and the ground behind is pale, as nobody can reach it. The name Skyrend stands where it stood, on empty paper. Only its anchor moved, from that closed ground (345, 1022) to the open field (440, 1000).
+- The three shut gates and the stream arrows stand as in r0; no change of the floorplan touches them.
+- The question from r0 stays open: nothing here says how the gates open.
