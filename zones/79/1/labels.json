@@ -351,21 +351,20 @@
       "type": "water_name"
     },
     {
-      "id": "region.azouph-isle-staging-point",
-      "type": "region",
       "anchor": {
         "map": [
           1424,
           1158
         ]
       },
+      "id": "region.azouph-isle-staging-point",
       "label": {
-        "text": "Azouph Isle\nStaging Point",
+        "align": "left",
         "offset": [
           107,
           -4
         ],
-        "align": "left",
+        "text": "Azouph Isle\nStaging Point",
         "valign": "middle"
       },
       "leader": {
@@ -373,24 +372,24 @@
         "shape": "straight",
         "start": "dot"
       },
-      "note": "feedback: staging-point-name; not on the game map"
+      "note": "feedback: staging-point-name; not on the game map",
+      "type": "region"
     },
     {
-      "id": "region.leujaoam-sanctum",
-      "type": "region",
       "anchor": {
         "map": [
           1331,
           1176
         ]
       },
+      "id": "region.leujaoam-sanctum",
       "label": {
-        "text": "Leujaoam\nSanctum",
+        "align": "left",
         "offset": [
           163,
           64
         ],
-        "align": "left",
+        "text": "Leujaoam\nSanctum",
         "valign": "middle"
       },
       "leader": {
@@ -403,7 +402,38 @@
         "shape": "straight",
         "start": "dot"
       },
-      "note": "feedback: leujaoam-sanctum-name; a way only an Assault leads through (N-01), no arrow; not on the game map"
+      "note": "feedback: leujaoam-sanctum-name; a way only an Assault leads through (N-01), no arrow; not on the game map",
+      "type": "region"
+    },
+    {
+      "id": "region.aht-urhgan-whitegate",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1411,
+          1170
+        ]
+      },
+      "label": {
+        "text": "Aht Urhgan Whitegate",
+        "offset": [
+          303,
+          30
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            80,
+            30
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "brief: exits table, Aht Urhgan Whitegate (50), \"Runic Portal to\" at (1407, 1158), set by hand and not exact; the dot is at door _274, the portal platform; no room in the camp; not on the game map"
     }
   ],
   "units": "px"

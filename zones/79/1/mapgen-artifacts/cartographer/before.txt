@@ -1,8 +1,8 @@
 finish: NOT OK, 3 of 4 checks to look at
   lint: NOT OK, 29 loose ends
-  reach: OK: nothing but 4 places a handoff says are meant
+  reach: OK: nothing but 6 places a handoff says are meant
   doors: NOT OK, 6 doors to look at: _275 no line at F-6/c3; _270 no line at K-9/c1; _272 wall through at K-9/b3; _274 no line at K-9/c3; _276 wall through at J-10/b4; _277 wall through at E-11/b1
-  drops: NOT OK, 769 beside walked floor with no drawn line, the tallest 33.6 yalm (91 more with a line just off, 0 elsewhere)
+  drops: NOT OK, 765 beside walked floor with no drawn line, the tallest 33.6 yalm (91 more with a line just off, 0 elsewhere)
 
 == lint ==
 loose end: wall-58: a free end at 352,78, no other wall within 6 px and no exit, door or walkway join near it  at 352,78
@@ -37,24 +37,27 @@ loose end: wall-24: a free end at 640,1258, no other wall within 6 px and no exi
 out/drawing.svg: 29 loose ends
 
 == reach ==
-reach: OK: nothing but 4 places a handoff says are meant
+reach: OK: nothing but 6 places a handoff says are meant
   meant: exit z274 not reachable (meant: west-separate)
+  meant: exit z278 not reachable (meant: z278-down-only)
   meant: exit z27i not reachable (meant: west-separate)
   meant: exit z27o not reachable (meant: west-separate)
   meant: exit z27u not reachable (meant: west-separate)
+  meant: island 13896.5 yalm² at K-6/a3 (meant: ledge-between-drops)
 out/drawing.svg: reach from the exits (openings under 0.8 px count as shut)
   exit z274 to zone 53: NOT reachable: its floor (19511 px²) is walled off from the other exits; it shares it with z27i, z27o, z27u  at 785.9,1328 F-10/c4
+  exit z278 to zone 54: NOT reachable: its floor (1814 px²) is walled off from the other exits  at 1371.6,656 K-5/a3
   exit z27i to zone 57: NOT reachable: its floor (19511 px²) is walled off from the other exits; it shares it with z274, z27o, z27u  at 641.2,1168 E-9/c3
   exit z27o to zone 72: NOT reachable: its floor (19511 px²) is walled off from the other exits; it shares it with z274, z27i, z27u  at 624,1379.2 E-11/b2
   exit z27u to zone 78: NOT reachable: its floor (19511 px²) is walled off from the other exits; it shares it with z274, z27i, z27o  at 560,1212.8 D-9/d4
+  island 13896.5 yalm² at K-6/a3, box 1322 712 1433.5 822, cells J-6 K-6; walls round it: ledge-79, ledge-80, wall-12, wall-4; ledge-79 shuts it (people can only drop into it there, 3.6 yalm, not get back); ledge-80 shuts it (people can only drop out of it there, 3.6 yalm, not get in)
   exit z270 to zone 53: reachable  at 1009.9,1328.1 H-10/b4
   exit z272 to zone 53: reachable  at 1000.4,1131.9 H-9/b2
   exit z276 to zone 54: reachable  at 1104.1,798 I-6/a3
-  exit z278 to zone 54: reachable  at 1371.6,656 K-5/a3
   exit z27k to zone 72: reachable  at 1264,1347.2 J-11/b1
   ink: judged by the width each line gets (no finished map here yet; ./mg compose <map> --preview makes one)
   the ink also closes gaps under 4 px wide and floor of under 400 px², often a strip between two lines, now and then part of a way: I-7/a3 (1094,917); J-8/a3 (1230,1030)
-  9 exits, 4 not reachable; 0 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
+  9 exits, 5 not reachable; 1 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
 
 == doors ==
 doors: NOT OK, 6 doors to look at: _275 no line at F-6/c3; _270 no line at K-9/c1; _272 wall through at K-9/b3; _274 no line at K-9/c3; _276 wall through at J-10/b4; _277 wall through at E-11/b1
@@ -67,7 +70,7 @@ door _277 at 639.2,1360 E-11/b1: wall through by wall-45, wall-46, opening 12.8 
 out/drawing.svg: 6 doors: 3 no line, 3 wall through
 
 == drops ==
-layers L0, L1, box 0 0 2048 2048: 860 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 860, 91 of them with a line just off, the tallest other 33.6 yalm
+layers L0, L1, box 0 0 2048 2048: 856 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 856, 91 of them with a line just off, the tallest other 33.6 yalm
 beside walked floor, tallest first:
    33.6 yalm down (19.7 to -14.2), 1.9 long  (1268, 1395) -> (1270, 1395)  L0
    33.1 yalm down (18.4 to -14.7), 2.5 long  (1267, 1392) -> (1266, 1393)  L0
@@ -109,7 +112,7 @@ beside walked floor, tallest first:
    12.3 yalm down (38.1 to 25.8), 1.9 long  (1364, 659) -> (1366, 659)  L0
    12.1 yalm down (38.9 to 26.8), 10.0 long  (1357, 643) -> (1357, 650)  L0
    12.1 yalm down (37.7 to 25.7), 3.4 long  (1358, 656) -> (1360, 656)  L0
-  and 729 more, 12.1 yalm down or less (--top 0: all)
+  and 725 more, 12.1 yalm down or less (--top 0: all)
 beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
    16.9 yalm down (32.0 to 15.0), 5.9 long  (1360, 1165) -> (1364, 1165)  L0  a drawn line 4.9 yalm off
    16.9 yalm down (17.9 to 1.2), 4.5 long  (1295, 879) -> (1297, 881)  L0  a drawn line 3.9 yalm off
@@ -152,4 +155,4 @@ beside walked floor, but a drawn line runs just off it (often the same bank, dra
    11.3 yalm down (15.3 to 4.0), 5.2 long  (1105, 955) -> (1102, 957)  L0  a drawn line 3.1 yalm off
    11.3 yalm down (15.3 to 4.0), 5.2 long  (1102, 963) -> (1105, 965)  L0  a drawn line 3.1 yalm off
   and 51 more, 11.3 yalm down or less (--top 0: all)
-  5155.0 yalm in all
+  5104.1 yalm in all
