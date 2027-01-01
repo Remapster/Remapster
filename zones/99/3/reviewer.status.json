@@ -185,6 +185,85 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1789",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "8b79561a2558cc556a342b04124207665ed54759",
+      "drawing.svg": "8198dbe53a972b45cfe25351b34c75ba5f23632c",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "69cf9fa7416ff74e31b082e44ba77c486c46b228"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "F-9/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "The floor steps in tone where the ways past the passages begin"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "212d51d5b9cf"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "212d51d5b9cf"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8ecbe61b898a4653c029e2be830d45768a3c3fc3",
+      "frame.json": "5afdd3ee45d50b5605a63f9af6457f861078ec65",
+      "walkable.geojson": "bdc5b0a035a1241335918ab5378e0ff5e32d091b"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "6874bd9953f8d61727c2848c6734866119d1e779",
+      "edges.geojson": "306e6e4745770d38ee36683f312f5d355711fc41",
+      "features.geojson": "8ecbe61b898a4653c029e2be830d45768a3c3fc3",
+      "frame.json": "5afdd3ee45d50b5605a63f9af6457f861078ec65",
+      "trim.json": "1cef686db6d58d71c1767844fdbb92b694061bd9",
+      "walkable.geojson": "bdc5b0a035a1241335918ab5378e0ff5e32d091b"
+     },
+     "decorator": {
+      "drawing.svg": "8198dbe53a972b45cfe25351b34c75ba5f23632c",
+      "edges.geojson": "306e6e4745770d38ee36683f312f5d355711fc41",
+      "features.geojson": "8ecbe61b898a4653c029e2be830d45768a3c3fc3",
+      "frame.json": "5afdd3ee45d50b5605a63f9af6457f861078ec65",
+      "trim.json": "1cef686db6d58d71c1767844fdbb92b694061bd9",
+      "walkable.geojson": "bdc5b0a035a1241335918ab5378e0ff5e32d091b"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -232,6 +311,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #1789; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

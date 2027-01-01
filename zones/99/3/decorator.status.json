@@ -51,6 +51,24 @@
     "trim.json": "1cef686db6d58d71c1767844fdbb92b694061bd9",
     "walkable.geojson": "bdc5b0a035a1241335918ab5378e0ff5e32d091b"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8198dbe53a972b45cfe25351b34c75ba5f23632c",
+    "edges.geojson": "306e6e4745770d38ee36683f312f5d355711fc41",
+    "features.geojson": "8ecbe61b898a4653c029e2be830d45768a3c3fc3",
+    "frame.json": "5afdd3ee45d50b5605a63f9af6457f861078ec65",
+    "trim.json": "1cef686db6d58d71c1767844fdbb92b694061bd9",
+    "walkable.geojson": "bdc5b0a035a1241335918ab5378e0ff5e32d091b"
+   }
   }
  ],
  "handoff": [
@@ -73,7 +91,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "stairs-in-passages",
    "applies_to": {
     "box": [
      832,
@@ -82,6 +99,7 @@
      1384
     ]
    },
+   "id": "stairs-in-passages",
    "text": "Both passages have stairs, taken over from the original as it is now on master. The game has them here too: measured along the way, the floor rises in steps of 0.2 to 0.5 yalm at x 837 to 887 (west passage), and at x 1086 to 1060, y 1318 to 1371 and x 1049 to 1026 (south passage), and 3D views show the treads. The drawn lines are 5 px apart, so there are fewer lines than steps (F-08). This replaces the earlier entry ramps-no-stairs, which was wrong: the texture shows no lines from above, and that was taken for a ramp.",
    "for": [
     "reviewer"
@@ -107,6 +125,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-25"
+  },
+  {
+   "id": "lamp-stands",
+   "applies_to": {
+    "box": [
+     1002,
+     1129,
+     1046,
+     1174
+    ]
+   },
+   "text": "The four small dots round the pool (lamp-stand-1 to -4) came in from the original. The game has them here too: the height map and the 3D views show four stone stands of about 6 yalm, each within about 1 px of its dot. lamp-stand-1 is 1 px higher than lamp-stand-2, as in the data. The game map does not draw them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -141,6 +177,23 @@
    },
    "outputs": {
     "decor.svg": "0472fc0ae692ab97419aa972aa110b1919827bae",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "28fbdf845d6eedc5cf1aaa8b62b38e385c760494",
+    "edges.geojson": "306e6e4745770d38ee36683f312f5d355711fc41",
+    "features.geojson": "8ecbe61b898a4653c029e2be830d45768a3c3fc3",
+    "frame.json": "5afdd3ee45d50b5605a63f9af6457f861078ec65",
+    "trim.json": "1cef686db6d58d71c1767844fdbb92b694061bd9",
+    "walkable.geojson": "bdc5b0a035a1241335918ab5378e0ff5e32d091b"
+   },
+   "outputs": {
+    "decor.svg": "8b79561a2558cc556a342b04124207665ed54759",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
