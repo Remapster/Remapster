@@ -275,6 +275,68 @@
       },
       "note": "gamemap: printed at (1157, 1665) on one line; place and line break from water-names.json (water.gugru-blue)",
       "type": "sea"
+    },
+    {
+      "anchor": {
+        "map": [
+          749.0,
+          919.0
+        ]
+      },
+      "id": "teleport.maw_abyssea_right:215",
+      "label": {
+        "align": "right",
+        "offset": [
+          -82,
+          -125
+        ],
+        "text": "Abyssea -\nAttohwa",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "auto",
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "link": {
+        "zone": 215
+      },
+      "note": "exits.json: the zone that the maw abyssea right here leads to",
+      "type": "door"
+    },
+    {
+      "anchor": {
+        "map": [
+          1150,
+          1097
+        ]
+      },
+      "id": "dynamis-buburimu",
+      "label": {
+        "align": "left",
+        "offset": [
+          47,
+          88
+        ],
+        "text": "Dynamis -\nBuburimu",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            84,
+            58
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "link": {
+        "zone": 40
+      },
+      "note": "brief: the way into Dynamis - Buburimu (40) at (1165, 1100), named as the remark dynamis-name asks. On two lines on the empty land to the east, as one line does not fit between the cliffs. The dot stands in the middle of the way, as the given point lies on its cliff line",
+      "type": "door"
     }
   ],
   "units": "px"
