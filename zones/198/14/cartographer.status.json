@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "451f40dbe913fe098115973157127ff2a8046320",
+    "edges.geojson": "8e9d51e0c2b6cd9c0d3e4b07675c78b1946c2f66",
+    "features.geojson": "089e678dae9e9c441c15eaba5df2e3ece5d1d673",
+    "frame.json": "7a82889a553fde23f75404ec3adbb6e97f77f668",
+    "trim.json": "94dc332efd9015d1fc57640ea20730dbb9f768c9",
+    "walkable.geojson": "28ce25d911e24bd000e86f3b03d4da02c8137c8d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "chamber-pillars",
-   "text": "The game map draws the chamber as a plain circle. The data has pillars about 3 yalms deep standing in from the wall, so the outline is scalloped on purpose. The two pillars at the way in are part of its corners.",
    "applies_to": {
     "box": [
      1538,
@@ -33,17 +49,17 @@
      1344
     ]
    },
+   "id": "chamber-wall",
+   "text": "The chamber's wall is one plain circle on purpose, radius 27 px, as the remark chamber-round asks and as the game map draws it. The niches and ribs that the height map, the texture map and the walkable floor show along it are left out: the niches lie above a sill about 4 yalms over the floor, with no way up. The wall is open only to the west, y 1307 to 1317. The game map's circle is about 3 px larger all round.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "door-5ia",
-   "text": "Door _5ia (0.5 by 0.5 yalm) stands at the machine in the middle of the chamber, not in a wall. It has no line and no opening; svgq doors reports it, and that is no mistake.",
    "applies_to": {
     "box": [
      1560,
@@ -52,6 +68,8 @@
      1316
     ]
    },
+   "id": "door-5ia",
+   "text": "Door _5ia (0.5 by 0.5 yalm) stands at the machine in the middle of the chamber, not in a wall. It has no line and no opening; svgq doors reports it, and that is no mistake.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "machine",
-   "text": "A machine about 10 yalms across stands in the middle of the chamber; the trim removes it and the game map does not draw it. The drawing has plain floor there. It could be a landmark. The patterned disc round it lies only 0.4 yalm lower, so it has no line.",
    "applies_to": {
     "box": [
      1550,
@@ -70,6 +86,8 @@
      1330
     ]
    },
+   "id": "machine",
+   "text": "A machine about 10 yalms across stands in the middle of the chamber; the trim removes it and the game map does not draw it. The drawing has plain floor there. It could be a landmark. The patterned disc round it lies only 0.4 yalm lower, so it has no line.",
    "for": [
     "decorator",
     "reviewer"
@@ -79,8 +97,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-way",
-   "text": "The map's data ends at x 1472. The way on to map 198/16 is drawn in context as far as the game map's mouth into the cave, about x 1428. The faint cave wall the game map shows beyond the mouth belongs to 198/16 and is left out.",
    "applies_to": {
     "box": [
      1420,
@@ -89,6 +105,8 @@
      1326
     ]
    },
+   "id": "west-way",
+   "text": "The map's data ends at x 1472. The way on to map 198/16 is drawn in context as far as the game map's mouth into the cave, about x 1428. The faint cave wall the game map shows beyond the mouth belongs to 198/16 and is left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -98,8 +116,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "anteroom-walls",
-   "text": "The foot of the walls between door and chamber is a steep slope with shallow niches. The wall is one straight line at y 1302 and y 1322, between the foot and the back of the slope. The doorway _5i1 at x 1514 and the way into the chamber at x 1541 have their true widths; the game map draws no door there.",
    "applies_to": {
     "box": [
      1510,
@@ -108,6 +124,8 @@
      1326
     ]
    },
+   "id": "anteroom-walls",
+   "text": "The foot of the walls between door and chamber is a steep slope with shallow niches. The wall is one straight line at y 1302 and y 1322, between the foot and the back of the slope. The doorway _5i1 at x 1514 and the way into the chamber at x 1541 have their true widths; the game map draws no door there.",
    "for": [
     "reviewer"
    ],
@@ -130,6 +148,22 @@
    },
    "outputs": {
     "drawing.svg": "7474f184b078c088a63554d16d42805aeca54ee2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "451f40dbe913fe098115973157127ff2a8046320",
+    "edges.geojson": "8e9d51e0c2b6cd9c0d3e4b07675c78b1946c2f66",
+    "features.geojson": "089e678dae9e9c441c15eaba5df2e3ece5d1d673",
+    "frame.json": "7a82889a553fde23f75404ec3adbb6e97f77f668",
+    "trim.json": "94dc332efd9015d1fc57640ea20730dbb9f768c9",
+    "walkable.geojson": "28ce25d911e24bd000e86f3b03d4da02c8137c8d"
+   },
+   "outputs": {
+    "drawing.svg": "e1977ffd7a8eb69826ee624b1cf6b794174ca71b"
    }
   }
  ]

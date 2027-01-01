@@ -1,19 +1,18 @@
 # Map 198/14, cartographer, round r0
 
-No remarks and no findings.
+## Remarks
+- chamber-round: done. The wall of the round chamber (L-10) is one plain round built wall, radius 27 px round (1568,1312), without notches. It is open only to the west, at x 1541 between y 1307 and 1317, and the floor ends at the new line. The way in, the door and the plain floor at the machine are as they were.
 
-## Drawn
-- The round chamber: one built wall, open only to the west, with its pillars. The traced pieces were joined and the missing sides added from the picture.
-- The hall between door and chamber: straight built walls, the doorway _5i1 open at about its true width, floor with walls and no room (people walk through it).
-- The way west: natural walls and ground up to x 1510, laid floor east of it. Past x 1472 its floor runs on in context to about x 1428, as on the game map.
+No findings. Nothing else in the drawing was changed.
 
 ## Left out or moved on purpose
-- The machine, the sill and the niches, as the surveyor asked. No upper level.
-- Door _5ia: it is in no wall.
+- The ribs, the sill and the niches of the chamber's wall, as the remark asks. No upper level.
+- The machine: the drawing has plain floor there.
+- Door _5ia: it stands at the machine, in no wall. The doors check still reports it, and that is no mistake.
 - The niches along the hall's walls: each wall is one straight line.
 - The cave wall beyond the west mouth, which belongs to 198/16.
 
 ## Unsure
-- The scalloped outline against the game map's plain circle: I followed the data, as the pillars are larger than what W-07 lets go.
+- The game map's circle is about 3 px larger all round than the radius the remark gives. I kept the remark's 27 px, which fits the wall at the floor.
 - The hall's walls could lie up to about 2 px further in or out, as their foot is a slope.
 - The shape of the way west of x 1472 comes from a 3D view and the game map, not from this map's data.
