@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "127/0",
- "next_id": 7,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -175,6 +175,25 @@
     "decorator:ticket-2026-12-31": "followed: the fills rock-1 to rock-4 are gone and bare paper shows inside all four boulders; the trunk has no fill"
    },
    "summary": "Both wishes of the ticket are in the map: the four boulders in the halls have bare paper inside their outlines, and the trunk at the mouth of the north way has its small closed outline with floor free on all sides. The way from the Qufim Island exit through both halls to the plateau is open on both branches, and nothing else got lost. One blemish is new: the sides of the exit's way are dashed, though it lies in a cave."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2027-01-01T05:31Z",
+   "reviewed": {
+    "decor.svg": "df5380d1b7e600773ac02dfeecc7df4638c90f0e",
+    "drawing.svg": "2391e7027afe0cfb082ce54d3d91840b55eafc69",
+    "labels.json": "bd8cdb9264363b6036584f15c15177ba59e487e3",
+    "map.svg": "818544c5117f2fc3d360a5b74f5aba4210e418e1"
+   },
+   "coverage": {
+    "M-9": "unchanged: exit open, name and arrow clear of all lines; the sides of floor-5 are still dashed though it is a cave (F006)"
+   },
+   "remarks": {
+    "cartographer:crystal-chain-walls": "not followed yet: the cartographer has not run since it came; drawing.svg has no chain-wall-1 or chain-wall-2, and the hall walls still end open under the old shapes (raised)",
+    "decorator:crystal-chains": "not followed yet: the decorator has not run since it came; all four old shapes are still there and no line has data-chain (raised)"
+   },
+   "summary": "The map itself has not changed since r0: both wishes of the ticket are in it, and every way is open. Akaden's two new remarks on the crystals are not in it yet: all four are still smooth filled outlines, where chains of links are wanted, and the two halls have no wall line of their own under them. The dashed sides past the exit are still there too."
   }
  ],
  "findings": [
@@ -417,6 +436,82 @@
     {
      "loop": 4,
      "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "nobody has worked on it yet and the map is unchanged: both sides of floor-5 are still dashed from x 1603 to about x 1640"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "decorator",
+   "cell": "H-8/b2",
+   "box": [
+    456,
+    836,
+    1398,
+    1160
+   ],
+   "ids": [
+    "crystal-west-hall",
+    "crystal-east-hall",
+    "crystal-north-west",
+    "crystal-north-east"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 4,
+   "raised": 1,
+   "title": "The four crystal chains are drawn as smooth filled outlines",
+   "text": "crystal-west-hall, crystal-east-hall, crystal-north-west and crystal-north-east are each one closed smooth shape with a paper fill. The remark decorator:crystal-chains says that they are crystal chains, and L-06 says that a chain is never one smooth outline. The 3D view from 1290,1200 to the north shows the white humps with low necks between them. Right: these four shapes go, and each ridge is one open line on decorations with class rm-s-detail and data-chain=\"crystal-chain\", along the courses the remark gives: 970,985 to 1130,1097; 1242,1135 over 1300,1148 to 1370,1135; 458,870 to 549,850; 675,846 to 800,846. In the two halls it lies exactly on the cartographer's chain-wall-1 and chain-wall-2. No gap is left at the ends of wall-5 to wall-9. In the texture map the north-west ridge shows farther out, in pieces from about x 441 to x 567, and it sags to about 507,868; the north-east one sags to about 736,855. So check the ends and the sag there against the remark's \"about\". Also in: G-8, I-8, I-9, J-9, K-9, D-7, E-7, F-7.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "H-8/b2",
+   "box": [
+    960,
+    980,
+    1376,
+    1160
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-t12180",
+    "wall-tee0e1",
+    "ledge-t0d5c0",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 4,
+   "raised": 1,
+   "title": "No wall line closes the two halls under the crystal chains",
+   "text": "The remark cartographer:crystal-chain-walls asks for one thin natural wall on the middle line of each hall crystal, and the drawing has neither. Only the outlines of crystal-west-hall and crystal-east-hall close the halls now, and those go (the decorator's finding on the same spot). Then the walls end in the open: wall-1 at 970,998, wall-t12180 at 1121,1106 and 1254,1144, wall-tee0e1 at 1369,1145, and the boulder ledge-t0d5c0 at 1005,1030 and 1012,1039, where a straight floor edge would show as well. Right: chain-wall-1 from about 970,985 to 1130,1097 and chain-wall-2 from about 1242,1135 over 1300,1148 to 1370,1135, as rm-s-wall. All the ends named here run on to these lines with no gap, and so do the pale wall-2 (992,997 and 1058,1043) and wall-3 (1264,1132 and 1356,1128) from behind. The edge of floor-1 and its hole for the boulder follow, so that no bare straight edge shows. The handoffs crystal-foot-open, crystal-foot-open-east and boulder-at-crystal need the new state. Also in: G-8, I-8, I-9, J-9, K-9.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

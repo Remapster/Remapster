@@ -1,6 +1,6 @@
-# Review r0, map 127/0 (Behemoth's Dominion)
+# Review r1, map 127/0 (Behemoth's Dominion)
 
-The ticket's two wishes are in the map, and F004 and F005 are fixed. One new finding, low: the sides of the way past the Qufim Island exit are dashed, though it lies in a cave (E-02). All 27 cells were looked at.
+No role has run since r0 and the map is the same. Akaden's two new remarks on the crystals (crystal-chain-walls, crystal-chains) are not in it yet: two findings, both medium, one for the decorator and one for the cartographer. F006, the dashed sides past the exit, stays open. F004 and F005 were fixed in r0. This review looked at M-9 and the four crystals; the other cells and the routes are from r0.
 
 ## Routes
 
@@ -11,14 +11,15 @@ The ticket's two wishes are in the map, and F004 and F005 are fixed. One new fin
 
 ## What the checks flag, and why it is fine
 
-- lint, 12 loose ends: ten lie under or at the edge of the two hall crystals, which close them. The other two, wall-5 and wall-11, taper out where the game map's edge of the high ground ends.
+- lint, 12 loose ends: ten lie under or at the edge of the two hall crystals, which close them for now; with the chains they need the new wall lines (raised in r1). The other two, wall-5 and wall-11, taper out where the game map's edge of the high ground ends.
 - drops, 3: at 602,883 and 590,878 at the foot of the plateau's north wall; at 904,1169 a step of 1.5 yalms at the wall. Judged from the pictures, not in 3D.
-- decor-check, 1: crystal-north-west over the ends of wall-6, as its handoff says.
+- decor-check, 1: crystal-north-west over the ends of wall-6, as its handoff says; it goes with the chains.
 - Holes of over 9 square yalms in the floor data with no outline: one, 14.1 square yalms at 613,911 to 634,925 in E-7. The texture map shows two thin crossed logs there, which W-08 leaves out.
 - gone.md: nothing is gone.
 
 ## Unsure
 
 - Who mends the dashes past the exit: the cartographer can with a mark on floor-5, but compose chose them, perhaps because the map's type is world. Other world maps with a cave at an exit may have the same.
-- In 3D the walls of crystal are smooth white humps with low necks, like the crystal chain of L-06. The game map draws them as wide bands in one piece, and the remarks ask for bands, so I raised nothing.
+- Crystals: r0 raised nothing on their shape, as the remarks of that time asked for bands. Akaden's remarks settle it: they are chains.
+- The north-west ridge shows in the texture map from about x 441 to x 567, longer than the remark's 458 to 549. The remark says "about"; the decorator has to look at the ends.
 - The arrow starts about 30 px after the drawn way ends. The game map has a similar space, so I raised nothing.
