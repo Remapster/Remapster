@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 3,
@@ -72,7 +72,48 @@
     "decorator:harbour-water-east",
     "decorator:cargo-b-dot"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4a9bb4bbd37244e94680d07d88dcc951d22a30ce",
+      "drawing.svg": "ed3f5ccaf27bb69e0712ba949991213b8a20da15",
+      "labels.json": "137e1a4c9eda999189e180e21beb6144d6e67320",
+      "map.svg": "25935fa03aca2ea0caaab1ae4a5e7aa7b29a9725"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "G-5/d4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The avenue looks open to the north pier, but a rope closes it at y 692"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "J-5/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The water's fade goes round the corner at the top of the hall's east wall"
+      }
+     ],
+     "remarks": {
+      "decorator:cargo-b-dot": "2892f4905488",
+      "decorator:harbour-water-east": "a20cba15762a",
+      "decorator:ships": "c8eb2038a8fd"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -104,6 +145,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #1687; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
