@@ -1,14 +1,14 @@
-# Review r0 of map 276/1, Ra'Kaznar Inner Court (regeneration ticket #1021)
+# Review r0 of map 276/1, Ra'Kaznar Inner Court (regeneration ticket #2031)
 
-All 106 cells looked at. No new findings, and none was open. The five new remarks are followed.
+All 106 cells looked at. No new findings, and none was open. The one new remark, teleport-names-follow, is followed.
 
 **The ticket:** done.
 
-- The square at H-7 is one closed line, x 974 to 1118, y 817 to 961, filled brown, with no floor inside. The corridor at I-7 runs on to x 1118 and ends at the shaft's line.
-- The name Outer Ra'Kaznar stands south-east of the shaft, with a straight leader from a dot at (1165, 888) and no arrow. The place round (1120, 888) is free for the later sign.
-- The platform, corridor and square hall at K-7 to M-7 have paler lines and keep their floor.
+- Woh Gates: its anchor is at (468, 952), the middle of the chamber at D-7. The name stands west of it, 13 px from the wall.
+- Sih Gates: its anchor is at (1684, 760), the middle of the chamber at M-6. The name stands east of it, 5 px from the wall; the rule asks for 3.
+- Both names kept their offsets, so they stand 18 and 11 px above the middle of their chambers. Moh Gates and Dho Gates stand 6 and 7 px above theirs. It is clear which chamber each name belongs to, so I raised nothing.
 
-**Also new:** Moh Gates, Woh Gates, Sih Gates and Dho Gates have their names, small and pale, beside their chambers. No remark asks for them, but N-02 does.
+The brown shaft, the name Outer Ra'Kaznar without an arrow, and the paler lines of the east hall are as the earlier remarks want them.
 
 ## Routes
 
@@ -27,14 +27,14 @@ All 106 cells looked at. No new findings, and none was open. The five new remark
 ## What I am unsure of
 
 - **The four Gates names** rest on the brief's list, set by hand, which says "Teleport to" and "people only leave here". If they are places of arrival, N-02 gives them no name. I did not check this in 3D.
-- **A stub at J-7:** the game map draws a short stub under the platform, at about (1236, 916). The floor data has none there, so the closed platform is right by M-03.
-- Nothing on the map tells a player that the teleporters inside the zone lead on; signs for warps are not built yet (P-01).
+- **A stub at J-7:** the game map draws a short stub under the platform, at about (1236, 916). An earlier review found no floor there in the data, so the closed platform is right by M-03. I did not measure it again.
+- Nothing on the map tells a player that the teleporters inside the zone lead on; signs for warps are not built yet.
 - The square hall's height is not known, so its tone says nothing about it.
 
 ## What the checks print
 
 - `doors` flags all four doors: their boxes are wider than the corridors, and the flagged walls are the corridors' sides. The ways are open.
-- `reach` flags (595, 782) and (1427, 654): both lie on a rim just outside a wall. The four loose bridge pieces are meant.
-- `drops` lists 134 spots with no line. The tallest, 5.7 to 6.6 yalm, are small raised things of 1 to 3 yalm: one at the middle of each of nine small platforms, such as (1236, 888), and others where the halls' pillars stand. They need no line (W-05, W-08). I looked at one in the height map and took the others by their place and size. The rest I read are up to 2.6 yalm, at door frames and in hall corners.
-- `stops.geojson` has no drop, and no unseen wall across a way.
+- `reach` flags (595, 782) and (1427, 654): both lie just outside a wall. The four loose bridge pieces are meant.
+- `drops` lists 134 spots with no line. The tallest, 5.7 to 6.6 yalm, match pillar tops in the brief's table "Not floor", so they need no line. The others I read are up to 2.6 yalm, at door frames and in hall corners. I did not read the last 94, of 1.3 yalm or less.
+- `stops.geojson` has 34 short unseen walls and no drop. By their places they lie at the walls and points of halls and platforms; I saw none across a way.
 - `labels`, `leaders`, `lint` and `decor-check` find nothing.
