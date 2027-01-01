@@ -121,6 +121,43 @@
     "whole": "Same streets, walls and landmarks as the original but for the listed places; no exit arrows left. The texture's court far north and the tunnels lie behind closings and are rightly left out. Two names of ways into Dynamis came over from the original: raised."
    },
    "summary": "Walls, floors and closings are right: all four ways end at a wall, nothing is drawn behind them, and the houses are shut and nameless. Two names that came in from the changed original are wrong here: they mark the ways into Dynamis, which exist only in the city. The one way out that the brief lists has no name."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2027-01-01T06:59Z",
+   "reviewed": {
+    "decor.svg": "1b2f41e5da182db549cd121bf1db816325eeb406",
+    "drawing.svg": "6873611c4231ad057d1333390912b516b607d5e0",
+    "labels.json": "cb34dd8513ad3615a9af199cbdf0a0a8c9a5ee50",
+    "map.svg": "a8741cfd560c16bb6ff0ec861c462b8e24efbedf"
+   },
+   "coverage": {
+    "M-4": "The closed end of the Residential street, unchanged. Clean.",
+    "L-5": "Wall and tree of Lion Square's north corner, unchanged. Clean.",
+    "M-5": "The new leader's dot stands on clear floor south of the tree, and the leader crosses only the street's edge. Clean.",
+    "K-6": "The tavern's closed balcony and the stairs of Lion Square. Clean.",
+    "J-7": "Only the corner of Victory Square's wall. Clean.",
+    "K-7": "The wall is closed behind the walkway, the stairs are clear. Clean.",
+    "L-6": "Lion Square's stairs and monument as before. Clean.",
+    "M-6": "The name Dynamis - San d'Oria and its leader are gone, both trees and Lion Square stay. Clean.",
+    "L-7": "Stairs, block and west walkway as before. Clean.",
+    "M-7": "The stairs to the walkway are open, the wall behind is closed. Clean.",
+    "J-8": "Victory Square's east stairs and wall as before. Clean.",
+    "K-8": "Cavalry Way's stairs and wall as before. Clean.",
+    "J-9": "Square, stall and lane end as before. Clean.",
+    "K-9": "The wall passage with its dashed arches as in the original. Clean.",
+    "L-8": "Stairs and the lane's open mouth as before. Clean.",
+    "M-8": "Walkway's end and closed wall as before. Clean.",
+    "L-9": "Eastgate's lawn, stairs and walls as before. Clean.",
+    "I-10": "Street wall as before. Clean.",
+    "J-10": "The lane opens into the stables' yard as before. Clean.",
+    "I-11": "Gold stables without a name, lawn as before. Clean.",
+    "J-11": "The name Dynamis - San d'Oria [D] is gone, lawn and tree stay. Clean.",
+    "K-10": "The Dynamis leader is gone from the lawn, tree and walls stay. Clean.",
+    "L-10": "wall-50 closes Eastgate, nothing behind it. Clean."
+   },
+   "summary": "Both findings of the last review are fixed: the two names of ways into Dynamis are gone, and the way out to Southern San d'Oria has its name. Nothing else on the map changed, and nothing new was found."
   }
  ],
  "findings": [
@@ -231,7 +268,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "Two names mark ways into Dynamis that are not in this zone",
@@ -254,6 +291,13 @@
       "door.dynamis",
       "door.dynamis-d"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both labels and their leaders are gone at M-6, K-10 and K-11; the trees and the other names stand as before."
     }
    ]
   },
@@ -269,7 +313,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The way out to Southern San d'Oria has no name",
@@ -291,6 +335,13 @@
      "changed": [
       "door.southern-sandoria"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Southern San d'Oria stands small and pale on empty paper east of the street, without an arrow. Its dot is on clear floor at (1659, 627), about 37 px from the brief's spot; that spot is not exact and lies beside the tree, so the distance is fine. The leader crosses only the street's edge."
     }
    ]
   }
