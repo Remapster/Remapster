@@ -1,15 +1,15 @@
-# Ilrusi Atoll, map 55/6: decorator, round r2
+# Ilrusi Atoll, map 55/6: decorator, regeneration ticket of 2026-12-31, round r0
 
-Findings:
-- F008, hatches on this wreck only: fixed, both are taken out.
+Remarks:
+- ticket-2026-12-31, the short flight on the last step of the wreck's stern: done, stair-10 and stair-11 are taken out. The step is plain floor now.
 
-Changed with the floorplan: the water goes round the closed boulder at the south-west edge, and the coast line starts where wall-47 ends. The rest is as before. There were no remarks.
+There were no findings. Nothing else is changed.
 
 Drawn:
 - Water: the lagoon, the pond north of it and the sea in the south, one shape up to the shore lines. compose fades it in the open.
 - A short piece of coast at the south-west edge, past the end of the cartographer's wall.
 - Five flat rocks in the north-west of the lagoon. The game map leaves them out; the texture shows them.
-- On the wreck: three flights of stairs and a short one at the stern.
+- On the wreck: three flights of stairs, two to the bow deck and one to the stern deck.
 
 No labels: the game map prints no names and there are no exits.
 
@@ -20,5 +20,5 @@ Unsure of:
 - Whether the five rocks should stay, as the game map does not have them.
 - The way past the wreck's stern ends as a pale strip on the water. compose makes it from the cartographer's floor.
 - The water beside the south-west boulder is a little paler than along the other shores, as compose starts its fade close by.
-- Whether the short flight at the wreck's stern is drawn on the same ship on the other maps.
+- I cannot see the wrecks on the other maps. That they have no stairs at the stern I take from the remark.
 - The coast line at the south-west edge turns paler where mine takes over from the wall.
