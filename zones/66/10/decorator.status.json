@@ -43,12 +43,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ac17640b44fc26a4a526675951d09b3fdaa80bde",
+    "edges.geojson": "5365c5bf57ad8c8abd4dcd61b24d391e49703647",
+    "features.geojson": "53ac06e9ee37ea22e9ce06151ff8985da3f8b469",
+    "frame.json": "373fe899cfe90a9def37b05b484ae639d6f209cb",
+    "trim.json": "6963bae844efa6a5f474ad46a903b3de0008bd4a",
+    "walkable.geojson": "f7f266da13ed0919b09095b56f746c7ab0d165e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "one-way-cave",
-   "text": "The red arrow says that people drop from the south and east side of the cave (-14) to the north and west side (-18) and cannot climb back. This is read from the heights: the bank rises about 3 yalms within 2 yalms of ground, at about 60 degrees, and closes the cave from wall to wall. The data does not say outright that people can drop there. If it is doubted, take out one-way-cave in decor.svg. The arrow is set a little south of its usual place on the edge, so that its head stays clear of the walls; its shaft crosses the edge.",
    "applies_to": {
     "box": [
      1230,
@@ -57,34 +73,34 @@
      1225
     ]
    },
+   "id": "one-way-cave",
+   "text": "The red arrow says that people drop from the south and east side of the cave (-14) to the north and west side (-17.6) and cannot climb back. The heights show a sharp bank from wall to wall, and stops.geojson has it as a drop with no way back. The arrow is small (K 0.45) and turned to the northwest, to cross the ledge squarely with its head wholly on the low side (F006).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "hall-banks-no-arrows",
-   "text": "The banks in the four halls have no red arrows. They run all round each hall, so arrows would crowd it, and whether people can drop there is not known. The bank in the cave at (982, 739) has none either: people walk round its north end on a slope.",
    "applies_to": {
     "box": [
      780,
-     717,
+     780,
      1204,
      1140
     ]
    },
+   "id": "hall-banks-arrows",
+   "text": "One red arrow stands in each of the two east halls, for all the banks of that hall, as more would crowd it (F007). The two west halls have none, as a ramp in the same hall leads back up (E-09). The anchors of the two arrows lie 3 px west of the ledge line on purpose: the ledge walk is only about 7 px wide, and the tail must stay clear of the wall. The bank in the cave at (982, 739) has no arrow: people walk round its north end on a slope.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose. The game map prints only its title, the map has no exits to other zones, and a passage gets no name (E-04).",
    "applies_to": {
     "box": [
      727,
@@ -93,6 +109,8 @@
      1319
     ]
    },
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints only its title, the map has no exits to other zones, and a passage gets no name (E-04).",
    "for": [
     "reviewer"
    ],
@@ -101,8 +119,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "props-left-out",
-   "text": "Not drawn, as the game map draws none of them: the storage jar at (796, 926) and the small leafy trees in the halls. The slopes in the halls are ramps with no lines across them, so there are no stairs. The map has no water.",
    "applies_to": {
     "box": [
      780,
@@ -111,6 +127,8 @@
      1210
     ]
    },
+   "id": "props-left-out",
+   "text": "Not drawn, as the game map draws none of them: the storage jar at (796, 926) and the small leafy trees in the halls. The slopes in the halls are ramps with no lines across them, so there are no stairs. The map has no water.",
    "for": [
     "reviewer"
    ],
@@ -119,8 +137,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "trees-moved",
-   "text": "Five of the seven conifers stand a little off their trunks, to keep clear of the lines. The true trunks are at (1086, 894), (859, 1014), (1048, 1032), (1093, 1077) and (1154, 1095). The barred jar is about 4 px off its true middle for the same reason.",
    "applies_to": {
     "box": [
      839,
@@ -129,6 +145,8 @@
      1206
     ]
    },
+   "id": "trees-moved",
+   "text": "Five of the seven conifers stand a little off their trunks, to keep clear of the lines. The true trunks are at (1086, 894), (859, 1014), (1048, 1032), (1093, 1077) and (1154, 1095). The barred jar is about 4 px off its true middle for the same reason.",
    "for": [
     "reviewer"
    ],
@@ -186,6 +204,23 @@
    },
    "outputs": {
     "decor.svg": "01735f96ef80ef3521c95267d81c2e2b11d94e12",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ac17640b44fc26a4a526675951d09b3fdaa80bde",
+    "edges.geojson": "5365c5bf57ad8c8abd4dcd61b24d391e49703647",
+    "features.geojson": "53ac06e9ee37ea22e9ce06151ff8985da3f8b469",
+    "frame.json": "373fe899cfe90a9def37b05b484ae639d6f209cb",
+    "trim.json": "6963bae844efa6a5f474ad46a903b3de0008bd4a",
+    "walkable.geojson": "f7f266da13ed0919b09095b56f746c7ab0d165e1"
+   },
+   "outputs": {
+    "decor.svg": "45b1cf7abb82023846871eb58731567031cdf7e3",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

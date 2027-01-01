@@ -1,19 +1,22 @@
-# Decorator, map 66/10 Mamool Ja Training Grounds, r1
+# Decorator, map 66/10 Mamool Ja Training Grounds, r0
 
 ## Findings
 
-- **F003**, the barred jar: drawn as a small circle in the east cave, at (1313, 1195). It is about 4 px off its true middle, to keep clear of the wall.
-- **F004**, the big trees: all six trunks are conifers in the 3D view, and are drawn. A seventh, at (909, 894) in the northwest hall, was not in the finding and is drawn too. Five are 10 % smaller and moved by 4 to 27 px, to keep clear of the lines.
+- **F006**, the arrow in the east cave: smaller (50.4 by 18 in place of 72.8 by 26) and turned to the northwest. Its head lies wholly on the low side, its tail on the high side, and at least 4.5 px of floor stay free to the walls.
+- **F007**, the two east halls: each has one small red arrow (44.8 by 16) from the ledge walk in the east down to the low floor, at about (1118, 895) and (1182, 1087). The heights show no ramp in either hall.
+
+## The ticket
+
+- **The log bridges** are the cartographer's. In the preview the ledge line runs closed along them, and none of the decor had to move.
+- **The arrow** is F006.
 
 ## As before
 
-- The red one-way arrow in the south-east cave stays, at about (1247, 1187).
+- Seven conifers and the barred jar are unchanged.
 - There are no labels: the game map prints only its title, there are no exits to other zones, and passages get no name.
 - There is no water, and there are no stairs.
 
 ## Unsure of
 
-- **The arrow**: that people can drop there is read from the heights and the 3D view, not stated by the data.
-- **The tree in the southwest hall** (tree-4): its foot is 27 px from the trunk. The hall is hardly taller than the stencil, so a place nearer the trunk would cross a ledge line.
-- **The likeness to 66/9**: its trees cannot be seen from this folder.
-- **The seventh tree**: if 66/9 leaves out a tree of the same kind, the two maps may still differ.
+- **The arrows**: that people can drop there is read from the heights and from stops.geojson, which a simulated walker made. Nobody has tried it in the game here.
+- **The arrows in the halls**: the ledge walk is narrow, so only about 2 px of the tail show past the ledge line.
