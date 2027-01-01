@@ -51,24 +51,41 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "299d1fe9f63c53576e9231eb6d07239a38d7fd22",
+    "edges.geojson": "1c42f388917c49c1308be1861b376f05f1dff3b3",
+    "features.geojson": "ddddbe4a6c24618faa7f3c2197f2268f28a13f78",
+    "frame.json": "e788a88a4e3959039a3542d92fd706e661700e79",
+    "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91",
+    "walkable.geojson": "8a74f8525b1cc47849e066ad7daf3d9a80466a10"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "decor-unchanged",
    "applies_to": {
     "sub_area": "hall"
    },
-   "text": "decor.svg and labels.json are unchanged: three rocks, no label. The rocks match the game map and the texture, and neither row of the brief's table asks for decor. The game map prints no place name on this map.",
+   "id": "decor-unchanged",
+   "text": "decor.svg is unchanged: three rocks, which match the game map. labels.json has no label: the game map prints no place name here, and neither row of the brief's table asks for decor or a name.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "closed-tunnels-no-label",
    "applies_to": {
     "box": [
      1004,
@@ -77,6 +94,7 @@
      1286
     ]
    },
+   "id": "closed-tunnels-no-label",
    "text": "Rows 1 and 2: both exits are gone, so neither tunnel has an exit label or arrow. The floorplan now ends at y 877 in the north (north-gate-closed) and at y 1099 in the south (south-tunnel-closed). The game map still shows floor behind both walls; leaving it out is meant (E-11), and no decor or label lies there. The south wall follows an unseen wall, so in 3D nothing visible stands there. With the way closed, no one-way sign is needed at y 1099; this also answers the question of finding F002.",
    "for": [
     "reviewer"
@@ -86,7 +104,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "threshold-exit-no-label",
    "applies_to": {
     "box": [
      1025,
@@ -95,16 +112,16 @@
      1125
     ]
    },
-   "text": "The brief's table of exits has one to Tavnazian Safehold at (1035, 1113), set by hand and not exact, without an id. It now lies south of the closing wall, on no drawn floor, so it has no label (E-04, E-11). The marker dynamis_threshold is at the same place; what becomes of it is the cartographer's question for an editor (threshold-marker-outside).",
+   "id": "threshold-exit-no-label",
+   "text": "The brief's table of exits has one to Tavnazian Safehold at (1035, 1113), set by hand and not exact, without an id. It now lies south of the closing wall, on no drawn floor, so it has no label (E-04, E-11). The marker dynamis_threshold is at the same place; what becomes of it is the cartographer's question for an editor (threshold-marker-outside). For the same point the original 26/3 has the label door.dynamis, \"Dynamis - Tavnazia\", the way from Tavnazian Safehold into this zone (N-02). It came over with the ticket and is taken out here (F004): this difference from the original is meant, and the label must not come back when the original's names are copied again.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "rim-passages",
    "applies_to": {
     "box": [
      958,
@@ -113,6 +130,7 @@
      1086
     ]
    },
+   "id": "rim-passages",
    "text": "svgq reach reports no drawn floor at four passages: (1052, 1078), (964, 1001), (974, 983) and (1044, 966). It says that the approved original has the same four. The brief puts them at about 22 yalm, and the game map shows no way there. I read them as no mistake.",
    "for": [
     "reviewer"
@@ -122,7 +140,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "ramp-planks-no-stairs",
    "applies_to": {
     "box": [
      959,
@@ -131,6 +148,7 @@
      1036
     ]
    },
+   "id": "ramp-planks-no-stairs",
    "text": "The lines across the west ramp in the texture are the boards of a sloping plank bridge, not steps: in 3D it is flat, and the floor rises evenly from about 14.9 yalm at y 1006 to 17.8 at y 1034. A ramp gets no stair lines (F-08), and the ramp is not in the brief's table.",
    "for": [
     "reviewer"
@@ -173,6 +191,23 @@
    "outputs": {
     "decor.svg": "662445b22750c89746f7a0ed299f8340f535fdd5",
     "labels.json": "f7afb09308436476a3b568046724c500a8f00e52"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "299d1fe9f63c53576e9231eb6d07239a38d7fd22",
+    "edges.geojson": "1c42f388917c49c1308be1861b376f05f1dff3b3",
+    "features.geojson": "ddddbe4a6c24618faa7f3c2197f2268f28a13f78",
+    "frame.json": "e788a88a4e3959039a3542d92fd706e661700e79",
+    "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91",
+    "walkable.geojson": "8a74f8525b1cc47849e066ad7daf3d9a80466a10"
+   },
+   "outputs": {
+    "decor.svg": "662445b22750c89746f7a0ed299f8340f535fdd5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
  ]
