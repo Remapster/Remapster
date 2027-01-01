@@ -78,6 +78,37 @@
     "whole": "Isles, bridges, water and ledges are those of the original, and the floor and texture show no other change. The Windurst Walls arrow points into the archway; the nearest name to its tip is the wrong one, Dynamis - Windurst [D]: raised with Dynamis - Windurst at C-12. The label tool's 'over water' for Windurst Walls is fine, the land there has no room. The new reach line at E-5 is 5 px beside the manor, drawn as in the original."
    },
    "summary": "The four gone exits are closed at the right places and the shut buildings have lost their names, as before. The new original brought two names of ways into Dynamis along, Dynamis - Windurst and Dynamis - Windurst [D]. This map lies inside Dynamis - Windurst [D] and has neither way, so both mislead here."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2027-01-01T07:04Z",
+   "reviewed": {
+    "decor.svg": "dad653d774fcafe5d1755b3a0ae2c0bc9e941555",
+    "drawing.svg": "fbf8b5dcd9985b30b248ce707caa45f376d957b1",
+    "labels.json": "723d3480b0a0b1aa8b59013eb13f3be0c55914f9",
+    "map.svg": "b44dc1cb662c416963273f87d2db0ef42586dfc1"
+   },
+   "coverage": {
+    "G-6": "ring and gold of the tower as before, clean",
+    "H-6": "the tower is gold without a name, as N-15 says",
+    "G-7": "the bridge meets the ring and is open, clean",
+    "H-7": "the name Dynamis - Windurst [D] is gone; the Windurst Walls arrow points into the archway on clear floor",
+    "I-6": "ring, gold and water as before, clean",
+    "J-6": "shore and ledges of the east isle as in the original, clean",
+    "I-7": "the name Dynamis - Windurst [D] is gone, only water is left there, with no trace of its glow",
+    "J-7": "shore and ledges as in the original; no name touches the shore any more",
+    "I-8": "Windurst Walls stands on open water, clear of the isles; over water on purpose, as the land by the archway has no room",
+    "J-8": "the bridge is open at both ends; the t of Windurst keeps clear of the shore",
+    "B-12": "corner of the facade and north mound as before, clean",
+    "C-12": "the name Dynamis - Windurst is gone, bare paper is left above the square",
+    "B-13": "wall-tbc5ee closes the arch, front steps and mounds stay, nothing behind the wall",
+    "C-13": "the square opens to the road east, clean",
+    "D-12": "the name Dynamis - Windurst is gone, only the top of the road wall is left",
+    "D-13": "the road runs on open between its two walls, clean",
+    "E-13": "the road runs on open to the bridge, clean"
+   },
+   "summary": "The two names of ways into Dynamis are gone. Windurst Walls is now the only name at the tower, and its arrow points into the archway. The rest of the map is as it was in the last review, and nothing is left open."
   }
  ],
  "findings": [
@@ -141,7 +172,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Two names of ways into Dynamis stand on the map of Dynamis itself",
@@ -164,6 +195,13 @@
       "dynamis-windurst-d",
       "dynamis-windurst"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both names are gone from the map, at H-7 to J-7 and at C-12 and D-12, with no trace left. Windurst Walls is now the only name by the arrow in the archway, and it and North Auction House are unchanged."
     }
    ]
   }
