@@ -1,0 +1,11 @@
+import json
+p='out/labels.json'; d=json.load(open(p))
+d['labels'].append({"anchor":{"map":[896,704]},"id":"door.walk-of-echoes","label":{"align":"center","offset":[-64,-28],"text":"Walk of Echoes [P2]","valign":"middle"},"note":"brief: table of exits, Walk of Echoes [P2] (279), the conflux at (896, 704). Small and pale beside it, as N-02 asks for a teleport to another zone.","type":"door"})
+json.dump(d,open(p,'w'),indent=2,ensure_ascii=False); open(p,'a').write('\n')
+p='out/handoff.json'; h=json.load(open(p))
+h.append({"id":"conflux-name","for":["reviewer"],"applies_to":{"box":[725,655,940,725]},"text":"New in this run: the name Walk of Echoes [P2] at the conflux at (896,704), which is not on the game map. N-02 wants the zone's name beside a teleport to another zone. The place is set by hand in the data and not exact, and the text is the zone's name as the brief has it, with [P2]. The conflux itself is a marker and is not drawn."})
+json.dump(h,open(p,'w'),indent=2,ensure_ascii=False); open(p,'a').write('\n')
+p='out/report.md'; s=open(p).read()
+s=s.replace("There were no remarks and no findings.","This run is for a ticket about the ground past the exit (F-12, G-12, finding F004). That is the cartographer's, and is done: in the preview the ground no longer changes tone at y 1498. There were no remarks and no findings for the decorator.\n\n## New in this run\n- The name \"Walk of Echoes [P2]\", small and pale, beside the conflux at (896, 704) in G-6. The style guide asks for it since 2026-12-30 (N-02); the game map does not print it.\n- The water, landmarks, decorations and the two other names are unchanged.")
+s=s.replace("## Drawn","## Drawn in the run of 2026-12-23, and kept").replace("## Unsure\n","## Unsure\n- The place of the conflux is set by hand in the data and not exact. Its name has \"[P2]\" because the data's zone name has it; an editor may want it without.\n- The exit's arrow is brown in the preview, though its name is red. E-05 wants both red and leaves that to compose.\n")
+open(p,'w').write(s)

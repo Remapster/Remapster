@@ -69,6 +69,85 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1731",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "f9ae6ced0202baff52d4f633631d705db6f2d725",
+      "drawing.svg": "b6578579ba69c8ed617c24f2f84c9cace170d33c",
+      "labels.json": "c5a0c34d7c13eb91dc3f7727707188d6b3709212",
+      "map.svg": "54cf8806e51c8493504ea22b18043caf0a902be4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-7/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "Free ends of the two east fences are cut off square"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "336f6f4adec3"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "336f6f4adec3"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d41492de2276d14911fbe56df8e56f70740b1a4b",
+      "frame.json": "b29451504bbce2d78a2d3112c0376678de27dfd1",
+      "walkable.geojson": "45f6f4504a6e6599a257f854032564b4383f58e2"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "57c7be65089b7c7bc96650c599eb06ff332307fb",
+      "edges.geojson": "d7603b996fcf414e3c4545dc44526288f4bd0190",
+      "features.geojson": "d41492de2276d14911fbe56df8e56f70740b1a4b",
+      "frame.json": "b29451504bbce2d78a2d3112c0376678de27dfd1",
+      "trim.json": "c6bab66ebf38cb5f05094edc5595e8dd8fbc6a70",
+      "walkable.geojson": "45f6f4504a6e6599a257f854032564b4383f58e2"
+     },
+     "decorator": {
+      "drawing.svg": "b6578579ba69c8ed617c24f2f84c9cace170d33c",
+      "edges.geojson": "d7603b996fcf414e3c4545dc44526288f4bd0190",
+      "features.geojson": "d41492de2276d14911fbe56df8e56f70740b1a4b",
+      "frame.json": "b29451504bbce2d78a2d3112c0376678de27dfd1",
+      "trim.json": "c6bab66ebf38cb5f05094edc5595e8dd8fbc6a70",
+      "walkable.geojson": "45f6f4504a6e6599a257f854032564b4383f58e2"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -86,6 +165,21 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1731; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

@@ -117,6 +117,67 @@
     "G-12": "east side of the way past the exit is dashed and fades, arrow starts below it; same tone step as in F-12"
    },
    "summary": "The map is clear and close to the game map: the cliff is closed all round, both basins and the covered way out are open, and the five gold tents, the spring and both names are there. The fences, windmills and tunnel agree with the data. Two small blemishes are left, both low."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:59Z",
+   "reviewed": {
+    "decor.svg": "f9ae6ced0202baff52d4f633631d705db6f2d725",
+    "drawing.svg": "b6578579ba69c8ed617c24f2f84c9cace170d33c",
+    "labels.json": "c5a0c34d7c13eb91dc3f7727707188d6b3709212",
+    "map.svg": "54cf8806e51c8493504ea22b18043caf0a902be4"
+   },
+   "coverage": {
+    "E-5": "bare land only, clean",
+    "F-5": "cliff and its upper steps ledge-4 and ledge-5 join, clean",
+    "E-6": "cliff closed, ledge-1 to ledge-3 end on it, clean",
+    "F-6": "north tent gold as on the game map, cliff closed, clean",
+    "G-5": "cliff closed, ledge-5 and ledge-6 end on it, clean",
+    "G-6": "new name Walk of Echoes [P2] stands at the conflux, clear of the cliff and just above the middle tent; tent gold, clean",
+    "H-6": "cliff closed, upper steps ledge-7, ledge-8 and ledge-27 join it, clean",
+    "J-5": "cliff closed round the north nook, ledges join, palms clear of the lines, clean",
+    "I-6": "fences wall-td1e13 and wall-t8cf69 start on the cliff; the west one ends wide at the rope gate, as it should; ledges join",
+    "J-6": "cliff closed, palms on open floor, fence wall-t8cf69 passes on into J-7, clean",
+    "K-5": "bare land but for the edge of ledge-32, clean",
+    "K-6": "cliff closed, ledge-33 to ledge-35 join it, clean",
+    "L-6": "bare land with the edge of ledge-35, clean",
+    "D-7": "ledge-9 joins the cliff at both ends, clean",
+    "E-7": "west cliff closed, palm on open floor, clean",
+    "E-8": "south-west cliff closed, ledge-10 to ledge-12 join, palm clear of the line",
+    "F-7": "west tent gold, west windmill with its pipe into the spring, shore closed, clean",
+    "G-7": "both pools of the spring in the pond colour with one edge, north windmill and pipe clear of the tent, clean",
+    "F-8": "cliff on the west, palm and shore clear, clean",
+    "G-8": "south end of the spring closed, its name stands under it as on the game map, clear of palms and lines",
+    "H-7": "east pool closed, cliff and ledge-23, ledge-24 join, clean",
+    "I-7": "F003 is still so: wall-t749e4 ends square in the open; wall-1 ends wide at the gate, which is right; cliff closed",
+    "H-8": "east cliff closed, palms clear, clean",
+    "I-8": "ledge-22 joins the cliff at both ends, clean",
+    "J-7": "F003 is still so: wall-t8cf69 ends square in the open; south-east tent gold, cliff closed",
+    "K-7": "east tent gold, small stall and palm on open floor, cliff closed, clean",
+    "J-8": "south cliff closed, ledge-38 and ledge-39 join it, clean",
+    "K-8": "south-east cliff closed, ledge-37 and ledge-38 join, clean",
+    "L-7": "east cliff and ledge-36, both closed, clean",
+    "L-8": "bare land with the edge of ledge-37, clean",
+    "E-9": "ledge-13 joins the cliff at both ends, clean",
+    "F-9": "west cliff of the south basin closed, floor even, clean",
+    "E-10": "ledge-14 joins the cliff at both ends, clean",
+    "F-10": "cliff closed, open sand slope, clean",
+    "G-9": "east cliff closed, palms on open floor, clean",
+    "H-9": "cliff closed along the steep face the brief lists at (984,1144); ledge-19 to ledge-21 join, no gap",
+    "G-10": "cliff closed, open sand slope, clean",
+    "H-10": "ledge-18 joins the cliff at both ends, clean",
+    "E-11": "bare land but for the edge of ledge-15, clean",
+    "F-11": "south cliff closed, ledge-15 and ledge-16 join, dashed side of the covered way clear of them",
+    "F-12": "F004 is fixed: no change of tone at y 1498, the dashed side goes on and fades",
+    "G-11": "covered way open at its mouth, both sides dashed, cliff ends on the mouth, clean",
+    "H-11": "ledge-17 joins the cliff, clean",
+    "G-12": "F004 is fixed: the ground is even across y 1498, the dashed side goes on and fades"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: floor-3 is rm-f-paper like floor-2, still on the context layer with data-covered yes, and no edge shows at y 1498"
+   },
+   "summary": "The map is clear and close to the game map: the cliff is closed all round, both basins and the covered way out are open, and the five gold tents, the spring and all three names are there. The ticket's change is in: the covered way keeps the colour of the land past the exit. One low blemish is left, the square ends of two fences."
   }
  ],
  "findings": [
@@ -223,6 +284,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so in map.svg: wall-t749e4 at (1195,836) and wall-t8cf69 at (1238,846) end at full width with a square end in the open."
     }
    ]
   },
@@ -241,7 +309,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Ground changes tone in a straight line across the covered way at the zone line",
@@ -253,6 +321,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-3 is now rm-f-paper, like floor-2. Its shape, layer and data-covered are as they were. In the preview the edge at y 1498 is gone; only the dashed sides go on and fade.",
+     "changed": [
+      "floor-3"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-3 is rm-f-paper now. At zoom 5 the ground is even across y 1498, and only the dashed sides go on and fade."
     }
    ]
   }
