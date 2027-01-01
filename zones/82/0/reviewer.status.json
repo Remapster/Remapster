@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -403,7 +403,55 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #1780",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "cb95562051835549daf9be130d8e2df697859c6b",
+      "drawing.svg": "21bd662c2c83da3c3358a8f42d1c5789c1603632",
+      "labels.json": "29405a66da56bcf66ccceeae3f84f268dca3cd04",
+      "map.svg": "30d099b92a166f0b006ab2c3382d15af85434187"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "H-7/d2",
+       "severity": "high",
+       "category": "missing",
+       "title": "The locked gate at H-7 (_2a3) shows as an open gap"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "G-6/a1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Six more shut gates show as open gaps"
+      }
+     ],
+     "remarks": {
+      "cartographer:no-ledges-on-filled-road": "ec811e66ecd9",
+      "cartographer:palisades-to-the-rock": "e2882fe3a218",
+      "cartographer:raised-grounds-bare": "a56df21b82a5",
+      "cartographer:river-gaps-closed": "c97fc83e8fcc",
+      "cartographer:rock-spike-steps": "638c145a846a",
+      "cartographer:southeast-bank-ledge": "44e13ef35da0",
+      "decorator:batallia-line-break": "14e428793191",
+      "decorator:gone-logs": "2497b9df561d",
+      "decorator:palisade-one-way-arrows": "abdc27725a86",
+      "decorator:stone-crossings-one-way": "b32be3a6f3b1",
+      "decorator:tree-off-the-gate": "7a585dc2c441"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -483,6 +531,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 5 started: regeneration ticket #1780; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r0: open for the roles: 1 high, 1 medium, sent back from the decorator"
   }
  ]
 }
