@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 2,
@@ -246,7 +246,46 @@
    "new_remarks": [
     "cartographer:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "17920a09607c89e51200d79021be421085f862df",
+      "drawing.svg": "6112ec85fa2247289f5651cd3fc7e2c1b8d9a04b",
+      "labels.json": "8dae1302dfb2747ccfd82773df95e36219ebcb3c",
+      "map.svg": "42971d6744db87b0548858a909e59282530e95ad"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F012",
+       "role": "decorator",
+       "cell": "J-9/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The entrance to Dynamis - Xarcabard has no name"
+      },
+      {
+       "id": "F013",
+       "role": "compose",
+       "cell": "K-9/a3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The floor's edge strays from the wall line past the Beaucedine exit"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "85974a9ce382",
+      "decorator:outpost-name": "c06083adc790"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -305,6 +344,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #1786; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }

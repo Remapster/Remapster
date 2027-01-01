@@ -1,29 +1,30 @@
-# Review r2, map 112/0 (Xarcabard), 2026-12-30
+# Review r0, map 112/0 (Xarcabard), 2026-12-31
 
-F011 is fixed: wall-54 closes the drop between two pits in E-7. Nothing else changed on the map, no finding is open and none is new. The 8 cells round the change were looked at again; the other 31 were last looked at in r1.
+Run for ticket-2026-12-31. Both rings it names, wall-t0286c (F-8) and wall-30 (I-7), are pale in the finished map, in the place and size the remark gives. All 39 drawn cells were looked at in their map pictures. Two new findings: the entrance to Dynamis - Xarcabard has no name (decorator, medium), and the floor's edge strays from the wall just past the Beaucedine exit (compose, low).
 
 ## Routes
 
-- Beaucedine Glacier to the field, K-9, J-9, I-8: open all the way, the way past the exit fades and the arrow leads on from it. Nothing raised.
-- The field to Castle Zvahl Baileys, H-8, G-8, F-8, F-7, E-7, D-7: round the north end of the ledge at (727, 883), then between the crevasses and over the neck at (560, 944). Walked again in r1: the crevasses read as pits, and the neck is open. The gap at (663, 882) north of this route, a cliff that looked like a way, has its line since r2.
-- The field to Uleguerand Range, F-7: up to the west ledge and down its ramp to the mouth at (752, 862). The ledge crosses over the mouth, and the dashed side below shows that the way goes on. Cleared up by the handoff uleguerand-mouth.
-- The field to the plateau, G-7, H-7, I-7, I-6: the ramps at x 880 and x 1040 are open at both ends. The heights confirm the slope at x 1040 (7 to 24 yalm on the line measured).
-- The plateau to the north way, I-6, I-5: a covered dead end. The far cliff over it is pale since r1.
-- The field to the north-east and east ways, J-7, J-6, J-8: open mouths, covered dead ends. F008 lay here and is fixed in r1.
-- The field to the southern loop and the south ways, G-9, G-10, G-11, I-9, I-10: all open. The far cliffs beside them are pale since r1 and no longer read as walls.
-- Outpost, H-9: the dot stands on open snow and nothing is drawn there, as the remark asks.
+- Beaucedine Glacier to the field, K-9, J-9, I-8: open all the way, and the arrow leads on from the road's end. Raised: the missing name of the Dynamis entrance at (1322, 1178), and the floor's edge near (1351, 1175).
+- The field to Castle Zvahl Baileys, H-8, G-8, F-8, F-7, E-7, D-7: round the north end of the ledge at (727, 883), between the crevasses and over the neck at (560, 944). Open. The ring south of it in F-8 is pale now and no longer competes with the field's edge.
+- The field to Uleguerand Range, F-7: up to the west ledge and down its ramp to the mouth at (752, 862). The ledge crosses over the mouth; cleared up by the handoff uleguerand-mouth.
+- The field to the plateau, G-7, H-7, I-7, I-6: the ramps at x 880 and x 1040 are open at both ends.
+- The plateau to the north way, I-6, I-5: a covered dead end under a pale far cliff.
+- The field to the north-east and east ways, J-7, J-6, J-8: open mouths, covered dead ends.
+- The field to the southern loop and the south ways, G-9, G-10, G-11, I-9, I-10: all open.
+- The crevasse field to its two short ways, E-6 and E-9: covered dead ends.
+- Outpost, H-9: the dot stands on open snow and nothing is drawn there, as the remark outpost-name asks.
 
 ## What I am unsure of
 
-- **How many far cliffs W-06 means.** It names those south and east of the field. I listed those in the north and west too, by its check whether people can walk up to a cliff. The rings at (1024, 768) are among them, though the game map stresses them.
-- **The crevasses.** The game map leaves them out, and no editor has spoken about them here. W-12 is a new rule of 2026-12-29. Widened to 12 px they take much of the ground in E-7 and E-8, but the ways between them can still be seen.
-- **Barricades and beams on the snow** and **Castle Zvahl's towers** are left out, as on the game map. I raised nothing.
+- **The Dynamis entrance.** N-02 speaks of a teleport, vortex or Cavernous Maw. I take the hieroglyphics for a teleport, as they stand in the brief's table of exits with another zone. mapgen places teleport names itself and placed none here, and the earlier reviews did not raise it. An editor may see it otherwise.
+- **The inner lines of two mesas**, wall-t38756, wall-tf0c29 and wall-29 (H-7, H-8, I-8, G-8). They stay dark while the ring wall-30 on the next rock is pale. By W-06's check nobody walks up to them; by F-05 heights beside the floor keep their strength. The ticket does not name them, so I raised nothing. How 137/0 draws them cannot be seen from here.
+- **The crevasses, the barricades on the snow and the castle's towers** are as in the last run. I raised nothing.
 
 ## Checks
 
-- reach: all three exits can be reached. Five islands are parts of covered ways that a cliff on the land above crosses, as the handoffs tunnel-end-1 to tunnel-end-4 say; the sixth, at (1152, 855), is a sliver where two lines meet.
-- lint: 35 loose ends, as in r1: far cliffs, ledges that run out into a slope, and the step at (1002, 911). I read the list in full in r0 only.
-- drops: 54 beside walked floor with no line, the tallest 6.1 yalm. They are the barricades and beams on the snow, small stones and the tips of the crevasses.
-- stops: only unseen walls, no drop, so no red arrow is due.
+- reach: all three exits can be reached. Five islands are meant (handoffs tunnel-end-1 to tunnel-end-4); the sixth, at (1152, 855), is a sliver between wall-31 and the field's edge.
+- lint: 35 loose ends: far cliffs, ledges that run out into a slope, and the step at (1002, 911).
+- drops: 54 beside walked floor with no line, the tallest 6.1 yalm. I read the 40 tallest in the list but cropped none; their places fit the beams, barricades and crevasse tips the last run settled.
+- stops: only unseen walls, no drop, so no red arrow is due. I counted the kinds and did not follow each line.
 - labels, leaders, decor-check, doors: nothing to raise.
-- "Beaucedine Glacier" is spelled as on the game map; the brief now has it so too.
+- I used no 3D view, and did not open the sheets beside the cell pictures, as no cell but J-9 raised a question.

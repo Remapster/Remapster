@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "112/0",
- "next_id": 12,
+ "next_id": 14,
  "rounds": [
   {
    "loop": 1,
@@ -282,6 +282,62 @@
     "F-8": "unchanged, ledge and the field's edge joined, clean"
    },
    "summary": "The map is finished as far as this review can tell. The last fault, a drop without a line between two pits in E-7, is closed, and nothing else changed. All three exits can be reached, the pits and the pale far cliffs make the ways stand out, and the Outpost label stands as asked."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T05:17Z",
+   "reviewed": {
+    "decor.svg": "17920a09607c89e51200d79021be421085f862df",
+    "drawing.svg": "6112ec85fa2247289f5651cd3fc7e2c1b8d9a04b",
+    "labels.json": "8dae1302dfb2747ccfd82773df95e36219ebcb3c",
+    "map.svg": "42971d6744db87b0548858a909e59282530e95ad"
+   },
+   "coverage": {
+    "H-5": "the pale far cliff wall-22 on high land, open ends meant; clean",
+    "I-5": "the covered dead end of the north way, the pale cliff wall-23 over it is meant (tunnel-end-2); clean",
+    "H-6": "the two pale rings at (1024, 768) as on the game map, the plateau's north edge dark; clean",
+    "I-6": "the way to the north is open at both ends and its covered part begins at y 708; clean",
+    "J-5": "the east end of the pale cliff wall-23, tapering in the open; clean",
+    "J-6": "the north-east way, open piece between two covered ones, and its covered dead end; the pale wall-31 lies over it (tunnel-end-1); clean",
+    "E-6": "the covered dead end going north at x 627; clean",
+    "D-7": "the castle bridge is open, its sides fade past z342 and the arrow leads on; the way between the pits at (560, 944) is open; clean",
+    "E-7": "the crevasses are filled pits, wall-54 closes the drop at (662, 882), the ways between them stay open; clean",
+    "F-6": "the Uleguerand arrow in empty paper, the pale far cliffs wall-28 and wall-26 taper; clean",
+    "G-6": "the pale wall-26 and wall-27 end on the plateau's dark edge wall-t57edb; clean",
+    "F-7": "the west ledge with its ramp down to the mouth at (752, 862), which runs on under the ledge as the handoff uleguerand-mouth says; its sides fade at the arrow; clean",
+    "G-7": "the ramp at x 880 is open at both ends, the mesa closed with bare paper inside; clean",
+    "H-7": "the ramp at x 1040 is open at both ends, the short step wall-21 has a free end to walk round; clean",
+    "I-7": "the small ring wall-30 on the rock is pale as ticket-2026-12-31 asks, the mesa's edge round it dark; the island reach lists at (1152, 855) is a sliver between wall-31 and the field's edge; clean",
+    "H-8": "the two-step mesa is closed with bare paper inside; its inner line wall-tf0c29 is dark, beside the walked floor and not named by the ticket; clean",
+    "I-8": "the mesa's inner line wall-29 as in H-8, the pale wall-32 behind the field's dark edge; clean",
+    "J-7": "the mouths of the north-east and east ways are open, their covered parts dashed, the far cliffs wall-31 and wall-33 pale; clean",
+    "K-7": "only the pale east end of wall-33; clean",
+    "J-8": "the covered dead end at (1327, 978) under the pale wall-33 (tunnel-end-3), the pale wall-32; clean",
+    "K-8": "the tip of wall-33 at the cell's west edge, else empty paper; clean",
+    "D-8": "the south half of the castle's shore and the pit wall-44, joined; clean",
+    "E-8": "the pits are filled up to their lines and the snow between them stays open, the field's edge joins them; clean",
+    "E-9": "the covered dead end at (659, 1099) and the pale far cliff wall-42; clean",
+    "F-8": "the closed ring wall-t0286c is pale as ticket-2026-12-31 asks; where it touches the field's edge near (745, 1027) the dark line lies on top and has no gap; clean",
+    "G-8": "the round mesa is closed with bare paper inside, the pale wall-t5adc2 meets the field's edge at (857, 1078); clean",
+    "F-9": "the two pale ends of wall-t5adc2, tapering; clean",
+    "G-9": "both ways to the southern loop are open, the east one goes on covered from y 1197; clean",
+    "H-9": "the Outpost name with its dot at (1023, 1128) on open snow, clear of walls and grid lines, as outpost-name asks; clean",
+    "I-9": "the mouth of the south way is open; clean",
+    "H-10": "the pale far cliffs wall-37, wall-38 and wall-39 join and taper; clean",
+    "I-10": "the covered dead end of the south way with the pale wall-35 over it (tunnel-end-4); clean",
+    "J-9": "the Beaucedine road is open with both sides; the entrance to Dynamis - Xarcabard at (1322, 1178) has no name, raised",
+    "K-9": "the road fades past z340 and the arrow leads on from its end; the floor's edge strays from the wall line near (1351, 1175), raised",
+    "J-10": "the pale far cliffs wall-35 and wall-36; clean",
+    "K-10": "the pale east end of wall-36; clean",
+    "F-10": "the pale west end of wall-40; clean",
+    "G-10": "the southern loop is open all round, its south way goes on covered; the pale wall-40 and wall-41 stay clear of it; clean",
+    "G-11": "the covered dead end at (847, 1363); clean"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "Both rings of ticket-2026-12-31 are pale in the finished map, in their old shape and place, and the walls, ways, pits and far cliffs hold up as in the last run. One name is missing: the entrance to Dynamis - Xarcabard on the Beaucedine road, which the rule N-02 of 2026-12-30 asks for. One blemish for compose: past the Beaucedine exit the floor's edge does not follow the wall line."
   }
  ],
  "findings": [
@@ -911,6 +967,66 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-54 runs along the drop from wall-48 to wall-tbc40b and ends on both, and the drop is gone from the list. It is no duplicate of F010: that one asked for the crevasses to be filled as pits, this one for a line at a cliff between two of them, and both are done"
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "role": "decorator",
+   "cell": "J-9/d3",
+   "box": [
+    1296,
+    1128,
+    1518,
+    1192
+   ],
+   "ids": [
+    "marker.hand.dynamis_hieroglyphics.7"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The entrance to Dynamis - Xarcabard has no name",
+   "text": "The brief's table of exits has Dynamis - Xarcabard (135) at (1322, 1178), and the zone's markers have dynamis_hieroglyphics at the same spot, on the floor of the Beaucedine road. The map shows nothing of it, and labels.json has no entry. N-02 (2026-12-30) gives a teleport to another zone that zone's name beside it, small and pale, and names the brief's table of exits for the places. Right: one label \"Dynamis - Xarcabard\", type door, without an exit arrow. labelspot finds room for it on one line on the paper north of the road, about x 1296 to 1516 and y 1130 to 1158, clear of walls, grid lines and the Beaucedine Glacier label. A short leader with its dot on the road's floor near (1318, 1178), clear of both walls, then crosses only wall-tf57b5. The place is set by hand and not exact; if you take the hieroglyphics for no teleport, say so in your reply and hand the question to the editor.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "role": "compose",
+   "cell": "K-9/a3",
+   "box": [
+    1344,
+    1160,
+    1360,
+    1188
+   ],
+   "ids": [
+    "floor-12"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The floor's edge strays from the wall line past the Beaucedine exit",
+   "text": "Past z340 the edge of floor-12 keeps its straight corners while the wall lines on both sides are shifted and rounded. On the south side a strip of bare paper up to about 3 px wide shows between the wall and the floor, from (1348, 1175) to (1354, 1185); on the north side a corner of the floor shows outside the wall, at (1346, 1162) to (1350, 1166), and a smaller one at (1357, 1168). F-01 and W-01 want the floor's edge exactly along the wall line, with no straight shape beside an uneven line. Right: floor-12 follows the two drawn sides, as floor-1 does west of x 1344.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
