@@ -106,6 +106,44 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6b0229756408713814f1b70cee8e1c38d386020f",
+    "drawing.svg": "c40491f9b82e26a72d8973e3cdbbb2d8f179d695",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6b0229756408713814f1b70cee8e1c38d386020f",
+    "drawing.svg": "c40491f9b82e26a72d8973e3cdbbb2d8f179d695",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -165,13 +203,13 @@
   },
   {
    "id": "ways-cut-to-composed-walls",
-   "text": "ways-west and ways-east run up to the edge of the wall lines as compose draws them, which differs a little from drawing.svg. So decor-check says the fill lies on walls; on the composed map it does not cover them. In this run ways-east changed only at the foot of the Tor, within 5 px of it; ways-west did not change.",
+   "text": "ways-west and ways-east run up to the edge of the wall lines as compose draws them, which differs a little from drawing.svg. So decor-check says the fill lies on walls; on the composed map it does not cover them. In the run of 2026-12-31 ways-west changed only at the two mended spots of the west plain (F005) and along ledge-5 (F006); ways-east did not change.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-29"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -273,14 +311,14 @@
     ]
    },
    "id": "small-faults-outside-tor",
-   "text": "Outside the Tor nothing was changed, as tor-fine-lines asks. Seen there: the edge of gas-12 lies on the wall wall-712 for about 8 px near (1232,1219); and the way near (1420,1195), between wall-518 and the hill south of it, is so narrow that svgq reach calls it closed, though the texture shows open ground.",
+   "text": "Small faults outside the Tor, seen in the run of 2026-12-29 and left as they are: the edge of gas-12 lies on the wall wall-712 for about 8 px near (1232,1219); and the way near (1420,1195), between wall-518 and the hill south of it, is so narrow that svgq reach calls it closed, though the texture shows open ground.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-29"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -292,13 +330,31 @@
     ]
    },
    "id": "tor-457-recut",
-   "text": "floor-457 was cut back for F003. cliff-1 now runs along its new west end and south edge, and cliff-faces fills the ground below it, where the bones lie. Nothing else in decor.svg changed in r1. The cracks named in tor-floors, near floor-407, floor-456 and floor-314, show only in the heights: no line crosses those floors.",
+   "text": "floor-457 was cut back for F003. cliff-1 now runs along its new west end and south edge, and cliff-faces fills the ground below it, where the bones lie. The cracks named in tor-floors, near floor-407, floor-456 and floor-314, show only in the heights: no line crosses those floors.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-29"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-plain-ways-recut",
+   "applies_to": {
+    "box": [
+     744,
+     935,
+     812,
+     981
+    ]
+   },
+   "text": "F005: ways-west was cut anew at the two mended spots. In F-8 the change runs on east of the finding's box, along wall-t97330.1 to (808,962), and a little along wall-t97330 to (749,978): compose draws the whole of a wall a little differently once one of its points moves, and the dark ground has to follow.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -425,6 +481,42 @@
    "outputs": {
     "decor.svg": "24169c9e9693a6e7e34339eed24a6abcd89c721e",
     "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6b0229756408713814f1b70cee8e1c38d386020f",
+    "drawing.svg": "c40491f9b82e26a72d8973e3cdbbb2d8f179d695",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "decor.svg": "a8b114e44f3375dd0536cc2693d4e1ba319c7490",
+    "labels.json": "b883fb4752f563df3614f45756aceb3f88f2f5de"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6b0229756408713814f1b70cee8e1c38d386020f",
+    "drawing.svg": "c40491f9b82e26a72d8973e3cdbbb2d8f179d695",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "decor.svg": "56bbe16f6d2069324c08e3cb25f8400e9900c8da",
+    "labels.json": "b883fb4752f563df3614f45756aceb3f88f2f5de"
    }
   }
  ]

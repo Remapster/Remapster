@@ -101,6 +101,29 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "ce7f5656c63e531d0e50cb0aae85d65e8e0897bb",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -125,7 +148,6 @@
    "at": "2026-12-29"
   },
   {
-   "id": "tor-shaft",
    "applies_to": {
     "box": [
      1304,
@@ -134,6 +156,7 @@
      1109
     ]
    },
+   "id": "tor-shaft",
    "text": "floor-460 is flat ground at about 11.5 yalm at the bottom of the shaft in the middle of the Tor's top, some 14 yalm under the top. The remark tor-fine-lines names it as floor of this zone. The narrow bottoms of the other cracks stay undrawn. It is a deep place inside the top and not part of it, so it needs its cliff line all round. No way out on foot shows in the data, and it was not tested in the game.",
    "for": [
     "decorator",
@@ -193,14 +216,14 @@
   },
   {
    "id": "maze-changes",
-   "text": "From the last run, unchanged in this one. Changed in the east maze: four bulges of hills were taken back to the hill's foot, as the data has flat ground with only plants there: wall-571 near (1247,1109) and (1252,1212), wall-518 near (1404,1180), wall-568 near (1208,1145). The fifth, wall-515 near (1436,1223), was a rock standing free (F002): the hill now ends at its foot, x 1428 to 1433, the rock is wall-715, and the gap between them is floor, with two plants in it, so ways-east has to run through the gap and round the rock. wall-712 near (1228,1222) now takes in the rock at the north tip of its hill. Floor was taken out inside the rocks wall-570 (1262,976) and wall-524 (1402,1019). Fills that follow the ways, such as the darker colour, have to follow these edges. The west maze is unchanged.",
+   "text": "From an earlier run, unchanged in this one. Changed in the east maze: four bulges of hills were taken back to the hill's foot, as the data has flat ground with only plants there: wall-571 near (1247,1109) and (1252,1212), wall-518 near (1404,1180), wall-568 near (1208,1145). The fifth, wall-515 near (1436,1223), was a rock standing free (F002): the hill now ends at its foot, x 1428 to 1433, the rock is wall-715, and the gap between them is floor, with two plants in it, so ways-east has to run through the gap and round the rock. wall-712 near (1228,1222) now takes in the rock at the north tip of its hill. Floor was taken out inside the rocks wall-570 (1262,976) and wall-524 (1402,1019). Fills that follow the ways, such as the darker colour, have to follow these edges. In the west maze two spots changed, see west-plain-mended.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-29"
+   "at": "2026-12-31"
   },
   {
    "id": "listed-places",
@@ -234,13 +257,13 @@
     ]
    },
    "id": "narrow-ways",
-   "text": "svgq reach says that the lines close a narrow way of 4 to 5 px here. The spot it names moves from round to round: (1360,1202), (1420,1196), now (1419,1193). The lines at these spots were not changed. The way is open in the floor at each.",
+   "text": "svgq reach says that the lines close a narrow way of 4 to 5 px here. The spot it names moves from round to round: (1360,1202), (1420,1196), (1419,1193), now (1360,1202) again. The lines at these spots were not changed. The way is open in the floor at each.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-29"
+   "at": "2026-12-31"
   },
   {
    "id": "closed-exits",
@@ -291,6 +314,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "west-plain-mended",
+   "text": "F004, first spot. wall-682 is now a small closed rock of its own, (637,1022)-(641,1030), with no floor inside. The plain's edge, wall-t43ee9.1, runs on in one line by (632,1025) to (633,1030) and meets wall-t43ee9.2 there. The gap between rock and edge is floor, about 5 px from line to line. For the decorator: ways-west has to fill that gap, go all round the rock and reach the edge; the inside of the rock stays pale (F005).",
+   "applies_to": {
+    "box": [
+     630,
+     1016,
+     644,
+     1034
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-plain-mended-hill",
+   "text": "F004, second spot. The two stubs are gone. The hill wall-627 meets the plain's edge in one point on each side: wall-t97330.1 in (767,969), by (767,966), and wall-t97330 in (757,973), by (758,970). The hill is open to the rock in the south on purpose: no floor lies there. For the decorator: ways-west has to reach these new lines on both sides of the hill (F005).",
+   "applies_to": {
+    "box": [
+     752,
+     938,
+     776,
+     976
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -403,6 +464,38 @@
    },
    "outputs": {
     "drawing.svg": "2e1cfef573476917986803460e86470c6ad00114"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "ce7f5656c63e531d0e50cb0aae85d65e8e0897bb",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "drawing.svg": "b35a3334c280cefa8b28a403628ab61bdfa0d64a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "ce7f5656c63e531d0e50cb0aae85d65e8e0897bb",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "drawing.svg": "c40491f9b82e26a72d8973e3cdbbb2d8f179d695"
    }
   }
  ]
