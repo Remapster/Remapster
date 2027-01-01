@@ -17,7 +17,110 @@
     "date": "2026-12-31",
     "orphans": []
   },
-  "generated": [],
+  "generated": [
+    {
+      "anchor": {
+        "map": [
+          336.5,
+          265.5
+        ]
+      },
+      "id": "agent:relief.parradamo-tor",
+      "label": {
+        "align": "left",
+        "offset": [
+          58,
+          -38.25
+        ],
+        "text": "Parradamo\nTor",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            14.5,
+            -34
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "type": "relief_name",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "relief.parradamo-tor",
+        "confidence": "medium"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          164,
+          272.5
+        ]
+      },
+      "id": "agent:relief.kabhukkas-claws",
+      "label": {
+        "align": "left",
+        "offset": [
+          -102.25,
+          21.5
+        ],
+        "text": "Kabhukka's\nClaws",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            -21.5,
+            21.5
+          ],
+          [
+            -56.5,
+            21.5
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "type": "relief_name",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "relief.kabhukkas-claws",
+        "confidence": "medium"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          236.18,
+          308.325
+        ]
+      },
+      "id": "teleport.maw_abyssea_left:118",
+      "label": {
+        "align": "center",
+        "offset": [
+          0.25,
+          16
+        ],
+        "text": "Buburimu Peninsula",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 118
+      },
+      "type": "door",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "teleport.maw_abyssea_left:118",
+        "confidence": "medium"
+      }
+    }
+  ],
   "manual": [],
   "overrides": {}
 }
