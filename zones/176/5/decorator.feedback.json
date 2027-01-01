@@ -18,6 +18,14 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "ticket-2026-12-31",
+   "by": "Bev",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "The floor data has deep water (terrain 9) at these places, and the map draws them as plain floor: the west half of the north cavern, H-6 (1082,755), about 880 square yalms; the bend at H-7 (1025,959), about 200; the west half of the south cavern and the whole tunnel to map 176/4, G-10 (910,1254), about 1300. By W-12 of 2026-12-31 (Akaden) the floor data decides, also where the 3D view shows only dark pebbles and the game map plain ground. The older handoffs pools-as-floor and no-water-drawn say the opposite and no longer hold. Maps 176/1 and 176/3 already show the same kind of water as ponds, so the maps of the zone disagree (Z-01). Cartographer: cut the water out of the floor, along the water's edge in walkable.geojson, with the lighter shore line (data-landing) where people wade in and no wall across a way. Decorator: fill it with rm-f-pond. Small puddles under about 50 square yalms may stay floor. The ways through the water have to stay readable as open. Also, H-9 (1031,1135): the red arrow is at full size and its head touches the tunnel's wall; L-06 allows a smaller one. Remy's tester stood in this water in the game on 2026-12-31: it is real and clear, so the pebbles show through it. (The same text stands for the other role; do what is yours, as the decorator.)",
+   "why": "remy's look through all finished maps on 2026-12-31, which Akaden asked for; taken from the map's regeneration ticket. An editor's word counts more."
   }
  ]
 }

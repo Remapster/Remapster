@@ -18,6 +18,14 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "ticket-2026-12-31",
+   "by": "Bev",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "The floor data has deep water (terrain 9) at these places, and the map draws them as plain floor: the big chamber, L-8 (1476,964), and the way to 176/5 south of it at L-8 (1530,1048); the hall at H-11 (987,1399); and the foot of the six drops at F-8 (746,1006), G-8 (874,1006), H-8 (1002,1006), F-9 (747,1168), G-9 (875,1168) and H-9 (1003,1168), about 190 square yalms each. By W-12 of 2026-12-31 (Akaden) the floor data decides, also where the 3D view shows only dark pebbles and the game map plain ground. The older handoffs wet-ground-not-drawn and hall-room say the opposite and no longer hold. Maps 176/1 and 176/3 already show the same kind of water as ponds, so the maps of the zone disagree (Z-01). Cartographer: cut the water out of the floor, along the water's edge in walkable.geojson, with the lighter shore line (data-landing) where people wade in and no wall across a way. Decorator: fill it with rm-f-pond. Small puddles under about 50 square yalms may stay floor. The red arrows at the six drops stay; 176/3 has the same drops with a pond at the foot and the arrow at 0.65 of its size. Remy's tester stood in this water in the game on 2026-12-31: it is real and clear, so the pebbles show through it. (The same text stands for the other role; do what is yours, as the decorator.)",
+   "why": "remy's look through all finished maps on 2026-12-31, which Akaden asked for; taken from the map's regeneration ticket. An editor's word counts more."
   }
  ]
 }

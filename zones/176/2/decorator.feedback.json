@@ -18,6 +18,14 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "ticket-2026-12-31",
+   "by": "Bev",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "The floor data has deep water (terrain 9) at these places, and the map draws them as plain floor: the northern chamber, H-3 (1032,420), about 670 square yalms; and the foot of the three drops at G-5 (878,618), H-8 (1044,1006) and I-11 (1130,1423), about 190 each. By W-12 of 2026-12-31 (Akaden) the floor data decides, also where the 3D view shows only dark pebbles and the game map plain ground. The older handoffs dark-beds-are-floor and water-not-drawn say the opposite and no longer hold. Maps 176/1 and 176/3 already show the same kind of water as ponds, so the maps of the zone disagree (Z-01). Cartographer: cut the water out of the floor, along the water's edge in walkable.geojson, with the lighter shore line (data-landing) where people wade in and no wall across a way. Decorator: fill it with rm-f-pond. Small puddles under about 50 square yalms may stay floor. The red arrows at the drops stay; 176/3 has the same drops with a pond at the foot and the arrow at 0.65 of its size. Remy's tester stood in this water in the game on 2026-12-31: it is real and clear, so the pebbles show through it. (The same text stands for the other role; do what is yours, as the decorator.)",
+   "why": "remy's look through all finished maps on 2026-12-31, which Akaden asked for; taken from the map's regeneration ticket. An editor's word counts more."
   }
  ]
 }
