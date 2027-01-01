@@ -1,10 +1,16 @@
-# Cartographer's report, 66/1 Mamool Ja Training Grounds, r1
+# Cartographer's report, 66/1 Mamool Ja Training Grounds, regeneration ticket, r0
 
-## Round r1
+## This round
+
+- ticket-2026-12-31 and F005, fixed: the seven trunk rings (wall-101 to wall-107) are out and their holes in floor-1 are closed. Nothing else in the drawing changed; the trees are the decorator's and stay.
+- F003, a question, nothing changed: the way to 66/3 (floor-3) has solid sides, the way to 66/4 (floor-4) dashed ones. My last run set both to dashed, and somebody set floor-3 to solid since. I left it, because this run is to take back no change made on master. An editor or the reviewer has to say which look is right for both.
+- Handoff: the entries on the trunks and the passages are brought up to date.
+
+## Last run, round r1
 
 - F002, fixed: the 28 footbridges are drawn as planks on level 1, with the gully's sides under them.
-- F001, fixed: the seven tree trunks have small closed outlines.
-- F003, fixed: the sides of the ways past both passages are dashed.
+- F001, fixed then: the seven tree trunks got small closed outlines. They are out again now (F005).
+- F003, fixed then: the sides of the ways past both passages were dashed. See this round.
 - Some outer wall pieces were joined into longer lines, because compose pulled the gully lines onto wall ends beside the bridges. No wall moved. The joined lines keep one traced id each.
 - The change in the brief was only the handoff of round r0 repeated: nothing to do.
 
@@ -32,3 +38,5 @@
 - Whether the footbridges match those of 66/4 exactly: that drawing is not in this folder.
 - Whether the corner terraces make the arenas too busy beside the game map, which draws only the outer wall.
 - The passages are open here and closed on the game map.
+- Whether the solid sides of the way to 66/3 are meant (F003).
+- How the crowns look without the rings: the preview here has no trees.

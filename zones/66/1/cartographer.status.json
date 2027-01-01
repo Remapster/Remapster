@@ -41,20 +41,38 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "17ecd378812c49668db164fbe39656bdd1117554",
+    "edges.geojson": "f2c8e9e5468cb3d5e1dface93ffa5868f6259e5c",
+    "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+    "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+    "trim.json": "89c64a514f409a443df9743527c5507643639d9b",
+    "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "applies_to": {
+    "box": [
+     712,
+     911,
+     1273,
+     1208
+    ]
+   },
    "id": "corner-hollows",
    "text": "In each of the 14 corners a gully at about 1.6 yalms lies between two ledges: people drop in from the ledge walk at 5 to 6 yalms and drop out to the arena floor at -3. Both lines are real drops.",
-   "applies_to": {
-    "box": [
-     712,
-     911,
-     1273,
-     1208
-    ]
-   },
    "for": [
     "reviewer",
     "decorator"
@@ -64,16 +82,16 @@
    "at": "2026-12-28"
   },
   {
+   "applies_to": {
+    "box": [
+     712,
+     911,
+     1273,
+     1208
+    ]
+   },
    "id": "footbridges",
    "text": "The 28 footbridges are on floor-L1 as laid planks (floor-5 to floor-32). The side towards the arena has a solid edge. The side towards the wall has none: only 2 to 4 px lie between it and the wall, and two lines would run into one. The gully's sides under each bridge are short and faint. The end of the gully behind each bridge is left as plain floor.",
-   "applies_to": {
-    "box": [
-     712,
-     911,
-     1273,
-     1208
-    ]
-   },
    "for": [
     "reviewer",
     "decorator"
@@ -83,8 +101,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "tree-trunks",
-   "text": "The seven closed rings on the arena floors (wall-101 to wall-107) are tree trunks, at 759,1024; 771,961; 902,1091; 1013,1154; 1089,1143; 1223,1018; 1201,1061. They are no holes or pits, and need no fill.",
    "applies_to": {
     "box": [
      750,
@@ -93,17 +109,17 @@
      1160
     ]
    },
+   "id": "tree-trunks",
+   "text": "The seven big tree trunks on the arena floors, at 759,1024; 771,961; 902,1091; 1013,1154; 1089,1143; 1223,1018; 1201,1061, have no outline on purpose (ticket-2026-12-31, F005): the floor runs on under the trees tree-1 to tree-7, which alone show the spots. The trees stay as they are.",
    "for": [
     "reviewer",
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "small-steps-left-out",
-   "text": "Three low humps against the ledges, 6 px deep, have no line of their own: at 797,1008, 973,1180 and 1040,1180. Neither have the rock steps at the backs of the caves at 1190,940, 1242,858 and 1128,998.",
    "applies_to": {
     "box": [
      790,
@@ -112,6 +128,8 @@
      1186
     ]
    },
+   "id": "small-steps-left-out",
+   "text": "Three low humps against the ledges, 6 px deep, have no line of their own: at 797,1008, 973,1180 and 1040,1180. Neither have the rock steps at the backs of the caves at 1190,940, 1242,858 and 1128,998.",
    "for": [
     "reviewer"
    ],
@@ -120,8 +138,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "passages-open",
-   "text": "The game map closes the ways at 928,898 (to 66/3) and 1281,864 (to 66/4). Both are drawn open, with a short dashed way past them, because the brief lists passages there. In 3D each ends at a wooden gate, under rock. The brief lists 66/4 twice (door and stairs), but it is one way.",
    "applies_to": {
     "box": [
      916,
@@ -130,17 +146,17 @@
      900
     ]
    },
+   "id": "passages-open",
+   "text": "The game map closes the ways at 928,898 (to 66/3) and 1281,864 (to 66/4). Both are drawn open, with a short way past them, because the brief lists passages there. The sides of the way to 66/3 are solid (data-covered no, as the drawing placed for this run had it), those of the way to 66/4 dashed; see the question in the answer to F003. In 3D each ends at a wooden gate, under rock. The brief lists 66/4 twice (door and stairs), but it is one way.",
    "for": [
     "reviewer",
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "platform-ramp",
-   "text": "The wooden platform stands 4.7 yalms up and is reached by its ramp from the ledge south-west of it; people walk under it. It is floor-L1, laid planks. The game map does not draw it. The brief's level 2 piece P60 is the same planks and is not drawn again. The two short faint lines across the ramp are the ledge and the edge of a mound below.",
    "applies_to": {
     "box": [
      926,
@@ -149,6 +165,8 @@
      1121
     ]
    },
+   "id": "platform-ramp",
+   "text": "The wooden platform stands 4.7 yalms up and is reached by its ramp from the ledge south-west of it; people walk under it. It is floor-L1, laid planks. The game map does not draw it. The brief's level 2 piece P60 is the same planks and is not drawn again. The two short faint lines across the ramp are the ledge and the edge of a mound below.",
    "for": [
     "reviewer",
     "decorator"
@@ -202,6 +220,22 @@
    },
    "outputs": {
     "drawing.svg": "1dc9918f9fe07f2b8391c718d66048f443eb73d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "17ecd378812c49668db164fbe39656bdd1117554",
+    "edges.geojson": "f2c8e9e5468cb3d5e1dface93ffa5868f6259e5c",
+    "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+    "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+    "trim.json": "89c64a514f409a443df9743527c5507643639d9b",
+    "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+   },
+   "outputs": {
+    "drawing.svg": "2cb78f1d696cdbe1340b516fcf5ab9689dbf9b0a"
    }
   }
  ]

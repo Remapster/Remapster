@@ -1,10 +1,12 @@
-# Decorator report, map 66/1, round r1
+# Decorator report, map 66/1, round r0 (regeneration ticket)
 
-**F004, the big trees: fixed.** Seven conifers (tree-1 to tree-7), one for each big trunk on the arena floors. In 3D all seven are tall trees, the thicker one at 759,1024 too, which the finding does not list. In r0 I had left the trees out because they covered the ledges. Now they are at 90 % of their size, with the crown over the trunk and the foot 14 to 31 px south of it, and they cover no ledge or wall.
+**Nothing changed in the decor or the labels.** The ticket's remark (ticket-2026-12-31, F005) is the cartographer's: the seven trunk rings are out of the drawing and their holes in the floor are closed. I looked at all seven trees in the new preview: no ring or hole shows in any crown. The trees (tree-1 to tree-7) stay as they were, as the remark asks, and cover no ledge or wall.
 
-**Still not drawn:** the water tank in the north-east cave (about 7 px wide, not on the game map), one-way arrows at the 14 corner hollows (too long for them) and stairs (none found). The game map has no names inside its frame, so there are no labels.
+**In the handoff** I replaced my old suggestion to take the rings out, as that is done.
+
+**Still not drawn, as before:** the water tank in the north-east cave (about 7 px wide, not on the game map), one-way arrows at the 14 corner hollows (too long for them) and stairs (none found). The game map has no names inside its frame, so there are no labels.
 
 **Unsure**
 
-- The trunk rings the cartographer drew for F001 show faintly through the crowns. I suggest taking them out; the reviewer decides.
+- The way to 66/3 has solid sides and the way to 66/4 dashed ones, which shows in the preview. That is F003, the cartographer's open question; I changed nothing there.
 - I cannot see 66/9, so the size and placing of the trees there may differ.

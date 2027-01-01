@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,11 +38,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2cb78f1d696cdbe1340b516fcf5ab9689dbf9b0a",
+    "edges.geojson": "f2c8e9e5468cb3d5e1dface93ffa5868f6259e5c",
+    "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+    "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+    "trim.json": "89c64a514f409a443df9743527c5507643639d9b",
+    "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "trees-over-trunks",
    "applies_to": {
     "box": [
      745,
@@ -51,17 +63,16 @@
      1178
     ]
    },
-   "text": "Each of the seven trunks now has a conifer (tree-1 to tree-7). With its foot on the trunk, a tree covers the ledge north of it in most places, so each crown lies over its trunk instead and the foot stands 14 to 31 px south of it. The trunk rings wall-101 to wall-107 show faintly through the crowns. With the trees drawn they are no longer needed: I suggest taking them out and closing the floor under them. That goes against the answer to F001, so the reviewer decides.",
+   "id": "trees-over-trunks",
+   "text": "A conifer (tree-1 to tree-7) stands for each of the seven big trunks. With its foot on the trunk, a tree covers the ledge north of it in most places, so each crown lies over its trunk instead and the foot stands 14 to 31 px south of it. That offset is on purpose. The trunk rings are out of the drawing (ticket-2026-12-31, F005): in the preview of this round all seven crowns are clean and the ground runs on under them. The trees are unchanged.",
    "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-names-no-water",
    "applies_to": {
     "box": [
      700,
@@ -70,6 +81,7 @@
      1215
     ]
    },
+   "id": "no-names-no-water",
    "text": "labels.json is empty on purpose, and the trees are the only decor. The game map draws no water, landmark, building or name here. There is no exit, and the two passages get no label (E-04).",
    "for": [
     "reviewer"
@@ -79,7 +91,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "water-tank-left-out",
    "applies_to": {
     "box": [
      1106,
@@ -88,6 +99,7 @@
      1001
     ]
    },
+   "id": "water-tank-left-out",
    "text": "The water tank in the north-east cave is not drawn. It is about 7 px wide, the game map does not show it, and a bare circle that size would not explain itself (L-03).",
    "for": [
     "reviewer"
@@ -97,7 +109,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-one-way-arrows",
    "applies_to": {
     "box": [
      712,
@@ -106,6 +117,7 @@
      1208
     ]
    },
+   "id": "no-one-way-arrows",
    "text": "No one-way arrows at the drops into and out of the 14 corner hollows. Even the small arrow is 73 px long, and a hollow is about 28 px across: the arrows would cover the arenas. From the arena floor people walk back up to the ledge where the ledge line breaks.",
    "for": [
     "reviewer"
@@ -115,7 +127,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-stairs",
    "applies_to": {
     "box": [
      926,
@@ -124,6 +135,7 @@
      1121
     ]
    },
+   "id": "no-stairs",
    "text": "No stairs are drawn. The brief calls the passage at 1280,868 stairs, but there is nearly level ground up to a wooden gate there. The way up to the wooden platform is a plank ramp without treads.",
    "for": [
     "reviewer"
