@@ -71,6 +71,25 @@
     "G-9": "the hall's south-east corner closes cleanly"
    },
    "summary": "The halls, tunnels, doors and ledges stand where the data has them, and nothing closes a way. What the ticket asks is not done yet: both red arrows are still at 0.45 of their size and touch the walls. New: exit z440, where the data says people only arrive, is drawn as a way out."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2027-01-01T04:02Z",
+   "reviewed": {
+    "decor.svg": "fd2080f8049dc7970e24dbdfdda38571c55261bf",
+    "drawing.svg": "63f82f390fe94da112685b97e4d0b872f53d57b2",
+    "labels.json": "0de3ca0be47aeba1eb044f36a25c3c0dd21c9547",
+    "map.svg": "78cece1756bb30ba8890b9c9dcc31d1e1ebc19f3"
+   },
+   "coverage": {
+    "I-6": "unchanged: hall wall and pond edge are clean",
+    "J-6": "unchanged: the east side of the hall and the pond rock are clean",
+    "I-7": "one-way-south is small, straight and in the middle of the tunnel; the ledge still shows on both sides of it",
+    "J-7": "one-way-north stands clear of both walls across ledge-12; one-way-west points into the map in the middle of its tunnel",
+    "K-7": "the brown arrow is gone, the way past z440 fades out as before"
+   },
+   "summary": "The ticket's change is on the map: both red arrows are at size 0.3, cross their ledges and stand clear of the walls. Exit z440 now reads as a way in and only z442 as the way out to Beadeaux. Nothing is open."
   }
  ],
  "findings": [
@@ -336,7 +355,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The heads of both red arrows touch a wall",
@@ -366,6 +385,13 @@
       "one-way-south",
       "one-way-north"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both arrows are at 0.3 (width 33.6) and cross their ledges. Seen at zoom 14, one-way-south has about 1.5 px of floor on each side of its head, one-way-north about 2 px to the east wall. 2 px do not fit in the south tunnel at the smallest size L-06 allows, so this is as good as it gets."
     }
    ]
   },
@@ -385,7 +411,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Exit z440 is drawn as a way out, but people only arrive there",
@@ -409,6 +435,13 @@
       "exit.zone_line:z440",
       "exit.zone_line:z442"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "No brown arrow or name stands at z440; one-way-west at (1330,928) points west into the map and touches no wall. Beadeaux with one brown arrow stands straight below the road of z442. The two exits lie within 160 px, so one name is enough (E-05)."
     }
    ]
   }
