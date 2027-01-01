@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -78,7 +78,32 @@
    "new_remarks": [
     "decorator:platform-to-gardens"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "0e5b302b923d0e35548815ef36a06723cf158a1d",
+      "drawing.svg": "d1c9363d1a8fcfbd85c6e40fbd6985b165c4719c",
+      "labels.json": "fb3cc49c408423e7b11ea32ad46d3295392c121f",
+      "map.svg": "e6faa9375a0639d64250f5bc283bbc2eaec4dc00"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-6/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The four gate arms end square, not tapered"
+      }
+     ],
+     "remarks": {
+      "decorator:platform-to-gardens": "3f8207183137"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -87,7 +112,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:platform-to-gardens"
+    ],
+    "remarks": {
+     "decorator:platform-to-gardens": "3f8207183137"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "128006f8e585444b4e736176c1ad8b817a3afc8f",
+      "frame.json": "cc20f0f77c5f0b093d4151cccd56fb9da034a34a",
+      "walkable.geojson": "af49f0f71a7845829a77549c63d2a4dda1247eb1"
+     },
+     "cartographer": {
+      "edges.geojson": "1ad95ccfd040c1df9014ecaf1e4fa947cdca2183",
+      "features.geojson": "128006f8e585444b4e736176c1ad8b817a3afc8f",
+      "frame.json": "cc20f0f77c5f0b093d4151cccd56fb9da034a34a",
+      "trim.json": "459860cbd560e3e7e63f6feae15c6e7f1bea6183",
+      "walkable.geojson": "af49f0f71a7845829a77549c63d2a4dda1247eb1"
+     },
+     "decorator": {
+      "decorator.feedback.json": "e4bf9440d0d5a13250ce5463e6b34c1476805d0f",
+      "drawing.svg": "d1c9363d1a8fcfbd85c6e40fbd6985b165c4719c",
+      "edges.geojson": "1ad95ccfd040c1df9014ecaf1e4fa947cdca2183",
+      "features.geojson": "128006f8e585444b4e736176c1ad8b817a3afc8f",
+      "frame.json": "cc20f0f77c5f0b093d4151cccd56fb9da034a34a",
+      "trim.json": "459860cbd560e3e7e63f6feae15c6e7f1bea6183",
+      "walkable.geojson": "af49f0f71a7845829a77549c63d2a4dda1247eb1"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -110,6 +168,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1710; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
