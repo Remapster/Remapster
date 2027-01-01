@@ -1,11 +1,28 @@
-# Report, review r1 of map 237/0
+# Report, review r0 of map 237/0
 
-F001 to F005 are fixed. F006, the hull's cornered curve, is low and waits for compose. No new findings.
+The three remarks of the ticket are drawn. No new findings, and F006 (the hull's cornered curve) is fixed.
 
-Unsure of, for the editors:
+- **deck-step-north, deck-step-south:** wall-23 to wall-26 stand on x 1342 on both sides of the two stairs and join the wall walk's line and the President's Office. The stairs are open between them, as in the heights and on the game map.
+- **cid-dot:** the dot is at (938,1027), clear of every line. The leader runs straight along y 1027, through the lab's door.
 
-- **Lifts without a label.** E-10 asks for "Elevator", but the smallest type is 88 px wide and the free hall about 75 px. I raised no finding.
+## Routes
+
+- Exit to Bastok Markets, entrance hall, main hall (H-8, G-8, F-8): open all the way; the dashed lines read as the storey under the lab.
+- Main hall to the Blacksmiths' Guild, the Cermet Refinery and the Darksteel Forge (F-7, G-7, G-9): each door open.
+- Main hall by the two lifts to the walkways, then to Cid's Lab, the Gunpowder Room and the Craftsmen's Eatery (G-8, G-7, G-9): open, and both doorways of the platform before the lab show.
+- Walkways by the stairs to the deck, the consulates and the Presidential Aide's Office (H-8, I-7, I-9): open.
+- Deck to the President's Office, and by the stairs at J-7 and J-9 to the Cannonries (J-8, K-7, K-9): the step is closed beside the stairs, so only the stairs read as the way up.
+
+## Unsure of, for the editors
+
+- **Green water in the great cannon's channel (H-8, I-8).** It is new on this map and follows W-12, as the floor data has deep water there. The game map shows none, and the 3D view shows bare paving, which by W-12 proves nothing. The cartographer asks the same in handoff channel-water. If it is dry in the game, it is a pit.
+- **Lifts without a label.** E-10 asks for "Elevator", but by the decorator's measure the word does not fit in the hall. I raised no finding.
 - **Exit arrow.** The corridor is open at both ends and only the south one has the arrow. The data does not say which end is meant.
-- **Cid's Lab** is named in the hall before the lab, not at the game map's place, as a leader from there would cross the furnace.
 
-Checks: the seven ways reach calls closed by ink are where the wall walks and the ramps end at a gold building, which hides what is in it (R-06). The islands are those handoffs call meant. The doors with no line are under gold or at the lifts; the wall through _6l5 is on the storey below.
+## Checks
+
+- reach: the ways it calls closed by ink are where the wall walks and ramps end at a gold building, which hides what is in it (R-06). The islands are those that handoffs call meant.
+- doors: those without a line are under gold or at the lifts. The line through _6l5 is the dashed wall of the storey below.
+- lint: the loose ends and stubs are the step walls at the stairs, the sides of the President's steps, the banner walls and the corridor's open ends.
+- leaders: the dots lie inside the drawn rooms; the data floor of those rooms is only slivers.
+- decor-check: the cannon and the furnace lie on their own edges, as meant.

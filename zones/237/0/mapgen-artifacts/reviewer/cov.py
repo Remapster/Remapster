@@ -1,4 +1,2 @@
-import json,sys,os
-p='out/review-delta.json'
-d=json.load(open(p)) if os.path.exists(p) else {"format":"remapster-review-delta/1","summary":"in progress","remarks":{},"coverage":{},"new":[],"changes":[]}
-d['coverage'].update(json.load(sys.stdin)); json.dump(d,open(p,'w'),indent=1)
+import json,sys
+p='out/review-delta.json';d=json.load(open(p));d['coverage'].update(json.load(sys.stdin));json.dump(d,open(p,'w'),indent=1)

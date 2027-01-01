@@ -78,6 +78,49 @@
     "L-9": "gun ports and outer wall meet the new edge, leader right"
    },
    "summary": "A clear map, close to the game map, on which every place can be reached and read. All faults for the cartographer and the decorator are put right and nothing new came with it. Only the hull's cornered curve is left, a blemish for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T04:56Z",
+   "reviewed": {
+    "decor.svg": "c545cadc1d6e4a0aca9fe2775f563179cee59a17",
+    "drawing.svg": "e42acd2ee54d4db9d5cb041aede10bdded06e0b1",
+    "labels.json": "44c6217eaa548e717cee707e80ae668d8daa3010",
+    "map.svg": "dbd4104cd6a0b9f57e51fc0ed76fa8ac4e80925a"
+   },
+   "coverage": {
+    "E-7": "Blacksmiths' Guild with its leader, wall walk over it and hull right",
+    "F-7": "guild's door open, hall's north wall joins the pipe, way into the Cermet Refinery open",
+    "E-8": "ring gallery, wall walk and furnace rings as on the game map, hull reads as a curve",
+    "F-8": "three arches open, furnace core and the name Cid's Lab clear",
+    "G-7": "Cermet Refinery and Gunpowder Room right, both leaders end well inside, door to the walkway open",
+    "H-7": "hull, corridor behind the exit and deck corner join, consulate covers its walls",
+    "G-8": "dot of Cid's Lab now at (938,1027) clear of every line, leader goes in by the door; both platform ways open",
+    "H-8": "cannon's channel is now a pond by W-12, blocks and tip on its edge, banner walls and stairs right",
+    "I-7": "two consulates whole, deck walls meet them, leaders end inside",
+    "J-7": "step walls wall-23 and wall-24 stand on both sides of the stairs, which stay open; deck walls right",
+    "I-8": "cannon's tip closes the pond, deck open and plain, steps of the consulates right",
+    "J-8": "President's Office with its steps and side walls, name inside the gold",
+    "K-7": "northern Cannonry covers its bends, deck walls and ramp sides meet it",
+    "L-7": "gun ports and outer wall meet the tower, leader right",
+    "K-8": "President's Office round and whole, deck open round it",
+    "L-8": "wall walk between its two lines, paper beyond",
+    "E-9": "unnamed room under the wall walk as on the game map, hull a smooth curve",
+    "F-9": "door _6l0 open, covered piece of the room dashed, hall's south wall joins the pipe",
+    "G-9": "Darksteel Forge and Craftsmen's Eatery with their leaders, walls join",
+    "H-9": "corridor open at its south end with the exit arrow on paper, deck corner joins",
+    "I-9": "both offices whole; the dot of San d'Oria is off centre so that its leader clears Bastok Markets, well inside the gold",
+    "J-9": "step walls wall-25 and wall-26 stand on both sides of the stairs, which stay open; deck walls right",
+    "K-9": "southern Cannonry covers its bends, walls and ramp sides meet it",
+    "L-9": "gun ports, outer wall and leader right"
+   },
+   "remarks": {
+    "cartographer:deck-step-north": "followed",
+    "cartographer:deck-step-south": "followed",
+    "decorator:cid-dot": "followed"
+   },
+   "summary": "A clear map, close to the game map, on which every place can be reached and read. The three new remarks are drawn: the step of the deck is closed beside both stairs, and the dot of Cid's Lab lies free in the lab. Nothing new is wrong; the hull's curve is smooth now."
   }
  ],
  "findings": [
@@ -365,7 +408,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The hull's round end comes out with corners",
@@ -384,6 +427,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The hull's west end still has the same corners in map.svg, while decor.svg has smooth arcs. It waits for compose."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "In map.svg the hull's round end is now cut into many short pieces and reads as a smooth curve at normal size and at zoom 2."
     }
    ]
   }
