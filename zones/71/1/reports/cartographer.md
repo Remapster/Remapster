@@ -1,16 +1,20 @@
-# The Colosseum, 71/1: cartographer, r1
+# The Colosseum, 71/1: cartographer, r0 of the ticket of 2026-12-31
 
-No remarks this round. Three findings, all fixed.
+## The remark ticket-2026-12-31
+- **The gate _jz4, done.** Its two piers are back, as a small corner on each side on `walls-hidden`, dashed under the gallery. The way through is 14 px wide, y 1017 to 1031; it was 22.
+- **The west gate, done too.** The remark does not name it, but it measures the same (x 934, the same 14 px), and a doorway has its true width. Both gates now look alike.
+- **The stands (F008), not mine.** The sides of the stands are the decorator's lines. The arena's wall is unchanged, and the handoff gives its inner edges: y 948.5 and y 1099.5.
 
-- **F004, the west exit.** The west end of the corridor is open, and 40 px of floor go on past it and fade out. The sides there are dashed, because a double door lies over the way.
-- **F005, the gallery.** The ring round the arena was drawn as the top of a wall. The 3D view shows a paved gallery about 6 yalm up that runs on over both corridors. It is now floor on the upper level, with two unbroken edges, and the corridor sides are dashed under it.
-- **F006, the stands.** The six outlines are left to the decorator. The arena's wall runs on behind them.
+## How the corners are drawn
+Each corner is the end of the dashed corridor side, not a line of its own. Separate short pieces came out of compose thinner and paler, or darker where they overlapped. The last 6 px to the gallery's outer edge have no line; they read as one more gap of the dashes.
+
+Nothing else in the drawing changed. Loose ends, reach, doors and drops: nothing to report, but the four separate places that the handoff calls meant.
 
 ## Left out on purpose
-- The jambs of the two gates, about 1 yalm on each side: they lie under the gallery now and broke up the dashed lines.
 - The four fire stands and the six stands: the decorator draws them.
 
 ## Unsure
-- **The exit in the data.** The data still lists no exit at the west end. The opening follows the game map and F004; F001 asks the editors whether it counts as one.
+- **The corners against 71/2.** I cannot see 71/2 from here, so its wall-19 to wall-34 may be built differently. The reviewer could compare the two.
+- **The sides past the west exit.** The preview draws them solid now; F004 was closed with dashed ones. I left it, as nothing lies over the way in 3D.
 - **The east end** stays closed, as the models have it. The game map leaves it open without a label.
-- **The gallery's lines.** Nobody can reach the gallery, and the style guide draws such parts with lighter lines. They keep their full strength here, because the inner line is also the arena's wall and the game map draws both squares strongly. I could not see 71/2 to compare.
+- **The gallery's lines** keep their full strength, though nobody can reach it: the inner one is also the arena's wall.
