@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "275/3",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -71,6 +71,44 @@
     "G-11": "south passage to 275/0 fades out"
    },
    "summary": "The corridors and round rooms now have the width and shape of the walkable floor, all join, and all five passages are open. The drop in the north-east hall has its red arrow. Only the square ends of two ledges are left, a blemish for compose."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T05:35Z",
+   "reviewed": {
+    "decor.svg": "be2e910440b6f30ee6d4ae8cb604bf1276050074",
+    "drawing.svg": "760eec97d9c5e78eedbaae7000ffc4cefce3b7b8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e218ce69a14bf386869319769781ea0759f069fb"
+   },
+   "coverage": {
+    "I-5": "corridor to the north-east round room is open and its walls join",
+    "J-5": "round room is a full closed octagon, open only to its corridor",
+    "I-6": "ledge-t92829 has its corner at (1118,797) as the remark asks; doorway open, walls join; specks of tone beside the ledge, raised for compose",
+    "G-6": "round room and its three corridors open, all walls join",
+    "H-6": "hall's west doorway open; ledge-t92829 meets the west wall at (1046,797) with no gap",
+    "G-7": "passage to 275/2 open at (860,837) and fades out; corridor bend clean",
+    "H-7": "slanted doorway from the south-west corridor into the low part is open, walls join",
+    "I-7": "ledge-t92829 meets the south wall at (1118,870) with no gap; south doorway and climbing corridor open",
+    "H-8": "round room and its east and south corridors open, walls join",
+    "I-8": "two round rooms; door _7m8 at (1116,1029) has its narrower opening, walls join",
+    "G-8": "no floor here, only the west side of the round room on its edge; clean",
+    "G-9": "corridor bend to the west hall is open and joins",
+    "H-9": "round room with three open corridors, walls join",
+    "E-9": "passage to 275/2 open at (668,1144) and fades; the tone step in the corridor is one shade of a long climb (H-02)",
+    "E-10": "lowest round room, one shade darker, both corridors open, walls join",
+    "F-10": "hall's west doorway and the passage to 275/9 open; both slanted ledges meet the hall walls, the closed terraces are meant",
+    "I-9": "round room with three open corridors, walls join",
+    "H-10": "only the west hall's east wall, closed and clean",
+    "I-10": "corridor to the passage to 275/0 at (1180,1288), open and fading",
+    "G-10": "both ramp ledges now narrow at their free ends (F001); hall doorway to the north and passage to 275/0 open",
+    "G-11": "only the fading end of the passage to 275/0, open and clean"
+   },
+   "remarks": {
+    "cartographer:corner-ledge-on-the-drop": "followed"
+   },
+   "summary": "The ledge round the low corner of the north-east hall now stands on the drop, as the remark asks, and the red arrow still crosses it. All five passages are open, every wall joins and no way is closed. One blemish is left, for compose: small ragged specks of tone beside that ledge."
   }
  ],
  "findings": [
@@ -90,7 +128,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two ramp ledges end cut off square",
@@ -109,6 +147,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Looked at again: both ledges still end at full width and square at (866,1257) and (866,1303), with no taper. Nothing for a role to do, as the lines in drawing.svg are plain."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both ledges now narrow over their last 18 px or so and end at (866,1257) and (866,1303) at half their width, as W-10 has it for a short built wall."
     }
    ]
   },
@@ -310,6 +355,36 @@
    "title": "The drop in the north-east hall has no one-way arrow",
    "text": "The lower corner of the great hall lies about 10 yalms below the rest, and the ledge round it has no red arrow. 275/1 (857, 990) and 275/7 (989, 990) have the same hall with the same drop and an arrow across the ledge. One thing, one drawing (Z-01, E-09). Right: one rm-one-way across ledge-t92829, at its east side (1126, 830), pointing west, from the high floor to the low one. The two side ledges of the west hall (ledge-t6395b, ledge-tbfd51, F-10) are one-way drops as well, like those with arrows in the hall of 275/4; give them small arrows if they fit.",
    "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "I-6/b4",
+   "box": [
+    1117,
+    800,
+    1126,
+    858
+   ],
+   "ids": [
+    "ledge-t92829"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Ragged specks of darker tone beside the ledge",
+   "text": "Just east of ledge-t92829, on the high floor, small ragged patches of a darker tone show at about (1120,815) to (1122,824) and (1120,842) to (1123,855), up to 4 px wide. The floor there is drawn as one plain shape, and neither drawing.svg nor decor.svg has anything at the spot. They lie where the pointed shapes of the bank meet the slope in the height map, so they seem to come from the height tone. Right: the high floor keeps one even tone up to the line (H-02, H-04). The line itself is right and stays. Also in: I-7.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

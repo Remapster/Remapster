@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c3d80fd3ddc456f7b6aa8133a3f5e6a0b38f218c",
+    "edges.geojson": "c1b8da8f653d5900f321bc0a2d490d49edaafda3",
+    "features.geojson": "f7e34e46f61f340c3ccc390d5e67b57d7baae292",
+    "frame.json": "26411bf561e94a5a0110560d73d6bb0e1bc8a377",
+    "trim.json": "0a6ef6e211adb73d3e6054daf650caf781b84902",
+    "walkable.geojson": "010faec6d421e22ce21ee66b1eccf912bfb9ab2c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "width-as-zone",
-   "text": "For F001 the corridors are 18 px (11.5 yalm) wide and the chambers full octagons 54 px across, on the edge of the walkable floor, as on the other maps of the zone. This replaces the note walls-inside-slab. Traced lines about 3 to 5 px inside are the visible wall faces and have no line on purpose.",
    "applies_to": {
     "box": [
      687,
@@ -50,6 +66,8 @@
      1175
     ]
    },
+   "id": "width-as-zone",
+   "text": "For F001 the corridors are 18 px (11.5 yalm) wide and the chambers full octagons 54 px across, on the edge of the walkable floor, as on the other maps of the zone. This replaces the note walls-inside-slab. Traced lines about 3 to 5 px inside are the visible wall faces and have no line on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -59,8 +77,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "two-doors-narrow",
-   "text": "The way narrows to 12 px only at the two doors, _pmc to 275/13 and _pmb to 275/14. The archways without a door, at chambers and halls, are drawn as wide as the corridor.",
    "applies_to": {
     "box": [
      914,
@@ -69,6 +85,8 @@
      930
     ]
    },
+   "id": "two-doors-narrow",
+   "text": "The way narrows to 12 px only at the two doors, _pmc to 275/13 and _pmb to 275/14. The archways without a door, at chambers and halls, are drawn as wide as the corridor.",
    "for": [
     "decorator",
     "reviewer"
@@ -78,8 +96,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "middle-hall-waist",
-   "text": "The narrower middle of the middle hall has diagonal walls, as in 3D and on the game map. The steps and small triangles in the texture map there are floor behind the wall and ornament.",
    "applies_to": {
     "box": [
      1068,
@@ -88,6 +104,8 @@
      1106
     ]
    },
+   "id": "middle-hall-waist",
+   "text": "The narrower middle of the middle hall has diagonal walls, as in 3D and on the game map. The steps and small triangles in the texture map there are floor behind the wall and ornament.",
    "for": [
     "decorator",
     "reviewer"
@@ -97,8 +115,63 @@
    "at": "2026-12-28"
   },
   {
+   "applies_to": {
+    "box": [
+     585,
+     1001,
+     1199,
+     1103
+    ]
+   },
    "id": "hall-ornament-drops",
-   "text": "The drops without a line that svgq finish lists are sloping wall feet and small posts of about 2.5 yalm in the two halls. Left out on purpose.",
+   "text": "The drops without a line that svgq finish lists are small posts of up to about 4 yalm in the two halls, and the ornament at the tips of the piers. Left out on purpose.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     914,
+     895,
+     934,
+     936
+    ]
+   },
+   "id": "passage-13-open",
+   "text": "The north side of this chamber is open to map 275/13. The game map draws it closed; the data and the 3D view show the way going on north.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     687,
+     916,
+     1463,
+     1175
+    ]
+   },
+   "id": "slopes-no-stairs",
+   "text": "The corridors that change height are ramps; I saw no stairs on this map.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-piers",
+   "text": "For wall-blocks-in-halls: the shallow points in the middle of the hall walls, four in the west hall and two in the middle hall (west and east), are solid piers and part of the wall line. The game map does not draw them. The corridor mouths are unchanged.",
    "applies_to": {
     "box": [
      585,
@@ -108,20 +181,21 @@
     ]
    },
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "passage-13-open",
-   "text": "The north side of this chamber is open to map 275/13. The game map draws it closed; the data and the 3D view show the way going on north.",
+   "id": "door-13-short-lines",
+   "text": "For door-without-blots and F002: the short lines beside door _pmc are pieces of their own, wall-tbcfc7.1 and wall-t458d2.1. Joined to the chamber walls, compose slants the sides of the way beyond from the door's 12 px out to 18 px; apart, the sides run straight. svgq lint calls them stubs; they are meant.",
    "applies_to": {
     "box": [
-     914,
-     895,
-     934,
+     908,
+     890,
+     940,
      936
     ]
    },
@@ -131,25 +205,7 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "slopes-no-stairs",
-   "text": "The corridors that change height are ramps; I saw no stairs on this map.",
-   "applies_to": {
-    "box": [
-     687,
-     916,
-     1463,
-     1175
-    ]
-   },
-   "for": [
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -181,6 +237,22 @@
    },
    "outputs": {
     "drawing.svg": "c29cb5b0ca47352e97f36086643004cfaa4ad6ad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c3d80fd3ddc456f7b6aa8133a3f5e6a0b38f218c",
+    "edges.geojson": "c1b8da8f653d5900f321bc0a2d490d49edaafda3",
+    "features.geojson": "f7e34e46f61f340c3ccc390d5e67b57d7baae292",
+    "frame.json": "26411bf561e94a5a0110560d73d6bb0e1bc8a377",
+    "trim.json": "0a6ef6e211adb73d3e6054daf650caf781b84902",
+    "walkable.geojson": "010faec6d421e22ce21ee66b1eccf912bfb9ab2c"
+   },
+   "outputs": {
+    "drawing.svg": "83d605fc0a71c2b8ff4814966c956bf71014c5c8"
    }
   }
  ]

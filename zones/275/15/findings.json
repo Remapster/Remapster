@@ -64,6 +64,42 @@
     "K-9": "south-east chamber a full octagon, closed south and east, ramp north and corridor west open"
    },
    "summary": "The corridors now have the width of the walkable floor and the eight chambers are full octagons, so F001 is fixed. Every way is open and all walls join. Two blemishes are left: the ink at the door to 275/13 and a tone edge across a flat landing."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T05:35Z",
+   "reviewed": {
+    "decor.svg": "663c36e75fe570cdedd8db20ac485ed2bffcd054",
+    "drawing.svg": "83d605fc0a71c2b8ff4814966c956bf71014c5c8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f23d45127157de1861840b16d0d80c41f73b93b8"
+   },
+   "coverage": {
+    "F-7": "north-west chamber closed on its outer sides, corridor east open, walls join",
+    "G-7": "door _pmc has one short line on each side at y 929, the way beyond is 18 px wide and fades; the corridor and chamber are clean",
+    "F-8": "ring corridor 18 px wide, chamber corners join, way west to the hall open",
+    "G-8": "ring corridor and both chambers open, inner block closed, walls join",
+    "K-7": "door _pmb open, 12 px, way beyond fades; corridor walls join, one even tone over the whole cell",
+    "J-8": "north-west chamber of the east ring whole, corridors east and south open, corner of the way from the middle hall joins",
+    "K-8": "chamber and corridors open, walls join; the tone edge of F003 now lies at the south end of the landing, where the ramp begins",
+    "E-8": "north, west and east piers drawn with tips at (636,1014), (598,1052), (674,1052), on the solid faces of the data; way east open at 18 px",
+    "E-9": "south pier drawn with its tip at (636,1090), floor follows it; hall corners closed",
+    "F-9": "south side of the south-west chamber closed, corridor walls join on both sides",
+    "G-9": "south side of the south-east chamber closed, walls join, way east open",
+    "H-8": "west pier of the long hall drawn with its tip at (1047,1052) on the solid face of the data; corridor mouth at (1033,1011 to 1029) open",
+    "H-9": "south-west corner of the long hall and the corridor corner closed, walls join",
+    "I-8": "east pier drawn with its tip at (1186,1052); slanted waist follows the data; way east open at 18 px",
+    "I-9": "south side of the long hall mirrors the north side, corner and corridor wall join",
+    "J-9": "way from the long hall turns in to the south-west chamber, 18 px wide, walls join",
+    "K-9": "south-east chamber closed outside, corridors north and west open, walls join"
+   },
+   "remarks": {
+    "cartographer:wall-blocks-in-halls": "followed: all six tips stand at the given px, the piers are 32 px wide at the wall and 13 px deep, the floor follows them, and the doorways are 18 px wide as before",
+    "cartographer:door-without-blots": "followed: short lines (915,929) to (918,929) and (933,929) to (930,929), no steps up to y 926, opening 12 px, way beyond 18 px",
+    "cartographer:ticket-2026-12-31": "followed: both points of the ticket are on the finished map"
+   },
+   "summary": "Both halls have their piers on the solid faces of the data, and door _pmc has one short line on each side in place of the blots. All ways and both passages are open and every wall joins. No new findings; F002 and F003 are fixed."
   }
  ],
  "findings": [
@@ -160,7 +196,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The door to 275/13 shows as two blots of ink",
@@ -172,6 +208,28 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The steps up to y 926 are gone. One short line stands on each side, (915, 929) to (918, 929) and (933, 929) to (930, 929), and the way beyond begins at that line, 18 px wide. The opening is 12 px between the line ends, about 9 px clear of ink, the same as at the door to 275/14. The short lines are pieces of their own, as compose otherwise slants the sides of the way beyond. Checked in the preview.",
+     "changed": [
+      "wall-tbcfc7",
+      "wall-tbcfc7.1",
+      "wall-t458d2",
+      "wall-t458d2.1",
+      "floor-2",
+      "floor-5"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 14 one short line stands on each side at y 929 and the steps up to y 926 are gone. About 9 px stay clear of ink, and the way beyond runs straight at 18 px."
     }
    ]
   },
@@ -190,7 +248,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "A tone edge runs slantwise over a flat landing",
@@ -202,6 +260,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The edge now runs from (1428, 965) to about (1440, 963), at the south end of the landing. The floor is -95.0 at y 950, -95.1 at y 958, -94.8 at y 964 and -93.6 at y 970, so the landing has one tone and the change lies where the ramp begins."
     }
    ]
   }
