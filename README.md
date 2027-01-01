@@ -1,10 +1,14 @@
 # Remapster
 
-Remapster shows better maps in Final Fantasy XI: an addon by Akaden, first with hand-drawn maps by Spalose. This repository holds `mapgen`, the tool that draws new maps as SVG from the game's own data, those maps, and the next addon, which shows them.
+Remapster puts better maps into FINAL FANTASY XI. It is an addon for Windower 4 and Ashita v4 with a full map, a minimap and a compass, by Akaden and Spalose, and it is in beta.
+
+**You want to play with it?** Get it from [Remapster/downloads](https://github.com/Remapster/downloads), which also says how to install it. Something does not work, or a map is wrong? [Report it there](https://github.com/Remapster/downloads/issues).
+
+This repository has the source: the addon, the maps, and `mapgen`, the tool that draws them as SVG from the game's own data. Claude does the drawing, by the rules and the feedback of Akaden and Spalose.
 
 | folder | what it is |
 |---|---|
-| [`addons/`](addons/) | [`remapster/`](addons/remapster/README.md) is the next map addon, for Windower 4 and Ashita v4, in development. The first addon is not in this repository, neither its code nor its pictures, the hand-drawn maps among them. What mapgen reads of its data is in `zones/<zone>/first-addon.json`. |
+| [`addons/`](addons/) | [`remapster/`](addons/remapster/README.md) is the addon. The first Remapster, an addon with hand-drawn maps by Spalose, is not in this repository, neither its code nor its pictures. What mapgen reads of its data is in `zones/<zone>/first-addon.json`. |
 | [`assets/`](assets/README.md) | Stencils, the style's data, and example pictures. |
 | [`docs/`](docs/README.md) | Texts: mapgen's spec and installation, the measurements behind the style, the rules for icons and ornaments. |
 | [`tools/`](tools/) | Scripts. [`mapgen/`](tools/mapgen/README.md) makes maps, [`gatherers/`](tools/gatherers/README.md) places markers, [`mapdat/`](tools/mapdat/README.md) puts a PNG into a map file of the game; `style/`, `icons/` and `ornaments/` hold the small ones. |
@@ -13,6 +17,23 @@ Remapster shows better maps in Final Fantasy XI: an addon by Akaden, first with 
 
 At the root are `mg` (mapgen), `mgpy` (Python with its packages) and `xi` (the map viewer), each with a `.cmd` twin for Windows, and `mapgen.settings.json`, mapgen's defaults. Your own values go in `local.settings.json`, which git ignores.
 
+## Get the source
+
+```sh
+git clone --filter=blob:none https://github.com/Remapster/Remapster.git
+```
+
+That downloads about 600 MB and takes 2 GB on the disk. Without `--filter=blob:none` git also gets every old version of every map, 2.7 GB.
+
+**Build and test the addon.** With [Rust](https://rustup.rs) alone, on Linux or Windows, this runs its tests:
+
+```sh
+cd addons/remapster
+cargo test --locked --workspace
+```
+
+What the DLL and the packages for players need is in [the addon's README](addons/remapster/README.md#build-and-install).
+
 ## Where to start
 
 - **Make a map:** [install it with Claude](docs/mapgen/NEW-COMPUTER.md) ([by hand](docs/mapgen/INSTALL.md)), then start Claude Code in the repository and ask for the map: "draw Rabao". It works by [the coordinator skill](.claude/skills/remapster-coordinator/SKILL.md). The commands are in [`tools/mapgen/README.md`](tools/mapgen/README.md).
@@ -20,7 +41,7 @@ At the root are `mg` (mapgen), `mgpy` (Python with its packages) and `xi` (the m
 - **The terms** we use for maps, runs and roles: [the terminology skill](.claude/skills/remapster-terminology/SKILL.md).
 - **Edit the labels of a map by hand:** [`docs/map-editor.md`](docs/map-editor.md). It needs neither the game nor Claude.
 - **Change how maps look:** [`docs/style/README.md`](docs/style/README.md).
-- **Build or change the next addon:** [`addons/remapster/README.md`](addons/remapster/README.md).
+- **Change the addon:** [`addons/remapster/README.md`](addons/remapster/README.md).
 
 ## Licences
 

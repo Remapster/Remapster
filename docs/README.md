@@ -1,8 +1,8 @@
 # Docs
 
-Reference material for Remapster contributors. Nothing here is loaded by the addon.
+Texts for people who work on Remapster. The addon loads nothing from here.
 
-The first addon's pictures (`addons/remapster/img`) and most of its metadata are not in this repository. So `inventory.py`, `scan_art.py`, `make_examples.py` and `tools/style/measure.py`, which read them, run only where somebody has put those folders back, outside git. Wherever these texts name `addons/remapster/img` or `addons/remapster/metadata`, they mean the first addon. The new addon, in `addons/remapster` since 2027-01-01, has neither folder. `inventory.py` also wants the zone files in `addons/remapster/metadata/zones`, where they were until 2027-01-01; they are `zones/<zone>/first-addon.json` now. What the scripts made is here.
+In `icons/`, `ornaments/` and `style/`, a path such as `addons/remapster/img` or `addons/remapster/metadata` means the folder of the first addon, which had the same name. Its pictures and most of its metadata are not in this repository. So `inventory.py`, `scan_art.py`, `make_examples.py` and `tools/style/measure.py`, which read them, run only where somebody has put those folders back, outside git. Wherever these texts name `addons/remapster/img` or `addons/remapster/metadata`, they mean the first addon. The new addon, in `addons/remapster` since 2027-01-01, has neither folder. `inventory.py` also wants the zone files in `addons/remapster/metadata/zones`, where they were until 2027-01-01; they are `zones/<zone>/first-addon.json` now. What the scripts made is here.
 
 | file | what it is for |
 |---|---|

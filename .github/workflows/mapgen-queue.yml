@@ -22,6 +22,7 @@ concurrency:
 
 jobs:
   tickets:
+    if: github.repository == 'Remapster/Remapster'      # a fork has no tickets
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
