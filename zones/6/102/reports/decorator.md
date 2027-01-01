@@ -1,9 +1,10 @@
-# Bearclaw Pinnacle (6/102), decorator, r0
+# Bearclaw Pinnacle (6/102), decorator, r0 of the regeneration ticket
 
-- No feedback and no findings to answer.
-- Decor: none. There is no game map to follow. The texture, the height map and 3D views show no water, no stairs (the tunnel climbs as a smooth slope) and no landmark. Small ice plants along the walls and icicles overhead are left out, as nothing is to be invented round an arena (T-06).
-- Label: "Uleguerand Range" moved up 54 px, because a grid line ran through it (N-05). Its arrow is longer to match.
-- No other names: neither the brief nor the exits name any place on this map. "Ice tunnel", "Ice hall" and "Chasm" are only names of drawing groups.
+- The ticket (F001, the shelf at G-6) is the cartographer's, and is done in `drawing.svg`. I had no findings and no feedback of my own.
+- Looked at the shelf in the preview, over the texture and the height map, and in 3D: it is open to the hall, its rock side is pale, and it is a smooth slope of plain ice. It needs no stairs, landmark, arrow or name.
+- Decor: still none. There is no game map to follow, and the data shows no water, stairs or landmark. The small ice plants and icicles stay out (T-06).
+- Label: "Uleguerand Range" and its arrow are unchanged. The label, leader and decor checks pass.
+- `handoff.json`: both entries kept, and now they cover the shelf too.
 
 Unsure of:
 - Whether people can drop into the chasm. The data has an unseen wall before its edge, so there is no red arrow. Not tried in the game.

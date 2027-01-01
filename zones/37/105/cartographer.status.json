@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "cc8ebcea30c530e1d6f03cdf9e2b918a3b363418",
+    "edges.geojson": "d2b32d629335662c21d9dbbd9f557c0d49f61e40",
+    "features.geojson": "3e2cfcbc92042a071c873af837d0ca87cf4b3673",
+    "frame.json": "7a19e197bf43f6fccd96485d325a01088b15751f",
+    "trim.json": "eb0ed970999addffd4d47624ef1cd8a843d45cc3",
+    "walkable.geojson": "0fd9395c776f0bea7f549429089033e7554e653d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "halls-no-exit",
-   "text": "The map has no exit by foot: people arrive on the east platform and leave from the west one by teleporter. So one closed floor with no opening in the outer wall is right.",
    "applies_to": {
     "box": [
      704,
@@ -33,7 +49,9 @@
      1270
     ]
    },
+   "id": "halls-no-exit",
    "meant": true,
+   "text": "The map has no exit by foot: people arrive on the east platform and leave from the west one by teleporter. So one closed floor with no opening in the outer wall is right.",
    "for": [
     "decorator",
     "reviewer"
@@ -43,8 +61,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "south-panels-west",
-   "text": "The floor south of the two square pillars is cut off on purpose: the pillars (SW and SE) are solid from the outer wall to the rim of the shaft. The panels are sloping feet of the walls. Drawn as floor with full lines, since they are part of the tower people stand in.",
    "applies_to": {
     "box": [
      800,
@@ -53,7 +69,9 @@
      1322
     ]
    },
+   "id": "south-panels-west",
    "meant": true,
+   "text": "The floor south of the two square pillars is cut off on purpose: the pillars (SW and SE) are solid from the outer wall to the rim of the shaft, so nobody walks there. The panels are sloping feet of the walls. Drawn as a part nobody reaches (F-03): plain floor, and its outer wall, wall-105, at half strength. The rim of the shaft, wall-102, keeps its full strength, as it is the edge of the pit too.",
    "for": [
     "decorator",
     "reviewer"
@@ -63,8 +81,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "south-panels-east",
-   "text": "As south-panels-west, in the east tower.",
    "applies_to": {
     "box": [
      1120,
@@ -73,7 +89,9 @@
      1322
     ]
    },
+   "id": "south-panels-east",
    "meant": true,
+   "text": "As south-panels-west, in the east tower: the pale wall is wall-205, the rim wall-202.",
    "for": [
     "decorator",
     "reviewer"
@@ -83,8 +101,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "shaft-pit-west",
-   "text": "The open shaft round the west platform is a pit (W-12): dark, and no walked floor seen at its bottom. The data has a square ground plane at -84 that no picture shows. Not found out: whether people can fall in, and what happens then.",
    "applies_to": {
     "box": [
      768,
@@ -93,6 +109,8 @@
      1324
     ]
    },
+   "id": "shaft-pit-west",
+   "text": "The open shaft round the west platform is a pit (W-12): dark, and no walked floor seen at its bottom. The data has a square ground plane at -84 that no picture shows. Not found out: whether people can fall in, and what happens then.",
    "for": [
     "reviewer",
     "editor"
@@ -102,8 +120,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "shaft-pit-east",
-   "text": "As shaft-pit-west, in the east tower, with the plane at -100.",
    "applies_to": {
     "box": [
      1088,
@@ -112,6 +128,8 @@
      1324
     ]
    },
+   "id": "shaft-pit-east",
+   "text": "As shaft-pit-west, in the east tower, with the plane at -100.",
    "for": [
     "reviewer",
     "editor"
@@ -121,8 +139,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "ramp-between-rails",
-   "text": "The two long lines in each tower are rails. The ramp between them has no surface in the pictures; the data has walked floor there, rising from -80 to -77.6, and on the whole disc. It is a ramp, no stairs. The edge of the lower floor under it (y 1174) is left out: about 1 to 3 yalm below, and a line there would look like a bar across the way.",
    "applies_to": {
     "box": [
      840,
@@ -131,6 +147,8 @@
      1210
     ]
    },
+   "id": "ramp-between-rails",
+   "text": "The two long lines in each tower are rails. The ramp between them has no surface in the pictures; the data has walked floor there, rising from -80 to -77.6, and on the whole disc. It is a ramp, no stairs. The edge of the lower floor under it (y 1174) is left out: about 1 to 3 yalm below, and a line there would look like a bar across the way.",
    "for": [
     "decorator",
     "reviewer"
@@ -140,8 +158,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pylons",
-   "text": "Left out on purpose, as they are scenery: in each tower the three dark pylons round the platform (NW, NE, S) and the beams from the outer wall that hold them. They would help to know the place, as landmarks. The east tower is the same, 320 px east.",
    "applies_to": {
     "box": [
      768,
@@ -150,6 +166,8 @@
      1324
     ]
    },
+   "id": "pylons",
+   "text": "Left out on purpose, as they are scenery: in each tower the three dark pylons round the platform (NW, NE, S) and the beams from the outer wall that hold them. They would help to know the place, as landmarks. The east tower is the same, 320 px east.",
    "for": [
     "decorator"
    ],
@@ -158,8 +176,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "gate-114",
-   "text": "Door _114 fills the gate from the west hall to the west corridor and is shut in the 3D view. Its box is 46 px wide, but it reaches behind the frame: the doorway itself is 24 px, so the opening is 24 px (R-06). Drawn open, as a door that opens (E-01). The matching gate in the east at (1184, 1044) has no door.",
    "applies_to": {
     "box": [
      838,
@@ -168,6 +184,8 @@
      1052
     ]
    },
+   "id": "gate-114",
+   "text": "Door _114 fills the gate from the west hall to the west corridor and is shut in the 3D view. Its box is 46 px wide, but it reaches behind the frame: the doorway itself is 24 px, so the opening is 24 px (R-06). Drawn open, as a door that opens (E-01). The matching gate in the east at (1184, 1044) has no door.",
    "for": [
     "decorator",
     "reviewer",
@@ -178,8 +196,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "door-11u",
-   "text": "Door _11u lies in the middle of the west platform, 1 by 1 yalm and with no height. It is no door in a wall, most likely what sets off the teleporter, so there is no line at it.",
    "applies_to": {
     "box": [
      856,
@@ -188,6 +204,8 @@
      1244
     ]
    },
+   "id": "door-11u",
+   "text": "Door _11u lies in the middle of the west platform, 1 by 1 yalm and with no height. It is no door in a wall, most likely what sets off the teleporter, so there is no line at it.",
    "for": [
     "reviewer"
    ],
@@ -207,8 +225,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "raised-way",
-   "text": "The way between the halls rises from -80 to -74 at the middle gate. Its sides are ledges up to 6 yalm high. They end where the drop falls to about 1 yalm; the ramp in the same hall leads back up, so no red arrow (E-09).",
    "applies_to": {
     "box": [
      892,
@@ -217,6 +233,8 @@
      936
     ]
    },
+   "id": "raised-way",
+   "text": "The way between the halls rises from -80 to -74 at the middle gate. Its sides are ledges up to 6 yalm high. They end where the drop falls to about 1 yalm; the ramp in the same hall leads back up, so no red arrow (E-09).",
    "for": [
     "decorator",
     "reviewer"
@@ -252,6 +270,22 @@
    },
    "outputs": {
     "drawing.svg": "d70b50de5b321f03d9ca73b2b872463614754181"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "cc8ebcea30c530e1d6f03cdf9e2b918a3b363418",
+    "edges.geojson": "d2b32d629335662c21d9dbbd9f557c0d49f61e40",
+    "features.geojson": "3e2cfcbc92042a071c873af837d0ca87cf4b3673",
+    "frame.json": "7a19e197bf43f6fccd96485d325a01088b15751f",
+    "trim.json": "eb0ed970999addffd4d47624ef1cd8a843d45cc3",
+    "walkable.geojson": "0fd9395c776f0bea7f549429089033e7554e653d"
+   },
+   "outputs": {
+    "drawing.svg": "e1f57d8bc68620d254a9cedffb33367603b3f13f"
    }
   }
  ]

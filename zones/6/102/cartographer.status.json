@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "3467d1237326eff9aa1219158e2c89c0e24f2076",
+    "edges.geojson": "20787487d8929cdcb7156bbcfb0ef99d12baa297",
+    "features.geojson": "858248b3ab9a5a57af77475e1895ae3b6c817ef0",
+    "frame.json": "3e727ff63c371f7c2b170fd3e6060d169f43968a",
+    "trim.json": "f9b13f7de8e6a48d36990b339106c3d7892fcf62",
+    "walkable.geojson": "25e114285878376e28eb15ce44a1629fabf274c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "chasm-pit",
-   "text": "The black chasm is drawn as a pit (W-12), not as a hole. stops.geojson has an unseen wall across the hall just before its edge, which stops people coming from the hall, so by the data nobody gets down, although reachable.geojson has part of the bottom as reached. No red arrow belongs here. Not tried in the game. If people can drop in, it becomes a ledge with an arrow or a hole.",
    "applies_to": {
     "box": [
      388,
@@ -33,6 +49,8 @@
      814
     ]
    },
+   "id": "chasm-pit",
+   "text": "The black chasm is drawn as a pit (W-12), not as a hole. stops.geojson has an unseen wall across the hall just before its edge, which stops people coming from the hall, so by the data nobody gets down, although reachable.geojson has part of the bottom as reached. No red arrow belongs here. Not tried in the game. If people can drop in, it becomes a ledge with an arrow or a hole.",
    "for": [
     "decorator",
     "reviewer",
@@ -43,8 +61,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "unseen-wall-hall",
-   "text": "The unseen wall runs from 803,837 to 882,771, some 3 yalms before the edge of the chasm. It has no line of its own: the ice runs on without a mark, and the line of the pit just behind it already closes the way. So the strip along the edge and the north corner of the hall (845,714 to 909,767) are drawn as floor, though people are probably stopped before them.",
    "applies_to": {
     "box": [
      800,
@@ -53,6 +69,8 @@
      840
     ]
    },
+   "id": "unseen-wall-hall",
+   "text": "The unseen wall runs from 803,837 to 882,771, some 3 yalms before the edge of the chasm. It has no line of its own: the ice runs on without a mark, and the line of the pit just behind it already closes the way. So the strip along the edge and the north corner of the hall (845,714 to 909,767) are drawn as floor, though people are probably stopped before them. The same goes for the shelf that leads on from that corner, see hall-shelf-unreached.",
    "for": [
     "decorator",
     "reviewer",
@@ -63,8 +81,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "chasm-shelves-left-out",
-   "text": "The pale ice shelves north and south of the chasm are steep, and nobody gets onto them. They are left as bare land with no outline of their own; the pit's line is their edge.",
    "applies_to": {
     "box": [
      640,
@@ -73,6 +89,8 @@
      824
     ]
    },
+   "id": "chasm-shelves-left-out",
+   "text": "The pale ice north of the chasm west of about 776,671, the bank above y 672, and the ice south of the chasm are steep, and nobody gets onto them. They are left as bare land with no outline of their own; the pit's line is their edge. The narrow shelf from the hall to 776,674 is not meant: it is drawn as floor, see hall-shelf-unreached.",
    "for": [
     "decorator",
     "reviewer"
@@ -82,8 +100,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "tunnel-past-exit",
-   "text": "The map ends at the zone line z062, which leads north. People arrive south of it, at 1449,1230. Only a short way past it is drawn, on context. The tunnel's model goes on to 1656,1000, and that part is left out on purpose. floor-2 is this way on.",
    "applies_to": {
     "box": [
      1400,
@@ -92,6 +108,8 @@
      1194
     ]
    },
+   "id": "tunnel-past-exit",
+   "text": "The map ends at the zone line z062, which leads north. People arrive south of it, at 1449,1230. Only a short way past it is drawn, on context. The tunnel's model goes on to 1656,1000, and that part is left out on purpose. floor-2 is this way on.",
    "for": [
     "decorator",
     "reviewer"
@@ -101,8 +119,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "bend-shelves",
-   "text": "The low rock shelves in the bends have no line: they slope down at their ends and people can walk onto them, or they are only about 1 yalm high along the foot of the wall. The higher rock tops behind the traced lines are left outside the walls.",
    "applies_to": {
     "box": [
      984,
@@ -111,6 +127,28 @@
      1466
     ]
    },
+   "id": "bend-shelves",
+   "text": "The low rock shelves in the bends have no line: they slope down at their ends and people can walk onto them, or they are only about 1 yalm high along the foot of the wall. The higher rock tops behind the traced lines are left outside the walls.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-shelf-unreached",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     763,
+     672,
+     846,
+     747
+    ]
+   },
+   "text": "The ice of the hall goes on here as a narrow shelf north of the pit. It is drawn as floor that nobody is known to reach (F-03), open to the hall, because the height map has no face between them. Only its rock side, wall-4, is pale. Its other side is the line of the pit, wall-3, which stays at full strength: a pit needs one closed line, and the same line is the edge of the hall. No arrow or name belongs here.",
    "for": [
     "decorator",
     "reviewer"
@@ -134,6 +172,22 @@
    },
    "outputs": {
     "drawing.svg": "b6d0d140a91d66478e0e41f8eb5d59b71861f6bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "3467d1237326eff9aa1219158e2c89c0e24f2076",
+    "edges.geojson": "20787487d8929cdcb7156bbcfb0ef99d12baa297",
+    "features.geojson": "858248b3ab9a5a57af77475e1895ae3b6c817ef0",
+    "frame.json": "3e727ff63c371f7c2b170fd3e6060d169f43968a",
+    "trim.json": "f9b13f7de8e6a48d36990b339106c3d7892fcf62",
+    "walkable.geojson": "25e114285878376e28eb15ce44a1629fabf274c0"
+   },
+   "outputs": {
+    "drawing.svg": "df39adce2e6f6e1743d42f9be25b8dba3b5da1f8"
    }
   }
  ]

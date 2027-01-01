@@ -237,6 +237,130 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1786",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "17920a09607c89e51200d79021be421085f862df",
+      "drawing.svg": "6112ec85fa2247289f5651cd3fc7e2c1b8d9a04b",
+      "labels.json": "8dae1302dfb2747ccfd82773df95e36219ebcb3c",
+      "map.svg": "42971d6744db87b0548858a909e59282530e95ad"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F012",
+       "role": "decorator",
+       "cell": "J-9/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The entrance to Dynamis - Xarcabard has no name"
+      },
+      {
+       "id": "F013",
+       "role": "compose",
+       "cell": "K-9/a3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The floor's edge strays from the wall line past the Beaucedine exit"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "85974a9ce382",
+      "decorator:outpost-name": "c06083adc790"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "17920a09607c89e51200d79021be421085f862df",
+      "drawing.svg": "6112ec85fa2247289f5651cd3fc7e2c1b8d9a04b",
+      "labels.json": "15b5054febd73c6b3c779224c670f76813e71014",
+      "map.svg": "2e9854882621af1db9866abc6e37fd05734588e6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F013",
+       "role": "compose",
+       "cell": "K-9/a3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The floor's edge strays from the wall line past the Beaucedine exit"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "85974a9ce382",
+      "decorator:outpost-name": "c06083adc790"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:outpost-name"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "85974a9ce382",
+     "decorator:outpost-name": "c06083adc790"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+      "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+      "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "6fa65c0829f881b97143929639f3b6de6518e42f",
+      "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+      "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+      "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+      "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+      "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+     },
+     "decorator": {
+      "decorator.feedback.json": "560405b21849aee5350278bbc46ff41f22ad3a04",
+      "drawing.svg": "6112ec85fa2247289f5651cd3fc7e2c1b8d9a04b",
+      "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+      "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+      "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+      "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+      "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -279,6 +403,26 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 3 completed: r2: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #1786; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "270/2",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -33,7 +33,113 @@
     "H-10": "only the lower edge of the tunnel to the warp chamber: whole"
    },
    "summary": "The cave is drawn true to its measured rock edge, and every tunnel and hall of the game map is there. All ways are open, the walls join, and nothing is on it that the game map or the data lacks. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:14Z",
+   "reviewed": {
+    "decor.svg": "0f04f5e6a811b13831bfdc8e5a909c1c305c1324",
+    "drawing.svg": "560741355667934d8fc27cb80b3de9593ff488bb",
+    "labels.json": "04ca8b69e50b1802ce8bde677cb223f44c68b3b6",
+    "map.svg": "6bcdb6904512d3baa5b0cf6b7bc9ed2a509eaa85"
+   },
+   "coverage": {
+    "H-6": "north chamber and its tunnel closed and on the rock edge; Ra'Kaznar Inner Court stands beside it in door type, 8 px clear of the wall; whether the name belongs here is in the finding",
+    "H-7": "hall and the way south-east open, walls join",
+    "F-7": "north-west hall closed on its outer side, both ways out open",
+    "G-7": "tunnel from the north hall open to the north-west hall, rock island south of it closed",
+    "F-8": "west tunnel open from end to end, sides even",
+    "G-8": "rock island wall-t1f648 closed, floor open all round; its corner at (852, 998) is a little sharp, as in the data",
+    "I-7": "tunnel south of wall-t6e2e4 open to the east hall, nothing else in the cell",
+    "H-8": "both north-south tunnels open, wall-tf6015 closes its island",
+    "I-8": "junction hall, tunnels to the east hall and south all open, islands closed; no step line needed at the grey rock in the tunnel",
+    "F-9": "south-west hall closed round its south end, as on the game map",
+    "G-9": "south-west hall and its two ways east open; south chamber with the teleport at (922, 1210) has no name, see the finding",
+    "J-8": "east hall and its tunnel south open, outer wall unbroken",
+    "I-9": "south-east hall closed at its south end, open to north and east",
+    "J-9": "bend of the east tunnel open, island wall-t9ed3a closed",
+    "H-9": "hall and the tunnels north, west and to the south chamber open, walls join",
+    "G-10": "south end of the chamber closed, clean",
+    "H-10": "only the tunnel's south wall at the top edge, clean"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The ticket's name, Ra'Kaznar Inner Court, stands beside the north teleport as asked, small, pale and clear of the walls. The cave is drawn true to its rock edge, with every way open. One question for the editors: the data contradicts itself on which way the two teleports work, and by N-02 that decides which of them has a name."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T05:27Z",
+   "reviewed": {
+    "decor.svg": "0f04f5e6a811b13831bfdc8e5a909c1c305c1324",
+    "drawing.svg": "560741355667934d8fc27cb80b3de9593ff488bb",
+    "labels.json": "3e1cdf3b58c50e0c3e9b5d8baa43df12f876cde0",
+    "map.svg": "00746f530aa07d7031319b6cd40c49c13703a825"
+   },
+   "coverage": {
+    "H-6": "north chamber closed all round, its tunnel open to the hall; no name, as teleport-name asks",
+    "G-7": "tunnel from the north hall to the north-west hall open, both walls join",
+    "H-7": "north hall open to the chamber, the west tunnel and the south-east tunnel; walls clean",
+    "F-7": "west side of the north-west hall, one clean wall line, open to G-7 and south to F-8",
+    "F-8": "tunnel south from the north-west hall open all the way, both sides joined",
+    "G-8": "rock island closed with bare paper inside (W-08), open floor all round it; its corner at (852, 998) is in the rock too",
+    "I-7": "tunnel between the north hall and the east hall open, walls join at both cell edges",
+    "H-8": "west tunnel runs south without a break, the junction at the east edge is open to three ways",
+    "I-8": "junction, tunnel to the east hall and both rock blocks clean; the hanging rock at (1163, 1020) has no line, as ceiling-tips says",
+    "F-9": "south-west hall, rounded south end closed, open to the north and east; the question mark is a marker and not drawn",
+    "G-9": "hall and both tunnels east open; the south chamber with the teleport at (922, 1210) is whole, its name stands just below in G-10",
+    "J-8": "east side of the east hall closed, the way south into J-9 open",
+    "I-9": "south-east hall with its rounded end, open north to the junction and east to J-9",
+    "J-9": "tunnel bends from the south-east hall north to the east hall, both walls whole",
+    "H-9": "hall open to the west, north and to the south chamber; walls join",
+    "G-10": "Yorcia Weald in door type just below the chamber, 5 px clear of the wall, between two grid lines, no arrow",
+    "H-10": "only the chamber tunnel's south wall and the end of the name, clear of each other"
+   },
+   "remarks": {
+    "decorator:teleport-name": "followed"
+   },
+   "summary": "Yorcia Weald stands beside the south teleport, small, pale and clear of the walls, and the north chamber has no name, as teleport-name asks. The cave is drawn true to its rock edge, with every way open. No new findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-6/a2",
+   "box": [
+    968,
+    738,
+    1139,
+    794
+   ],
+   "ids": [
+    "door.rakaznar-inner-court"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The data contradicts itself on the direction of the two teleports",
+   "text": "N-02 names a teleport to another zone, but no place of arrival, and takes the places from the brief's table of exits. That table marks the teleport at (989, 764), Ra'Kaznar Inner Court (276), as 'people only arrive here', and the one at (922, 1210) in G-9, Yorcia Weald (263), as 'people only leave here'. The markers in features.geojson seem to say the reverse: zone_to for zone 276 at (989, 764), and zone_from_2 for zone 263, which lies at (721, 1423), outside the cave. Both sources are set by hand, and neither the game map nor the 3D view shows a direction. ticket-2026-12-31 takes the north one as a teleport to Ra'Kaznar Inner Court, and the decorator followed it. An editor has to say which is right. If the markers are right, the map is right as it is and the table needs correcting. If the table is right, N-02 wants the opposite: no name in H-6, and Yorcia Weald in door type beside (922, 1210). Also in: G-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "teleport-name settles it: the table of exits is right. The name in H-6 is gone, and Yorcia Weald stands beside (922, 1210)."
+    }
+   ]
+  }
+ ]
 }

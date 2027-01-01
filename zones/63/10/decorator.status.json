@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "b707dffbf430fdfae2b1f2bd8f8f5a6c04d13633",
+    "drawing.svg": "a9b0c2926505bbf8c79266dc96891a255453392c",
+    "edges.geojson": "a6973c6e717e666dda7d9f2a985125e12ca35970",
+    "features.geojson": "818d2b7fe3268c9b520c1969b8ec237321abe721",
+    "frame.json": "3f090f8d04f2b34d83498a86308dc6969c9627b0",
+    "trim.json": "6cb16ff69923d379d75325fbc68a70ba6ffeb403",
+    "walkable.geojson": "4288120eb0f952e7a8986830ae309778b316813f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lava-ochre",
-   "text": "F001: lava-1 to lava-19 have no thin edge any more. Their fill (rm-f-canopy, as on 63/2) has the outline of wall-1 to wall-19, and lies on the water layer, so that it stays under the wall lines. The rock inside wall-13 has no fill.",
    "applies_to": {
     "box": [
      796,
@@ -52,24 +69,26 @@
      1252
     ]
    },
+   "id": "lava-ochre",
+   "text": "lava-1 to lava-19 have no thin edge (F001). Their fill (rm-f-canopy, as on 63/2) has exactly the outline of wall-1 to wall-19, and lies on the water layer, so that it stays under the wall lines. For ticket-2026-12-31, lava-1 to lava-5 took the new outlines of wall-3, wall-4, wall-8, wall-9 and wall-11. The rock inside wall-13 has no fill.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     796,
+     796,
+     1192,
+     1252
+    ]
+   },
    "id": "lava-not-on-game-map",
    "text": "The game map draws no lava pools. They come from the texture and explain the floor of the hall and the small caves (L-03).",
-   "applies_to": {
-    "box": [
-     796,
-     796,
-     1192,
-     1252
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -78,11 +97,11 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief lists no exit, and passages to map 63/8 get no label (E-04).",
    "applies_to": {
     "sub_area": "cavern"
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief lists no exit, and passages to map 63/8 get no label (E-04).",
    "for": [
     "reviewer"
    ],
@@ -123,6 +142,24 @@
    },
    "outputs": {
     "decor.svg": "b49bfc70b905cd6bfb52820fdd2ce09af6c18ae9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "b707dffbf430fdfae2b1f2bd8f8f5a6c04d13633",
+    "drawing.svg": "a9b0c2926505bbf8c79266dc96891a255453392c",
+    "edges.geojson": "a6973c6e717e666dda7d9f2a985125e12ca35970",
+    "features.geojson": "818d2b7fe3268c9b520c1969b8ec237321abe721",
+    "frame.json": "3f090f8d04f2b34d83498a86308dc6969c9627b0",
+    "trim.json": "6cb16ff69923d379d75325fbc68a70ba6ffeb403",
+    "walkable.geojson": "4288120eb0f952e7a8986830ae309778b316813f"
+   },
+   "outputs": {
+    "decor.svg": "6ec4bec06b0439374bd3e729cdd22267f5d32552",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

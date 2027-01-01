@@ -1,8 +1,14 @@
 # Decorator, Temenos 37/107, r0
 
-There were no remarks and no findings.
+There were no remarks and no findings for the decorator. The run is for a regeneration ticket: the lines of the outer bays nobody reaches are to be paler.
 
-## Drawn
+## This run
+
+- No change to `decor.svg`, `labels.json` or `handoff.json`.
+- The ticket concerns the floorplan, and the cartographer has done it. In the preview the lines of the four outer bays of each chamber are pale; the two northern bays and the outline of each shaft keep full strength.
+- No decor lies on or beside the bays. The checks of decor, labels, leaders and reach are all OK.
+
+## Drawn (kept from the last run)
 
 - The eight round pillars round the middle of the arena, as landmarks: paper inside, 16 px across, placed from the texture map and checked in 3D.
 

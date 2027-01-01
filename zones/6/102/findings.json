@@ -40,6 +40,47 @@
     "L-9": "east side of the way past the exit fits and fades with the other; nothing else here"
    },
    "summary": "The map is clear and complete: one tunnel from the exit to Uleguerand Range round two bends to the ice hall, which ends at the brown pit. Walls, exit, name and arrow fit the data. One blemish: a line at the north corner of the hall cuts off ice that runs on."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:22Z",
+   "reviewed": {
+    "decor.svg": "e786b11d635be621140f269a5f598bb7c7001956",
+    "drawing.svg": "df39adce2e6f6e1743d42f9be25b8dba3b5da1f8",
+    "labels.json": "7ba3c744843328b006baaf81e2fe1c7009b887e7",
+    "map.svg": "7afb3a4a86fe2c51403b583153e11bbdc50b9a0b"
+   },
+   "coverage": {
+    "C-5": "west end of the pit: one closed line, brown right up to it, bare land round it",
+    "D-5": "the pit runs on, both sides closed, fill clean, nothing else here",
+    "E-5": "pit between two closed lines, fill up to them, clean",
+    "F-5": "new shelf drawn as floor, pale wall-4 along the foot of the steep bank, meeting the corner of the pit at 763,676; the drop listed near 684,620 is on the bare bank outside",
+    "E-6": "south edge of the pit, closed, steep bare land below it",
+    "F-6": "shelf floor runs up to the full line of the pit, which meets wall-2 at 803,810; no gap",
+    "G-6": "the upright wall end is gone, the hall runs on open to the shelf; wall-1 ends at 845,727 where pale wall-4 takes over without a gap",
+    "F-7": "west side of the hall, wall-2 meets its neighbours, clean",
+    "G-7": "hall narrows to the tunnel, both sides closed, floor even",
+    "H-7": "east wall follows the rock; the drops listed near 960,816 and 966,858 are on rock tops outside the wall",
+    "G-8": "only the corner of the tunnel wall, the rest is land",
+    "H-8": "tunnel open from north-west to south, both walls joined at every bend",
+    "H-9": "tunnel runs straight on south, walls joined, nothing across it",
+    "K-9": "exit open, floor goes on without a seam and fades with solid sides, arrow starts where the way ends",
+    "L-9": "east side of the way past the exit, solid and fading, clean",
+    "K-10": "tunnel south of the exit, open, west wall joins at its corner",
+    "L-10": "east wall unbroken, clean",
+    "H-10": "tunnel open southward, both walls unbroken",
+    "I-10": "only the inner wall of the bend, joined, land beside it",
+    "H-11": "outer side of the west bend, unbroken; the low shelf there slopes off and needs no line",
+    "I-11": "tunnel turns east, both walls joined, floor even",
+    "J-11": "tunnel runs east between two closed walls; the drop listed near 1288,1458 is on rock outside the south wall",
+    "K-11": "east bend open and closed on its outer side; the low shelf at the foot slopes off, no line needed",
+    "L-11": "outer corner of the bend, walls joined, clean"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The map is clear and complete: one tunnel from the exit to Uleguerand Range round two bends to the ice hall, which ends at the brown pit. The ticket's shelf north of the pit is now drawn as floor nobody reaches, with a pale rock side, and the upright wall end is gone. No finding is left."
   }
  ],
  "findings": [
@@ -59,7 +100,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-1 closes the hall where the ice runs on to the north-west",
@@ -71,6 +112,25 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The upright end of wall-1 is gone; it now ends at 845,727. floor-1 runs on over the shelf without a seam, up to the pit's edge, and nothing crosses its start. wall-4 is new and pale (F-03): from 845,727 along the rock by 825,705 to 808,674, then west along the foot of the steep bank to the pit's corner at 763,676. wall-3 is unchanged and keeps its full strength along the shelf, as a pit needs one closed line. The handoff chasm-shelves-left-out now leaves this piece out, and hall-shelf-unreached explains it.",
+     "changed": [
+      "wall-1",
+      "wall-4",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-1 ends at 845,727 and nothing crosses the start of the shelf. floor-1 runs on over it to the pit's edge, and wall-4 is pale (F-03) along the rock and the steep bank. The height map agrees: from 48.9 yalm at 846,732 a smooth slope down to 46.1 at 790,690, with steep rises only at wall-4. The pit's line, wall-3, rightly stays at full strength, as it also closes the hall (W-12). The floor runs about 13 px past 776,671 to the pit's corner, over the steep end of the shelf; that is small and leaves no gap."
     }
    ]
   }

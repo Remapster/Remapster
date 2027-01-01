@@ -1,6 +1,6 @@
 # Review r0, map 37/107 (Temenos)
 
-The map is clear and true to the data. Two low findings: full-strength lines round the bays nobody can reach, and square open ends of ledges and handrails.
+The map is clear and true to the data. The ticket's change is in it: the four outer bays of each chamber have pale lines, all else keeps its strength (F001 fixed). One low finding stays open, for compose: square open ends of ledges and handrails (F002). Nothing new.
 
 ## Routes
 
@@ -8,10 +8,11 @@ The map is clear and true to the data. Two low findings: full-strength lines rou
 - Arena (H-7) to the west platform (G-10), by G-7, G-8, G-9, G-10: open all the way, the mirror image of the east side.
 - Round the arena, G-6, H-6, I-6, I-7, H-7, G-7: one floor with eight pillars to walk round. The dip in the middle is 0.8 yalm deep and needs no line.
 - Along the outer side of the handrails into the two northern bays of each chamber (F-10, G-10, I-10, J-10): dead ends at the pit, which the picture explains.
-- The four outer bays of each chamber: no way in. The picture does not say why; raised as a low finding.
+- The four outer bays of each chamber (F-10, G-10, F-11, G-11; I-10, J-10, I-11, J-11): no way in, and the pale lines now say so. They no longer read as rooms with a missing door.
 
 ## Checks
 
+- The thin line across each walkway at y 1247 in the cell pictures is the edge of floor-2 and floor-3 in the overlay. The west walkway, cropped without the overlay, has no line there, and the whole map shows none in the east.
 - Doors: the report's "wall through" at _116 is the line of the piers, and the opening between them is free. _11w is a box of 1 yalm with no height in the middle of the platform; no wall stands there.
 - Drops: the only four without a line are the sides of the arena's dip, 0.8 yalm.
 - Unseen walls: all four of stops.geojson run along the four ledges and stop people both ways, so no arrow is needed.

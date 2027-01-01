@@ -58,6 +58,37 @@
     "K-12": "the ring opens west to its arm as it should; its legs meet the walls and shut off two parts of the room (see the new finding)"
    },
    "summary": "The five halls are as before and clean. The rings at the ends of the arms are redrawn as F001 describes: stronger, open to the arm, with three legs. The legs now meet the walls and cut each end room into parts, which is a blemish. Whether the ring matches 35/2 cannot be seen here."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T05:15Z",
+   "reviewed": {
+    "decor.svg": "31d93b3050b1606abdab3d05b3000365b75e33ec",
+    "drawing.svg": "beb1cad7866efdf07b00815dc5a19045491311bf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9e765fadf95424b3b0db0fd2a8101bb32a5c9dd7"
+   },
+   "coverage": {
+    "G-4": "upper half of the arm and of the end room: walls join, the ring's upper leg stops clear of the wall, the room reads as one",
+    "G-5": "ring open to the east, towards its arm, back and lower leg stop clear of the wall; the arm is open into the hall",
+    "H-4": "outer ring, pits and the north ramp as in the data; four-lobed middle as on the game map, clean",
+    "H-5": "south ramp open between the two pits, niches closed, walls join, clean",
+    "L-6": "ring open to the south, towards its arm; the back leg and both side legs stop clear of the wall, the room reads as one",
+    "L-7": "arm open from the end room into the hall, north pit closed round and filled up to its line, clean",
+    "D-7": "outer wall with its three niches closed, north pit whole, the west and east ramps open, middle clean",
+    "D-8": "south pit whole, the arm opens from the hall and runs free into the end room; tips of the ring's side legs clear of the wall",
+    "L-8": "south pit whole, both ramps open, the south side closed with its niche where the game map has a second arm (no floor in the data, F-04)",
+    "D-9": "ring open to the north, towards its arm; the back leg ends 7 px short of the wall line, so the floor runs round behind the ring",
+    "F-12": "outer wall closed but for the arm, both pits whole, north and south ramps open, middle as on the game map",
+    "G-12": "ring open to the west, towards its arm; all three legs stop clear of the wall, the room reads as one",
+    "J-12": "outer wall closed but for the arm, both pits whole, north and south ramps open, middle as on the game map",
+    "K-12": "ring open to the west, towards its arm; all three legs stop clear of the wall, the room reads as one"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "partly: the five rings are stronger, open towards their arm and on three legs, and the legs end 6.7 to 7 px from the wall line. Not confirmed: that they are the drawing of 35/2, and that the legs are settled as on 35/2 and 35/3; neither map is in the sandbox (F001)."
+   },
+   "summary": "Five separate halls, clean as before. The five rings at the ends of the arms are strong, open towards their arm and on three legs that now stop clear of the wall, so each end room reads as one. Whether they match the drawings of 35/2 and 35/3 cannot be seen from this sandbox."
   }
  ],
  "findings": [
@@ -98,6 +129,27 @@
      "by": "reviewer",
      "status": "open",
      "text": "All five rings are now stronger, open to their own arm, with three legs, at the same middles: that part is done. What is left is the match with the drawing of 35/2 (size, line, length of the legs). Neither the decorator nor this review has that drawing in the sandbox, so it needs the zone review or an editor to compare the two."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "The rings were already stronger, open to their arm and on three legs; this round only the legs changed (F002). The drawing of 35/2 is again not in the sandbox, so I have not copied it or compared with it. The measures used here are in the handoff entry arm-rings. To close this, somebody who sees both maps has to compare them, or send me the path of the ring on 35/2 and I take it over.",
+     "changed": [
+      "north-hall.arm-ring",
+      "west-hall.arm-ring",
+      "east-hall.arm-ring",
+      "south-west-hall.arm-ring",
+      "south-east-hall.arm-ring"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked at all five: each is a stronger ring, open towards its arm, on three legs, as the finding describes. What is left is only the match with 35/2 (and 35/3) in size, line and leg length. Neither the decorator nor this review has those maps, so the decorator can do no more here without them: the zone review or an editor has to compare. The measures are in the handoff arm-rings."
     }
    ],
    "role": "decorator",
@@ -140,7 +192,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The legs of the rings look like walls that divide the end rooms",
@@ -152,6 +204,27 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The legs of all five rings are shorter. The back leg ends 10 px from the ring's middle, 7 px from the wall line; the two side legs end 9.4 px from the middle, 6.7 px from the wall line. In the preview compose leaves every gap open, and each end room reads as one with the ring standing in it. The drawings of 35/2 and 35/3 are not in this sandbox, so I could not check that their legs end the same way.",
+     "changed": [
+      "north-hall.arm-ring",
+      "west-hall.arm-ring",
+      "east-hall.arm-ring",
+      "south-west-hall.arm-ring",
+      "south-east-hall.arm-ring"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "On the finished map all three legs of each of the five rings stop clear of the wall: by decor.svg 7 px (back) and 6.7 px (sides) from the wall line, and compose left the gaps open. The floor runs round behind each ring and the room reads as one. Whether 35/2 and 35/3 end their legs the same way is carried in F001."
     }
    ]
   }

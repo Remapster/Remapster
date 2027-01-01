@@ -1,39 +1,22 @@
 import json
-R=["decorator","reviewer"]
-H=[
-("arena",R,"The reached floor: the grass disc (-2 yalms), the stone steps at its east rim and the lower cave (about 0) with its closed chamber. The data has no exit, so the rim has no opening. It is meant that nothing leads out.",[983,890,1613,1182],True),
-("gap",R+["editor"],"The black gap round the disc is a pit (W-12, data-pit): the bottom is a black plane at -32 yalms, and the 3D view from the rim shows black. No unseen wall is recorded along the rim, and nobody has tried it in the game. The closed shapes in it are free rock pillars, bare paper inside (F-05). The disc meets the south cliff from x 1077 to 1110, so the pit is in two parts.",[877,795,1382,1290],False),
-("west-terrace",R+["editor"],"The west terrace (4 to 14 yalms) is drawn pale as a part nobody reaches (F-03), with its ledges and two side clefts. No way between it and the disc was found. If players do arrive there, its lines should have full strength.",[509,823,963,1206],True),
-("north-cave",R,"The cave high in the north cliff (12 yalms) is pale: nobody was found to reach it. Its mouth is a drop to the gap, and it is closed at y 576 because the terrain ends there with no exit or passage.",[1084,576,1170,828],True),
-("upper-cave",["reviewer","editor","decorator"],"Left out on purpose: the upper cave (P19, floor 16 yalms) lies right over the lower cave, with nearly the same outline, and nobody was found to reach it. Drawn as a bar it would hide the reached cave and dash its walls. This differs from the brief, which asks for a bar on floor-L1.",[1288,979,1501,1091],False),
-("steps",["decorator"],"Stone steps lead from the disc up into the lower cave, climbing east from about -2 to 0 yalms. The floor is left plain there.",[1277,1000,1322,1042],False),
-("outer-rock",R,"No floor is drawn for the bare rock strips in the far west, the small shelves on the cliffs and the cliff tops: steep or unreached rock. The straight stepped outline of the black plane is no wall. The boulder at the terrace's southwest is drawn; the high one northwest of it, wedged in the outer cliffs, is not.",[416,576,672,1472],False)]
-out=[]
-for i,f,t,b,m in H:
-    e={"id":i,"for":f,"text":t,"applies_to":{"box":b}}
-    if m:e["meant"]=True
-    out.append(e)
-json.dump(out,open('out/handoff.json','w'),indent=1)
-open('out/report.md','w').write('''# Monarch Linn (31/101), cartographer, round r0
+ids=["ledge-9","ledge-10","ledge-11","ledge-12"]
+json.dump([{"id":"F001","reply":"fixed","text":"All four drops are there in heightmap.arena and have a pale ledge (data-unreached) ending on wall-10. North cleft: ledge-9 along the west side (11.5 to 8 yalms), from the cleft's north tip to (745,909); ledge-10 at the shelf's end (8 to 4 yalms), by (762,935), (762,912) to (776,912). South cleft: ledge-11 round the grass shelf (8 to 5 yalms), from (780,1102) to (742,1136); ledge-12 at the second rise (5 to 8 yalms), from (749,1156) to (783,1153). The ends are moved by a few px to meet wall-10.","changed":ids}],open('out/replies.json','w'),indent=1)
+h=json.load(open('out/handoff.json'))
+e=[x for x in h if x['id']=='west-terrace'][0]
+a="with its ledges and two side clefts."
+assert a in e['text']
+e['text']=e['text'].replace(a,a+" Each cleft has two ledges across it, at drops of 3 to 4 yalms (ledge-9 to ledge-12); nobody is known to use them, so they need no arrow.")
+json.dump(h,open('out/handoff.json','w'),indent=2)
+r=open('out/report.md').read()
+old="There were no remarks and no findings. The map"
+assert old in r
+r=r.replace(old,"""## This round
+- ticket-2026-12-31 and F001: followed. The height map shows all the named drops as sharp edges, so each has a ledge (W-05), pale like the rest of the terrace (F-03).
+  - North cleft, F-7: ledge-10 at the end of the shelf (8 to 4 yalms). ledge-9 along the higher west side (11.5 to 8 yalms), which only F001 names.
+  - South cleft, F-9: ledge-11 round the grass shelf (8 to 5 yalms), ledge-12 at the second rise along y 1157 (5 to 8 yalms).
+  - Their ends are moved by a few px to meet the cleft walls.
+- Nothing else in the drawing was changed. The list of drops with no line still has 55 entries beside floor in the data; the tallest are at the outer rock and the black plane, and were not looked at again one by one.
 
-There were no remarks and no findings. The map has no game map, so shapes come from the texture and height maps and the 3D views.
-
-## Drawn
-- At full strength: the grass disc, the steps at its east rim, the lower cave with its closed chamber and one rock column.
-- The black gap round the disc as a pit (W-12), with the free rock pillars standing in it as bare paper (F-05).
-- Pale, as parts nobody reaches (F-03): the west terrace with its ledges and two clefts, and the north cave.
-
-## Left out on purpose
-- The upper cave. It lies right over the lower one and would hide it. The brief asks for it as a bar.
-- The outer rock strips in the west, small shelves on the cliffs, the outline of the black plane, and narrow clefts at the foot of the cliffs.
-
-## Moved or simplified
-- Some pillars and cliff feet are shifted by a few px so that lines do not touch. The two small pillars at H-7 share one outline.
-- The lines are drawn anew from the traced ones, with ids of their own, because the pit needs closed outlines.
-- Tone: main floor -2 yalms, highest 28, so that the disc is the plain colour.
-
-## Unsure
-- Whether players ever stand on the west terrace. The data gives no way.
-- Whether something in the game keeps people from falling into the gap.
-- Whether the editors want the upper cave shown.
-''')
+## From the first run
+The map""")
+open('out/report.md','w').write(r)

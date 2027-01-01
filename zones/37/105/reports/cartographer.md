@@ -1,6 +1,13 @@
 # Temenos, map 37/105: cartographer, round r0
 
-First drawing. No feedback, no findings and no game map, so shapes and places come from the texture map, the height map, the floor data and the 3D view.
+Run for the regeneration ticket of 2026-12-31. The drawing is the last run's, with one change.
+
+## Changed in this run
+- ticket-2026-12-31 and F002, done: the floor pieces south of the square pillars are a part nobody reaches (F-03). The wall round each is a piece of its own at half strength, wall-105 in the west tower and wall-205 in the east. The rest of the outer walls, the rims of the shafts and all floors are as they were.
+- The handoffs south-panels-west and south-panels-east say so now.
+
+## Sources
+There is no game map, so shapes and places come from the texture map, the height map, the floor data and the 3D view.
 
 ## Drawn
 - Two halls with four side rooms, the raised way between the halls, the two corridors south and the two towers. The map is even from left to right, so the east half is the mirror of the west half.
@@ -18,7 +25,7 @@ First drawing. No feedback, no findings and no game map, so shapes and places co
 
 ## Unsure
 - Whether people can fall into the shafts. The data has a plane there (-84 west, -100 east) that no picture shows. Drawn as a pit.
-- Whether anybody gets onto the sloping panels round the shafts. North of the pillars they join the corridor; south of them they are cut off. All are drawn as floor, with full lines.
+- Whether anybody gets onto the sloping panels round the shafts. North of the pillars they join the corridor; south of them they are cut off and have pale lines. All are drawn as floor.
 - Door _114: its box is 46 px wide, the doorway 24 px. `svgq doors` calls it narrow for that reason.
 - The two markers set by hand stand on the cut-off floor, not on the platforms.
 

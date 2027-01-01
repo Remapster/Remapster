@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "31/101",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -53,6 +53,57 @@
     "decorator:wood-round-the-arena": "followed"
    },
    "summary": "The arena reads at once: a grass disc in a dark pit with free rock pillars, and steps east into a closed cave. The pale terrace, clefts and north cave are rightly shown as out of reach, and nothing suggests a way out. Only the drops inside the two side clefts of the terrace lack their lines."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:25Z",
+   "reviewed": {
+    "decor.svg": "d50a6942e1345cefb62ec14a22dd8daf32ca2d26",
+    "drawing.svg": "a06f285464f0ea281ef9d06a38ab16fee43dbb15",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8e076c3d0c94aa66bb762c260e4b2109b5b36207"
+   },
+   "coverage": {
+    "F-8": "terrace with its ledges (ledge-1 to ledge-4) where the heights drop, pale, all joined; a step of 1.1 yalms near x 758 is left plain, borderline under W-05",
+    "G-8": "ledge-5 to ledge-7 step down to the pit, pale; the pit's rim is dark and closed",
+    "F-9": "the south cleft has both ledges now: ledge-11 round the shelf, ledge-12 at the second rise, ends on wall-10",
+    "G-9": "west rim of the pit and one free pillar, closed; nothing else here",
+    "F-6": "only the north tip of the cleft, closed, ledge-9 starts there",
+    "F-7": "the north cleft has ledge-9 along the west side and ledge-10 at the shelf's end, both on the height steps and joined to wall-10",
+    "G-7": "northwest rim of the pit with two free rock tops of bare paper; rim closed",
+    "D-8": "west end of the terrace, pale and closed; ledge-8 meets the corner",
+    "E-8": "terrace floor even, ledge-8 at the drop to the lower corner, south edge joined",
+    "D-9": "the boulder wall-11 is a closed pale outline with bare paper; the lower corner's west edge is joined",
+    "E-9": "lower corner below ledge-8, closed at its south end",
+    "D-7": "northwest corner of the terrace, pale wall-10 on the data's edge",
+    "E-7": "north edge of the terrace, closed; the steep face in the brief lies outside it",
+    "H-6": "north rim of the pit by the cave mouth, closed; a rock top of bare paper joins it",
+    "I-6": "the north cave's mouth is a dark line at the drop, its sides pale and joined to the rim",
+    "H-7": "the rim of the disc and two rock tops against the outer cliff, all closed, shared edges drawn once",
+    "I-7": "north rim of the disc and three free pillars, bare paper inside, no gap",
+    "I-4": "only the closing line of the north cave on the cell's south edge, right as no exit lies there (E-01)",
+    "I-5": "the north cave, pale sides on the data's walls, even floor",
+    "J-6": "northeast rim of the pit on the data's wall, closed",
+    "J-7": "the pit with free pillars, bare paper inside; rim and disc edge on the data",
+    "K-7": "east point of the pit, closed; its tip is simplified by a few px, fine",
+    "H-8": "west rim of the disc on the data's wall; grass floor even",
+    "I-8": "middle of the disc, plain floor without patches",
+    "H-9": "southwest rim of the disc and two free pillars, closed; a sunken shelf inside the rim has no ledge (raised)",
+    "I-9": "the disc meets the south cliff with one line (wall-3); the pit's second part starts beside it, joined",
+    "J-8": "steps from the disc into the cave between two closed rims, open at both ends; two free pillars",
+    "K-8": "the lower cave, closed; wall-8 is the rock column standing in it",
+    "J-9": "southeast rim of the disc and a large free pillar, closed",
+    "L-8": "the closed chamber at the end of the cave, full lines, even floor, its entrance open",
+    "M-8": "east end of the chamber, closed, right as no exit lies there (E-01)",
+    "H-10": "south tip of the pit's western part, closed, on the data",
+    "I-10": "the pit's southern tail ends in a point; cut short of the data's narrow strip, which nobody can reach, fine",
+    "J-10": "only the pit's southeast rim and a point of it at the cell's north edge, closed; the rest is bare paper"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The arena reads at once: a grass disc in a dark pit with free rock pillars, and steps east into a closed cave. The two side clefts of the west terrace now have their four ledges, as the ticket asks. One small sunken shelf on the disc's southwest rim still lacks its line."
   }
  ],
  "findings": [
@@ -71,7 +122,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Drops inside the two side clefts of the west terrace have no line",
@@ -79,6 +130,57 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All four drops are there in heightmap.arena and have a pale ledge (data-unreached) ending on wall-10. North cleft: ledge-9 along the west side (11.5 to 8 yalms), from the cleft's north tip to (745,909); ledge-10 at the shelf's end (8 to 4 yalms), by (762,935), (762,912) to (776,912). South cleft: ledge-11 round the grass shelf (8 to 5 yalms), from (780,1102) to (742,1136); ledge-12 at the second rise (5 to 8 yalms), from (749,1156) to (783,1153). The ends are moved by a few px to meet wall-10.",
+     "changed": [
+      "ledge-9",
+      "ledge-10",
+      "ledge-11",
+      "ledge-12"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four ledges are drawn, pale, and end on wall-10. I checked them against a height grid of 4 px: ledge-9 lies on the step from 11.5 to 8.1 yalms, ledge-10 on 8.1 to 4.1, ledge-11 on 8.1 to 4.9 and ledge-12 on 5.2 to about 8."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-9/b2",
+   "box": [
+    1000,
+    1112,
+    1032,
+    1138
+   ],
+   "ids": [
+    "floor-1",
+    "wall-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The sunken shelf on the disc's southwest rim has no ledge",
+   "text": "Inside the drawn rim lies a grass shelf of about 20 by 18 px that looks like part of the flat disc. heightmap.arena has it at -3.6 to -3.8 yalms, with the disc beside it at -1.7 to -2.2, so it lies 1.4 to 1.9 yalms lower. The edge is sharp: on its east side the height changes by 1.4 yalms within 2 px. The texture and the 3D view from (1000,1150) show a bare rock face there. W-05 asks for a line, and the shelf is too wide for the exception for low shelves of up to 10 px. Right would be one ledge at full strength, as this is the reached floor, from wall-1 at about (1001,1115) by (1014,1114), (1026,1115) and (1028,1124) to wall-1 at about (1030,1136), with the floor kept on both sides. It is small and leads nowhere, so nobody goes wrong by it.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",

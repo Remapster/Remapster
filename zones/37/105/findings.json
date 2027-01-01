@@ -39,6 +39,46 @@
     "J-10": "east panel and solid pillar follow the pictures; south panel raised with F-10"
    },
    "summary": "Two mirrored halls with four side rooms, a raised way between them, and two towers with round platforms over a shaft. Walls, gates, ledges and floors agree with the pictures, and a player can find the way from the east platform to the west one. Only blemishes are left: the open ends of eight lines are cut off square, the south panels of the towers have full lines though nobody gets there, and two markers lie on those panels."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:28Z",
+   "reviewed": {
+    "decor.svg": "a475befc17efc032c466b51c7fe6443e377f1cea",
+    "drawing.svg": "e1f57d8bc68620d254a9cedffb33367603b3f13f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d59df01ec5e43b4015386640298a1ad03384d4a4"
+   },
+   "coverage": {
+    "F-6": "north-west side room closed all round, its two gates open, corners joined",
+    "G-6": "north end shut by wall-t29149 at the shut gate, hall walls joined, floor even",
+    "F-7": "west end shut by wall-t966a6, both gates to the side rooms open, the two blocks between them closed with bare paper",
+    "G-7": "the two ledges of the raised way with their shadow on the low side; their open ends at (896, 852) and (896, 916) are still square (F001)",
+    "H-6": "the slanted inner walls of both halls meet the raised way, bare paper between them",
+    "I-6": "north end shut by wall-t15d7a as in the west, walls joined",
+    "H-7": "middle gate open between the two ends of wall-t8b0b1, the four ledges end on the hall walls, shadow on the low side",
+    "I-7": "ledges as in G-7, mirrored; their ends at (1152, 852) and (1152, 916) are still square (F001)",
+    "J-6": "north-east side room closed, gates to the hall and to the south open",
+    "J-7": "east end shut by wall-t44dce, gates to both side rooms open, both blocks closed with bare paper",
+    "G-8": "door _114 open in wall-t50a32; its 24 px are the true doorway, as gate-114 says, so the narrow flag is fine",
+    "H-8": "slanted hall walls closed and joined, bare paper between the halls",
+    "F-8": "south-west side room closed, its gates open, corridor wall meets wall-t50a32",
+    "F-9": "corridor wall goes over into the tower's outer wall, full strength beside the walked side panel, north-west beam over the rim",
+    "G-9": "ramp open between its rails, pit fill up to the rim on both sides; the rails' north ends at (848, 1120) and (880, 1120) are still square (F001)",
+    "I-8": "gate at (1184, 1044) open, 24 px like the western one, walls joined",
+    "J-8": "south-east side room closed, its gates open",
+    "I-9": "as G-9: ramp open between its rails, pit fill up to the rim; the rails' north ends at (1168, 1120) and (1200, 1120) are still square (F001)",
+    "J-9": "corridor wall goes over into the tower's outer wall, full strength beside the walked side panel, north-east beam over the rim",
+    "F-10": "west side panel closed at the pillar in full strength, wall-105 pale from the rim on",
+    "G-10": "south panel: wall-105 at half strength all round and joined to the rim, floor kept, rim wall-102 full; platform, pit and pylons clean; _11u is the teleporter on the platform, no door in a wall",
+    "I-10": "as G-10: wall-205 at half strength all round the south panel and joined to the rim, rim wall-202 full, platform, pit and pylons clean",
+    "J-10": "east side panel closed at the pillar in full strength, the east end of wall-205 pale"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "Two mirrored halls with four side rooms, a raised way between them, and two towers with round platforms over a pit. The south panels of both towers now have pale outer walls, as the ticket asked, and nothing else got worse. Two low findings stay open, for compose (square line ends) and data (two hand-set markers)."
   }
  ],
  "findings": [
@@ -76,6 +116,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked at all eight ends in map.svg: the ledges at (896, 852), (896, 916), (1152, 852), (1152, 916) and the rails at y 1120 still keep their full width to a square end. It is compose's, and nothing was said on it yet."
     }
    ]
   },
@@ -95,7 +142,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "south panels nobody reaches have full lines",
@@ -107,6 +154,26 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The stretch of wall round each south panel is a piece of its own with data-unreached=\"1\": wall-105 in the west tower, wall-205 in the east, on the points you gave. wall-101 and wall-201 keep the rest, now in two strokes each that end on the rim of the shaft. The floor and the rims (wall-102, wall-202) are unchanged. In the preview both panels are pale and the rest has full strength.",
+     "changed": [
+      "wall-101",
+      "wall-105",
+      "wall-201",
+      "wall-205"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-105 and wall-205 are pieces of their own with data-unreached and show at half strength in map.svg, joined to the rim. The floor, the rims wall-102 and wall-202 and the walls of the side panels are as before. reachable.geojson counts the west panel as reached, but in 3D the pillars on both sides of it are solid up to the rim, and the same panel in the east is out of reach there."
     }
    ]
   },
@@ -134,6 +201,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The brief still has teleporter_f at (915, 1278) and map_to_e at (1139, 1273), on the panels nobody reaches. An editor has to settle the two positions; the drawing does not depend on them."
     }
    ]
   }

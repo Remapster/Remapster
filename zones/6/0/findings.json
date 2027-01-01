@@ -44,6 +44,51 @@
     "K-12": "only the fading end of the way; the tunnel's bend beyond is left out, right by E-02"
    },
    "summary": "The map reads well: one tunnel from the exit to Uleguerand Range up to a cave that ends at a crevasse nobody can enter. The walls follow the data, and the exit, its name and the pit are right. Two low findings on small steps in the ground are left."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:14Z",
+   "reviewed": {
+    "decor.svg": "2814ea70329ebf1c1a0ca8227119720cd2d31318",
+    "drawing.svg": "36a565da02ab3f970b3a0b29bce6c3aa20d7103d",
+    "labels.json": "89057915113e9e57e6472508fe87e2d71973a12d",
+    "map.svg": "67bc5db67f0c7bac83b227456101bd9cbb1b88eb"
+   },
+   "coverage": {
+    "D-3": "The north-west corner of the pit's outline, closed; the rest is paper.",
+    "E-3": "The north rim of the crevasse, one unbroken line with the brown fill up to it.",
+    "D-4": "The west end of the pit is closed, no fill outside its line.",
+    "E-4": "The south rim of the crevasse, closed; the land south of it is bare paper.",
+    "F-3": "The pit's north rim turns south-east with the black in the texture; the high shelf at d4 is bare paper on purpose (F-05).",
+    "F-4": "Both rims follow the crevasse; the brief's barrier at (716,464) lies on the south rim line. Shelf at d1 left as paper (F-05).",
+    "G-4": "Pit outline closed down to the cave rim; wall-1 joins it at (934,546). The snow shelf north-east of it is paper on purpose.",
+    "H-4": "ledge-1 now bends north-west with the step and tapers to an open end at (973,553); heights read every 4 px agree (F001).",
+    "G-5": "Pit's south tip and wall-8 join at (892,584); cave floor open to the east, no stray line.",
+    "H-5": "ledge-1 lies on the 1.5 to 2 yalm step; south end open at (975,649). At y 584 it comes within about 5 px of wall-1, where the shelf really is that narrow; the two lines stay apart in the picture.",
+    "G-6": "Only the wall's corner at the top right, joined; the rest is paper.",
+    "H-6": "The way from the cave into the tunnel is open; both walls are unbroken.",
+    "I-6": "East wall along the foot of the rock, as in the height map; no gap.",
+    "H-7": "West wall whole, its pieces join at (1045,866) and (1055,883).",
+    "I-7": "East wall runs round the foot of the high rock at b2 (F-05); the way stays wide.",
+    "H-8": "West wall runs along the foot of the high rock at d1, d2; its pieces join. The ice plants at d2 are rightly left out.",
+    "I-8": "East wall whole; the narrowing at a4 is the real foot of the rock.",
+    "H-9": "West wall follows the foot of the shelf at c2, c3, which is paper on purpose (F-05).",
+    "I-9": "wall-2 meets its neighbours at (1095,1094) and (1131,1130); the way is open.",
+    "H-10": "West wall goes round the foot of the rock at d4, which is paper on purpose (F-05).",
+    "I-10": "East wall whole, tunnel open from top to bottom.",
+    "H-11": "wall-5 joins its neighbours at (1066,1397); the west side of the bend is closed.",
+    "I-11": "New ledge-2 on the shelf's edge, both ends open, clear of wall-3; heights and texture agree (F002). North of it the shelf is under 10 px wide, so no line.",
+    "J-11": "North wall whole up to exit z060, the exit is open and the way past it fades out (E-02).",
+    "I-12": "South wall whole through the bend. The low mound at c1 has a sharp edge of about 1.1 yalms only near x 1172, about 2 yalms long, and slopes on both sides, so no line is asked for.",
+    "J-12": "South wall whole to the exit and fading past it; no line across the way.",
+    "K-11": "The way past the exit has faded out; the arrow starts within its width and points at the name, off every line.",
+    "K-12": "Only the faded end of the way past the exit; the tunnel's further stretch is left out on purpose (E-02)."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The map reads well: one tunnel from the exit to Uleguerand Range up to a cave that ends at a crevasse nobody can enter. Both steps the ticket asks for are drawn where the heights have them, and nothing else is wrong. No finding is left open."
   }
  ],
  "findings": [
@@ -62,7 +107,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The north end of ledge-1 runs up to 18 px east of the real step",
@@ -74,6 +119,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "North of (992,612) ledge-1 now follows the step by (991,584), (984,574) and (975,563) to an open end at (973,553). The heights, read every 4 px, agree with these points. The part south of y 612 is unchanged.",
+     "changed": [
+      "ledge-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 now runs by (991,584), (984,574) and (975,563) to an open end at (973,553). In the height map the step lies there: between x 984 and 988 at y 576, and between x 972 and 976 at y 560. North of y 552 it is a slope."
     }
    ]
   },
@@ -92,7 +154,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The step in front of wall-3 at the bend has no ledge",
@@ -104,6 +166,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "New ledge-2 from (1146,1396) by (1149,1410) to (1165,1427), both ends open. The heights, read every 4 px, agree with these points. wall-3 is unchanged.",
+     "changed": [
+      "ledge-2"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-2 runs from (1146,1396) by (1149,1410) to (1165,1427), both ends open. In the height map the step lies there: between x 1144 and 1148 at y 1400, and between x 1160 and 1164 at y 1424. wall-3 is whole."
     }
    ]
   }

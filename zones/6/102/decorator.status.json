@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "df39adce2e6f6e1743d42f9be25b8dba3b5da1f8",
+    "edges.geojson": "20787487d8929cdcb7156bbcfb0ef99d12baa297",
+    "features.geojson": "858248b3ab9a5a57af77475e1895ae3b6c817ef0",
+    "frame.json": "3e727ff63c371f7c2b170fd3e6060d169f43968a",
+    "trim.json": "f9b13f7de8e6a48d36990b339106c3d7892fcf62",
+    "walkable.geojson": "25e114285878376e28eb15ce44a1629fabf274c0"
+   }
   }
  ],
  "handoff": [
   {
    "id": "decor-empty",
-   "text": "decor.svg is empty on purpose. The map has no game map to follow, and the data shows no water, stairs or building. The only scenery is small ice plants at the foot of the walls and icicles overhead, which T-06 and L-09 speak against drawing.",
    "applies_to": {
     "box": [
      388,
@@ -34,6 +46,7 @@
      1470
     ]
    },
+   "text": "decor.svg is empty on purpose. The map has no game map to follow, and the data shows no water, stairs or building. The only scenery is small ice plants at the foot of the walls and icicles overhead, which T-06 and L-09 speak against drawing. The shelf north of the pit (763,672 to 846,747) has no decor or name either: it is a smooth slope of plain ice.",
    "for": [
     "reviewer"
    ],
@@ -43,15 +56,15 @@
   },
   {
    "id": "chasm-no-arrow",
-   "text": "The edge of the chasm has no red arrow: it is drawn as a pit (E-09), and stops.geojson has an unseen wall just before it. Not tried in the game. If people can drop in, it needs an arrow.",
    "applies_to": {
     "box": [
-     800,
-     712,
+     763,
+     672,
      912,
      840
     ]
    },
+   "text": "The edge of the chasm has no red arrow, neither at the hall nor along the shelf north of it: it is drawn as a pit (E-09), and stops.geojson has an unseen wall just before it. Not tried in the game. If people can drop in, it needs an arrow.",
    "for": [
     "reviewer"
    ],

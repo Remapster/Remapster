@@ -1,22 +1,22 @@
 import json
-h=json.load(open("out/handoff.json"))
-for e in h:
-  if e["id"]=="lava-pools":
-    e["text"]="F001: the 19 lava pools now have closed wall lines, wall-1 to wall-19, and the floor is cut out inside them. Decorator: take out the thin edges of lava-1 to lava-19, keep the ochre fill (rm-f-canopy) and fit it to these lines, as they differ a little from the texture. The rock inside wall-13 stays floor, without fill. The pools have no data-hole or data-pit mark on purpose: that would fill them brown. The five large pools are one shape, turned and moved, and so are the seven in the small caves. The arms of the large ones are drawn a little wider than they are, so that lava shows between the lines. The six small pools at the hall's walls are drawn up to the cave wall; in the data 1 to 3 px of rock lie between. The game map draws no pools."
-json.dump(h,open("out/handoff.json","w"),indent=1)
-json.dump([{"id":"F001","reply":"fixed","text":"All 19 lava pools have a closed wall line (rm-s-wall) and the floor is cut out inside. They have no hole or pit mark, so the ochre can stay. Same pools have the same drawing: one shape for the five large ones, one for the seven in the small caves. I could not see 63/2 and 63/4 from this sandbox, so I followed the finding's description of them. Removing the thin edges and fitting the ochre fill to the new lines is left to the decorator (handoff lava-pools).","changed":["floor-1","wall-t99ff0","wall-t86118","wall-t961bb"]+[f"wall-{i}" for i in range(1,20)]}],open("out/replies.json","w"),indent=1)
-open("out/report.md","w").write("""# Lebros Cavern, 63/10, round r1
+p="out/handoff.json";h=json.load(open(p))
+ids=["wall-3","wall-4","wall-8","wall-9","wall-11"]
+h.insert(0,{"id":"pool-openings","for":["decorator","reviewer"],
+ "applies_to":{"box":[960,974,1138,1088]},
+ "text":"F002, ticket-2026-12-31: the two arms of the five large lava pools (wall-3, wall-4, wall-8, wall-9, wall-11) end earlier, so that the rocks inside open to the hall. The lines are 7 px apart there, at wall-3 from (992,986) to (992,993). The tip of the lower arm also stands back from the neck between the two rocks, now about 5 px wide. Decorator: fit the fills of lava-1 to lava-5 to the new lines; nothing else of the pools changed. Reviewer: one arm ends about 3 px before the lava does in the texture, on purpose, and drops lists that spot on some of the pools."})
+json.dump(h,open(p,"w"),indent=2,ensure_ascii=False)
+json.dump([{"id":"F002","reply":"fixed","text":"Both arms of each large pool end earlier. Their lines are now 7 px apart at the opening (wall-3: (992,986) to (992,993)), the same on all five, as they are still one shape, turned and moved. The neck between the two joined rocks was pinched too, 2 px between the lines; the same arm tip now leaves about 5 px, as in the texture. The holes in floor-1 follow the lines. In the preview the rocks read as open to the hall. The fills of lava-1 to lava-5 are left to the decorator (handoff pool-openings).","changed":ids+["floor-1"]}],open("out/replies.json","w"),indent=2)
+open("out/report.md","w").write("""# Lebros Cavern, 63/10, round r0 of the run for ticket-2026-12-31
 
-- F001, fixed: the 19 lava pools have closed wall lines (`wall-1` to `wall-19`) and the floor is cut out inside them. The ochre fill and the removal of the thin edges are the decorator's.
-- The five large pools are one shape, turned and moved; so are the seven in the small caves. The arms of the large ones are a little wider than in the data, so that lava shows between the lines.
-- The six small pools at the hall's walls are drawn up to the cave wall. Five points were added to the wall lines where they meet; the wall's course is the same.
-- One pool sliver near (974,1141), about 2 px wide, is left out.
-- The rest of the cave is as in r0: one natural floor, six rock masses, and three open passages to map 63/8 that the game map draws closed.
-- Checks: `lint`, `reach` and `doors` are clean. `drops` lists 21 places without a line, none of them at a pool. Most are slopes of about 1 yalm in the south-east ring and the west chamber; the tallest, 3.4 yalm, is a rock at the cave wall near (1199,1170).
+- F002 and ticket-2026-12-31, fixed: the two arms of the five large lava pools (`wall-3`, `wall-4`, `wall-8`, `wall-9`, `wall-11`) end earlier. Their lines are 7 px apart at the opening, where they were 3 to 4 px apart. The five are still exactly one shape, turned and moved, and the holes in `floor-1` have the same points.
+- Beyond the remark: the neck between the two joined rocks was only 2 px wide between the lines, which shut off the inner rock. The tip of the same arm now leaves about 5 px there, as in the texture.
+- Nothing else is changed. The fills of `lava-1` to `lava-5` are the decorator's.
+- Checks: `lint`, `reach` and `doors` are clean. `drops` lists 30 places without a line beside walked floor, the tallest 3.1 yalm. Some are at the large pools: at the ends of the shortened arms, and along their outer edge, which was not changed. The others I did not look at again in this round.
 
 ## Unsure
 
-- Maps 63/2 and 63/4 are not in this sandbox, so the match with them is not checked by eye.
-- Beside the large pools the strip of rock to the cave wall is only 3 to 4 px, so the two lines run close together there.
-- The height tone is at its default; the north and west caves hardly differ in colour from the hall.
+- One arm of each large pool now ends about 3 px before the lava does in the texture. Ending it later would leave a tip that is all ink.
+- The strip of rock between the large pools and the cave wall is only 3 to 5 px wide in places. That is close to the data, but the way round to an opening looks narrow there.
+- The preview was made without the decorator's new fills, so how the lava looks in the shorter arms is not checked.
+- Maps 63/2 and 63/4 are not in this sandbox, so the match with their pools is not checked by eye.
 """)

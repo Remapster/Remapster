@@ -85,6 +85,93 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1760",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "3ebc6e87a3857426ff44aa1e0b8cc727bab02b10",
+      "drawing.svg": "4a52072eb4fd01e4e4cc0986dad502dd53ae3dfc",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "92071e64a3603452781fe7d5d9357a048f3049f5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "E-10",
+       "severity": "low",
+       "category": "design",
+       "title": "Ledge ends at one ramp are drawn two ways"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "E-8",
+       "severity": "low",
+       "category": "design",
+       "title": "Shadow of the balcony is cut off at a straight line"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "495cd61925f1"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "495cd61925f1"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "c6d19367bed9183e23198830171dcf3b9fd99c6a",
+      "frame.json": "df7768641a29d23db50d9790ebd8f943dc387776",
+      "walkable.geojson": "29b073f3e60fb9ce0d66298ebfc517de299c3e92"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "0df6a16dad5a4175c58c42befebdd704137a62ef",
+      "edges.geojson": "af19ca5016d4b6c5536cce08fee156801a9c7996",
+      "features.geojson": "c6d19367bed9183e23198830171dcf3b9fd99c6a",
+      "frame.json": "df7768641a29d23db50d9790ebd8f943dc387776",
+      "trim.json": "c19ad1c0105148ccf97eaff6522c9787f5a7d503",
+      "walkable.geojson": "29b073f3e60fb9ce0d66298ebfc517de299c3e92"
+     },
+     "decorator": {
+      "drawing.svg": "4a52072eb4fd01e4e4cc0986dad502dd53ae3dfc",
+      "edges.geojson": "af19ca5016d4b6c5536cce08fee156801a9c7996",
+      "features.geojson": "c6d19367bed9183e23198830171dcf3b9fd99c6a",
+      "frame.json": "df7768641a29d23db50d9790ebd8f943dc387776",
+      "trim.json": "c19ad1c0105148ccf97eaff6522c9787f5a7d503",
+      "walkable.geojson": "29b073f3e60fb9ce0d66298ebfc517de299c3e92"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -102,6 +189,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #1760; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

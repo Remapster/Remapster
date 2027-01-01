@@ -44,6 +44,51 @@
     "J-11": "south-east bay closed off by the pillars and the pit, its lines at full strength though nobody gets there"
    },
    "summary": "The arena, its two ramps, the doorways, walkways and round platforms are where the data has them, every way is open and the rim is closed, as the map has no exit. Two blemishes are left: the bays nobody can reach have lines as strong as the rest, and the open ends of the ledges and handrails are cut off square."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:25Z",
+   "reviewed": {
+    "decor.svg": "d65f03f7473b5dc57d1ddae4fce32ff4b24c21a7",
+    "drawing.svg": "85a536ba1bf2f01a931fa71c6ac321d426d267cd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e82e6a68defe5074e4c416ab80602ee99dd76779"
+   },
+   "coverage": {
+    "G-5": "North-west corner of the rim: closed, joined corners, clean.",
+    "H-5": "The north wall is one straight line, clean.",
+    "G-6": "West rim and pillar-8: clean; the 0.8 yalm dip beside it needs no line.",
+    "H-6": "pillar-1 and pillar-2 on open floor, paper inside; clean. The edge of the dip (0.8 yalm) has rightly no line.",
+    "I-5": "North-east corner of the rim: closed, mirror of G-5, clean.",
+    "I-6": "East rim and pillar-3: clean.",
+    "F-7": "West corner of the rim joins; ledge-t4da48 meets it, its shadow lies on the lower, northern side.",
+    "G-7": "pillar-7 clean. ledge-t4da48 ends at (882,956) where the drop fades; the end is still square (F002).",
+    "F-8": "South-west corner of the rim: closed, clean.",
+    "G-8": "The ramp between the two ledges is open, the corridor mouth too; ledge-tb89ab still ends square at (840,1004) (F002).",
+    "H-7": "pillar-5 and pillar-6 on open floor; clean.",
+    "H-8": "The south wall wall-tb89ab joins both sides; bare paper behind it is right, no floor there.",
+    "I-7": "pillar-4 clean; ledge-1 still ends square at (1166,956) (F002).",
+    "I-8": "The ramp is open from the arena to the corridor; ledge-2 meets the wall, and its free end at (1208,1004) is square (F002).",
+    "J-7": "East corner of the rim joins; ledge-1 meets the wall, its shadow lies on the lower side.",
+    "J-8": "South-east corner of the rim: closed, clean.",
+    "F-9": "The corridor's west wall wall-t96f8b.1 is straight and joined.",
+    "G-9": "The doorway is open, 28 px wide as the floor data has it; the doors report's wall through at _116 is the piers. North ends of handrails wall-2 and wall-3 are square (F002).",
+    "F-10": "The north bay keeps full lines, the outer west bay is pale now (F001 done); the pale line ends inside the pit's line, no gap.",
+    "G-10": "The walkway and the platform are open and whole, the pit is brown up to its line. North bay full, outer east bay pale, as asked.",
+    "I-9": "The doorway is open, 28 px wide; the corridor walls join. North ends of handrails wall-5 and wall-6 are square (F002).",
+    "J-9": "The corridor's east wall wall-tbc3e5.3 is straight and joined.",
+    "I-10": "Mirror of the west chamber: walkway and platform open and whole, pit brown, outer bay pale, north bay full.",
+    "J-10": "North bay full lines, outer bay pale and joined to the pit's line without a gap.",
+    "F-11": "Outer bays pale as asked, and the pit's outline beside them keeps its full line; clean.",
+    "G-11": "Both southern bays pale, floor plain, the pit's line full and closed: what F001 and the remark asked for.",
+    "I-11": "Both southern bays pale, floor plain, the pit's line full and closed; same drawing as the west chamber (T-07).",
+    "J-11": "Outer bays pale as asked; clean."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The arena, its two ramps, the doorways, walkways and round platforms are where the data has them, every way is open and the rim is closed, as the map has no exit. The eight outer bays nobody can reach now step back with pale lines, so the ticket's change is in the map. One low blemish is left, for compose: the open ends of the ledges and handrails are cut off square."
   }
  ],
  "findings": [
@@ -63,7 +108,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The outer bays nobody can reach have full-strength lines",
@@ -75,6 +120,28 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each chamber's wall is now three pieces that meet at the pillar tips, with no point moved. The middle piece (wall-t96f8b.2, wall-tbc3e5.2) bounds only the four outer bays and has data-unreached=\"1\". The pieces .1 and .3 with the two northern bays, and the shaft outlines wall-1 and wall-4, keep full lines. The floor is unchanged.",
+     "changed": [
+      "wall-t96f8b.1",
+      "wall-t96f8b.2",
+      "wall-t96f8b.3",
+      "wall-tbc3e5.1",
+      "wall-tbc3e5.2",
+      "wall-tbc3e5.3"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "In the finished map the four outer bays of each chamber have lines at half opacity (wall-t96f8b.2 and wall-tbc3e5.2, data-unreached=\"1\") and plain floor. The two northern bays of each chamber and the pit outlines wall-1 and wall-4 keep full lines. The pieces meet on the pit's outline with no gap or stub."
     }
    ]
   },
@@ -112,6 +179,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so at zoom 8 and 10: the free ends of ledge-t4da48, ledge-tb89ab, ledge-1 and ledge-2 and the north ends of wall-2, wall-3, wall-5 and wall-6 keep 3 px and end square. It is compose's or the editors' to settle; no role has to act."
     }
    ]
   }

@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "8fc798b2360b42c649938bdb426c302dfb4c1ce2",
+    "edges.geojson": "3e0c5aa96d27900bfd61946aad43593b786bff99",
+    "features.geojson": "8b249dedb74f83878075625f4bd212095f055e52",
+    "frame.json": "f36e1e2e46f7c4d56e89b3e380da67fd6624b7bd",
+    "trim.json": "dafbc236397178053df1c298202184b02485ac15",
+    "walkable.geojson": "f545c21f7d905f078e53e97138ffcbfc3dbb59c8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "crevasse-pit",
-   "text": "The crevasse in the north-west is drawn as a pit (W-12): its bottom is black in the 3D pictures, 7 to 9 yalms under the cave floor, and an unseen wall keeps people out of it. walkable.geojson and part of reachable.geojson have floor on its bottom; the simulated walker does not get there from the cave side. No red arrow and no water here.",
    "applies_to": {
     "box": [
      552,
@@ -33,6 +49,8 @@
      602
     ]
    },
+   "id": "crevasse-pit",
+   "text": "The crevasse in the north-west is drawn as a pit (W-12): its bottom is black in the 3D pictures, 7 to 9 yalms under the cave floor, and an unseen wall keeps people out of it. walkable.geojson and part of reachable.geojson have floor on its bottom; the simulated walker does not get there from the cave side. No red arrow and no water here.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +60,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "unseen-wall-at-crevasse",
-   "text": "An unseen wall crosses the cave from (902,626) to (969,570), about 3 yalms before the rim of the crevasse, and stops people who come from the south-east. It has no line of its own: the closed outline of the pit already shuts the way, and a second line close beside it would read as a ledge. The strip of floor between the two is therefore drawn though nobody stands on it.",
    "applies_to": {
     "box": [
      892,
@@ -52,6 +68,8 @@
      628
     ]
    },
+   "id": "unseen-wall-at-crevasse",
+   "text": "An unseen wall crosses the cave from (902,626) to (969,570), about 3 yalms before the rim of the crevasse, and stops people who come from the south-east. It has no line of its own: the closed outline of the pit already shuts the way, and a second line close beside it would read as a ledge. The strip of floor between the two is therefore drawn though nobody stands on it.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +79,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "shelves-left-out",
-   "text": "Snow shelves beside the crevasse and rock shelves about 2 yalms and more above the tunnel floor are left as bare paper (F-05); the wall line runs along their foot. walkable.geojson has floor on them.",
    "applies_to": {
     "box": [
      768,
@@ -71,6 +87,8 @@
      1360
     ]
    },
+   "id": "shelves-left-out",
+   "text": "Snow shelves beside the crevasse and rock shelves about 2 yalms and more above the tunnel floor are left as bare paper (F-05); the wall line runs along their foot. walkable.geojson has floor on them.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,14 +98,33 @@
    "at": "2026-12-31"
   },
   {
-   "id": "cave-ledge",
-   "text": "The ledge on the east side of the cave, about 2 yalms high, ends in the open on purpose: at its south end the ground slopes evenly down. The way back up is in the same cave, so no red arrow (E-09).",
    "applies_to": {
     "box": [
-     974,
-     564,
+     970,
+     550,
      1016,
      652
+    ]
+   },
+   "id": "cave-ledge",
+   "text": "ledge-1, the ledge on the east side of the cave, is about 1.5 to 2 yalms high. Both its ends are open on purpose: at the north end, near (973,553), and at the south end, near (975,649), the ground becomes a slope. The strip between it and wall-1 is higher floor. svgq.py lint calls the north end a gap to wall-1; it is none. The way back up is in the same cave, so no red arrow (E-09).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bend-ledge",
+   "text": "ledge-2 is the edge of a rock shelf along the foot of wall-3, 1.2 to 1.5 yalms high. Both ends are open on purpose, as people can walk round them; svgq.py lint calls them gaps to wall-3, about 10 px wide. No red arrow (E-09).",
+   "applies_to": {
+    "box": [
+     1144,
+     1394,
+     1170,
+     1430
     ]
    },
    "for": [
@@ -99,8 +136,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "exit-short-way",
-   "text": "The map's floor ends at exit z060 (x 1298), and 64 px of the way past it are in context. The tunnel's bend and its southern stretch, to y 1640, are left out on purpose (E-02).",
    "applies_to": {
     "box": [
      1298,
@@ -109,6 +144,8 @@
      1644
     ]
    },
+   "id": "exit-short-way",
+   "text": "The map's floor ends at exit z060 (x 1298), and 64 px of the way past it are in context. The tunnel's bend and its southern stretch, to y 1640, are left out on purpose (E-02).",
    "for": [
     "decorator",
     "reviewer"
@@ -143,6 +180,22 @@
    },
    "outputs": {
     "drawing.svg": "fd5cc5abc9fbebe4d22ef8d26daca7ecc82e7175"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "8fc798b2360b42c649938bdb426c302dfb4c1ce2",
+    "edges.geojson": "3e0c5aa96d27900bfd61946aad43593b786bff99",
+    "features.geojson": "8b249dedb74f83878075625f4bd212095f055e52",
+    "frame.json": "f36e1e2e46f7c4d56e89b3e380da67fd6624b7bd",
+    "trim.json": "dafbc236397178053df1c298202184b02485ac15",
+    "walkable.geojson": "f545c21f7d905f078e53e97138ffcbfc3dbb59c8"
+   },
+   "outputs": {
+    "drawing.svg": "36a565da02ab3f970b3a0b29bce6c3aa20d7103d"
    }
   }
  ]
