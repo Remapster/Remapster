@@ -25,7 +25,7 @@ class Parts(Drive):
              ('glow_of_labels', 'glow_of_shapes', 'glow_under_its_own', 'glow_of_arrows', 'walls_under_arrows'))
 
     def pictures(self):
-        self.wait('tab.stage?.ready && !tab.next && !asked && [...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
+        self.wait('tab.stage?.ready && !tab.next && !asked && [...document.querySelectorAll("#stage img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
 
     def keys(self, text):
         for c in text:

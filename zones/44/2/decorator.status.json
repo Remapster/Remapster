@@ -1,170 +1,19 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-27",
-   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "at": "2026-12-31",
+   "what": "by hand: as in 4/2, without the ship and without the name that the title says",
    "inputs": {
-    "drawing.svg": "3bd3890b5c9378277dee57453ca5ca5d9daa94cb",
-    "edges.geojson": "24aed864de6d07e22f7454275b1886e58037fe0f",
+    "drawing.svg": "f29275a5783f1299958bd948091c1012e64d7488",
+    "edges.geojson": "a6c619774666f190dbbb9ffd2d4acad7f83b1e47",
     "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
-    "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
-    "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6",
-    "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
-   }
-  },
-  {
-   "by": "coordinator",
-   "at": "2026-12-27",
-   "what": "pending: mapgen run"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-27",
-   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
-   "inputs": {
-    "drawing.svg": "b9aa0d0aeb4753e28690c08c07603bb031e34335",
-    "edges.geojson": "24aed864de6d07e22f7454275b1886e58037fe0f",
-    "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
-    "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
-    "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6",
-    "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
-   }
-  },
-  {
-   "by": "coordinator",
-   "at": "2026-12-27",
-   "what": "pending: mapgen run"
-  },
-  {
-   "by": "decorator",
-   "at": "2026-12-27",
-   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
-   "inputs": {
-    "drawing.svg": "23d933e12b2adb39fdb27ee988bdd7a12b4f458e",
-    "edges.geojson": "24aed864de6d07e22f7454275b1886e58037fe0f",
-    "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
-    "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
-    "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6",
-    "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
-   }
-  },
-  {
-   "by": "coordinator",
-   "at": "2026-12-27",
-   "what": "pending: mapgen run"
-  }
- ],
- "handoff": [
-  {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose: the game map prints no name but the title, the data names no place, and there are no exits.",
-   "applies_to": {
-    "box": [
-     640,
-     680,
-     1400,
-     1440
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "sea-short-ends",
-   "text": "The sea ends soon after the north mouth and the west channel, as on the game map. Short added lines (coast.north-mouth, coast.west-channel and their parts .2 and .3) carry the coast on from its open ends, about 22 px, in three steps from dark to pale, so that the sea keeps its colour at the drawn coast (F003, F006). The northern ones are not on the game map.",
-   "applies_to": {
-    "box": [
-     580,
-     640,
-     1145,
-     1240
-    ]
-   },
-   "for": [
-    "reviewer",
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "same-as-44-1",
-   "text": "The palms and mountains follow the game map; the decorator of this map cannot see 44/1. Please compare the two (F009): the ridge east of the main peak is two small peaks here.",
-   "applies_to": {
-    "box": [
-     780,
-     930,
-     1270,
-     1370
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  }
- ],
- "pending": [
-  {
-   "by": "coordinator",
-   "at": "2026-12-27",
-   "what": "mapgen run",
-   "inputs": {
-    "drawing.svg": "3bd3890b5c9378277dee57453ca5ca5d9daa94cb",
-    "edges.geojson": "24aed864de6d07e22f7454275b1886e58037fe0f",
-    "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
-    "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
-    "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6",
-    "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
-   },
-   "outputs": {
-    "decor.svg": "1a75184c458bb716388d9e3d5db07fe6dac47154",
-    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
-   }
-  },
-  {
-   "by": "coordinator",
-   "at": "2026-12-27",
-   "what": "mapgen run",
-   "inputs": {
-    "drawing.svg": "b9aa0d0aeb4753e28690c08c07603bb031e34335",
-    "edges.geojson": "24aed864de6d07e22f7454275b1886e58037fe0f",
-    "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
-    "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
-    "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6",
-    "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
-   },
-   "outputs": {
-    "decor.svg": "a016fa7fdc3f85cdfac2da1be6e08512a4606cb0",
-    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
-   }
-  },
-  {
-   "by": "coordinator",
-   "at": "2026-12-27",
-   "what": "mapgen run",
-   "inputs": {
-    "drawing.svg": "23d933e12b2adb39fdb27ee988bdd7a12b4f458e",
-    "edges.geojson": "24aed864de6d07e22f7454275b1886e58037fe0f",
-    "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
-    "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
-    "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6",
-    "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
-   },
-   "outputs": {
-    "decor.svg": "d66597c4ce47ce1e93312213e13f6355d18d1a17",
-    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+    "frame.json": "1d0fc62811db7e2ff06b5501987aa489c25956bb",
+    "trim.json": "c43dc6efd8213ae801b3ea5eb7da3817d895302e",
+    "walkable.geojson": "d1afabaf15dd165f6b64b9b6c75b0e0e2bdc941a"
    }
   }
  ]
