@@ -1,14 +1,17 @@
-# Report, map 68/4, round r1
+# Report, map 68/4, regeneration run of 2026-12-31, round r0
 
-- F003, fixed: the five stone pillars have small closed outlines, and the floor is taken out under them.
-- F002, fixed: the upper bank of the mound has its own line, ledge-2.
-- F001, partly: the tone heights are set (lowest -37, main floor -8.8), but the tunnel looks the same. compose lays one tone over the whole floor, also when the tunnel is a floor piece of its own (tested and taken back). This is for compose.
+- ticket-2026-12-31, done: ledge-2, the line of the mound's upper bank, is taken out. ledge-1, round the outer foot, is unchanged. This undoes the fix of F002 on purpose.
+- Nothing else in the drawing changed.
+- Handoff: the entry on the mound now tells of one line. The entry on the flat tone is gone, as the preview now darkens the south-east tunnel and the way to 68/5 (F004).
 
-Unchanged from r0: the traced walls drawn as natural walls; both exits to Wajaom Woodlands open and ending about where the game map fades them, with the tunnel beyond left out; the passage to 68/5 open, though the game map closes the chamber there.
+Unchanged from before: the traced walls drawn as natural walls; the five pillars; both exits to Wajaom Woodlands open and ending about where the game map fades them, with the tunnel beyond left out; the passage to 68/5 open, though the game map closes the chamber there.
+
+The check for loose ends names the east end of ledge-1 at (1072, 1044). It is open on purpose: the ground rises gently there.
 
 ## Unsure
 
-- The mound: the walkable floor runs over both banks without a break, so people may be able to walk up them.
-- The small chamber's steps have no line. Most rise about 1 yalm or less, but the short east flank rises up to 2 yalm.
+- The upper bank is about 2 yalm high, so by W-05 alone it could have a line. The remark ranks before that. I could not compare the zone's other maps myself, as this folder has only this map.
+- The walkable floor runs over both banks of the mound without a break, so people may be able to walk up them.
+- The small chamber's steps have no line. Most rise about 1 yalm or less, but the short east flank rises up to 2 yalm. The brief now calls the floor there out of reach (151 square yalms at (921, 1063)); I left it as plain floor, as the ticket does not ask about it.
 - The marker map_from_a at (1046, 948) lies on the west wall of the north passage, not on its floor.
-- The course of the north passage past the data's edge is judged by eye from the 3D view.
+- The course of the north passage past the data's edge is judged by eye.

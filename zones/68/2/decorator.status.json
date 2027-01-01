@@ -62,6 +62,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d40b650fd7d5f72327d6ba5d28e1791c05590282",
+    "drawing.svg": "6f6c3fe1001464cecd5622ab782fc93b7092471d",
+    "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+    "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+    "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+    "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+    "walkable.geojson": "a5ae525a3f87b2552928365b423f47b730472b13"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -75,7 +94,7 @@
     ]
    },
    "id": "arrows-along-tunnels",
-   "text": "The six one-way arrows at the ledges are turned along the tunnels, not square to their ledges, so that the tail lies on the high floor and the head on the low floor. They have 0.5 to 0.65 of the stencil's size, as the ways are narrow (L-06).",
+   "text": "The six one-way arrows at the ledges are turned along the tunnels, not square to their ledges, so that the tail lies on the high floor and the head on the low floor. They have 0.4 to 0.65 of the stencil's size, as the ways are narrow (L-06). The one at the way from 68/7 (I-10) points north-north-west, so that its head keeps clear of the ledge; people can go on north or west from there.",
    "for": [
     "reviewer"
    ],
@@ -138,8 +157,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "way-down-arrows-small",
-   "text": "Remark way-down-arrows: the three red arrows at the ways down to 68/5 (D-8, E-9, F-9) are at size 0.3 and at the places the remark gives. They cross no ledge on purpose: the step lies a little further on, past the fade. Their tips lie where the way fades out.",
    "applies_to": {
     "box": [
      530,
@@ -148,6 +165,8 @@
      1200
     ]
    },
+   "id": "way-down-arrows-small",
+   "text": "Remark way-down-arrows: the three red arrows at the ways down to 68/5 (D-8, E-9, F-9) are at size 0.3 and at the places the remark gives. They cross no ledge on purpose: the step lies a little further on, past the fade. Their tips lie where the way fades out.",
    "for": [
     "reviewer"
    ],
@@ -156,8 +175,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "light-patch-is-rock",
-   "text": "The game map has a light patch between the tunnels here that looks like a chamber. The texture and the floor data have nothing there, so it is left as rock.",
    "applies_to": {
     "box": [
      868,
@@ -166,6 +183,8 @@
      1056
     ]
    },
+   "id": "light-patch-is-rock",
+   "text": "The game map has a light patch between the tunnels here that looks like a chamber. The texture and the floor data have nothing there, so it is left as rock.",
    "for": [
     "reviewer"
    ],
@@ -242,6 +261,24 @@
    },
    "outputs": {
     "decor.svg": "b8239c4b4762ed427180f8d28c4086b08b1c4765",
+    "labels.json": "871d29663ac9e24797ba81b498c92f5ea5629ca0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d40b650fd7d5f72327d6ba5d28e1791c05590282",
+    "drawing.svg": "6f6c3fe1001464cecd5622ab782fc93b7092471d",
+    "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+    "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+    "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+    "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+    "walkable.geojson": "a5ae525a3f87b2552928365b423f47b730472b13"
+   },
+   "outputs": {
+    "decor.svg": "9af6a6af1d79eab5f4a5465989efcecaeae742b2",
     "labels.json": "871d29663ac9e24797ba81b498c92f5ea5629ca0"
    }
   }

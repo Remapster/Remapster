@@ -40,6 +40,28 @@
     "H-9": "unchanged: way up, exit, arrow and label are right; still no lighter tone than in the cave (F001)"
    },
    "summary": "Only the red arrow changed: it now has the stencil's own size. The way still reads, but the arrow's head covers a piece of the wall in the narrow way, and its light border pales more of the walls than before. The climb to the exit still has no height tone. The rest is as right as in the last review."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:43Z",
+   "reviewed": {
+    "decor.svg": "e0ecf0ee4129b864db59dcaf526706c9a0febc26",
+    "drawing.svg": "de60a89dd3afa6acc5cfbbf6ad86bd6af0ad7199",
+    "labels.json": "f5a15280b2da3351332d16a091fbaac1af0d5fbe",
+    "map.svg": "7641102431c6eb86e0d90bf5708a2a29aef2254b"
+   },
+   "coverage": {
+    "G-7": "the north wall of the passage to 68/7 runs on past the map's edge and fades; the rest is bare paper, clean",
+    "H-7": "north chamber, pool and its shore join; the head of oneway.fork lies on the lower floor north-east of ledge-1, clear of both walls",
+    "G-8": "the south wall of the passage to 68/7 fades out with the north one; the rest is bare paper, clean",
+    "H-8": "ledge-1 runs from wall to wall across the fork, the arrow's tail starts on the upper floor; dead end, cave and ramp are closed and clean",
+    "H-9": "the ramp grows lighter towards the exit, the way past the exit to Wajaom Woodlands is open and fades; clean"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The one-way arrow at the fork now has the size ticket-2026-12-31 asks for: it crosses ledge-1 from the upper floor to the lower one, with floor free between it and the walls. The climb to the exit has its height tone. Tunnel, pool, dead end, passage and exit match the data and the game map; there is no new finding."
   }
  ],
  "findings": [
@@ -58,7 +80,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The climb of 31 yalm to the exit has no height tone",
@@ -77,6 +99,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The tone in map.svg is the same as in the last review: one shape, tone.L0.b0, over the whole floor, though it climbs from -33.5 to -2.3 yalm."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The floor now goes from the plain tone in the cave to a lighter one round the bend at about (975,1072) and the lightest from about y 1115 to the exit, as H-02 asks."
     }
    ]
   },
@@ -121,6 +150,13 @@
      "at": "2026-12-28T21:48Z",
      "text": "Settled by the editors' rule of 2026-12-28 (L-06): where its head would be wider than the way, the red arrow is 65 % of its size. Changed by hand here. The light border lies under the lines since the repair of the finishing step, so walls and ledges keep their ink.",
      "status": "fixed"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The smaller arrow's light border reaches no wall. It pales ledge-1 only right beside the arrow's shaft, about (989,959) to (993,963), which E-09 now asks for; the ledge has its full ink on both sides of it and does not look open."
     }
    ]
   },

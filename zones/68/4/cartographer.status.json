@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "a686d6d9d4f8affca9977b8cb05852e8d22fc4c0",
+    "edges.geojson": "b29848b87bf7fec547bbd8fbb66bba44379ee6e9",
+    "features.geojson": "f1e336812e12dbc0ebca64514a87b04523ad6f71",
+    "frame.json": "03d1e2b379dfe414db0e4e3d6b0ae0d207b45086",
+    "trim.json": "813dd534f140b5b65a3e9aa119b05ac79af44eed",
+    "walkable.geojson": "4b6ae76ea2d790475125dc7ba4177c35774dcccf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exits-end",
-   "text": "Both ways to Wajaom Woodlands end on purpose a little past the exit, about where the game map fades them. The data has more tunnel beyond: west to (832, 1056) and east to (1184, 1088). It is left out. The sides are solid, as on the game map (data-covered is no).",
    "applies_to": {
     "box": [
      824,
@@ -50,6 +66,8 @@
      1140
     ]
    },
+   "id": "exits-end",
+   "text": "Both ways to Wajaom Woodlands end on purpose a little past the exit, about where the game map fades them. The data has more tunnel beyond: west to (832, 1056) and east to (1184, 1088). It is left out. The sides are solid, as on the game map (data-covered is no).",
    "for": [
     "decorator",
     "reviewer"
@@ -59,8 +77,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "north-passage-open",
-   "text": "The game map closes the big chamber in the north. The data has the way down to 68/5 there, so it is open. It is a slope without steps: draw no stairs. The marker map_from_a at (1046, 948) sits on its west wall, as the way is only x 1048 to 1064 wide there.",
    "applies_to": {
     "box": [
      1040,
@@ -69,6 +85,8 @@
      992
     ]
    },
+   "id": "north-passage-open",
+   "text": "The game map closes the big chamber in the north. The data has the way down to 68/5 there, so it is open. It is a slope without steps: draw no stairs. The marker map_from_a at (1046, 948) sits on its west wall, as the way is only x 1048 to 1064 wide there.",
    "for": [
     "decorator",
     "reviewer"
@@ -78,8 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "mound-ledge",
-   "text": "Two open lines mark the two steep banks of the mound of earth, each about 2 yalm high: the outer one round its foot, the inner one round its top. The outer one ends in the open in the east on purpose, where the ground rises gently to the lower shelf; the inner one ends in the open in the south-west, where the bank flattens.",
    "applies_to": {
     "box": [
      1034,
@@ -88,17 +104,17 @@
      1084
     ]
    },
+   "id": "mound-ledge",
+   "text": "One open line, ledge-1, marks the mound of earth, round its outer foot, as on the zone's other maps. It ends in the open in the east on purpose, where the ground rises gently to the lower shelf. The upper bank inside it, about 2 yalm high, has no line on purpose: ticket-2026-12-31 asked to take it out (it was ledge-2, added for F002). Do not ask for it again.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "small-chamber-steps",
-   "text": "The natural steps at the back of the small chamber have no line: most rise about 1 yalm or less, only the short east flank up to 2 yalm, and the game map draws none. They are plain floor.",
    "applies_to": {
     "box": [
      904,
@@ -107,17 +123,17 @@
      1072
     ]
    },
+   "id": "small-chamber-steps",
+   "text": "The natural steps at the back of the small chamber have no line: most rise about 1 yalm or less, only the short east flank up to 2 yalm, and the game map draws none. They are plain floor. The brief calls the floor above them, about 151 square yalms at (921, 1063), out of reach. It stays floor, as the game map draws the chamber whole and the steps are mostly low; whether people get up there is not tried in the game.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "pillars",
-   "text": "The five small closed outlines are stone pillars from floor to roof, with the floor taken out. They are no holes or pits. The game map does not draw them; they match the other maps of the zone. The upper pieces of the brief, roots and ceiling rock, stay without a line.",
    "applies_to": {
     "box": [
      984,
@@ -126,26 +142,10 @@
      1124
     ]
    },
+   "id": "pillars",
+   "text": "The five small closed outlines are stone pillars from floor to roof, with the floor taken out. They are no holes or pits. The game map does not draw them; they match the other maps of the zone. The upper pieces of the brief, roots and ceiling rock, stay without a line.",
    "for": [
     "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "tone-flat",
-   "text": "The tone heights are set (lowest -37, main floor -8.8), but compose still lays one plain tone over the whole floor, so the way down in the south-east and the one to 68/5 look level. See the reply to F001.",
-   "applies_to": {
-    "box": [
-     1092,
-     1096,
-     1142,
-     1148
-    ]
-   },
-   "for": [
     "reviewer"
    ],
    "units": "px",
@@ -182,6 +182,22 @@
    },
    "outputs": {
     "drawing.svg": "543903c56151bb74d74f6d07a19acd894158fb05"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "a686d6d9d4f8affca9977b8cb05852e8d22fc4c0",
+    "edges.geojson": "b29848b87bf7fec547bbd8fbb66bba44379ee6e9",
+    "features.geojson": "f1e336812e12dbc0ebca64514a87b04523ad6f71",
+    "frame.json": "03d1e2b379dfe414db0e4e3d6b0ae0d207b45086",
+    "trim.json": "813dd534f140b5b65a3e9aa119b05ac79af44eed",
+    "walkable.geojson": "4b6ae76ea2d790475125dc7ba4177c35774dcccf"
+   },
+   "outputs": {
+    "drawing.svg": "e9c8210b041b1ad589773daff681589c64a35318"
    }
   }
  ]

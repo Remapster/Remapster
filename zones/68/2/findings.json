@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "68/2",
- "next_id": 8,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -135,6 +135,52 @@
     "decorator:way-down-arrows": "followed"
    },
    "summary": "Both new remarks are followed: the banks in K-7 and J-9 have their upper step, and the three ways down to 68/5 have their small red arrows. Every way, exit and passage is there and open, and the high north-western chambers are now lighter than the tunnels. Left are three blemishes: two red arrows that sit badly on their ledges, and small hard-edged tone patches at the tunnel bends, for compose."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T04:44Z",
+   "reviewed": {
+    "decor.svg": "9af6a6af1d79eab5f4a5465989efcecaeae742b2",
+    "drawing.svg": "6f6c3fe1001464cecd5622ab782fc93b7092471d",
+    "labels.json": "871d29663ac9e24797ba81b498c92f5ea5629ca0",
+    "map.svg": "06a718e55d81fef5660349580cfcf5d8a2f891cd"
+   },
+   "coverage": {
+    "I-6": "the exit tunnel fades out toward its arrow, and the arrow points at its name; clean",
+    "D-7": "the west chamber is closed all round and open to the east; clean",
+    "E-7": "the two tunnels and the dead end at (563, 864) are closed by wall, the chamber's mouth is open; clean",
+    "D-8": "the way down to 68/5 fades out, its small red arrow points south between the walls and touches neither; clean",
+    "E-8": "the pool fills its part of the cave up to the thin shore line, with ground along its east side; the tone patches of F007 still show at the bend",
+    "F-7": "the exit tunnel is open and fades out, the tunnels beside it join; the small tone patches of F007 show at the bend near (785, 941)",
+    "G-7": "one tunnel with a bend, both walls whole; clean",
+    "F-8": "the mossy round chamber is one dry floor with three open ways, as the handoff round-chamber-dry says; clean",
+    "G-8": "the loop and the side cave are open and joined; the tone patch of F007 shows at the bend near (877, 1069)",
+    "H-7": "the tunnel's corner and the dead end at (1000, 948) are closed by wall, as in the data; clean",
+    "H-8": "the long corridor and its side ways are open and joined; clean",
+    "I-7": "the exit tunnel is open, ledge-1 runs wall to wall with its red arrow across, the lower wing just clear of the line; a small tone patch of F007 near (1116, 852)",
+    "I-8": "ledge-2 closes the way from wall to wall and its arrow points north to the lower floor; the left wing of the head touches the ledge, raised with the one in H-9",
+    "J-7": "the tunnel opens into the north-east hall, pillar wall-7 stands free; clean",
+    "K-7": "ledge-7 and ledge-9 both start on the wall and taper out in the open, as remark bank-upper-step asks; pillars clean",
+    "J-8": "ledge-ted1e2 closes the way from wall to wall, the corridor and side cave east of it are open; the arrow's tail starts on the ledge and not behind it, raised",
+    "K-8": "the arrow now crosses ledge-tf47e2 with its tail on the east side, and its head keeps clear of pillar wall-10 and the south wall (F005 fixed)",
+    "L-8": "the round east chamber is closed on its east side by one whole wall; clean",
+    "E-9": "the way down to 68/5 fades out to the west, its small red arrow points out of the map and touches no wall; clean",
+    "F-9": "the same to the east, and the tunnel from the north is open; clean",
+    "E-10": "the chamber's south-west side is closed by wall; clean",
+    "F-10": "the chamber's south-east side is closed by wall; clean",
+    "G-9": "the way in from 68/5 runs on and fades out; clean",
+    "H-9": "ledge-4 closes both ways in from 68/5 from wall to wall; the lower wing of its arrow lies over the ledge and fades it, raised",
+    "H-10": "the exit tunnel to the south is open and fades toward its arrow; the tone patch of F007 shows at the bend near (1045, 1220)",
+    "I-9": "the tunnels from the west and south open into the south-east hall, pillars free; clean",
+    "J-9": "ledge-6 and ledge-8 start on the wall and taper out in the open, as remark bank-upper-step asks; pillars clean",
+    "I-10": "the arrow was moved north, made smaller and turned: both wings lie clear of ledge-td82e5 and the tail starts south of it (F006 fixed); dead end east of it closed",
+    "J-10": "the tip of the dead end is closed by wall; clean"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "Both arrows of remark ticket-2026-12-31 now sit right: the one at the round chamber crosses its ledge, and the one at the way from 68/7 keeps its head clear of the ledge. Every way, exit and passage is there and open. Close up, two other one-way arrows have a wing on their ledge and one starts on its ledge instead of behind it; these are low, as are the tone patches at the bends, for compose."
   }
  ],
  "findings": [
@@ -367,7 +413,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The arrow at the round chamber hardly starts behind its ledge",
@@ -379,6 +425,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The anchor is on ledge-tf47e2 at (1431, 988), with the same turn, at size 0.4 instead of 0.5. The red tail now ends at (1437, 991), about 6 px behind the line on the east side. At zoom 8 the head and its light border keep clear of pillar wall-10, the south wall and the ledge; the ledge fades only where the tail crosses it.",
+     "changed": [
+      "oneway.round-chamber"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at zoom 12: the anchor is on ledge-tf47e2 at (1431, 988) at size 0.4, the red tail ends at (1437, 991) on the east side (-39.2 yalm), and the head with its light border is clear of pillar wall-10, the south wall and the ledge, which fades only where the tail crosses it."
     }
    ]
   },
@@ -397,7 +460,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "A wing of the arrow at the way from 68/7 lies on the ledge",
@@ -409,6 +472,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moving it 4 px north alone would have left the light border of the wing on the ledge. So the anchor is 3 px further north at (1182, 1248), the size 0.55 instead of 0.65, and the arrow is turned 20 degrees to the west, more nearly square to ledge-td82e5. At zoom 8 both wings are clear of the ledge, which fades only where the tail crosses it. The tail starts south of it, at (1185, 1256), on the upper floor (-33.1 yalm, against -36.3 north of the line).",
+     "changed": [
+      "oneway.passage-68-7"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at zoom 12: with the anchor at (1182, 1248), size 0.55 and the turn to the north-north-west, both wings and their light border are clear of ledge-td82e5. The tail starts at (1185, 1256) on the upper floor (-33.1 yalm, against -36.3 north of the line), and the line fades only under the tail."
     }
    ]
   },
@@ -435,6 +515,74 @@
    "history": [
     {
      "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked again: the light spot at (686, 977) and the wedge at (698, 973) still have hard edges, and the patches at the other bends show too. It is for compose; no role can fix it."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "decorator",
+   "cell": "H-9/b2",
+   "box": [
+    974,
+    1106,
+    1014,
+    1132
+   ],
+   "ids": [
+    "oneway.passage-68-5",
+    "oneway.centre-west"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "A wing of two one-way arrows lies on the ledge",
+   "text": "The lower wing of the head of oneway.passage-68-5 ends at (992, 1127), right over ledge-4, and its light border fades the line there from about (990, 1122) to (997, 1129), besides the place where the tail crosses it. It is the fault F006 had at the way from 68/7. By E-09 the head lies on the lower level, here north-east of the line (-39.4 yalm, against -36 on the upper side), with room around it. Right: the arrow somewhat smaller than 0.65 and turned toward the north-east, more nearly square to the ledge, with both wings and their border clear of it and the tail still starting south-west of it; check it at zoom 12. Also in: I-8, where the left wing of oneway.centre-west ends at (1180, 985) on the inner side of ledge-2; the same cure fits, and the line is hardly faded there.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "decorator",
+   "cell": "J-8/a2",
+   "box": [
+    1234,
+    968,
+    1252,
+    1003
+   ],
+   "ids": [
+    "oneway.centre-east"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The arrow at ledge-ted1e2 starts on the ledge, not behind it",
+   "text": "The red tail of oneway.centre-east ends at (1242, 999), on the line of ledge-ted1e2 itself, so nothing of the arrow lies on the floor people come from. It is the fault F005 had at the round chamber. E-09 wants the tail to start on the upper level, here south-east of the line (-35.6 yalm, against -39.4 north-west of it). Right: the arrow crosses the ledge, with its tail about 5 px behind it on the south-east side and the head clear of ledge and walls on the lower floor. Only moving it south would bring the right wing, now at (1249, 986), onto the ledge, so it needs to be smaller than 0.6 or turned toward the north-west, more nearly square to the line; check it at zoom 12.",
+   "history": [
+    {
+     "loop": 4,
      "round": 0,
      "by": "reviewer",
      "status": "open",
