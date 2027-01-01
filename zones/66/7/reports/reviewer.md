@@ -1,15 +1,28 @@
-# Review of map 66/7 after the zone review
+# Review of map 66/7 for the regeneration ticket, r0
 
-F004 and F005 are fixed: the south court has its pool, and the pit mark is gone. F006 is accepted: five of the seven conifers are drawn. One new finding of low severity: the pool's outline has hard corners. Nothing of medium severity or worse is open.
+No role has run since the ticket was opened, so both of its faults are still on the map.
 
-In my earlier reviews I passed the pool as a dry pit, on the word of the handoffs. That was wrong: mg view from 1055,1184 shows water with leaves on it.
+- hut-west (G-7): new finding, medium, for the decorator. In 3D the building is a whole eight-sided deck, 26 px from north to south, with a six-sided top; the map shows only its front slice.
+- The pool (H-9 to I-10): F007 stays open, low. The cartographer rounds the hole in floor-1, then the decorator follows it with pool-south.
+
+Everything else in the 15 cells is clean.
+
+## Routes
+
+- Passage to 66/8 at 1184,958 to the north court, by I-8, I-7, H-7, G-7: open all the way. The mound, its rock and the walkways read well; hut-west does not read as a building (new finding).
+- North court to the southwest court, by G-7, G-8, G-9: open at door _1ul; ramps lead up to the ledges. The court ends there, with one closed cave at H-8.
+- North court to the south court, by I-7, I-8, I-9: open at door _1um; the ramps at I-9 and H-10 join court and ledge.
+- South court to the cave of the barred jar, by H-9, G-9, G-10: open, a dead end with the jar.
+- South court to the passage to 66/8 at 1184,1218, by I-10: open. ledge-137 looked like a stray stroke; the heights show a drop there that becomes a slope.
+- Dead-end caves at I-7, H-8 (two) and I-10: closed, as on the game map.
 
 ## Unsure
 
-- I cannot see 66/5 or 66/9 from here. Whether the pool and the trees match those maps is for the zone review to judge.
-- tree-5 stands 18 px south of its trunk and tree-4 6 px, to keep clear of the ledges. The conifers at 1026,828 and 1051,898 are left out, as they would stand 25 px or more from their trunks.
-- A narrow terrace at the foot of ledge-64 (about 1114 to 1120, 1000 to 1016) drops about 1.7 yalms. It is about 5 px wide, too little for a second line beside the ledge, so I raised nothing.
-- barred-jar is drawn while the other jar, on legs, is left out. I let it stand, because it explains door _juo.
+- I cannot see 66/3 or 66/5 from here. The size of the six-sided hut on 66/3 and the edge of the pools on 66/5 are taken from the ticket.
+- From above, the six-sided top of the hut is only about 8 by 5 px. If 66/3 draws the hut larger, its drawing counts (Z-01).
+- Trees hide the west half of the deck in 3D. I took it as the mirror of the front half.
+- F007 stays low: it is a blemish and misleads nobody. The ticket asks for it all the same, so it should be done in this run.
+- tree-5 stands 18 px south of its trunk and tree-4 6 px, and two conifers are left out: accepted in F006.
 
 ## Lines of the checks that are no finding
 

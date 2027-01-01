@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "66/7",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -83,6 +83,35 @@
     "I-10": "unchanged but for the pool's corner; cave, passage and alcove right"
    },
    "summary": "The three courts, their caves and the ways between them are right and easy to follow. The south court now has its pool, and five big conifers stand clear of the lines. Only the pool's angular outline is a blemish."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:27Z",
+   "reviewed": {
+    "decor.svg": "8160a653c4540b048e51fd89bcb750a70fd4aea3",
+    "drawing.svg": "6b244918217f238b6ee5817d472b6e583aaf292d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b1cba080e4a977934356cb93010eecf4e31314ec"
+   },
+   "coverage": {
+    "G-6": "the court's northwest corner: wall, ledge and the two footbridges join, and nothing crosses a way",
+    "H-6": "north bay and northeast corner are closed; the gap between ledge-4 and ledge-10 is the north ramp",
+    "G-7": "hut-west is only the front slice of the hut's deck, raised as new; ledges, west ramp, tree-1 and tree-2 are clean",
+    "H-7": "mound, rock with bare paper inside, and the walkways read well; the short ledges stand on the low terraces",
+    "I-6": "only the rounded top of the short dead-end cave, closed as on the game map",
+    "I-7": "the way from the court to the northeast cave is open, and the footbridges and ledges at the corner join the wall",
+    "H-8": "west ledge of the east court has its ramp between ledge-49 and ledge-51; both dead-end caves are closed",
+    "I-8": "tree-3 stands clear of ledge-64, the passage to 66/8 fades out at 1184,958, and the way south to I-9 is open",
+    "G-8": "the way from the north court to the southwest court is open at door _1ul; ledges and footbridges join",
+    "G-9": "south ramp between ledge-88 and ledge-90 reads well; tree-4 keeps clear of the ledges",
+    "H-9": "the pool's shore is still straight pieces with hard corners (F007); walls and ledges round it are clean",
+    "G-10": "closed cave with barred-jar on its floor; door _juo belongs to the jar, so no opening is missing",
+    "H-10": "the pool's south shore has the same hard corners (F007); the south ramp between ledge-130 and ledge-132 is right",
+    "I-9": "the pool's east shore has the same hard corners (F007); the way from the east court is open and the ramp between ledge-114 and ledge-116 is right",
+    "I-10": "ledge-137 follows the drop in the chamber and ends where it becomes a slope; the passage to 66/8 is open; the pool's corner belongs to F007"
+   },
+   "summary": "The three courts, their caves and the ways between them are right and easy to follow. Both faults of the regeneration ticket are still on the map, as no role has run yet: hut-west is only the front slice of the hut's deck, and the pool in the south court has a shore of straight pieces with hard corners."
   }
  ],
  "findings": [
@@ -411,6 +440,43 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The hole in floor-1 and pool-south are unchanged: some 40 straight pieces with hard corners. From above and from 1055,1184 the real shore runs in soft bends. The regeneration ticket asks for it too. The cartographer rounds the hole in floor-1 first, keeping the pool's shape and its place to about 2 px; then the decorator lays pool-south on the new outline with no gap, its edge thin as on 66/5 (rm-s-water_edge, S-04)."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "decorator",
+   "cell": "G-7/a4",
+   "box": [
+    828,
+    914,
+    856,
+    942
+   ],
+   "ids": [
+    "hut-west"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "hut-west is only the front slice of the deck, without its hut",
+   "text": "hut-west is a strip 14 px wide with nothing inside, so nobody can tell that it is a building. In 3D the whole thing stands there: an eight-sided deck with a smaller six-sided top in its middle. 66/3 shows the same building whole by the ticket, a deck 26 px wide with the six-sided hut on it, and one landmark has one drawing in a zone (Z-01, L-02). Seen from straight above (mg view --at 845,928 --yaw 0 --pitch -90 --height 1200 --fov 3), the deck runs from y 915 to y 941 and its front stands at x 855, where hut-west has it now. The six-sided top has its middle at about 841,928 and its long side runs east to west. The west half lies under trees; taken as the mirror of the front, it ends at about x 828. Right is the deck as one closed eight-sided shape, about 836,915 847,915 855,923 855,933 847,941 836,941 828,933 828,923, with the six-sided hut on it round 841,928, in the sizes of 66/3 turned by a quarter, both with the paper colour inside. Keep the front at x 855 or west of it, so that the ledge people walk on in front stays free. The shape then lies over wall-2 behind it and over wall-15, which is meant: landmarks lie above the walls, so its fill hides the piece of wall-2 between 846,916 and 846,941.",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",
