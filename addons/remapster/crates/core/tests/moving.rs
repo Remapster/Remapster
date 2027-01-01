@@ -270,6 +270,65 @@ fn a_gate_is_seen_from_far_away_and_as_sharp_as_the_map() {
     }
 }
 
+/// How strong the gas and the mark for an unknown one are, in percent, and how wide, in map units.
+fn gas(b: &Bridge) -> [Option<(u32, f32)>; 2] {
+    let all = moving_shapes(&b.g.list, &b.g.wanted);
+    ["gas", "gas-unknown"].map(|name| {
+        let (_, at, color) = all.iter().find(|s| s.0.trim_end_matches("-far") == name)?;
+        // The picture has an empty pixel around it.
+        Some(((color >> 24) * 100 / 255, (at.w / b.scale).round()))
+    })
+}
+
+#[test]
+fn gas_is_there_while_its_door_is_closed() {
+    for full in [false, true] {
+        let mut b = at_the_gate(full, &[]);
+        let wide = gas(&b)[1].unwrap().1;
+        assert!(wide >= 8.0);
+        let stands = |b: &mut Bridge, doors: &[bool], seconds: f64| {
+            b.g.moving.doors = doors.iter().map(|free| (Door(*b"_9gs"), *free)).collect();
+            gas(b.after(seconds))
+        };
+        assert_eq!(stands(&mut b, &[], 0.1), [None, Some((100, wide))], "nobody knows");
+        assert_eq!(stands(&mut b, &[false], 0.5), [Some((100, wide)), None]);
+        let [Some((half, _)), None] = stands(&mut b, &[true], 0.5) else { panic!("it goes") };
+        assert!((40..=60).contains(&half), "{half}");
+        assert_eq!(stands(&mut b, &[true], 0.6), [None, None], "the way is free");
+        let [Some((half, _)), None] = stands(&mut b, &[false], 0.5) else { panic!("it comes back") };
+        assert!((40..=60).contains(&half), "{half}");
+        assert_eq!(stands(&mut b, &[false], 0.6), [Some((100, wide)), None]);
+        assert_eq!(stands(&mut b, &[], 0.95), [Some((100, wide)), None], "for a moment it stays");
+        assert_eq!(stands(&mut b, &[], 0.5), [None, Some((100, wide))]);
+        b.g.moving.zone = 10;
+        assert_eq!(gas(b.after(0.05)), [None, None], "of another zone");
+    }
+}
+
+#[test]
+fn gas_is_as_wide_as_it_is_or_just_large_enough_to_see() {
+    let mut b = at_the_gate(true, &[]);
+    let mut seen = [false; 3];
+    for closer in [vec![false; 9], vec![true; 14]].concat() {
+        b.g.core.act(if closer { Action::ZoomIn } else { Action::ZoomOut });
+        b.g.settle(&b.now);
+        (_, b.corner, b.scale) = b.g.renderer.view(&b.g.list).unwrap();
+        let shapes = moving_shapes(&b.g.list, &b.g.wanted);
+        let Some((name, Rect { w, .. }, _)) = shapes.iter().find(|s| s.0.starts_with("gas")) else { continue };
+        let wide = (8.0 * b.scale).max(18.0);
+        assert!((w / wide - 1.0).abs() < 0.15, "{w} pixels for {wide}");
+        assert_eq!(name, if wide < 40.0 { "gas-unknown-far" } else { "gas-unknown" }, "{wide} pixels");
+        seen[if wide == 18.0 {
+            0
+        } else if wide < 40.0 {
+            1
+        } else {
+            2
+        }] = true;
+    }
+    assert!(seen[1] && seen[2], "{seen:?}");
+}
+
 /// The picture of a ferry is 62 yalms long, which are 31 units there, and in these tests half as wide.
 #[test]
 fn a_ship_is_where_it_is_and_as_long_as_it_is() {

@@ -52,6 +52,11 @@ const BRIDGE: &str = r#", "moving": [{ "door": "_1br", "move": "bridge", "at": [
 /// On the same map a gate that the options close, and one that nobody knows.
 const GATES: &str = r#", "moving": [{ "door": "_1ga", "move": "gate", "at": [252, 240], "size": [12, 3], "turn": 0, "seconds": 1 },
     { "door": "_1gb", "move": "gate", "at": [284, 196], "size": [30, 0.5], "turn": 1.9, "seconds": 1 }] }"#;
+/// Gas: a large one and a small one that the options close, one that is not there now, and one that nobody knows.
+const GASES: &str = r#", "moving": [{ "door": "_1sa", "move": "gas", "at": [252, 240], "size": [14, 8] },
+    { "door": "_1sb", "move": "gas", "at": [232, 196], "size": [1, 0.2] },
+    { "door": "_1sc", "move": "gas", "at": [252, 196], "size": [1, 0.2] },
+    { "door": "_1sd", "move": "gas", "at": [272, 196], "size": [1, 0.2] }] }"#;
 const NAMES: &str = r##"{ "format": 4, "labels": [
         { "id": "a", "class": "rm-mt-exit", "anchor": "middle", "rotate": 0, "opacity": 1, "on_tint": false, "priority": 3,
           "style": { "font-size": "12px" }, "lines": [{ "text": "The Fields", "x": 80, "y": 230, "font-size": null }] },
@@ -77,7 +82,7 @@ const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 /// Each with what the preview tool gets. What begins with "old" has the tone, what begins with "test" the look for tests, and what
 /// begins with "named" the map with the names of its colours. "bridge" has a bridge: after four seconds it is on its way up.
 /// "gate" has gates, and those that begin with "gate-" are close enough for their colour.
-const LOOKS: [(&str, &str); 38] = [
+const LOOKS: [(&str, &str); 41] = [
     ("bridge", "--turn you --close _1br,4"),
     ("bridge-full", "--full --close _1br,9"),
     ("bridge-dark", "--turn you --theme dark-clean/dark-clean --close _1br,9"),
@@ -94,6 +99,9 @@ const LOOKS: [(&str, &str); 38] = [
     ("gate", "--turn you --close _1ga,9"),
     ("gate-full", "--full --close _1ga,0.4"),
     ("gate-dark-full", "--full --theme dark-clean/dark-clean --close _1ga,0"),
+    ("gas", "--turn you --close _1sa,9 --close _1sb,9 --free _1sc"),
+    ("gas-full", "--full --close _1sa,9 --close _1sb,9 --free _1sc"),
+    ("gas-dark-full", "--full --theme dark-clean/dark-clean --close _1sa,9 --close _1sb,9 --free _1sc"),
     ("decks", "--full"),
     // The lists of the title. In the look for tests it is below the map, and they go up.
     ("decks-list", "--full --list map --mouse 230,55"),
@@ -153,7 +161,7 @@ fn the_looks_are_as_they_were() {
     // As the maps of Dynamis are in the pack: on the ground of their paper.
     let brown = MAP.replacen("#edd08e", "#b99e80", 1);
     let ship = DECKS.into_iter().fold(INDEX.to_string(), |index, (from, to)| index.replace(from, to));
-    let [bridge, gates] = [BRIDGE, GATES].map(|moving| NAMES.replace(" }] }", &format!(" }}]{moving}")));
+    let [bridge, gates, gases] = [BRIDGE, GATES, GASES].map(|moving| NAMES.replace(" }] }", &format!(" }}]{moving}")));
     for (pack, index, map, data) in [
         ("pack", INDEX, MAP, NAMES),
         ("old", &old, &brown, NAMES),
@@ -161,6 +169,7 @@ fn the_looks_are_as_they_were() {
         ("decks", &ship, MAP, NAMES),
         ("bridge", INDEX, PORT, &bridge),
         ("gate", INDEX, PORT, &gates),
+        ("gas", INDEX, PORT, &gases),
     ] {
         fs::create_dir_all(folder.join(pack)).unwrap();
         let files =
@@ -187,7 +196,7 @@ fn the_looks_are_as_they_were() {
                 copy(&Path::new(THEMES).join("chalk"), &player.join("themes/chalk")); // the map writes its own themes beside it
                 let mut tool = Command::new(env!("CARGO_BIN_EXE_rm-preview"));
                 tool.current_dir(folder); // where it leaves its own theme
-                let pack = ["old", "named", "decks", "bridge", "gate"]
+                let pack = ["old", "named", "decks", "bridge", "gate", "gas"]
                     .into_iter()
                     .find(|pack| name.starts_with(pack))
                     .unwrap_or("pack");

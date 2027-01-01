@@ -20,6 +20,9 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 | `gate` | a gate or boulder that closes the way. The map makes it as long as the real one, see the guide |
 | `gate-unknown` | the mark for one that the game does not tell about, as it is too far away |
 | `gate-far`, `gate-unknown-far` | the same two on a map too far away for their edges and colours |
+| `gas` | gas that comes and goes, and closes the way while it is there. As wide as the picture |
+| `gas-unknown` | the mark for gas that the game does not tell about, as it is too far away |
+| `gas-far`, `gas-unknown-far` | the same two where they are small, with fewer and bolder lines |
 | `scan` | the button of the widescan |
 | `found-npc`, `found-monster` | what a widescan found |
 | `exit`, `portal` | a way to another map |

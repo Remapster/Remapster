@@ -33,7 +33,13 @@ const THICK_LEAST: f32 = 3.0;
 const THICK_FAR: f32 = 6.0;
 /// What is left of a gate whose way is free.
 const LEFT: f32 = 0.2;
-/// So many seconds a gate changes over between what the game says of it and the mark for one that nobody knows.
+/// Gas is at least this wide, in pixels on a screen 1080 high.
+const GAS_LEAST: f32 = 18.0;
+/// Gas narrower than this, in pixels on a screen 1080 high, has pictures with fewer and bolder lines.
+const GAS_FAR: f32 = 40.0;
+/// So many seconds it takes to come and to go.
+const GAS_SPREADS: f32 = 1.0;
+/// So many seconds a gate or gas changes over between what the game says of it and the mark for one that nobody knows.
 const FADES: f64 = 0.3;
 /// More dashes than this on one side of a gate become longer ones.
 const DASHES: f32 = 40.0;
@@ -188,6 +194,23 @@ impl Moving {
                     }
                     pictures = true;
                 }
+                MoverKind::Gas => {
+                    let (at, wide) = (on.view.place(one.at), wide(one, on.view.pixels_per_unit, on.scale));
+                    let parts = if wide < GAS_FAR * on.scale {
+                        [Part::GasFar, Part::GasUnknownFar]
+                    } else {
+                        [Part::Gas, Part::GasUnknown]
+                    };
+                    let known = known(&self.doors, one.door);
+                    let sure = known.map_or(0.0, |d| d.sure);
+                    let there = sure * known.map_or(0.0, |d| d.closed(clock, GAS_SPREADS));
+                    for (part, strong) in parts.into_iter().zip([there, 1.0 - sure]) {
+                        if strong > 0.0 {
+                            self.art.draw(&mut on, part, at, [wide; 2], 0.0, faint(WHITE, strong));
+                        }
+                    }
+                    pictures = true;
+                }
             }
         }
         let (mut sizes, pixel) = (Sizes::default(), on.tiles.pixel());
@@ -208,6 +231,14 @@ impl Moving {
                         let thin = thick.min(THICK_FAR * on.scale);
                         enlarge(&mut sizes, Part::GateFar, thin);
                         enlarge(&mut sizes, Part::GateUnknownFar, thin);
+                    }
+                    MoverKind::Gas => {
+                        let wide = wide(one, 1.0 / pixel, on.scale);
+                        enlarge(&mut sizes, Part::Gas, wide);
+                        enlarge(&mut sizes, Part::GasUnknown, wide);
+                        let small = wide.min(GAS_FAR * on.scale);
+                        enlarge(&mut sizes, Part::GasFar, small);
+                        enlarge(&mut sizes, Part::GasUnknownFar, small);
                     }
                 }
             }
@@ -249,6 +280,11 @@ fn arrow([w, h]: [f32; 2], scale: f32) -> f32 {
 /// How thick a gate is where a map unit has so many pixels.
 fn thickness(gate: &Mover, pixels: f32, scale: f32) -> f32 {
     (gate.size[1].max(THICK) * pixels).max(THICK_LEAST * scale)
+}
+
+/// How wide the picture of gas is where a map unit has so many pixels: as the gas itself, so that it covers no more than that.
+fn wide(gas: &Mover, pixels: f32, scale: f32) -> f32 {
+    (gas.size[0].max(gas.size[1]) * pixels).max(GAS_LEAST * scale)
 }
 
 fn known(doors: &[Known], door: Door) -> Option<&Known> {

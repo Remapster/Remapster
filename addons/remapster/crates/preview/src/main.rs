@@ -68,7 +68,7 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --type TEXT      and types a name there
   --ship EAST,NORTH,HEADING  a ship is there, on a map to which ships come
   --lift DOOR,HEIGHT,WAY   a lift such as @6l0 is so high, in yalms, and runs up, down or not at all: 1, -1 or 0
-  --close DOOR,AGE a door of the game such as _6ke, open until then, has closed so many seconds ago: a bridge goes up, a gate closes. The last AGE is that of all
+  --close DOOR,AGE a door of the game such as _6ke, open until then, has closed so many seconds ago: a bridge goes up, a gate closes, gas comes. The last AGE is that of all
   --free DOOR      a door of the game such as _472 whose way is free
   --layer NAME     switches a layer on or off, in both views; the route only on the full map";
 
