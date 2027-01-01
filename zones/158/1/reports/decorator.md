@@ -1,4 +1,16 @@
-# Decorator, map 158/1, round r2
+# Decorator, map 158/1, regeneration run of 2026-12-31, round r0
+
+## Changed in this run
+- Remark west-stairs-go-on, done: dashes along the inner rim of the south-west spiral, from (813,1216) to (822,1200) round (832,1216), radius 19. None along the outer rim.
+- The teleport platform in F-6 has the name "Middle Delkfutt's Tower" beside it, type door, no arrow (N-02). It stands on two lines, left of the hall: it does not fit inside.
+- Nothing else changed.
+
+## Unsure of in this run
+- The south-east spiral has no dashes: its inner rim is a closed wall all round, and the remark names the west only. An editor may want the two to match.
+- The name is outside the hall's wall, so it could be read as the name of the hall. A leader would have to cross the hall's wall and the platform's ring, so there is none.
+- The ticket puts the platform at about (795,790); the drawing and the brief have its middle at (811,811). I used the latter.
+
+# Earlier run, 2026-12-27, round r2
 
 ## Changed in r2
 - F004, fixed: the label "Tenth Floor" stands where the game map prints it. In r0 I had left it out, wrongly taking it for part of the title.
