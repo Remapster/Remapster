@@ -1,15 +1,10 @@
-import json,subprocess,re,collections
+import json
 p='out/review-delta.json'; d=json.load(open(p))
-o=subprocess.run(['./mgpy','svgq.py','doors'],capture_output=True,text=True).stdout
-g=collections.defaultdict(list)
-for l in o.splitlines():
-    m=re.match(r'door (\S+) at \S+ (\w-\d+)/\w\d: (wall through|no line)',l)
-    if m and m[1] not in g[m[2]]: g[m[2]].append(m[1])
-for c,ds in g.items():
-    if 'door box' not in d['coverage'][c]: d['coverage'][c]+='; '+', '.join(ds)+': the door box reaches into the bank or stands in the open, the path itself is open'
-print(dict(g))
-d['summary']="The way into the arena of Yumcax is closed at both blocks as the remark asks, and nothing else was lost. The maze of paths, its arenas, dead ends and three tunnels match the height map, both exits are reachable and both labels are clear. The slivers in the root ring are gone; nothing is left to fix."
-d['remarks']={"cartographer:arena-closed":"followed"}
-d['new']=[]
-d['changes']=[{"id":"F001","status":"fixed","why":"At zoom 8 no floor colour shows between arena-roots and wall-1 any more, in the four corners neither; the wall keeps its full width and the ring stays open in the south-east. The small overlap decor-check names is meant."}]
+d['summary']="The teleport from Cirdas Caverns has no name, as the remark teleport-name asks, and nothing of the map was lost. The maze, its arenas, dead ends and three tunnels match the height map in all 38 cells; both exits are reachable and both labels are clear. One low point goes to the editors: nothing shows how people get into the closed arena of Yumcax."
+d['remarks']={"decorator:teleport-name":"followed: no name stands at (1065,1469) in H-11, nor at the data's own marker at (1152,1388) in I-11",
+"decorator:ticket-2026-12-31":"followed: checked first and left as it is, since teleport-name settles that people only arrive there; the handoff teleport-arrival-only says so"}
+d['new']=[{"role":"data","cell":"E-9/d3","box":[664,1140,704,1200],"ids":["wall-52","wall-53"],"severity":"low","category":"missing",
+"title":"No jump shows the way into the closed arena of Yumcax",
+"text":"The way into the arena is closed at wall-52 and wall-53, as the remark arena-closed asks, and those walls are right. The same remark says that players enter with a key item. E-13 (2026-12-31) has a red dashed line for the way into a battlefield and out again, and E-14 a key at its end for a key item; the map has neither, so a player sees a closed path and an arena with no way in. Right would be an entry for it in the zone's jumps.json, from the place where people use the key item to the place in the arena where they arrive, with the key. Neither place is in the data I have, so an editor has to say them, or say that this arena needs no jump."}]
+d['changes']=[]
 json.dump(d,open(p,'w'),indent=1)
