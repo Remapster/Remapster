@@ -1,12 +1,12 @@
 # Decorator, map 198/14, round r0
 
-There were no remarks and no findings.
+There were no remarks for the decorator and no findings. The remark chamber-round is the cartographer's; its plain round wall is in the floorplan. I checked the decor against it and changed nothing in `decor.svg` or `labels.json`.
 
-- **Landmark**: the machine in the middle of the round chamber, about 10 yalms across. The game map leaves it out; it is drawn because people walk round it. It has the paper colour inside, no gold.
-- **Water, stairs**: none. The floor of the chamber and of the way in has no flight; the patterned disc lies only 0.4 yalm lower and stays plain floor.
+- **Landmark**: the machine in the middle of the round chamber, about 10 yalms across, stays as it was, as chamber-round asks. The new wall leaves about 15 px or more of free floor all round it. It has the paper colour inside, no gold.
+- **Water, stairs**: none. The patterned disc round the machine lies only 0.4 yalm lower and stays plain floor.
 - **Labels**: none. The game map prints no name but the title, and the map has no exits.
 
 Unsure of:
 
-- Whether the editors want the machine, as the game map does not show it. To take it out, remove `machine` from `decor.svg`.
-- Its footprint is measured from 3D pictures, to about 1 px. The arms lean outward higher up; only what stands on the floor is drawn.
+- The machine's footprint was measured from 3D pictures in the run of 2026-12-27, to about 1 px, and was not measured again. The arms lean outward higher up; only what stands on the floor is drawn.
+- At normal size the two arms of the machine are small, and their paper fill hardly shows.
