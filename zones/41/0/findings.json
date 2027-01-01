@@ -113,6 +113,33 @@
     "whole": "ways, walls, water, chains and islets are as on the original and the game map, and the floor fits the walkable data; no exit arrow is left. The name Dynamis - Qufim at H-7 to J-7 is wrong here, see the finding"
    },
    "summary": "The map is Qufim Island as the approved original has it, with its three ways out closed by a wall and nothing drawn behind them; the names of the tower and the two teleports, and Jeuno's banner, are gone as they should be. One name that came in from the original is wrong here: Dynamis - Qufim with its leader, which marks the way into this very zone."
+  },
+  {
+   "loop": 5,
+   "round": 1,
+   "at": "2027-01-01T07:28Z",
+   "reviewed": {
+    "decor.svg": "005c4ad91546be8bf0d73baba5bfc74f27c24906",
+    "drawing.svg": "8250f743d59bc16fc211640a23f90a186025fad0",
+    "labels.json": "3ef5679c4f3d43d6dbc22106a998e880c8eb7ae2",
+    "map.svg": "9f3fdadc1f1ba58154d30c3587de2171ddf1f178"
+   },
+   "coverage": {
+    "H-7": "dot and leader are gone; the narrow way is open and its walls whole, the pit keeps its water and line",
+    "I-7": "the name and its leader are gone, no rest; the east field's wall and the pale ledge-3 are whole",
+    "H-8": "ways between the plateaus open, walls join, the south shore is clean",
+    "I-8": "the chain meets the wall, the tunnel's mouth is open with dashed sides",
+    "G-6": "Outpost reads clearly; 2 px from the buttress as on the original; the field and the chain are clean",
+    "H-6": "the coast and the plateau's walls join, the way south is open",
+    "G-7": "walls, chain and the pale ledge-1 on the plateau are as on the original, ways open",
+    "I-6": "the coast is one clean line; the free end of ledge-3 tapers, as on the original",
+    "J-6": "only the coast and the sea, clean; bare land south of it, where the name stood",
+    "G-8": "the way east between the plateaus is open, walls and shore join, nothing left of the old teleport name",
+    "J-8": "the tunnel's east mouth and the bend south are open, the crystal chain stands on the coast as on the original; no rest of the name north of it",
+    "K-8": "one clean coast line with the sea south of it",
+    "K-6": "one clean coast line, sea and bare land"
+   },
+   "summary": "The map is Qufim Island as the approved original has it, with its three ways out closed by a wall and nothing drawn behind them. The name Dynamis - Qufim is gone with its leader and dot, and the ground it stood on is clean. Nothing more to change."
   }
  ],
  "findings": [
@@ -131,7 +158,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 5,
    "raised": 0,
    "title": "Dynamis - Qufim is named as a way out on its own map",
@@ -153,6 +180,13 @@
      "changed": [
       "teleport.dynamis_hieroglyphics:41"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Label, leader and dot are gone from labels.json and from the map; the narrow way at (1041, 892) is clear and open, and the walls and ledge-3 beside it are whole. Outpost and Sea of Shu'Meyo are unchanged."
     }
    ]
   }
