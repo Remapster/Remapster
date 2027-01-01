@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -57,12 +57,29 @@
     "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
     "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "460e05d82053818f4e455c4c4a2e4e2574d0ca80",
+    "drawing.svg": "1b167a223e98b42323153d356328078d55f68d77",
+    "edges.geojson": "a3b1da6fb7ecd1820d65f7fb4db46284f906a6b5",
+    "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+    "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+    "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
+    "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-balcony-arrows",
-   "text": "The ten balconies have no red arrow on purpose (remark no-drop-balconies): in the game an unseen wall stops people at the edge. Their ledge lines stay whole. F005 is withdrawn.",
    "applies_to": {
     "box": [
      1010,
@@ -71,6 +88,8 @@
      518
     ]
    },
+   "id": "no-balcony-arrows",
+   "text": "The ten balconies have no red arrow on purpose (remark no-drop-balconies): in the game an unseen wall stops people at the edge. Their ledge lines stay whole. F005 is withdrawn.",
    "for": [
     "reviewer"
    ],
@@ -88,13 +107,13 @@
     ]
    },
    "id": "machine-drawing",
-   "text": "The machines are drawn after the words of F006 and the texture. The drawing of 35/2 is not in the decorator's folder, so nobody has compared the two yet. Unchanged in this run: the small hooks at the ring's ends and the thick band at (1024, 1088), which the review of F006 names, are still there, to be settled together with 35/2.",
+   "text": "F006, remark ticket-2026-12-31: at the start of this run the machines were no longer two closed rings, but one open ring on three legs. Their legs still ran on to the walls in the finished map, because compose draws an open line end on to a wall about 6 px away. So each machine is now made of closed shapes in rm-f-ink, 2.5 px thick like rm-s-building, on purpose: ring radius 7 px, opening 70 degrees towards the arm, legs 120 degrees apart that end 12 px from the middle, about 3.5 px clear of the wall line behind. The drawing of 35/2 is not in the decorator's folder, so the likeness still has to be compared. If 35/2 or 35/4 draw their legs as open lines, look there for the same fault.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -106,13 +125,13 @@
     ]
    },
    "id": "machine-on-platform-edge",
-   "text": "In the south room the machine's ring lies on the outline of the platform on purpose, as the brief's machine-bridge has it. Its three legs go out over the light shaft, which has no fill (remark light-shafts-not-brown).",
+   "text": "In the south room the ring lies on the outline of the platform on purpose, as the brief's machine-bridge has it, so the two read as one thick line. Its ends meet the sides of the bridge. The back leg is shorter here, 10.5 px from the middle in place of 12: only 4 px are free between the platform's line and the rim of the light shaft, and a longer leg would close the gap.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "id": "no-names",
@@ -175,6 +194,24 @@
    },
    "outputs": {
     "decor.svg": "2fc90009e8a0387b728603ec652a4f231d142877",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "460e05d82053818f4e455c4c4a2e4e2574d0ca80",
+    "drawing.svg": "1b167a223e98b42323153d356328078d55f68d77",
+    "edges.geojson": "a3b1da6fb7ecd1820d65f7fb4db46284f906a6b5",
+    "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+    "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+    "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
+    "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+   },
+   "outputs": {
+    "decor.svg": "ac08851a06f6af6b3c01039353d35d03398b0701",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
