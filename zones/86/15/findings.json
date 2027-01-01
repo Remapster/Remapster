@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "86/15",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -92,6 +92,40 @@
     "H-10": "Unchanged: the southern dead end is closed all round."
    },
    "summary": "The map is complete and nothing is left to change. The ponds have soft shores, the walls round the two flooded caves step back, and all four passages are open."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T07:28Z",
+   "reviewed": {
+    "decor.svg": "f26fc3e8ba12e0f4804a6ffd1cb5b6bcfc34e126",
+    "drawing.svg": "7d7bdfb81a9d10b06c4419396fa0515ba2e910be",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "98de66a56d3c724b2d69b6610cb2fd2aa26f305e"
+   },
+   "coverage": {
+    "H-6": "the way to 86/9 runs on and fades, open, sides solid",
+    "G-7": "pond-northwest fills its nook to the rock, thin edge in the mouth, full wall",
+    "H-7": "pond-north-tunnel (1000, 856) lies wall to wall in the tunnel, a thin edge on both shores, no wall across; walls join, stair lines on the climb",
+    "I-6": "the way to 86/11 runs on and fades, open, solid sides",
+    "J-6": "only bare paper, and the top of pond-northeast's wall at its foot; right",
+    "I-7": "walls join, two flights of rock steps, the junction is open all round",
+    "J-7": "pond-northeast with its pale wall is as before; pond-east-tunnel (1304, 936) lies wall to wall, a thin edge on both shores, no wall across",
+    "G-8": "the cavern's west wall runs on without a gap",
+    "H-8": "pond-cavern-north (992, 976) and pond-cavern-south (1012, 1000) stand in the cavern in the pond colour with a thin edge, floor all round; the boulder's three ledges are open on purpose",
+    "G-9": "pond-southwest-tunnel (940, 1128) lies wall to wall, a thin edge on both shores, no wall across; the way to 86/14 is open and fades",
+    "H-9": "pond-south with its pale wall is as before; rock steps and walls join",
+    "I-8": "rock steps on the climb, walls join, no gap",
+    "J-8": "pond-far-east-tunnel (1320, 980) lies wall to wall, a thin edge on both shores, no wall across; the dead end below is closed",
+    "I-9": "bare paper, nothing of the data here; right",
+    "K-8": "the way to 86/11 in the east runs on and fades, open, solid sides",
+    "H-10": "the dead end is closed all round, as the ground is"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: the brief's table lists all six hollows as deep water, and each is now cut out of the floor along the edge of the hollow in the data, with no wall across the way",
+    "decorator:ticket-2026-12-31": "followed: the brief's table lists all six hollows as deep water, and each is now filled with the pond colour up to its shore, with a thin edge and no gap to floor or wall"
+   },
+   "summary": "All six hollows that ticket-2026-12-31 names are in the brief's table as deep water and are now ponds, with no wall across any way; the three side caves and the rest of the cave are as they were. All four passages are open and the map is easy to follow. Only a blemish is left: the shores people wade across in the tunnels are as strong as those of any pond."
   }
  ],
  "findings": [
@@ -302,6 +336,43 @@
    "title": "The two flooded caves have full wall lines, not pale ones",
    "text": "People cannot walk into the flooded cave behind the pool, so its lines step back to half opacity (F-03). 86/14 does this with data-unreached=\"1\" on the cave's wall; 86/10 and 86/11 have a pale edge there too. Here the lines round pond-northeast (wall-1) and pond-south (wall-2, at about (1056,1125)) have their full strength. Right: mark the parts round the two caves as unreached. The small nook of pond-northwest keeps its full wall. Also in: H-9.",
    "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "H-7/b1",
+   "box": [
+    994,
+    846,
+    1010,
+    866
+   ],
+   "ids": [
+    "pond-north-tunnel-edge-1",
+    "pond-north-tunnel-edge-2",
+    "pond-southwest-tunnel-edge-1",
+    "pond-southwest-tunnel-edge-2",
+    "pond-east-tunnel-edge-1",
+    "pond-east-tunnel-edge-2",
+    "pond-far-east-tunnel-edge-1",
+    "pond-far-east-tunnel-edge-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The shores people wade across in the four tunnels are not lighter",
+   "text": "Four ponds fill a tunnel from wall to wall, and people walk on through the water. Their eight shore lines across the way have the same strength as the edge of a pond nobody crosses (rm-s-water_edge, 60 %). S-04 wants a much lighter line where players walk into the water to cross it, so that the way does not look shut. Right: on the same points, the cartographer draws these eight shores in walls as rm-s-water_edge with data-landing=\"1\", which compose makes lighter, and tells the decorator in a handoff to take out its eight edge lines named here, so that no shore is drawn twice. The pond fills stay, and so do the edges of the two ponds in the big cavern and of the three side caves. Also in: G-9, J-7, J-8.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -176,7 +176,33 @@
     "cartographer:ticket-2026-12-31",
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "f26fc3e8ba12e0f4804a6ffd1cb5b6bcfc34e126",
+      "drawing.svg": "7d7bdfb81a9d10b06c4419396fa0515ba2e910be",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "98de66a56d3c724b2d69b6610cb2fd2aa26f305e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "H-7/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The shores people wade across in the four tunnels are not lighter"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "ff6edd55f47e",
+      "decorator:ticket-2026-12-31": "ff6edd55f47e"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -187,7 +213,43 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "ff6edd55f47e",
+     "decorator:ticket-2026-12-31": "ff6edd55f47e"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+      "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+      "walkable.geojson": "b5231bd1f68dfc958dc1c706e3c6aef754affbb2"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "3d2bb6acc7a3b13063c9c095316c40ea4ea8c0ab",
+      "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+      "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+      "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+      "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+      "walkable.geojson": "b5231bd1f68dfc958dc1c706e3c6aef754affbb2"
+     },
+     "decorator": {
+      "decorator.feedback.json": "b15c7ed6be3a1eb35a5232e800171b10cf028f3f",
+      "drawing.svg": "7d7bdfb81a9d10b06c4419396fa0515ba2e910be",
+      "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+      "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+      "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+      "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+      "walkable.geojson": "b5231bd1f68dfc958dc1c706e3c6aef754affbb2"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -230,6 +292,16 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 3 started: regeneration ticket #1878; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
