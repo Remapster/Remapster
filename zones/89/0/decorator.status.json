@@ -38,12 +38,53 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c918da2ac8c2a0557b3b793af04d73bd352c18b3",
+    "drawing.svg": "5a52ff16903080478c3dd0a4ff07724faaf4c134",
+    "edges.geojson": "cc0f449dff3b2dd25c409828da92cff3e3ba3938",
+    "features.geojson": "1a0d15c1d98369fc037fe81c6c88fb72136c53e3",
+    "frame.json": "9a48007401dae3db9bc637d37c783f094dd8af21",
+    "trim.json": "9e58dea704cd392affd4a71b279f18410f6444a0",
+    "walkable.geojson": "b7f101a2feee52951d22dca620150399aa96fa0d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c918da2ac8c2a0557b3b793af04d73bd352c18b3",
+    "drawing.svg": "0b8ee3941472dcc863efeeb5d4c8cf149fe16659",
+    "edges.geojson": "cc0f449dff3b2dd25c409828da92cff3e3ba3938",
+    "features.geojson": "1a0d15c1d98369fc037fe81c6c88fb72136c53e3",
+    "frame.json": "9a48007401dae3db9bc637d37c783f094dd8af21",
+    "trim.json": "9e58dea704cd392affd4a71b279f18410f6444a0",
+    "walkable.geojson": "b7f101a2feee52951d22dca620150399aa96fa0d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "east-lake-end",
-   "text": "The lake ends at about x 1870 and fades out there, as on the game map, and is not drawn on to the edge of the map. The two shore lines end free at the same place.",
    "applies_to": {
     "box": [
      1760,
@@ -52,6 +93,8 @@
      1262
     ]
    },
+   "id": "east-lake-end",
+   "text": "The lake ends at about x 1870 and fades out there, as on the game map, and is not drawn on to the edge of the map. The two shore lines end free at the same place.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +103,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "two-pashhow-labels",
-   "text": "The game map prints Pashhow Marshlands once for both exits. They lie about 230 px apart, more than the 160 px of E-05, so each has its own label.",
    "applies_to": {
     "box": [
      900,
@@ -70,6 +111,8 @@
      490
     ]
    },
+   "id": "two-pashhow-labels",
+   "text": "The game map prints Pashhow Marshlands once for both exits. They lie about 230 px apart, more than the 160 px of E-05, so each has its own label.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +121,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "guntower-fill",
-   "text": "decor-check reports the guntower's fill on wall-t960c3: meant, the landmark has the same outline as that wall. The leader's dot stands in the middle of the building, where there is no floor.",
    "applies_to": {
     "box": [
      1146,
@@ -88,12 +129,32 @@
      1081
     ]
    },
+   "id": "guntower-fill",
+   "text": "decor-check reports the guntower's fill on wall-t960c3: meant, the landmark has the same outline as that wall. The leader's dot stands in the middle of the building, where there is no floor.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "shut-gates",
+   "applies_to": {
+    "box": [
+     1304,
+     450,
+     1318,
+     466
+    ]
+   },
+   "text": "Remark ticket-2026-12-31, R-03: the two thin lines across the way are a wooden gate that stands shut (_2h0). The same at _2h1 (1535, 540) and _2h2 (384, 1818). They are 2.5 px apart, as the way is narrower than 12 px, and lie about 1 px south of the gate in the data so that the walls run on past them. They are plain: nothing in this folder says whether a gate needs a key or an item. The second gate at the south end of each gate house is raised, so it has no mark.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -129,6 +190,60 @@
    "outputs": {
     "decor.svg": "9b6a99459e8a78a103bb9d5275f27a81b6178ab1",
     "labels.json": "2f78a272035a2ccb39e1e1395f95254cbb9b9ea3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c918da2ac8c2a0557b3b793af04d73bd352c18b3",
+    "drawing.svg": "5a52ff16903080478c3dd0a4ff07724faaf4c134",
+    "edges.geojson": "cc0f449dff3b2dd25c409828da92cff3e3ba3938",
+    "features.geojson": "1a0d15c1d98369fc037fe81c6c88fb72136c53e3",
+    "frame.json": "9a48007401dae3db9bc637d37c783f094dd8af21",
+    "trim.json": "9e58dea704cd392affd4a71b279f18410f6444a0",
+    "walkable.geojson": "b7f101a2feee52951d22dca620150399aa96fa0d"
+   },
+   "outputs": {
+    "decor.svg": "288d93849ee7e944445563fcde2c81f6e663e9e8",
+    "labels.json": "2f78a272035a2ccb39e1e1395f95254cbb9b9ea3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c918da2ac8c2a0557b3b793af04d73bd352c18b3",
+    "drawing.svg": "5a52ff16903080478c3dd0a4ff07724faaf4c134",
+    "edges.geojson": "cc0f449dff3b2dd25c409828da92cff3e3ba3938",
+    "features.geojson": "1a0d15c1d98369fc037fe81c6c88fb72136c53e3",
+    "frame.json": "9a48007401dae3db9bc637d37c783f094dd8af21",
+    "trim.json": "9e58dea704cd392affd4a71b279f18410f6444a0",
+    "walkable.geojson": "b7f101a2feee52951d22dca620150399aa96fa0d"
+   },
+   "outputs": {
+    "decor.svg": "b2ca197965726c8b8db06239f94bd05c2374c1a1",
+    "labels.json": "6aedf3d11b92484f301e45d2cf8c592bbe861366"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c918da2ac8c2a0557b3b793af04d73bd352c18b3",
+    "drawing.svg": "0b8ee3941472dcc863efeeb5d4c8cf149fe16659",
+    "edges.geojson": "cc0f449dff3b2dd25c409828da92cff3e3ba3938",
+    "features.geojson": "1a0d15c1d98369fc037fe81c6c88fb72136c53e3",
+    "frame.json": "9a48007401dae3db9bc637d37c783f094dd8af21",
+    "trim.json": "9e58dea704cd392affd4a71b279f18410f6444a0",
+    "walkable.geojson": "b7f101a2feee52951d22dca620150399aa96fa0d"
+   },
+   "outputs": {
+    "decor.svg": "b2ca197965726c8b8db06239f94bd05c2374c1a1",
+    "labels.json": "51c56ceb91c214a5328eec3d14989926f7d63a60"
    }
   }
  ]
