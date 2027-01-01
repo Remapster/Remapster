@@ -36,13 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "931a002ea0e9c3da9af2d41581570ecbca9e4ef3",
+    "edges.geojson": "8c5e991f5062566a4e38ee9ee201d39146e133d7",
+    "features.geojson": "10efa32be9254077aaecdd58d17f50f94e6147aa",
+    "frame.json": "13af7842bb3b65cbd5f9ae2d038e62d3327f7354",
+    "trim.json": "a4ca5df81a2ade2b9e6fb6759775d8d62bdc4067",
+    "walkable.geojson": "9dbcc97a25e8a780bd0769ca970e1da688abb129"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "terrace-drop",
-   "meant": true,
-   "text": "The terrace lies 4.5 yalms under the hall, and no stairs or ramp join them in the data. The ledge with the rounded balcony is drawn on purpose; the game map has no line there. So the terrace is an island on the drawing. The marker map_to_a stands on it.",
    "applies_to": {
     "box": [
      958,
@@ -51,18 +66,18 @@
      1180
     ]
    },
+   "id": "terrace-drop",
+   "meant": true,
+   "text": "The terrace lies 4.5 yalms under the hall. Nobody gets there: an unseen wall stands on the edge, tried in the game. So its outer wall (wall-tb9d71) is pale on purpose, by ticket-2026-12-31 and F-03. The ledge with the rounded balcony, the walls of the hall and the terrace floor stay at full strength; the game map has no line at the ledge. No arrow belongs here. The marker map_to_a stands on the balcony, which is part of the hall.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "no-exits",
-   "meant": true,
-   "text": "The brief lists no exit and no passage, so the whole map counts as an island. The chambers, the corridors, the hall and the north stairs hang together through the doorways.",
    "applies_to": {
     "box": [
      800,
@@ -71,6 +86,9 @@
      1149
     ]
    },
+   "id": "no-exits",
+   "meant": true,
+   "text": "The brief lists no exit and no passage, so the whole map counts as an island. The chambers, the corridors, the hall and the north stairs hang together through the doorways.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,16 +98,16 @@
    "at": "2026-12-27"
   },
   {
+   "applies_to": {
+    "box": [
+     800,
+     832,
+     1040,
+     1072
+    ]
+   },
    "id": "joined-walls",
    "text": "Between a chamber and a corridor the data has two walls about 5 px apart with a short doorway through them. They are drawn as one wall with one opening, so the corridors run up to 6 px longer than in the traced lines. At the doors _20b and _20q the one wall stands at the door.",
-   "applies_to": {
-    "box": [
-     800,
-     832,
-     1040,
-     1072
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -98,16 +116,16 @@
    "at": "2026-12-27"
   },
   {
+   "applies_to": {
+    "box": [
+     800,
+     832,
+     1040,
+     1072
+    ]
+   },
    "id": "doorway-width",
    "text": "Each doorway is 10 px between the line ends, which leaves about 7 px clear between the inked ends; the doors measure 6.4 px. The game map draws the corridors open at full width there (R-06). svgq doors says 'no line' at _20b and _20q only because the wall ends lie just outside its search.",
-   "applies_to": {
-    "box": [
-     800,
-     832,
-     1040,
-     1072
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -116,8 +134,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "north-stairs-shown",
-   "text": "The way behind the door _20q is not on the game map, but the data has walkable floor there. Its stairs climb north from 0 to 4 yalms, about y 916 to 938, x 1018 to 1030. The drawing has plain floor there. The north end is a closed door and is drawn as wall.",
    "applies_to": {
     "box": [
      1012,
@@ -126,6 +142,8 @@
      960
     ]
    },
+   "id": "north-stairs-shown",
+   "text": "The way behind the door _20q is not on the game map, but the data has walkable floor there. Its stairs climb north from 0 to 4 yalms, about y 916 to 938, x 1018 to 1030. The drawing has plain floor there. The north end is a closed door and is drawn as wall.",
    "for": [
     "decorator",
     "reviewer"
@@ -135,8 +153,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-end-closed",
-   "text": "The east corridor of the hall ends at a closed door with no floor behind it. It is drawn as wall, as on the game map.",
    "applies_to": {
     "box": [
      1085,
@@ -145,6 +161,8 @@
      1068
     ]
    },
+   "id": "east-end-closed",
+   "text": "The east corridor of the hall ends at a closed door with no floor behind it. It is drawn as wall, as on the game map.",
    "for": [
     "decorator",
     "reviewer"
@@ -154,8 +172,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "columns-and-basins",
-   "text": "Not drawn by the cartographer, floor runs on under them: the round columns of the chambers and corridors, the four low three-cornered bases in the hall, and the basins at (982, 1098), (1066, 1098) and (1024, 1124). The game map shows none of them.",
    "applies_to": {
     "box": [
      800,
@@ -164,6 +180,8 @@
      1180
     ]
    },
+   "id": "columns-and-basins",
+   "text": "Not drawn by the cartographer, floor runs on under them: the round columns of the chambers and corridors, the four low three-cornered bases in the hall, and the basins at (982, 1098), (1066, 1098) and (1024, 1124). The game map shows none of them.",
    "for": [
     "decorator",
     "reviewer"
@@ -173,8 +191,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "terrace-columns",
-   "text": "The two small closed outlines on the terrace are thick round columns, solid and with no floor inside. They are no holes and get no mark (F005). The one-way arrow must stay clear of them.",
    "applies_to": {
     "box": [
      991,
@@ -183,13 +199,15 @@
      1132
     ]
    },
+   "id": "terrace-columns",
+   "text": "The two small closed outlines on the terrace are thick round columns, solid and with no floor inside. They are no holes and get no mark (F005). They keep full lines, as ticket-2026-12-31 asks for pale lines on the outer walls only. If the other maps of the zone have them pale, wall-t22a7d and wall-t64252 need the same mark here.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -221,6 +239,22 @@
    },
    "outputs": {
     "drawing.svg": "7d0a74d0087d6babcb768b71912093b7ae37afa9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "931a002ea0e9c3da9af2d41581570ecbca9e4ef3",
+    "edges.geojson": "8c5e991f5062566a4e38ee9ee201d39146e133d7",
+    "features.geojson": "10efa32be9254077aaecdd58d17f50f94e6147aa",
+    "frame.json": "13af7842bb3b65cbd5f9ae2d038e62d3327f7354",
+    "trim.json": "a4ca5df81a2ade2b9e6fb6759775d8d62bdc4067",
+    "walkable.geojson": "9dbcc97a25e8a780bd0769ca970e1da688abb129"
+   },
+   "outputs": {
+    "drawing.svg": "264c6ccf6fa31837b59fd2d82c983b96897d8c61"
    }
   }
  ]

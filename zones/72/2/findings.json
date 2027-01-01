@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/2",
- "next_id": 9,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -78,6 +78,33 @@
     "decorator:platform-stencil": "followed"
    },
    "summary": "The map is clean and every hall, doorway and corridor can be followed. The red arrow at the north ledge is gone with the ledge whole, and the three platforms are the asked stencil at the asked places. No findings; whether the low court should have paler lines is a question for the editors, in the report."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T07:22Z",
+   "reviewed": {
+    "decor.svg": "010376f71bcf535d23d7b23af27b9644b53a6a72",
+    "drawing.svg": "a4dcdc0e303f5f7dfc953189b313ec0a7c9f0cae",
+    "labels.json": "0a8722e5c21af71aba594d06a49104a9ad4a83fb",
+    "map.svg": "1818e302abcab497fbcd86d200793e657370aa45"
+   },
+   "coverage": {
+    "G-7": "bare paper, nothing of the map lies here but the pale tip of the terrace on the border to H-7",
+    "H-7": "the outer wall of the terrace, wall-t9f1eb, is pale; the ledge is whole and full, no arrow, floor and hall walls unchanged, three platforms in place; a dark stub at each foot of the pale wall (raised for compose)",
+    "G-8": "door _206 and the doorways of the north chamber are open gaps in one wall line, corners join",
+    "H-8": "hall walls join, four columns, corridors open to west, east and south; _20u, which doors lists, is a lid in the floor at the south door and needs no opening",
+    "I-7": "bare paper, as on the game map; only the pale tip of the terrace touches its west border",
+    "I-8": "the east corridor ends in a wall at x 1117, as on the game map; a closed door stands there, with no floor or exit behind it",
+    "F-8": "west side of the upper bend, one clean corner, joined to the west chamber",
+    "F-9": "west half of the west chamber; its north and south doorways are open and the walls join",
+    "G-9": "middle corridor, south chamber and lower bend; each doorway is an open gap in one wall line",
+    "H-9": "door _20o is open, the six stair lines run nearly wall to wall, the corridor ends in a wall; the small name beside it is clear of the lines (N-02)"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The terrace beyond the great hall now has a pale outer wall, as Akaden decided; the ledge, the hall's walls and the floor are unchanged and no arrow came back. Every hall, doorway and corridor can be followed. One low finding for compose: a tiny dark stub at each foot of the pale wall."
   }
  ],
  "findings": [
@@ -521,6 +548,36 @@
      "at": "2026-12-27T20:14Z",
      "text": "The red arrow is taken out, since the game lets nobody drop here (tried on 2026-12-27). With it goes its light border, and the ledge has its full colour.",
      "status": "fixed"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "compose",
+   "cell": "H-7/a4",
+   "box": [
+    969,
+    928,
+    973,
+    933
+   ],
+   "ids": [
+    "wall-t9f1eb"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "Dark stubs at the two feet of the pale terrace wall",
+   "text": "Where the pale wall-t9f1eb meets the ledge at (971, 932) and (1077, 932), its last 2 px or so above the ledge line are in full ink, from about y 929 to the ledge. Seen at full size they are two dark dots on the ledge. drawing.svg has the whole wall pale in one piece, so the stubs are not in the drawing; the cartographer's handoff terrace-foot-stubs puts them down to the corner patch of compose. Right is a wall that stays at half strength down to the edge of the ledge line (F-03), with the join still closed (W-04). Both feet are in H-7; other maps with such a pale terrace may have the same.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

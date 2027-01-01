@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/12",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -78,6 +78,33 @@
     "decorator:platform-stencil": "followed"
    },
    "summary": "The decorator followed both remarks: the two red arrows are gone, the ledge lines have no gap, and the four teleporter platforms are the stencil at the given places, where the texture has them. Both halls, their corridors, stairs, exits and names agree with the data and the game map. Nothing new was found."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T06:29Z",
+   "reviewed": {
+    "decor.svg": "605d59ed8b542933388f4a1dce8e6143f2e0c386",
+    "drawing.svg": "701ac8e7e3432398a7838876a10c155a51a4af92",
+    "labels.json": "4b31d7538100a4e8a3247d04006bb48e732de4b2",
+    "map.svg": "3243dbdfcd3c1621407fc4a490e38671c07ccebd"
+   },
+   "coverage": {
+    "G-5": "Exit to Caedarva Mire: the corridor is open to the west and fades out past the door frame wall-102; corner at (908, 692) closed. Clean.",
+    "G-6": "Three door frames with a gap in the middle each, _204 among them, so no line across is right. Five faint stair lines. Corridor walls full and closed. Clean.",
+    "F-7": "Only the pale west tip of the terrace at (833, 927) touches this cell; the lines join there. Clean.",
+    "G-7": "wall-t9fa99.2, wall-td132f.2 and wall-101 are pale; ledge, hall walls, columns and floor are full, no arrow. Two stubs of full line at (843, 892) and (949, 892), raised for compose. Platforms sit as in the texture; the 1 yalm steps the drops check lists are theirs.",
+    "H-7": "Empty paper but for the pale east tip of the terrace at (959, 927). Clean.",
+    "I-8": "Empty paper but for the pale north tip of the south-east terrace at (1121, 1089). Clean.",
+    "I-9": "wall-t9222a.2, wall-te9fc1.2 and wall-201 are pale; ledge, hall walls, columns and floor are full, no arrow. Stubs of full line at (1156, 1099) and (1156, 1205), part of the finding on G-7. Platforms sit as in the texture; the 1 yalm steps the drops check lists are theirs.",
+    "J-9": "Corridor open from the hall to the bend; two door frames with a gap, _203 among them, so no line across is right; five faint stair lines. Clean.",
+    "I-10": "Empty paper; the pale south tip of the terrace at (1121, 1215) ends at its border. Clean.",
+    "K-9": "Exit to Caedarva Mire: open to the north and fading past the door frame wall-202; corner at (1356, 1164) closed; arrow and name above it are clear. Clean."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The cartographer followed ticket-2026-12-31: the outer walls of both low terraces are pale, while the ledges, hall walls, columns and floor are full and no red arrow is back. Halls, corridors, exits, stairs, platforms and names agree with the data and the game map. One blemish is left, for compose: four tiny stubs of full line where the pale walls start."
   }
  ],
  "findings": [
@@ -299,6 +326,39 @@
    "title": "The doorways at both exits are missing",
    "text": "The texture shows a narrow doorway at each exit, at (864, 704) and at (1344, 1120), like those inside the corridors. 72/6, 72/7, 72/8, 72/9, 72/10 and 72/11 draw it at the same spot of their exits; here the corridor runs out at its full width (R-06 on the dungeon page, Z-01). Right: two short jambs at each, x 864 from y 692 to 699 and from 709 to 716, and y 1120 from x 1332 to 1339 and from 1349 to 1356. Keep the way open. Also in: K-9 (wall-t75481, wall-tcae56).",
    "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "G-7/a3",
+   "box": [
+    841,
+    890,
+    951,
+    897
+   ],
+   "ids": [
+    "wall-t9fa99.1",
+    "wall-td132f.1",
+    "wall-t9222a.1",
+    "wall-te9fc1.1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "Full line sticks out into the pale terrace walls",
+   "text": "Where a pale wall of the low terrace starts at the ledge, a stub of full-strength line runs about 2 px past the ledge line into it, at (843, 892) and (949, 892). At zoom 1 and 2 it shows as a small dark dot. Also in: I-9, at (1156, 1099) and (1156, 1205). The drawing is right: wall-t9fa99.1 and its three like end on the ledge. The corner join that compose adds to them in map.svg goes on 3.2 px along the pale wall, for instance from (949, 892) to (949, 895.2). Right is a pale wall that is pale from the edge of the ledge line on, with nothing poking out (W-04, F-03). The handoff pale-joins describes the same.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

@@ -189,6 +189,92 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1862",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "561f892246b1d7a924e7ee7cf516f7ec111aad69",
+      "drawing.svg": "eaa76f389591a77dfeccc222ee8044737344c6e6",
+      "labels.json": "630c439520421d87f3bb643f2bb3fc532e76aaf7",
+      "map.svg": "7fb2fa0017c2632c1aee0760e887d67eed64ff1c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "H-8/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The pale wall has a darker stub at both ends"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "0fe77883c780",
+      "decorator:no-drop-west-hall": "f178974dd358",
+      "decorator:platform-stencil": "1d80f3368c76"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:no-drop-west-hall",
+     "decorator:platform-stencil"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "0fe77883c780",
+     "decorator:no-drop-west-hall": "f178974dd358",
+     "decorator:platform-stencil": "1d80f3368c76"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "91fb0962c68a57ab34a78a0e2f34a10af6726f51",
+      "frame.json": "9fdb0634255cb3b8b0c018d567b9718abb53e295",
+      "walkable.geojson": "b61292df5d860eb1e8a62e1d31737ea4a8b36a6e"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "48dae95cd44cf945609adddfe61d55a7c88fe38a",
+      "edges.geojson": "474f39b9fa09bb1cf852020e8cc22f88f31685c5",
+      "features.geojson": "91fb0962c68a57ab34a78a0e2f34a10af6726f51",
+      "frame.json": "9fdb0634255cb3b8b0c018d567b9718abb53e295",
+      "trim.json": "2ebb90a210471c85318a16e02ec91ce3ba4d0d79",
+      "walkable.geojson": "b61292df5d860eb1e8a62e1d31737ea4a8b36a6e"
+     },
+     "decorator": {
+      "decorator.feedback.json": "b0416527616de8bba948ab36123ba0a6b45731d3",
+      "drawing.svg": "eaa76f389591a77dfeccc222ee8044737344c6e6",
+      "edges.geojson": "474f39b9fa09bb1cf852020e8cc22f88f31685c5",
+      "features.geojson": "91fb0962c68a57ab34a78a0e2f34a10af6726f51",
+      "frame.json": "9fdb0634255cb3b8b0c018d567b9718abb53e295",
+      "trim.json": "2ebb90a210471c85318a16e02ec91ce3ba4d0d79",
+      "walkable.geojson": "b61292df5d860eb1e8a62e1d31737ea4a8b36a6e"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -236,6 +322,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 4 started: regeneration ticket #1862; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "b572d3c21fcf103d876c24338fa84f0d9fd3224d",
+    "edges.geojson": "85022b2576b23713c8aa0db99fd1ddfc97ea29b2",
+    "features.geojson": "b2cc6395d2f1a79f03519f5c16d7b8f477197bed",
+    "frame.json": "f624bddb7d4bb7e6c98fb42d8e97f57770b91183",
+    "trim.json": "ac16014072ffc18c3f0c4c75e7d1833bd8bc9e5f",
+    "walkable.geojson": "9948b46fc490bd6706c68efd0231c9ef1c860ba9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "balcony-ledge",
-   "meant": true,
    "applies_to": {
     "box": [
      960,
@@ -33,21 +49,42 @@
      966
     ]
    },
-   "text": "The line round the balcony and along v 964 is a ledge the game map does not draw: the lower hall north of it lies 4.5 yalms below the hall. No stairs or ramp joins the two in the data, so the lower hall is an island on purpose. Whether people can jump down is not settled, so I ask for no red arrow.",
+   "id": "balcony-ledge",
+   "meant": true,
+   "text": "The line round the balcony and along v 964 is a ledge the game map does not draw: the lower hall north of it lies 4.5 yalms below the hall. An unseen wall on the edge stops people (tried in the game on 2026-12-27), and no other way in is known, so the lower hall is an island on purpose. The ledge bounds the hall people walk in and keeps its full strength. No red arrow belongs here.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "narrow-exit",
-   "meant": true,
+   "applies_to": {
+    "box": [
+     956,
+     900,
+     1092,
+     966
+    ]
+   },
+   "id": "lower-hall-pale",
+   "text": "By the remark ticket-2026-12-31 the outer walls of the lower hall are pale on purpose: wall-1, wall-tc6f88 and wall-t3059b have data-unreached=\"1\". The remark says the outer walls only, so the ledge, the walls of the hall, the floor and the two columns (wall-t2c83a, wall-t5e39c) are unchanged. F-03 alone would make the columns pale too, as finding F005 proposed; compare them with the other maps of the zone (Z-01).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
    "applies_to": {
     "feature": "z20e"
    },
+   "id": "narrow-exit",
+   "meant": true,
    "text": "The two short walls at v 1184 are the doorway to Mount Zhayolm at its true width of about 4 yalms. The way through it is open.",
    "for": [
     "decorator",
@@ -58,7 +95,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "narrow-doorways",
    "applies_to": {
     "box": [
      944,
@@ -67,6 +103,7 @@
      1190
     ]
    },
+   "id": "narrow-doorways",
    "text": "The doorways at (1024, 1056), (1024, 1120), (992, 1152) and (960, 1184) are drawn at their true width, about 7 px clear. The game map draws them as wide as the corridor. The door check says 'no line' at _209 only because the walls end just outside its search band.",
    "for": [
     "decorator",
@@ -77,7 +114,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-end",
    "applies_to": {
     "box": [
      944,
@@ -86,6 +122,7 @@
      1232
     ]
    },
+   "id": "south-end",
    "text": "Past the exit the way runs on to v 1217 and fades. The data's corner piece that turns east behind the zone line is left out, as on the game map.",
    "for": [
     "decorator",
@@ -96,7 +133,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "two-columns",
    "applies_to": {
     "box": [
      990,
@@ -105,6 +141,7 @@
      959
     ]
    },
+   "id": "two-columns",
    "text": "The two small closed outlines are thick columns on the lower floor, not holes. The game map does not draw them.",
    "for": [
     "decorator",
@@ -115,7 +152,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-seen",
    "applies_to": {
     "box": [
      1012,
@@ -124,6 +160,7 @@
      1101
     ]
    },
+   "id": "stairs-seen",
    "text": "Stairs in the corridor, from 0 yalms at the north end up to 4 yalms at the south end; the flight is about x 1018 to 1030.",
    "for": [
     "decorator"
@@ -133,7 +170,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "teleporters-seen",
    "applies_to": {
     "box": [
      970,
@@ -142,6 +178,7 @@
      995
     ]
    },
+   "id": "teleporters-seen",
    "text": "Two round blue platforms stand on the hall floor: one at (982, 982) with four posts, the teleporter, and one on the balcony at (1024, 955). Both are left as plain floor.",
    "for": [
     "decorator"
@@ -151,7 +188,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "trap-doors-off-map",
    "applies_to": {
     "box": [
      1120,
@@ -160,6 +196,7 @@
      96
     ]
    },
+   "id": "trap-doors-off-map",
    "text": "The lids _20r and _20s of the brief lie far north of this map's floor. Nothing is drawn there.",
    "for": [
     "reviewer"
@@ -183,6 +220,22 @@
    },
    "outputs": {
     "drawing.svg": "2e9614944b3c30643e3badbbadbd3b5a768d6215"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "b572d3c21fcf103d876c24338fa84f0d9fd3224d",
+    "edges.geojson": "85022b2576b23713c8aa0db99fd1ddfc97ea29b2",
+    "features.geojson": "b2cc6395d2f1a79f03519f5c16d7b8f477197bed",
+    "frame.json": "f624bddb7d4bb7e6c98fb42d8e97f57770b91183",
+    "trim.json": "ac16014072ffc18c3f0c4c75e7d1833bd8bc9e5f",
+    "walkable.geojson": "9948b46fc490bd6706c68efd0231c9ef1c860ba9"
+   },
+   "outputs": {
+    "drawing.svg": "2a72fd213cefc39ecd61ed3fb7a823b8568732d3"
    }
   }
  ]

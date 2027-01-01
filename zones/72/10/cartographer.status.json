@@ -19,13 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "4f52d6a8320cf8d0656ac75e2b718c26b1ce7580",
+    "edges.geojson": "b6933cde500e9e009f0ed51246e96921b4013b35",
+    "features.geojson": "4ae0ec87735560cf09eb9ffc5b2a485cb255e5ab",
+    "frame.json": "92e56f204eaa00b9c590e9ef2eaa418e14bed671",
+    "trim.json": "efc99c10cb0d5eb6cf060f72dc1736464dd66ea6",
+    "walkable.geojson": "47be0f9050527fb4f34f41fdc932843ec4afc42b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "hall-ledge",
-   "meant": true,
-   "text": "The line across the hall and round its round tongue is a ledge: a sheer drop of 4.5 to 4.9 yalm from the north part to the south part, with no stairs or ramp. The game map does not show it. People can only drop down here, so the south part counts as an island; that is no mistake. The decorator may want a red one-way arrow (E-09).",
    "applies_to": {
     "box": [
      961,
@@ -34,18 +49,37 @@
      1146
     ]
    },
+   "id": "hall-ledge",
+   "meant": true,
+   "text": "The line across the hall and round its round tongue is a ledge: a sheer drop of 4.5 to 4.9 yalm from the north part to the low terrace in the south, with no stairs or ramp. The game map does not show it. Nobody gets down there: an unseen wall stands on the edge in both directions, and it was tried in the game on 2026-12-27. So the terrace is an island on purpose, and the ledge has no red arrow.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "exit-doorway",
-   "meant": true,
-   "text": "The exit to Caedarva Mire is a doorway about 4 yalm wide at (896, 928), drawn at its true width (dungeon R-06). The zone line's box is 40 px wide, much wider than the doorway, so the reach check calls the exit shut; it is open. The game map draws no narrowing here.",
+   "id": "terrace-pale",
+   "applies_to": {
+    "box": [
+     961,
+     1084,
+     1087,
+     1146
+    ]
+   },
+   "text": "The outer walls of the low terrace (wall-tc3dc1, wall-9, wall-t95597) are pale on purpose, data-unreached, by ticket-2026-12-31 (F-03, Z-01). The ledge, the walls of the hall, the floor and the two pillars keep their full strength, as the remark names the outer walls only. At (971, 1086) and (1077, 1086) compose draws the top of each pale wall in full ink for about 2 px below the ledge: it squares the corner of the hall's wall there. The drawing has no such piece.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
    "applies_to": {
     "box": [
      876,
@@ -54,6 +88,9 @@
      936
     ]
    },
+   "id": "exit-doorway",
+   "meant": true,
+   "text": "The exit to Caedarva Mire is a doorway about 4 yalm wide at (896, 928), drawn at its true width (dungeon R-06). The zone line's box is 40 px wide, much wider than the doorway, so the reach check calls the exit shut; it is open. The game map draws no narrowing here.",
    "for": [
     "decorator",
     "reviewer"
@@ -63,8 +100,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-way",
-   "text": "The way past the exit runs straight north and fades out, as on the game map. In the data it turns west at about v 884 to 908 and ends at a closed double door; that turn is left out on purpose. Its sides are set to solid (data-covered no), as the game map draws them.",
    "applies_to": {
     "box": [
      860,
@@ -73,6 +108,8 @@
      928
     ]
    },
+   "id": "exit-way",
+   "text": "The way past the exit runs straight north and fades out, as on the game map. In the data it turns west at about v 884 to 908 and ends at a closed double door; that turn is left out on purpose. Its sides are set to solid (data-covered no), as the game map draws them.",
    "for": [
     "decorator",
     "reviewer"
@@ -82,8 +119,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "corridor-doorways",
-   "text": "The game map draws the corridor without the doorways at (928, 960), (992, 960) and (1024, 992). They are real and about 4 yalm wide. The wall there is about 2.5 yalm thick and is drawn as one line. At door _202 the lines stop 1.8 px outside the door's box, because their square ends add 1.5 px: the inked opening is 7 px for a door of 6.4 px.",
    "applies_to": {
     "box": [
      924,
@@ -92,6 +127,8 @@
      996
     ]
    },
+   "id": "corridor-doorways",
+   "text": "The game map draws the corridor without the doorways at (928, 960), (992, 960) and (1024, 992). They are real and about 4 yalm wide. The wall there is about 2.5 yalm thick and is drawn as one line. At door _202 the lines stop 1.8 px outside the door's box, because their square ends add 1.5 px: the inked opening is 7 px for a door of 6.4 px.",
    "for": [
     "decorator",
     "reviewer"
@@ -101,8 +138,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "corridor-stairs",
-   "text": "Stairs in the corridor, from u 948 to 972 between v 948 and 972. They climb from 0 yalm in the east to 4 in the west, so the treads run north to south. The drawing has plain floor there.",
    "applies_to": {
     "box": [
      948,
@@ -111,6 +146,8 @@
      972
     ]
    },
+   "id": "corridor-stairs",
+   "text": "Stairs in the corridor, from u 948 to 972 between v 948 and 972. They climb from 0 yalm in the east to 4 in the west, so the treads run north to south. The drawing has plain floor there.",
    "for": [
     "decorator"
    ],
@@ -119,8 +156,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "teleporter-platforms",
-   "text": "The three teleporters stand on platforms up to about 1 yalm high at (982, 1066), (1066, 1066) and (1024, 1092). They are plain floor in the drawing, with no line, as people step onto them. They need a landmark to make sense, above all the one on the round tongue.",
    "applies_to": {
     "box": [
      968,
@@ -129,6 +164,8 @@
      1104
     ]
    },
+   "id": "teleporter-platforms",
+   "text": "The three teleporters stand on platforms up to about 1 yalm high at (982, 1066), (1066, 1066) and (1024, 1092). They are plain floor in the drawing, with no line, as people step onto them. They need a landmark to make sense, above all the one on the round tongue.",
    "for": [
     "decorator",
     "reviewer"
@@ -138,8 +175,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-pillars",
-   "text": "The two small six-sided outlines at (996, 1094) and (1052, 1094) are free-standing pillars that reach the ceiling, about 12 square yalms each, over the limit of W-08. They are neither holes nor pits. The game map leaves them out.",
    "applies_to": {
     "box": [
      990,
@@ -148,6 +183,8 @@
      1101
     ]
    },
+   "id": "hall-pillars",
+   "text": "The two small six-sided outlines at (996, 1094) and (1052, 1094) are free-standing pillars that reach the ceiling, about 12 square yalms each, over the limit of W-08. They are neither holes nor pits. The game map leaves them out.",
    "for": [
     "decorator",
     "reviewer"
@@ -157,8 +194,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "arches-closed",
-   "text": "The curved south wall stands on the line of the open arches, as on the game map. The balcony and parapet behind them have no walkable floor in the data and are left out on purpose.",
    "applies_to": {
     "box": [
      932,
@@ -167,6 +202,8 @@
      1172
     ]
    },
+   "id": "arches-closed",
+   "text": "The curved south wall stands on the line of the open arches, as on the game map. The balcony and parapet behind them have no walkable floor in the data and are left out on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -190,6 +227,22 @@
    },
    "outputs": {
     "drawing.svg": "bbb1e9fa3241623c94465944ae45a22a32aa1d2c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "4f52d6a8320cf8d0656ac75e2b718c26b1ce7580",
+    "edges.geojson": "b6933cde500e9e009f0ed51246e96921b4013b35",
+    "features.geojson": "4ae0ec87735560cf09eb9ffc5b2a485cb255e5ab",
+    "frame.json": "92e56f204eaa00b9c590e9ef2eaa418e14bed671",
+    "trim.json": "efc99c10cb0d5eb6cf060f72dc1736464dd66ea6",
+    "walkable.geojson": "47be0f9050527fb4f34f41fdc932843ec4afc42b"
+   },
+   "outputs": {
+    "drawing.svg": "0f6ad625fee209bcdaf32b353cef63728579e896"
    }
   }
  ]

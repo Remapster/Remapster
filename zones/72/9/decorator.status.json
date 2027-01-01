@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -62,12 +62,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "7a50e5db4ff2c3c079e2caea4f5974e498810752",
+    "drawing.svg": "8da7c89af4cc540e204ddb00bc3dff5dc3118a15",
+    "edges.geojson": "36269f22d40c33c06cebd8acebf15594ae86f9ee",
+    "features.geojson": "79a53e9b982c4b281269d3c56b55d9cff949ee5e",
+    "frame.json": "bd826f03867669897bac05d934ffacf0d328cfe5",
+    "trim.json": "8b9790fc81b65b5fe004b6b313bd86730cab629d",
+    "walkable.geojson": "8d264b4e31e3394d22ead11f1b01364c0495e0a8"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-drop-arrow",
-   "text": "There is no red arrow at the ledge on purpose (remark no-drop-low-hall): in the game an unseen wall stops people there, both ways. stops.geojson has the same wall. The ledge line ledge-t0d5c8 stays whole. The cartographer's note ledge-in-hall still says that people can drop here; that no longer holds.",
    "applies_to": {
     "box": [
      955,
@@ -76,36 +88,16 @@
      1132
     ]
    },
+   "id": "no-drop-arrow",
+   "text": "There is no red arrow at the ledge on purpose (remark no-drop-low-hall): in the game an unseen wall stops people there, both ways. stops.geojson has the same wall. The ledge line ledge-t0d5c8 stays whole. The low terrace beyond it has pale outer walls, as Akaden decided on 2026-12-31 (ticket-2026-12-31); nothing of the decor lies on it.",
    "for": [
-    "reviewer",
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "low-hall-out-of-reach",
-   "text": "With no drop at the ledge, no way into the south part of the hall is known, and reachable.geojson leaves it out. Its walls have full lines now. Please decide whether it counts as a part nobody can reach, with paler lines (F-03). Against that: the marker map_to_j lies in it, at (1022, 1123).",
-   "applies_to": {
-    "box": [
-     957,
-     1084,
-     1091,
-     1146
-    ]
-   },
-   "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "platforms-as-stencil",
-   "text": "The game map does not draw the three teleporter platforms. They are the stencil teleporter-aht-urhgan at 20 px in place of its own 24 px, as the remark platform-stencil asks. The grey-blue disc belongs to the stencil and is no water. They have no names, as they lead to maps of this zone (N-02).",
    "applies_to": {
     "box": [
      968,
@@ -114,6 +106,8 @@
      1107
     ]
    },
+   "id": "platforms-as-stencil",
+   "text": "The game map does not draw the three teleporter platforms. They are the stencil teleporter-aht-urhgan at 20 px in place of its own 24 px, as the remark platform-stencil asks. The grey-blue disc belongs to the stencil and is no water. They have no names, as they lead to maps of this zone (N-02).",
    "for": [
     "reviewer"
    ],
@@ -122,8 +116,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "left-out",
-   "text": "Left out on purpose: the floor grilles; the terrace, rocks and palace outside the arcade.",
    "applies_to": {
     "box": [
      960,
@@ -132,6 +124,8 @@
      1150
     ]
    },
+   "id": "left-out",
+   "text": "Left out on purpose: the floor grilles; the terrace, rocks and palace outside the arcade.",
    "for": [
     "reviewer"
    ],

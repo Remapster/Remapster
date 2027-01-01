@@ -133,6 +133,54 @@
     "decorator:platform-stencil": "followed"
    },
    "summary": "The map reads like the game map, with true doorways, stairs and ledges. The three changed remarks are followed: nine more thick columns, six teleporter stencils, no arrows at the hall ledges. Two low questions are left for the editors: whether the three window courts nobody can reach get paler lines, and which spot the portals to Aht Urhgan Whitegate stand on."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T06:56Z",
+   "reviewed": {
+    "decor.svg": "3a642a261c6b4d5fe880d624c20e82bb8324091f",
+    "drawing.svg": "844b1f8faa56ce825dc519f9ea93b555af974e4f",
+    "labels.json": "70841e98a072e1cf5a2b609254308799a2ab2bca",
+    "map.svg": "c39b36a207f1b2b42dff43e71b5db07e709240ad"
+   },
+   "coverage": {
+    "G-6": "outer wall wall-9.2 of the terrace is pale and meets the hall; ledge, hall walls and columns full; no arrow",
+    "H-6": "east half of the same terrace, pale up to the ledge line; ledge closed, hall and columns as asked, no arrow",
+    "G-7": "stair corridor and its doorway open, chamber walls join",
+    "H-7": "chamber with its one thick column, doorways north and east open, corridor to I-7 joins",
+    "F-7": "corridor bend and the west doorway of the north-west chamber open, walls join",
+    "E-8": "west chamber closed on its outer sides, south doorway open",
+    "F-8": "doorways of true width on the bent corridor, nothing across the way",
+    "I-7": "side chamber is a dead end as on the game map, its doorway and bent corridor open",
+    "J-7": "chamber and corridor to the camp open, walls join",
+    "I-8": "Nyzul Isle on two lines on bare paper above the covered way, clear of its walls; stair corridor open",
+    "J-8": "gate _20c is two thin lines from jamb to jamb, as camp-gates asks; hall walls full, pale wall-11.2 starts at the ledge",
+    "G-8": "teleporter stencil in the middle of its chamber, three doorways open, stair drawn",
+    "H-8": "teleporter stencil in place, doorways open, the way south to H-9 clear",
+    "G-9": "south-west teleporter in place, west chamber and its ways open",
+    "H-9": "south-east teleporter in place, all doorways open, walls join",
+    "K-8": "outer wall of the east terrace pale, ledge round the platform and column full, no arrow; staging point name beside it",
+    "K-9": "south half of the same terrace pale; Nyzul Isle / Staging Point on two lines where the remark sets it, over the grid line by that remark",
+    "E-9": "south-west chamber closed outside, doorway north open",
+    "F-9": "bent corridor with its doorways open, as its twin in F-8",
+    "F-10": "corridor south of the pillar chamber open, corner joins",
+    "I-9": "covered way ends at a wall by its closed door, as west-stair says; stair corridor and doorways open",
+    "J-9": "gate _20d as the north one; Whitegate leader runs from the platform over the hall floor and crosses only wall-11.1",
+    "I-10": "side chamber is a dead end as its twin in I-7, doorway open",
+    "J-10": "corridor bends open to the side chamber and to the camp",
+    "G-10": "stair corridor and chamber doorways open, as in G-7",
+    "H-10": "corridor and doorway 20j open, chamber without a thick column on purpose",
+    "G-11": "west half of the south terrace pale, ledge and hall walls full, no arrow",
+    "H-11": "east half of the south terrace pale up to the ledge, columns full, no arrow"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed",
+    "decorator:staging-point-name": "followed",
+    "decorator:camp-gates": "followed",
+    "decorator:nyzul-isle-at-the-stair": "followed"
+   },
+   "summary": "The three low terraces beyond the great halls now have pale outer walls, and the ledges, hall walls, columns and floor are as before, with no arrow. The camp gates and both Nyzul Isle names asked for are in place. All ways are open and the walls join; nothing new is raised."
   }
  ],
  "findings": [
@@ -441,7 +489,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Do the three window courts nobody can reach get paler lines (F-03)?",
@@ -453,6 +501,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Akaden decided yes, and remark ticket-2026-12-31 asks for it. wall-9.2, wall-11.2 and wall-12.2 are pale and meet the full walls of the halls without a gap or a stub. The columns on the terraces, which this finding had also named, stay full, because the remark names the outer walls only."
     }
    ]
   },
@@ -483,6 +538,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The label and its leader are unchanged and nothing in the data is new. Remark staging-point-name speaks of one Runic Portal in the hall, which fits the platform, but it does not say that the two entries of the table, 27 and 41 px away, mean it. Still a question for the editors."
     }
    ]
   }

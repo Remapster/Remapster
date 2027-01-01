@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -62,11 +62,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "b0416527616de8bba948ab36123ba0a6b45731d3",
+    "drawing.svg": "eaa76f389591a77dfeccc222ee8044737344c6e6",
+    "edges.geojson": "474f39b9fa09bb1cf852020e8cc22f88f31685c5",
+    "features.geojson": "91fb0962c68a57ab34a78a0e2f34a10af6726f51",
+    "frame.json": "9fdb0634255cb3b8b0c018d567b9718abb53e295",
+    "trim.json": "2ebb90a210471c85318a16e02ec91ce3ba4d0d79",
+    "walkable.geojson": "b61292df5d860eb1e8a62e1d31737ea4a8b36a6e"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-arrow-at-west-hall",
    "applies_to": {
     "box": [
      925,
@@ -75,17 +88,17 @@
      1080
     ]
    },
-   "text": "The ledge between the entrance hall and the west hall has no red arrow, on purpose: remark no-drop-west-hall says nobody can drop there, and stops.geojson has an unseen wall along the whole ledge that stops people both ways. The ledge line stays without a gap. This replaces what my earlier handoff and the cartographer's sunken-hall-ledge say about people dropping down.",
+   "id": "no-arrow-at-west-hall",
+   "text": "The ledge between the entrance hall and the west hall, the low terrace, has no red arrow, on purpose: remark no-drop-west-hall says nobody can drop there, and stops.geojson has an unseen wall along the whole ledge. The ledge line stays full and without a gap. The cartographer's pale outer wall (terrace-pale) goes with this; no decor lies on the terrace, so nothing of mine had to become pale.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "platforms-not-on-game-map",
    "applies_to": {
     "box": [
      944,
@@ -94,6 +107,7 @@
      1036
     ]
    },
+   "id": "platforms-not-on-game-map",
    "text": "The two teleporter platforms are the stencil teleporter-aht-urhgan at 20 px instead of its own 24 px, as remark platform-stencil asks. They are in the data and not on the game map. The blue-grey disc belongs to the stencil and is no water; findings F001 and F002 were about the older drawing.",
    "for": [
     "reviewer"
@@ -139,8 +153,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-doorway-narrow",
-   "meant": true,
    "applies_to": {
     "box": [
      1112,
@@ -149,6 +161,8 @@
      1102
     ]
    },
+   "id": "exit-doorway-narrow",
+   "meant": true,
    "text": "svgq.py reach calls exit z20c not reachable because its doorway is 10 px wide. That is no mistake: the texture and the walkable floor show a doorway this narrow at (1120, 1088), and people walk through it.",
    "for": [
     "reviewer",

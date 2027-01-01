@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/4",
- "next_id": 11,
+ "next_id": 12,
  "rounds": [
   {
    "loop": 1,
@@ -98,6 +98,33 @@
     "I-9": "unchanged: west half of the east chamber"
    },
    "summary": "The map is right and complete. The way into Silver Sea Remnants south of the hall now has its name, small and pale beside it, and nothing else changed. No finding is left open."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T06:15Z",
+   "reviewed": {
+    "decor.svg": "f571a689d5ec08c9f26a446dd6795df30cc84d0a",
+    "drawing.svg": "d4dc7086548cb74507eb025d2a5394a2955029ea",
+    "labels.json": "39733d68deac768aff042574b7915da6c4d2e2a5",
+    "map.svg": "f99461f971f1395ef397ee1f4bd3c7c958bdbf5a"
+   },
+   "coverage": {
+    "G-7": "bare paper but for the tip of the low court's west corner; right, the hall starts in H-7",
+    "H-7": "the low court's curved north wall and both short sides are pale, as remark ticket-2026-12-31 asks; the ledge is full and closed from wall to wall, hall walls full, floor there, no red arrow; three platform stencils, two columns. Small dark stubs where the pale sides meet the ledge, at (971, 930) and (1077, 930) (raised). The 1 yalm steps of the drops check are the platforms' edges and the kerb along the north wall, which need no line",
+    "G-8": "west way and west chamber: both doorways open, walls join",
+    "H-8": "hall with four column bases, side ways and south way open, walls join",
+    "I-7": "bare paper but for the tip of the low court's east corner; right",
+    "I-8": "east way and middle chamber: the doorways in the way (door _200), into the chamber and on to the east are open; walls join. Door _200 has no line because it is an opening, which is right",
+    "H-9": "south way: doorway _20n open, five stair lines from wall to wall (remark stairs-full-width), shut door at the south end drawn as wall, the name Silver Sea Remnants beside it is clear of the wall. Doors _20n and _20t lie in this doorway, rightly without a line; _20r and _20s (C-14) lie far off this map's floor",
+    "I-9": "west half of the east chamber: corner closed, its doorway open",
+    "J-8": "the bend of the way to the east chamber, walls join",
+    "J-9": "east half of the east chamber, closed but for its doorway"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The low court in H-7, which nobody can reach, now has pale outer walls as the ticket asks; the ledge, the hall's walls and the floor are as they were, and there is no arrow. The rest of the map is right and easy to follow. One blemish for compose: a tiny dark stub at the foot of each pale side wall."
   }
  ],
  "findings": [
@@ -628,6 +655,38 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the label teleport-remnants, type door, stands beside the south way from x 797 to 1004, without an arrow, clear of every wall and between two horizontal grid lines; map.name is unchanged. It is no duplicate of F002, which is about the width of the stairs at the same spot"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "role": "compose",
+   "cell": "H-7/a3",
+   "box": [
+    968,
+    927,
+    980,
+    934
+   ],
+   "ids": [
+    "wall-ted8fb",
+    "wall-t95e85",
+    "ledge-ted8fb"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "Dark stubs at the foot of the pale side walls",
+   "text": "Where the pale side walls of the low court (wall-tb05b3, wall-t11b8c) meet the ledge, at (971, 929) and (1077, 929), the lowest 2 px or so of each pale wall are in full colour. At zoom 1 they show as two dark dots on top of the ledge. In map.svg they come from the corner pieces that compose adds to wall-ted8fb, wall-t95e85 and ledge-ted8fb at the shared end point: one arm of each runs 0.8 units up along the pale wall, past the ledge's own edge. In drawing.svg the lines only share their end point, so the cartographer has nothing to change. Right: where a pale line (data-unreached) meets a full one, the corner piece has no arm along the pale line, and the pale wall runs down to the ledge's edge. Both spots are in H-7. Other maps with pale walls may have the same.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
