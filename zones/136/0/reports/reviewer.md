@@ -1,10 +1,10 @@
-# Review r1, Beaucedine Glacier [S] (136/0), regeneration ticket #1869
+# Review r0, Beaucedine Glacier [S] (136/0), regeneration tickets for the hollows and the gates
 
-The changed remark is followed. In the 3D view both gates stand shut, and each now has two thin plain lines from post to post, with walls and floor going on through. The black fort has a front only, so it rightly has no mark.
+Both new remarks are followed. The three hollows at (1232, 848), (944, 1328) and (1040, 1104) are brown pits again, filled right up to their lines, and no pond is left. F009, which had asked for ponds, is withdrawn.
 
-The one finding of r0, F009, is fixed: the three hollows at (1232, 848), (944, 1328) and (1040, 1104) were drawn as dry pits and are ponds now, as W-12 (Akaden, 2026-12-31) asks. There are no new findings. Besides the ponds, only the soft ends of the coast moved a little.
+The gates were not lost. Seen from above in the 3D view, both stand shut, and each has its two thin plain lines from post to post, with walls and floor going on through. The black fort is a front only, so it rightly has no mark.
 
-F001, the dark knot in the north coast, is still there; it is low and for compose.
+There are no new findings. F001, the dark knot in the north coast, is still there; it is low and for compose.
 
 ## Routes
 
@@ -13,9 +13,9 @@ F001, the dark knot in the north coast, is still there; it is low and for compos
 - Middle terraces to the high west field and tower 1: ramp-3 (G-9, G-8), then F-8, F-7. Clear; the way ends at the tower.
 - Middle terraces to the south-west field: past tower 5 (G-9), F-9, F-10. It ends at a closed line at (814, 1331); the pale lines show the land going on.
 - Middle terraces to tower 3 and down to the east: H-8, ramp-4 (H-9), ramp-2 (H-8, I-8) and ramp-5 (H-9, I-9). Clear.
-- East snow to tower 2 and the north-east pond: J-8, I-7, J-7. The way is clear and the terrace beside it is bare paper; the hollow there is a pond now (F009).
+- East snow to tower 2 and the north-east pit: J-8, I-7, J-7. The way is clear and the terrace beside it is bare paper; the hollow there is a brown pit.
 - East snow to tower 4 and the black fort: J-8, J-9, J-10. A front with a closed door, no way on.
-- East snow to tower 6, the south-west pond and Batallia Downs [S]: I-9, I-10, H-10, G-10, then the south gate (I-11), which reads as shut, and the tunnel (H-11, H-12). Clear.
+- East snow to tower 6, the south-west pit and Batallia Downs [S]: I-9, I-10, H-10, G-10, then the south gate (I-11), which reads as shut, and the tunnel (H-11, H-12). Clear.
 
 ## What the tools flag, and why it is no finding
 
@@ -29,7 +29,7 @@ F001, the dark knot in the north coast, is still there; it is low and for compos
 ## What I am unsure of
 
 - **How the gates open.** No file here says whether people open them by examining them or need a key or an item. They are plain, as the ticket says; if something is needed, the space between the lines must be golden yellow.
-- **The hollows.** W-12 still has an older line (2026-12-29) that names these three as dry pits. I followed the later rule, the data and the game map. The 3D view shows bare rock, but it never shows this water.
+- **The hollows.** Two sentences of W-12 disagree. Spalose (2026-12-29) names these three as dry pits; Akaden (2026-12-31) makes a hollow with water in the floor data a pond, and the brief lists deep water in all three. The remarks by Bev decide for pits, and I followed them. An editor may want to settle it in the style guide, so that it does not turn round again.
 - **The drawn doors.** The stencil shows its door to the south on all six towers. In the game people enter towers 4 and 5 from the east and tower 6 from the north. The remark asks for stencils that are not turned, so this is no finding.
 - **The cliff drops.** In the run of 2026-12-31 (not repeated now) I compared the drops in `stops.geojson` with the unseen walls: apart from the three holes, each has one within about 3 px. That fits the decorator's view that people cannot jump down there, but nobody has tried it in the game. If they can, those spots need red arrows.
 - **The three holes.** That people fall through is likely, not proved.
