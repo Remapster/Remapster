@@ -1,19 +1,21 @@
-# Full Moon Fountain (170/102), round r0
+# Full Moon Fountain (170/102), round r0 of the ticket run
 
-No remarks and no findings to answer. There is no game map, so shapes come from the texture map, height map and floor data.
+## Changed
+- **F001, fixed.** The cave wall (wall-6) and the floor's edge follow the foot of the rock bank in F-10 and, on the east side, in H-10 and I-10. The steep strip no longer shows as floor. Nothing else in the drawing changed.
 
-## Drawn
-- The rock wall round the cave and both tunnels, by hand along the foot of the rock. The traced lines had almost none of it.
-- Three ledges: one across the north tunnel, one on each side of the pond. They close off the north terrace.
-- The pond as one closed edge, with no floor in it.
-- The exit to Toraimarai Canal, open, with a short piece of the brick corridor past it.
-- A wall across the end of the south tunnel, where the geometry stops and the data has no exit.
+## Ticket (ticket-2026-12-31): no change to the drawing
+- The three ledges of the North Terrace are real drops: 2.3 yalms at (928,755), about 3 at (735,1041) and (1121,1041), with no slope. Their lines stay.
+- Arrows or paler lines depends on whether people get onto the terrace. The data finds no way on foot and has no start or landing place there. That does not rule out that the battle takes people there.
+- Paler lines: not drawn. F-03 leaves it to an editor when only one of its two signs holds, and there is no game map for the second.
+- Map 170/101 is not in my folder, so I have not compared the two. The reviewer settles on one; I follow.
+- Arrows and the rings in the pond are the decorator's.
 
-## Left out on purpose
+## Left out on purpose, as before
 - Traced lines inside the pond (steps of its bed) and round the three stone domes (landmarks for the decorator).
 - Small niches and shelves in the rock wall, and the bend of the corridor past the exit.
 
 ## Unsure
-- North terrace: the data finds no way onto it. Drawn with full lines; an editor should say whether it steps back.
-- South part: no way on foot from the exit either, though the data counts it as reached. How people get there was not found.
-- South tunnel: closed here. If it leads on in the game, it has to be opened.
+- North Terrace: see the ticket above.
+- South part: no way on foot from the exit, though the data counts it as reached. How people get there was not found.
+- South tunnel: closed where the geometry stops. If it leads on in the game, it has to be opened.
+- walls.svg was missing from the folder, so the traced lines could not be compared in this round. F001 was done from the height map.

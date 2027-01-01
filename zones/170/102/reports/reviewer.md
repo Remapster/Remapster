@@ -1,18 +1,29 @@
-# Review r0, Full Moon Fountain (170/102)
+# Review r0, Full Moon Fountain (170/102), regeneration ticket
 
-One finding, `low`: wall-6 runs up to 14 px behind the foot of the rock at F-10 and, mirrored, at I-10. Nothing else is wrong that a role could fix.
+No new finding. F001 is fixed on both sides.
+
+## Ticket-2026-12-31: the three ledges and the pond
+
+Settled for this map, on its own data: no red arrows, and the pond stays plain.
+
+- The ledges are real drops. Heights every 4 px: about 2.5 yalms at (928,755), less towards its ends; about 3 at (735,1041) and (1121,1041), and about 1.6 beside the pond. None has a smooth slope.
+- reachable.geojson leaves the terrace out, and stops.geojson lists no drop from it. Nothing in the sandbox names a battle start or landing place there. So nothing shows that people come down these ledges, which is what an arrow says (E-09).
+- Paler lines are not asked for. F-03 wants two signs, no way by the data and no floor colour on the game map. This map has no game map, so only one is there, and F-03 leaves that to an editor.
+- The pond is an even wash without ripples, as S-03 asks.
+- **Not done: the comparison with map 170/101.** Its drawing is not in this sandbox, and `mg view` refuses that map. That it has three arrows and rings in its pond is known only from the ticket. The two maps may still differ, against T-07.
 
 ## Routes
 
-- Toraimarai Canal exit to the tunnel ledge, by J-4, I-4, H-4, G-4, G-5, G-6: open all the way, no step. It ends at ledge-t78384. Heights every 4 px show a rise of 1.2 to 3 yalms and no slope under 45 degrees; the 3D view shows a rock face from wall to wall. Cleared up: the line is right.
-- Tunnel ledge to the pond, over the North Terrace, by G-6, G-7, G-8: open floor round the first dome. No way up onto the terrace from either side was found.
-- North Terrace to the south part, by F-8 and by I-8: ledge-tfefaf and ledge-t6fe27 close both sides of the pond, 1.4 yalms high at the water and about 3 by the wall, steep all along. Cleared up: no gap is missing.
-- South part to the end of the south tunnel, by F-9, G-10, G-11, G-12, G-13, H-13: open all the way. The end is a wall. The 3D view shows the tunnel open there, but the geometry stops and the data has no exit, so E-01 asks for the wall.
+- Toraimarai Canal exit to the tunnel ledge, by J-4, I-4, H-4, G-4, G-5, G-6: open all the way. It ends at ledge-t78384. Cleared up: the heights show a step from wall to wall.
+- Tunnel ledge to the pond, over the North Terrace, by G-6, G-7, G-8: open floor round the first dome. No way up onto the terrace was found.
+- North Terrace to the south part, by F-8 and by I-8: a ledge closes both sides of the pond. Cleared up: no gap is missing.
+- South part to the end of the south tunnel, by F-9, G-10, G-11, G-12, G-13, H-13: open all the way. It ends at a wall, where the geometry stops and the data has no exit (E-01).
 - The named places: only the exit has a name. There is no game map to lay beside the map.
 
-## Unsure
+## For an editor
 
-- From the only exit people reach the tunnel and nothing more. Ledges cut off the terrace and the south part, and the data gives no other way. This is probably where the battle takes place, but nothing here says how people get in. For an editor: do people start or land on the North Terrace? If so, three red arrows belong on its ledges; if nobody ever gets there, its walls should be paler (F-03).
-- The south tunnel's end at x 1040: if it leads on in the game, it should be open. For an editor.
-- The carved stone spout over the pond is left out. I agree: from above it would read as an island. For an editor, as it may be what the map is named after.
-- `finish` still lists two drops beside walked floor, at (858,744) and (858,762). They lie on the rock shelf outside the wall and need no line.
+- Do people start, land or arrive on the North Terrace? If so, three red arrows belong here: north at (928,755), south at (735,1041) and (1121,1041). If nobody does, its walls can go paler (F-03), and the arrows of 170/101 are the ones to question. Either way both maps should get the same answer.
+- The rings in the pond of 170/101: by S-03 they should go, unless they stand for something there.
+- The data counts the south part as reached, but not how: on foot the terrace lies between it and the only exit.
+- The south tunnel's end at x 1040: if it leads on in the game, it should be open.
+- The carved stone spout over the pond is left out. I agree, as from above it would read as an island. It may be what the map is named after.
