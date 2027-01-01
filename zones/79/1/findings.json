@@ -551,6 +551,37 @@
     "decorator:leujaoam-sanctum-name": "followed"
    },
    "summary": "The camp's gate and the two new names stand as the three remarks ask, and nothing of the last run was lost. All ways, drops, exits and bushes read well. Missing are the name of the zone the camp's runic portal leads to (N-02) and two small water hollows in F-10 (W-12); the ruin's uneven wall ends stay with compose."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T08:27Z",
+   "reviewed": {
+    "decor.svg": "80390dc8a1c061b5f98d7b02b7a7027a2c321a4a",
+    "drawing.svg": "a6aaaad78f4d4984281e98a2c2d789c3bc8bfff4",
+    "labels.json": "f495847544a3de60c13355e0f07fcf514d4d9980",
+    "map.svg": "01c9a5a2329f658550418cf8107f4738a2a5cc7d"
+   },
+   "coverage": {
+    "N-8": "south coast of Hediva Isle unchanged, clean; the new name on the sea stands well south of it",
+    "J-8": "unchanged: ponds and ways open",
+    "K-8": "unchanged: three ponds, narrow way to the camp open",
+    "J-9": "unchanged: covered way back up open, Leujaoam Sanctum leader ends at its way's open end",
+    "K-9": "gate as the remark asks; tent moved slightly, clear of walls; three leaders end apart, each dot on clear ground",
+    "L-8": "unchanged: coast and bushes clean",
+    "L-9": "the new leader to Aht Urhgan Whitegate passes clear between the two older names and their leaders",
+    "E-9": "unchanged: covered way and arrow of Talacca Cove clean",
+    "F-9": "unchanged: way round the block open",
+    "E-10": "ruin unchanged, its uneven wall ends stay F006",
+    "F-10": "two small ponds closed and filled, joined to both banks; the way between them open",
+    "G-9": "unchanged: Nashmau arrow and bushes clean",
+    "J-10": "unchanged: name, covered way, bushes and coast clean",
+    "K-10": "unchanged: name, covered way, bushes and coast clean",
+    "E-11": "unchanged: covered way, pond, bushes and coast clean",
+    "F-11": "unchanged: covered way, pond, bushes and coast clean",
+    "G-11": "unchanged: coast clean, arrow to Nashmau clear"
+   },
+   "summary": "The camp's portal now has the name of its zone, and the two small ponds in F-10 are drawn and filled, with the way between them open. Nothing else changed and no new fault was found. Only the uneven ends of the ruin's walls are left, for compose."
   }
  ],
  "findings": [
@@ -875,6 +906,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still so at zoom 8: wall-19 at 688,1216 and wall-77 at 688,1232 narrow toward their end, all other open ends of the ruin's walls are cut off square. compose has to treat them alike (W-10)."
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so at zoom 8: wall-19 and wall-77 narrow toward their open end, all other open ends of the ruin's walls are cut off square. compose has to treat them alike (W-10)."
     }
    ]
   },
@@ -930,7 +968,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The runic portal in the camp has no zone name",
@@ -953,6 +991,13 @@
       "region.aht-urhgan-whitegate",
       "camp-tent"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Aht Urhgan Whitegate stands on the sea at 1712,1200 in the small type of a door, without an exit arrow. Its leader runs clear between the two older names and their leaders, and its dot stands on the camp's floor at 1411,1170, where the data has door _274. That is 13 px from the brief's point, which the brief calls not exact. The long leader is fine, as no nearer place is free."
     }
    ]
   },
@@ -972,7 +1017,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Two small water hollows beside the way are not drawn",
@@ -998,6 +1043,13 @@
       "wall-13",
       "floor-3"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-81 and wall-82 close the two hollows against the banks at the places the brief gives, both are filled with pond water, and the way between them is open from side to side."
     }
    ]
   }

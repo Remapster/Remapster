@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -313,6 +313,37 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "80390dc8a1c061b5f98d7b02b7a7027a2c321a4a",
+      "drawing.svg": "a6aaaad78f4d4984281e98a2c2d789c3bc8bfff4",
+      "labels.json": "f495847544a3de60c13355e0f07fcf514d4d9980",
+      "map.svg": "01c9a5a2329f658550418cf8107f4738a2a5cc7d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "E-10/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "Open ends of the ruin's walls are partly pointed, partly square"
+      }
+     ],
+     "remarks": {
+      "cartographer:ledge-i9-above-marsh": "2657f9a853c1",
+      "cartographer:ledge-j6-way-south": "c4e75c2e8ade",
+      "cartographer:ledge-k6-below-reef-way": "473d154ce419",
+      "decorator:bushes-not-hills": "3eaaefeba7a5",
+      "decorator:camp-gate": "7e63f810fc8e",
+      "decorator:leujaoam-sanctum-name": "ca1af18f2462",
+      "decorator:one-way-arrows": "00cfb6017eff",
+      "decorator:staging-point-name": "d35423cace1e"
+     }
     }
    ],
    "ticket": true,
@@ -323,7 +354,55 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:ledge-i9-above-marsh",
+     "cartographer:ledge-k6-below-reef-way",
+     "cartographer:ledge-j6-way-south",
+     "decorator:one-way-arrows",
+     "decorator:bushes-not-hills",
+     "decorator:camp-gate",
+     "decorator:staging-point-name",
+     "decorator:leujaoam-sanctum-name"
+    ],
+    "remarks": {
+     "cartographer:ledge-i9-above-marsh": "2657f9a853c1",
+     "cartographer:ledge-k6-below-reef-way": "473d154ce419",
+     "cartographer:ledge-j6-way-south": "c4e75c2e8ade",
+     "decorator:one-way-arrows": "00cfb6017eff",
+     "decorator:bushes-not-hills": "3eaaefeba7a5",
+     "decorator:camp-gate": "7e63f810fc8e",
+     "decorator:staging-point-name": "d35423cace1e",
+     "decorator:leujaoam-sanctum-name": "ca1af18f2462"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "321f09256480211983ee6083646618dd2a3de115",
+      "frame.json": "a75a273b35e41d453081889413d384dd411a1acc",
+      "walkable.geojson": "89c7230bef9cd55ef75efdcfb30f830d6802918e"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "10a23e7b25759f2d68734c0288e56fe6ace432d5",
+      "edges.geojson": "1ebf30f4d3f1aa5e70c901f272b1c6f919904236",
+      "features.geojson": "321f09256480211983ee6083646618dd2a3de115",
+      "frame.json": "a75a273b35e41d453081889413d384dd411a1acc",
+      "trim.json": "3907cc9e204f9d67c659565c9355231e53e2f875",
+      "walkable.geojson": "89c7230bef9cd55ef75efdcfb30f830d6802918e"
+     },
+     "decorator": {
+      "decorator.feedback.json": "27da96d7c4780a13b1e51e4d35b5fe65eaf03ab1",
+      "drawing.svg": "a6aaaad78f4d4984281e98a2c2d789c3bc8bfff4",
+      "edges.geojson": "1ebf30f4d3f1aa5e70c901f272b1c6f919904236",
+      "features.geojson": "321f09256480211983ee6083646618dd2a3de115",
+      "frame.json": "a75a273b35e41d453081889413d384dd411a1acc",
+      "trim.json": "3907cc9e204f9d67c659565c9355231e53e2f875",
+      "walkable.geojson": "89c7230bef9cd55ef75efdcfb30f830d6802918e"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -371,6 +450,16 @@
    "by": "reviewer",
    "at": "2027-01-01",
    "what": "loop 3 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }
