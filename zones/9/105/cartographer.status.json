@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "216ff2aabaa8ceae04277cc29255ddf624e4e80b",
+    "edges.geojson": "6b78c9075b7f61a4663e85ee80544ecca948ff43",
+    "features.geojson": "cc601d947838d5228b5e6d0c20bc658426e805da",
+    "frame.json": "f81a73e75fb1807fb086c1e64757bb769ebfdb8d",
+    "trim.json": "524256431659ea84b75132017fa80daca84aff2c",
+    "walkable.geojson": "5aab3a78c87a02b825d9adf2823c16429974f706"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ends-at-exits",
-   "text": "Left out on purpose: the floor south of both exits to The Shrouded Maw. Each exit's trigger is wider than its corridor (38 px over 26 px), from wall to wall and at floor height, so nobody walks past it on this map. By E-02 the map ends at the exits, with 48 px of fading way beyond. Behind them the data has, in the west, stairs down (y 1097 to 1146), a corridor and a square hall (864,1248 to 928,1312); in the east, stairs down (y 1161 to 1210) and a short arm west (1120,1235 to 1165,1261) with an open arch into nothing. If an editor wants them drawn, the same drawing with them is in the cartographer's scratch/drawing-full.svg.",
    "applies_to": {
     "box": [
      860,
@@ -33,6 +49,8 @@
      1316
     ]
    },
+   "id": "ends-at-exits",
+   "text": "Left out on purpose: the floor south of both exits to The Shrouded Maw. Each exit's trigger is wider than its corridor (38 px over 26 px), from wall to wall and at floor height, so nobody walks past it on this map. By E-02 the map ends at the exits, with 48 px of fading way beyond. Behind them the data has, in the west, stairs down (y 1097 to 1146), a corridor and a square hall (864,1248 to 928,1312); in the east, stairs down (y 1161 to 1210) and a short arm west (1120,1235 to 1165,1261) with an open arch into nothing. If an editor wants them drawn, the cartographer can add them from these measures.",
    "for": [
     "decorator",
     "reviewer",
@@ -43,57 +61,16 @@
    "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     1140,
+     1004,
+     1164,
+     1032
+    ]
+   },
    "id": "doorway-east-hall",
-   "text": "Does the wall between the east hall and the east corridor open in the game, at x 1146 to 1158, y 1018? A door frame stands on its south side with a full brick wall behind it, and the data lists no door, so it is drawn shut (E-01). But people who arrive from The Shrouded Maw at zi9j stand in this corridor, and with the wall shut they have no way on but back. That speaks for a hidden or one-way door. If so, cut the line there 12 px wide.",
-   "applies_to": {
-    "box": [
-     1124,
-     1010,
-     1180,
-     1138
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer",
-    "editor"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "lift-rift-hall",
-   "text": "No wall opens for the passage to 9/16: it is the lift @094 in the shaft over the middle of the rift hall. The data gives the lift's box a height of 50 yalms round -14.5, which reaches down to this floor, and _i9j stands at its north edge, in the open hall with no wall. Whether the lift comes down here in the game is not confirmed. The low steps round the middle can be walked and have no line; the four pillar feet are about 5 px wide and left out.",
-   "applies_to": {
-    "box": [
-     966,
-     966,
-     1082,
-     1082
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer",
-    "editor"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "warp-platform",
-   "text": "A solid platform 2.5 yalms high; its edge is a ledge. Stairs lead up to it from the north, x 1018 to 1030, y 1130 to 1145. The two short lines beside them are the sides of the stairs, drawn only where the drop is over about 1 yalm; their north ends are free on purpose.",
-   "applies_to": {
-    "box": [
-     1008,
-     1128,
-     1040,
-     1174
-    ]
-   },
+   "text": "Settled by the remark one-way-doorway (Bev, 2026-12-31): the wall between the east corridor and the east hall opens at y 1018, x 1146 to 1158, and the line is cut there, 12 px between the ends of the line. compose draws those ends square, 1.5 px further in, so the free opening on the finished map is 9 px, about x 1147.5 to 1156.5. People pass from the corridor in the south to the hall in the north, and not back. By E-09 the decorator draws the red bar across the gap and the short red arrow north from it. The data lists no door here, and the 3D view shows a brick wall behind the frame: the opening rests on the remark.",
    "for": [
     "decorator",
     "reviewer"
@@ -103,8 +80,46 @@
    "at": "2026-12-31"
   },
   {
-   "id": "stairs",
-   "text": "Stairs in the corridors, left as plain floor: north corridor, x 909 to 954 (down to the west) and x 1094 to 1139 (down to the east); west and east corridors, y 909 to 954 (down to the south). On the ways beyond the exits: west from y 1097, east from y 1161, both down to the south.",
+   "applies_to": {
+    "box": [
+     966,
+     966,
+     1082,
+     1082
+    ]
+   },
+   "id": "lift-rift-hall",
+   "meant": true,
+   "text": "No wall opens for the passage to 9/16: it is the lift @094 in the shaft over the middle of the rift hall. The data gives the lift's box a height of 50 yalms round -14.5, which reaches down to this floor, and _i9j stands at its north edge, in the open hall with no wall. Whether the lift comes down here in the game is not confirmed. The low steps round the middle can be walked and have no line; the four pillar feet are about 5 px wide and left out.",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1008,
+     1128,
+     1040,
+     1174
+    ]
+   },
+   "id": "warp-platform",
+   "text": "A solid platform 2.5 yalms high; its edge is a ledge. Stairs lead up to it from the north, x 1018 to 1030, y 1130 to 1145. The two short lines beside them are the sides of the stairs, drawn only where the drop is over about 1 yalm; their north ends are free on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      883,
@@ -113,6 +128,8 @@
      954
     ]
    },
+   "id": "stairs",
+   "text": "Stairs in the corridors, left as plain floor: north corridor, x 909 to 954 (down to the west) and x 1094 to 1139 (down to the east); west and east corridors, y 909 to 954 (down to the south). On the ways beyond the exits: west from y 1097, east from y 1161, both down to the south.",
    "for": [
     "decorator"
    ],
@@ -121,8 +138,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "square-corners",
-   "text": "The two north corners are square, as the floor is; the traced lines there follow the wall moulding. Pilasters about 1 yalm deep along the walls are left out (W-07). The two sides of the wall south of the east hall, 3 px apart, are one line.",
    "applies_to": {
     "box": [
      880,
@@ -131,6 +146,8 @@
      1022
     ]
    },
+   "id": "square-corners",
+   "text": "The two north corners are square, as the floor is; the traced lines there follow the wall moulding. Pilasters about 1 yalm deep along the walls are left out (W-07). The two sides of the wall south of the east hall, 3 px apart, are one line.",
    "for": [
     "reviewer"
    ],
@@ -153,6 +170,22 @@
    },
    "outputs": {
     "drawing.svg": "345ee56d8306c29bde0792239300cd04d908378b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "216ff2aabaa8ceae04277cc29255ddf624e4e80b",
+    "edges.geojson": "6b78c9075b7f61a4663e85ee80544ecca948ff43",
+    "features.geojson": "cc601d947838d5228b5e6d0c20bc658426e805da",
+    "frame.json": "f81a73e75fb1807fb086c1e64757bb769ebfdb8d",
+    "trim.json": "524256431659ea84b75132017fa80daca84aff2c",
+    "walkable.geojson": "5aab3a78c87a02b825d9adf2823c16429974f706"
+   },
+   "outputs": {
+    "drawing.svg": "3044709cf4094b758acafb9bb563555e2b2f6412"
    }
   }
  ]
