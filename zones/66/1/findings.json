@@ -56,6 +56,33 @@
     "J-9": "two footbridges at the south-east corner, the ledge walk runs through; outline as before"
    },
    "summary": "The 28 footbridges, the dashed ways to 66/3 and 66/4 and the seven trees are drawn and in the right places; every way is open. One low finding is left: the rings round the tree trunks show through the crowns of the trees that now stand there."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:24Z",
+   "reviewed": {
+    "decor.svg": "91ebda7fca7b57f9b92846c29de5a396baba8c32",
+    "drawing.svg": "1dc9918f9fe07f2b8391c718d66048f443eb73d3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0a82383954120d830af12401147de08bb0ea08bd"
+   },
+   "coverage": {
+    "F-7": "ring wall-102 still shows in the crown of tree-1 (F005); ledges, bridges and walls clean",
+    "F-8": "ring wall-101 still shows in the crown of tree-2 (F005); slopes at the ledge gap open, rest clean",
+    "G-7": "way to 66/3 open, its sides solid while the way to 66/4 is dashed; tunnels clean",
+    "G-8": "tunnel loop closed and clean, dead end at the south-east is meant; ledge gap at the slope",
+    "I-7": "tunnels closed and clean",
+    "J-7": "way to 66/4 open with dashed sides, unlike the way to 66/3; tunnel clean",
+    "I-8": "ring wall-107 still shows in the crown of tree-6 (F005); walls, bridges and ledges clean",
+    "J-8": "ring wall-106 still shows in the crown of tree-7 (F005); ledge gap at the slope, rest clean",
+    "G-9": "ring wall-103 still shows in the crown of tree-3 (F005); platform, ramp and mounds clean",
+    "H-8": "dead ends of the tunnels closed as in the data, arena corner clean",
+    "H-9": "ring wall-104 still shows in the crown of tree-4, wall-105 in tree-5 (F005); ledges clean",
+    "I-9": "east half of ring wall-105 shows in the crown of tree-5 (F005); ledges, bridges and walls clean",
+    "J-9": "arena corner with its two footbridges clean"
+   },
+   "summary": "The ticket's change is not on the map: all seven trunk rings, wall-101 to wall-107, still show in the crowns of the trees, so F005 stays open. The way to 66/3 has solid sides again while the way to 66/4 is dashed, so F003 is open again. Everything else is clean: every way is open and every ledge, footbridge and tree is in place."
   }
  ],
  "findings": [
@@ -279,6 +306,13 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "Both ways, to 66/3 and 66/4, now have dashed sides that fade out, and are still open."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "It came back on one of the two ways. floor-3, the way to 66/3 at 928,878 (G-7/d2), now has data-covered=\"no\" and solid sides; floor-4, the way to 66/4 (J-7/c2), still has \"yes\" and dashed sides. In 3D both begin at the same wooden gate, a door of the data (_1u2 and _1u3), with rock over the way behind it; behind floor-3 the rock covers the whole drawn piece. So the two should look alike, dashed (E-02, Z-01). Set data-covered=\"yes\" on floor-3 again. If the \"no\" was set on purpose, say why in the reply."
     }
    ],
    "role": "cartographer",
@@ -297,7 +331,7 @@
    "category": "design",
    "title": "The ways past the passages have solid sides, other maps have them dashed",
    "text": "Solid here: both ways out, to 66/3 and 66/4. 66/6, 66/7 and 66/9 draw the same kind of way dashed, so one tunnel changes its look from map to map. Each passage of this zone is a tunnel through rock with a door in it, and rock over the way means dashed sides (E-02, Z-01). Set data-covered=\"yes\" on these floors.",
-   "status": "fixed"
+   "status": "open"
   },
   {
    "id": "F004",
@@ -388,6 +422,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not done yet; no role has run since it was raised. wall-101 to wall-107 are still in drawing.svg and map.svg, and each shows as a dark ring in the crown of its tree, at 759,1024; 771,961; 902,1091; 1013,1154; 1089,1143; 1223,1018; 1201,1061. The regeneration ticket asks for the same: take out these seven rings and close their seven small holes in floor-1, so that the ground runs on under the crowns. The trees tree-1 to tree-7 stay as they are."
     }
    ]
   }
