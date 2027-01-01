@@ -20,6 +20,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "545d022f4e8ec80cf36e68f4538696900e5c40ef",
+    "drawing.svg": "85232083acba001edea711f96d9a8da8a008b877",
+    "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+    "features.geojson": "a3f93b486803e5aae0421da5326fff5f011ae567",
+    "frame.json": "eadfb8c860b2bc67dfc96a201b83f8321bf63b94",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -34,8 +53,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "auction-name-kept",
-   "text": "South Auction House keeps its name, stairs and counter: on the original too it is a landmark with a counter in the open, not a room, and the table of differences lists nothing there. The data calls the counter's platform out of reach; the 3D view shows ordinary stairs up to it.",
    "applies_to": {
     "box": [
      1066,
@@ -44,6 +61,8 @@
      1218
     ]
    },
+   "id": "auction-name-kept",
+   "text": "South Auction House keeps its name, stairs and counter: on the original too it is a landmark with a counter in the open, not a room, and the table of differences lists nothing there. The data calls the counter's platform out of reach; the 3D view shows ordinary stairs up to it.",
    "for": [
     "reviewer"
    ],
@@ -52,26 +71,24 @@
    "at": "2026-12-31"
   },
   {
-   "id": "threshold-no-label",
-   "text": "The way out to Southern San d'Oria at (1458, 1271) has no name on the map: it has no zone line, exits.json has no label for it, and its place is set by hand and not exact. It lies on the floor of Eastgate with the wall closed beside it. If N-02 (a teleport to another zone has that zone's name) is meant to count here, a small label of type door is missing.",
    "applies_to": {
     "box": [
      1445,
      1255,
-     1488,
-     1290
+     1615,
+     1344
     ]
    },
+   "id": "threshold-label",
+   "text": "The way out to Southern San d'Oria at (1458, 1271) now has its name, small and pale (type door, N-02), as remark ticket-2026-12-31 asks; this is meant to settle F001. The street under the word Eastgate has no room for it, so it stands just outside the wall, with a leader to the spot. The leader crosses the closed wall on purpose: there is no gate there. The spot is set by hand and not exact.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "tanners-stairs-kept",
-   "text": "D-8: the two flights and the landing behind the arch are still there and in reach, so their stair lines stay, and so do the three gold strips of the guild's front.",
    "applies_to": {
     "box": [
      500,
@@ -80,6 +97,8 @@
      1050
     ]
    },
+   "id": "tanners-stairs-kept",
+   "text": "D-8: the two flights and the landing behind the arch are still there and in reach, so their stair lines stay, and so do the three gold strips of the guild's front.",
    "for": [
     "reviewer"
    ],
@@ -114,6 +133,24 @@
    "outputs": {
     "decor.svg": "2e750a10de4e9de942f119adb18ba34486f47f90",
     "labels.json": "e68aee3e2232b8a9ade5ce8dd586227852072443"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "545d022f4e8ec80cf36e68f4538696900e5c40ef",
+    "drawing.svg": "85232083acba001edea711f96d9a8da8a008b877",
+    "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+    "features.geojson": "a3f93b486803e5aae0421da5326fff5f011ae567",
+    "frame.json": "eadfb8c860b2bc67dfc96a201b83f8321bf63b94",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+   },
+   "outputs": {
+    "decor.svg": "2e750a10de4e9de942f119adb18ba34486f47f90",
+    "labels.json": "2479468b81239eb290a708a64b651c67c6e3b237"
    }
   }
  ]
