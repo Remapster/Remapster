@@ -1,25 +1,19 @@
 # Port Bastok, 236/0, round r0
 
-**Changed: one label.** Dalha River moved 42 px south, to (894, 1194). At its old place it touched a propeller of the airship. The new place is the one `water-names.json` gives, and nearly the one the game map prints.
+**Changed: one label.** Harbor Way has the type region instead of door, with its anchor at (864, 785), 4 px west and 2 px south of the old place. This answers F015 and the remark ticket-2026-12-31. The nearest line is 3.6 px away.
 
-**Feedback ships: kept.** The airship lies at its dock with the place, direction, size and mark the remark gives. `decor.svg` is unchanged.
+**Feedback ticket-2026-12-31: North Gate and Drawbridge stay in the type door.**
+- North Gate: in region, its two lines need about 77 by 67 px. Between the passage, the land edge and the line at y 831 there is no such place. The nearest one is on the high ground, where F010 says the name must not stand.
+- Drawbridge: in region it needs 33.6 by 152 px. The deck is 38 px wide and has 131 px between its two cross lines.
 
-**Feedback labels-west-side: kept.** The three labels stand as the remark gives them. It also says that every other label stays; Dalha River is the one exception, because of the ship.
-
-**Feedback gold-buildings: kept.** The eight buildings are as they were.
-
-**The cartographer's change** at Harbor Way over the tunnel: the street's edge now runs on over both mouths. The decor beside it still fits, and nothing there needed a change.
+**Feedback gold-buildings, labels-west-side and ships: kept.** `decor.svg` is unchanged, and so are the other 13 labels.
 
 **Kept from earlier runs**: F002, F004, F006, F007, F008, F010 and F011 are as they were. F009 asked for open porches at the agency; gold-buildings goes before it, so they stay closed.
 
-**Checks that still report something**
+**Checks that still report something, all as in the last run**
 - Labels: Dalha River, 0 px from the ship. The check measures the stencil's square box; the drawn ship ends about 40 px above the name.
-- Leaders: all five building leaders, for the lines they cross. Three are meant by the remark, the warehouses' two follow the game map.
-- Decor: nine fills on walls, at the crane and the drawbridge's piers and turrets, as in the last run.
+- Leaders: all five building leaders, for the lines they cross. Three are meant by labels-west-side, the warehouses' two follow the game map.
+- Decor: nine fills on walls, at the crane and the drawbridge's piers and turrets.
 
 **Unsure**
-- Dalha River could have moved less, but would then stand close under the propeller.
-- The ship's upper propellers lie over the pier's edge. Place and size are the remark's, so they stay.
-- The loading platform in the back yard is pale yellow on the game map, between floor and gold. People walk on it, so it stays floor.
-- Harbor Way, North Gate and Drawbridge have the small door type, to fit between the lines. They are faint.
-- The river's south bank west of x 192 is carried on by eye.
+- North Gate and Drawbridge are now the faintest names on the map. N-03 names bridges too, so Drawbridge in the type door goes against its words; a larger type would need a place off the deck. An editor may want to decide.

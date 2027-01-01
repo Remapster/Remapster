@@ -1,6 +1,8 @@
 # Review r0, Port Bastok (236/0)
 
-All 55 cells looked at. One new finding, low, for the decorator: Harbor Way is lettered in the type of a door. None was open. Both remarks are followed: harbor-way-edge-over-tunnel and ships. Nothing sends the map back.
+All 55 cells looked at. No new finding. F015 is fixed and the remark ticket-2026-12-31 is followed: Harbor Way has the type region, at (864, 785), and is clear of every line. Nothing sends the map back.
+
+North Gate and Drawbridge keep the type door. I tried region on both: Drawbridge crosses the bridge's east wall and both deck lines, and North Gate found no free place between the passage, the land edge and the line south of it (over 200 places tried). svgq.py labels passes a few places from 12 px west of today's on, but there the word North lies over the dashed side of the passage, which the check does not count.
 
 ## Routes
 
@@ -19,8 +21,7 @@ All 55 cells looked at. One new finding, low, for the decorator: Harbor Way is l
 
 - **The tunnel.** With both edges closed, a player on the quay or in the yard sees no opening, only the dashes. The remark, F-07 and the game map all have it so.
 - **The airship over its pier.** One propeller covers a piece of the pier's south edge at about (917, 1028), and some floor people walk on. Its place and size come from the game and the remark says to keep it, so I raised nothing.
-- **Drawbridge.** It has the type of a door too, against N-03. By my estimate the next larger type would run over the thin deck lines at y 1214 and y 1345, so I left it. The editors may want it larger all the same.
-- **North Gate.** It is in the type of a door as well. I took it as the name of a gate, which N-03 does not list.
+- **Drawbridge and North Gate.** They are now the two faintest names on the map. N-03 says a bridge never takes the type of a door, but the ticket leaves them where no larger type fits, and none does. A larger Drawbridge would have to stand beside the bridge, on the water; that is for the editors to decide.
 - **Loading platform in the back yard (H-5, I-5).** The game map gives it a pale yellow. People walk on it, so it stays floor.
 - **Tone by height.** The floors look nearly alike from about -9 to 13 yalm. Ledges and shadows tell the levels apart.
 
