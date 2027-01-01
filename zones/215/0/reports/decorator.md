@@ -1,4 +1,13 @@
-# Abyssea - Attohwa, map 215/0, decorator, round r1
+# Abyssea - Attohwa, map 215/0, decorator, run of 2026-12-31, round r0
+
+## This run
+
+- **ticket-2026-12-31, F005**: the cartographer moved the walls at two spots of the west plain, and the dark ground `ways-west` now follows them. In E-8 it goes round the small rock and fills the gap west of it. In F-8 it meets the hill and the plain's edge with no pale patch, and covers no wall line there.
+- Nothing else in `decor.svg` changed, and `labels.json` is as it was. The Tor was not touched, and the other remarks hold as written below.
+
+Unsure: the line `ledge-5` near (756, 1031) is hidden under the dark ground, so the way looks open. The original has the same, so it was left; the handoff asks whether it should show.
+
+# The run of 2026-12-29
 
 ## Round r1
 
