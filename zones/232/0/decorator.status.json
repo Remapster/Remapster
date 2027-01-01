@@ -25,12 +25,29 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the ship drawn at the dock by hand, as remark ships asks"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "638e38131e7f1067272ea5e05e2f0093f002e641",
+    "drawing.svg": "ed3f5ccaf27bb69e0712ba949991213b8a20da15",
+    "edges.geojson": "e6f35ef743cc4049e8933c6ae469b21fb5c1612c",
+    "features.geojson": "13f471a44ecf5f39539b30b7af4b0cf5c08edf0a",
+    "frame.json": "2e0160925e5edc1907daafc85bf20655f45714a7",
+    "trim.json": "fc7ae6f6d8b52f7a39dcba78346a1fce22ddb946",
+    "walkable.geojson": "023654e8ecf5179a8ece83a167f76c930e8f710b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "cargo-leaders-cross-two",
-   "text": "The leaders of Cargo Rooms A and B cross two lines, the dock's west wall and the gallery's north edge, one more than N-11 allows. The game map leads both leaders the same way from the west. Both go through the rooms' north door openings and clear of the pillars. No route from the west crosses fewer lines.",
    "applies_to": {
     "box": [
      685,
@@ -39,6 +56,8 @@
      1165
     ]
    },
+   "id": "cargo-leaders-cross-two",
+   "text": "The leaders of Cargo Rooms A and B cross two lines, the dock's west wall and the gallery's north edge, one more than N-11 allows. The game map leads both leaders the same way from the west. Both go through the rooms' north door openings and clear of the pillars. No route from the west crosses fewer lines.",
    "for": [
     "reviewer"
    ],
@@ -47,26 +66,24 @@
    "at": "2026-12-23"
   },
   {
-   "id": "water-extent",
-   "text": "The water covers the harbour the game map colours. It is drawn about 36 px past that area to the west and 74 px to the north, so that compose's fade ends near the game map's edge and the pier's north end still lies in water. It is not taken on to the edge of the map, as the game map shows no open sea there.",
    "applies_to": {
     "box": [
      800,
      310,
-     1254,
+     1290,
      1034
     ]
    },
+   "id": "water-extent",
+   "text": "The water covers the harbour the game map colours. It is drawn about 36 px past that area to the west, 74 px to the north and, north of y 640, 36 px to the east (remark harbour-water-east), so that compose's fade ends near the game map's edge and the pier's north end still lies in water. It is not taken on to the edge of the map, as the game map shows no open sea there.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
-   "id": "agency-data-shape",
-   "text": "The agency's gold shape has the position and size of the building in the data (x 973 to 1044, y 723 to 800). The game map's is a little wider and less deep (about x 968 to 1050, y 723 to 787).",
    "applies_to": {
     "box": [
      968,
@@ -75,6 +92,8 @@
      804
     ]
    },
+   "id": "agency-data-shape",
+   "text": "The agency's gold shape has the position and size of the building in the data (x 973 to 1044, y 723 to 800). The game map's is a little wider and less deep (about x 968 to 1050, y 723 to 787).",
    "for": [
     "reviewer"
    ],
@@ -83,8 +102,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "hall-pillars",
-   "text": "The small paper-coloured squares are the stone pillars that carry the hall's roof. The game map does not show them. They are drawn because nobody can walk there. The dock's south row is cut short at the gallery's edge.",
    "applies_to": {
     "box": [
      936,
@@ -93,6 +110,8 @@
      1292
     ]
    },
+   "id": "hall-pillars",
+   "text": "The small paper-coloured squares are the stone pillars that carry the hall's roof. The game map does not show them. They are drawn because nobody can walk there. The dock's south row is cut short at the gallery's edge.",
    "for": [
     "reviewer",
     "cartographer"
@@ -102,8 +121,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "agency-strips-blocked",
-   "text": "The yard is reached through the agency only. Two barrels mark the blocked strip on its north side, a rope the one on its south side.",
    "applies_to": {
     "box": [
      958,
@@ -112,6 +129,8 @@
      816
     ]
    },
+   "id": "agency-strips-blocked",
+   "text": "The yard is reached through the agency only. Two barrels mark the blocked strip on its north side, a rope the one on its south side.",
    "for": [
     "reviewer"
    ],
@@ -120,8 +139,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "cargo-ramp",
-   "text": "The slope from 4 to 8 yalms in each cargo room has no lines across it in the texture, so it is a ramp without stair lines. The two lines in each room are its edges, which the game map also shows.",
    "applies_to": {
     "box": [
      1011,
@@ -130,6 +147,8 @@
      1215
     ]
    },
+   "id": "cargo-ramp",
+   "text": "The slope from 4 to 8 yalms in each cargo room has no lines across it in the texture, so it is a ramp without stair lines. The two lines in each room are its edges, which the game map also shows.",
    "for": [
     "reviewer"
    ],
@@ -138,8 +157,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "ships",
-   "text": "Remark ships: the airship at the dock is there on purpose, though the game map draws none. The place, the size and the direction are those of the game. The stencil carries data-live=\"ship\", so the addon's map has none.",
    "applies_to": {
     "box": [
      1050,
@@ -148,12 +165,33 @@
      794
     ]
    },
+   "id": "ships",
+   "text": "Remark ships: the airship at the dock is there on purpose, though the game map draws none. The place, the size and the direction are those of the game. The stencil carries data-live=\"ship\", so the addon's map has none.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1200,
+     596,
+     1290,
+     694
+    ]
+   },
+   "id": "water-wall-top",
+   "text": "A pale patch is left in the water at the top of the hall's east wall, about x 1205 to 1254, y 600 to 690. water.docks has exactly the shape that remark harbour-water-east gives; compose fades it round the inner corner at (1254, 640) too. Filling the patch needs either some water east of the wall below y 640, which the remark rules out, or a fade in compose that leaves this corner alone. Which of the two is wanted?",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -190,6 +228,24 @@
    "outputs": {
     "decor.svg": "bbf60ad1c301f3b82852446c5ca51d4c275cfe57",
     "labels.json": "68c81ce2f8539ee547fa8956fca3758ac1a44720"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "638e38131e7f1067272ea5e05e2f0093f002e641",
+    "drawing.svg": "ed3f5ccaf27bb69e0712ba949991213b8a20da15",
+    "edges.geojson": "e6f35ef743cc4049e8933c6ae469b21fb5c1612c",
+    "features.geojson": "13f471a44ecf5f39539b30b7af4b0cf5c08edf0a",
+    "frame.json": "2e0160925e5edc1907daafc85bf20655f45714a7",
+    "trim.json": "fc7ae6f6d8b52f7a39dcba78346a1fce22ddb946",
+    "walkable.geojson": "023654e8ecf5179a8ece83a167f76c930e8f710b"
+   },
+   "outputs": {
+    "decor.svg": "4a9bb4bbd37244e94680d07d88dcc951d22a30ce",
+    "labels.json": "137e1a4c9eda999189e180e21beb6144d6e67320"
    }
   }
  ]
