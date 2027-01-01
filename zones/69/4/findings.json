@@ -77,6 +77,45 @@
     "decorator:drop-behind-passage-h4": "followed"
    },
    "summary": "The map reads well: every way is open, all eight passages run on and fade, and the three one-way arrows point down real drops. The new small arrow in the west passage of H-4 is as the remark asks. One blemish is left: the south dead end in G-12 is still drawn as a sharp point."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:18Z",
+   "reviewed": {
+    "decor.svg": "52f392c773620dc57944497c9be4c124aa590204",
+    "drawing.svg": "3b20c606cec07086b7985539d24cbce53e40bdf8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "fb2e1e33431cfc9532b3d327d43bea7d2b680dfa"
+   },
+   "coverage": {
+    "H-4": "west passage open and fading, small red arrow points west with floor on both sides; the junction matches texture and game map",
+    "I-4": "east passage open, sides run on and fade; no line across",
+    "H-5": "north bend with faint stair lines on real treads, both walls follow the texture, the chamber's corners are there",
+    "G-6": "ledge-1 crosses the whole way on the 4 yalm drop, arrow points east to the low side; both west passages open and fading",
+    "H-6": "chamber and its three ways open, stepped bend at d3 on the climb from 0 to 4 yalms, junction b4 open",
+    "G-7": "real dead end at d2 closed with a narrow round end as on the game map; stepped bend at d4 on the climb from 4 to 7.5 yalms",
+    "H-7": "way through the ice frame at c1 open, junction b1 open, both long walls follow the texture",
+    "G-8": "passage south open and fading, no line across",
+    "H-8": "chamber mouth open, ledge-2 from wall to wall on the drop, arrow points north to the low side with floor beside it",
+    "I-7": "way south through the ice frame at b3 open, hall and large chamber follow the texture, the cleft at c4 is in the data",
+    "I-8": "rock pillar at b1 closed and bare inside as W-08 asks, way south open through the frame at d2",
+    "H-9": "passage south of ledge-2 open and fading, no line across",
+    "I-9": "hall in the shape of a C follows the texture and the game map, both necks open",
+    "H-10": "passage west open and fading; the bend at d4 open on both ends",
+    "I-10": "crossing with its four ways open, the barriers of the brief here are its own walls; nothing stands on the floor",
+    "F-11": "passage west open and fading, chamber corners follow the texture",
+    "G-11": "chamber and the way south open, stepped bend at d4 on the climb from 0 to 4 yalms",
+    "G-12": "south dead end is now blunt and about 10 px wide, on the points of the ticket, wall and floor alike; both junctions open",
+    "H-11": "hall, the ice frame at a2 and the way into the loop at a4 open, walls follow the texture",
+    "I-11": "bend to the east dead end, both walls whole",
+    "H-12": "stepped bend of the loop on the climb from 0 to 4 yalms, lines faint and inside the walls",
+    "J-11": "real dead end closed where the texture ends, the narrow last bit is in the data and on the game map"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The south dead end in G-12 is now blunt, on the points the ticket gives, and the finding on it is closed. The map reads well: every way is open, all eight passages run on and fade, and the three one-way arrows are in place. No new finding."
   }
  ],
  "findings": [
@@ -96,7 +135,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south dead end is a sharp point, the tunnel ends blunt",
@@ -126,6 +165,13 @@
       "wall-tdb1c2",
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at zoom 10: wall-tdb1c2 and the edge of floor-1 both run (870,1562), (869,1567), (865,1570), (859,1569), (858,1562). The end is blunt, about 10 px wide, and lies on the end of the texture and the walkable floor."
     }
    ]
   }
