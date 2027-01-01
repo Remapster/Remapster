@@ -270,6 +270,41 @@
     "whole": "Coast, islets, roads, hills, landmarks and ground are as on the original, and the five closed ways have no exit name or arrow. Two names new from the original do not hold in this zone: Dynamis - Buburimu (I-9) and Abyssea - Attohwa (F-7), both raised. The other five names are right. The covered way at G-10 is as in the original."
    },
    "summary": "The drawing is right: all five ways that are gone here are closed, and the rest follows the original. Two names that came over from the original are wrong in this zone: Dynamis - Buburimu names a way into the map itself, and Abyssea - Attohwa a maw that this zone's data does not have."
+  },
+  {
+   "loop": 6,
+   "round": 1,
+   "at": "2027-01-01T07:31Z",
+   "reviewed": {
+    "decor.svg": "6f59b97a5930070888c34d04b7a28be5982a25d3",
+    "drawing.svg": "ed0247434f258549eb94ccde4b0bdc00afacbcf1",
+    "labels.json": "3c706d83c0a7f04a505c271e721ee9d12d3b3af7",
+    "map.svg": "c3fbfb113d2afb4306e18131513b40faf714cdf8"
+   },
+   "coverage": {
+    "F-6": "The cliff runs on over the old tunnel mouth, the loose rock free in front; the ledge wall-10 has its red arrow. Clean.",
+    "G-6": "The way between the two hills is open, walls join, rocks clear of them. Clean.",
+    "D-7": "The way is closed at the new rocks, both walls meet, nothing behind. Clean.",
+    "E-7": "The name and leader Abyssea - Attohwa are gone, no rest left. The outpost with its name's leader and the road are as in the original.",
+    "E-8": "Cliffs join; only the outpost's leader crosses the empty land, as in the original. Clean.",
+    "F-7": "The maw's name, leader and dot are gone; wall-t5ffe2 is whole where the leader crossed it, and the ground is even. Clean.",
+    "G-7": "Road, loose rocks and hill outlines as in the original, all clear of each other.",
+    "F-8": "The ways round the hill and the rocks are open, walls join. Clean.",
+    "G-8": "The way south of the hills is open from end to end, walls join. Clean.",
+    "H-8": "Open ground with the road and the free ledge ledge-tf4a77, as in the original. Clean.",
+    "I-8": "The road ends short of the I-9 fence, as in the texture; the hillock's arch is thin and clear. Clean.",
+    "J-8": "The ledge ledge-t0541c and the road are as in the original; the way between ledge and cliff is open. Clean.",
+    "K-8": "The coast is unbroken, the islet closed, water up to the line. Clean.",
+    "H-9": "The beach is open to the north between its two free wall ends; the walls join at the shore. Clean.",
+    "I-9": "The name, leader and dot are gone; wall-tb7e8e closes the way whole and meets wall-te83aa. Empty land behind. Clean.",
+    "H-10": "Shore and headland join; the pale back line is as in the original. Clean.",
+    "I-10": "Only the coast and the headland's end; the land is empty. Clean.",
+    "J-9": "The name Dynamis - Buburimu is gone; the land inside the cliffs is empty. Cliff and road as in the original. Clean.",
+    "K-9": "Coast, cliff and road as in the original; the way to the lighthouse is open. Clean.",
+    "J-10": "Headlands and coast join, pale back line as in the original. Clean.",
+    "K-10": "The cliff, the shore and the headland meet in one point; water up to the line. Clean."
+   },
+   "summary": "The map reads well and follows its original. The two names that came over from the original and were wrong here, Dynamis - Buburimu and Abyssea - Attohwa, are gone with their leaders. No new finding."
   }
  ],
  "findings": [
@@ -440,7 +475,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 6,
    "raised": 0,
    "title": "The map names a way into itself at I-9",
@@ -462,6 +497,13 @@
      "changed": [
       "dynamis-buburimu"
      ]
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The label dynamis-buburimu, its leader and its dot are gone from the map; the wall that closes I-9 is whole and the land behind it is empty."
     }
    ]
   },
@@ -480,7 +522,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 6,
    "raised": 0,
    "title": "The map names a maw to Abyssea that its data does not have",
@@ -502,6 +544,13 @@
      "changed": [
       "teleport.maw_abyssea_right:215"
      ]
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The label teleport.maw_abyssea_right:215, its leader and its dot are gone from the map; the cliff wall-t5ffe2 and the ground at F-7 are clean there."
     }
    ]
   }
