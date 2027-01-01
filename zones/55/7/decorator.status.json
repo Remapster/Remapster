@@ -38,6 +38,25 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "06266fa30e7011d17c7249f198838cafd5b2174f",
+    "drawing.svg": "0ec10c316471e490358349fae0382a2cd663439f",
+    "edges.geojson": "c4de5ed728c1c7f41e6b48fb36e02612c8181810",
+    "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+    "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+    "trim.json": "7718128f71e5af4b553b26cbae31271b8a3c7cb7",
+    "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -52,26 +71,24 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-coast-line",
-   "text": "The coast from the wall at (1383,879) south to (1381,907) and then south-west to (1359,926) is mine. The cartographer left it out of the floorplan; it is the outline of land away from the floor (S-04). It follows the shore in the geometry of the whole zone, a few px beside the game map's line. Its free end is meant, and the sea ends beside it by fading out. The land east of it, south of the mouth, belongs to 55/8.",
    "applies_to": {
     "box": [
-     1354,
+     1335,
      876,
      1390,
-     932
+     1012
     ]
    },
+   "id": "east-coast-line",
+   "text": "The coast from the wall at (1383,879) south to (1359,926), round the knoll at about (1339,937) and on to (1384,1008) is mine; the floorplan has no wall there (S-04). It follows the shore in the geometry of the whole zone. The game map's line ends at about (1359,926); the part south of that is added for F003, as a boundary of the sea without a line showed as an edge there. Its free end is meant: the sea has nearly faded out beside it. The land east of it, south of the mouth, belongs to 55/8.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "rocks-paper",
-   "text": "The great rocks and the small sea rock stay cut out of the sea, so they show paper inside, as on the game map. The timber lying in the water is wreckage the game map leaves out, and is left out here too.",
    "applies_to": {
     "box": [
      780,
@@ -80,12 +97,32 @@
      1216
     ]
    },
+   "id": "rocks-paper",
+   "text": "The great rocks and the small sea rock stay cut out of the sea, so they show paper inside, as on the game map. The timber lying in the water is wreckage the game map leaves out, and is left out here too.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "stern-step-plain",
+   "applies_to": {
+    "box": [
+     738,
+     1310,
+     758,
+     1344
+    ]
+   },
+   "text": "The last step at the wreck's stern has no stair lines on purpose, though the texture shows treads there: ticket-2026-12-31 asks for it. The nine stair lines farther forward stay.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -120,6 +157,24 @@
    },
    "outputs": {
     "decor.svg": "0fba73b7b9d2f7c1e4895b86bad92094bea048de",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "06266fa30e7011d17c7249f198838cafd5b2174f",
+    "drawing.svg": "0ec10c316471e490358349fae0382a2cd663439f",
+    "edges.geojson": "c4de5ed728c1c7f41e6b48fb36e02612c8181810",
+    "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+    "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+    "trim.json": "7718128f71e5af4b553b26cbae31271b8a3c7cb7",
+    "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+   },
+   "outputs": {
+    "decor.svg": "a1277bf83d58041e8ab67bcc4e3470fbd5a0a896",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

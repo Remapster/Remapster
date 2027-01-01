@@ -56,12 +56,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "b5a043be69e86702e5786d67b308faadb9240171",
+    "drawing.svg": "eee9d62ee794b5bf74124ef11980178ee4dbda81",
+    "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+    "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+    "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+    "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+    "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "water-in-lagoon",
-   "text": "The water of the lagoon, the pond north of it and the sea are drawn as one shape up to the shore lines. water.webp has square gaps in the deep water of the lagoon and the south; the texture shows water there and so does the game map, so the water goes on over them.",
    "applies_to": {
     "box": [
      810,
@@ -70,6 +87,8 @@
      1420
     ]
    },
+   "id": "water-in-lagoon",
+   "text": "The water of the lagoon, the pond north of it and the sea are drawn as one shape up to the shore lines. water.webp has square gaps in the deep water of the lagoon and the south; the texture shows water there and so does the game map, so the water goes on over them.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "sea-ends",
-   "text": "In the south-west and the east the shore goes on over maps 55/2 and 55/5. The game map ends its coast lines there and lets the water fade, so past them the water has no line. The islands of those maps south of here are left out, as on the game map.",
    "applies_to": {
     "box": [
      760,
@@ -88,6 +105,8 @@
      1450
     ]
    },
+   "id": "sea-ends",
+   "text": "In the south-west and the east the shore goes on over maps 55/2 and 55/5. The game map ends its coast lines there and lets the water fade, so past them the water has no line. The islands of those maps south of here are left out, as on the game map.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +115,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "coast-south",
-   "text": "coast-south in decor.svg goes on from the end of wall-47 at (826, 1184) and follows the data of the zone to (796, 1210), where the coast goes on over map 55/2. compose draws it paler than the wall, so the tone changes where the two meet.",
    "applies_to": {
     "box": [
      790,
@@ -106,6 +123,8 @@
      1215
     ]
    },
+   "id": "coast-south",
+   "text": "coast-south in decor.svg goes on from the end of wall-47 at (826, 1184) and follows the data of the zone to (796, 1210), where the coast goes on over map 55/2. compose draws it paler than the wall, so the tone changes where the two meet.",
    "for": [
     "cartographer",
     "reviewer"
@@ -115,8 +134,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lagoon-rocks",
-   "text": "Five flat rocks stand 0.7 to 1.9 yalm high in the shallow north-west corner of the lagoon. The game map leaves them out; they are drawn from the texture, with pale lines because nobody walks there.",
    "applies_to": {
     "box": [
      832,
@@ -125,6 +142,8 @@
      1025
     ]
    },
+   "id": "lagoon-rocks",
+   "text": "Five flat rocks stand 0.7 to 1.9 yalm high in the shallow north-west corner of the lagoon. The game map leaves them out; they are drawn from the texture, with pale lines because nobody walks there.",
    "for": [
     "reviewer"
    ],
@@ -133,8 +152,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-names",
-   "text": "The game map prints no names and the brief lists no exits, so labels.json is empty on purpose.",
    "applies_to": {
     "box": [
      540,
@@ -143,6 +160,8 @@
      1450
     ]
    },
+   "id": "no-names",
+   "text": "The game map prints no names and the brief lists no exits, so labels.json is empty on purpose.",
    "for": [
     "reviewer"
    ],
@@ -151,8 +170,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "scaffold-left-out",
-   "text": "The broken scaffold between the two rocks is not drawn: the way under it is so narrow that its beams looked like a barrier. The game map does not show it either.",
    "applies_to": {
     "box": [
      1000,
@@ -161,12 +178,32 @@
      1118
     ]
    },
+   "id": "scaffold-left-out",
+   "text": "The broken scaffold between the two rocks is not drawn: the way under it is so narrow that its beams looked like a barrier. The game map does not show it either.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     960,
+     1386,
+     978,
+     1404
+    ]
+   },
+   "id": "stern-step-plain",
+   "text": "The last step at the wreck's stern, about (968, 1395), has no stair lines on purpose (remark ticket-2026-12-31): the remark says the wrecks of the other maps have none there. The two flights to the bow deck and the one to the stern deck stay.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -218,6 +255,24 @@
    },
    "outputs": {
     "decor.svg": "1d0282a2cb1e8a742ec0cfa8c9472e663ac29f1b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "b5a043be69e86702e5786d67b308faadb9240171",
+    "drawing.svg": "eee9d62ee794b5bf74124ef11980178ee4dbda81",
+    "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+    "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+    "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+    "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+    "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+   },
+   "outputs": {
+    "decor.svg": "53aceff3716d4af4e2d28fc16f30456ef679dabd",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

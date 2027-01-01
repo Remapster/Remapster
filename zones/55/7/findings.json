@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "55/7",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -65,6 +65,45 @@
     "F-11": "The way past the wreck's stern fades out over the sea; clean."
    },
    "summary": "Both open findings are fixed: the wreck's stern platform has its ledges, and the east mouth to 55/8 is as narrow as the gap between the two rocks. Every way is open and nothing else changed for the worse. What is left is a faint straight edge of the sea south of the east coast line, low."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T05:51Z",
+   "reviewed": {
+    "decor.svg": "a1277bf83d58041e8ab67bcc4e3470fbd5a0a896",
+    "drawing.svg": "0ec10c316471e490358349fae0382a2cd663439f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "921fddc820dd0ce66669c36d9efb3115d28b0dd4"
+   },
+   "coverage": {
+    "K-5": "the head of the narrow side cave, closed all round as on the game map; clean",
+    "J-6": "beach, the sea inlet and the north-east pair of rocks; the gap between the rocks is open, clean The door report calls _jjc walled, as its box reaches into the rocks; the gap itself is open.",
+    "K-6": "beach, inlet and the side cave's mouth, all joined; clean",
+    "G-7": "north cave with its four pillars; the way to 55/10 is open and fades with solid sides, clean",
+    "F-8": "beach round the inner sea, no opening to the land; clean",
+    "G-8": "beach and inner sea, the way up to the north cave open; clean",
+    "H-7": "beach and the north pair of rocks, the gap between them open; clean The door report calls _jj5 walled, as its box reaches into the rocks; the gap itself is open.",
+    "I-7": "beach, the plank bridge to the islet and the cliff straight in the water at (1180,862); all join, clean",
+    "H-8": "long beach, plank bridge, islet and the pale sea rock; the bridge is open at both ends, clean",
+    "I-8": "islet, its rock and the planks south to 55/8, open and fading; clean",
+    "J-7": "north-east beach, both plank bridges and the islet with its rock; ways open, clean",
+    "K-7": "the mouth to 55/8 is open between its two rocks; the coast goes on south round the knoll without a bare edge of the sea",
+    "J-8": "south tip of the islet and open sea, fading evenly; clean",
+    "E-9": "west cave with its pillars; the way to 55/6 is open, its sides dashed (floor-10); raised, since the like way at the north cave has solid sides. Door _1jh: the walls end at its sides, the way is open",
+    "F-9": "beach, the cave's east hall and the south-west pair of rocks with an open gap; clean The door report calls _jj3 walled, as its box reaches into the rocks; the gap itself is open.",
+    "E-10": "the beach's west end and the coast line running out west with its fading end; clean",
+    "F-10": "wreck: ledge-4, ledge-5, stair.wreck-10 and stair.wreck-11 are gone, ledge-3 is the one line across, nine stair lines stay; gangway open. The rock at the gangway is climbed by the ramp from the north, so its gap there is right. The drop at (744,1338) is the side of the stern planks",
+    "G-9": "islet, both plank bridges and the middle pair of rocks; every way open, clean. The drop of stops.geojson at (926,1100) is a steep lump about 14 px long with smooth ground north and south of it: no line needed",
+    "H-9": "south end of the long beach, the gap between the middle rocks is open; clean The door report calls _1jo walled, as its box reaches into the rocks; the gap itself is open.",
+    "G-10": "beach, the gangway rock's east ledge, plank bridge, islet and the way south to 55/8, fading; clean. The drops listed at (866,1240) are a ground sheet buried under the beach; the surface is smooth in 3D",
+    "F-11": "the end of the planks at the wreck's stern, fading, and open sea; clean"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: ledge-4 and ledge-5 are gone from drawing.svg and map.svg, ledge-3 stays as the one line across",
+    "decorator:ticket-2026-12-31": "followed: stair.wreck-10 and stair.wreck-11 are gone from decor.svg and map.svg, the nine stair lines farther forward stay"
+   },
+   "summary": "The ticket is carried out: the wreck's last step has no ledge and no stairs, and ledge-3 is the one line across the ship. The straight edge of the sea in the east is gone too, and every way is open. One low finding is new: the sides of the west way out are dashed while those of the like way in the north are solid."
   }
  ],
  "findings": [
@@ -186,7 +225,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The sea ends in a faint straight edge south of the east coast line",
@@ -194,6 +233,54 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The bare edge is gone, but not by reaching farther east: I tried three such shapes, and each made the edge longer or stronger in the preview, as the fade is still strong near the end of the coast line. Instead coast.east now goes on along the real shore of the zone's geometry, from (1359,926) round a knoll to (1384,1008), and the sea ends at that line (S-04). At the new free end the colour has nearly faded out. The old part of the line is unchanged. The game map does not print the added part.",
+     "changed": [
+      "water.sea",
+      "coast.east"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "coast.east now goes on from (1359,926) round the knoll to (1384,1008) and water.sea ends at it. At zoom 8 no bare straight edge is left, and where the line ends the colour has nearly faded out. The added line is a shore of the zone's geometry (S-04), so it may stay though the game map does not print it."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "E-9/b4",
+   "box": [
+    596,
+    1174,
+    636,
+    1196
+   ],
+   "ids": [
+    "floor-10"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The west way to 55/6 has dashed sides, the like way to 55/10 solid ones",
+   "text": "floor-10 has data-covered=\"yes\", so the sides of the way past the west cave are dashed from x 634 on. floor-11, the way past the north cave in G-7, has \"no\" and solid sides. The 3D view of the whole zone shows the same thing at both: a cave passage in bare rock, closed by the same kind of rock (doors _1jh and _1jn), with no built gate, building or upper floor over it. E-02 wants the sides in a cave solid, as rock lies over everything there, and Z-01 one style for one kind of thing. Right: data-covered=\"no\" on floor-10, as on floor-11. If you take the rock of _1jh for a gate under E-02, say so and why _1jn is none.",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",
