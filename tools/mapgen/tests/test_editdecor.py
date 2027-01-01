@@ -126,6 +126,9 @@ class DecorTests(unittest.TestCase):
             told = lambda comments: [etree.tostring(e, with_tail=False) for e in there if (e.tag is etree.Comment) == comments]
             return dict(root.attrib), told(False), sorted(told(True))
 
+        def areas(items):
+            return {a: [(i['id'], E._line(i, {})) for i in items if i['area'] == a] for a in {i['area'] for i in items}}
+
         def points(e):
             return [tuple(p) for s in e.iter() if LY.local(s) in LY.SHAPES for ring, _ in SR.element_rings(s) for p in ring]
         for path in files('decor.svg'):
@@ -147,7 +150,9 @@ class DecorTests(unittest.TestCase):
             ours = {changed['id'], gone['id'], last['id'], POND['id']}
             new = E.save(b, data, {'decor': decor})['decor.svg']
             self.assertEqual(rest(new, ours), rest(data['decor.svg'], ours), path)
-            self.assertLessEqual(ours, {e.get('id') for e in etree.fromstring(new).iter() if isinstance(e.tag, str)}, path)
+            now = E.load(b, {'decor.svg': new})['decor']         # by what the editor reads: one put last that was last already has no new line, so no id in the file
+            self.assertEqual(areas(now['items']), areas(decor['items']), path)
+            self.assertIn(gone['id'], [i['id'] for i in now['removed']], path)
 
     def test_a_shape_without_an_id_keeps_the_one_it_gets(self):
         """Also when another one before it was moved, and none takes the id of a shape that has one."""
@@ -164,6 +169,16 @@ class DecorTests(unittest.TestCase):
 
         self.put('decor.svg', self.data()['decor.svg'].decode().replace(tree(4), '<g data-layer="decorations"><path id="shape-4" class="rm-s-decoration" d="M1,1 L2,2"/></g>\n'))
         self.assertNotIn('shape-4', dict((i['id'], 0) for i in self.state()['decor']['items']))         # a part has it
+
+    def test_a_shape_without_an_id_that_is_put_where_it_was(self):
+        """As shape-183 of 51/0, the last of its area: no line changes, and it keeps the id that the editor gives it, also when others change."""
+        tree = lambda x: f'<use data-layer="decorations" href="#rm-tree" x="{x}" y="100" width="44" height="52"/>\n'
+        self.put('decor.svg', LY.prepared('', []).replace('</svg>', '<g id="docks" data-name="Docks">\n' + ''.join(map(tree, range(1, 5))) + '</g>\n</svg>'))
+        now = lambda: [(i['id'], i['attrs']['x']) for i in self.state()['decor']['items']]
+        first = now()
+        self.assertEqual(self.save(lambda items, _: items.append(items.pop())), [])
+        self.save(lambda items, _: (items[1]['attrs'].update(y='90'), items.append(items.pop())))
+        self.assertEqual((now(), self.marks()), (first, {'shape-2': '1'}))
 
     def test_moves_after_a_commit_keep_the_ids_and_a_mark(self):
         """Many moves, each saved: whatever has git's own line again, the marks say what stands elsewhere, and no shape takes another's id."""
@@ -259,6 +274,21 @@ class DecorTests(unittest.TestCase):
             self.assertEqual(len(self.marks()), 1)
             self.save(undo)
             self.assertEqual(self.data()['decor.svg'].decode(), first['decor.svg'].decode())
+
+    def test_a_move_leaves_the_removed_ones_where_they_stood(self):
+        """Also among shapes by hand, as on 9/1: only what stands after the moved one itself goes to the one before that."""
+        self.save(lambda items, _: items.extend({**copy.deepcopy(POND), 'id': f'p{n}', 'area': 'hill'} for n in range(8)))
+        self.commit()
+
+        def remove(items, removed):
+            removed += [i for i in items if i['id'] in ('p2', 'p3', 'p6')]
+            items[:] = [i for i in items if i not in removed]
+        self.save(remove)
+        after = lambda: {i['id']: i['after'] for i in self.state()['decor']['removed']}
+        self.assertEqual(after(), {'p2': 'p1', 'p3': 'p2', 'p6': 'p5'})
+        self.save(lambda items, _: items.append(items.pop([i['id'] for i in items].index('p5'))))
+        self.assertEqual(after(), {'p2': 'p1', 'p3': 'p2', 'p6': 'p4'})
+        self.assertEqual(re.findall(r'id="(p\d)"', self.data()['decor.svg'].decode()), ['p0', 'p1', 'p2', 'p3', 'p4', 'p6', 'p7', 'p5'])
 
     def test_a_removed_one_says_what_it_stood_after(self):
         self.save(lambda items, gone: gone.extend([items.pop(0), items.pop(0)]))

@@ -268,10 +268,11 @@ def save(bundle, data, state):
             changed.add(name)
         order.setdefault(i['area'], []).append(name)
         items[name] = i
-    text, moved = {r.item['id']: r.text for r in rows}, set()
+    text, went, moved = {r.item['id']: r.text for r in rows}, set(), set()          # put elsewhere now; those, and by hand ones to look at again
     stirred = changed | {i for i, r in was.items() if r.mark}
     for a, ids in order.items():
         here = _moved(ids, [r.item['id'] for r in rows if r.item['area'] == a], stirred)
+        went |= here
         moved |= here | ({i for i in ids if was.get(i) and was[i].mark} if here else set())       # one by hand may be where git has it now
     removed = [r for r in rows if r.item['id'] not in items]
     git = _in_git(bundle) if changed or moved or any(r.mark != REMOVED for r in removed) else None
@@ -301,7 +302,7 @@ def save(bundle, data, state):
                 text[name] = g.text if g and g.mark == REMOVED and _same(now, g.item) else _line(now, HIDDEN)
             ids = order[a]
             ids.insert(ids.index(last[a]) + 1 if a in last else 0, name)
-        if name in order[a] and name not in moved:
+        if name in order[a] and name not in went:
             last[a] = name
     out, pos, lead = [], 0, {r.item['id']: r.lead for r in rows}
     kept = {a['id'] for a in git_areas}
