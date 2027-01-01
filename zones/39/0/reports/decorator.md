@@ -1,23 +1,20 @@
 # Dynamis - Valkurm (39/0), decorator, round r0
 
 ## Remarks
-- l6-north-boat: done. The northern of the three wrecked boats at L-6 is taken out. The western and the eastern one stay as they were, in front of the new wall.
+- l6-north-boat: followed. The northern wrecked boat at L-6 was already taken out in the last run and is still gone. The western and the eastern one stay.
 
-No findings were open.
+## Findings
+- F002: fixed. The names Abyssea - Misareaux, Lufaise Meadows and Dynamis - Valkurm are taken out, with their leaders and links. They belong to teleports of the original that this zone does not have.
+- F001: fixed. The two boats at L-6 are now one plain, pointed hull each, clear of the walls and of each other.
 
-## Also changed
-- The empty group of the B-8 tunnel is taken out of decor.svg, as the drawing no longer has it. Nothing was drawn in it.
-- The handoff no longer speaks of open gaps between the boats, or of the tunnel at B-8.
-
-The labels and all other decor are unchanged.
+All other labels and decor are unchanged.
 
 ## Checked in the preview
-- L-6, M-10 and B-8, beside the texture: nothing of the decor lies behind the new walls.
-- The whole map beside the game map. The game map still shows the ways that are closed here, at L-6, G-9 and M-10.
+- L-6 beside the texture and at zoom 2, G-6 to J-9 beside the game map, and the whole map.
 
 ## Unsure
-- L-6: the outlines of the two boats touch the side walls. I left them, as the remark keeps both and they close the way there.
-- The boats are 1 to 3 px larger than in the data. At true size their outlines close up into spots.
+- The brief lists a way to Valkurm Dunes at (964, 936), set by hand. It has no name on the map, as F002 asks for nothing in place of the names. An editor may want one there.
+- L-6: the boats are still small, and simplified. The slivers of floor beside them are no way through; the wall behind them closes the way.
 - Sea of Zafmlug: the label check reports the grid line y=1600, at the foot of "OF". The position is the original's, so I left it.
 - This zone's own game map prints no place names. The four names come from the original's game map.
 - The checks list two things that the original has too, left alone: the outpost's fill lies on its own wall, and the Outpost leader ends on the outpost, which is not floor.

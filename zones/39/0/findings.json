@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "39/0",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -84,6 +84,72 @@
     "decorator:l6-north-boat": "followed"
    },
    "summary": "The map follows its original and shows what this zone has otherwise. The ways in L-6 and M-10 now end at a wall just behind the wrecked boats, the beach in B-8 ends at the mangroves with no tunnel, and the palisade closes the way in G-9. Nothing is drawn behind any of them. Only a blemish at the small boats in L-6 is left."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2027-01-01T07:19Z",
+   "reviewed": {
+    "decor.svg": "4af507fc671fbb281b5540b2b7b87d6fe5d284a5",
+    "drawing.svg": "5b256a6edcbff2ae387b192399160b202e3e1407",
+    "labels.json": "52fbe5add9cb7c4f4163731c3270036d94cf85a6",
+    "map.svg": "0085750c8f527c0d2c6eccd26054f1a854ae5432"
+   },
+   "coverage": {
+    "S1": "The way ends at a wall right across, nothing behind it. The two boats are still hard to make out (F001). Place 4: sand runs on without a break in the texture and the heights, so no change is right.",
+    "S2": "The beach is closed along the mangroves from the shore to the cliff, the tunnel is gone. The bare land by the sea's edge is as b8-tunnel-shut asks.",
+    "S3": "The palisade runs from wall to wall along its line in the texture map, the road ends at it, nothing is drawn behind.",
+    "S4": "The way ends at a wall behind the three boats, nothing south of it. The boats can be told apart.",
+    "whole": "Land, sea, roads, palms and floor match the original but for the closed ways. The four exit names and arrows are gone. Wrong: the teleport names Abyssea - Misareaux, Lufaise Meadows and Dynamis - Valkurm came over from the original; raised. The Outpost leader is as on the original, and OF on the grid line keeps its given position (N-14)."
+   },
+   "summary": "The ways, walls and boats are as in the last review: L-6 and M-10 end at a wall behind the wrecked boats, the beach in B-8 ends at the mangroves, and the palisade closes the way in G-9. New since then are three small names taken over from the original, for teleports that this zone does not have; one of them is this zone's own name. They must go."
+  },
+  {
+   "loop": 5,
+   "round": 1,
+   "at": "2027-01-01T07:26Z",
+   "reviewed": {
+    "decor.svg": "026ae6a3a6aa18e8b0ebe30f0b5dc2abb3f5e155",
+    "drawing.svg": "5b256a6edcbff2ae387b192399160b202e3e1407",
+    "labels.json": "fb00f41b096812c0adbba994012bda5356dbcb31",
+    "map.svg": "d9c57b14006635b89781916c72599ec0bce2d8e9"
+   },
+   "coverage": {
+    "K-5": "Bare land, nothing behind the closed end of L-6.",
+    "L-5": "Bare land, nothing drawn.",
+    "K-6": "The western boat is one plain hull now, clear of the wall. The cliff is unbroken.",
+    "L-6": "Both boats are clear of the walls and of each other, the wall behind them closes the way. The rest is as before.",
+    "E-6": "Cliff unbroken, as on the original.",
+    "E-7": "Cliff, rocks and the closed hill are clean.",
+    "F-7": "Cliff and palms clean, the ledge begins with a point.",
+    "I-6": "Cliff and the head of the ledge join, clean.",
+    "J-6": "Palms clear of the cliff, clean.",
+    "I-7": "Ledge tapers out, the road runs on round the palms, as on the original.",
+    "J-7": "Road and cliff clean.",
+    "G-7": "The name Dynamis - Valkurm, its leader and dot are gone, nothing is left behind. Cliff and the Outpost leader as on the original.",
+    "H-7": "Outpost, road and cliff as on the original. No name for the way back to Valkurm Dunes: a question for the editors, see the report.",
+    "G-8": "Ledge, road and palisade clean.",
+    "H-8": "Palms, ledge and road clean, no trace of the name that reached in here.",
+    "K-7": "Cliff clean, the road fades out on the sand as on the original.",
+    "L-7": "Cliff corner clean, the rest is bare land.",
+    "K-8": "Cliff and road clean.",
+    "F-8": "Palms, cliff and the foot of the ledge clean.",
+    "F-9": "Shore and cliff join, the water stops at the line.",
+    "I-8": "The name Abyssea - Misareaux is gone. Ledges and road clean.",
+    "I-9": "Leader and dot beside Siren Sands are gone, and the name reads freely. The tunnel mouth is open, its dead end is as on the original.",
+    "J-8": "Palms, ledge and road clean.",
+    "J-9": "The name Lufaise Meadows is gone, bare land is left. Cliff clean.",
+    "G-9": "The palisade closes the way, nothing is drawn behind it.",
+    "H-9": "Shore, cliff and the wreck clean, as on the original.",
+    "H-10": "Coast clean.",
+    "K-9": "Nothing is left of the name that reached in here. The tunnel mouth is narrow but open, as on the original.",
+    "L-9": "Tunnel mouth open, cliff and rock clean.",
+    "K-10": "Tunnel sides and coast clean.",
+    "L-10": "Tunnel, cliff and coast clean.",
+    "I-10": "Coast clean.",
+    "J-10": "Coast clean, the rest is bare land."
+   },
+   "summary": "The three teleport names of Valkurm Dunes are gone with their leaders, and nothing is left behind. The two boats in L-6 are plain hulls now, clear of the walls. The closed ways and everything else are as in the last review. No fault is open."
   }
  ],
  "findings": [
@@ -103,7 +169,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The two boats in L-6 are hard to recognise",
@@ -115,6 +181,82 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked again at zoom 2 and 10: the boats are unchanged, the western one a small zigzag, the eastern one a crumb on the wall. Still only a blemish; they can stay as they are if there is no room."
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both boats are redrawn as one plain, pointed hull each, without the notch, at the same places in front of the closing wall. They no longer touch the walls or each other, and 2 to 3 px of paper show inside. They stay small, as the way is only about 17 px wide there.",
+     "changed": [
+      "boat-l6-west",
+      "boat-l6-east"
+     ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 10 each boat is one plain hull with paper inside, clear of the walls and of the other boat, in front of the closing wall. At zoom 2 they are small but read as two things like the boats in M-10."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "I-9/c1",
+   "box": [
+    808,
+    776,
+    1352,
+    1172
+   ],
+   "ids": [
+    "teleport.maw_abyssea_left:216",
+    "teleport.swirling_vortex:24",
+    "teleport.dynamis:39"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 5,
+   "raised": 0,
+   "title": "Three teleport names of Valkurm Dunes stand on the Dynamis map",
+   "text": "Three labels came over from the original, 103/0, and name teleports that this zone's data does not have: teleport.maw_abyssea_left:216 (Abyssea - Misareaux, dot at (1152, 1123), I-9), teleport.swirling_vortex:24 (Lufaise Meadows, at (1216, 1159), I-9 and J-9) and teleport.dynamis:39 (Dynamis - Valkurm, dot at (937, 930), G-7). The last one names the map the player is already on, as if it were a way out. How to tell: exits.json of this zone is empty, and the only exit in the brief's table is Valkurm Dunes (103) at (964, 936); no maw, vortex or way into Dynamis is listed. The notes of these labels speak of the original's exits and feedback. T-03 keeps names only as far as the things are there, and the ticket keeps the original's changes except where the game differs here. Right: take these three labels out of labels.json with their leaders and links, and put nothing in their place. Outpost, Siren Sands, Whitebone Sands and Sea of Zafmlug stay where they are. Also in: G-6, G-7, I-8, J-9.",
+   "history": [
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The three labels are taken out of labels.json with their leaders and links, and nothing stands in their place. Outpost, Siren Sands, Whitebone Sands and Sea of Zafmlug are unchanged.",
+     "changed": [
+      "teleport.maw_abyssea_left:216",
+      "teleport.swirling_vortex:24",
+      "teleport.dynamis:39"
+     ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The three labels, their leaders and dots are gone from labels.json and from the map in G-7, I-8, I-9 and J-9. Outpost, Siren Sands, Whitebone Sands and Sea of Zafmlug are unchanged."
     }
    ]
   }
