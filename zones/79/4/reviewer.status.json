@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -496,7 +496,58 @@
    "new_remarks": [
     "decorator:h8-north-drop-arrow"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "8a867bc47f2694e265dd8c5e9dfa4c498c58f64f",
+      "drawing.svg": "307d8a42461bcf064176396260adfd2afa1ec0c5",
+      "labels.json": "984074d4da67c89407015a32c608f63d257056c4",
+      "map.svg": "f30a0e64468abe995e0e1446f3ef4247d2860094"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The east basin's floor stops at two ruler-straight edges"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "H-8/a1",
+       "severity": "high",
+       "category": "wrong",
+       "title": "A way is open between ledge-6 and wall-8, but a hedge shuts it"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "H-8/d2",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "wall-7 takes in ground behind a hedge in the south-east of the hollow"
+      }
+     ],
+     "remarks": {
+      "cartographer:both-basins-floor": "2812231bf6a0",
+      "cartographer:east-basin-south-ledge": "3591b5b86e9b",
+      "decorator:bushes-not-hills": "275b924c3310",
+      "decorator:h8-north-drop-arrow": "7b37a2ca3e66",
+      "decorator:hills-stay": "b38c40529f3a"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -598,6 +649,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 6 started: regeneration ticket #2010; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 6 r0: open for the roles: 1 high, 1 medium, sent back from the cartographer"
   }
  ]
 }
