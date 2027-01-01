@@ -42,6 +42,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "remy",
+   "at": "2027-01-01",
+   "what": "pending: the doors that never open (Akaden, 2027-01-01) are drawn by hand, at the request of Akaden"
   }
  ],
  "handoff": [
@@ -56,13 +61,13 @@
    },
    "id": "connected",
    "meant": true,
-   "text": "svgq reach finds no exit with an id to start from and calls the whole drawn floor one island. All halls, chambers and corridors join, down to the sills of the lift shaft.",
+   "text": "The floor is not one connected piece, and that is meant: eight doors never open (remark doors-that-never-open, Akaden, 2027-01-01), so people get from one part to the next only by the lifts and 274/1. The small room in C-8 is out of reach altogether and has paler walls (remark west-chamber-closed). svgq reach names islands for these reasons, and because it finds no exit with an id to start from.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -111,14 +116,14 @@
     ]
    },
    "id": "hall-dividers",
-   "text": "A real wall parts each of the four inner halls, with one door in it. The game map leaves this wall out. The strips at its foot that the brief lists as floor lie inside the wall and are not drawn. The others are at (1308,828), (796,1276) and (1276,1308).",
+   "text": "A real wall parts each of the four inner halls, with one door in it, a reive barrier that opens when the reive is won, so it stays drawn open. The game map leaves this wall out. The strips at its foot that the brief lists as floor lie inside the wall and are not drawn. The others are at (1308,828), (796,1276) and (1276,1308).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -196,14 +201,14 @@
      1085
     ]
    },
-   "text": "F003: the west hall's west wall steps out to x 514 from y 1021 to 1083, with floor in it. The doorway, 12 px wide, moved with the wall and now lies at x 509 to 514. The walkable data stops at x 521; the floor in the recess is from the texture map and the game map.",
+   "text": "F003: the west hall's west wall steps out to x 514 from y 1021 to 1083, with floor in it. The doorway, 12 px wide, moved with the wall and now lies at x 509 to 514. The door, the Demonic Architrave, never opens, so a wall line stands across the way at it (remark doors-that-never-open, Akaden, 2027-01-01). The walkable data stops at x 521; the floor in the recess is from the texture map and the game map.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -252,6 +257,22 @@
    },
    "outputs": {
     "drawing.svg": "9b7b3afd6e3d8bd28eb7569bbb5f0c3209a3568a"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2027-01-01",
+   "what": "the doors that never open (Akaden, 2027-01-01) are drawn by hand, at the request of Akaden",
+   "inputs": {
+    "cartographer.feedback.json": "8a9e25f9f6863a95edaaccffb7e5e2019e489a8e",
+    "edges.geojson": "a44b85e7bda972ca752f85680d8c9f8d0e5934cb",
+    "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+    "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+    "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b",
+    "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+   },
+   "outputs": {
+    "drawing.svg": "8f671fe73071a0bff8a7f5387866f7dd12b2aa55"
    }
   }
  ]

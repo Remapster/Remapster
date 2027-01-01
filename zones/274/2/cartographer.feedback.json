@@ -17,6 +17,31 @@
    "kind": "draw",
    "text": "Three things. 1. Cartographer's remark corridors-as-wide-as-map-1 was never carried out: the corridors are still about 18 px wide (for example y 467 to 485); they should be 14 px and the chambers 48 px, as on 274/1 (Z-01). 2. I-8, the Elevator at (1110,1055): N-02 (2026-12-30) gives an Elevator to another zone that zone's name beside its word and names this very place; \"Ra'Kaznar Inner Court\" is missing. 3. D-8, open finding F003: the recess round the west hall's west door is drawn straight at x 521; the wall should step out to about x 514 from y 1021 to 1083, with floor in it and the 12 px door gap kept. (The same text stands for the other role; do what is yours, as the cartographer.)",
    "why": "remy's look through all finished maps on 2026-12-31, which Akaden asked for; taken from the map's regeneration ticket. An editor's word counts more."
+  },
+  {
+   "id": "doors-that-never-open",
+   "by": "Akaden",
+   "at": "2027-01-01",
+   "kind": "draw",
+   "text": "The map has been drawn like this since 2027-01-01, so nothing is to do as long as it looks so: keep it, and draw it again in a new drawing. Eight doors of this floor never open. Each is a built wall line (rm-s-wall_built) straight across the way at the door, from wall to wall (E-01), and no later run opens one again: F-6 (796,708) _7ms, G-7 (860,884) _7mt, J-7 (1220,860) _7mr, C-8 (439,1052) _7mw, D-9 (540,1140) _7mv, G-10 (884,1244) _7mu, J-10 (1244,1220) _7mq, L-10 (1564,1217) _7mp. These six are open all the time, with no line across: J-4 (1217,540) _pm8, K-7 (1372,884) _pm9, M-7 (1628,887) _pm7, K-10 (1409,1244) _pma, G-11 (860,1409) _pmc, J-11 (1308,1396) _pmb. The four doors in the middle of the long inner halls, F-6 (828,796), J-6 (1308,828), F-10 (796,1276) and J-10 (1276,1308), are reive barriers that open when the reive is won, and stay drawn open. All places in px.",
+   "why": "Akaden, in the task of 2027-01-01: \"There are a LOT of closed doors here. And IIRC, they don't ever open. The goal of this zone is to make it through the maze going up and down via elevators and roots between the two floors to navigate around the blocks. Our mapgen map is very open where it shouldn't be.\" Akaden said yes to the list of doors on 2027-01-01. The game's own model has the leaves of the open doors pulled up over the doorway and the leaves of the shut ones down in it, and the test server's door table, which was recorded from the game, says the same, door by door. Not tried in the game. The least sure one is C-8, the Demonic Architrave: people can examine it, and the game answers \"The door is tightly sealed.\""
+  },
+  {
+   "id": "west-chamber-closed",
+   "by": "Akaden",
+   "at": "2027-01-01",
+   "kind": "draw",
+   "text": "The map has been drawn like this since 2027-01-01, so nothing is to do as long as it looks so: keep it, and draw it again in a new drawing. C-8, the small room behind the shut door at (439,1052): nobody gets in. Its walls carry data-unreached=\"1\" and are paler (F-03), and so are the three steps the decorator draws in it. The floor stays as it is.",
+   "why": "Akaden, in the task of 2027-01-01: \"There are a LOT of closed doors here. And IIRC, they don't ever open. The goal of this zone is to make it through the maze going up and down via elevators and roots between the two floors to navigate around the blocks. Our mapgen map is very open where it shouldn't be.\" Akaden said yes to the list of doors on 2027-01-01.",
+   "applies_to": {
+    "box": [
+     94.0,
+     244.0,
+     110.0,
+     282.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }

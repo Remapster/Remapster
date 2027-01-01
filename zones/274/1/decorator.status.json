@@ -57,6 +57,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "remy",
+   "at": "2027-01-01",
+   "what": "pending: the doors that never open (Akaden, 2027-01-01) are drawn by hand, at the request of Akaden"
   }
  ],
  "handoff": [
@@ -70,13 +75,13 @@
     ]
    },
    "id": "corner-hall-arrows",
-   "text": "The ledge in each corner hall is a drop of about 3.3 yalm (183.5 to 180.2), measured on both sides of the inner square and seen in 3D. The game map does not draw it. One red arrow per hall crosses it at the corner, from the upper floor down to the square.",
+   "text": "No red arrows in the corner halls (remark no-corner-arrows, Akaden, 2027-01-01). The ledge in each hall is a drop of about 3.3 yalms (183.5 to 180.2), but the doors to the upper parts never open, so nobody stands there to drop down. The ledge lines stay. The game map does not draw them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -106,13 +111,13 @@
     ]
    },
    "id": "elevator-label",
-   "text": "The game map prints no name at the shaft. The labels Elevator follow rule E-10 for the four platforms, which the brief takes for lifts from their mesh name and the markers. Each stands on the paper beside its platform's way, as the text reads badly on the dark shaft. The south one stands lower, at (1176, 980), as remark south-elevator-off-grid-line asks. svgq.py labels counts 0.3 px from the north one to wall-124; that is the text's box, the letters keep about 5 px, and the remark calls this label clear.",
+   "text": "The game map prints no name at the shaft. The labels Elevator follow rule E-10 for the north, west and south platforms. The east one is no lift and out of reach, and has no label (remark no-elevator-east, Akaden, 2027-01-01). Each stands on the paper beside its platform's way, as the text reads badly on the dark shaft. The south one stands lower, at (1176, 980), as remark south-elevator-off-grid-line asks. svgq.py labels counts 0.3 px from the north one to wall-124; that is the text's box, the letters keep about 5 px, and the remark calls this label clear.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -185,6 +190,24 @@
    "outputs": {
     "decor.svg": "206c1bc93c8ab216705722ed54a728c6f2ce415d",
     "labels.json": "6f1e285b009bbf0af1d3fbf297f713aea27f0128"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2027-01-01",
+   "what": "the doors that never open (Akaden, 2027-01-01) are drawn by hand, at the request of Akaden",
+   "inputs": {
+    "decorator.feedback.json": "b763e4a311cfe45f2c2c5c6ab3d03e8a76b3eb8b",
+    "drawing.svg": "ca0661b2dc47b708743813530cbc94fad0c07c44",
+    "edges.geojson": "2f65b772f2c08671335ded76f2566dc17315de05",
+    "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+    "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+    "trim.json": "0aa0e482edcf0886771950398cba16888aab09d8",
+    "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+   },
+   "outputs": {
+    "decor.svg": "a5a9f12efd9fac771f1879bd05c8c944c4e5c892",
+    "labels.json": "386b1e452d08d0f38b3388a8655eeb599bb98f45"
    }
   }
  ]
