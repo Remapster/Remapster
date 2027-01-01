@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "807d1bd2a93150c96a189df6de3404c25c3829f4",
+    "edges.geojson": "756ef8b37e8e29452b72366af22ae375ab4a1d30",
+    "features.geojson": "9928d6c1b573c084c4bcc0dc78551131790a6529",
+    "frame.json": "556137f0fb186661b7cb061cf131b5b96d55ad55",
+    "trim.json": "d0693c10aa54afd8516b99a55a13652433a1768e",
+    "walkable.geojson": "149baf5bd58fe905d867d17281d3046aedf735ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "one-way-ledges",
-   "text": "Two rock ledges cross the whole way, about 4 yalms high. ledge-1 at (918, 737): people drop from the west (3.3 yalms) to the east (-0.6) and cannot climb back. A one-way arrow (E-09) belongs across it, pointing east. The game map does not show the ledge and the traced lines do not have it.",
    "applies_to": {
     "box": [
      896,
@@ -33,6 +49,8 @@
      756
     ]
    },
+   "id": "one-way-ledges",
+   "text": "Two rock ledges cross the whole way, about 4 yalms high. ledge-1 at (918, 737): people drop from the west (3.3 yalms) to the east (-0.6) and cannot climb back. A one-way arrow (E-09) belongs across it, pointing east. The game map does not show the ledge and the traced lines do not have it.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +60,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "one-way-ledge-south",
-   "text": "ledge-2 at (1057, 1065), as ledge-1: people drop from the south (7.2 yalms) to the north (3.4) and cannot climb back. A one-way arrow (E-09) belongs across it, pointing north.",
    "applies_to": {
     "box": [
      1038,
@@ -52,6 +68,8 @@
      1090
     ]
    },
+   "id": "one-way-ledge-south",
+   "text": "ledge-2 at (1057, 1065), as ledge-1: people drop from the south (7.2 yalms) to the north (3.4) and cannot climb back. A one-way arrow (E-09) belongs across it, pointing north.",
    "for": [
     "decorator",
     "reviewer"
@@ -62,14 +80,14 @@
   },
   {
    "id": "open-ends",
-   "text": "Eight ways are open and run on a short piece: they lead to other maps of the zone. The game map closes them. The dead ends at (928, 864), (1251, 1375) and (865, 1571) are real and stay closed. data-covered is set to no on all eight, so that the same kind of tunnel looks the same everywhere.",
+   "text": "Eight ways are open and run on a short piece: they lead to other maps of the zone. The game map closes them. The dead ends at (928, 864), (1251, 1375) and (865, 1570) are real and stay closed. data-covered is set to no on all eight, so that the same kind of tunnel looks the same everywhere.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "id": "door-sides",
@@ -82,8 +100,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "rock-pillar",
-   "text": "The small ring at (1138, 967) is a rock pillar people walk round, about 15 square yalms. It is neither a hole nor a pit. The game map does not show it.",
    "applies_to": {
     "box": [
      1130,
@@ -92,6 +108,8 @@
      977
     ]
    },
+   "id": "rock-pillar",
+   "text": "The small ring at (1138, 967) is a rock pillar people walk round, about 15 square yalms. It is neither a hole nor a pit. The game map does not show it.",
    "for": [
     "decorator",
     "reviewer"
@@ -136,6 +154,22 @@
    },
    "outputs": {
     "drawing.svg": "6ed0390f3771072b70964cc3fb11abb3761808a1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "807d1bd2a93150c96a189df6de3404c25c3829f4",
+    "edges.geojson": "756ef8b37e8e29452b72366af22ae375ab4a1d30",
+    "features.geojson": "9928d6c1b573c084c4bcc0dc78551131790a6529",
+    "frame.json": "556137f0fb186661b7cb061cf131b5b96d55ad55",
+    "trim.json": "d0693c10aa54afd8516b99a55a13652433a1768e",
+    "walkable.geojson": "149baf5bd58fe905d867d17281d3046aedf735ee"
+   },
+   "outputs": {
+    "drawing.svg": "3b20c606cec07086b7985539d24cbce53e40bdf8"
    }
   }
  ]

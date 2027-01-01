@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "e811dd6d7d6b57cbae1f1b044023203d143c6a3f",
+    "edges.geojson": "33f2803ff07196cb31cf47d12e2608f450cd9c22",
+    "features.geojson": "aeebd43b3f3a0c47aea77767ac6664ec271040a6",
+    "frame.json": "d92383c1bd86e170bd430f5c70e42cea0ae8ec9f",
+    "trim.json": "46f7aa856158a0054064b2ed97b53c68934989ed",
+    "walkable.geojson": "9d27094bb5cf352a73c0f32e7022ede7a82c80a9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "passages-open",
-   "text": "Six ends of the cave are open passages to other maps, each through an ice doorway: north-west to 69/5, west and south-west to 69/1, south to 69/3, north to 69/6, east to 69/4. The game map draws them closed and rounded; the opening is meant. All six ways past are set to solid sides, so that they look alike. The floor of this map ends where its picture ends; the 8 px of walkable floor beyond, at the north, south and south-west ends, lie on the way past.",
    "applies_to": {
     "box": [
      728,
@@ -33,6 +49,8 @@
      1194
     ]
    },
+   "id": "passages-open",
+   "text": "Six ends of the cave are open passages to other maps, each through an ice doorway: north-west to 69/5, west and south-west to 69/1, south to 69/3, north to 69/6, east to 69/4. The game map draws them closed and rounded; the opening is meant. All six ways past are set to solid sides, so that they look alike. The floor of this map ends where its picture ends; the 8 px of walkable floor beyond, at the north, south and south-west ends, lie on the way past.",
    "for": [
     "decorator",
     "reviewer"
@@ -53,8 +71,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "rock-pillars",
-   "text": "The two small closed outlines in the south cave are rock pillars from floor to roof, not holes, so they have no mark. Each leaves 11 to 12 square yalms without floor, over the limit of W-08. The game map draws neither.",
    "applies_to": {
     "box": [
      968,
@@ -63,6 +79,8 @@
      1165
     ]
    },
+   "id": "rock-pillars",
+   "text": "The two small closed outlines in the south cave are rock pillars from floor to roof, not holes, so they have no mark. Each leaves 11 to 12 square yalms without floor, over the limit of W-08. The game map draws neither.",
    "for": [
     "decorator",
     "reviewer"
@@ -70,6 +88,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "free-rocks-east",
+   "applies_to": {
+    "box": [
+     1238,
+     683,
+     1259,
+     725
+    ]
+   },
+   "text": "The two small closed outlines in the wide bend at J-5 and J-6 are rocks with stalagmites on them that people walk round (W-08, F001), not holes, so they have no mark and bare paper inside. Floor is free on both sides, about 5 px on the narrow side: keep it clear. The game map draws neither. The two wide bends are the same piece of cave in the game, so their rocks have the same shape.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "free-rocks-south-west",
+   "applies_to": {
+    "box": [
+     854,
+     1131,
+     875,
+     1173
+    ]
+   },
+   "text": "The two small closed outlines in the wide bend at G-9 are rocks with stalagmites on them that people walk round (W-08, F001), not holes, so they have no mark and bare paper inside. Floor is free on both sides, about 5 px on the narrow side: keep it clear. The game map draws neither. The two wide bends are the same piece of cave in the game, so their rocks have the same shape.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   },
   {
    "id": "rock-steps",
@@ -84,13 +140,13 @@
   },
   {
    "id": "small-drops",
-   "text": "The drops check lists 67 short drops with no line, at most 1.9 yalms high. The tallest are lumps of rock 1 to 2 px across at the corners of the two halls. They are left out as clutter; none closes a way.",
+   "text": "The drops check lists 42 short drops beside walked floor with no line. The tallest, 6.9 yalms at (1243,693), is an ice column about 2.5 px across, far under the 9 square yalms of W-08. The next are at most 2.5 yalms high: lumps of rock 1 to 2 px across, most of them at the ice doorways. They are left out as clutter; none closes a way.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -107,6 +163,22 @@
    },
    "outputs": {
     "drawing.svg": "290dcf216fd117a409c82a3cfa2df9d2857b183a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "e811dd6d7d6b57cbae1f1b044023203d143c6a3f",
+    "edges.geojson": "33f2803ff07196cb31cf47d12e2608f450cd9c22",
+    "features.geojson": "aeebd43b3f3a0c47aea77767ac6664ec271040a6",
+    "frame.json": "d92383c1bd86e170bd430f5c70e42cea0ae8ec9f",
+    "trim.json": "46f7aa856158a0054064b2ed97b53c68934989ed",
+    "walkable.geojson": "9d27094bb5cf352a73c0f32e7022ede7a82c80a9"
+   },
+   "outputs": {
+    "drawing.svg": "9289b903e3b849cd6e55d73364d76812bfb610ff"
    }
   }
  ]

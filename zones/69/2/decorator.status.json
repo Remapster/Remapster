@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -39,6 +39,20 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a2e77f2ecc2eee63deee530743da4ed21a2ef26d",
+    "drawing.svg": "9289b903e3b849cd6e55d73364d76812bfb610ff",
+    "edges.geojson": "33f2803ff07196cb31cf47d12e2608f450cd9c22",
+    "features.geojson": "aeebd43b3f3a0c47aea77767ac6664ec271040a6",
+    "frame.json": "d92383c1bd86e170bd430f5c70e42cea0ae8ec9f",
+    "trim.json": "46f7aa856158a0054064b2ed97b53c68934989ed",
+    "walkable.geojson": "9d27094bb5cf352a73c0f32e7022ede7a82c80a9"
+   }
   }
  ],
  "handoff": [
@@ -71,7 +85,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "one-way-arrow-g9",
    "applies_to": {
     "box": [
      812,
@@ -80,7 +93,18 @@
      1192
     ]
    },
+   "id": "one-way-arrow-g9",
    "text": "The small red arrow at the south-west end answers drop-behind-passage-g9 (E-09). The ledge itself lies on 69/1, so no ledge line stands here. The arrow has 0.35 of its full size, because the way is only about 11 px wide between its walls. In 3D the ledge and the lower floor behind it are plain to see; that nobody can climb back is judged from the height.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "only-g9-drops",
+   "text": "Only the south-west passage has a red arrow. In 3D, with the whole zone shown, the floor runs on without a ledge through the other five passages (west, north-west, north, east, south). The one line in stops.geojson, near (1062,1075), is half a yalm long and lies on the rubble at the foot of the wall, so it has no arrow.",
    "for": [
     "reviewer"
    ],

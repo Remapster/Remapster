@@ -1,16 +1,17 @@
 # Review r0, map 69/4 (Leujaoam Sanctum)
 
-No new finding. One low finding stays open (F001): the south dead end in G-12 is drawn as a sharp point and ends blunt in the data.
+No new finding, and none left open.
 
-The remark `drop-behind-passage-h4` is followed: a small red arrow at (1010, 545) points west out of the passage, with floor free on both sides. In 3D, with the whole zone shown, the ground does drop behind that passage, on map 69/6.
+The ticket `ticket-2026-12-31` is followed: the south dead end in G-12 ends blunt and about 10 px wide. The wall and the edge of the floor run on the points the ticket gives, and they lie on the end of the texture and the walkable floor. F001 is fixed.
 
-Looked at and found right:
+Looked at again and found right:
 
-- **The other passages**: the 3D views of the passages at I-4, G-6 (the south one), G-8, H-10 and F-11 show no drop like that one just behind them, so they need no arrow.
-- **Ledges**: ledge-1 and ledge-2 cross the whole way, and `stops.geojson` has its only drops there. Both arrows point to the low side.
-- **Doors**: the six "wall through" are the side walls of the tunnel inside the door's long box.
-- **Drops**: those without a line are the ice frames, the foot of the tunnel sides and rough rock. None is a further edge across a way.
-- **Stepped bends**: the stair lines on the five bends stay, as the last review judged them from 3D views and the texture.
+- **The other two dead ends**, G-7 and J-11: at zoom 12 their drawn ends are rounded and lie within about 3 px of the walkable floor. They narrow a little more than the data does, too little to raise.
+- **Ledges and arrows**: ledge-1 and ledge-2 cross the whole way, and `stops.geojson` has its only drops there. Both arrows point to the low side. The small arrow in the west passage of H-4 is in place, with floor free on both sides.
+- **Doors**: the six "wall through" are the side walls of the tunnel inside the door's long box. No wall crosses the way.
+- **Drops without a line**: I judged them by the heights and the texture in the cell pictures: ice frames, tunnel sides and rough rock. I saw no further edge across a way.
+- **Stepped bends**: the five climb about 4 yalms each, and the texture shows treads. The stair lines stay.
+- **Rock pillar** in I-8: closed, with bare paper inside.
 
 ## Routes
 
@@ -24,9 +25,9 @@ Looked at and found right:
 - Large chamber to the crossing I-10: by I-8 and the hall I-9, clear.
 - Crossing I-10 to the passage H-10, and to the dead end J-11: clear. The dead end is real.
 - Crossing I-10 to the passage F-11: by H-10, H-11, either side of the loop, G-12 and G-11. Clear.
-- G-12 to the south dead end: closed, but its tip is a point (F001).
+- G-12 to the south dead end: closed, and its end is blunt now (F001 fixed). Clear.
 
 ## Unsure
 
-- That nobody can climb back up the three drops is judged from the heights and the 3D views, not tried in the game.
-- The ice hides part of the view at some passages; the far side was looked at from other spots.
+- That nobody can climb back up the three drops is judged from the heights, not tried in the game.
+- I made no 3D views in this review. That the ground drops behind the H-4 passage, and not behind five of the others, comes from the last review, which also noted that ice hid part of the view at some of them.
