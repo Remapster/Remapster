@@ -1,27 +1,24 @@
 # Cartographer, r0, map 80/0
 
-First drawing. There were no findings and no feedback.
+Regeneration ticket of 2026-12-31. The drawing of 2026-12-27 stays; three lines are new.
 
-## Drawn
-- Streets, squares, both gate courts, the south court, the garden and the manor grounds, from the traced lines, straightened. Shallow house steps, crates and posts are left out (W-07, W-08).
-- Raised walkways, bridges and both ramparts on floor-L1. What runs under them is on walls-hidden.
-- Paler lines for what nobody reaches: walkways in Squire Alley and Pikeman's Way, the tavern balcony, the terrace in the south court, and the ways behind the closed gates.
-- Lawns have the natural ground colour, and uneven walls where a lawn meets the wall (W-01).
-- The exit to East Ronfaure [S] is a short straight way, as on the game map. Nothing is drawn past the residential exit (E-07).
+## ticket-2026-12-31
+Each of the three gates now has a wall line at full strength, from wall to wall (E-01):
+- _282, south gate (I-11): wall-64. The 3D view shows a lowered portcullis.
+- _283, Westgate (F-10): wall-65. The same.
+- _288, north gate (I-7): wall-66. A shut wooden double door.
 
-## Differs from the game map on purpose
-- No Chocobo Stables in the south court, and no raised walkway in Watchdog Alley: this era's data has neither.
-- The pale house outlines are left out: the data has no floor there.
-- The Tanners' Guild is street with walls, as people walk through it to the balcony.
-- The three transport cages have no outline, so doors _289, _28a and _28b meet no line.
-- The floor behind door _280 is the ground inside the two gate towers, by the 3D view. It is not drawn as rooms.
+They are not the two thin lines of R-03: nothing in the data or the 3D view shows that a player opens one by examining it, and no exit lies behind.
+What lies behind stays as it was, with paler lines (F-03).
+In the handoff, one entry per gate replaces "closed-gates"; each asks for no name, no arrow and no gate lines.
 
 ## Unsure
-- The ways behind the portcullises _282 and _283 and the north gate _288: the data counts them as walkable, but the gates look shut. They could also be left out.
-- Whether the walls round the lawns should be uneven: they are built walls, but the rule goes by the ground.
-- The auction house has no floor in the data, so doors _286 and _287 open onto bare paper.
+- Whether examining a gate opens it was not tried in the game. If one opens, its wall line goes and the decorator draws the two lines of R-03.
+- E-11 leaves out everything behind a closing on an alternate. The brief does not call this map one, and the ticket keeps what lies behind, so it is kept. If the editors count this [S] map as an alternate, the three ways behind go.
+- From 2026-12-27, still open: whether the walls round the lawns should be uneven, and that the auction house has no floor in the data behind doors _286 and _287.
 
 ## Checks
-- reach: both exits are reached; the ten closed-off spots are meant, and named in the handoff.
-- lint: 16 loose ends, each looked at: stair sides, the causeway in Victory Square, and the open ends of the ways behind the closed gates.
-- drops: those left in the street trim are mostly catapults, trees, crates, the cages and the sides of stairs.
+- reach: both exits are reached; the closed-off spots are meant and named in the handoff.
+- doors: _282 and _288 are reported shut and _283 narrow, on purpose. The doors of the three cages meet no line, as before.
+- lint: the same kinds of loose ends as before: stair sides, the causeway, and the far ends of the ways behind the gates.
+- drops: 20 reported in this run's check. I did not go through them again, as the ticket is about the gates only.
