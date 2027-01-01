@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -229,7 +229,46 @@
    "at": "2027-01-01",
    "why": "regeneration ticket #2089",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "662445b22750c89746f7a0ed299f8340f535fdd5",
+      "drawing.svg": "299d1fe9f63c53576e9231eb6d07239a38d7fd22",
+      "labels.json": "f7afb09308436476a3b568046724c500a8f00e52",
+      "map.svg": "d137e54fb9792bfd1b58abccecd40837985033d9"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "data",
+       "cell": "H-9/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The marker dynamis_threshold lies outside the drawn floor"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "H-9/d1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The map names its own zone as a way at the closed south tunnel"
+      }
+     ],
+     "remarks": {
+      "cartographer:north-gate-closed": "785afbb6c106",
+      "cartographer:south-tunnel-closed": "1476ecf336d8"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -289,6 +328,11 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 4 started: regeneration ticket #2089; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }

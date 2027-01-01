@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "42/3",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -62,6 +62,24 @@
     "cartographer:south-tunnel-closed": "followed: wall-10 is one natural wall from (1012, 1099) to (1037, 1099) and joins wall-6 and wall-t61a68, which end there; wall-8 and all floor south of it are gone, and the tunnel north of it is kept."
    },
    "summary": "The south tunnel now ends at a wall at y 1099, as the remark asks, and the north tunnel still ends at its shut gate; nothing is drawn behind either. The hall, ramp, rocks and the way at H-8/a4 are as on the approved original. One low question for the editors is left: a marker set by hand now lies outside the drawn floor."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T07:22Z",
+   "reviewed": {
+    "decor.svg": "662445b22750c89746f7a0ed299f8340f535fdd5",
+    "drawing.svg": "299d1fe9f63c53576e9231eb6d07239a38d7fd22",
+    "labels.json": "f7afb09308436476a3b568046724c500a8f00e52",
+    "map.svg": "d137e54fb9792bfd1b58abccecd40837985033d9"
+   },
+   "coverage": {
+    "S1": "wall-9 closes the north tunnel at the shut gate at y 877 and joins wall-3 and wall-t9c31f; no floor, name or arrow behind it. Clean.",
+    "S2": "wall-10 closes the south tunnel at y 1099 and joins wall-6 and wall-t61a68; nothing drawn south of it. The label door.dynamis beside it names this zone itself: raised. The marker of F003 is still on bare paper.",
+    "S3": "Bare paper: floor-5 was the way past the gone south exit and lies behind wall-10. Right to leave out (E-11).",
+    "whole": "Same hall, ramp, planks, rocks and way to 42/2 as the original; game map and walkable floor show no other way, wall or water. The two gone exits have no name or arrow. Only the small name Dynamis - Tavnazia should not have come over from the original."
+   },
+   "summary": "The drawing is right: both tunnels end at their closing walls with nothing drawn behind them, and the hall, ramp, rocks and the way at H-8/a4 are as on the approved original. One name came over from the original that is wrong here: Dynamis - Tavnazia, this map's own zone, stands beside the closed south tunnel as if a way led there."
   }
  ],
  "findings": [
@@ -159,6 +177,43 @@
    "history": [
     {
      "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "features.geojson still has dynamis_threshold at (1035, 1113), 14 px south of wall-10 on bare paper, and no editor has answered yet. It stays a question for the editors; the drawing is right."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "H-9/d1",
+   "box": [
+    1049,
+    1101,
+    1258,
+    1129
+   ],
+   "ids": [
+    "door.dynamis"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The map names its own zone as a way at the closed south tunnel",
+   "text": "The label door.dynamis, \"Dynamis - Tavnazia\", stands at (1049, 1101) to (1258, 1129), in H-9 and I-9. It is the same as on the original 26/3, where it names the way from Tavnazian Safehold into Dynamis. This map is Dynamis - Tavnazia, as its title says, so here the name points to the zone the player is already in. N-02 gives a way into another zone that zone's name; no way into Dynamis is here. The name also belongs to the point (1035, 1113), which lies south of wall-10 on bare paper, and behind a closed way there is no name (E-11). Right is: take the label door.dynamis out of labels.json. Put no Tavnazian Safehold in its place, as the handoff threshold-exit-no-label says for the same point. The walls and floor stay as they are.",
+   "history": [
+    {
+     "loop": 4,
      "round": 0,
      "by": "reviewer",
      "status": "open",
