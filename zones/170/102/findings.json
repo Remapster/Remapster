@@ -52,6 +52,60 @@
     "H-13": "the tunnel is closed with a wall at x 1040, where the geometry stops and the data has no exit (E-01)"
    },
    "summary": "A clean, readable cave: the exit is open, named and has its arrow, the pond, the three domes and the three ledges are in place and match the height and texture maps. One blemish: wall-6 runs a little behind the foot of the rock at two mirrored corners. Whether people start or land on the North Terrace, and with it red arrows or paler lines, stays with the editors, as the handoffs north-part-unreached and no-drop-arrows say."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:55Z",
+   "reviewed": {
+    "decor.svg": "ec6e141d06fde370adb0e8ccf706bf3b166d9300",
+    "drawing.svg": "102c9bd93a1d88f623a5e6f83a43739af83e8c8c",
+    "labels.json": "9342695a5d6ee4338519e7aa0b7c12b0cd7ec9ca",
+    "map.svg": "e46e74c632d8f3755d01d38c86dbd7962358e612"
+   },
+   "coverage": {
+    "G-4": "the tunnel's bend is closed on both sides, walls and floor edge agree",
+    "H-4": "tunnel open from east to west, both walls whole",
+    "G-5": "tunnel open to the south, walls clean",
+    "H-5": "only the edge of wall-2, clean",
+    "I-4": "tunnel open, both walls whole, no step across",
+    "J-4": "the exit is open at x 1318 and its floor goes on without a seam",
+    "K-4": "the way past the exit fades out, arrow and name follow it clear of every line",
+    "G-6": "ledge-t78384 crosses the tunnel from wall to wall with its shadow on the north side; no arrow, see the answer to ticket-2026-12-31",
+    "F-7": "terrace wall whole, floor edge follows it",
+    "G-7": "terrace floor open round the closed dome, which has paper inside",
+    "H-6": "the ledge meets the east wall, wall runs on whole",
+    "H-7": "terrace wall whole, mirrors F-7",
+    "I-7": "the corner of wall-4 is closed",
+    "E-8": "the corner of wall-6 is closed",
+    "F-8": "ledge-tfefaf runs from the cave wall to the pond, 1.6 to 3 yalms high, no gap; no arrow, see the answer to ticket-2026-12-31",
+    "E-9": "cave wall whole",
+    "F-9": "open floor between wall, pond and the west dome",
+    "G-8": "pond filled evenly up to its edge, no rings, as S-03 asks",
+    "H-8": "pond edge closed, wash up to the line",
+    "G-9": "south edge of the pond closed, its two bays kept",
+    "H-9": "pond edge closed, east dome stands free on the floor",
+    "I-8": "ledge-t6fe27 runs from the pond to the cave wall, 1.6 to 3 yalms high, no gap; no arrow, see the answer to ticket-2026-12-31",
+    "I-9": "cave wall whole, floor open",
+    "E-10": "the bay is closed, wall-6 along the rock",
+    "F-10": "wall-6 now follows the foot of the rock bank, F001 is fixed on this side",
+    "F-11": "cave wall whole",
+    "G-10": "open, even floor",
+    "H-10": "open floor, the end of wall-6's new corner fits",
+    "G-11": "the cave narrows to the south tunnel, open",
+    "H-11": "cave wall whole",
+    "I-10": "wall-6 follows the foot of the rock here too, F001 is fixed on this side",
+    "I-11": "only the edge of wall-6, clean",
+    "G-12": "tunnel open to the south, walls whole",
+    "H-12": "the tunnel's bend is closed on its inner side",
+    "G-13": "the bend's outer wall is whole",
+    "H-13": "closed at x 1040, where the geometry stops and the data has no exit (E-01)"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed",
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "A clean, readable cave: the exit is open and named, the walls follow the rock, and pond, domes and ledges are in place. wall-6 now follows the foot of the rock at both corners. Ticket-2026-12-31 is settled for this map as far as its data goes: no red arrows, as nothing shows that people get onto the North Terrace. Map 170/101 could not be opened here, and whether the walls go paler is an editor's decision."
   }
  ],
  "findings": [
@@ -70,7 +124,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-6 runs behind the foot of the rock bank",
@@ -93,6 +147,13 @@
       "wall-6",
       "floor-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at both corners: wall-6 and the edge of floor-3 run along the foot of the rock, at F-10 and, by the height grid every 4 px, at I-10 and H-10 too. No strip of rock shows as floor any more, and there is no second line."
     }
    ]
   }
