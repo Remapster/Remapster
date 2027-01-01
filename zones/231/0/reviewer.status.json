@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 3,
@@ -275,7 +275,49 @@
    "new_remarks": [
     "cartographer:residential-bridge"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "b53a052c8d62e12e82775f0c57a917652d137795",
+      "drawing.svg": "adbbb0305e5d35c55bdb1dfadb1baff12a83afe2",
+      "labels.json": "6093d5d5ec6da8935c41de65b2a0d86dd81fd794",
+      "map.svg": "5ae34680b1f11a2784f18e2c913c856a80938a67"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F022",
+       "role": "compose",
+       "cell": "G-3/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The free end of wall-t7092e is cut off square"
+      },
+      {
+       "id": "F027",
+       "role": "compose",
+       "cell": "M-10/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The walls at the Residential Area thin out to points"
+      },
+      {
+       "id": "F028",
+       "role": "compose",
+       "cell": "E-5/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "Patches of another tone in the Blacksmiths' Guild and at Ranperre Gate"
+      }
+     ],
+     "remarks": {
+      "cartographer:residential-bridge": "3979e61f56eb",
+      "decorator:labels-after-sketch": "d6289c557bea"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -286,7 +328,43 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:residential-bridge",
+     "decorator:labels-after-sketch"
+    ],
+    "remarks": {
+     "cartographer:residential-bridge": "3979e61f56eb",
+     "decorator:labels-after-sketch": "d6289c557bea"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+      "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+      "walkable.geojson": "6e783e84c0fbccf4986157f1f47a1beaa8b36da9"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "3a72e79026625f37f8f7c6a904794aff299ba08c",
+      "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+      "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+      "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+      "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+      "walkable.geojson": "6e783e84c0fbccf4986157f1f47a1beaa8b36da9"
+     },
+     "decorator": {
+      "decorator.feedback.json": "4b9f81e1c25bdfaf95ff64f744f24c4a84b2d4f4",
+      "drawing.svg": "adbbb0305e5d35c55bdb1dfadb1baff12a83afe2",
+      "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+      "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+      "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+      "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+      "walkable.geojson": "6e783e84c0fbccf4986157f1f47a1beaa8b36da9"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -329,6 +407,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 5 started: regeneration ticket #1685; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }
