@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "0386ba827dc7958db12d96c792b79caa628dfb1a",
+    "edges.geojson": "6a2218c67931c89ad41c7cf01b3be68d573a4054",
+    "features.geojson": "d8cc88bcc43bec8be338db9abfa57ba92be8e93c",
+    "frame.json": "c722dcc41b4f1df3a3499ad96548db3783968ac1",
+    "trim.json": "b63a26758bcc12435733c17f3c9e52655036be57",
+    "walkable.geojson": "0ecf35e39d3d9e64398ceee786685d4e5c72edf6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-exit",
-   "text": "The whole map is one closed arena. The data has no exit; people arrive on the east platform from map 37/106 and nothing leads out of the walls. So the rim has no opening, and the one large island in the reach report is the map itself.",
    "applies_to": {
     "box": [
      768,
@@ -33,7 +49,9 @@
      1379
     ]
    },
+   "id": "no-exit",
    "meant": true,
+   "text": "The whole map is one closed arena. The data has no exit; people arrive on the east platform from map 37/106 and nothing leads out of the walls. So the rim has no opening, and the one large island in the reach report is the map itself.",
    "for": [
     "decorator",
     "reviewer"
@@ -43,8 +61,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "west-bays",
-   "text": "The four outer bays of the west chamber are closed off by the pillars and the shaft. They are the lower, sloping part of the chamber's wall, which the data counts as floor. Judged from the 3D view, nobody gets onto them; not tried in the game. Drawn as plain floor with full lines, as they are small and share their lines with the shaft.",
    "applies_to": {
     "box": [
      773,
@@ -53,7 +69,9 @@
      1406
     ]
    },
+   "id": "west-bays",
    "meant": true,
+   "text": "The four outer bays of the west chamber are closed off by the pillars and the shaft. They are the lower, sloping part of the chamber's wall, which the data counts as floor. Judged from the 3D view, nobody gets onto them; not tried in the game. Their own line, wall-t96f8b.2, is marked as unreached (F-03), so it is paler on purpose; the floor is plain. The outline of the shaft along them keeps full strength, and so do the two northern bays, which join the corridor.",
    "for": [
     "decorator",
     "reviewer"
@@ -63,8 +81,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "west-doorway",
-   "text": "The opening is 28 px wide, 850 to 878 in the west and 1170 to 1198 in the east. The game's box for door _116 is 46 px, but its ends lie inside the piers; the floor data and the 3D view show the narrower way. The doors report calls this a wall through the west door; it is meant (R-06).",
    "applies_to": {
     "box": [
      832,
@@ -73,6 +89,8 @@
      1144
     ]
    },
+   "id": "west-doorway",
+   "text": "The opening is 28 px wide, 850 to 878 in the west and 1170 to 1198 in the east. The game's box for door _116 is 46 px, but its ends lie inside the piers; the floor data and the 3D view show the narrower way. The doors report calls this a wall through the west door; it is meant (R-06).",
    "for": [
     "reviewer"
    ],
@@ -81,8 +99,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "west-shaft",
-   "text": "The dark shaft round the platform is drawn as a pit. Under it is only a dark funnel. The platform is a full disc, though its middle looks open: the floor data runs across it.",
    "applies_to": {
     "box": [
      804,
@@ -91,6 +107,8 @@
      1379
     ]
    },
+   "id": "west-shaft",
+   "text": "The dark shaft round the platform is drawn as a pit. Under it is only a dark funnel. The platform is a full disc, though its middle looks open: the floor data runs across it.",
    "for": [
     "reviewer",
     "editor"
@@ -100,8 +118,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "east-bays",
-   "text": "The four outer bays of the east chamber are closed off by the pillars and the shaft. They are the lower, sloping part of the chamber's wall, which the data counts as floor. Judged from the 3D view, nobody gets onto them; not tried in the game. Drawn as plain floor with full lines, as they are small and share their lines with the shaft.",
    "applies_to": {
     "box": [
      1093,
@@ -110,7 +126,9 @@
      1406
     ]
    },
+   "id": "east-bays",
    "meant": true,
+   "text": "The four outer bays of the east chamber are closed off by the pillars and the shaft. They are the lower, sloping part of the chamber's wall, which the data counts as floor. Judged from the 3D view, nobody gets onto them; not tried in the game. Their own line, wall-tbc3e5.2, is marked as unreached (F-03), so it is paler on purpose; the floor is plain. The outline of the shaft along them keeps full strength, and so do the two northern bays, which join the corridor.",
    "for": [
     "decorator",
     "reviewer"
@@ -120,8 +138,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "east-doorway",
-   "text": "The opening is 28 px wide, 850 to 878 in the west and 1170 to 1198 in the east. The game's box for door _116 is 46 px, but its ends lie inside the piers; the floor data and the 3D view show the narrower way. The doors report calls this a wall through the west door; it is meant (R-06).",
    "applies_to": {
     "box": [
      1152,
@@ -130,6 +146,8 @@
      1144
     ]
    },
+   "id": "east-doorway",
+   "text": "The opening is 28 px wide, 850 to 878 in the west and 1170 to 1198 in the east. The game's box for door _116 is 46 px, but its ends lie inside the piers; the floor data and the 3D view show the narrower way. The doors report calls this a wall through the west door; it is meant (R-06).",
    "for": [
     "reviewer"
    ],
@@ -138,8 +156,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "east-shaft",
-   "text": "The dark shaft round the platform is drawn as a pit. Under it one sees the platform of the storey below, on another map. It is a pit and no hole because rails line the walkway and because both chambers have the same shape (T-07). The inner edge of the two bays beside the walkway has no rail, so whether people can fall in there is not known. If they can and walk on below, the mark must become data-hole. The platform is a full disc, though its middle looks open: the floor data runs across it.",
    "applies_to": {
     "box": [
      1124,
@@ -148,6 +164,8 @@
      1379
     ]
    },
+   "id": "east-shaft",
+   "text": "The dark shaft round the platform is drawn as a pit. Under it one sees the platform of the storey below, on another map. It is a pit and no hole because rails line the walkway and because both chambers have the same shape (T-07). The inner edge of the two bays beside the walkway has no rail, so whether people can fall in there is not known. If they can and walk on below, the mark must become data-hole. The platform is a full disc, though its middle looks open: the floor data runs across it.",
    "for": [
     "reviewer",
     "editor"
@@ -157,8 +175,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "ramps",
-   "text": "Between the two ledges on each side a smooth ramp goes from the upper ground (-80) down to the arena (-84). It has no steps: plain floor, no stairs. The ledges end where the drop falls under half a yalm. The data has unseen walls along all four that stop people both ways, so they need no one-way arrow.",
    "applies_to": {
     "box": [
      768,
@@ -167,6 +183,8 @@
      1004
     ]
    },
+   "id": "ramps",
+   "text": "Between the two ledges on each side a smooth ramp goes from the upper ground (-80) down to the arena (-84). It has no steps: plain floor, no stairs. The ledges end where the drop falls under half a yalm. The data has unseen walls along all four that stop people both ways, so they need no one-way arrow.",
    "for": [
     "decorator",
     "reviewer"
@@ -176,8 +194,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "arena-dip",
-   "text": "The middle of the arena lies 0.8 yalm lower, with sloping corners. The drop is under 1 yalm, so it has no line; the traced lines there are left out on purpose.",
    "applies_to": {
     "box": [
      926,
@@ -186,6 +202,8 @@
      910
     ]
    },
+   "id": "arena-dip",
+   "text": "The middle of the arena lies 0.8 yalm lower, with sloping corners. The drop is under 1 yalm, so it has no line; the traced lines there are left out on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -195,8 +213,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pillars",
-   "text": "Eight round pillars, 16 px across, stand round the middle of the arena at (992,716), (1056,716), (928,780), (928,844), (1120,780), (1120,844), (992,908), (1056,908). They are too small for a wall outline (W-08); as landmarks they would help.",
    "applies_to": {
     "box": [
      920,
@@ -205,6 +221,8 @@
      916
     ]
    },
+   "id": "pillars",
+   "text": "Eight round pillars, 16 px across, stand round the middle of the arena at (992,716), (1056,716), (928,780), (928,844), (1120,780), (1120,844), (992,908), (1056,908). They are too small for a wall outline (W-08); as landmarks they would help.",
    "for": [
     "decorator"
    ],
@@ -213,8 +231,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "map-marker",
-   "text": "The marker map_to_g at (1139,1383) lies in a closed outer bay of the east chamber. It is inside drawn floor, but people arrive on the platform at (1184,1324).",
    "applies_to": {
     "box": [
      1122,
@@ -223,6 +239,8 @@
      1406
     ]
    },
+   "id": "map-marker",
+   "text": "The marker map_to_g at (1139,1383) lies in an outer bay nobody reaches (pale lines) of the east chamber. It is inside drawn floor, but people arrive on the platform at (1184,1324).",
    "for": [
     "decorator"
    ],
@@ -245,6 +263,22 @@
    },
    "outputs": {
     "drawing.svg": "bb957ebe942f989304d7d8ccfc98c8e63fd8f96c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "0386ba827dc7958db12d96c792b79caa628dfb1a",
+    "edges.geojson": "6a2218c67931c89ad41c7cf01b3be68d573a4054",
+    "features.geojson": "d8cc88bcc43bec8be338db9abfa57ba92be8e93c",
+    "frame.json": "c722dcc41b4f1df3a3499ad96548db3783968ac1",
+    "trim.json": "b63a26758bcc12435733c17f3c9e52655036be57",
+    "walkable.geojson": "0ecf35e39d3d9e64398ceee786685d4e5c72edf6"
+   },
+   "outputs": {
+    "drawing.svg": "85a536ba1bf2f01a931fa71c6ac321d426d267cd"
    }
   }
  ]
