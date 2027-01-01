@@ -312,7 +312,8 @@ fn an_open_full_map_is_open_again_after_the_tabs() {
 #[test]
 fn work_on_the_full_map_of_the_tab_keeps_it() {
     let pin = |d: &Desk| d.g.worker.pins().len();
-    let works: [(&str, fn(&mut Desk)); 5] = [
+    type Work = (&'static str, fn(&mut Desk));
+    let works: [Work; 5] = [
         ("region", |d| d.act(Action::List(Choose::Region))),
         ("map", |d| d.act(Action::List(Choose::Map))),
         ("add a pin", |d| d.act(Action::AddPin([300.0, 300.0]))),
