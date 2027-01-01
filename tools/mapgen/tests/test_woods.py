@@ -89,6 +89,17 @@ class WoodTests(unittest.TestCase):
             self.assertLess(ln.half.max() * 8, most)
             self.assertGreater(ln.half.min() * 8, least)
 
+    def test_a_natural_line_with_a_width_of_its_own(self):
+        """`data-width`: thinner all along, also where it ends on a line of the usual width, which keeps its own."""
+        wall = J.Line(('top', 0, 0), [(0, 0), (60, 0)], 'wall', TOKENS, 'a')
+        thin = J.Line(('spur', 0, 0), [(20, 0), (20, 30), (40, 30), (40, 0)], 'wall', TOKENS, 'b', px=2)
+        J.plan([wall, thin], TOKENS)
+        self.assertLess(thin.half.max() * 8, 2.35)
+        self.assertGreater(thin.half.min() * 8, 1.65)
+        self.assertGreater(wall.half.min() * 8, 2.2)
+        for end in (0, -1):
+            self.assertLess(np.hypot(*(wall.middle - thin.middle[end]).T).min(), 0.2)
+
 
 if __name__ == '__main__':
     unittest.main()

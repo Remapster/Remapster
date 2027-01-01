@@ -31,13 +31,14 @@ CORNER = 0.8          # map units: how far a corner piece reaches along each of 
 
 class Line:
     """One drawn line: `key` its place (id of its element, number of the line, number of the part), `pts` its points,
-    `stroke` its class among the tokens' strokes, `uneven` the seed of a natural line, `taper` its open ends. `plan` sets
+    `stroke` its class among the tokens' strokes, `uneven` the seed of a natural line, `px` a width of its own for that one (`data-width`),
+    `taper` its open ends. `plan` sets
     `middle` and `half` (half its width at each point), `cap` at each end ('round', 'square', or '' where it tapers) and
     `corners`: the bends that join it to another straight line."""
 
-    def __init__(self, key, pts, stroke, tokens, uneven=None, taper=(False, False), fixed=False):
+    def __init__(self, key, pts, stroke, tokens, uneven=None, taper=(False, False), fixed=False, px=None):
         pts = [tuple(map(float, p[:2])) for p in pts]
-        self.key, self.stroke, self.uneven, self.taper, self.fixed = key, stroke, uneven, taper, fixed
+        self.key, self.stroke, self.uneven, self.taper, self.fixed, self.px = key, stroke, uneven, taper, fixed, px
         self.pts = [p for i, p in enumerate(pts) if not i or p != pts[i - 1]]
         self.closed = len(self.pts) > 2 and self.pts[0] == self.pts[-1]
         self.wide = tokens['strokes'][stroke]['width_px'] / 2 / tokens['units']['px_per_map_unit']
@@ -53,10 +54,12 @@ class Line:
 
 
 def thinner(ln, tokens):
-    """How much thinner a natural line is drawn: the outline of a tiny hole, a tree trunk say, would else be all ink (W-01)."""
+    """How much thinner a natural line is drawn: one with a width of its own, and the outline of a tiny hole, a tree trunk say, which
+    would else be all ink (W-01)."""
     wb, k = tokens['wobble'], tokens['units']['px_per_map_unit']
     size = np.ptp(np.array(ln.pts), axis=0).max() * k
-    return wb['tiny_width_px'] * 2 / (wb['width_min_px'] + wb['width_max_px']) if ln.closed and size <= wb['tiny_px'] else 1.0
+    usual = (wb['width_min_px'] + wb['width_max_px']) / 2
+    return min((ln.px or usual) / usual, wb['tiny_width_px'] / usual if ln.closed and size <= wb['tiny_px'] else 1.0)
 
 
 def _unit(v):
