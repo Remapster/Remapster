@@ -1,10 +1,18 @@
-# Decorator, map 72/7, round r0 of the regeneration
+# Decorator, map 72/7, round r0 of the regeneration of 2027-01-01
+
+decor.svg and labels.json are unchanged: they already do what the remarks ask, and the new pale walls touch nothing in them.
+
+## The ticket
+- The outer walls of the low terrace are pale now, in the cartographer's drawing. No decor lies on that terrace, so nothing of mine had to become pale. No arrow came back.
 
 ## Remarks
-- no-drop-low-hall: done. The arrow drop-court was already gone from the files I got; I drew no other. The ledge line is whole. The old handoff entry about the arrow is taken out.
-- platform-stencil: done. Both platforms are the stencil `teleporter-aht-urhgan`, upright, 20 px square, with their middles at (982, 1066) and (955, 1024). The four old shapes (basin-*) are gone. The new ids are platform-south and platform-terrace.
+- no-drop-low-hall: still done. There is no red arrow, and the ledge line is whole.
+- platform-stencil: still done. Both platforms are the stencil `teleporter-aht-urhgan`, upright, 20 px square, with their middles at (982, 1066) and (955, 1024). The old shapes (basin-*) are gone.
 
-There were no open findings. The stairs, the exit label and its arrow are as before.
+There were no open findings for me. In the handoff I took out a sentence about an old note of the cartographer, which has been put right since.
+
+## Checked
+- The preview beside the texture and the game map. The checks of labels, leaders and decor are clean; reach reports only the two places that the cartographer marked as meant.
 
 ## On the map
 - The two teleporter platforms. The game map does not show them; the data does.
@@ -15,5 +23,7 @@ There were no open findings. The stairs, the exit label and its arrow are as bef
 - The flat floor patterns, the view outside the arcade, and the two trap doors, which lie off this map.
 
 ## Unsure
+- I see only this map, so I could not compare the pale terrace with the other eleven maps of the zone.
+- Where the pale walls meet the hall, at about (962, 971) and (962, 1077), their last few px are dark in the preview. It shows only when enlarged.
 - At 20 px the corner pillars of the platforms are small and run together with the outline at normal size. The disc reads well.
 - The exit's arrow lies along the grid line at y 960, because the exit does.
