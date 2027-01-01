@@ -1,28 +1,25 @@
 # Sacrarium, map 28/2: cartographer, round r0
 
-There were no remarks and no findings. The whole map is new.
+A regeneration ticket asked for wall lines at the ways closed by rubble. There were no remarks and three findings. The rest of the drawing is as it was.
 
-## What I drew
-- All walls are built and straight, as the ground is laid stone everywhere. Small pillars and side recesses are left out.
-- Doorways have their measured width, narrower than the corridors.
-- The rock doors, the store room and the hall south of them are on the map, though the game map leaves them out.
-- At the two crossings the upper way has solid edges and the low way is dashed under it.
-- What nobody reaches beyond the rubble is drawn to the end of the data, with paler lines.
-- The eight squares at the junctions are pits.
-- Two ledges are not among the wall lines I was given or on the game map: the front of the platform in the great hall (1.2 yalm) and the short pieces beside its stairs. The ledge in the store room (2 yalm) was traced.
+## What I changed
+- F002: a full wall line stands across each of the four ways that rubble fills, at (1280, 819), (1152, 1325), (1293, 704) and (1280, 1363). The texture, the floor people reach and the 3D view show each heap from side to side. The floor and the paler lines behind are kept.
+- At (1293, 704) and (1280, 1363) the line is at the far side of the heap, up to 18 px from the spot the ticket names. People get some way into the heap there, and a chest stands at its near edge.
+- F001: the edges of the upper way at the south crossing run on to the new line, so the two dark stubs are gone.
+- F003: the front of the platform in the great hall has no line any more. It is 1 yalm high and the game map draws nothing there.
 
-## Left out on purpose
-- Furniture, shelves and the fallen slab in the north way.
-- The 12 small shapes beside the ways to the great hall. I looked at one of the recesses there in 3D and it holds a closed door. The data has no floor behind any of them.
+## Left as it was on purpose
+- The fallen slab at (815, 832) leaves the way open and has no line.
+- The ledge in the store room is 2 yalms high and stays.
+- The 12 small shapes beside the ways to the great hall are closed doors or recesses with no floor behind.
 
 ## What the checks still list
 - `lint`: the narrow door frames beside corridor walls, and the open ends of the data.
-- `reach`: the parts nobody reaches, now marked as meant.
+- `reach`: only the parts nobody reaches, marked as meant.
 - `doors`: `_0rw` and `_0su`, 1 px boxes in the wall beside the rock doors.
-- `drops`: mostly furniture; the rest is rubble and the fallen slab.
+- `drops`: a short step beside the ledge in the store room, and the fallen slab.
 
 ## Unsure
-- Pit or plain floor: the squares at the junctions are only 2 yalm deep, and the brief also lists them as floor nobody walks.
-- The unreached ways go further than on the game map, which draws only their first part.
-- The floor has one tone nearly everywhere, though the ways at the crossings lie 8 yalm above and below the main floor. I left the heights for the tone as mapgen sets them.
-- The rubble has no line across the way. Without rubble drawn there, a player sees only the paler lines.
+- W-05 names a wooden stage first, and this platform is of stone. I took the rule to hold for it too.
+- The line at (1293, 704) closes the low way but lies on the edge of the upper way. It can be read as a darker piece of that edge.
+- Pit or plain floor: the squares at the junctions are only 2 yalms deep.

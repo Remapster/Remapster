@@ -20,12 +20,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "32866773c5c83e629b8fed3a18bcebd23f85dc57",
+    "edges.geojson": "c5549e1d0e7bce7c67933ae69911531c3545c613",
+    "features.geojson": "f104e985b2a5922061987fb1804c6faecf5828fa",
+    "frame.json": "f48a2a04fa4995bd4626150e1892176eeb95a836",
+    "trim.json": "cd995163fdd84a1049e3e4472b0f76a84499371e",
+    "walkable.geojson": "fe222e2f6f55608babbbff4a0ddec71c206588d6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names-no-exits",
-   "text": "The game map prints no names, the brief lists no exits, and there is no water. labels.json is empty on purpose.",
    "applies_to": {
     "box": [
      620,
@@ -34,6 +50,8 @@
      1458
     ]
    },
+   "id": "no-names-no-exits",
+   "text": "The game map prints no names, the brief lists no exits, and there is no water. labels.json is empty on purpose.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +60,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "small-shapes-on-niches",
-   "text": "The 12 small shapes by the two ways to the great hall are the game map's. They stand on the door niches of the data (x 1245, 1280, 1315), so up to 4 px west of where the game map draws them. The corridor wall runs on past them, as on the game map: the doors there are closed.",
    "applies_to": {
     "box": [
      1228,
@@ -52,6 +68,8 @@
      1146
     ]
    },
+   "id": "small-shapes-on-niches",
+   "text": "The 12 small shapes by the two ways to the great hall are the game map's. They stand on the door niches of the data (x 1245, 1280, 1315), so up to 4 px west of where the game map draws them. The corridor wall runs on past them, as on the game map: the doors there are closed.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "inside-shown-beyond-game-map",
-   "text": "The game map leaves the halls empty. The tables, desks, shelves and chests are drawn because the walkable floor goes round them. Pillars are left out in every hall, although people walk round them too.",
    "applies_to": {
     "box": [
      720,
@@ -70,6 +86,8 @@
      1456
     ]
    },
+   "id": "inside-shown-beyond-game-map",
+   "text": "The game map leaves the halls empty. The tables, desks, shelves and chests are drawn because the walkable floor goes round them. Pillars are left out in every hall, although people walk round them too.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "slab-does-not-close",
-   "text": "The three rocks in the north way are a fallen slab. It narrows the way and leaves the middle open.",
    "applies_to": {
     "box": [
      798,
@@ -88,6 +104,8 @@
      846
     ]
    },
+   "id": "slab-does-not-close",
+   "text": "The three rocks in the north way are a fallen slab. It narrows the way and leaves the middle open.",
    "for": [
     "reviewer"
    ],
@@ -96,23 +114,22 @@
    "at": "2026-12-27"
   },
   {
-   "id": "dark-stubs-south-crossing",
-   "text": "On the composed map two dark stubs about 3 px long stick out sideways at (1264, 1357) and (1296, 1357), where the full lines of the upper way (wall-tdc1f6, wall-tb5a47) end on the paler walls of the low way (wall-t07080, wall-414). They do not come from the decor. Ending the full lines a little higher may cure it.",
    "applies_to": {
     "box": [
-     1258,
-     1350,
-     1302,
-     1364
+     1134,
+     686,
+     1300,
+     1368
     ]
    },
+   "id": "rocks-beside-closing-lines",
+   "text": "The rocks at the four closed ways stand clear of the new wall lines. At (1280, 812) and (1152, 1335) they lie behind the line, on the unreached side; at (1280, 700) and (1280, 1345) before it, where people get some way into the heap. Some are moved up to 4 px from the heap of the data for this.",
    "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -130,6 +147,23 @@
    },
    "outputs": {
     "decor.svg": "cc609ebf324a8f9901ea6f368bfaf64f5edce26f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "32866773c5c83e629b8fed3a18bcebd23f85dc57",
+    "edges.geojson": "c5549e1d0e7bce7c67933ae69911531c3545c613",
+    "features.geojson": "f104e985b2a5922061987fb1804c6faecf5828fa",
+    "frame.json": "f48a2a04fa4995bd4626150e1892176eeb95a836",
+    "trim.json": "cd995163fdd84a1049e3e4472b0f76a84499371e",
+    "walkable.geojson": "fe222e2f6f55608babbbff4a0ddec71c206588d6"
+   },
+   "outputs": {
+    "decor.svg": "dc521cbf1feba586ff321086d12e7798b5916ec8",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

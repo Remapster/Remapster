@@ -61,6 +61,111 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1744",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "cc609ebf324a8f9901ea6f368bfaf64f5edce26f",
+      "drawing.svg": "30cdbcf7725500fb3057d2db997c6b6abe515cb0",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "b27a2d97e39a4d8ca060b09ac1f2b3b18eb4b13c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-11/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two dark stubs stick out sideways at the south crossing"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "J-6/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Four ways closed by rubble have no wall line"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "L-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The low platform in the great hall has a wall line"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "dc521cbf1feba586ff321086d12e7798b5916ec8",
+      "drawing.svg": "32866773c5c83e629b8fed3a18bcebd23f85dc57",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "dce979b818a2ced9a05f52d3585ac3e4c0daeee2"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f104e985b2a5922061987fb1804c6faecf5828fa",
+      "frame.json": "f48a2a04fa4995bd4626150e1892176eeb95a836",
+      "walkable.geojson": "fe222e2f6f55608babbbff4a0ddec71c206588d6"
+     },
+     "cartographer": {
+      "edges.geojson": "c5549e1d0e7bce7c67933ae69911531c3545c613",
+      "features.geojson": "f104e985b2a5922061987fb1804c6faecf5828fa",
+      "frame.json": "f48a2a04fa4995bd4626150e1892176eeb95a836",
+      "trim.json": "cd995163fdd84a1049e3e4472b0f76a84499371e",
+      "walkable.geojson": "fe222e2f6f55608babbbff4a0ddec71c206588d6"
+     },
+     "decorator": {
+      "drawing.svg": "32866773c5c83e629b8fed3a18bcebd23f85dc57",
+      "edges.geojson": "c5549e1d0e7bce7c67933ae69911531c3545c613",
+      "features.geojson": "f104e985b2a5922061987fb1804c6faecf5828fa",
+      "frame.json": "f48a2a04fa4995bd4626150e1892176eeb95a836",
+      "trim.json": "cd995163fdd84a1049e3e4472b0f76a84499371e",
+      "walkable.geojson": "fe222e2f6f55608babbbff4a0ddec71c206588d6"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -78,6 +183,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #1744; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

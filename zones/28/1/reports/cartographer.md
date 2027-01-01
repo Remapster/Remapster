@@ -1,6 +1,13 @@
 # Sacrarium, map 28/1, round r0
 
-There were no remarks and no findings. The whole floorplan is new.
+This run is for a regeneration ticket: ways closed by rubble had no wall line. There were no remarks and one finding.
+
+## Changed in this run
+
+- F002, fixed: a wall line now closes each of the three ways at its heap of rubble (E-01): the north corridor at y 764 (G-6), the northeast one at y 890 (I-7), the southeast one at y 1290 (I-10; the ticket says about I-11).
+- Each is one line with the corridor's two side walls, so that the corners are clean. Three traced ids went into their neighbours by this: wall-t1fa33, wall-tbd478, wall-t6e919. No side wall moved.
+- The floor and the paler walls behind stay (F-03). The handoff now says that the ways are shut on purpose.
+- The stones are the decorator's (F003). Nothing else in the drawing changed; what follows is from the run of 2026-12-27, brought up to date.
 
 ## What is drawn
 
@@ -17,7 +24,7 @@ There were no remarks and no findings. The whole floorplan is new.
 - No rooms. The six pieces that brief.md calls floor behind a door are the strips under the partitions, checked against walkable.geojson. The inside of each hall is main floor.
 - The chamber's stepped corners are cut at 45 degrees, as on the game map. Its north wall lies 2 px further north than traced, so that wall and door are one line.
 - The posts of the partitions are left out.
-- Rubble has no line; the decorator is told where it lies. The drops that `svgq.py finish` still lists are on the rubble.
+- The line stands on the heap where the floor people reach ends, not at the heap's foot, which lies up to 25 px nearer.
 - The free ends that lint lists are the partitions' ends and the places where the data stops.
 - lint's gaps of 5 px are the jambs of the narrow doorways.
 
@@ -26,3 +33,4 @@ There were no remarks and no findings. The whole floorplan is new.
 - The shaft: pit or hole. The 3D view shows no floor at its foot, but the ladder could lead on by a script.
 - The rubble corridors in the northeast and southeast and the floor behind the south door are missing on the game map. They follow rule F-03; a remark can leave them out.
 - Whether the partitions, at the full width of a wall, are too strong beside the plain halls of the game map.
+- The stones of 28/2 are not in this folder, so whether its closed ways have their line at the same spot of the heap could not be compared (Z-01).

@@ -20,30 +20,46 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "08badd0d2c096cd000528d18879530ba0c7088dc",
+    "edges.geojson": "e66c404ac2308d77f025668086bd7ffd80f14902",
+    "features.geojson": "f16b4480e873d58a55298d00f9ea5da8322108fc",
+    "frame.json": "ad7627dc0f55451d48e7c417a3d6bfaa27f068fb",
+    "trim.json": "497caa96eddbd1fd2d5e90cb023aa686b12de1d4",
+    "walkable.geojson": "355a4d629898368f4f20b8179d398ecc2316f8e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "rubble-marks",
-   "text": "The three heaps of stones are drawn although the game map shows none: rubble 2 to 4 yalm high blocks these corridors, seen in 3D, and without a mark they look walkable. They are plain drawn shapes, not the rock stencil (L-09). The other two heaps are at (1152, 892) and (1152, 1284).",
    "applies_to": {
     "box": [
      883,
      745,
      909,
-     787
+     794
     ]
    },
+   "id": "rubble-marks",
+   "text": "The three heaps of stones are drawn although the game map shows none: rubble 2 to 4 yalm high blocks these corridors, seen in 3D. They are plain drawn shapes, not the rock stencil (L-09). The stones lie on both sides of the wall line across the way and leave it free on purpose, so that the way reads as shut (E-01). The other two heaps are at (1152, 892) and (1152, 1284).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "stair-treads",
-   "text": "Each of the six flights has about 16 steps in the height map, 3 px apart. Ten lines 5 px apart stand for them (F-08). The corner landings are flat and stay empty.",
    "applies_to": {
     "box": [
      627,
@@ -52,6 +68,8 @@
      1085
     ]
    },
+   "id": "stair-treads",
+   "text": "Each of the six flights has about 16 steps in the height map, 3 px apart. Ten lines 5 px apart stand for them (F-08). The corner landings are flat and stay empty.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "coast-label-place",
-   "text": "The label and arrow to Misareaux Coast were moved from the zone line to the west end of the drawn way, as on the game map. The name stands about 35 px east of the printed one, because our letters are narrower and it would otherwise be far from its arrow.",
    "applies_to": {
     "box": [
      255,
@@ -70,12 +86,33 @@
      820
     ]
    },
+   "id": "coast-label-place",
+   "text": "The label and arrow to Misareaux Coast were moved from the zone line to the west end of the drawn way, as on the game map. The name stands about 35 px east of the printed one, because our letters are narrower and it would otherwise be far from its arrow.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "rubble-match-28-2",
+   "text": "Open (F003, Z-01): the stones have not been compared with those on 28/2, as the decorator's folder does not hold that map. Someone who has both maps should compare them, or the decor.svg of 28/2 should be placed in this folder for the next round.",
+   "applies_to": {
+    "box": [
+     883,
+     745,
+     909,
+     794
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -93,6 +130,23 @@
    },
    "outputs": {
     "decor.svg": "ee03a5bff93dc99ea693c1d1c457a4dc0ee4b3b2",
+    "labels.json": "fe4cf311ff2f8364fc311bea9260a22516060e3e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "08badd0d2c096cd000528d18879530ba0c7088dc",
+    "edges.geojson": "e66c404ac2308d77f025668086bd7ffd80f14902",
+    "features.geojson": "f16b4480e873d58a55298d00f9ea5da8322108fc",
+    "frame.json": "ad7627dc0f55451d48e7c417a3d6bfaa27f068fb",
+    "trim.json": "497caa96eddbd1fd2d5e90cb023aa686b12de1d4",
+    "walkable.geojson": "355a4d629898368f4f20b8179d398ecc2316f8e1"
+   },
+   "outputs": {
+    "decor.svg": "914fa54c8024fa123b523e0fb8aa4555475c572d",
     "labels.json": "fe4cf311ff2f8364fc311bea9260a22516060e3e"
    }
   }

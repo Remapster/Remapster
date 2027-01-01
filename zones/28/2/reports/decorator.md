@@ -1,6 +1,13 @@
 # Decorator, map 28/2, round r0
 
-No remarks and no findings were open.
+No remarks and no findings were open for the decorator. The run is for a regeneration ticket.
+
+## Changed in this run
+- The floorplan now has a wall line across each of the four ways closed by rubble. The rocks there lay on the line at (1280, 812) and close to it at (1152, 1330), so they moved behind it. At (1280, 700) and (1280, 1345) they stay before the line; a few were made a little smaller, so that no rock touches a wall or another rock.
+- The fallen slab at (815, 832) is as it was, with no line.
+- The dark stubs at the south crossing (F001) are gone in the preview. The note about them is out of `handoff.json`.
+- The low platform in the great hall has lost its line (F003). Its two short stairs stay and show the step.
+- Labels, other stairs, small shapes and furniture are unchanged.
 
 ## Drawn
 - **Landmarks**: the 12 small shapes beside the two ways to the great hall, as the game map draws them, on the door niches of the data.
@@ -16,6 +23,5 @@ No remarks and no findings were open.
 ## Unsure
 - The game map leaves the halls empty. If the furniture is too much, the ids `table-*`, `desk-*` and `shelf-*` can go without harm to the rest.
 - The game map draws the way at (815, 832) plain. The rocks there (`rubble-w-*`) could go too.
-- The rubble at the crossings is simplified and moved a few px, to keep the dashed lines of the low ways clear.
+- The rubble at the crossings is simplified and moved a few px, to keep the wall lines and the dashed lines clear.
 - The small shapes stand up to 4 px west of the game map's, to fit the niches. I looked at two of the niches in 3D, both with a closed door.
-- Two dark stubs beside the south crossing come from the floorplan or compose; see `handoff.json`.

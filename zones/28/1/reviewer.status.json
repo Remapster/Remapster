@@ -61,6 +61,128 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1747",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ee03a5bff93dc99ea693c1d1c457a4dc0ee4b3b2",
+      "drawing.svg": "1507c1b3e4b956ce33b76b0d00b676f6a73e7e3c",
+      "labels.json": "fe4cf311ff2f8364fc311bea9260a22516060e3e",
+      "map.svg": "79316f9473c1e4a5811f2ce78f3284430eb56010"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-5/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "The pale walls end square at the edge of the data"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-6/c2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No wall line across the three ways closed by rubble"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "G-6/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The stones are not yet matched to those on 28/2"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "914fa54c8024fa123b523e0fb8aa4555475c572d",
+      "drawing.svg": "08badd0d2c096cd000528d18879530ba0c7088dc",
+      "labels.json": "fe4cf311ff2f8364fc311bea9260a22516060e3e",
+      "map.svg": "27e62d5a065b1e88058e4f24dc6c53e35480a3e9"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-5/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "The pale walls end square at the edge of the data"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "G-6/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The stones are not yet matched to those on 28/2"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f16b4480e873d58a55298d00f9ea5da8322108fc",
+      "frame.json": "ad7627dc0f55451d48e7c417a3d6bfaa27f068fb",
+      "walkable.geojson": "355a4d629898368f4f20b8179d398ecc2316f8e1"
+     },
+     "cartographer": {
+      "edges.geojson": "e66c404ac2308d77f025668086bd7ffd80f14902",
+      "features.geojson": "f16b4480e873d58a55298d00f9ea5da8322108fc",
+      "frame.json": "ad7627dc0f55451d48e7c417a3d6bfaa27f068fb",
+      "trim.json": "497caa96eddbd1fd2d5e90cb023aa686b12de1d4",
+      "walkable.geojson": "355a4d629898368f4f20b8179d398ecc2316f8e1"
+     },
+     "decorator": {
+      "drawing.svg": "08badd0d2c096cd000528d18879530ba0c7088dc",
+      "edges.geojson": "e66c404ac2308d77f025668086bd7ffd80f14902",
+      "features.geojson": "f16b4480e873d58a55298d00f9ea5da8322108fc",
+      "frame.json": "ad7627dc0f55451d48e7c417a3d6bfaa27f068fb",
+      "trim.json": "497caa96eddbd1fd2d5e90cb023aa686b12de1d4",
+      "walkable.geojson": "355a4d629898368f4f20b8179d398ecc2316f8e1"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -78,6 +200,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #1747; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }
