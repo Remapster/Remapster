@@ -176,6 +176,26 @@
     "whole": "Ways, walls, ledges and coast are as on the original, and the reachable floor covers the same ground but for the closed ways. Two things: door.dynamis names this map itself in F-12, and the three hollows (J-7, H-9, G-10) are brown though the brief has water in them."
    },
    "summary": "The ten gone exits are closed and nothing is drawn behind them; walls, ledges and towers are as on the original. One name came over from the original that is wrong here: the way out to Beaucedine Glacier is called Dynamis - Beaucedine, the name of this map itself. The three hollows are brown as on the original, though the brief lists water in them; that is a question for the editors."
+  },
+  {
+   "loop": 5,
+   "round": 1,
+   "at": "2027-01-01T07:35Z",
+   "reviewed": {
+    "decor.svg": "05fb86ffdb2d5231d068adc7528bb736596dff6d",
+    "drawing.svg": "7cabb20b1f63a03dbc1a534f6826fa38df04e9fd",
+    "labels.json": "e4cc5d6aa4617fe7f0167fa52f0208dc21acdd01",
+    "map.svg": "9f237ab9f1afd98c4700382a0878e3d2e187ed65"
+   },
+   "coverage": {
+    "H-9": "Unchanged. The hollow is still brown, F004, which waits for the editors; ledges and ramp are clean.",
+    "E-11": "Unchanged. wall-20 closes the way at the rocks; only the original's pale far cliffs beside it.",
+    "F-11": "The leader starts in the middle of the way, crosses one wall and runs clear of the pale cliff down to the name.",
+    "G-11": "The end of the name reaches in below, on empty paper; the low ground's wall is closed and clean.",
+    "H-11": "Unchanged. wall-23 closes the way at the trunk, nothing behind it.",
+    "F-12": "The name reads Beaucedine Glacier, on empty paper below the grid line, and its leader ends right above it."
+   },
+   "summary": "The way out now has the right name, Beaucedine Glacier, with the same place, leader and dot. Nothing else in the drawing changed. Only the editors' question on the three hollows is left open."
   }
  ],
  "findings": [
@@ -303,7 +323,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 5,
    "raised": 0,
    "title": "The way out to Beaucedine Glacier has the name of this map itself",
@@ -325,6 +345,13 @@
      "changed": [
       "door.dynamis"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The label reads Beaucedine Glacier, the zone the way leads to by the brief. Type, place, leader and dot are as before, and the note cites the right exit."
     }
    ]
   },
@@ -357,6 +384,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The three hollows are still brown, as on the original. It is for the editors to decide, for 111/0 and this map together; no role was to change it."
     }
    ]
   }
