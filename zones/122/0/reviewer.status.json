@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -95,7 +95,79 @@
     "cartographer:ticket-2026-12-31",
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "9784eb098975b91502cc8cce598dd5c504613cb3",
+      "drawing.svg": "14e7dd87018ccc5da94d97729be727b84fd53028",
+      "labels.json": "8e5b82a11ae59ec7f82a15ec4be685bf071b091c",
+      "map.svg": "a1952a48fa3bd55c6644610a2ded8fe5e28879d3"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "B-8/d4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "In the halls the shadow of a drop lies on the walk, not at the drop's foot"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "F-10/a3",
+       "severity": "high",
+       "category": "missing",
+       "title": "A 3-yalm step across the way has no ledge"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "F-10/a3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The drop across the inner ring road has no red arrow"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "E-9/a3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The raised strip's ledge ends before the drop does"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "H-10/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Six floors cut a corner of their edge"
+      },
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "F-6/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The free end of the second terrace line is cut off square"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "b90db69b7f84",
+      "decorator:ticket-2026-12-31": "b90db69b7f84"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -129,6 +201,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1787; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 high, 1 medium, 2 low, sent back from the cartographer"
   }
  ]
 }
