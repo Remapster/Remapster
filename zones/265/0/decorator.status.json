@@ -39,6 +39,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "0787531df89e95aa0a74900b22692ae240453982",
+    "drawing.svg": "d32d25da232ed3ab28812266e984b5f0afead8fc",
+    "edges.geojson": "b4d75bc88cf460ee7e0b5ef72e43df354edb7cbf",
+    "features.geojson": "9431b0115623a9e2a4d00329a60b3fcac46b942f",
+    "frame.json": "b8075bf1195a65cd605f7ca38428194a01e33613",
+    "trim.json": "20caf80f55c381a718541bf595f574a31639ff38",
+    "walkable.geojson": "f9918387934b72aa28910dbb41f7231322dce877"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -108,13 +127,13 @@
     ]
    },
    "id": "trees-bare",
-   "text": "The trees are tree-bare-3 only, as the ticket asks for this map, so the same stencil stands side by side; they differ in size and are mirrored. They stand where the game map has them, but in the pairs and groups of three their feet are moved by up to 19 px, to about 30 px apart (L-07), so that the boughs do not tangle.",
+   "text": "The trees are tree-bare-3 only, as an earlier ticket asks for this map, so the same stencil stands side by side; they differ in size and are mirrored. They stand about where the game map has them, but in the pairs and groups of three their feet are moved so that the boughs do not tangle (L-07). Three pairs stand 38 to 39 px apart, by the remark tree-pairs-apart.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -133,6 +152,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     978,
+     614,
+     1018,
+     654
+    ]
+   },
+   "id": "teleport-no-name",
+   "text": "The teleport at (998, 634) has no name on purpose, by the remark teleport-name: people only arrive there from Moh Gates (N-02).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -168,6 +205,24 @@
    },
    "outputs": {
     "decor.svg": "8ea30aa4e8dab8561aac0ca5d53d2f6ed9d6d585",
+    "labels.json": "af126100175b83f7c1440864f5eb446460786318"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "0787531df89e95aa0a74900b22692ae240453982",
+    "drawing.svg": "d32d25da232ed3ab28812266e984b5f0afead8fc",
+    "edges.geojson": "b4d75bc88cf460ee7e0b5ef72e43df354edb7cbf",
+    "features.geojson": "9431b0115623a9e2a4d00329a60b3fcac46b942f",
+    "frame.json": "b8075bf1195a65cd605f7ca38428194a01e33613",
+    "trim.json": "20caf80f55c381a718541bf595f574a31639ff38",
+    "walkable.geojson": "f9918387934b72aa28910dbb41f7231322dce877"
+   },
+   "outputs": {
+    "decor.svg": "7536f50d0402ff87467025f9abd0faef18508690",
     "labels.json": "af126100175b83f7c1440864f5eb446460786318"
    }
   }
