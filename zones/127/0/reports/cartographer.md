@@ -1,17 +1,19 @@
-# Cartographer, 127/0, round r0
+# Cartographer, 127/0, round r0 (regeneration ticket)
 
-There was no feedback and there were no open findings.
+## ticket-2026-12-31
 
-- Halls, corridors and plateau follow the traced lines, simplified, as natural walls on natural ground.
-- The tunnels to the plateau are covered ways where the high ground lies over them (about x 806 to 859 in the north, 735 to 816 in the south). The game map shows these parts only faintly.
-- The cliffs of the high ground round the plateau are drawn as faint lines without floor. The game map stresses them, but the surveyor's trim cuts them away, so their places come from a 3D view from above, checked against the game map.
-- The cave floor behind the crystals in both halls is drawn, with faint walls, as nobody gets there.
-- No wall is drawn along the foot of the crystals (wall-tb387b, wall-t267bc, wall-t4753b, wall-t92d1c left out): the decorator's crystals are the line there.
-- Four boulders in the halls have a ledge.
-- Small nooks were left out, among them one at the plateau's west edge near 553,972.
+- F005, the trunk in F-7: drawn as a small closed natural outline (wall-16), with no floor inside. wall-4 cut the corner beside it and left almost no floor between the two, so it now follows the floor data there, up to about 2.5 px from where it was.
+- The four boulders: their outlines are as they were. The floor ran on under them, so it now has a hole in each, and bare paper shows inside (F-05). The fills rock-1 to rock-4 (F004) are the decorator's to take out; I did not touch them.
 
-Unsure of:
+Nothing else in the drawing changed.
 
-- Where exactly the covered ways begin and end in the east: the cave is under ground there too, and I followed the game map.
-- The high ground lines may be a few px off, as the cliffs are 40 to 80 yalms high and were read by eye.
-- Whether the four boulders help a player, as the game map leaves them out.
+## Checks
+
+- reach and doors: nothing to report.
+- lint names 12 loose ends. None is new: they are the ends the crystals cover and the open ends of the far cliffs.
+- drops names three short ones without a line, 1.2 to 2.2 yalms long, at the plateau's north wall and in G-9. I left them as they were and did not look at them closely.
+
+## Unsure of
+
+- The boulder ledge-t0d5c0 stands half behind the west hall's crystal. Its hole ends on a straight edge that the crystal has to cover. My preview has no crystals, so I could not check it.
+- From earlier, and still so: where the covered ways begin and end in the east, and the far cliffs, read by eye, may be a few px off.
