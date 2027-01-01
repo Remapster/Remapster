@@ -69,6 +69,41 @@
     "decorator:drop-behind-passage-g9": "followed"
    },
    "summary": "The cave is complete and true to the texture and the game map: all ten doors and six passages are open, four dead ends are closed. The red arrow at the south-west end is there, points out along the way and leaves floor free on both sides. One small thing is missing: four free-standing rocks in the two wide bends have no outline."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:17Z",
+   "reviewed": {
+    "decor.svg": "60fb9e83749f3b2f1d4da28ebe0f471aa80993dc",
+    "drawing.svg": "9289b903e3b849cd6e55d73364d76812bfb610ff",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6c2e825c06a2692d1d47f5f26b31c0fc41f0cd52"
+   },
+   "coverage": {
+    "I-5": "the north passage to 69/6 runs on open between solid sides and fades out; clean",
+    "H-6": "both tunnels end closed and rounded, as in the texture and on the game map; the cross way between them is open",
+    "I-6": "the hall has its four ways open and its shape follows the texture; the cone at (1136,774) is about 6 square yalms, under the limit, and stays out",
+    "J-5": "wall-2 is a small closed outline round the rock, bare paper inside, no mark, floor free on both sides; the way east is open. The tall thin drop at (1242,692) is an ice column about 2 px wide, no line needed",
+    "K-5": "the east passage to 69/4 runs on open and fades out; clean",
+    "J-6": "wall-3 is a small closed outline round the second rock, bare paper inside, no mark; the narrow side to the corner at (1234,727) stays free",
+    "F-6": "the north-west passage to 69/5 is open and fades out; the hall keeps its true shape. Its small cones look the same size as the ones measured at about 6 square yalms and stay out",
+    "F-7": "hall and tunnel east are open, also at the ice doorway; the dead end at (734,930) is closed as on the game map; stairs-west lies on the steps of the texture",
+    "G-7": "the ring of tunnels is open all round and each junction is clear; wall-te8a0a closes the rock in its middle",
+    "H-7": "stairs-north and stairs-middle lie on the rough steps of the texture; the way is open at the ice doorways; the small drops at (1053,888) and (1060,892) are lumps of the ice frame",
+    "I-7": "stairs-east and stairs-east-lower lie on the steps on both sides of the highest stretch; the way is open all along",
+    "H-8": "both crossings and the way south are open, walls meet cleanly",
+    "I-8": "the south passage to 69/3 is open and fades out; the junction is clear",
+    "F-8": "the west passage to 69/1 is open below stairs-south-west and fades out; the steps match the texture",
+    "G-8": "the tunnels are open; the dead end at (861,1057) is closed, as in the texture and on the game map",
+    "F-9": "the south-west passage fades out; the red arrow drop-g9 points west along it, with floor free on both sides",
+    "G-9": "wall-4 and wall-5 are small closed outlines round the two rocks, bare paper inside, no mark, floor free on both sides; they match the height map and clear the arrow",
+    "H-9": "the double hall is open to both sides; wall-1 and wall-t67601 stand round the two pillars of the texture; the two small cones are about 6 square yalms each and stay out"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The cave is complete and true to the texture and the game map: all ten doors and six passages are open, four dead ends are closed. The four free-standing rocks in the two wide bends now have their small closed outlines, with bare paper inside and floor free on both sides. No faults found."
   }
  ],
  "findings": [
@@ -87,7 +122,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Four free-standing rocks in the wide bends have no outline",
@@ -113,6 +148,13 @@
       "wall-4",
       "wall-5"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-2 (J-5), wall-3 (J-6), wall-4 and wall-5 (G-9) are closed natural outlines round the steep part of each rock in the height map. The floor is taken out inside, none has a hole mark, and floor stays free on both sides, about 4 to 5 px at the narrowest."
     }
    ]
   }
