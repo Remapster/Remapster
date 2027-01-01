@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -480,7 +480,47 @@
    "new_remarks": [
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "9e75c5642c50c1039fa0d56fc37a9819e944566d",
+      "drawing.svg": "aa565f2b82408225af5cceff99c4612b0a95bb8d",
+      "labels.json": "34c3dc0d2a29351bf6bcb961c1c132d96ec531d0",
+      "map.svg": "29e4f56d75f373f24a783ab78026a8b17b834014"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "L-10/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Free ends of the ruined walls: some square, some tapered"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "G-9/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The gap between wall-96 and wall-54 is closed on the finished map"
+      }
+     ],
+     "remarks": {
+      "cartographer:close-shut-ruin-door": "560b6a297537",
+      "cartographer:openings-are-pits": "146ca5aa48ff",
+      "cartographer:spire-ground-plain-floor": "b5906d036bf7",
+      "cartographer:yard-fences-missing": "d40f2dc3fd0e",
+      "decorator:grid-signs-at-edges": "0b2de83098f1",
+      "decorator:spire-no-exit-arrow": "4742d363dffc",
+      "decorator:spire-tower-from-front": "8227c82a3146",
+      "decorator:ticket-2026-12-31": "078f8f38de81"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -489,7 +529,55 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:openings-are-pits",
+     "cartographer:yard-fences-missing",
+     "cartographer:close-shut-ruin-door",
+     "cartographer:spire-ground-plain-floor",
+     "decorator:spire-tower-from-front",
+     "decorator:spire-no-exit-arrow",
+     "decorator:grid-signs-at-edges",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:openings-are-pits": "146ca5aa48ff",
+     "cartographer:yard-fences-missing": "d40f2dc3fd0e",
+     "cartographer:close-shut-ruin-door": "560b6a297537",
+     "cartographer:spire-ground-plain-floor": "b5906d036bf7",
+     "decorator:spire-tower-from-front": "8227c82a3146",
+     "decorator:spire-no-exit-arrow": "4742d363dffc",
+     "decorator:grid-signs-at-edges": "0b2de83098f1",
+     "decorator:ticket-2026-12-31": "078f8f38de81"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+      "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+      "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "e30a7ac68d3884425e2ce0d94344f4dc993a7f80",
+      "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+      "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+      "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+      "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+      "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+     },
+     "decorator": {
+      "decorator.feedback.json": "29ee7973640448793c8f0d64fededc91ffb4f1fc",
+      "drawing.svg": "aa565f2b82408225af5cceff99c4612b0a95bb8d",
+      "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+      "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+      "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+      "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+      "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -567,6 +655,16 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 5 started: regeneration ticket #1776; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }
