@@ -38,11 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a1069a28e490d488cd6ee235cd1e75c71e5ec5e1",
+    "drawing.svg": "14b655eec25e82c4d388138c759fe34b45606f69",
+    "edges.geojson": "813a30a89e32ccabcc89d5510efd670c0a0a110a",
+    "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+    "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+    "trim.json": "29b38b89d3536f40e376f5af1f490d422715b213",
+    "walkable.geojson": "37a137dc3165f2d60822b2586b1fc5d9536f4030"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "channel-water",
    "applies_to": {
     "box": [
      812,
@@ -51,6 +69,7 @@
      1300
     ]
    },
+   "id": "channel-water",
    "text": "The channel of the southern tunnels is filled as a pond, water-channel (rm-f-pond, W-12, S-03), in one shape between its edges and the light lines ledge-7 and ledge-8. This takes back the older handoff dry-channel. The 3D view and the game map show no water there, which is a known difference. The steps at both ends lie on the floor beside the water and show the way in.",
    "for": [
     "cartographer"
@@ -60,7 +79,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "gutter-water",
    "applies_to": {
     "box": [
      496,
@@ -69,6 +87,7 @@
      560
     ]
    },
+   "id": "gutter-water",
    "text": "The basin of the small hall is filled as a pond, water-gutter (rm-f-pond), up to wall-tddc9e, as the remark hollows-with-water asks. This takes back what the older handoff dry-channel said about a dry gutter. Its edge keeps the full wall line, as the remark says the line stays; the thin edge of S-04 is not used there.",
    "for": [
     "cartographer"
@@ -80,16 +99,17 @@
   {
    "applies_to": {
     "box": [
-     764,
-     762,
-     792,
-     792
+     760,
+     760,
+     786,
+     786
     ]
    },
-   "id": "rope-ladder-sign",
-   "text": "The small ladder in the round hall's north-west doorway is a rope ladder seen in the 3D view, from the hall floor up to the tunnel 6 yalm higher. It is drawn flat on the hall's side and starts at ledge-1. It has no one-way arrow: the walker of stops.geojson finds no way back up there, but it knows no ladders, and nothing else in the data says the way works in one direction only.",
+   "id": "climb-round-hall",
+   "text": "The climb between the north-west tunnel and the round hall has the red two-way arrow across ledge-1 now (E-09), as F003 and ticket-2026-12-31 ask, and no picture of the ladder. This takes back the older handoff rope-ladder-sign. Not settled: whether people can climb up there. The 3D view shows a ladder from the hall floor to just over the edge of the tunnel, 6 yalm up, and nothing that speaks for down only. The data has just the drop, with no way back, and knows no ladders. Editor: please check it in the game. If people can only go down, it is rm-one-way, pointing south-east. The arrow has 0.3 of its size, the smallest L-06 allows, as the doorway is only some 11 px wide; the wings of its heads come closer than 2 px to the ends of the door jambs.",
    "for": [
-    "cartographer"
+    "editor",
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -146,6 +166,24 @@
    },
    "outputs": {
     "decor.svg": "74e7429961e1ff83fad62c4f6ee33f81b1589e35",
+    "labels.json": "1d62ed46aba1db56b93b0e754c1dc582b506ce76"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a1069a28e490d488cd6ee235cd1e75c71e5ec5e1",
+    "drawing.svg": "14b655eec25e82c4d388138c759fe34b45606f69",
+    "edges.geojson": "813a30a89e32ccabcc89d5510efd670c0a0a110a",
+    "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+    "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+    "trim.json": "29b38b89d3536f40e376f5af1f490d422715b213",
+    "walkable.geojson": "37a137dc3165f2d60822b2586b1fc5d9536f4030"
+   },
+   "outputs": {
+    "decor.svg": "0c91c3ba33962c9de3fdc4b3b4c38f6dac5a891e",
     "labels.json": "1d62ed46aba1db56b93b0e754c1dc582b506ce76"
    }
   }

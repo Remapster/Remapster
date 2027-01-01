@@ -156,6 +156,87 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1749",
+   "new_remarks": [
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "0c91c3ba33962c9de3fdc4b3b4c38f6dac5a891e",
+      "drawing.svg": "14b655eec25e82c4d388138c759fe34b45606f69",
+      "labels.json": "1d62ed46aba1db56b93b0e754c1dc582b506ce76",
+      "map.svg": "aa6e805262934d3bb8600a65beb063f327a7f6d6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "J-10/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "short walls that end in the open are cut off square"
+      }
+     ],
+     "remarks": {
+      "cartographer:hollows-with-water": "12826f946d2b",
+      "decorator:ticket-2026-12-31": "6a01b2419c26"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:hollows-with-water",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:hollows-with-water": "12826f946d2b",
+     "decorator:ticket-2026-12-31": "6a01b2419c26"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+      "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+      "walkable.geojson": "37a137dc3165f2d60822b2586b1fc5d9536f4030"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "3867a74415bb2d82c757028250cb345f5eea96ea",
+      "edges.geojson": "813a30a89e32ccabcc89d5510efd670c0a0a110a",
+      "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+      "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+      "trim.json": "29b38b89d3536f40e376f5af1f490d422715b213",
+      "walkable.geojson": "37a137dc3165f2d60822b2586b1fc5d9536f4030"
+     },
+     "decorator": {
+      "decorator.feedback.json": "a1069a28e490d488cd6ee235cd1e75c71e5ec5e1",
+      "drawing.svg": "14b655eec25e82c4d388138c759fe34b45606f69",
+      "edges.geojson": "813a30a89e32ccabcc89d5510efd670c0a0a110a",
+      "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+      "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+      "trim.json": "29b38b89d3536f40e376f5af1f490d422715b213",
+      "walkable.geojson": "37a137dc3165f2d60822b2586b1fc5d9536f4030"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -188,6 +269,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1749; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
