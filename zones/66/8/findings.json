@@ -119,6 +119,45 @@
     "J-10": "bare paper but for the faded end of the way to 66/3; clean"
    },
    "summary": "Every hall, tunnel, ramp and passage of the data is at its place and a player can find the way through. The three faults of the ticket are still there: tree-3 in a tunnel mouth, bridges without an inner edge, and one-way arrows too large for their place. The sides of three of the six ways past the passages have also gone back to solid, and the mound in the middle hall is filled as floor."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T04:53Z",
+   "reviewed": {
+    "decor.svg": "317ec417fa8cbad40803a2c6db9ff4e62950442d",
+    "drawing.svg": "3c09f6bd15b40ab291b2b13b0d76ac2963ed4d2d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "16236f8d50146cf3a9f8a585742241fdcbb23726"
+   },
+   "coverage": {
+    "H-5": "bare paper but for the faded end of the way to 66/9; clean",
+    "I-5": "bare paper, the faded end of the way to 66/9 touches its corner; clean",
+    "H-6": "north loop closed on both sides; the way to 66/9 is dashed past its gate again and fades",
+    "I-6": "north bend whole and its way out dashed; jar-cell clear of the wall, its door _jup is part of the jar and needs no opening",
+    "F-6": "bare paper but for the faded end of the way to 66/7; clean",
+    "G-6": "north-west chamber closed, ledge-34 is a short bank that runs out into a slope, as its handoff says",
+    "F-7": "way to 66/7 dashed past its gate; north-west corner of the west hall joins",
+    "G-7": "drop-west is smaller and stands square across ledge-30, head on the low ground; both bridges have their line towards the hall",
+    "H-7": "north way into the middle hall is open; ledge-32 and ledge-33 are short banks of the handoff; the hall bridges have their line",
+    "I-7": "drop-east is smaller and crosses ledge-31 with its head on the low ground; way to 66/9 dashed and open; bridges closed towards the hall",
+    "H-8": "the mound has bare paper inside its closed outline and reads as rock; corner steps closed by their ledges, side tunnels open",
+    "I-8": "tunnel between the halls open at both mouths; tree-2 clear on the floor; all bridges closed towards the hall",
+    "J-7": "north-east corner of the east hall joins; the dashed way to 66/9 fades out at the cell edge",
+    "J-8": "bay of the east hall closed, its ramp open between ledge-7 and ledge-8; both bridges closed towards the hall",
+    "F-8": "west bay closed; ledge-135 and ledge-140 close the two bridges towards the hall",
+    "G-8": "west hall reads well: ramp and tunnel open, tree-1 clear of lines, every bridge closed towards the hall",
+    "F-9": "west side of the dashed way to 66/7, clean",
+    "G-9": "way from the west hall to the south hall open, ledge-36 a short bank; bridges of both halls closed towards the hall",
+    "H-9": "the tree is gone: the tunnel mouth and the ground before it are free, the way south is plain to see; ramp open between ledge-13 and ledge-14; bridges closed towards the hall",
+    "G-10": "south-west corner of the south hall joins, otherwise bare paper",
+    "H-10": "south bay closed by wall-9; ledge-151 and ledge-157 close the two bridges towards the hall",
+    "I-9": "ways from the east hall and the south hall meet and run on south, all open; bridges of both halls closed towards the hall",
+    "I-10": "way south widens and turns to 66/3, its sides dashed past the gate; clean",
+    "J-9": "way from the east hall to the stub to 66/9 open, its sides dashed past the gate; ledge-37 is a short bank",
+    "J-10": "bare paper but for the faded end of the way to 66/3; clean"
+   },
+   "summary": "The three faults of the ticket are gone: the tunnel mouth into the south hall is free, every log bridge has its edge towards the hall, and both one-way arrows stand clear of the walls. All six ways past the passages look alike again, and the mound in the middle hall reads as rock. Nothing is left to fix."
   }
  ],
  "findings": [
@@ -449,6 +488,13 @@
       "floor-6",
       "floor-7"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six ways past the passages have dashed sides again, also those of floor-3, floor-6 and floor-7."
     }
    ],
    "role": "cartographer",
@@ -471,7 +517,7 @@
    "category": "design",
    "title": "The ways past the passages have solid sides, other maps have them dashed",
    "text": "Solid here: all six ways out, to 66/3, 66/7 and 66/9. 66/6, 66/7 and 66/9 draw the same kind of way dashed, so one tunnel changes its look from map to map. Each passage of this zone is a tunnel through rock with a door in it, and rock over the way means dashed sides (E-02, Z-01). Set data-covered=\"yes\" in place of \"no\" on these floors.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -643,7 +689,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "tree-3 stands in the mouth of the tunnel from the middle hall",
@@ -672,6 +718,13 @@
      "changed": [
       "tree-3"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "tree-3 is left out. The mouth between (1018, 1144) and (1030, 1144) and the ground before it are free. The reason for not moving it is good: a clear spot is about 20 px from the trunk."
     }
    ]
   },
@@ -721,7 +774,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The log bridges have no edge towards the hall",
@@ -774,6 +827,13 @@
       "ledge-164",
       "ledge-165"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-134 to ledge-165 close all 32 bridges towards the hall and join the ledges on both sides without a gap. The ways along the bridges stay open. No duplicate of F003: that one was about bridges that were missing, this one about their edge."
     }
    ]
   },
@@ -793,7 +853,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The one-way arrows are too large for their narrow place",
@@ -816,6 +876,13 @@
       "drop-west",
       "drop-east"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both arrows are smaller and cross their ledge with the head whole on the low ground; at zoom 12 there is free floor between each arrow and every wall. No duplicate of F001: that one asked for a small move of drop-west at the old size, this one for a smaller size of both."
     }
    ]
   },
@@ -837,7 +904,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The mound in the middle hall is filled as floor",
@@ -859,6 +926,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Inside ledge-27 is bare paper, and the lines are as they were. No duplicate of F003, which is about the log bridges."
     }
    ]
   }
