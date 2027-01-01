@@ -74,6 +74,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "ca7d9125cdfa50dc4050f1cac24d6e4b1c3a228b",
+    "drawing.svg": "715ebb3efa40036ff5f452c34882a268661fc6ad",
+    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -223,22 +242,22 @@
    "at": "2026-12-30"
   },
   {
-   "id": "dynamis-no-label",
    "applies_to": {
     "box": [
-     800,
-     1116,
-     1145,
-     1192
+     1120,
+     1180,
+     1460,
+     1300
     ]
    },
-   "text": "The brief lists Dynamis - Jeuno at (1135, 1182) and Dynamis - Jeuno [D] at (810, 1126), set by hand and with no zone line. They have no label: E-04 asks for one at a door, gate or boat, and mg view shows only open paving and parapets there. Both have a marker in Remapster, and the game map prints no name. If E-04 is meant to cover them too, two red exit names are to be added.",
+   "id": "dynamis-names",
+   "text": "The remark dynamis-name asks for both names. Dynamis - Jeuno has no free paper beside (1135, 1182), so it stands east, between the arc and the inner ring, with a leader that crosses the walls at x 1142 and 1200 and both lines of the arc. svgq labels says the name crosses wall-2 and comes near wall-3, but only the empty corners of its text box do: the letters keep about 5 px or more from both lines. Dynamis - Jeuno [D] stands west of the auction house with a leader over one wall.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -308,6 +327,24 @@
    "outputs": {
     "decor.svg": "1441fa924bb43cdb5ba4ebf9d71edfcba3bff97a",
     "labels.json": "b73b96ce22a68a4a5793dd9026bf80b7295c8d93"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "ca7d9125cdfa50dc4050f1cac24d6e4b1c3a228b",
+    "drawing.svg": "715ebb3efa40036ff5f452c34882a268661fc6ad",
+    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+   },
+   "outputs": {
+    "decor.svg": "1441fa924bb43cdb5ba4ebf9d71edfcba3bff97a",
+    "labels.json": "8cdbc99117bda89b7b8a6a1a263b11ce80c2ef16"
    }
   }
  ]

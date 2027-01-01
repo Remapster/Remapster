@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -92,6 +92,25 @@
     "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
     "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "5eb13908c2b7ab4d563e65f15463a43039a47c8e",
+    "drawing.svg": "aa01de1149530d48b052c8b8b11509c715a4d318",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+    "features.geojson": "30507d486bdca79b73943cd367115519a3b00560",
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -238,6 +257,42 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1560,
+     656,
+     1920,
+     756
+    ]
+   },
+   "id": "dynamis-name",
+   "text": "Remark dynamis-name: the name Dynamis - San d'Oria (door.dynamis) stands east of Lion Square's yard with a leader. The tree tree.lion-n covers the spot (1582,698), so the dot is at (1606,716), on clear floor beside the tree, about 30 px from it. The tree stays, as the remark changes nothing else. The leader crosses the street's wall once; svgq also counts the tree, by its box, but the line touches no leaf or trunk.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1275,
+     1230,
+     1436,
+     1404
+    ]
+   },
+   "id": "dynamis-d-name",
+   "text": "Remark dynamis-name: the name Dynamis - San d'Oria [D] (door.dynamis-d) is wrapped and stands south of the Eastgate lawn with a leader. The tree tree.gate-e2 covers the spot (1380,1244), so the dot is at (1355,1242), about 25 px west of it, in the lawn's corner and about 10 px from both walls and the tree. More room there is only north or east of the tree, from where the leader would cross the tree or the steps.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -311,6 +366,24 @@
    "outputs": {
     "decor.svg": "77eca28fb20a31fe8c106a37995f68fb34419fee",
     "labels.json": "f68d594f66213a756e38097611a83a32f3e3f373"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "5eb13908c2b7ab4d563e65f15463a43039a47c8e",
+    "drawing.svg": "aa01de1149530d48b052c8b8b11509c715a4d318",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+    "features.geojson": "30507d486bdca79b73943cd367115519a3b00560",
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+   },
+   "outputs": {
+    "decor.svg": "77eca28fb20a31fe8c106a37995f68fb34419fee",
+    "labels.json": "26bc5ecc8a83219f73cd9f24122cd386b3c00e4f"
    }
   }
  ]

@@ -1,0 +1,5 @@
+import json
+p='out/handoff.json'; h=json.load(open(p))
+h+= [{"applies_to":{"box":[1560,656,1920,756]},"for":["reviewer"],"id":"dynamis-name","text":"Remark dynamis-name: the name Dynamis - San d'Oria (door.dynamis) stands east of Lion Square's yard with a leader. The tree tree.lion-n covers the spot (1582,698), so the dot is at (1606,716), on clear floor beside the tree, about 30 px from it. The tree stays, as the remark changes nothing else. The leader crosses the street's wall once; svgq also counts the tree, by its box, but the line touches no leaf or trunk."},
+{"applies_to":{"box":[1275,1230,1436,1404]},"for":["reviewer"],"id":"dynamis-d-name","text":"Remark dynamis-name: the name Dynamis - San d'Oria [D] (door.dynamis-d) is wrapped and stands south of the Eastgate lawn with a leader. The tree tree.gate-e2 covers the spot (1380,1244), so the dot is at (1355,1242), about 25 px west of it, in the lawn's corner and about 10 px from both walls and the tree. More room there is only north or east of the tree, from where the leader would cross the tree or the steps."}]
+json.dump(h,open(p,'w'),indent=2,ensure_ascii=False); open(p,'a').write('\n')

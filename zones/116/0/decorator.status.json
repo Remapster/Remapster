@@ -85,6 +85,25 @@
    "by": "remy",
    "at": "2026-12-31",
    "what": "pending: the three Horutoto towers drawn as towers by hand, at the request of Akaden"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6ee80cdc373e78d886cf709956545d7733fb4ba6",
+    "drawing.svg": "1bdf5e52be3bc3ea95452c8fcff95d46c0b8731d",
+    "edges.geojson": "2e49a38371d21d9c29abdf162d9ba2070d194884",
+    "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+    "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+    "trim.json": "4b83200457c1d60c159c0fbe60fe9d427ee1d5ac",
+    "walkable.geojson": "6bd7076d71411c3d248e11b5b52fd0071e2984b9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -126,7 +145,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lake-name-by-remark",
    "applies_to": {
     "box": [
      535,
@@ -135,6 +153,7 @@
      1190
     ]
    },
+   "id": "lake-name-by-remark",
    "text": "Lake Tepokalipuka stands at (612,1152) as the remark lake-name-beside-lake asks, not where water-names.json suggests. It has no leader (N-08).",
    "for": [
     "reviewer"
@@ -144,7 +163,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "banner-80-percent",
    "applies_to": {
     "box": [
      120,
@@ -153,6 +171,7 @@
      1275
     ]
    },
+   "id": "banner-80-percent",
    "text": "The banner of Windurst (remark banner-windurst, N-16) has 80 % of its size: svgq banner finds no place for the full size. It stands left of the lake's name, whose place is given; nearer to the Windurst exit it would come within 32 px of that name. The label windurst is gone, as the banner says it.",
    "for": [
     "reviewer"
@@ -162,7 +181,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "one-way-arrows-new",
    "applies_to": {
     "box": [
      860,
@@ -171,13 +189,14 @@
      1300
     ]
    },
-   "text": "New in this run and not asked for by the ticket: six red one-way arrows (drop-g6, drop-h5, drop-i6, drop-j8, drop-i10, drop-j10), one per terrace ledge. stops.geojson has drops of about 6 to 8 yalms there and E-09 asks for an arrow. They are small, 0.3 to 0.5, where the river is near. To take them back, remove these six ids; nothing else depends on them.",
+   "id": "one-way-arrows-new",
+   "text": "From the run of 2026-12-30, which no ticket or remark asked for: six red one-way arrows (drop-g6, drop-h5, drop-i6, drop-j8, drop-i10, drop-j10), one per terrace ledge. stops.geojson has drops of about 6 to 8 yalms there and E-09 asks for an arrow. They are small, 0.3 to 0.5, where the river is near. To take them back, remove these six ids; nothing else depends on them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -189,10 +208,10 @@
     ]
    },
    "id": "tower-landmarks",
+   "text": "The three Horutoto towers are the stencil tower-horutoto in its own size, with the middle of the foot at (976,440), (1328,952) and (1232,1400), as the remark horutoto-towers-on-their-place asks. This takes back the older handoff towers-from-above. The north and the east one stand over a short piece of the cliff line behind them, as the northwest one of West Sarutabaruta does.",
    "for": [
     "reviewer"
    ],
-   "text": "The three Horutoto towers are the stencil tower-horutoto in its own size, with the middle of the foot at (976,440), (1328,952) and (1232,1400), as the remark horutoto-towers-on-their-place asks. This takes back the older handoff towers-from-above. The north and the east one stand over a short piece of the cliff line behind them, as the northwest one of West Sarutabaruta does.",
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
@@ -207,10 +226,10 @@
     ]
    },
    "id": "tower-leaders",
+   "text": "The names of the three towers have a leader each and no arrow, its dot in the middle of the foot of the tower (remark horutoto-towers-leaders). Each leader crosses the cliff line once. Outer Horutoto Ruins in the north stands 40 px east of the tower, so that its leader passes beside it.",
    "for": [
     "reviewer"
    ],
-   "text": "The names of the three towers have a leader each and no arrow, its dot in the middle of the foot of the tower (remark horutoto-towers-leaders). Each leader crosses the cliff line once. Outer Horutoto Ruins in the north stands 40 px east of the tower, so that its leader passes beside it.",
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
@@ -319,6 +338,24 @@
    "outputs": {
     "decor.svg": "cf7591b40c03cbd3d11f41e16de2039208827ba9",
     "labels.json": "97c30525b53deeea5705c5bb40c76315eb9d8e01"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6ee80cdc373e78d886cf709956545d7733fb4ba6",
+    "drawing.svg": "1bdf5e52be3bc3ea95452c8fcff95d46c0b8731d",
+    "edges.geojson": "2e49a38371d21d9c29abdf162d9ba2070d194884",
+    "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+    "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+    "trim.json": "4b83200457c1d60c159c0fbe60fe9d427ee1d5ac",
+    "walkable.geojson": "6bd7076d71411c3d248e11b5b52fd0071e2984b9"
+   },
+   "outputs": {
+    "decor.svg": "cf7591b40c03cbd3d11f41e16de2039208827ba9",
+    "labels.json": "e3598481cbe3850b83bbd41df6b2a841a4af83a1"
    }
   }
  ]

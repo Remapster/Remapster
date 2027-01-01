@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "263/0",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -109,6 +109,62 @@
     "cartographer:arena-closed": "followed"
    },
    "summary": "The way into the arena of Yumcax is closed at both blocks as the remark asks, and nothing else was lost. The maze of paths, its arenas, dead ends and three tunnels match the height map, both exits are reachable and both labels are clear. The slivers in the root ring are gone; nothing is left to fix."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T06:32Z",
+   "reviewed": {
+    "decor.svg": "ff906b19c6db8dfcd8514a76eda2a10bb21b46cb",
+    "drawing.svg": "c3cefa0651ba5968eb3b6544c02505bd8709de05",
+    "labels.json": "f7f152fe02bfbc1d1b298301972c80cbcbee53e3",
+    "map.svg": "f9b02e7055cf027e6a41e1ea519f90b2b5eb8b0c"
+   },
+   "coverage": {
+    "H-5": "only the loose edge of the wood, as on the game map; clean",
+    "I-5": "edge of the wood and the top of the north arena's wall-10, clear of trees; clean",
+    "J-5": "only the north edge of the wood, loose and lighter outward; clean",
+    "K-5": "north-east edge of the wood; clean",
+    "E-7": "the tunnel to Woh Gates leaves north, dashed and fading, its arrow starts at the open end; name clear; clean",
+    "F-7": "wall-4 and wall-5 follow the path of the height map, open into the tunnel at a3; clean",
+    "G-6": "arena and path as in the height map, pond at b3 with its thin edge; _7bk and _7by: the door box reaches into the bank, the path itself is open; clean",
+    "H-6": "paths, hollow at b4 and the loop round wall-32 match the height map; _pe9: the box reaches into the bank, the path is open; clean",
+    "G-7": "dead end at c1 and both paths match the height map; _7b3, a root gate: the box reaches into the bank, the path is open; clean",
+    "H-7": "the island wall-36, the dead end at d1 and all paths match the height map and stay open; clean",
+    "I-6": "north arena and the narrow path at d3 match the height map; _7b0, a root gate: the box reaches into the bank, the path is open; clean",
+    "J-6": "loop round wall-28, the dead end at b4 and the way to the cross-shaped arena match the height map; clean",
+    "I-7": "paths and the top of the hollow at c4 match the height map; _7bh: the box reaches into the bank, the path is open; clean",
+    "J-7": "the fork at c2, dead ends at a3 and d2 match the height map; _7bg: the box reaches into the bank, the path is open; clean",
+    "K-6": "east arm of the cross-shaped arena matches the height map, wood beside it as on the game map; clean",
+    "F-8": "path, hollow at c3 and the fork at d1 match the height map; _pec: the box reaches into the bank, the path is open; clean",
+    "E-9": "wall-52 and wall-53 close the way at both blocks and end on wall-1, as arena-closed asks; arena and the piece between at full strength, root ring closed up to wall-1; nothing says how people get in, see the finding on the jump",
+    "F-9": "S-shaped covered way in paper colour with dashed sides, both mouths open, as in the height map; clean",
+    "G-8": "loops round wall-41 and wall-42, dead end at d4 and all paths match the height map; clean",
+    "H-8": "islands wall-34, wall-35, wall-30 and the paths round them match the height map; _7bo: the box reaches into the bank, the path is open; clean",
+    "G-9": "paths and hollows match the height map; _7bq: the box reaches into the bank, the path is open; clean",
+    "H-9": "islands wall-33 and wall-37 and the winding paths match the height map, all joined; clean",
+    "I-8": "round arena and the hollow at b1 match the height map, far end of the exit tunnel dashed and fading; clean",
+    "J-8": "tunnel to Cirdas Caverns open at its mouth, leader with its dot at the tunnel; it crosses the tunnel's side and both walls of one path, as no land inside fits the name (handoff cirdas-label-leader), so accepted; _7b5 is a box on the arena's open floor beside the waypoint, not across a way; clean",
+    "I-9": "paths and the hollow at d3 match the height map; clean",
+    "J-9": "islands, dead end at a1 and all crossings match the height map; _7b1, a root gate: the box reaches into the bank, the path is open; clean",
+    "K-8": "Cirdas Caverns stands on land, clear of trees, walls and the grid lines; bend of the path at a4 as in the height map; clean",
+    "K-9": "bend at a1 and the arena at b3 match the height map; clean",
+    "G-10": "paths and the dead end at d4 match the height map; clean",
+    "H-10": "fork at b3, side hollow at c4 and the paths match the height map; _7b2, a root gate: the box reaches into the bank, the path is open; clean",
+    "G-11": "loop round wall-40, dead ends at a1 and d1 match the height map; clean",
+    "H-11": "south arena and the loop round wall-38 match the height map; no name at (1065,1469), as teleport-name asks; clean",
+    "I-10": "paths, hollow at c3 and the dead end at b4 match the height map; clean",
+    "J-10": "crossings at c1 and c3 and the way south at c4 are open as in the height map; clean",
+    "I-11": "dead end at c2 matches the height map; the data's marker of the arrival from Cirdas Caverns (1152,1388) stands in it and has no name, as teleport-name asks; clean",
+    "J-11": "path to the south-east arena matches the height map; clean",
+    "K-10": "east arena closed by wall-8 and matches the height map, wood beside it; clean",
+    "K-11": "east side of the south-east arena matches the height map; clean"
+   },
+   "remarks": {
+    "decorator:teleport-name": "followed: no name stands at (1065,1469) in H-11, nor at the data's own marker at (1152,1388) in I-11",
+    "decorator:ticket-2026-12-31": "followed: checked first and left as it is, since teleport-name settles that people only arrive there; the handoff teleport-arrival-only says so"
+   },
+   "summary": "The teleport from Cirdas Caverns has no name, as the remark teleport-name asks, and nothing of the map was lost. The maze, its arenas, dead ends and three tunnels match the height map in all 38 cells; both exits are reachable and both labels are clear. One low point goes to the editors: nothing shows how people get into the closed arena of Yumcax."
   }
  ],
  "findings": [
@@ -156,6 +212,37 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "At zoom 8 no floor colour shows between arena-roots and wall-1 any more, in the four corners neither; the wall keeps its full width and the ring stays open in the south-east. The small overlap decor-check names is meant."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "data",
+   "cell": "E-9/d3",
+   "box": [
+    664,
+    1140,
+    704,
+    1200
+   ],
+   "ids": [
+    "wall-52",
+    "wall-53"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "No jump shows the way into the closed arena of Yumcax",
+   "text": "The way into the arena is closed at wall-52 and wall-53, as the remark arena-closed asks, and those walls are right. The same remark says that players enter with a key item. E-13 (2026-12-31) has a red dashed line for the way into a battlefield and out again, and E-14 a key at its end for a key item; the map has neither, so a player sees a closed path and an arena with no way in. Right would be an entry for it in the zone's jumps.json, from the place where people use the key item to the place in the arena where they arrive, with the key. Neither place is in the data I have, so an editor has to say them, or say that this arena needs no jump.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

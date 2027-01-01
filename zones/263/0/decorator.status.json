@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,6 +38,20 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a399cb9828c7bc1c9afac98d3aff2eb9ee6dab09",
+    "drawing.svg": "c3cefa0651ba5968eb3b6544c02505bd8709de05",
+    "edges.geojson": "de3fed8f3d05c33879ae287c61676c4986e8fa6f",
+    "features.geojson": "b300ba5bc0490e0b2f214dffb233d545f6657b92",
+    "frame.json": "31ee6ad39fb6a3f5cb13590a06023423fb0f1f16",
+    "trim.json": "20d96ede94d657ed3b41d6fe9817a74aa60a10ae",
+    "walkable.geojson": "0e873ab4749055bb67a3509dbb6c303a98a06fdc"
+   }
   }
  ],
  "handoff": [
@@ -112,6 +126,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "teleport-arrival-only",
+   "text": "No name stands beside the teleport from Cirdas Caverns on purpose: the remark teleport-name says people only arrive there, and N-02 gives places of arrival none. It answers the question in ticket-2026-12-31. Both remarks put the spot at (1065,1469), H-11; in features.geojson and the brief the marker (zone_to_2, set by hand, not exact) is at (1152,1388), I-11, and is marked as arrival only. No other teleport marker to another zone is in the data, so they are taken for the same one. Neither spot has a name.",
+   "applies_to": {
+    "box": [
+     1040,
+     1364,
+     1176,
+     1494
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
