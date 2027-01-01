@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "232/0",
- "next_id": 6,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -142,6 +142,80 @@
     "I-11": "empty paper below the square's south wall, as on the game map"
    },
    "summary": "A faithful, readable map of Port San d'Oria. Walls, levels, stairs, rooms and names agree with the data and the game map, both exits can be reached and every door in a wall or room outline is open. One low blemish is left: the harbour's water fades out before it reaches its east edge."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T04:58Z",
+   "reviewed": {
+    "decor.svg": "4a9bb4bbd37244e94680d07d88dcc951d22a30ce",
+    "drawing.svg": "ed3f5ccaf27bb69e0712ba949991213b8a20da15",
+    "labels.json": "137e1a4c9eda999189e180e21beb6144d6e67320",
+    "map.svg": "25935fa03aca2ea0caaab1ae4a5e7aa7b29a9725"
+   },
+   "coverage": {
+    "G-3": "pier head and west jetty closed and joined, stairs faint across the climb, water fades out to the west and north. The pier is out of reach, its lines must be paler (new finding at G-5/d4).",
+    "H-3": "east jetty closed, its stairs at the pier; its south side lies near the grid line but reads. The pier is out of reach, its lines must be paler (new finding at G-5/d4).",
+    "G-4": "pier's west wall runs straight, water even and fading in the west. The pier is out of reach, its lines must be paler (new finding at G-5/d4).",
+    "H-4": "pier's east wall straight, pillar-1 clear of it, water even. The pier is out of reach, its lines must be paler (new finding at G-5/d4).",
+    "G-5": "the avenue looks open to the north pier, but a rope closes it at y 692: raised. Agency leader and water fine",
+    "H-5": "airship pier joined to the avenue, both flights faint across the climb; the avenue's north stairs lie behind the rope at y 692, raised at G-5/d4",
+    "G-6": "square's west wall closed, floor even, no water on the land side",
+    "H-6": "agency gold and whole, leader ends well inside; barrels and rope close the two strips, so its hidden doors are as R-06 wants; the yard is reached through it",
+    "I-5": "airship whole at its dock with paper inside, clear of the pier's closed end; _6gs is its boarding gate, no door in a wall",
+    "J-5": "water now reaches the game map's edge in the north; a pale patch is left at the top of the hall's east wall; Airship Docks clear",
+    "J-6": "hall's east wall straight, water right up to it, paper beyond",
+    "G-7": "pub outline open at _6g0 only, its dot inside the room; avenue wall joins the pub",
+    "H-7": "avenue's water side straight and closed, stairs faint, pillar-5 clear of the line",
+    "G-8": "pub's south side joins the avenue wall, cargo leaders cross only that wall here and keep 40 px apart",
+    "H-8": "dock jetty open to the dock with its stairs, closed at the water; leaders pass clear of the pillars, bend of Cargo Room B unchanged at (962, 1066)",
+    "J-7": "wall at the water and the narrow sill beside it both read, sill closed at its north end",
+    "I-8": "dock, landing and corridor open; the gap lint names at (1178, 1026) is the mouth of the narrow sill, right as it is; the unlined slope is a ramp",
+    "J-8": "landing closed at the water, corridor walls joined, shade at the ledge's foot is meant; the shop's leader clear",
+    "F-9": "west hall and its slanted stairs joined and open to the gate hall",
+    "G-9": "both curved corridors open at each end, walls even in width; pillar-11 in the dock's corner",
+    "F-10": "gate hall open at z6g0, the way past it dashed and fading, arrow starts at its end",
+    "G-10": "corridor to the auction square closed on both sides, stairs faint",
+    "H-9": "Cargo Room B's dot now at (1048, 1152), about 13 px clear of the dashed walls, its line still through the north door; gallery solid, room under it dashed",
+    "I-9": "curved stair, landing and gallery join and are open to the dock, Cargo Room A's dot inside the room and about 12 px from its walls; the ledge's free end by the short flight is right",
+    "H-10": "south doors open in the shifted wall line, auction terrace's ledge ends at its west stairs, leader ends on the terrace",
+    "I-10": "south door and corridor open to the square, east terrace stairs open, pillars clear of the walls",
+    "J-9": "ways to the shop, the corridor and the gate hall all open, door _6g5 open in the shop's outline, stairs faint",
+    "J-10": "gate hall closed round, open to its stairs and at the exit",
+    "K-10": "wall open at zmr4, only the very shallow way past it in a faint tone as E-07 allows, small blue arrow clear of everything",
+    "H-11": "only the auction house leader, straight and clear, and the square's south wall at the top edge",
+    "I-11": "empty paper below the square's south wall, as on the game map"
+   },
+   "remarks": {
+    "decorator:ships": "followed",
+    "decorator:harbour-water-east": "followed",
+    "decorator:cargo-b-dot": "followed"
+   },
+   "summary": "Port San d'Oria is readable, and its exits, rooms, names and the remarks' changes are right: the water reaches the game map's east edge north of the hall's wall, and the dot of Cargo Room B stands clear. One thing misleads: the avenue looks open to the north pier, though a rope closes it at y 692 and nobody gets there. One low blemish is left for compose, a pale patch in the water at the top of the hall's east wall."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2027-01-01T05:04Z",
+   "reviewed": {
+    "decor.svg": "29184f7004709e49782d90955e1a177dd2d1ec7a",
+    "drawing.svg": "8b3cff1e6a57796d03c6457f8ec3ca8179a89b55",
+    "labels.json": "137e1a4c9eda999189e180e21beb6144d6e67320",
+    "map.svg": "24a5d09cd191ff6af0e67d9cd781a5a332e327b3"
+   },
+   "coverage": {
+    "G-3": "pier head and west jetty at half strength, still closed and joined; water unchanged",
+    "H-3": "east jetty paler too, one even tone with the pier, its stairs faint",
+    "G-4": "pier's west wall pale and straight, no break in it",
+    "H-4": "pier's east wall pale and straight, pillar-1 clear of it",
+    "G-5": "wall-3 closes the avenue at y 692 and joins both walls; pale lines begin right north of it, the stairs' five lines stay faint",
+    "H-5": "airship pier keeps its full lines and is open as before, the north pier beside it is pale; wall-4 joins at (976, 683)",
+    "G-6": "square's walls unchanged and joined to wall-3, floor even",
+    "H-6": "wall-4 along the pier's south side as before, agency, barrels and rope unchanged",
+    "I-5": "airship and the pier's closed end unchanged",
+    "J-5": "pale patch at the top of the hall's east wall is still there (F007, compose); Airship Docks clear"
+   },
+   "summary": "A faithful, readable map of Port San d'Oria. The avenue is now closed at y 692, where a rope stops people, and the north pier behind it steps back with paler lines. Both exits and every named place can be reached, and the editors' remarks are followed. One low blemish is left for compose: a pale patch in the water at the top of the hall's east wall."
   }
  ],
  "findings": [
@@ -312,7 +386,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The harbour's water fades out before its east edge",
@@ -324,6 +398,109 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "North of y 640 the east edge of water.docks is now at x 1290, as remark harbour-water-east says; beside the wall it stays at x 1254. From y 384 to about 600 the water now keeps its colour to about x 1225 and fades out near x 1285. Still open: a pale patch at the top of wall-tda7c3, about x 1205 to 1254, y 600 to 690, because compose also fades round the corner at (1254, 640). The remark allows no water east of the wall, so I left it; see handoff water-wall-top. Airship Docks stays where it is, as the remark says; the label check finds it clear.",
+     "changed": [
+      "water.docks"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The east edge of water.docks is at x 1290 north of y 640 and at x 1254 beside the wall, as remark harbour-water-east says; from y 384 to about 600 the colour holds to about x 1225 and is gone near x 1285, so the fade lies round the game map's edge. Airship Docks is clear of it. The pale patch left at the corner (1254, 640) comes from compose's fade and has a finding of its own for compose."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "G-5/d4",
+   "box": [
+    881,
+    368,
+    1039,
+    696
+   ],
+   "ids": [
+    "wall-td623d"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 4,
+   "raised": 0,
+   "title": "The avenue looks open to the north pier, but a rope closes it at y 692",
+   "text": "At the top of the avenue's north stairs a rope on posts runs from wall to wall, x 934 to 976 at y 692. mg view at 954,712 with yaw 0 shows it; the height map has it at 9.5 yalms on floor at 8; barriers.geojson has a face across there; reachable.geojson has the avenue at y 695 and nothing of the pier from y 688 north, its two jetties included; and the game map draws a line across at the same y and lets the pier fade out beyond it. The data has no door or exit there. The map draws the avenue open and the whole pier at full strength, so a player would try to walk north. Right would be: a wall line across the avenue from (934, 692) to (976, 692), joined to both walls (E-01), and the pier kept but stepped back (F-03): the run of wall-td623d from (934, 692) round the pier and both jetties to (976, 683) as a piece of its own with data-unreached=\"1\". Its other runs, south of y 692 on the west side and south of y 683 on the east side, border floor people reach and keep their full strength. The floor stays as it is. The stair line stair-avenue-north-6 lies at y 692 too, so the decorator's line goes under the new wall or is left out. Handoff north-pier calls this floor players walk on; the data does not bear that out. Also in: G-3, H-3, G-4, H-4, H-5.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "A wall line now closes the avenue from (934, 692) to (976, 692), joined to both walls (wall-3). The run of wall-td623d from (934, 692) round the pier and both jetties to (976, 683) is a piece of its own with data-unreached=\"1\". The runs south of it, now part of wall-3 and wall-4, keep their full strength, and the floor is as it was. I checked the rope in mg view and the pier in stops.png, which has it out of reach; the few bits reachable.geojson has there are slivers at its edges. Handoff north-pier is corrected, and avenue-rope tells the decorator about stair-avenue-north-6. One thing to decide: E-15 (a red-brown bar for a barrier that always closes a way) could also fit the rope. I kept to the wall line you asked for.",
+     "changed": [
+      "wall-td623d",
+      "wall-3",
+      "wall-4"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-3 closes the avenue from (934, 692) to (976, 692) and joins both walls; wall-td623d, round the pier and both jetties, has half its strength; the lines south of it and round the airship pier keep their full strength, and the floor is as it was. The wall line is right for the rope: it is a thing that fills the way from side to side (E-01), and the game map draws a line there. No bar is needed."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "J-5/b3",
+   "box": [
+    1205,
+    600,
+    1254,
+    690
+   ],
+   "ids": [
+    "water.docks"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The water's fade goes round the corner at the top of the hall's east wall",
+   "text": "water.docks has the shape remark harbour-water-east gives: east edge at x 1290 down to y 640, then at x 1254 along wall-tda7c3. compose fades the open edge, and its fade also reaches round the inner corner at (1254, 640). So a round pale patch lies in the water west of the wall's top, about x 1205 to 1254, y 600 to 690, nearly bare paper at the corner. The game map colours the water evenly up to the wall there. Right would be a fade that leaves the water beside the wall at full colour up to the wall's end and only fades the open edge north and east of it. The decorator cannot mend it within the remark, which rules out water east of the wall (handoff water-wall-top).",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The pale patch is still there, about x 1205 to 1254, y 600 to 690. water.docks is right as it is; the fade is compose's."
     }
    ]
   }
