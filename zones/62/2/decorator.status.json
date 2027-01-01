@@ -57,6 +57,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2d58d61a484dde5b24e13dfee08d07cc59c51456",
+    "drawing.svg": "1321f5953d3a725c290abab28b38f509b2b9c7de",
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -70,17 +89,15 @@
     ]
    },
    "id": "lava-stays-ochre",
-   "text": "decor.svg has no water: the map has only lava, which the cartographer drew as pits and compose fills (W-12, M-04).",
+   "text": "decor.svg has no water: the map has only lava. The cartographer drew the canyons and the small pools as pits, which compose fills (W-12); the two lakes of the cavern (J-9 to K-10) have no fill, by remark lava-lakes. They get none from the decorator either (M-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "step-arrows-moved",
-   "text": "Remark tunnel-step-arrows: the three arrows are K 0.36 in place of about 0.4, and those of H-7 and K-6 stand up to 3 px off the given spot, at (983,860) and (1367,803). With the given values their tails touched the tunnel wall (E-09: about 2 px free).",
    "applies_to": {
     "box": [
      850,
@@ -89,6 +106,8 @@
      1135
     ]
    },
+   "id": "step-arrows-moved",
+   "text": "Remark tunnel-step-arrows: the three arrows are K 0.36 in place of about 0.4, and those of H-7 and K-6 stand up to 3 px off the given spot, at (983,860) and (1367,803). With the given values their tails touched the tunnel wall (E-09: about 2 px free).",
    "for": [
     "reviewer"
    ],
@@ -97,8 +116,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "throne-barrier-now-ledge",
-   "text": "The barrier in the southern hall is no longer in decor.svg: ledge-6 of the drawing shows it now. It was taken out so that no line is there twice.",
    "applies_to": {
     "box": [
      1345,
@@ -107,12 +124,32 @@
      1466
     ]
    },
+   "id": "throne-barrier-now-ledge",
+   "text": "The barrier in the southern hall is no longer in decor.svg: ledge-6 of the drawing shows it now. It was taken out so that no line is there twice.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "id": "map-1-arrows-place",
+   "applies_to": {
+    "box": [
+     700,
+     1105,
+     1500,
+     1262
+    ]
+   },
+   "text": "Remark drops-to-map-1: the arrows stand at (708,1248) at F-10, (1150,1247) at I-10 and (1480,1120) at L-9, K 0.36. The spots in the remark are where the ways fade out; the arrows stand before that, on the whole part and in the middle between the walls. No ledge line crosses them: the remark wants none.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -165,6 +202,24 @@
    },
    "outputs": {
     "decor.svg": "8fe810be750a21649face7c4017fe93077eb9e7a",
+    "labels.json": "0633afa58b3f3ca28572acf51af2ecdfe9704dad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2d58d61a484dde5b24e13dfee08d07cc59c51456",
+    "drawing.svg": "1321f5953d3a725c290abab28b38f509b2b9c7de",
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   },
+   "outputs": {
+    "decor.svg": "7b52339ce367b2ef35c65859f687ce49c67911f2",
     "labels.json": "0633afa58b3f3ca28572acf51af2ecdfe9704dad"
    }
   }

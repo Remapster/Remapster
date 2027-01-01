@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "675f648cc7f697e3bf8af67e0951211be8f16e52",
+    "edges.geojson": "9d57800a5d7271bc9d8032af33039ed440d804ad",
+    "features.geojson": "3b3206fd69259c1f9f080f63d94efc504b3c1a95",
+    "frame.json": "3b89576c754a1c9340c91966575ce82531eba8ef",
+    "trim.json": "8be4252b352f945197cf33a85f782cfd7e153227",
+    "walkable.geojson": "16ac6b2beb2f2021347cf9bd18a193cb4eedf94b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -142,7 +160,26 @@
     ]
    },
    "id": "lava-pits",
-   "text": "Every lava lake and pool is a closed pit line and compose fills it brown: lakes wall-8 and wall-9, pools wall-14 to wall-32 without wall-30. Nothing of the decorator's belongs on them: no gold, no fill, no edge.",
+   "text": "The small lava pools, wall-14 to wall-32 without wall-30, are closed pit lines and compose fills them brown. Nothing of the decorator's belongs on them: no gold, no fill, no edge.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lava-lakes",
+   "applies_to": {
+    "box": [
+     708,
+     1272,
+     958,
+     1469
+    ]
+   },
+   "text": "By the remark lava-lakes the two lakes of lava, wall-8 and wall-9, are no pits (W-12): closed wall lines without a mark, no floor inside and no fill, so they show the ochre of the land (M-04). That is meant, though the small pools beside them stay brown. Add no gold, no fill and no edge. The hall of 62/2 changes with them (Z-01).",
    "for": [
     "decorator",
     "reviewer"
@@ -161,14 +198,14 @@
     ]
    },
    "id": "lake-pillars",
-   "text": "The light shapes in the two lakes are rock pillars that go up to the roof, not floor and not islands to reach. Two of them lean on the path, at 822,1346 and 855,1398. They have the path's wall on one side and the lake's line on the other. The small stumps are left out.",
+   "text": "The closed outlines in the two lakes are rock pillars that go up to the roof, not floor and not islands to reach. Two of them lean on the path, at 822,1346 and 855,1398. They have the path's wall on one side and the lake's line on the other. The small stumps are left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -209,7 +246,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "passage-k5",
    "applies_to": {
     "box": [
      1340,
@@ -218,29 +254,11 @@
      592
     ]
    },
+   "id": "passage-k5",
    "text": "The gate at 1376,576 is the passage to 62/1. By the remark passage-at-gate-k5 only a short open way goes on west of it, 32 px of floor in context. The chamber with its pool and the tunnel with a closed end, which the texture shows there, are left out: they belong to 62/1.",
    "for": [
     "decorator",
     "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "lava-lake-rule",
-   "applies_to": {
-    "box": [
-     708,
-     1272,
-     958,
-     1469
-    ]
-   },
-   "text": "W-12 now says that a lake of lava is no pit (Spalose, 2026-12-29). The two lakes here, wall-8 and wall-9, are pits since F004 of 2026-12-27, to match the hall of 62/2. I left them, as no remark names them and both maps should change together. Should they stay brown?",
-   "for": [
-    "reviewer",
-    "editor"
    ],
    "units": "px",
    "by": "cartographer",
@@ -292,6 +310,22 @@
    },
    "outputs": {
     "drawing.svg": "e26dbc9c370b8e30a53dbd1ddcc68774ef217d72"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "675f648cc7f697e3bf8af67e0951211be8f16e52",
+    "edges.geojson": "9d57800a5d7271bc9d8032af33039ed440d804ad",
+    "features.geojson": "3b3206fd69259c1f9f080f63d94efc504b3c1a95",
+    "frame.json": "3b89576c754a1c9340c91966575ce82531eba8ef",
+    "trim.json": "8be4252b352f945197cf33a85f782cfd7e153227",
+    "walkable.geojson": "16ac6b2beb2f2021347cf9bd18a193cb4eedf94b"
+   },
+   "outputs": {
+    "drawing.svg": "93cd64fa9d26fd3c41f97036d491ce4c9713991d"
    }
   }
  ]
