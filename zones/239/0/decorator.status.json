@@ -57,6 +57,25 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "8a960f17273f6e7bdb573321fe3edf9550b9b855",
+    "drawing.svg": "b78df2a966f19d75b5137472502c10b27d1ad1d2",
+    "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "8898c029da4119c2d778e972467e50d854728404",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -152,8 +171,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "dots-off-room-floor",
-   "text": "`svgq.py leaders` says the dots of the Consulate of Jeuno (10 px) and Shantotto's Manor (0.6 px) lie off the room's data floor. Both stand where labels-dots-inside puts them, well inside the gold shape, clear of its lines.",
    "applies_to": {
     "box": [
      1400,
@@ -162,6 +179,8 @@
      960
     ]
    },
+   "id": "dots-off-room-floor",
+   "text": "`svgq.py leaders` says the dots of the Consulate of Jeuno (10 px) and Shantotto's Manor (0.6 px) lie off the room's data floor. Both stand where labels-dots-inside puts them, well inside the gold shape, clear of its lines.",
    "for": [
     "reviewer"
    ],
@@ -170,8 +189,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "auction-leader",
-   "text": "The leader of North Auction House, placed as labels-dots-inside asks, crosses the street's edge and ledge-t303b4 close to where they meet, near (1267,1421), and passes the upper end of the wall beside the stairs at (1254,1434). The dot itself is clear.",
    "applies_to": {
     "box": [
      1225,
@@ -180,12 +197,32 @@
      1465
     ]
    },
+   "id": "auction-leader",
+   "text": "The leader of North Auction House, placed as labels-dots-inside asks, crosses the street's edge and ledge-t303b4 close to where they meet, near (1267,1421), and passes the upper end of the wall beside the stairs at (1254,1434). The dot itself is clear.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "dynamis-d-over-water",
+   "applies_to": {
+    "box": [
+     1020,
+     895,
+     1215,
+     960
+    ]
+   },
+   "text": "The name Dynamis - Windurst [D] stands on the lake, as dynamis-name asks for it beside the hourglass at (1024,912) and there is no free land there. `svgq.py labels` therefore says 'over water'. It stands about 44 px from the hourglass with no leader: a leader would cross the tower's wall and a sunk wall, and nothing else is near enough to be mistaken for it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -239,6 +276,24 @@
    "outputs": {
     "decor.svg": "b11f125bca032684332893f62b1ff1bb7ea90b91",
     "labels.json": "a3c1652b2fabb990e715d3bd794431a70d0b44e6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "8a960f17273f6e7bdb573321fe3edf9550b9b855",
+    "drawing.svg": "b78df2a966f19d75b5137472502c10b27d1ad1d2",
+    "edges.geojson": "c51890529c331cf3b5cae474b5993cceb53cb2d5",
+    "features.geojson": "ae1fd35cb229325627048be2ec2ad81d4344654b",
+    "frame.json": "8898c029da4119c2d778e972467e50d854728404",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "3c9effaf0656ed5c00dc6319b8175669f0995cb3"
+   },
+   "outputs": {
+    "decor.svg": "b11f125bca032684332893f62b1ff1bb7ea90b91",
+    "labels.json": "c94800510f7e32c8b938cd0741139f4f8cf7b7f1"
    }
   }
  ]
