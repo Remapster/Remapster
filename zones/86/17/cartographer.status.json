@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "8803fadb477d16cf0cd0512305578726ce36bafb",
+    "edges.geojson": "19836b20a023eee988a172c10c3484ef1e210d05",
+    "features.geojson": "e80ac6f590626fb76fd4c40988a650dde93a34c7",
+    "frame.json": "dfbdedc8540635763f73c2a2252ecbf9c09f7a45",
+    "trim.json": "20db92c7bc3399b6ff26bc038525217639b75a04",
+    "walkable.geojson": "c38a45d5dd00556c785a966bef91980324939170"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "basin-north-west",
-   "text": "The wall is left open on purpose between (986, 877) and (1013, 862), as on the game map. The floor stops at the edge of the basin, along (999, 891), (1008, 893), (1015, 888), (1021, 880), (1020, 874), (1018, 869); the bare gap waits for the decorator's water and its edge. The outline of the cavern behind is not drawn, as the game map leaves it out.",
    "applies_to": {
     "box": [
      960,
@@ -33,17 +49,17 @@
      896
     ]
    },
+   "id": "basin-north-west",
+   "text": "The wall is left open on purpose between (986, 877) and (1013, 862), as on the game map. The floor stops at the edge of the basin, now with a softer shore (F001): (999,891) (1003,893) (1008,893) (1012,891) (1016,887) (1020,882) (1021,878) (1020,873) (1018,869). Decorator: redraw water.basin-north-west and its edge along these points. The outline of the cavern behind is not drawn, as the game map leaves it out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "pond-north-east",
-   "text": "The wall is left open on purpose between (1104, 864) and (1120, 877), as on the game map. The floor stops at the pond, along (1099, 868), (1097, 876), (1099, 882), (1105, 888), (1114, 888); the gap waits for the decorator's water and its edge.",
    "applies_to": {
     "box": [
      1094,
@@ -52,17 +68,17 @@
      892
     ]
    },
+   "id": "pond-north-east",
+   "text": "The wall is left open on purpose between (1104, 864) and (1120, 877), as on the game map. The floor stops at the pond, now with a softer shore (F001): (1099,868) (1097,872) (1097,877) (1099,882) (1102,886) (1106,888) (1110,889) (1114,888). Decorator: redraw water.pond-north-east and its edge along these points.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "pool-east-floor",
-   "text": "Floor is drawn across the wet hollow and the walls are joined past it: the data marks water, but no surface was found and the game map shows the cave running on. The hollow and side tunnel at (1190, 1054) are left out. Water drawn here would lie under the floor.",
    "applies_to": {
     "box": [
      1152,
@@ -71,17 +87,17 @@
      1066
     ]
    },
+   "id": "pond-east",
+   "text": "A pond from wall to wall (ticket-2026-12-31, W-12): deep water in the data, bare ground in the 3D view and on the game map. The floor is left out of it. Its outline: M1165,1036 L1171,1034 L1177,1034 L1182,1036 L1185,1039 L1187,1043 L1187,1048 L1180,1052 L1174,1051 L1170,1048 L1166,1046 L1162,1045 L1164,1043 Z. Shores: wall-2, wall-3. Decorator: fill it with rm-f-pond (S-03) and draw no edge of your own; the two light shores across the way are in the drawing, and the cave walls are its other sides. No wall across: people walk on through it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "pool-south-west-floor",
-   "text": "As pool-east-floor: floor across the hollow, walls joined by hand on the south-west side, side tunnels left out.",
    "applies_to": {
     "box": [
      900,
@@ -90,17 +106,17 @@
      1106
     ]
    },
+   "id": "pond-south-west",
+   "text": "As pond-east. Its outline: M916,1056 L923,1057 L923,1062 L922,1066 L919,1070 L914,1073 L909,1068 L912,1065 L915,1060 Z. Shores: wall-4, wall-5. Decorator: fill it with rm-f-pond (S-03) and draw no edge of your own; the two light shores across the way are in the drawing, and the cave walls are its other sides. No wall across: people walk on through it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "pool-far-south-west-floor",
-   "text": "As pool-east-floor: floor across the hollow, walls joined by hand on both sides, side tunnels left out.",
    "applies_to": {
     "box": [
      840,
@@ -109,17 +125,17 @@
      1130
     ]
    },
+   "id": "pond-far-south-west",
+   "text": "As pond-east. Its outline: M864,1108 L863,1112 L858,1115 L852,1113 L849,1110 L846,1106 L852,1101 L855,1104 L859,1106 Z. Shores: wall-6, wall-7. Decorator: fill it with rm-f-pond (S-03) and draw no edge of your own; the two light shores across the way are in the drawing, and the cave walls are its other sides. No wall across: people walk on through it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "west-cave-is-street",
-   "text": "The brief warns that the floor behind doors _kej and _kek could be a room. It is drawn as open cave with walls: the game map draws it so, and people walk through it to the passages to 86/12 and 86/16 (R-01).",
    "applies_to": {
     "box": [
      832,
@@ -128,6 +144,8 @@
      1132
     ]
    },
+   "id": "west-cave-is-street",
+   "text": "The brief warns that the floor behind doors _kej and _kek could be a room. It is drawn as open cave with walls: the game map draws it so, and people walk through it to the passages to 86/12 and 86/16 (R-01).",
    "for": [
     "decorator",
     "reviewer"
@@ -137,8 +155,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "passages-open",
-   "text": "The game map closes the cave with a round end at all eight passages. They are open here, with 36 px of floor beyond each (E-01, E-03).",
    "applies_to": {
     "box": [
      796,
@@ -147,6 +163,8 @@
      1188
     ]
    },
+   "id": "passages-open",
+   "text": "The game map closes the cave with a round end at all eight passages. They are open here, with 36 px of floor beyond each (E-01, E-03).",
    "for": [
     "reviewer"
    ],
@@ -155,8 +173,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "rock-steps",
-   "text": "Low broken rock steps cross the two slopes, here and at (1184, 1000). The walkable floor runs over them without a break and the game map draws none, so they have no ledge. They are rock, not built stairs.",
    "applies_to": {
     "box": [
      976,
@@ -165,6 +181,8 @@
      956
     ]
    },
+   "id": "rock-steps",
+   "text": "Low broken rock steps cross the two slopes, here and at (1184, 1000). The walkable floor runs over them without a break and the game map draws none, so they have no ledge. They are rock, not built stairs.",
    "for": [
     "decorator",
     "reviewer"
@@ -172,6 +190,63 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1180,
+     1046,
+     1204,
+     1062
+    ]
+   },
+   "id": "side-hollow-east",
+   "text": "The brief lists water at (1191, 1054) too. It lies in a narrow burrow in the cave wall beside the pond, which the game map does not draw and the ticket does not name. It is left out on purpose and the wall runs past it (W-07). Draw no water there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "applies_to": {
+    "box": [
+     894,
+     1070,
+     914,
+     1082
+    ]
+   },
+   "id": "side-hollow-south-west",
+   "text": "The brief lists water at (906, 1075) too. It lies in a narrow burrow in the cave wall beside the pond, which the game map does not draw and the ticket does not name. It is left out on purpose and the wall runs past it (W-07). Draw no water there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "applies_to": {
+    "box": [
+     838,
+     1086,
+     852,
+     1104
+    ]
+   },
+   "id": "side-hollow-far-south-west",
+   "text": "The brief lists water at (844, 1097) too. It lies in a narrow burrow in the cave wall beside the pond, which the game map does not draw and the ticket does not name. It is left out on purpose and the wall runs past it (W-07). Draw no water there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -188,6 +263,22 @@
    },
    "outputs": {
     "drawing.svg": "946843b09d7380526411dbb4478ad05ce343596c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "8803fadb477d16cf0cd0512305578726ce36bafb",
+    "edges.geojson": "19836b20a023eee988a172c10c3484ef1e210d05",
+    "features.geojson": "e80ac6f590626fb76fd4c40988a650dde93a34c7",
+    "frame.json": "dfbdedc8540635763f73c2a2252ecbf9c09f7a45",
+    "trim.json": "20db92c7bc3399b6ff26bc038525217639b75a04",
+    "walkable.geojson": "c38a45d5dd00556c785a966bef91980324939170"
+   },
+   "outputs": {
+    "drawing.svg": "dfed81b3159a57a6e716a7ba4b2aba3234469ed5"
    }
   }
  ]

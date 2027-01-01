@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -46,12 +46,29 @@
     "trim.json": "958a925d8044dbae86fc1c73df2b01fab8c874e4",
     "walkable.geojson": "b5b18f1d7ab01912e63b031c490971e4b545c0b4"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "578ff03cc4f887cf03b70bf0bff348944f8960a7",
+    "drawing.svg": "9f64042979041e9c328e669bedd3d7fbf79c7e58",
+    "edges.geojson": "490bbcdded62c153474e4d6ef05ec4a56d894819",
+    "features.geojson": "d776a9ccc6b771e5d9da69b8e19aaaed4b844e45",
+    "frame.json": "344e4934117f1579a204a5fda9f34932820c0dfa",
+    "trim.json": "958a925d8044dbae86fc1c73df2b01fab8c874e4",
+    "walkable.geojson": "d5b03822d6304b4d594c30a7c342a8d86ec8feea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "decor-empty-on-purpose",
-   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave's outline: no landmark, no water, no stairs, no name. There are no exits, and passages get no label (E-04). The title banner and the compass are compose's.",
    "applies_to": {
     "box": [
      845,
@@ -60,34 +77,34 @@
      1120
     ]
    },
+   "id": "decor-only-the-pond",
+   "text": "decor.svg holds one shape, the pond water.pond, and labels.json is empty on purpose. The game map draws only the cave's outline: no landmark, no stairs, no name. There are no exits, and passages get no label (E-04). The title banner and the compass are compose's.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "dark-patch-maybe-a-pool",
-   "text": "The earlier roles call the dark patch dry sand. In the 3D view it could as well be a shallow, clear pool: its edge follows the low ground, and the data flags it as water at about -1.7 yalm. It is not drawn, because the game map shows plain ground there and water is drawn where the game map shows it. If the reviewer wants it, it is one small rm-f-pond shape; the floor over it would then have to be cut by the cartographer.",
    "applies_to": {
     "box": [
-     972,
-     997,
-     995,
-     1013
+     970,
+     993,
+     998,
+     1014
     ]
    },
+   "id": "pond-across-the-way",
+   "text": "ticket-2026-12-31 and W-12: the brief's table Hollows with water lists this hollow with deep water, so it is filled as a pond, though the game map and the pictures show bare ground. It lies across the whole way from wall to wall and people go through it: its two shores are the cartographer's light landing lines, and nothing closes the way. The table's other point, (999, 994), is in the drain behind the wall, outside the drawn floor, so no water is drawn there. This replaces dark-patch-maybe-a-pool.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "plants-left-out",
-   "text": "Tufts of grass and flowers, leaf litter and low rocks show in the texture map. They are left out: the game map draws none, and an arena shows only the scenery the game map draws.",
    "applies_to": {
     "box": [
      855,
@@ -96,6 +113,8 @@
      1088
     ]
    },
+   "id": "plants-left-out",
+   "text": "Tufts of grass and flowers, leaf litter and low rocks show in the texture map. They are left out: the game map draws none, and an arena shows only the scenery the game map draws.",
    "for": [
     "reviewer"
    ],
@@ -119,6 +138,24 @@
    },
    "outputs": {
     "decor.svg": "5296e40e969538fd6ddd659597e86b169aaf7c16",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "578ff03cc4f887cf03b70bf0bff348944f8960a7",
+    "drawing.svg": "9f64042979041e9c328e669bedd3d7fbf79c7e58",
+    "edges.geojson": "490bbcdded62c153474e4d6ef05ec4a56d894819",
+    "features.geojson": "d776a9ccc6b771e5d9da69b8e19aaaed4b844e45",
+    "frame.json": "344e4934117f1579a204a5fda9f34932820c0dfa",
+    "trim.json": "958a925d8044dbae86fc1c73df2b01fab8c874e4",
+    "walkable.geojson": "d5b03822d6304b4d594c30a7c342a8d86ec8feea"
+   },
+   "outputs": {
+    "decor.svg": "350a657f36b10c1526bfdcb790e9d2328a76fd0c",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

@@ -56,12 +56,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "b15c7ed6be3a1eb35a5232e800171b10cf028f3f",
+    "drawing.svg": "7d7bdfb81a9d10b06c4419396fa0515ba2e910be",
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "b5231bd1f68dfc958dc1c706e3c6aef754affbb2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "rock-steps",
-   "text": "The stair lines on the six slopes are meant. The texture and the 3D view show low rock steps across each climb, with sand between. They are natural and uneven, so the lines are fanned and simplified. The game map does not draw them.",
    "applies_to": {
     "box": [
      967,
@@ -70,6 +87,8 @@
      1128
     ]
    },
+   "id": "rock-steps",
+   "text": "The stair lines on the six slopes are meant. The texture and the 3D view show low rock steps across each climb, with sand between. They are natural and uneven, so the lines are fanned and simplified. The game map does not draw them.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose. The game map prints only its title, and the brief lists no exits to other zones.",
    "applies_to": {
     "box": [
      862,
@@ -88,12 +105,50 @@
      1272
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The game map prints only its title, and the brief lists no exits to other zones.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-ponds",
+   "text": "The four ponds across the tunnels, (1000, 856), (940, 1128), (1304, 936) and (1320, 980), and the two in the big cavern, (992, 976) and (1012, 1000), are meant, though the game map and the 3D view show no water (ticket-2026-12-31, W-12): the brief lists each as a deep hollow. In the tunnels the thin lines across the way are shores, no walls; people walk on through the water.",
+   "applies_to": {
+    "box": [
+     929,
+     846,
+     1331,
+     1144
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "burrow-water",
+   "text": "The brief's table of hollows also has deep water at (928, 1113), (1014, 845) and (1332, 969). These points lie in small burrows beside the tunnel ponds, which the floorplan leaves out as the game map does, so no water is drawn there.",
+   "applies_to": {
+    "box": [
+     925,
+     840,
+     1336,
+     1124
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -145,6 +200,24 @@
    },
    "outputs": {
     "decor.svg": "759e682000731576726173557c14947646e882cf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "b15c7ed6be3a1eb35a5232e800171b10cf028f3f",
+    "drawing.svg": "7d7bdfb81a9d10b06c4419396fa0515ba2e910be",
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "b5231bd1f68dfc958dc1c706e3c6aef754affbb2"
+   },
+   "outputs": {
+    "decor.svg": "f26fc3e8ba12e0f4804a6ffd1cb5b6bcfc34e126",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

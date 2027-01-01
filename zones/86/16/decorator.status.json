@@ -56,12 +56,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "45a7114d0fd0272e70575fb0f5acd374e7f7439d",
+    "drawing.svg": "389d55290e138f3b6dab2883b2a9484f20923f22",
+    "edges.geojson": "83a33a75694ccf4ea10cf689e3b83367301c8bcc",
+    "features.geojson": "3361801eb9dfd8994c2889e2228a77b17d3da2aa",
+    "frame.json": "df449e11d8369246b909d7e0f4d8312c80428475",
+    "trim.json": "6837437e9af8f8d0e75543814cedf9d8091217d8",
+    "walkable.geojson": "2f8ef1c9719c70339de11dd7aece0558fb272c94"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lakes-pond-green",
-   "text": "Both underground lakes have the greener pond colour (rm-f-pond), because the game map shows green patches there and they are small (about 37 and 16 yalm across). The brief calls them lakes; if they should count as lakes under S-03, change both to rm-f-water. They fill the drawn rock edge, so they reach a little past the green patches of the game map or stop short of them.",
    "applies_to": {
     "box": [
      1024,
@@ -70,6 +87,8 @@
      1346
     ]
    },
+   "id": "lakes-pond-green",
+   "text": "Both underground lakes have the greener pond colour (rm-f-pond), because the game map shows green patches there and they are small (about 37 and 16 yalm across). The brief calls them lakes; if they should count as lakes under S-03, change both to rm-f-water. They fill the drawn rock edge, so they reach a little past the green patches of the game map or stop short of them.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "dips-no-water",
-   "text": "The data flags water at three dips, near (936, 1043), (1069, 1064) and (1128, 1003). They are sand people walk through and the game map has no water there, so none is drawn.",
    "applies_to": {
     "box": [
      904,
@@ -88,12 +105,14 @@
      1092
     ]
    },
+   "id": "dip-ponds-filled",
+   "text": "By ticket-2026-12-31 and W-12 the three dips near (936, 1043), (1069, 1064) and (1128, 1003) are ponds in the pond colour (rm-f-pond), from shore to shore and from wall to wall. The brief's table Hollows with water lists deep water for all three; for the one near (1128, 1003) its point, (1141, 1017), lies in the side hole beside the pond, and I took both for one water. People walk through them, so only the cartographer's light shores cross the way and no wall does. The 3D view and the game map show no water there; that is known. The side holes at (921, 1054) and (1141, 1017), which the water runs on into, are not drawn, so they have no fill.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
    "id": "no-labels",
@@ -106,8 +125,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hall-steps",
-   "text": "The six step lines on the way down to the hall stand for the bands of rock across the slope, as F003 asks. The game map shows none. They run from wall to wall, over the rock at both sides too.",
    "applies_to": {
     "box": [
      974,
@@ -116,6 +133,8 @@
      1193
     ]
    },
+   "id": "hall-steps",
+   "text": "The six step lines on the way down to the hall stand for the bands of rock across the slope, as F003 asks. The game map shows none. They run from wall to wall, over the rock at both sides too.",
    "for": [
     "reviewer"
    ],
@@ -173,6 +192,24 @@
    },
    "outputs": {
     "decor.svg": "72a21a5135ef8cfb727132075573f0db7e9c91ee",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "45a7114d0fd0272e70575fb0f5acd374e7f7439d",
+    "drawing.svg": "389d55290e138f3b6dab2883b2a9484f20923f22",
+    "edges.geojson": "83a33a75694ccf4ea10cf689e3b83367301c8bcc",
+    "features.geojson": "3361801eb9dfd8994c2889e2228a77b17d3da2aa",
+    "frame.json": "df449e11d8369246b909d7e0f4d8312c80428475",
+    "trim.json": "6837437e9af8f8d0e75543814cedf9d8091217d8",
+    "walkable.geojson": "2f8ef1c9719c70339de11dd7aece0558fb272c94"
+   },
+   "outputs": {
+    "decor.svg": "78d0d0cba90ea778d38e007d907f2dee96c77ca5",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

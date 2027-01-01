@@ -157,6 +157,90 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1877",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31",
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "78d0d0cba90ea778d38e007d907f2dee96c77ca5",
+      "drawing.svg": "389d55290e138f3b6dab2883b2a9484f20923f22",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6aa3375dae67fcc6afa9cce5eee457633934e54b"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "G-8/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The end of wall-8 pokes out past the wall"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "50212a1b7dc1",
+      "decorator:ticket-2026-12-31": "50212a1b7dc1"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "50212a1b7dc1",
+     "decorator:ticket-2026-12-31": "50212a1b7dc1"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3361801eb9dfd8994c2889e2228a77b17d3da2aa",
+      "frame.json": "df449e11d8369246b909d7e0f4d8312c80428475",
+      "walkable.geojson": "2f8ef1c9719c70339de11dd7aece0558fb272c94"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "13029ee58887e276dda5a6244b3470148e828ae9",
+      "edges.geojson": "83a33a75694ccf4ea10cf689e3b83367301c8bcc",
+      "features.geojson": "3361801eb9dfd8994c2889e2228a77b17d3da2aa",
+      "frame.json": "df449e11d8369246b909d7e0f4d8312c80428475",
+      "trim.json": "6837437e9af8f8d0e75543814cedf9d8091217d8",
+      "walkable.geojson": "2f8ef1c9719c70339de11dd7aece0558fb272c94"
+     },
+     "decorator": {
+      "decorator.feedback.json": "45a7114d0fd0272e70575fb0f5acd374e7f7439d",
+      "drawing.svg": "389d55290e138f3b6dab2883b2a9484f20923f22",
+      "edges.geojson": "83a33a75694ccf4ea10cf689e3b83367301c8bcc",
+      "features.geojson": "3361801eb9dfd8994c2889e2228a77b17d3da2aa",
+      "frame.json": "df449e11d8369246b909d7e0f4d8312c80428475",
+      "trim.json": "6837437e9af8f8d0e75543814cedf9d8091217d8",
+      "walkable.geojson": "2f8ef1c9719c70339de11dd7aece0558fb272c94"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -194,6 +278,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 3 started: regeneration ticket #1877; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

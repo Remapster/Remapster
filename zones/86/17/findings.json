@@ -50,6 +50,35 @@
     "I-9": "only the way past the passage to 86/18; unchanged and clean"
    },
    "summary": "A clean cave map: every way is open, all eight passages run on and fade. Both slopes now have their step lines and the north-west basin is plain water with a clear shore. Only the ponds' shore towards the floor is still angular."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T07:32Z",
+   "reviewed": {
+    "decor.svg": "906c21e358a8d7c708022f0b5f2cbd800d182e26",
+    "drawing.svg": "dfed81b3159a57a6e716a7ba4b2aba3234469ed5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d1faa12d160ef75be3fbffef25eb5bfba8eff4b4"
+   },
+   "coverage": {
+    "H-6": "the way to 86/12 runs on past door _ke9 and fades, clean",
+    "H-7": "basin shore now bends softly, five step lines on the slope, walls join; the listed drops are narrow low rock shelves along the walls and need no line (W-05); wall ends at (986,877) and (1013,862) stop at the basin, as meant",
+    "I-7": "pond shore now rounded, walls end on it, the way east is open; wall ends at (1104,864) and (1120,877) stop at the pond, as meant",
+    "G-7": "both ways to 86/12 run on and fade, walls clean",
+    "G-8": "pond-south-west fills the way from wall to wall with light shores, no wall across; door _kek open; the hollow at (906,1075) is a narrow burrow, rightly left out (W-07)",
+    "H-8": "way to 86/18 open and fading, walls of the south way clean; the listed drops are a boulder and low shelves by the walls, no line needed",
+    "F-9": "way to 86/16 runs on and fades, clean",
+    "G-9": "pond-far-south-west fills the way from wall to wall with light shores, no wall across; walls clean; the hollow at (844,1097) is a narrow burrow, rightly left out (W-07)",
+    "I-8": "pond-east fills the way from wall to wall with light shores, no wall across; five step lines, walls clean; the hollow at (1191,1054) is a burrow behind an unseen wall, rightly left out (W-07)",
+    "H-9": "walls round the crossing join, doors _ken and _kep open",
+    "I-9": "way to 86/18 runs on and fades, clean"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: the brief lists all three hollows as deep water; the floor is left out of each, the shores are light and no wall crosses the way",
+    "decorator:ticket-2026-12-31": "followed: water.pond-east, water.pond-south-west and water.pond-far-south-west fill the three hollows with rm-f-pond"
+   },
+   "summary": "A clean cave map. The ticket's three ponds are there in the pond colour, from wall to wall with light shores and no wall across, and both northern waters now have a soft shore. All eight passages are open and nothing new was found."
   }
  ],
  "findings": [
@@ -68,7 +97,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ponds' shore towards the floor is angular",
@@ -87,6 +116,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "drawing.svg has not changed: the edge of floor-1 at both ponds still runs in straight pieces with hard corners."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both shores of floor-1 have more points and bend softly, after the rounded shore in the texture; the end points on the walls are the same. The new points are in the handoff for the decorator, whose water and edges must follow them.",
+     "changed": [
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both shores have more points and bend in small steps without hard corners; they end on the walls, and the decorator's water and edges follow the same points"
     }
    ]
   },

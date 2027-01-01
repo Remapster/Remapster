@@ -20,43 +20,60 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "15f4b77205f58192085599d9803beeded5c77d31",
+    "drawing.svg": "cfe4bebf293d7f7f7c461e5d1b65ee7417cb9f5b",
+    "edges.geojson": "2ed9d09e553d17f9a6d10222106f736e17774dcc",
+    "features.geojson": "12b9939ab1bbf3edfc79126a293a574313d7c1f9",
+    "frame.json": "60cb10a014f5bf2ffb04cb3887c366a128b99f40",
+    "trim.json": "288bb67849f9921140d9163d8d90b0abdd0d9941",
+    "walkable.geojson": "575330fb738d098a027b359bcb9c8e9c8e284d0f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "decor-empty",
-   "text": "decor.svg and labels.json are empty on purpose. The game map shows only the cave's rim and the pillar, both in the floorplan, and prints no name but the zone's title. The brief lists no exits and no rooms. Under T-06 nothing is invented.",
+   "id": "labels-empty",
    "applies_to": {
     "sub_area": "cave"
    },
+   "text": "labels.json is empty on purpose, and decor.svg has only the pond. The game map shows only the cave's rim and the pillar, both in the floorplan, and prints no name but the zone's title. The brief lists no exits and no rooms. Under T-06 nothing is invented.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "hollow-no-water",
-   "text": "No water is drawn in the hollow in the north-east. The data flags it as water, but the game map shows plain floor (S-01) and the 3D view shows no water surface, only darker sand with reeds and flowers near it. The reeds could hint at a shallow pool that the renders leave out; a look in the game would settle it.",
+   "id": "hollow-is-pond",
    "applies_to": {
     "box": [
      1096,
-     976,
-     1124,
+     986,
+     1120,
      1016
     ]
    },
+   "text": "The hollow in the north-east is filled as a pond (ticket-2026-12-31, W-12); this replaces the earlier entry hollow-no-water. The brief lists both of its parts under Hollows with water, each as deep. The game map and the texture show no water there: that is known. The pond reaches from wall to wall across the only way to 86/3, and no wall crosses it. Its shore lines are the cartographer's, so the decor has no edge of its own. The dark hole at about (1118, 984) is not in that table and lies behind the wall, so it has no water.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "rocks-and-plants-left-out",
-   "text": "The boulders, low rock steps, reeds and flowers inside the cave are not drawn. The game map shows none of them. The slopes have no treads in the texture, so there are no stairs (F-08).",
    "applies_to": {
     "box": [
      909,
@@ -65,6 +82,8 @@
      1140
     ]
    },
+   "id": "rocks-and-plants-left-out",
+   "text": "The boulders, low rock steps, reeds and flowers inside the cave are not drawn. The game map shows none of them. The slopes have no treads in the texture, so there are no stairs (F-08).",
    "for": [
     "reviewer"
    ],
@@ -88,6 +107,24 @@
    },
    "outputs": {
     "decor.svg": "1ead44584f17a5db02ad37d1e6a3151e73d3dc17",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "15f4b77205f58192085599d9803beeded5c77d31",
+    "drawing.svg": "cfe4bebf293d7f7f7c461e5d1b65ee7417cb9f5b",
+    "edges.geojson": "2ed9d09e553d17f9a6d10222106f736e17774dcc",
+    "features.geojson": "12b9939ab1bbf3edfc79126a293a574313d7c1f9",
+    "frame.json": "60cb10a014f5bf2ffb04cb3887c366a128b99f40",
+    "trim.json": "288bb67849f9921140d9163d8d90b0abdd0d9941",
+    "walkable.geojson": "575330fb738d098a027b359bcb9c8e9c8e284d0f"
+   },
+   "outputs": {
+    "decor.svg": "fcf4de1b99b1dd2f6508cb0320bf08f2853713a7",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

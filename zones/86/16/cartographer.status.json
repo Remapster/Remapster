@@ -53,12 +53,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "13029ee58887e276dda5a6244b3470148e828ae9",
+    "edges.geojson": "83a33a75694ccf4ea10cf689e3b83367301c8bcc",
+    "features.geojson": "3361801eb9dfd8994c2889e2228a77b17d3da2aa",
+    "frame.json": "df449e11d8369246b909d7e0f4d8312c80428475",
+    "trim.json": "6837437e9af8f8d0e75543814cedf9d8091217d8",
+    "walkable.geojson": "2f8ef1c9719c70339de11dd7aece0558fb272c94"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lake-water",
-   "text": "Two underground lakes, left without floor so that water shows. Water fills from the thin shore line (wall-4, wall-5) to the rock wall (wall-6, wall-1 and wall-7; wall-2 at the small lake). The game map has soft green patches here and leaves the wall open; the rock closes behind both lakes in the data, so the wall is drawn all round. Nobody walks there. The wall round the flooded cave, wall-1, is pale on purpose (F-03); beside the hall, wall-6 and wall-7 keep their strength.",
    "applies_to": {
     "box": [
      1024,
@@ -67,6 +83,8 @@
      1346
     ]
    },
+   "id": "lake-water",
+   "text": "Two underground lakes, left without floor so that water shows. Water fills from the thin shore line (wall-4, wall-5) to the rock wall (wall-6, wall-1 and wall-7; wall-2 at the small lake). The game map has soft green patches here and leaves the wall open; the rock closes behind both lakes in the data, so the wall is drawn all round. Nobody walks there. The wall round the flooded cave, wall-1, is pale on purpose (F-03); beside the hall, wall-6 and wall-7 keep their strength.",
    "for": [
     "decorator",
     "reviewer"
@@ -76,8 +94,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "lake-pillars",
-   "text": "Three rock pillars stand in the large lake, from bed to ceiling. The drawing leaves them out, as the game map does.",
    "applies_to": {
     "box": [
      1044,
@@ -86,6 +102,8 @@
      1334
     ]
    },
+   "id": "lake-pillars",
+   "text": "Three rock pillars stand in the large lake, from bed to ceiling. The drawing leaves them out, as the game map does.",
    "for": [
     "decorator",
     "reviewer"
@@ -95,8 +113,7 @@
    "at": "2026-12-28"
   },
   {
-   "id": "dips-plain-floor",
-   "text": "The data flags three dips as water: near (936, 1043), (1069, 1064) and (1128, 1003). They are sand people walk through, and the game map has no water there. Plain floor from side to side on purpose: draw no water. The traced lines across the way are cut (wall-taccb1 is left out whole).",
+   "id": "dip-ponds",
    "applies_to": {
     "box": [
      904,
@@ -105,24 +122,25 @@
      1092
     ]
    },
+   "text": "Three ponds lie across the branches, by ticket-2026-12-31 and W-12: near (936, 1043), (1069, 1064) and (1128, 1003). Each fills its way from wall to wall, and the floor is left out there. Decorator: fill each with the pond colour (rm-f-pond), from shore to shore and up to the walls; a fill may run under the lines. The shores across the way (wall-8 and wall-9, wall-10 and wall-11, wall-12 and wall-13) are light on purpose (S-04), as people walk through; draw no wall there. The 3D view and the game map show no water. The old entry that asked for plain floor here no longer holds.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
    "id": "holes-left-out",
-   "text": "All six dark holes in the rock at the three dips are left out on purpose, and the wall runs straight past them, as on the game map and on the zone's other maps (F004). Two of them, near (918, 1056) and (1057, 1046), were drawn in r1 for F001: the height map shows level floor in them with no step over 1 yalm at the mouth, so people can perhaps walk in. The burrows high in the hall's walls and the four small ledges about 4 yalm up are left out too.",
+   "text": "All six dark holes in the rock at the three dips are left out on purpose, and the wall runs straight past them, as on the game map and on the zone's other maps (F004). Two of them, near (918, 1056) and (1057, 1046), were drawn in r1 for F001: the height map shows level floor in them with no step over 1 yalm at the mouth, so people can perhaps walk in. The burrows high in the hall's walls and the four small ledges about 4 yalm up are left out too. The brief's table Hollows with water has points inside two of the holes, (921, 1054) and (1141, 1017): the water runs on into them, but they stay left out, so no pond is drawn there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
    "id": "passages-open",
@@ -136,8 +154,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hall-slope",
-   "text": "The way from the crossing down to the hall is a slope of about 9 yalm, with bands of rock across it. The drawing leaves it as plain floor; F003 asks the decorator for steps there. Rock steps of 1 to 1.7 yalm at its sides are short and people walk round them, so they have no wall line; the game map has none either.",
    "applies_to": {
     "box": [
      974,
@@ -146,6 +162,8 @@
      1200
     ]
    },
+   "id": "hall-slope",
+   "text": "The way from the crossing down to the hall is a slope of about 9 yalm, with bands of rock across it. The drawing leaves it as plain floor; F003 asks the decorator for steps there. Rock steps of 1 to 1.7 yalm at its sides are short and people walk round them, so they have no wall line; the game map has none either.",
    "for": [
     "decorator",
     "reviewer"
@@ -153,6 +171,45 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "island-between-ponds",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1060,
+     996,
+     1138,
+     1080
+    ]
+   },
+   "text": "The floor between the ponds at (1069, 1064) and (1128, 1003) is no island: people walk through the water at both ends. svgq.py reach counts the light shores as shut.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "third-pond-source",
+   "applies_to": {
+    "box": [
+     1116,
+     992,
+     1144,
+     1026
+    ]
+   },
+   "text": "The brief's table Hollows with water does not name the dip at (1128, 1003) itself: its entry for I-8 has its point at (1141, 1017), in the side hole that opens off the dip. The dip is drawn as a pond because the brief's table Water lists it, the walkable floor is cut out there by the flag for deep water (terrain 9), and it has the same dark bed as the other two. If the entry means only the side hole, take this pond out again: wall-12 and wall-13 go, and the floor closes.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -199,6 +256,22 @@
    },
    "outputs": {
     "drawing.svg": "86218b00b11ca72fdbbaaa3e725e9cc15fd62562"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "13029ee58887e276dda5a6244b3470148e828ae9",
+    "edges.geojson": "83a33a75694ccf4ea10cf689e3b83367301c8bcc",
+    "features.geojson": "3361801eb9dfd8994c2889e2228a77b17d3da2aa",
+    "frame.json": "df449e11d8369246b909d7e0f4d8312c80428475",
+    "trim.json": "6837437e9af8f8d0e75543814cedf9d8091217d8",
+    "walkable.geojson": "2f8ef1c9719c70339de11dd7aece0558fb272c94"
+   },
+   "outputs": {
+    "drawing.svg": "389d55290e138f3b6dab2883b2a9484f20923f22"
    }
   }
  ]
