@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster" width="2048" height="2048" viewBox="0 0 512 512">
-<metadata><rm:mapgen map="188/0" zone="188" map_id="0" file_id="53560" off_x="-256" off_y="-256" scale="4" theme="dynamis" vectors="1" tool="tools/mapgen compose" drawing="c8ce835eb8fb5ef9" tokens="7bd3bd0e937d16cc" level="none"/></metadata>
+<metadata><rm:mapgen map="188/0" zone="188" map_id="0" file_id="53560" off_x="-256" off_y="-256" scale="4" theme="dynamis" vectors="1" tool="tools/mapgen compose" drawing="c8ce835eb8fb5ef9" tokens="e6f5816bccc4ee1c" level="none"/></metadata>
 <defs><style id="rm-tokens">/* Generated from assets/style/tokens.json by tools/style/build.py. Change the tokens, not this block. */
 /* Strokes in px at 2048, for stencils and the preview: rm-s-NAME */
 .rm-s-wall{fill:none;stroke:#351d07;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -15,6 +15,7 @@
 .rm-s-slope{fill:none;stroke:#351d07;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-s-wood{fill:none;stroke:#603e2a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
 .rm-s-jump{fill:none;stroke:#671623;stroke-width:6;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:12.6 6.9}
+.rm-s-barrier{fill:none;stroke:#351d07;stroke-width:1.25;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-room_below{fill:none;stroke:#351d07;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
 .rm-s-grid{fill:none;stroke:#d7cebb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-ruler{fill:none;stroke:#aa848a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
@@ -35,6 +36,7 @@
 .rm-m-slope{fill:none;stroke:#351d07;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-m-wood{fill:none;stroke:#603e2a;stroke-width:0.375;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
 .rm-m-jump{fill:none;stroke:#671623;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:3.15 1.725}
+.rm-m-barrier{fill:none;stroke:#351d07;stroke-width:0.3125;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-room_below{fill:none;stroke:#351d07;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:1.25 0.75}
 .rm-m-grid{fill:none;stroke:#d7cebb;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-ruler{fill:none;stroke:#aa848a;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
@@ -82,7 +84,11 @@
 .rm-f-wave_green{fill:#81a766}
 .rm-f-wave_blue{fill:#5d7db0}
 .rm-f-wave_purple{fill:#826199}
+.rm-f-mesh{fill:#b19b88}
+.rm-f-mesh_ground{fill:#81674f}
 .rm-f-one_way{fill:#671623}
+.rm-f-barrier{fill:#682c28}
+.rm-f-gate_locked{fill:#956115}
 .rm-f-one_way_light{fill:#d0c2bc}
 .rm-c-paper{stroke:#b99e80}
 .rm-c-floor_built{stroke:#c0aa96}
@@ -123,7 +129,11 @@
 .rm-c-wave_green{stroke:#81a766}
 .rm-c-wave_blue{stroke:#5d7db0}
 .rm-c-wave_purple{stroke:#826199}
+.rm-c-mesh{stroke:#b19b88}
+.rm-c-mesh_ground{stroke:#81674f}
 .rm-c-one_way{stroke:#671623}
+.rm-c-barrier{stroke:#682c28}
+.rm-c-gate_locked{stroke:#956115}
 .rm-c-one_way_light{stroke:#d0c2bc}
 /* Labels in px at 2048: rm-t-NAME */
 .rm-t-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:38px;fill:#543520;font-weight:600;font-style:normal;text-transform:uppercase}
@@ -354,7 +364,7 @@
 <g id="decorations.art" inkscape:groupmode="layer" inkscape:label="decorations.art"/>
 </g>
 <g id="labels" inkscape:groupmode="layer" inkscape:label="labels"><g id="labels.gen">
-<g id="agent:auction-house.leader"><path class="rm-m-leader" d="M199.25,262.50 L146.00,226.50 L119.45,226.50"/><circle class="rm-f-label" cx="199.25" cy="262.50" r="0.6"/></g><use id="labels.glow" xlink:href="#labels.text" href="#labels.text" filter="url(#rm-label-glow)" opacity="0.52" style="mix-blend-mode:screen"/><g id="labels.text"><text id="agent:quadrangle" class="rm-mt-region" text-anchor="middle"><tspan x="245.00" y="263.05">Quadrangle</tspan></text><text id="agent:auction-house" class="rm-mt-building" text-anchor="start"><tspan x="62.50" y="220.72">Upper</tspan><tspan x="62.50" y="229.65">Auction House</tspan></text></g></g>
+<g id="agent:auction-house.leader"><path class="rm-m-leader" d="M199.25,262.50 L146.00,226.50 L119.45,226.50"/><circle class="rm-f-label" cx="199.25" cy="262.50" r="0.6"/></g><g id="agent:dynamis-jeuno.leader"><path class="rm-m-leader" d="M282.50,297.50 L328.75,313.25 L334.45,313.32"/><circle class="rm-f-label" cx="282.50" cy="297.50" r="0.6"/></g><g id="agent:dynamis-jeuno-d.leader"><path class="rm-m-leader" d="M203.75,282.75 L181.75,282.75 L181.75,273.02"/><circle class="rm-f-label" cx="203.75" cy="282.75" r="0.6"/></g><use id="labels.glow" xlink:href="#labels.text" href="#labels.text" filter="url(#rm-label-glow)" opacity="0.52" style="mix-blend-mode:screen"/><g id="labels.text"><text id="agent:quadrangle" class="rm-mt-region" text-anchor="middle"><tspan x="245.00" y="263.05">Quadrangle</tspan></text><text id="agent:auction-house" class="rm-mt-building" text-anchor="start"><tspan x="62.50" y="220.72">Upper</tspan><tspan x="62.50" y="229.65">Auction House</tspan></text><text id="agent:dynamis-jeuno" class="rm-mt-door" text-anchor="start"><tspan x="335.75" y="315.27">Dynamis -</tspan><tspan x="335.75" y="322.10">Jeuno</tspan></text><text id="agent:dynamis-jeuno-d" class="rm-mt-door" text-anchor="start"><tspan x="156.75" y="263.27">Dynamis -</tspan><tspan x="156.75" y="270.10">Jeuno [D]</tspan></text></g></g>
 <g id="labels.art" inkscape:groupmode="layer" inkscape:label="labels.art"/>
 </g>
 <g id="ornaments" inkscape:groupmode="layer" inkscape:label="ornaments"><g id="ornaments.gen">
