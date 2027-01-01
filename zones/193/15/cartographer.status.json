@@ -42,6 +42,24 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "eb2c5362b78cea3815363503e02e538695a0df39",
+    "edges.geojson": "e86307cbb3e6c2fc7e34c9c6655b11d037d3502a",
+    "features.geojson": "23e73ae46d44c428a723c3fe00f6c316974fb130",
+    "frame.json": "e5d7e038c9dcef5abfc86f350e12921efdad4596",
+    "trim.json": "bbbd6ad45a0d8f9d8196d12d2ea107b92adf4a2d",
+    "walkable.geojson": "03feb2eb2097800b789be3d7447869d3b39700ca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -75,14 +93,14 @@
     ]
    },
    "id": "hall-ledges",
-   "text": "The line across each big hall is a ledge of about 4 yalm: high in the south, low in the north, one way only. The game map does not draw it. It needs a red arrow in each hall, pointing north (E-09).",
+   "text": "The line across each big hall is a ledge of about 4 yalm: high in the south, low in the north, one way only. The game map does not draw it. It needs a red arrow in each hall, pointing north (E-09). The arrows already there stay where they are (ten-free-columns). wall-31 (875,1361) and wall-32 (1067,1361) now stand 15 px north of the ledges: please look whether an arrow touches one.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -94,14 +112,14 @@
     ]
    },
    "id": "rock-columns",
-   "text": "The 19 small closed outlines in the halls are standing rock columns that people walk round, no holes or pits, so they have no mark. The game map does not draw them. Four came in with ticket-2026-12-31: wall-16 (854,992), wall-17 (1065,1056), wall-18 (800,1367) and wall-19 (1119,1367). Each stands close to the wall on purpose: floor about 3 to 4 yalm wide runs on behind it, so none is joined to the wall.",
+   "text": "The 29 small closed outlines in the halls are standing rock columns that people walk round, no holes or pits, so they have no mark. The game map does not draw them. Ten came in with ten-free-columns: wall-23 to wall-32. wall-16, wall-17, wall-18 and wall-19 stand close to the wall on purpose: floor about 3 to 4 yalm wide runs on behind them, so none is joined to the wall. The thinner rocks still without an outline are under W-08's size: about 6 px across, 31 square px at most, where the ten have 54 to 71.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -141,23 +159,23 @@
    "at": "2026-12-27"
   },
   {
-   "id": "more-columns",
+   "id": "apparatus-room",
    "applies_to": {
     "box": [
-     806,
-     969,
-     1114,
-     1366
+     576,
+     1474,
+     706,
+     1534
     ]
    },
-   "text": "Ten more free columns, 8 to 10 px across and about 21 to 23 square yalm at the foot on the height map, have no outline: (843,973), (1077,1075), (825,1290), (1096,1290), (811,1326), (1109,1326), (818,1355), (1102,1355), (875,1361), (1067,1361). ticket-2026-12-31 does not name them, and they lie at the limit of about 10 px in W-08, so they are left as they were. Should they have one too?",
+   "text": "The round chamber and its small hall west of the tunnel are drawn on this map on purpose, though 193/14 has them too (strange-apparatus-room, E-16). The dashed tunnel runs into them without a fade, the door is a plain opening, and nothing leads on.",
    "for": [
-    "reviewer",
-    "editor"
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -206,6 +224,22 @@
    },
    "outputs": {
     "drawing.svg": "4426d869ff3affb95567a0420f55246238fef8f5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "eb2c5362b78cea3815363503e02e538695a0df39",
+    "edges.geojson": "e86307cbb3e6c2fc7e34c9c6655b11d037d3502a",
+    "features.geojson": "23e73ae46d44c428a723c3fe00f6c316974fb130",
+    "frame.json": "e5d7e038c9dcef5abfc86f350e12921efdad4596",
+    "trim.json": "bbbd6ad45a0d8f9d8196d12d2ea107b92adf4a2d",
+    "walkable.geojson": "03feb2eb2097800b789be3d7447869d3b39700ca"
+   },
+   "outputs": {
+    "drawing.svg": "9e096523a2b7665b54ee51ee9f42b55063f79c19"
    }
   }
  ]
