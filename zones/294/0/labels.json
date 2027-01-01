@@ -196,30 +196,30 @@
       "type": "building"
     },
     {
-      "id": "teleport.southern-sandoria",
-      "type": "door",
       "anchor": {
         "map": [
           1458,
           1271
         ]
       },
+      "id": "teleport.southern-sandoria",
       "label": {
-        "text": "Southern\nSan d'Oria",
+        "align": "left",
         "offset": [
           40,
           38
         ],
-        "align": "left",
+        "text": "Southern\nSan d'Oria",
         "valign": "middle"
       },
       "leader": {
+        "attach": "left",
         "points": [],
         "shape": "straight",
-        "attach": "left",
         "start": "dot"
       },
-      "note": "brief: table of exits, Southern San d'Oria (230) at (1458, 1271); feedback: ticket-2026-12-31. Outside the wall with a leader, as the street under Eastgate has no room for it"
+      "note": "brief: table of exits, Southern San d'Oria (230) at (1458, 1271); feedback: ticket-2026-12-31. Outside the wall with a leader, as the street under Eastgate has no room for it",
+      "type": "door"
     }
   ],
   "units": "px"
