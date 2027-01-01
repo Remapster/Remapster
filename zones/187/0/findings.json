@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "187/0",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -75,7 +75,92 @@
     "decorator:heavens-tower-no-name": "followed"
    },
    "summary": "The name Heavens Tower is taken out and the tower keeps its gold shape and outline; North Auction House is now the only name. The four closed ways end at a wall with nothing behind them, three of them where the game has an unseen wall and the fourth at a shut door. The rest is as in the approved original. No finding."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T06:55Z",
+   "reviewed": {
+    "decor.svg": "dad653d774fcafe5d1755b3a0ae2c0bc9e941555",
+    "drawing.svg": "792223721874ed810b1f47327015becf03ecf409",
+    "labels.json": "218afadec175cf6b14f4267ac436dde35c66cedc",
+    "map.svg": "9d807f9f857f1a76076a0a99650778a70f106f41"
+   },
+   "coverage": {
+    "S1": "wall-105 closes the hillside at the shut stone door and the covered way behind is left out; the gold house is whole and has no name.",
+    "S2": "Gold manor whole, no name or leader left. The 4 px way that reach names at (661, 582) is the narrow strip behind it, drawn as in the original.",
+    "S3": "Plain gold, no name, as heavens-tower-no-name asks.",
+    "S4": "Gold manor whole, no name or leader left.",
+    "S5": "Both gold buildings whole, porch kept, no names or leaders left.",
+    "S6": "wall-101 joins both side walls and closes the west road; nothing behind it.",
+    "S7": "Gold manor whole, no name or leader left.",
+    "S8": "wall-tbc5ee closes the archway, nothing behind it; the steps in front stay. The name for the exit here is raised: dynamis-windurst.",
+    "S9": "wall-103 joins both side walls and closes the south road; only the title banner lies south of it.",
+    "whole": "Land, water, bridges and gold shapes are as in the original; game map, texture and floor show no further difference. The names dynamis-windurst (C-12) and dynamis-windurst-d (I-7) are the original's and wrong here: both raised. No exit arrows on this map. North Auction House keeps its name and leader, which crosses two lines as in the original."
+   },
+   "summary": "The drawing is right: the four closed ways end at a wall with nothing behind them, and the shut buildings keep their gold shapes without names. Two names have come over from the original that do not belong here: Dynamis - Windurst and Dynamis - Windurst [D] mark ways into Dynamis from Windurst Walls, but this map is Dynamis - Windurst itself. Its one exit in the brief, to Windurst Walls, has no name."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "C-12",
+   "box": [
+    336,
+    1528,
+    547,
+    1556
+   ],
+   "ids": [
+    "dynamis-windurst"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The exit to Windurst Walls is named Dynamis - Windurst",
+   "text": "The label dynamis-windurst came over from the original, where it marks the way into Dynamis (N-02). This map is Dynamis - Windurst itself, as its title says, so the name sends a player to where they already are. The brief's table of exits has one exit here: Windurst Walls (239), at about (300, 1680), B-13, set by hand and not exact. Right: take this label out and give that exit the name Windurst Walls, type door, small and pale as N-02 asks, with the brief as its source in the note. Place it by that point: within about 40 px it needs no leader, farther off it does (N-10). It gets no exit arrow, and the wall wall-tbc5ee stays closed.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1068,
+    900,
+    1208,
+    955
+   ],
+   "ids": [
+    "dynamis-windurst-d"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "Dynamis - Windurst [D] is named, but there is no way to it here",
+   "text": "The label dynamis-windurst-d came over from the original, where it marks the way into Dynamis - Windurst [D] from Windurst Walls. Its note cites the brief's table of exits, but the table of this map has no such exit, only Windurst Walls at B-13, and features.geojson has no marker for it at the tower. The name promises a way that the data does not have. Right: take the label out, and put nothing in its place. It is also the label that svgq labels reports as lying over water and 44 px from its place without a leader; both go with it.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
 }
