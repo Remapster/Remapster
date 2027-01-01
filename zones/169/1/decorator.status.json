@@ -85,63 +85,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "386203a86b82e6c90fc42f2d4a9db45e5b6fdb1e",
+    "drawing.svg": "60d4119cf3477660bea21826217c3089eb401fa7",
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "619fa05ae396c1a2c69e77b949d40bc8ed95a672"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "applies_to": {
-    "box": [
-     840,
-     725,
-     1344,
-     1202
-    ]
-   },
-   "id": "no-water",
-   "text": "No water is drawn, on purpose. The game map shows none, and the canal bed is bare, dry stone in the pictures and in 3D. The data flags water only at three small spots under the small bridges, on the same plain bed.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     238,
-     640,
-     916,
-     960
-    ]
-   },
-   "id": "exit-names",
-   "text": "The game map names one exit, Horutoto Ruins, with an arrow pointing down. Here the road past z4p0 runs down and then west to (698, 672), so its arrow starts there and points west, and the name is the zone's, Inner Horutoto Ruins. The two exits to Full Moon Fountain are not on the game map. They lie about 280 px apart, so each has its own name.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     757,
-     661,
-     813,
-     681
-    ]
-   },
-   "id": "one-way-size",
-   "text": "The red one-way arrow at the drop (779, 672) is at half the stencil's size, 56 by 20 px. Its head, about 10 px wide, still nearly fills the corridor of 12 px. I left it as it was, as the remark fountain-arrive-only says that it stays.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
-  },
   {
    "applies_to": {
     "box": [
@@ -161,34 +126,70 @@
    "at": "2026-12-27"
   },
   {
+   "id": "bridge-ponds",
+   "text": "New: five ponds, as the cartographer's handoffs bridge-water, sump-west and sump-south ask. Three lie under the small bridges, at (992,800), (1120,928) and (1184,1056), two are the sunk canal ends at (922,736) and (1114,1120). The game map and the pictures show bare stone there, but the data has water, and W-12 follows the data. The rest of the canal bed is dry. The small hollows in the hall have no pond, as the handoff hall-small-water says.",
    "applies_to": {
     "box": [
-     730,
-     666,
-     762,
-     698
+     917,
+     729,
+     1191,
+     1127
     ]
    },
-   "id": "fountain-exit-stairs",
-   "text": "New with the changed floorplan: the way past z4p6 has treads on both sides of the crossing, x 746 to 758 and y 682 to 694, as the height map falls there from -12 to -20. None are drawn under the upper way. The tail of the red arrow lies on the first of these flights.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
+   "id": "exit-names",
+   "text": "Inner Horutoto Ruins belongs to the way that runs south from the loop: its arrow starts below that way and points south, the name stands left of it, as on the game map. The game map prints only Horutoto Ruins; the name here is the zone's.",
    "applies_to": {
     "box": [
-     724,
-     660,
-     784,
-     830
+     338,
+     620,
+     970,
+     880
     ]
    },
-   "id": "fountain-no-arrow",
-   "text": "The northern name Full Moon Fountain (z4p6) has no brown exit arrow, on purpose: remark fountain-arrive-only. People only arrive there, over the drop of 4 yalms at x 779. The name kept its place, about 70 px below the end of the way. The other Full Moon Fountain (z4p4) keeps its arrow.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fountain-name-two-lines",
+   "text": "The northern Full Moon Fountain has a leader to the landing at (768,672) and no brown arrow: remarks exit-names-apart and fountain-arrive-only. It stands on two lines, and svgq.py labels reports the grid line y 832 in its box. That is on purpose: the line runs between the two lines of text and through no letter. Wholly above y 832 there is no room between the corridor and the canal; wholly below, the name stands right over the way to the other Full Moon Fountain and reads as its name. East of the loop, at (990,640), it would be nearer, but the leader would cross both walls of the climbing corridor as well (N-11).",
+   "applies_to": {
+    "box": [
+     766,
+     670,
+     970,
+     880
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fountain-stairs-gone",
+   "text": "The treads west of the landing and on the way south are taken out. The floorplan no longer has the lower way they lay on, and the way south is flat at -8.",
+   "applies_to": {
+    "box": [
+     728,
+     664,
+     762,
+     698
+    ]
+   },
    "for": [
     "reviewer"
    ],
@@ -301,6 +302,24 @@
    "outputs": {
     "decor.svg": "2ab98540a2ce5ecc9877e288d1408beb31e24323",
     "labels.json": "fc640a68ee3e6d05aa0d30d06466e56e5c963a7b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "386203a86b82e6c90fc42f2d4a9db45e5b6fdb1e",
+    "drawing.svg": "60d4119cf3477660bea21826217c3089eb401fa7",
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "619fa05ae396c1a2c69e77b949d40bc8ed95a672"
+   },
+   "outputs": {
+    "decor.svg": "daa71e62158474660fa27aebf157dfa11c26445b",
+    "labels.json": "25c5f21cd9a0cc26f46e73479726da03103c70b9"
    }
   }
  ]
