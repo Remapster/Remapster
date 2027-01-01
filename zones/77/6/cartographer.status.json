@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "cartographer",
@@ -19,12 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "2f25ee0c7623b50eeb67a1040591c5d96735c52c",
+    "edges.geojson": "2be1cb55492cefb3f1998a619d795c762c54b21f",
+    "features.geojson": "cfdf7685d651556555d573f10d6dbd8ff79904b3",
+    "frame.json": "4863e589d9316837bfbc15a5b0d9b48534108c5a",
+    "trim.json": "549d3cf512855d33619ada12f67f218c03685592",
+    "walkable.geojson": "fdd9ea8acdb64df0e90acf240d26e243bfeb547b"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-exits",
-   "text": "The data has no exit and no passage for this map, so no wall is open to the outside and there is no exit label. All 46 pieces (25 rooms, 3 halls, 8 stair corridors, 10 bends) join into one floor. reach calls it an island only for want of an exit.",
    "applies_to": {
     "box": [
      480,
@@ -33,7 +44,9 @@
      1728
     ]
    },
+   "id": "no-exits",
    "meant": true,
+   "text": "The data has no exit and no passage for this map, so no wall is open to the outside and there is no exit label. All 46 pieces (25 rooms, 3 halls, 8 stair corridors, 10 bends) join into one floor. reach calls it an island only for want of an exit.",
    "for": [
     "decorator",
     "reviewer"
@@ -64,6 +77,17 @@
    "at": "2026-12-31"
   },
   {
+   "id": "room-pillars",
+   "text": "For ticket-2026-12-31 and F001: the 20 round pillars of five rooms are left to the decorator, to be drawn as the same landmark circle as the hall pillars (F001 names pillar-e-5-nw-1), paper inside, without a base. Middles in px: G-3 (835,355), (893,355), (835,413), (893,413); I-5 (1091,611), (1149,611), (1091,669), (1149,669); L-8 (1475,995), (1533,995), (1475,1053), (1533,1053); I-11 (1091,1379), (1149,1379), (1091,1437), (1149,1437); G-13 (835,1635), (893,1635), (835,1693), (893,1693). All 20 show in the height map as a ring about 9 px across at the foot. The drawing has plain floor there and no wall line on purpose: each is about 6 square yalms, under the 9 of W-08, and a wall line would double the circle.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
    "id": "round-bases",
    "text": "K-7 (1376,896) and K-9 (1376,1152) have a round base with a pillar and posts in the middle of the room, about 26 px across. No wall line drawn; a landmark would tell these two rooms from the others.",
    "for": [
@@ -85,8 +109,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "closed-f8-g8",
-   "text": "Closed on purpose: solid wall on both sides in 3D, though the floor data runs across.",
    "applies_to": {
     "box": [
      788,
@@ -95,6 +117,8 @@
      1048
     ]
    },
+   "id": "closed-f8-g8",
+   "text": "Closed on purpose: solid wall on both sides in 3D, though the floor data runs across.",
    "for": [
     "reviewer"
    ],
@@ -103,8 +127,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "closed-k8-l8",
-   "text": "Closed on purpose: solid wall between K-8 and L-8; the way goes round by K-7 or K-9.",
    "applies_to": {
     "box": [
      1428,
@@ -113,6 +135,8 @@
      1048
     ]
    },
+   "id": "closed-k8-l8",
+   "text": "Closed on purpose: solid wall between K-8 and L-8; the way goes round by K-7 or K-9.",
    "for": [
     "reviewer"
    ],
