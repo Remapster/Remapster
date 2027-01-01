@@ -1,19 +1,20 @@
 # Decorator report, map 72/2, r0
 
-Regeneration run. Two remarks, no open findings.
+Run for a regeneration ticket: the low terrace in H-7 that nobody can reach is drawn pale. Two remarks, no open findings. The decor and the labels are unchanged.
+
+## The ticket
+- The pale outer walls are the cartographer's and are in the drawing. In the preview they are pale; the ledge and the walls of the hall keep their full colour. The decor has nothing on the terrace, so nothing of mine had to change.
 
 ## Remarks
-- no-drop-north-ledge: done. The red arrow was already gone from the file as I got it; I drew no other. The ledge line is whole.
-- platform-stencil: done. The six old shapes (basin-...) are out. Three stencils `teleporter-aht-urhgan` stand upright at (982, 950), (1066, 950) and (1024, 923). They are placed at 22 px, which makes the drawn square about 20 px.
-
-## Added without a remark
-- A small, pale "Arrapago Remnants" beside the south door, where the brief lists the exit to that zone (N-02).
+- no-drop-north-ledge: holds. There is no red arrow, and the ledge line is whole.
+- platform-stencil: holds. Three stencils `teleporter-aht-urhgan` stand upright at (982, 950), (1066, 950) and (1024, 923), and the old shapes are out. They are placed at 22 px, which makes the drawn square about 20 px.
 
 ## As before
-- Four round columns in the great hall, the south stairs, and the name Arrapago Remnants where the game map prints it.
+- Four round columns in the great hall, the south stairs, the name Arrapago Remnants where the game map prints it, and the same name small and pale beside the south door (N-02).
 - Left out: wall columns, flat floor ornaments, and the view north of the arches.
 
 ## Unsure
-- "About 20 px square" may mean the stencil's width and height instead of the drawn square. Then 22 becomes 20, and the platforms look about 18 px wide.
-- Whether the name at the south door is wanted, as the map now has it twice. The exit's place was set by hand, and that it works as a teleport is my reading.
+- Each foot of the pale wall has a short dark piece of about 3 px where it meets the ledge, at (971, 930) and (1077, 930). It shows only when enlarged, and it is not from the decor.
+- "About 20 px square" may mean the stencil's width and height instead of the drawn square. Then 22 becomes 20.
+- Whether the name at the south door is wanted, as the map has it twice. That the place works as a teleport is my reading.
 - Whether the finished title already carries Arrapago Remnants. The preview shows no title. If it does, the upper label should go.

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "41/0",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -88,7 +88,107 @@
     "decorator:delkfutts-tower-no-name": "followed: label and leader are gone, the tower with its shoulders, arches and foot is the same as on the original, and Sea of Shu'Meyo stays"
    },
    "summary": "The map is Qufim Island as the approved original has it, with its three ways out closed by a wall and nothing drawn behind them. The name of Delkfutt's Tower and its leader are gone, the tower stands as drawn, and Sea of Shu'Meyo reads as on the original. Nothing to change."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2027-01-01T07:24Z",
+   "reviewed": {
+    "decor.svg": "005c4ad91546be8bf0d73baba5bfc74f27c24906",
+    "drawing.svg": "8250f743d59bc16fc211640a23f90a186025fad0",
+    "labels.json": "5b10e1c186cf9d1a2ee147c7cc8637d1f5198725",
+    "map.svg": "7c4db22190195118f9d963722fd49f30c94f627c"
+   },
+   "coverage": {
+    "S1": "the sea's name has the same type, line and place as on the original; clear of walls",
+    "S2": "wall-17 closes the north-west cave right across at the rocks, the dashed sides end on it, nothing is left behind it",
+    "S3": "the great wall runs on across the tower gate without a gap, no floor or dashes behind it; the two pillars are as on the original; the vortex name is gone with its exit, rightly",
+    "S4": "the tower's spires are whole; its name and leader are gone (delkfutts-tower-no-name, N-15)",
+    "S5": "the name Escha - Zi'Tah is gone with its leader, rightly: the brief lists no such teleport here; walls and floor are as on the original",
+    "S6": "open sea where the banner stood, no rest of it; an alternate has none (N-16)",
+    "S7": "open sea fading to paper, no rest of the banner",
+    "S8": "wall-20 closes the south-east cave right across at the rocks, the sea is closed over the part left out, no arrow or name left",
+    "S9": "open sea fading to paper, no rest of the banner",
+    "S10": "bare paper, no rest of the banner",
+    "whole": "ways, walls, water, chains and islets are as on the original and the game map, and the floor fits the walkable data; no exit arrow is left. The name Dynamis - Qufim at H-7 to J-7 is wrong here, see the finding"
+   },
+   "summary": "The map is Qufim Island as the approved original has it, with its three ways out closed by a wall and nothing drawn behind them; the names of the tower and the two teleports, and Jeuno's banner, are gone as they should be. One name that came in from the original is wrong here: Dynamis - Qufim with its leader, which marks the way into this very zone."
+  },
+  {
+   "loop": 5,
+   "round": 1,
+   "at": "2027-01-01T07:28Z",
+   "reviewed": {
+    "decor.svg": "005c4ad91546be8bf0d73baba5bfc74f27c24906",
+    "drawing.svg": "8250f743d59bc16fc211640a23f90a186025fad0",
+    "labels.json": "3ef5679c4f3d43d6dbc22106a998e880c8eb7ae2",
+    "map.svg": "9f3fdadc1f1ba58154d30c3587de2171ddf1f178"
+   },
+   "coverage": {
+    "H-7": "dot and leader are gone; the narrow way is open and its walls whole, the pit keeps its water and line",
+    "I-7": "the name and its leader are gone, no rest; the east field's wall and the pale ledge-3 are whole",
+    "H-8": "ways between the plateaus open, walls join, the south shore is clean",
+    "I-8": "the chain meets the wall, the tunnel's mouth is open with dashed sides",
+    "G-6": "Outpost reads clearly; 2 px from the buttress as on the original; the field and the chain are clean",
+    "H-6": "the coast and the plateau's walls join, the way south is open",
+    "G-7": "walls, chain and the pale ledge-1 on the plateau are as on the original, ways open",
+    "I-6": "the coast is one clean line; the free end of ledge-3 tapers, as on the original",
+    "J-6": "only the coast and the sea, clean; bare land south of it, where the name stood",
+    "G-8": "the way east between the plateaus is open, walls and shore join, nothing left of the old teleport name",
+    "J-8": "the tunnel's east mouth and the bend south are open, the crystal chain stands on the coast as on the original; no rest of the name north of it",
+    "K-8": "one clean coast line with the sea south of it",
+    "K-6": "one clean coast line, sea and bare land"
+   },
+   "summary": "The map is Qufim Island as the approved original has it, with its three ways out closed by a wall and nothing drawn behind them. The name Dynamis - Qufim is gone with its leader and dot, and the ground it stood on is clean. Nothing more to change."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-7/c2",
+   "box": [
+    1034,
+    838,
+    1319,
+    896
+   ],
+   "ids": [
+    "teleport.dynamis_hieroglyphics:41"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 5,
+   "raised": 0,
+   "title": "Dynamis - Qufim is named as a way out on its own map",
+   "text": "The label teleport.dynamis_hieroglyphics:41, Dynamis - Qufim, stands at I-7 and J-7 with a leader to a dot in the narrow way at (1041, 892). On the original, 126/0, it marks the way into Dynamis (N-02). This map is Dynamis - Qufim itself, as its title says, so the name points a player to a way into the zone they are already in. N-02 names only teleports to another zone, and this map's brief lists none at that spot: its one exit is at (1008, 940) and leads to Qufim Island. The label's note cites the brief's exit at (1035, 892) and a remark dynamis-name; neither is in this map's files. Right is: take this one label out of labels.json with its leader, as was done with the two other teleport names of the original. Outpost and Sea of Shu'Meyo stay. Also in: I-7, J-7.",
+   "history": [
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label Dynamis - Qufim is taken out of labels.json with its leader and dot; the preview shows nothing of it. Outpost and Sea of Shu'Meyo are unchanged.",
+     "changed": [
+      "teleport.dynamis_hieroglyphics:41"
+     ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Label, leader and dot are gone from labels.json and from the map; the narrow way at (1041, 892) is clear and open, and the walls and ledge-3 beside it are whole. Outpost and Sea of Shu'Meyo are unchanged."
+    }
+   ]
+  }
+ ]
 }

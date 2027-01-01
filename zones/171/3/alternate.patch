@@ -1,7 +1,7 @@
 alternate 171/3 of 197/17, layout 1
 drawing.svg   from 6e0b5421905e93219e494f0bed6bb0a95b136615 gives a4c2e711a8084d7f4045ca03f7cf52ee3a58d3eb
-decor.svg     from 9a56d211d469eb36e278a76675deac4cb75d3b36 gives 267e537930507ffd0f8de0077df8ba95ea03d745
-labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
+decor.svg     from c4ce8f201f933936115c335b858d03485f8d6826 gives 267e537930507ffd0f8de0077df8ba95ea03d745
+labels.json   from f3c0adde0343fb47ce692e12842b2f3126c9c2a8
 --- 197/17/drawing.svg
 +++ 171/3/drawing.svg
 @@ -212,19 +212,7 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
@@ -131,29 +131,11 @@ labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
  </svg>
 --- 197/17/decor.svg
 +++ 171/3/decor.svg
-@@ -93,25 +93,4 @@ <g id="west-tunnels" data-name="West tunnels and chambers">
+@@ -93,7 +93,4 @@ <g id="west-tunnels" data-name="West tunnels and chambers">
  </g>
  <g id="north-east-tunnel" data-name="North-east tunnel">
  </g>
 -<g id="east-chamber" data-name="East hall and round chamber">
--<path id="chamber-machine" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
--M1368,1054
--L1371,1053
--L1368,1049
--L1370,1046
--L1373,1046
--L1376,1050
--L1380,1050
--L1385,1054
--L1385,1058
--L1380,1062
--L1376,1062
--L1373,1066
--L1370,1066
--L1368,1063
--L1371,1059
--L1368,1058
--Z
--"/>
+-<use id="strange-apparatus" data-layer="landmarks" height="29" href="#rm-strange-apparatus" width="30" x="1361" y="1039"/>
 -</g>
  </svg>

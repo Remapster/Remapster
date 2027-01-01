@@ -1,16 +1,18 @@
-# Decorator, map 72/1, round r1 (regeneration)
+# Decorator, map 72/1, round r0 (regeneration)
+
+## The ticket
+- ticket-2026-12-31: nothing to change in the decor or the labels. The cartographer's drawing already has the outer wall of the south terrace pale, and the preview shows it so. The ledge and the walls of the hall are full, and the decor has nothing on the terrace.
+
+## Remarks
+- no-drop-low-hall: still followed. No arrow at the ledge, and its line has no gap.
+- platform-stencil: still followed. The stencil `teleporter-aht-urhgan` stands upright, 20 px square, with its middle at (982, 1098), (1066, 1098) and (1024, 1125). The six old shapes are out.
 
 ## Findings
-- F007: fixed. The door at (1024, 960) has the exit label Zhayolm Remnants above the stair hall, and a short arrow before the door that points at it. The label at (1024, 384) stays.
-
-## Remarks (r0)
-- platform-stencil: done. The six old shapes are out. The stencil `teleporter-aht-urhgan` stands upright at (982, 1098), (1066, 1098) and (1024, 1125), each 20 px square instead of its own 24 (ids teleporter-west, teleporter-east, teleporter-south).
-- no-drop-low-hall: the arrow one-way-south was already out of the files I was given. No other arrow is drawn, and the ledge line runs on without a gap. The data has an unseen wall along the whole ledge.
+- None open for this role. F008 was for the editors, and Akaden's decision answers it.
 
 ## Unchanged
-- North stairs (six treads), four large pillars in the main hall, the label Zhayolm Remnants. No water: neither the game map nor the data shows any.
+- decor.svg and labels.json are as I got them: six stair lines, four hall pillars, three platforms, two labels.
+- The door to Zhayolm Remnants now has a small pale name without an arrow, as it came from master. My handoff still described the older exit label with its arrow; I replaced that entry.
 
 ## Unsure of
-- The south terrace is now out of reach but has full lines; F-03 would make them paler. That is the cartographer's, see terrace-out-of-reach in the handoff.
-- The arrow stands wholly before the door, as its head is wider than the opening. See remnants-door-exit in the handoff.
-- Other maps of the zone may have such a door to their Remnants without a name; I see only this map.
+- The two free pillars on the terrace keep full lines beside the pale wall, as the ticket names the outer walls only. F008 had listed them too. Whether the Remnants maps do the same I cannot see from here.

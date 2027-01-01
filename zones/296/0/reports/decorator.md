@@ -1,13 +1,17 @@
 # Dynamis - Windurst [D], 296/0
 
-The map is an alternate of Windurst Walls (239/0). There were no remarks. In round r0 only what is closed or gone here was taken out; round r1 adds the exit name that finding F001 asks for.
+The map is an alternate of Windurst Walls (239/0). There are no remarks. The run of 2026-12-31 took out what is closed or gone here and added the exit name (F001). This run follows a change of the original and takes out two names that came with it (F002).
 
 ## Taken out
 
 - The eight stair lines inside the shut archway of the Residential Area (B-13, C-13). The front steps stay.
 - The names, with their leaders, of buildings nobody can enter here (N-15): House of the Hero, Yoran-Oran's Manor, Koru-Moru's Manor, Zonpa-Zippa's Manor, Shantotto's Manor, Consulate of Jeuno, Heavens Tower. Their gold shapes stay.
 
-## Added in r1
+## Taken out in this run
+
+- F002: the names Dynamis - Windurst and Dynamis - Windurst [D]. On the original they stand at the ways into Dynamis; this map is Dynamis - Windurst [D] itself and has neither way. Nothing else was changed.
+
+## Added in the run of 2026-12-31
 
 - F001: the exit label Windurst Walls, with an arrow into the archway of the tower (H-7). It stands on the water beside it, on two lines and in the 42 px exit class, as the larger class for an exit to a City fits nowhere near.
 

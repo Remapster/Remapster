@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "10737f9d317fb6b5792c49893f4a4f6a18ccea40",
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "200f6928a557ef2dc8988f5f04175f079d5b4c26",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -211,7 +229,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "east-hall-columns",
    "applies_to": {
     "box": [
      1253,
@@ -220,6 +237,7 @@
      1114
     ]
    },
+   "id": "east-hall-columns",
    "text": "The east hall has four columns too, at about (1261, 1069), (1298, 1069), (1261, 1106) and (1298, 1106), each on a low round base inside a ring of posts about 13 px wide. They are not drawn: no remark or finding names them, and by the 3D view the column itself is only about 4 px wide, some 5 square yalms, under the 9 of W-08. If people cannot walk between the posts, the whole ring would be over it.",
    "for": [
     "reviewer",
@@ -229,6 +247,17 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "pale-terraces",
+   "text": "The low terrace at the end of each great hall is a part nobody can reach, so its outer walls are pale: wall-9.2 (north), wall-11.2 (east) and wall-12.2 (south) have data-unreached, as the remark ticket-2026-12-31 asks. Each is a piece cut out of the old wall-9, wall-11 and wall-12 where the ledge meets it; no line moved. The ledges, the walls of the halls, the floor and the two columns on each terrace stay at full strength, because the remark names the outer walls only. F006 had also named the columns. No red arrow belongs here. The pale walls stand first in their groups on purpose: otherwise compose leaves a small dark stub where they meet the hall.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -276,6 +305,22 @@
    },
    "outputs": {
     "drawing.svg": "e39480accd64831eddd0430f71c28df64004fb49"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "10737f9d317fb6b5792c49893f4a4f6a18ccea40",
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "200f6928a557ef2dc8988f5f04175f079d5b4c26",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   },
+   "outputs": {
+    "drawing.svg": "844b1f8faa56ce825dc519f9ea93b555af974e4f"
    }
   }
  ]

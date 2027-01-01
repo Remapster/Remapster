@@ -53,6 +53,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "4bbd38c4aea1e505abe7b4310a57e9cd64cfe6e8",
+    "edges.geojson": "b6e28dcab3d58d50b25755095b70f02509dc6823",
+    "features.geojson": "b96b0045c59873dae356061e516eed709d35e61b",
+    "frame.json": "0dc2c61d9513dac4a66d9d55b63a768b359888af",
+    "trim.json": "aaa4e1416c64d8d37c6226aac7016d9007f41b44",
+    "walkable.geojson": "c4a4d541b921f8119ea9c60930b528771385e241"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -119,19 +142,19 @@
      1024,
      1116,
      1052,
-     1216
+     1218
     ]
    },
-   "id": "south-way-open",
+   "id": "south-way-closed",
    "meant": true,
-   "text": "The way south of the courtyard is a part players cannot reach (F-03): the courtyard's south wall stands across it at full height, with only a shallow niche on the courtyard's side. So it is a floor of its own on floor-L1 with paler walls. It is left open at y 1214, where the data ends; the data lists no exit there, so nothing is drawn beyond and it has no name.",
+   "text": "The way south of the courtyard is a part players cannot reach (F-03): the courtyard's south wall stands across it at full height, with only a shallow niche on the courtyard's side. So it is a floor of its own on floor-L1 with paler walls. Since 2027-01-01 a wall line, as pale as its sides, closes it at y 1214 (ticket-2026-12-31, E-01): the ground ends there, and the data has neither an exit nor a passage. In 3D there is a gap behind the end, then only a separate piece of far scenery. No fade, name or arrow belongs there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -143,14 +166,14 @@
     ]
    },
    "id": "plugged-ends-left-out",
-   "text": "Two short cave ends, at 941 to 960, 928 and at 1216 to 1236, 1120, are left out and the wall closes at the rock in their mouth. Seen in 3D there is rock across each mouth and nothing behind the end, on any map of the zone. The game map draws neither. The same rock stands at the way to 190/14, but there a corridor does go on, so that one is drawn open. Whether the rock opens in the game is not settled.",
+   "text": "Two short cave ends, at 941 to 960, 928 and at 1216 to 1236, 1120, are left out and the wall closes at the rock in their mouth. Seen in 3D there is rock across each mouth and nothing behind the end, on any map of the zone. The game map draws neither. The same rock stands at the way to 190/14, but people walk through it, and since 2026-12-31 the way and the room behind are drawn on this map (remark strange-apparatus-room, E-16).",
    "for": [
     "reviewer",
     "surveyor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -216,6 +239,38 @@
    },
    "outputs": {
     "drawing.svg": "89dd408f2eafaca77f0052754c128a8c531abf77"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "4bbd38c4aea1e505abe7b4310a57e9cd64cfe6e8",
+    "edges.geojson": "b6e28dcab3d58d50b25755095b70f02509dc6823",
+    "features.geojson": "b96b0045c59873dae356061e516eed709d35e61b",
+    "frame.json": "0dc2c61d9513dac4a66d9d55b63a768b359888af",
+    "trim.json": "aaa4e1416c64d8d37c6226aac7016d9007f41b44",
+    "walkable.geojson": "c4a4d541b921f8119ea9c60930b528771385e241"
+   },
+   "outputs": {
+    "drawing.svg": "a8abaab9a64d5558e0b2914524bb56041e38e274"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "4bbd38c4aea1e505abe7b4310a57e9cd64cfe6e8",
+    "edges.geojson": "b6e28dcab3d58d50b25755095b70f02509dc6823",
+    "features.geojson": "b96b0045c59873dae356061e516eed709d35e61b",
+    "frame.json": "0dc2c61d9513dac4a66d9d55b63a768b359888af",
+    "trim.json": "aaa4e1416c64d8d37c6226aac7016d9007f41b44",
+    "walkable.geojson": "c4a4d541b921f8119ea9c60930b528771385e241"
+   },
+   "outputs": {
+    "drawing.svg": "4598272d718244e0adaf83c4e85002777af795b6"
    }
   }
  ]

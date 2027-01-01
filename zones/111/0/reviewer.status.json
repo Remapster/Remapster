@@ -346,6 +346,113 @@
      }
     }
    }
+  },
+  {
+   "loop": 6,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1871",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31",
+    "decorator:dynamis-name"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "81c8d3fcad41d401fb3385d7b133568901e0bebe",
+      "drawing.svg": "9177ec27f75d27416f6a30467b66227f7d3e4537",
+      "labels.json": "8b75f80fdd81592cc52fbfd6905948f79927d502",
+      "map.svg": "083d1645bf2b196a9438efa3aac23f09c0a7524f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F011",
+       "role": "compose",
+       "cell": "J-4/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The way past the exit to Fei'Yin is a pale box with a hard end"
+      },
+      {
+       "id": "F013",
+       "role": "cartographer",
+       "cell": "E-11/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The far cliff stops on the tunnel's dashed sides instead of crossing it"
+      }
+     ],
+     "remarks": {
+      "cartographer:dry-hollows-pits": "cad160e6ae4f",
+      "cartographer:ticket-2026-12-31": "7dbf543ec582",
+      "cartographer:tower-rings-out": "cea0815f6c7a",
+      "decorator:dry-hollows-no-water": "0f44694b2902",
+      "decorator:dynamis-name": "fa1e4e03518a",
+      "decorator:glacier-tower-stencil": "8a83a947123c",
+      "decorator:psoxja-one-arrow": "e4d9ef61a077"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:dry-hollows-pits",
+     "cartographer:tower-rings-out",
+     "cartographer:ticket-2026-12-31",
+     "decorator:psoxja-one-arrow",
+     "decorator:dry-hollows-no-water",
+     "decorator:glacier-tower-stencil",
+     "decorator:dynamis-name"
+    ],
+    "remarks": {
+     "cartographer:dry-hollows-pits": "cad160e6ae4f",
+     "cartographer:tower-rings-out": "cea0815f6c7a",
+     "cartographer:ticket-2026-12-31": "7dbf543ec582",
+     "decorator:psoxja-one-arrow": "e4d9ef61a077",
+     "decorator:dry-hollows-no-water": "0f44694b2902",
+     "decorator:glacier-tower-stencil": "8a83a947123c",
+     "decorator:dynamis-name": "fa1e4e03518a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+      "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+      "walkable.geojson": "e9e0f82765975e3e8dc26f6a93c2df2250b42d3e"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "29b1c88eb1f67338aec784f4ee20c7900bdc65e2",
+      "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+      "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+      "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+      "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+      "walkable.geojson": "e9e0f82765975e3e8dc26f6a93c2df2250b42d3e"
+     },
+     "decorator": {
+      "decorator.feedback.json": "6f9736f36b0532a5637ce101514b8dcd2db0d836",
+      "drawing.svg": "9177ec27f75d27416f6a30467b66227f7d3e4537",
+      "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+      "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+      "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+      "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+      "walkable.geojson": "e9e0f82765975e3e8dc26f6a93c2df2250b42d3e"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -408,6 +515,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 5 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 6 started: regeneration ticket #1871; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 6 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 6 completed: r0: no open medium+"
   }
  ]
 }

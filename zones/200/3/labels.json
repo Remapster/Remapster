@@ -1,4 +1,50 @@
 {
-  "labels": [],
+  "labels": [
+    {
+      "id": "door.strange-apparatus",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1376,
+          1056
+        ]
+      },
+      "label": {
+        "text": "Strange Apparatus",
+        "offset": [
+          42,
+          0
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "note": "the client's own name of the thing in the chamber; the game map prints none (E-16)"
+    },
+    {
+      "anchor": {
+        "map": [
+          789,
+          956
+        ]
+      },
+      "id": "gate.5k9",
+      "label": {
+        "align": "right",
+        "offset": [
+          -30,
+          -22
+        ],
+        "text": "Banishing Gate #2",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "none"
+      },
+      "note": "feedback: banishing-gates; the name from the client's list of the zone, door _5k9; the line ends beside the gate",
+      "type": "door"
+    }
+  ],
   "units": "px"
 }

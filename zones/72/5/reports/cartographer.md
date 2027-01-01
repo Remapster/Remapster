@@ -1,10 +1,14 @@
 # Report, 72/5, regeneration run, round r0
 
 ## This round
-- Remark upper-floor-columns and F005, done: the nine thick columns of the upper floor are drawn as small closed outlines, the size of those beside the balconies, with the floor taken out and no hole mark. Four stand in the north hall, four in the south hall, one in the chamber at (960, 896).
-- The 3D view confirms them. The one at (960, 896) is thicker than the other columns of its chamber. The twin chamber at (960, 1280) has only a thinner one in that place, so nothing is drawn there.
-- Nothing else in the drawing changed. The handoff now says that nobody can drop from the hall ledges (F001, F002), so they get no red arrow.
-- `walls.svg` was not in the sandbox. The ids and places of the nine traced lines come from the list the last run kept (`mapgen-artifacts/diff.txt`), so their shapes are drawn new inside those bounds and not copied.
+- Remark ticket-2026-12-31, done: the outer walls of the three low terraces, at the ends of the north, east and south halls, are pale (F-03). Each was cut out of its hall wall where the ledge meets it, and no line moved. The ledges, the hall walls and the floor are as they were. This also settles F006.
+- Remark upper-floor-columns: done in the last run; all nine columns are still there, unchanged.
+- Nothing else in the drawing changed.
+
+## From the last run, still holds
+- The nine thick columns of the upper floor: four in the north hall, four in the south hall, one in the chamber at (960, 896). The twin chamber at (960, 1280) has only a thinner one in that place, so nothing is drawn there.
+- Nobody can drop from the hall ledges (F001, F002), so they get no red arrow.
+- `walls.svg` is not in the sandbox, so the columns are drawn new inside the bounds of their traced lines, not copied.
 
 ## Drawn (from the last run, still holds)
 - 17 chambers, their corridors and the three halls: one floor on level 0, straight built walls. All of it is laid stone.
@@ -21,3 +25,4 @@
 - Whether the two platforms in the east hall are lifts, and so whether its ledge should show a way up.
 - Whether the closed door at the west end of the west stair, at (1122, 1088), leads anywhere. The data has no floor behind it.
 - Whether the four columns of the east hall, at about (1261, 1069), (1298, 1069), (1261, 1106) and (1298, 1106), should be drawn. The column is thin (about 5 square yalms, estimated from the 3D view), but each stands in a ring of posts about 13 px wide. No remark names them, so they are left out.
+- Whether the two columns on each terrace should be pale too. F006 suggested it; the remark names the outer walls only, so they are at full strength. The other maps of the zone are not in the sandbox, so whether they do the same is not checked.

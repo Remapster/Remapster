@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/11",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -72,6 +72,31 @@
     "decorator:platform-stencil": "followed: teleporter-hall at (982, 982) and teleporter-balcony at (1024, 955) are the stencil, upright and 20 px square; the old squares are gone"
    },
    "summary": "Both remarks are followed: the red arrow is gone and the ledge runs whole, and the two teleporter platforms are the stencil at 20 px in their places. The way from the hall to Mount Zhayolm is open and matches the game map. One low question for the editors is left: whether the walls of the lower hall, which nobody can get into, become paler."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T06:27Z",
+   "reviewed": {
+    "decor.svg": "9c159103e88c093f6207cc729599593655db2804",
+    "drawing.svg": "2a72fd213cefc39ecd61ed3fb7a823b8568732d3",
+    "labels.json": "91b6273ce6b6b7b73bfebc8ab2c806aa338c6fd4",
+    "map.svg": "b3a3d568736f041e26fe90a7265856e126c7c48c"
+   },
+   "coverage": {
+    "G-7": "empty paper, only the west corner of the lower hall touches its edge; right, the game map has nothing here",
+    "H-7": "wall-1, wall-tc6f88 and wall-t3059b are pale as asked; the ledge is whole and full, no arrow; the two columns are still full strength",
+    "G-9": "corridor corner and the narrow doorway at (960, 1184) open, walls joined, the way on fades",
+    "H-9": "stairs from wall to wall, doorways at (1024, 1120) and (992, 1152) open at true width, walls joined",
+    "G-10": "west half of the exit arrow, on clear paper",
+    "H-10": "exit arrow points south from the end of the way, its name below it, clear of all lines",
+    "I-7": "empty paper, only the east corner of the lower hall touches its edge; right, the game map has nothing here",
+    "H-8": "hall walls full and joined, platform in place, corridor open through the doorway of _209"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: wall-1, wall-tc6f88 and wall-t3059b have data-unreached and show at half opacity; the ledge, the walls of the hall and the floor are unchanged, and there is no arrow"
+   },
+   "summary": "The change of this ticket is on the map: the outer walls of the lower hall are pale, while the ledge, the walls of the hall and the floor are as before, and no red arrow came back. The way from the hall to Mount Zhayolm is open and matches the game map. One low question for the editors is left: whether the two columns in the lower hall become pale too."
   }
  ],
  "findings": [
@@ -311,7 +336,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Do the walls of the lower hall become paler?",
@@ -319,6 +344,44 @@
    "history": [
     {
      "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Akaden's yes is in the remark ticket-2026-12-31, and the three outer walls are pale on the map. The remark does not name the two columns, which this finding also listed; they are a question of their own in this review."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "data",
+   "cell": "H-7/b4",
+   "box": [
+    990,
+    948,
+    1058,
+    959
+   ],
+   "ids": [
+    "wall-t2c83a",
+    "wall-t5e39c"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "Do the two columns in the lower hall become pale too?",
+   "text": "The outer walls of the lower hall are now pale, but the two columns in it, wall-t2c83a at (996, 954) and wall-t5e39c at (1052, 954), are at full strength and are the darkest things in the pale part. F-03 gives every wall of a part nobody can reach half opacity; the remark ticket-2026-12-31 says the outer walls only and does not name the columns, so the cartographer rightly left them. The cartographer and the decorator both ask for a look at the other maps of the zone and the Remnants maps (Z-01), which cannot be seen from here. If the columns are pale there, or an editor wants them so, the cartographer puts data-unreached=\"1\" on these two. If not, the drawing stays as it is.",
+   "history": [
+    {
+     "loop": 4,
      "round": 0,
      "by": "reviewer",
      "status": "open",

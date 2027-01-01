@@ -36,12 +36,27 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cc0f449dff3b2dd25c409828da92cff3e3ba3938",
+    "features.geojson": "1a0d15c1d98369fc037fe81c6c88fb72136c53e3",
+    "frame.json": "9a48007401dae3db9bc637d37c783f094dd8af21",
+    "trim.json": "9e58dea704cd392affd4a71b279f18410f6444a0",
+    "walkable.geojson": "b7f101a2feee52951d22dca620150399aa96fa0d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "glen-ford",
-   "text": "The east half of Witchfire Glen lies across the stream. The data lets people wade it (its floor crosses at about 816,716), so the shore lines there are no walls and the half is not cut off.",
    "applies_to": {
     "box": [
      806,
@@ -50,7 +65,9 @@
      748
     ]
    },
+   "id": "glen-ford",
    "meant": true,
+   "text": "The east half of Witchfire Glen lies across the stream. The data lets people wade it (its floor crosses at about 816,716), so the shore lines there are no walls and the half is not cut off.",
    "for": [
     "decorator",
     "reviewer"
@@ -60,8 +77,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ponds",
-   "text": "The nine ponds are cut out of the floor, about 1 px wider than their shores, so that your thin edge line shows whole. Keep the ponds as they were: do not grow them to the holes. The shores of the stream between them are drawn.",
    "applies_to": {
     "box": [
      752,
@@ -70,6 +85,8 @@
      706
     ]
    },
+   "id": "ponds",
+   "text": "The nine ponds are cut out of the floor, about 1 px wider than their shores, so that your thin edge line shows whole. Keep the ponds as they were: do not grow them to the holes. The shores of the stream between them are drawn.",
    "for": [
     "decorator"
    ],
@@ -78,8 +95,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "streams",
-   "text": "The streams between the fields are the empty channels between two walls, wanted as water from end to end. Their banks were moved about 1 px outwards so that the water shows between the lines. The thin shore line at each mouth is where field and water meet.",
    "applies_to": {
     "box": [
      895,
@@ -88,6 +103,8 @@
      828
     ]
    },
+   "id": "streams",
+   "text": "The streams between the fields are the empty channels between two walls, wanted as water from end to end. Their banks were moved about 1 px outwards so that the water shows between the lines. The thin shore line at each mouth is where field and water meet.",
    "for": [
     "decorator"
    ],
@@ -96,8 +113,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "streams-west",
-   "text": "As remark streams: two channels here, and one more at 746 to 768, 1632 to 1762, under the bridge.",
    "applies_to": {
     "box": [
      670,
@@ -106,6 +121,8 @@
      1500
     ]
    },
+   "id": "streams-west",
+   "text": "As remark streams: two channels here, and one more at 746 to 768, 1632 to 1762, under the bridge.",
    "for": [
     "decorator"
    ],
@@ -114,8 +131,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stream-floor",
-   "text": "The data has small patches of floor in the narrow parts of the streams, on their steep beds. They are water on the game map and are left out as floor. Whether players can slide down a stream from field to field is not settled.",
    "applies_to": {
     "box": [
      700,
@@ -124,6 +139,8 @@
      1500
     ]
    },
+   "id": "stream-floor",
+   "text": "The data has small patches of floor in the narrow parts of the streams, on their steep beds. They are water on the game map and are left out as floor. Whether players can slide down a stream from field to field is not settled.",
    "for": [
     "reviewer"
    ],
@@ -132,8 +149,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lake-shore",
-   "text": "The two lines east of the guntower field are the shores of the water the game map draws there, taken from the game map: the data has only unreached land. The water between them is yours; it fades out at the east, so both lines end free. The wall across at x 1250 is where walked floor ends.",
    "applies_to": {
     "box": [
      1248,
@@ -142,6 +157,8 @@
      1262
     ]
    },
+   "id": "lake-shore",
+   "text": "The two lines east of the guntower field are the shores of the water the game map draws there, taken from the game map: the data has only unreached land. The water between them is yours; it fades out at the east, so both lines end free. The wall across at x 1250 is where walked floor ends.",
    "for": [
     "decorator",
     "reviewer"
@@ -151,8 +168,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "gates",
-   "text": "The three gate houses are drawn as pairs of towers, with the way between them widened from about 5 to 8 px so that it stays open to the eye. The game map does not draw them. The other two are at 1535,542 and 384,1820.",
    "applies_to": {
     "box": [
      1296,
@@ -161,17 +176,17 @@
      466
     ]
    },
+   "id": "gates",
+   "text": "The three gate houses are drawn as pairs of towers, with the way between them widened from about 5 to 8 px. The game map does not draw them. The other two are at 1535,542 and 384,1820. In each, the northern gate is down and fills the way from tower to tower: _2h0 at 1312,455, _2h1 at 1536,539 and _2h2 at 384,1817. These take the mark of a shut gate (R-03); walls and floor go on through them. The southern gate of each house, about 6 px further south, is raised and takes none. Nor does the hut's door, _2h3.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "gun-platforms",
-   "text": "Eight stone gun platforms, about 4 yalm high, each with a wooden ramp: laid floor and a wall open at the ramp. The game map does not draw them. At 1163,988; 1152,1164; 1176,1218; 1288,667; 1479,705; 1247,830; 1281,1346; 1291,861. No stairs: the ramps are plain.",
    "applies_to": {
     "box": [
      1140,
@@ -180,6 +195,8 @@
      1230
     ]
    },
+   "id": "gun-platforms",
+   "text": "Eight stone gun platforms, about 4 yalm high, each with a wooden ramp: laid floor and a wall open at the ramp. The game map does not draw them. At 1163,988; 1152,1164; 1176,1218; 1288,667; 1479,705; 1247,830; 1281,1346; 1291,861. No stairs: the ramps are plain.",
    "for": [
     "decorator",
     "reviewer"
@@ -189,8 +206,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "guntower",
-   "text": "The outline is Grauberg Guntower, which nobody can enter: a landmark and its label belong here.",
    "applies_to": {
     "box": [
      1146,
@@ -199,6 +214,8 @@
      1081
     ]
    },
+   "id": "guntower",
+   "text": "The outline is Grauberg Guntower, which nobody can enter: a landmark and its label belong here.",
    "for": [
     "decorator"
    ],
@@ -207,8 +224,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hut",
-   "text": "The wooden hut stands on a raised porch: laid floor with a built edge, open at the steps in the west (north end) and the east. House and porch are drawn 2 to 3 px larger north-south than in the data, so that floor shows between their lines. The house is closed: the data gives no floor inside that players reach. Its door is on the north side at 656,1568. The steps are plain floor.",
    "applies_to": {
     "box": [
      643,
@@ -217,6 +232,8 @@
      1581
     ]
    },
+   "id": "hut",
+   "text": "The wooden hut stands on a raised porch: laid floor with a built edge, open at the steps in the west (north end) and the east. House and porch are drawn 2 to 3 px larger north-south than in the data, so that floor shows between their lines. The house is closed: the data gives no floor inside that players reach. Its door is on the north side at 656,1568. The steps are plain floor.",
    "for": [
     "decorator",
     "reviewer"
@@ -226,8 +243,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "skyrend-stones",
-   "text": "Only the six big standing stones of Skyrend are drawn. Smaller ones, 4 to 5 px across, run from here in a row south-east to about 872,977, and are left out as too small for walls; stencils could show them.",
    "applies_to": {
     "box": [
      455,
@@ -236,6 +251,8 @@
      1010
     ]
    },
+   "id": "skyrend-stones",
+   "text": "Only the six big standing stones of Skyrend are drawn. Smaller ones, 4 to 5 px across, run from here in a row south-east to about 872,977, and are left out as too small for walls; stencils could show them.",
    "for": [
     "decorator"
    ],
@@ -244,8 +261,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "skyrend-west",
-   "text": "The floor goes on west of where the game map ends, to the straight edge at x 320, where the ground drops about 12 yalm to land nobody reaches. That land is left out, as on the game map.",
    "applies_to": {
     "box": [
      318,
@@ -254,17 +269,18 @@
      1060
     ]
    },
+   "id": "skyrend-west",
+   "text": "A row of boulders, over 2 yalms high, closes the neck from rock to rock at x 377 to 382, so wall-3 runs across it at x 380. The ground behind it, to the straight edge at x 320, is a part nobody can reach: its floor stays and its line, wall-965, is paler. Nothing that invites players there, such as a label or an arrow, belongs on it. The game map ends at about the same place as the boulders.",
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "caves",
-   "text": "Eight small dead-end caves are drawn as covered ways, closed at the inner end. The game map has none of them. This one is at F-12; the others are named cave-2 to cave-8 in the brief.",
    "applies_to": {
     "box": [
      788,
@@ -273,6 +289,8 @@
      1562
     ]
    },
+   "id": "caves",
+   "text": "Eight small dead-end caves are drawn as covered ways, closed at the inner end. The game map has none of them. This one is at F-12; the others are named cave-2 to cave-8 in the brief.",
    "for": [
     "decorator",
     "reviewer"
@@ -282,8 +300,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hut-south-field",
-   "text": "A second wooden hut, with its back in the cliff: a closed outline with no floor inside. A wooden stair leads down from its south front, about x 870 to 874, y 1278 to 1283; it is left as plain floor. The lean-to at its east side is left out.",
    "applies_to": {
     "box": [
      864,
@@ -292,6 +308,8 @@
      1284
     ]
    },
+   "id": "hut-south-field",
+   "text": "A second wooden hut, with its back in the cliff: a closed outline with no floor inside. A wooden stair leads down from its south front, about x 870 to 874, y 1278 to 1283; it is left as plain floor. The lean-to at its east side is left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -301,8 +319,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "bridge-deck",
-   "text": "The deck of the wooden bridge is laid floor. It is drawn 9 px wide instead of about 7 so that it stays open between its edges.",
    "applies_to": {
     "box": [
      741,
@@ -311,6 +327,8 @@
      1729
     ]
    },
+   "id": "bridge-deck",
+   "text": "The deck of the wooden bridge is laid floor. It is drawn 9 px wide instead of about 7 so that it stays open between its edges.",
    "for": [
     "decorator",
     "reviewer"
@@ -349,6 +367,21 @@
    },
    "outputs": {
     "drawing.svg": "5a52ff16903080478c3dd0a4ff07724faaf4c134"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cc0f449dff3b2dd25c409828da92cff3e3ba3938",
+    "features.geojson": "1a0d15c1d98369fc037fe81c6c88fb72136c53e3",
+    "frame.json": "9a48007401dae3db9bc637d37c783f094dd8af21",
+    "trim.json": "9e58dea704cd392affd4a71b279f18410f6444a0",
+    "walkable.geojson": "b7f101a2feee52951d22dca620150399aa96fa0d"
+   },
+   "outputs": {
+    "drawing.svg": "0b8ee3941472dcc863efeeb5d4c8cf149fe16659"
    }
   }
  ]

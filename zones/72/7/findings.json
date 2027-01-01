@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/7",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -69,6 +69,30 @@
     "decorator:platform-stencil": "followed"
    },
    "summary": "The red arrow at the hall's ledge is gone and the ledge runs on without a gap; both teleporter platforms now carry their stencil at the asked places and size. Ways, doorways, stairs and the exit's name are clear. Nothing for a role to fix; two low questions go to the editors."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T07:22Z",
+   "reviewed": {
+    "decor.svg": "f4aabcbc427f26ad0b2cc65f3f4f5f314d7cf0c9",
+    "drawing.svg": "48cc04e00593687c38bca49f8b1002c5b912fc23",
+    "labels.json": "9f5bdfda7da146bd6421482264867fe2e70c5e46",
+    "map.svg": "d4d3509a6b28bceca282c46dcf38407425a0309b"
+   },
+   "coverage": {
+    "G-7": "only paper; the tip of the pale terrace ends at its south edge",
+    "G-8": "wall-1 is pale all round the low terrace; the ledge and both columns keep full strength, no arrow; at its two joints with the hall a dark stub under 2 px shows on the pale line (raised for compose)",
+    "H-7": "the exit's name is clear of lines; its arrow starts at the end of the way past the exit",
+    "I-7": "the way past the exit fades out; the narrow doorway at wall-5 and wall-6 is open",
+    "H-8": "hall walls and ledge at full strength; door _205 has its opening between wall-tddeb7 and wall-t38a9a; stairs thin",
+    "I-8": "corridor walls join, its doorways are open",
+    "G-9": "only paper; the south tip of the terrace ends just above it, in G-8"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The outer walls of the low terrace are pale, as the ticket asks; the ledge, the hall's walls, the columns and the floor keep their strength, and no arrow came back. Ways, doorways, stairs and the exit's name are clear. Nothing for a role to fix; one low blemish at the two joints goes to compose."
   }
  ],
  "findings": [
@@ -252,7 +276,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Question to the editors: is the low court a part nobody can reach (F-03)?",
@@ -264,6 +288,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Akaden decided it on 2026-12-31 (ticket-2026-12-31): wall-1 is pale now, and the ledge, the hall's walls and the columns are not"
     }
    ]
   },
@@ -287,6 +318,45 @@
    "history": [
     {
      "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the brief still has teleporter_c at (980, 988), while the platform is drawn at (982, 1066); a question for the editors, nothing for a role"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "compose",
+   "cell": "G-8/d4",
+   "box": [
+    959,
+    969,
+    965,
+    1079
+   ],
+   "ids": [
+    "wall-1",
+    "wall-tfc815",
+    "wall-t70d6d"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "A dark stub at each end of the pale terrace wall",
+   "text": "Where wall-1 (pale) meets the hall's corner at (964, 971) and (964, 1077), the last piece of it, from about x 960.8 to the hall's wall at 962.5, has full strength. In map.svg the corner pieces that compose adds to wall-tfc815 and wall-t70d6d run 3.2 px west along the pale line. Close up it reads as a small dark tooth; at normal size it hardly shows. drawing.svg is right: the lines meet on one point. Right: no full-strength corner piece along a line with data-unreached, so that the pale line runs up to the hall's wall.",
+   "history": [
+    {
+     "loop": 4,
      "round": 0,
      "by": "reviewer",
      "status": "open",

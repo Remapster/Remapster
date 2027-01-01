@@ -1,5 +1,7 @@
 # Quicksand Caves, map 208/6, r1
 
+> Out of date since 2027-01-01: the sand pit at E-7. Its rim is whole and has a red one-way arrow, as people drop in and cannot climb out. Akaden's remarks `pit-rim-whole` and `pit-drop-arrow` say so.
+
 ## Findings of this round
 - F001, lighter tone at the exit hall: refused, for compose. No true height setting lightens the hall. compose gives the whole climb from the corridor's low end to the hall one step, that of the low end. The heights are left as measured.
 - F002, big rocks: fixed. Four rocks as named, and a fifth of the same size at the crossing.

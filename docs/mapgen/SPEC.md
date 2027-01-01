@@ -1285,7 +1285,7 @@ Added 2026-12-20: `check` no longer runs at the end of a run: no role read its r
 
 **Wrappers.** `mg` (mapgen), `mgpy` (Python with the packages the tools need) and `xi` (ximap), at the repository root and in each sandbox, with `.cmd` twins for Windows. They run from any folder. On Windows the agents call the same three as elsewhere, through Git Bash; the `.cmd` files are for PowerShell and cmd, which break an argument with `<`, `>`, `"`, `&` or `|`. `tools/mapgen/gitbash.sh` hands each argument on as it was typed: only a path of Git Bash (`/c/work`, `/tmp/x`, also behind `--into=`) becomes the Windows path.
 
-**Doors.** A room outline is open at each of its doors and nowhere else. The cartographer draws the openings; there are no door symbols. One exception (R-03; Akaden, 2026-12-31): a gate that stands shut across an open way is two thin `rm-f-ink` bars in the decor, on `decorations`, where a remark asks for it, with `rm-f-gate_locked` between them when it needs a key, a lockpick or an item. It is a drawing instruction: no tool looks for such gates.
+**Doors.** A room outline is open at each of its doors and nowhere else. The cartographer draws the openings; there are no door symbols. One exception (R-03; Akaden, 2026-12-31): a gate that stands shut across an open way is two thin `rm-f-ink` bars in the decor, on `decorations`, where a remark asks for it, with `rm-f-gate_locked` between them when it needs a key, a lockpick, an item or several players on a switch. It is a drawing instruction: no tool looks for such gates.
 
 ## 30. Wall lines from the textured geometry
 

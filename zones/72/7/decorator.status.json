@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -62,11 +62,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f490d284bdc0127beb1b9cb2a631f04be45fa68c",
+    "drawing.svg": "48cc04e00593687c38bca49f8b1002c5b912fc23",
+    "edges.geojson": "408a157aae12396ca12b579b2b83a1ba851cc6e4",
+    "features.geojson": "1f35fc3ee72b5a0d5c34903fbc0e1acc67c31c9c",
+    "frame.json": "90d2e278a9d796056db50f990d6e6646f283d9ca",
+    "trim.json": "d7de90bbfc9faf9c349f361f9584b9bd13ffa000",
+    "walkable.geojson": "8a1570f1f95e16d8e196388e0b79038244dbd3f8"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-arrow-at-hall-ledge",
    "applies_to": {
     "box": [
      900,
@@ -75,17 +88,16 @@
      1090
     ]
    },
-   "text": "The ledge in the hall has no red arrow on purpose (no-drop-low-hall): an unseen wall stops people there, in the game and in stops.geojson. The cartographer's hall-ledge note still says an arrow may fit; that no longer holds. The ledge line stays, without a gap.",
+   "id": "no-arrow-at-hall-ledge",
+   "text": "The ledge in the hall has no red arrow on purpose (no-drop-low-hall): an unseen wall stops people there, in the game and in stops.geojson. The ledge line stays at full strength, without a gap. The low terrace behind it has pale outer walls on purpose (ticket-2026-12-31); no decor lies on it. The platform at (955, 1024) stands on the upper, round terrace, which people reach, so it keeps its full colour.",
    "for": [
-    "reviewer",
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "platform-size",
    "applies_to": {
     "box": [
      941,
@@ -94,6 +106,7 @@
      1080
     ]
    },
+   "id": "platform-size",
    "text": "The two teleporter platforms are the stencil teleporter-aht-urhgan at 20 px, smaller than its own 24 px, on purpose (platform-stencil). The pale blue disc is the stencil's own, no water.",
    "for": [
     "reviewer"

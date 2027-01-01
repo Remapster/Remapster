@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,6 +33,30 @@
     "trim.json": "bbbd6ad45a0d8f9d8196d12d2ea107b92adf4a2d",
     "walkable.geojson": "03feb2eb2097800b789be3d7447869d3b39700ca"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "5bff24f4e9f9f0389af07d57ef58ecdad7e8e5e7",
+    "drawing.svg": "9e096523a2b7665b54ee51ee9f42b55063f79c19",
+    "edges.geojson": "e86307cbb3e6c2fc7e34c9c6655b11d037d3502a",
+    "features.geojson": "23e73ae46d44c428a723c3fe00f6c316974fb130",
+    "frame.json": "e5d7e038c9dcef5abfc86f350e12921efdad4596",
+    "trim.json": "bbbd6ad45a0d8f9d8196d12d2ea107b92adf4a2d",
+    "walkable.geojson": "03feb2eb2097800b789be3d7447869d3b39700ca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -46,13 +70,13 @@
     ]
    },
    "id": "rock-steps",
-   "text": "The nine tunnel bends with stair lines are steps in the natural rock: the texture shows ridges across the climb there, and 3D views in the northwest tunnel show real treads. The game map does not draw them. The sloping floor between the bends has no such ridges and stays plain.",
+   "text": "The nine tunnel bends with stair lines are steps in the natural rock: the texture shows ridges across the climb there, and 3D views in the northwest, west and east tunnels show real treads. The game map does not draw them. The sloping floor between the bends has no such ridges and stays plain.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -64,13 +88,31 @@
     ]
    },
    "id": "drop-arrows",
-   "text": "The red arrows in the two big halls point north, from the high south part down to the low north part, about 4 yalm. The game map does not draw this drop.",
+   "text": "The red arrows in the two big halls point north, from the high south part down to the low north part, about 4 yalm. The game map does not draw this drop. They stay where they are, as ten-free-columns asks. Neither touches a column: wall-31 and wall-32 are well clear. The nearest is wall-30 at (1101, 1355): about 1 px lies between its line and the head of the east arrow, less than the 2 px of E-09, and the arrow's light border reaches its line. If that is too close, moving the arrow about 4 px west is enough, but that needs an editor's word.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
+  },
+  {
+   "id": "strange-apparatus",
+   "applies_to": {
+    "box": [
+     379,
+     1474,
+     706,
+     1534
+    ]
+   },
+   "text": "The Strange Apparatus and its name stand on this map on purpose, though 193/14 has the room too (remark strange-apparatus, E-16). The game map prints neither. No key, sack or gate belongs there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -89,6 +131,42 @@
    "outputs": {
     "decor.svg": "c157b17d8ae5549d71e5237f4b3b2c0cb29bfc27",
     "labels.json": "85163c9c0b970d63014d0096d578673eec4b628b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "5bff24f4e9f9f0389af07d57ef58ecdad7e8e5e7",
+    "drawing.svg": "4426d869ff3affb95567a0420f55246238fef8f5",
+    "edges.geojson": "e86307cbb3e6c2fc7e34c9c6655b11d037d3502a",
+    "features.geojson": "23e73ae46d44c428a723c3fe00f6c316974fb130",
+    "frame.json": "e5d7e038c9dcef5abfc86f350e12921efdad4596",
+    "trim.json": "bbbd6ad45a0d8f9d8196d12d2ea107b92adf4a2d",
+    "walkable.geojson": "03feb2eb2097800b789be3d7447869d3b39700ca"
+   },
+   "outputs": {
+    "decor.svg": "1b0764b87464519fbe1e12fb8213894d0c487aa9",
+    "labels.json": "31fed23552083c97316f2b01f0b65cc2c11f793f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "5bff24f4e9f9f0389af07d57ef58ecdad7e8e5e7",
+    "drawing.svg": "9e096523a2b7665b54ee51ee9f42b55063f79c19",
+    "edges.geojson": "e86307cbb3e6c2fc7e34c9c6655b11d037d3502a",
+    "features.geojson": "23e73ae46d44c428a723c3fe00f6c316974fb130",
+    "frame.json": "e5d7e038c9dcef5abfc86f350e12921efdad4596",
+    "trim.json": "bbbd6ad45a0d8f9d8196d12d2ea107b92adf4a2d",
+    "walkable.geojson": "03feb2eb2097800b789be3d7447869d3b39700ca"
+   },
+   "outputs": {
+    "decor.svg": "1b0764b87464519fbe1e12fb8213894d0c487aa9",
+    "labels.json": "24e60f49fea859b31c17e9a4f339bff3132d53b5"
    }
   }
  ]

@@ -1,5 +1,7 @@
 # Decorator, map 208/6, round r0
 
+> Out of date since 2027-01-01: the sand pit at E-7. Its rim is whole and has a red one-way arrow, as people drop in and cannot climb out. Akaden's remarks `pit-rim-whole` and `pit-drop-arrow` say so.
+
 There were no findings and no feedback.
 
 - **Labels**: two exits, both "Western Altepa Desert", broken into lines as on the game map. The south-east one stands lower than the game map prints it, because the hall is drawn farther south. The north-west one is not on the game map; it stands clear of the grid line above its arrow.

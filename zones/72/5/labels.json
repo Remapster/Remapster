@@ -21,24 +21,24 @@
       "type": "place"
     },
     {
-      "id": "teleport-name.whitegate",
-      "type": "door",
       "anchor": {
         "map": [
           1349,
           1088
         ]
       },
+      "id": "teleport-name.whitegate",
       "label": {
-        "text": "Aht Urhgan Whitegate",
+        "align": "left",
         "offset": [
           -35,
           92
         ],
-        "align": "left",
+        "text": "Aht Urhgan Whitegate",
         "valign": "middle"
       },
       "leader": {
+        "attach": "top",
         "points": [
           [
             -33,
@@ -46,30 +46,50 @@
           ]
         ],
         "shape": "straight",
-        "start": "dot",
-        "attach": "top"
+        "start": "dot"
       },
-      "note": "brief: Exits, Runic Portal to Aht Urhgan Whitegate (50) at (1351, 1061) and (1351, 1129), set by hand; N-02. The platform between them is the only one in the hall. The leader goes round the end of the ledge and crosses only the hall's south wall."
+      "note": "brief: Exits, Runic Portal to Aht Urhgan Whitegate (50) at (1351, 1061) and (1351, 1129), set by hand; N-02. The platform between them is the only one in the hall. The leader goes round the end of the ledge and crosses only the hall's south wall.",
+      "type": "door"
     },
     {
-      "id": "region.nyzul-isle-staging-point",
-      "type": "region",
       "anchor": {
         "map": [
           1420,
           1080
         ]
       },
+      "id": "region.nyzul-isle-staging-point",
       "label": {
-        "text": "Nyzul Isle\nStaging Point",
+        "align": "left",
         "offset": [
           0,
           0
         ],
-        "align": "left",
+        "text": "Nyzul Isle\nStaging Point",
         "valign": "middle"
       },
-      "note": "feedback: staging-point-name; not on the game map"
+      "note": "feedback: staging-point-name; not on the game map",
+      "type": "region"
+    },
+    {
+      "id": "region.nyzul-isle-stair",
+      "type": "region",
+      "anchor": {
+        "map": [
+          1160,
+          1036
+        ]
+      },
+      "label": {
+        "text": "Nyzul\nIsle",
+        "offset": [
+          0,
+          0
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "feedback: nyzul-isle-at-the-stair; N-01; not on the game map. On two lines, as one line (123 px) does not fit between the walls at x 1100 and 1219; 9 px higher than the remark says, clear of the wall at y 1076."
     }
   ],
   "units": "px"

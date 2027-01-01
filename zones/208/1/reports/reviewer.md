@@ -1,5 +1,7 @@
 # Review r0 of 208/1 (regeneration ticket)
 
+> Out of date since 2027-01-01: the south ends of the great hall and the square hall. There is no open sand below the halls. People drop onto a shelf, and from it to the west or to the east, and the two sides are not joined. Akaden's remarks `hall-south-shelves` and `hall-south-three-arrows` say how it is drawn now.
+
 All 50 cells looked at. No finding, none open. Both changed remarks are followed.
 
 - `hall-south-edges-whole`: `ledge-1` and `ledge-4` run through the points the remark gives and join `ledge-t33952` and `ledge-tdee9b`. The slabs keep their own ledges, and the sand between them is open floor.

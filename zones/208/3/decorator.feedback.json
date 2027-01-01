@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "weight-gates",
+   "by": "Akaden",
+   "at": "2027-01-01",
+   "kind": "draw",
+   "text": "The map has been drawn like this since 2027-01-01, so nothing is to do as long as it looks so: keep it, and draw it again in a new drawing. The 2 gates of this map that open by weight, each with the seal in front of it that opens it. The gate: a gate that stands shut across an open way (R-03), in the yellow form: two bars, closed shapes 1.5 px thick and 6 px apart, rm-f-ink, straight across the way from wall to wall on the middle of the door, and the space between them filled with rm-f-gate_locked up to the inner edges of the walls. The seal: two rings, closed shapes in rm-f-ink like the bars, the outer one 2.25 px wide with radius 13 outside, the inner one 2 px wide with radius 6 outside, with no fill, since people walk over it (L-11). All on decorations. In px: _5s0 in E-7 at (621,896), bars from north to south, its seal at (653,896); _5s1 in F-10 at (787,1280), bars from north to south, its seal at (755,1280). No name, no red key, no arrow.",
+   "why": "Akaden, 2027-01-01, on Map #3, E-7 and F-10: \"These gates are weight-activated by the seal in front of it.\" The client's data has 13 doors named Ornate Door in this zone and 13 round plates named switch, one in front of each. A gate opens when enough weight stands on its seal, or for one player with the key item Loadstone (bg-wiki), so it is yellow (R-03), as the Banishing Gates of Garlaige Citadel are.",
+   "applies_to": {
+    "box": [
+     151.2,
+     220.0,
+     200.8,
+     324.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "pit-drop-arrow",
+   "by": "Akaden",
+   "at": "2027-01-01",
+   "kind": "draw",
+   "text": "The map already shows this; keep it, and when the map is drawn again, draw it again. K-6, the sand pit: one small red one-way arrow (R-07, E-09), K 0.4, across the rim at (1360,746), where people walk in from the cave in the west. It points east and a little north (rotate -27), so that its head stays clear of the dashed tunnel under the pit. It is for the rim; the trap floor in the middle gets no sign and no label of its own (R-07).",
+   "why": "Akaden, 2027-01-01: draw this pit like the two on Map #2 (208/2, E-11 and M-9), with the rim whole and one small red arrow into it. Not tried in the game here. In the collision it is the same kind of pit, and a simulated walker finds no way out over the rim, as at those two, where the tester did not get out either. The trap floor drops people about 15 yalms into the lower tunnel of this same map. People drop over the rim one way, so it has the line without a gap (W-05) and the red arrow (R-07).",
+   "applies_to": {
+    "box": [
+     336.0,
+     178.0,
+     358.0,
+     196.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

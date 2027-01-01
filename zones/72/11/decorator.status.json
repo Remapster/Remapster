@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -62,6 +62,20 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f8a64ea92284a66c5ce6ad0da4e40fa61a4f3cbc",
+    "drawing.svg": "2a72fd213cefc39ecd61ed3fb7a823b8568732d3",
+    "edges.geojson": "85022b2576b23713c8aa0db99fd1ddfc97ea29b2",
+    "features.geojson": "b2cc6395d2f1a79f03519f5c16d7b8f477197bed",
+    "frame.json": "f624bddb7d4bb7e6c98fb42d8e97f57770b91183",
+    "trim.json": "ac16014072ffc18c3f0c4c75e7d1833bd8bc9e5f",
+    "walkable.geojson": "9948b46fc490bd6706c68efd0231c9ef1c860ba9"
+   }
   }
  ],
  "handoff": [
@@ -85,7 +99,7 @@
   },
   {
    "id": "no-drop-arrow",
-   "text": "No red arrow stands at the edge between the hall and the lower hall, on purpose: the remark no-drop-low-hall says that nobody can drop there. The ledge line stays whole.",
+   "text": "No red arrow stands at the edge between the hall and the lower hall, on purpose: the remark no-drop-low-hall says that nobody can drop there. The ledge line stays whole and at full strength.",
    "applies_to": {
     "box": [
      960,
@@ -99,17 +113,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "lower-hall-unreached",
-   "text": "The lower hall counts as out of reach: the remark no-drop-low-hall says nobody can drop in, and F001 notes that no other way down was found. Its walls (wall-1, wall-tc6f88, wall-t3059b and the two columns) are drawn at full strength. F-03 has paler lines for a part nobody can reach, and F001 named that as the next step. Please decide whether they become paler. The ledge ledge-t87428 stays as it is, by the remark.",
+   "id": "columns-full-strength",
+   "text": "The outer walls of the lower hall are now pale, by the remark ticket-2026-12-31. The two small columns in it (wall-t2c83a, wall-t5e39c) are still at full strength, as that remark names the outer walls only. In the preview they stand out as the darkest things in the pale part. Please compare them with the other maps of the zone (Z-01); I see this map only.",
    "applies_to": {
     "box": [
-     960,
-     900,
-     1088,
-     966
+     990,
+     948,
+     1058,
+     959
     ]
    },
    "for": [
@@ -118,7 +132,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   }
  ],
  "pending": [

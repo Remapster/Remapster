@@ -1,32 +1,30 @@
 import json
 p='out/review-delta.json'; d=json.load(open(p))
-d['summary']="The five new remarks are followed: the Spire is a tower from the front on plain floor of the South-East Island, its name stands beside it without an arrow, the ruined wall in J-9 is closed, and all 36 grid pieces stand at the edges, off the floor. The pits and the fence yard of the earlier remarks are kept. Nothing new was found; F001 and F006 (low, compose) and F004 (low, data) stay open."
-d['remarks']={k:"followed" for k in ["cartographer:close-shut-ruin-door","cartographer:spire-ground-plain-floor","decorator:spire-tower-from-front","decorator:spire-no-exit-arrow","decorator:grid-signs-at-edges"]}
+d['summary']="The teleport in J-7 now has the name Hall of Transference, small and pale, with a leader to the device, as N-02 and the new remark ask. Nothing else looks changed: the Spire, the grid pieces, the brown pits and the fence yard are as the earlier remarks want them, and every way is open. Nothing new was found; F004 is fixed, and F001 and F006 (low, compose) stay open."
+d['remarks']={"decorator:ticket-2026-12-31":"followed"}
 d['new']=[]
 d['changes']=[
-{"id":"F001","status":"open","why":"Still mixed. wall-22 is now one line and tapers at both ends, and wall-23 is gone. Square ends are left at, for example, wall-9 at 854,887, wall-25 at 1238,1210, wall-27 at 1469,1232, wall-29 at 1597,1340 and wall-30 at both ends, beside tapered ones."},
-{"id":"F004","status":"open","why":"Looked at J-7 again: no name stands at 1277,922. It waits for the editors' answer on whether a device like this counts as an exit with a name."},
-{"id":"F006","status":"open","why":"Unchanged: drawing.svg has wall-96 from 867,1146, but on the finished map it still runs up to wall-54 at y 1141, so the gap is shut."}]
+{"id":"F001","status":"open","why":"Still mixed: square ends are left at, for example, wall-9 at 854,887, wall-25 at 1238,1210, wall-27 at 1469,1232, wall-29 at 1597,1340 and wall-30 at 1597,1392, beside tapered ones. It is for compose."},
+{"id":"F004","status":"fixed","why":"N-02 settles the question: a teleport to another zone has that zone's name. Hall of Transference now stands at about 1240,1024 in the door lettering, its leader ending on the device at 1277,928. The marker there carries zone 14 and the data has an event box on the device (e0g0), as on the memory receptacles, which speaks for a way out. The other four promyvion_exit markers carry no zone and rightly have no name."},
+{"id":"F006","status":"open","why":"Unchanged: drawing.svg has wall-96 from 867,1146, but on the finished map the line still runs up to wall-54 at y 1141, so the small gap is shut. It is for compose."}]
 json.dump(d,open(p,'w'),indent=1)
 r=open('out/report.md').read()
 i=r.index('## Routes'); j=r.index('## What I am unsure of')
 routes=r[i:j]
-import re
-routes=re.sub(r'- Exit to Spire of Holla \(K-8\) to the south-west tip.*?\n',"- Spire of Holla (K-7) to the island (K-9), by the way in K-8: plain floor with full lines, about 9 px wide at its narrowest and open through the gate at y 1088. The name beside the tower says where it leads.\n- Gate to the Spire (K-9) to the south-west tip of the South-East Island (H-11), by J-9, J-10, I-10, I-11: clear. The ruined wall in J-9 is closed now; people walk round either end of it.\n",routes)
-routes=routes.replace('- Exit to the','- Gate to the Spire to the')
-head="""# Review r0 of map 16/0, Promyvion - Holla (regeneration for the Spire, the ruin door and the grid signs)
+old="The device in J-7 has no name (F004)."
+assert old in routes
+routes=routes.replace(old,"The device in J-7 now has the name Hall of Transference: its leader crosses the south edge and reads as a leader, not as a wall.")
+head="""# Review r0 of map 16/0, Promyvion - Holla (regeneration for the name Hall of Transference)
 
-All 67 cells were looked at. The five new remarks are followed, and the pits and yard fences of the earlier remarks are still there. There is no new finding. F001 and F006 (low, for compose) and F004 (low, for the editors) stay open. Nothing sends the map back.
+All 67 cells were looked at. The new remark ticket-2026-12-31 is followed: the teleport in J-7 has its name. F004 is fixed with that. There is no new finding. F001 and F006 (low, for compose) stay open. Nothing sends the map back.
 
-The routes on the South-East Island and to the Spire were walked again on this map. On the other islands I looked at the ways in the zoom 2 pictures; the lines on the narrow gaps of the fence yard are kept from the last run, and the fill test was not run again.
+The whole map and its drawn part at zoom 2 were looked at again. Only the route past J-7 was walked anew; the other route lines are kept from the last runs, and the fill test on the fence yard was not run again.
 
 """
-tail="""## What I am unsure of
-
-- **The way to the Spire (K-8).** It is only about 9 px wide at y 1042 to 1056, as the remark gives it. The texture map shows the ground there about 16 px wide. It reads as open, so I raised nothing.
-- **grid-27 (L-5)** stands 4 px west of the place in the remark, so that no bar lies on the floor of the narrow neck. The remark allows for no floor under a piece, so I took it as right.
-- **grid-11, grid-27 and grid-32** reach the edge line with a side bar as well as with their foot. None lies on floor.
-- **The door in J-9.** I took it as shut because the remark says so and did not look at it in 3D.
+tail=r[j:]
+k=tail.index('- **Hall of Transferrence.**')
+tail=tail[:k]+"""- **Hall of Transference, way out or arrival.** The marker carries zone 14 and is set by hand; the data has an event box on the device but does not say what it does. I took it as a way out. Nobody tried it in the game for this review.
+- **Hall of Transference, lettering.** I could not compare it with 20/0, which is not in this folder. I judged it by N-02 and the sheet.
+- **Hall of Transference, place.** The name stands about 70 px below the device, between two islands. The leader makes clear what it belongs to. `svgq.py labels` prints a clearance of 0 px to wall-ta0d58 but calls the label clear; in the picture the nearest line is well over 3 px away.
 """
-k=r[j:].split('\n',2)[2]
-open('out/report.md','w').write(head+routes+tail+k)
+open('out/report.md','w').write(head+routes+tail)

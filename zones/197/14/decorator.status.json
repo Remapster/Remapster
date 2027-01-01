@@ -25,7 +25,7 @@
  "handoff": [
   {
    "id": "machine-landmark",
-   "text": "The game map does not draw the machine in the middle of the chamber. It is added as a landmark, as the cartographer suggested, because it is what the chamber holds and people walk round it. Its outline follows the texture map, simplified; the paper fill keeps it from reading as floor.",
+   "text": "The thing in the middle of the round chamber is the Strange Apparatus. Since 2026-12-31 it is the stencil rm-strange-apparatus with its name beside the chamber (remark strange-apparatus, E-16), in place of an outline of its own. The game map does not draw it; people walk round it.",
    "applies_to": {
     "feature": "machine"
    },
@@ -33,12 +33,12 @@
     "reviewer"
    ],
    "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
+   "by": "coordinator",
+   "at": "2026-12-31"
   },
   {
    "id": "no-labels",
-   "text": "labels.json is empty on purpose. The game map prints no name but the title, this map has no exits, and nothing marks which map a passage leads to (E-04). The data's name for the machine, dupricater, is an internal model name, so it is not used as a label.",
+   "text": "Since 2026-12-31 the map has one name, \"Strange Apparatus\" beside the round chamber (remark strange-apparatus, E-16). Otherwise it has none on purpose: the game map prints no name but the title, this map has no exits, and nothing marks which map a passage leads to (E-04). The data's name for the machine, dupricater, is an internal model name, so it is not used as a label.",
    "applies_to": {
     "box": [
      1248,
@@ -51,8 +51,8 @@
     "reviewer"
    ],
    "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
+   "by": "coordinator",
+   "at": "2026-12-31"
   },
   {
    "id": "cave-wall-left-out",

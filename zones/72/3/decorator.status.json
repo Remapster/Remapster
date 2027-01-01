@@ -62,6 +62,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2a148ac9dc3ab482eced23c11e3fcc15bb6b1fc6",
+    "drawing.svg": "264c6ccf6fa31837b59fd2d82c983b96897d8c61",
+    "edges.geojson": "8c5e991f5062566a4e38ee9ee201d39146e133d7",
+    "features.geojson": "10efa32be9254077aaecdd58d17f50f94e6147aa",
+    "frame.json": "13af7842bb3b65cbd5f9ae2d038e62d3327f7354",
+    "trim.json": "a4ca5df81a2ade2b9e6fb6759775d8d62bdc4067",
+    "walkable.geojson": "9dbcc97a25e8a780bd0769ca970e1da688abb129"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -84,7 +103,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "platforms-and-column-bases",
    "applies_to": {
     "box": [
      968,
@@ -93,6 +111,7 @@
      1136
     ]
    },
+   "id": "platforms-and-column-bases",
    "text": "The three teleporter platforms (ids teleporter.*) and the four low three-cornered column bases (column-base.*) are not on the game map; the texture and the height map show them. The platforms are the stencil teleporter-aht-urhgan at 20 px in place of its own 24, as platform-stencil asks. Its grey-blue disc belongs to the stencil and is no water, so F001 and F003 no longer describe how they look.",
    "for": [
     "reviewer"
@@ -102,7 +121,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "no-arrow-at-court",
    "applies_to": {
     "box": [
      955,
@@ -111,17 +129,17 @@
      1150
     ]
    },
-   "text": "There is no one-way arrow at the ledge between the hall and the low court, on purpose: no-drop-court says nobody can drop there. The ledge line stays whole. stops.geojson has an unseen wall along the same edge.",
+   "id": "no-arrow-at-court",
+   "text": "There is no one-way arrow at the ledge between the hall and the low court, on purpose: no-drop-court says nobody can drop there. The ledge line stays whole. stops.geojson has an unseen wall along the same edge. The outer wall of the court is pale since ticket-2026-12-31; nothing of the decor lies on the court, so the decor has nothing to make pale.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "remnants-named-twice",
    "applies_to": {
     "box": [
      1010,
@@ -130,6 +148,7 @@
      992
     ]
    },
+   "id": "remnants-named-twice",
    "text": "Bhaflau Remnants stands on the map twice, on purpose. The large one is where the game map prints it, under the title. The small pale one (door.bhaflau-remnants) names the way to that zone at (1026, 966), as N-02 asks since 2026-12-30. It has no arrow, as the brief gives the exit no id. If one name is enough, the small one is the one to take out.",
    "for": [
     "reviewer"
@@ -137,6 +156,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "dark-ends-at-court-wall",
+   "applies_to": {
+    "box": [
+     964,
+     1110,
+     1084,
+     1124
+    ]
+   },
+   "text": "In the preview, zoomed in 5 times, the pale outer wall of the court begins with a dark end about 3 px long at (971, 1118) and (1077, 1118), right under the ledge. It is hard to see at normal size. Nothing of the decor lies there. Perhaps it comes from the way the full and the pale line meet; if so, the other maps of the zone may have it too.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -208,6 +246,24 @@
    "outputs": {
     "decor.svg": "78a203ab5bfa53c6b3c5a9dc7448cbff13361985",
     "labels.json": "d1ace755ed896a9d97514e88cceddf94472b45d5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2a148ac9dc3ab482eced23c11e3fcc15bb6b1fc6",
+    "drawing.svg": "264c6ccf6fa31837b59fd2d82c983b96897d8c61",
+    "edges.geojson": "8c5e991f5062566a4e38ee9ee201d39146e133d7",
+    "features.geojson": "10efa32be9254077aaecdd58d17f50f94e6147aa",
+    "frame.json": "13af7842bb3b65cbd5f9ae2d038e62d3327f7354",
+    "trim.json": "a4ca5df81a2ade2b9e6fb6759775d8d62bdc4067",
+    "walkable.geojson": "9dbcc97a25e8a780bd0769ca970e1da688abb129"
+   },
+   "outputs": {
+    "decor.svg": "78a203ab5bfa53c6b3c5a9dc7448cbff13361985",
+    "labels.json": "d58a6a7842e24b23eba3ffb9fbff7336a23d0f15"
    }
   }
  ]

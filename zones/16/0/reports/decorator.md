@@ -2,6 +2,18 @@
 
 ## This run, round r0
 
+One new remark, no findings for the decorator.
+
+- ticket-2026-12-31: it holds, and is done. The round device in J-7 now has the name Hall of Transference, small and pale (type door), on two lines south of the island, with a thin line to a dot on the device.
+- Why it counts as a way out and not only a place of arrival: the brief's table of exits says it leads to zone 14, its marker carries that zone, and the data has an event box on the device (e0g0), as wide as those of the memory streams (3.5 yalms). A plain arrival in this data, z0g1, is a zone line marked as arrival.
+- The other four devices (886,863; 949,1059; 1342,1567; 1410,674) have smaller event boxes (2.8 yalms) and no zone. They get no name.
+- Why it has a line: on the floor beside the device the name crosses the island's west wall, and looks like the name of the whole island.
+- This answers F004 with a name. The handoff tells the reviewer.
+- Unchanged: decor.svg, and the name Spire of Holla. The remarks spire-tower-from-front, spire-no-exit-arrow and grid-signs-at-edges stay as done in the last run.
+- Looked at: the whole preview, J-7 close up beside the texture map, and the device in 3D. The label, leader and decor checks are clean, but for the note that Spire of Holla is 177 px from its exit, which is meant.
+
+## Earlier run, round r0 (ticket of the three Spire and grid remarks)
+
 Three remarks, no findings. All three are done.
 
 - spire-tower-from-front: the drawing from above (spire-platform, spire-outer, spire-tower, spire-core) is gone. The stencil spire stands in its place in its own size, 71 by 85 px, its middle at 1440,925 and its foot at y 966, with no paper colour under it.
@@ -45,4 +57,6 @@ There were no remarks and no findings for the decorator. The run is for the rema
 - Two things by the fences are left out, as the game map shows neither: the hanging growth over a round dark spot inside the yard, near 889,1113, and the four brick pillars round a low platform near 960,1056, beside a promyvion_exit marker. If the pillars are wanted, the other promyvion_exit places should be looked at too, so that all are treated alike.
 - The piece in K-7 (1393,866) stands on a slope: its left leg ends a few px above the edge line. The px of the remark are kept.
 - Four large pieces (K-9, E-5, D-7, K-5) have a corner of the foot 1.5 to 2.2 px past the middle of a slanted edge line. It hardly shows, so the px of the remark are kept.
-- The exit to Hall of Transferrence (F004) still has no name.
+- Hall of Transference: the data shows that something happens on the device and where it leads, not the event itself. If a check in the game shows that people only arrive there, the name has to go (N-02).
+- 20/0 is not in this folder, so its name was not compared. This one follows N-02. 20/0 may have no line to its device.
+- The name is spelled Hall of Transference, as in the brief's table of exits. F004 and older reports write Transferrence.

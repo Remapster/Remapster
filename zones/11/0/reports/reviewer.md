@@ -1,22 +1,29 @@
-# Review r0 (regeneration), map 11/0 Oldton Movalpolos
+# Review r0 (regeneration ticket of 2026-12-31), map 11/0 Oldton Movalpolos
 
-No findings. All five remarks are followed, and nothing of the wanted changes got lost.
+One low finding. The ticket's change is in: the outlines of all the big caverns, wall-87 to wall-123, are pale, at H-11, I-10 and I-11 too. The walls of the ways, the three brown pits and the timber hall keep their full strength, as the remarks have them. The ways stand out much better for it.
+
+## Raised
+
+- Low, cartographer, I-12 and J-12: the pale outlines wall-109 and wall-111 end blunt beside the signs of exits z0bg and z0be. An open end should run out to a point (W-10).
 
 ## Unsure, for the editors
 
-- **Can people get back up from the lower hall at K-10?** `hall-drop-k10` says no, tried in the game; the map follows it. The pictures say otherwise. In the height map and in 3D a ramp climbs from the lower hall (-20) at 1412,1306 north to the deck at -14, and a second one from there to the platform (-12). `stops.geojson` has no wall across the first ramp, only along its sides. The map also draws a second way round: the ramp at 1424,1328, the stairs at 1414,1340 and the west walk. If either can be walked, the red arrow drop-e goes (E-09, a ramp back up in the same hall), and the ledge stays. Please try the north ramp once more. I have not tried it.
+- **Can people fall into the green cave?** `stops.geojson` has eight short drops at its hub, 36 to 39 yalms down to the black plane, and nobody has tried them. The caverns are pale because nobody gets into them. If people can fall in there and walk on, the outline of that cave needs full strength (F-03).
+- **The green cave (H-10, H-11)** is a pond because the game map is green there. The brief lists no hollow with water on this map, and the data has only a black plane 60 yalm down. If it is dry, W-12 makes it a pit. I raised no finding: the ticket wants the ponds kept, and no remark names this cave.
+- **Can people get back up from the lower hall at K-10?** `hall-drop-k10` says no, tried in the game; the map follows it. The height map and the 3D view show a ramp from the lower hall (-20) at 1412,1306 north to the deck at -14. If it can be walked, the red arrow drop-e goes (E-09) and the ledge stays. I have not tried it.
 - **Exit z0ba** is cut off from the other exits on the map, as the remark wants. Whether people can drop from its walk at x 1456 is not known.
-- **The green cave (H-10, H-11)** is a pond because the game map is green there. The data has only a black plane 60 yalm down, and I could not see the water data. If it is dry, W-12 makes it a pit.
-- **The caves** are left as paper, as on the game map. Several outlines are open there, so they cannot be pits as drawn.
 
 ## Looked at and fine
 
-- The gaps at I-9 (wall-41) and F-10 (wall-37) look like the brown one at F-7 but are not black below: a rock pillar in one, scaffold in the other.
-- floor-57 (J-12) has solid sides again. That follows the newer rule for caves (E-02) and replaces the dashes of F005.
+- The brief calls the walkway at I-11 and the platform at F-13 out of reach. Both are ways on the game map, so their full strength is right.
+- The gaps at I-9 (wall-41) and F-10 (wall-37) stay unfilled: an earlier review found a rock pillar in one and scaffold in the other.
+- The doors the check flags are in the timber hall: trap doors and bays between timbers, no doorways that a wall closes.
+- The drops the check lists with no line are 2 yalm or less, at stairs, ramps and landings.
+- The other loose ends are cave outlines that the game map lets fade out too, and ends of ledges in the hall.
 
 ## Routes
 
-- Gusgen Mines (D-4) to North Gustaberg z0b2 (E-11), by E-5, E-7, F-7, F-9, F-10: clear, the pit at F-7 reads as a drop with a way on both sides.
+- Gusgen Mines (D-4) to North Gustaberg z0b2 (E-11), by E-5, E-7, F-7, F-9, F-10: clear. The pale caves no longer look like a second way round.
 - F-7 to G-7: ends at a closed edge over the cave, as on the game map; the other stub at G-8 leads south to H-8.
 - F-9 to H-9, H-8 and Newton Movalpolos z0b6 (J-8), by I-8: clear.
 - F-10 to the green cave (H-10), then to I-11 and I-10: clear, all arms open.

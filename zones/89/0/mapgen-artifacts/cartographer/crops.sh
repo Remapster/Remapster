@@ -1,2 +1,0 @@
-crp(){ n=$1; ./xi crop 89 0 "$2" "$3" --zoom $4 --maps ${5:-texture,walkable,height,gamemap} --out scratch/d$n >/dev/null 2>&1; cp "$(ls scratch/d$n/sheet*.png | head -1)" scratch/t$n.png; }
-crp 0 200,960 400,1090 4; crp 1 1230,1020 1480,1160 4; crp 2 1200,340 1330,440 5 texture,height; crp 3 1400,380 1540,500 5 texture,height; crp 4 400,930 600,1060 5; crp 5 630,1545 690,1595 10; crp 6 460,1600 560,1650 8 texture,walkable; crp 7 820,960 960,1060 5

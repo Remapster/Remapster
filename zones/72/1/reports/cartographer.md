@@ -18,3 +18,14 @@ There was no feedback and no finding.
 
 - F005: fixed. The two free pillars on the south terrace have closed outlines, on their traced lines. Nothing else in the drawing changed.
 - F001 asks the decorator to draw the same two pillars. The handoff asks that they are not drawn twice.
+
+# Run for the ticket of 2026-12-31, round r0
+
+- ticket-2026-12-31: done. The outer wall of the south terrace (wall-t9d5eb, both sides and the arc) has `data-unreached="1"` and is drawn pale. The ledge, the walls of the hall and the floor are unchanged, and there is no arrow.
+- The handoff no longer suggests an arrow at the ledge, and no longer says that the terrace is reached. This replaces "How people get down to the terrace" under Unsure above: nobody does.
+- No open findings.
+
+## Unsure
+
+- The two free pillars on the terrace (wall-t7c7a7, wall-t114b5) keep full lines, since the remark names the outer walls only. F-03 by itself would make every wall of such a part pale. I cannot see the other maps of the zone from here, so whether their pillars are pale was not compared.
+- Where the pale wall meets the ledge, at (971,1118) and (1077,1118), a dark stub of about 2 px is left. It comes from the corner pieces compose adds, not from the drawing, and shows only when zoomed in.
