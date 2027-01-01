@@ -19,21 +19,39 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "241598b2e29cf6897e5ed9b5930bee4b09670464",
+    "edges.geojson": "01d1d949c4860299f4e97cc9c08f1e4a3f4accb2",
+    "features.geojson": "0e8ac596f873c7644b9c7090fc6424f7d3d8ccd8",
+    "frame.json": "79f347d9f9b9d06ef3a5bdb7ed228d4c7338b4f3",
+    "trim.json": "5603c03dde86730657fd6474a8da86981be12e11",
+    "walkable.geojson": "e76ea88974c9864625fed6bd022e235d371e1db3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "applies_to": {
+    "box": [
+     552,
+     948,
+     666,
+     1019
+    ]
+   },
    "id": "gallery-nw",
-   "text": "Gallery behind the curved row of pillars and sills: laid floor at 6.0 yalms that nobody can reach (F-03), so its outer wall is marked data-unreached and pale. The sill and the row of small spikes in front of it border walked floor and keep full lines.",
-   "applies_to": {
-    "box": [
-     552,
-     948,
-     666,
-     1019
-    ]
-   },
    "meant": true,
+   "text": "Gallery behind the curved row of pillars and sills: laid floor at 6.0 yalms that nobody can reach (F-03), so its outer wall is marked data-unreached and pale. The sill and the row of small spikes in front of it border walked floor and keep full lines.",
    "for": [
     "decorator",
     "reviewer"
@@ -43,17 +61,17 @@
    "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     552,
+     1029,
+     666,
+     1100
+    ]
+   },
    "id": "gallery-sw",
-   "text": "Gallery behind the curved row of pillars and sills: laid floor at 6.0 yalms that nobody can reach (F-03), so its outer wall is marked data-unreached and pale. The sill and the row of small spikes in front of it border walked floor and keep full lines.",
-   "applies_to": {
-    "box": [
-     552,
-     1029,
-     666,
-     1100
-    ]
-   },
    "meant": true,
+   "text": "Gallery behind the curved row of pillars and sills: laid floor at 6.0 yalms that nobody can reach (F-03), so its outer wall is marked data-unreached and pale. The sill and the row of small spikes in front of it border walked floor and keep full lines.",
    "for": [
     "decorator",
     "reviewer"
@@ -63,8 +81,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "gallery-ne",
-   "text": "Gallery behind the curved row of pillars and sills: laid floor at 6.0 yalms that nobody can reach (F-03), so its outer wall is marked data-unreached and pale. The sill and the row of small spikes in front of it border walked floor and keep full lines.",
    "applies_to": {
     "box": [
      1366,
@@ -73,7 +89,9 @@
      1019
     ]
    },
+   "id": "gallery-ne",
    "meant": true,
+   "text": "Gallery behind the curved row of pillars and sills: laid floor at 6.0 yalms that nobody can reach (F-03), so its outer wall is marked data-unreached and pale. The sill and the row of small spikes in front of it border walked floor and keep full lines.",
    "for": [
     "decorator",
     "reviewer"
@@ -83,8 +101,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "gallery-se",
-   "text": "Gallery behind the curved row of pillars and sills: laid floor at 6.0 yalms that nobody can reach (F-03), so its outer wall is marked data-unreached and pale. The sill and the row of small spikes in front of it border walked floor and keep full lines.",
    "applies_to": {
     "box": [
      1366,
@@ -93,7 +109,9 @@
      1100
     ]
    },
+   "id": "gallery-se",
    "meant": true,
+   "text": "Gallery behind the curved row of pillars and sills: laid floor at 6.0 yalms that nobody can reach (F-03), so its outer wall is marked data-unreached and pale. The sill and the row of small spikes in front of it border walked floor and keep full lines.",
    "for": [
     "decorator",
     "reviewer"
@@ -103,16 +121,16 @@
    "at": "2026-12-31"
   },
   {
-   "id": "west-way",
-   "text": "Behind the west door (_4l1) a covered corridor ends at a blank wall near x 440, and the data has no exit there. It is drawn as a passage that fades out, taken for the way into the battle on the zone's other map, the Arena (165/101). No proof of that was found. Question for the editor: is it the passage? If not, the floor should go on to the corridor's end and be closed there.",
    "applies_to": {
     "box": [
-     472,
-     1012,
-     556,
-     1036
+     436,
+     1010,
+     558,
+     1038
     ]
    },
+   "id": "west-way",
+   "text": "Closed on purpose (ticket-2026-12-31, E-01). Behind the west door (_4l1) a corridor runs to a blank wall at x 440. The data has no exit there, and the arena of 165/101 is a separate shape hundreds of yalms away that nothing joins to it. It is now floor of this map with solid walls and a wall across its end: no fade, no passage, no arrow or link there. The door stays open. The floor data stops at x 472; the last 8 yalms, to the wall, come from the 3D view. Question for the editor: 165/101 has a hall much like the west hall here, with a round room right behind its west door. So the game may carry players from this west door into the battle. The data here shows no such jump; if it is one, it needs the red dashed line (E-13), and the corridor stays closed.",
    "for": [
     "editor",
     "decorator",
@@ -123,8 +141,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "stairs",
-   "text": "Two flights on each walk, from the arena at 0 yalms up to a landing at 4 and on to the end halls at 6. West: x 668 to 680 and x 732 to 760. East: x 1272 to 1300 and x 1352 to 1364. All run from y 1008 to 1040, with the treads north to south. The floor is left plain.",
    "applies_to": {
     "box": [
      664,
@@ -133,6 +149,8 @@
      1044
     ]
    },
+   "id": "stairs",
+   "text": "Two flights on each walk, from the arena at 0 yalms up to a landing at 4 and on to the end halls at 6. West: x 668 to 680 and x 732 to 760. East: x 1272 to 1300 and x 1352 to 1364. All run from y 1008 to 1040, with the treads north to south. The floor is left plain.",
    "for": [
     "decorator"
    ],
@@ -141,8 +159,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "braziers",
-   "text": "Braziers about 3 yalms high stand on the floor at (564,1000), (564,1048), (640,1004), (640,1044) in the west and (1468,1000), (1468,1048) in the east. They have no wall line. The two at x 640 stand just behind the row of small spikes.",
    "applies_to": {
     "box": [
      552,
@@ -151,6 +167,8 @@
      1056
     ]
    },
+   "id": "braziers",
+   "text": "Braziers about 3 yalms high stand on the floor at (564,1000), (564,1048), (640,1004), (640,1044) in the west and (1468,1000), (1468,1048) in the east. They have no wall line. The two at x 640 stand just behind the row of small spikes.",
    "for": [
     "decorator"
    ],
@@ -159,8 +177,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "arena-relief",
-   "text": "The middle of the arena has a low round relief in the floor, under half a yalm high. It is no ledge and has no line.",
    "applies_to": {
     "box": [
      930,
@@ -169,6 +185,8 @@
      1114
     ]
    },
+   "id": "arena-relief",
+   "text": "The middle of the arena has a low round relief in the floor, under half a yalm high. It is no ledge and has no line.",
    "for": [
     "decorator"
    ],
@@ -177,8 +195,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "rim",
-   "text": "The rim of the walks and the arena is one line on the inner face of a low stone wall. The dark rock lip outside it, the far towers and the cliffs are left out on purpose: nobody gets there. The two halves of the map mirror each other, so one half was drawn and mirrored.",
    "applies_to": {
     "box": [
      536,
@@ -187,6 +203,8 @@
      1168
     ]
    },
+   "id": "rim",
+   "text": "The rim of the walks and the arena is one line on the inner face of a low stone wall. The dark rock lip outside it, the far towers and the cliffs are left out on purpose: nobody gets there. The two halves of the map mirror each other, so one half was drawn and mirrored.",
    "for": [
     "reviewer"
    ],
@@ -209,6 +227,22 @@
    },
    "outputs": {
     "drawing.svg": "6f87fc67531eb704a72f8466094863936274b148"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "241598b2e29cf6897e5ed9b5930bee4b09670464",
+    "edges.geojson": "01d1d949c4860299f4e97cc9c08f1e4a3f4accb2",
+    "features.geojson": "0e8ac596f873c7644b9c7090fc6424f7d3d8ccd8",
+    "frame.json": "79f347d9f9b9d06ef3a5bdb7ed228d4c7338b4f3",
+    "trim.json": "5603c03dde86730657fd6474a8da86981be12e11",
+    "walkable.geojson": "e76ea88974c9864625fed6bd022e235d371e1db3"
+   },
+   "outputs": {
+    "drawing.svg": "d3d0c0692b84f07965eaee597e8eddcad65fe46d"
    }
   }
  ]
