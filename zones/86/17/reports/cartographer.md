@@ -1,24 +1,26 @@
 # Everbloom Hollow, 86/17: cartographer, round r0
 
-There were no remarks and no findings.
+## The remark ticket-2026-12-31: carried out at all three places
+- I checked it first. The brief's table of hollows with water lists all three, each as deep water, and the floor data leaves them out with terrain 9 alone set as water. So they are not shallow water.
+- (1176, 1044), (920, 1064) and (856, 1112) are now ponds from wall to wall: the floor is left out of them. The decorator fills them.
+- The way over each stays open. Only a light shore line, as where players walk into water (S-04), lies on both sides: wall-2 to wall-7. The cave walls run on past the ponds.
+- floor-1 therefore has four parts now.
 
-## Drawn
-- The whole cave as one natural floor on level 0, with natural walls. All 13 traced lines are used, each moved or cut a little.
-- Eight passages, open, each with 36 px of floor beyond. The six doors are open.
+## Finding F001: fixed
+- The shores of the north-west basin and the north-east pond have more points and bend softly. Their ends on the walls are the same. The decorator's water there must follow.
 
-## Changed or left out on purpose
-- Three wet hollows, near (1176, 1044), (920, 1064) and (856, 1112): the traced lines broke off or crossed the way. The walls are joined past them and the floor runs on, as on the game map.
-- The missing walls at (832, 1128) to (848, 1120) and (916, 1068) to (924, 1104) are drawn by hand along the floor's edge.
-- The wall is open at the north-west basin and the north-east pond, as on the game map. The floor stops at the water.
-- The cave behind doors _kej and _kek is open cave, not a room: the game map draws it so and people walk through it.
-- Left out: holes high in the walls, rock shelves, the low bench, the boulder, and the rock steps on the two slopes, which people walk over.
+## Left as it was
+- Apart from a few added points where the shores meet them, the walls, and all passages and doors.
+- The brief lists three more hollows with deep water, at (1191, 1054), (906, 1075) and (844, 1097). They are narrow burrows in the cave wall beside the ponds. The game map does not draw them and the remark does not name them, so the wall runs past them (W-07).
 
 ## Checks
 - `reach` and `doors` are OK.
-- `lint` names four loose ends: the wall ends at the basin and the pond, meant.
-- `drops` lists 34 beside walked floor without a line, the tallest 1.9 yalm. By their positions they are the sill at door _ken, the rock steps and rock at the foot of the walls; I did not look at each one in 3D.
+- `lint` names four loose ends: the wall ends at the basin and the north-east pond, meant.
+- `drops` lists 13 beside walked floor without a line, the tallest 1.8 yalm. By their positions they are rock steps and rock at the foot of the walls. I did not look at each one in 3D.
+- The four lines of unseen walls lie in the basin, in the north-east pond, at the burrow near (1182, 1050) and at the low bench near (875, 1024). None closes a way, so none has a line of its own.
 
 ## Unsure
-- The basin's bed is about 10 yalms down. If the decorator draws no water there, its edge needs a ledge.
-- The three hollows could be shallow water. No surface was found.
-- The height tone hardly shows, though the floor runs from about -20 to 1 yalm. I left mapgen's own heights, so that the zone's maps stay alike.
+- W-12 asks for one closed wall line round a pond, the remark for no wall across the way. I followed the remark, with light shores.
+- The three burrows: W-12 could be read so that they are water too. An editor can decide.
+- Neither the 3D view nor the game map shows water in the three ponds. They rest on the data alone.
+- The data calls the water deep and gives no floor in it. That people walk on through it is taken from the remark and the game map.
