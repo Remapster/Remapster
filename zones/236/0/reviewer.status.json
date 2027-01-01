@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 3,
@@ -289,6 +289,22 @@
      }
     }
    }
+  },
+  {
+   "loop": 7,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1715",
+   "new_remarks": [
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -351,6 +367,11 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 6 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 7 started: regeneration ticket #1715; first the decorator"
   }
  ]
 }
