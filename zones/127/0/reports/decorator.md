@@ -1,14 +1,19 @@
-# Report of the decorator, 127/0, round r0
+# Report of the decorator, 127/0, round r1
 
-A run for changed feedback: three remarks, no findings. Only the ends of the four walls of crystal changed.
+A run for a regeneration ticket. In r0 the four rock fills went; in r1 the four crystals became chains.
 
-- **west-hall-crystal-ends**: done. The two straight lines are gone; the sides of crystal-west-hall meet in uneven points at 954,968 and 1150,1108. The long sides beside the hall are as they were. The wall ends at 970,998 and 1121,1106 meet the crystal's edge.
-- **east-hall-crystal-ends**: done. The two upright lines are gone; the sides of crystal-east-hall meet at 1222,1133 and 1396,1135. The sides between x 1254 and 1369 are as they were. The wall ends at 1254,1144 and 1369,1145 are covered.
-- **north-crystal-ends**: done. crystal-north-west narrows to 458,870 and 549,850, crystal-north-east to 675,846 and 800,846. The outlines run through the ends of wall-5 to wall-9, so no gap is left. Middle parts, paper colour and half opacity are kept.
+- **crystal-chains** (**F007**): done. The four filled shapes are gone, and each ridge is a crystal chain on one open line.
+  - West hall: on the cartographer's wall-17, point for point.
+  - East hall: on wall-18, and 3 px on at the east end, so that the last link covers the wall's round end.
+  - North: both follow the middle of the ridge in the texture map and pass over the points where the cliff lines wall-5 to wall-9 meet. They are at half opacity, as nobody gets there.
+  - No gap shows at the walls, the floor or the boulder at 1004,1036.
+  - The three notes on the old shapes are out of the handoff; crystal-chains-drawn and north-chains-pale take their place.
+- **ticket-2026-12-31**, boulders (F004): done in r0 and settled. Bare paper inside the four outlines.
+- **ticket-2026-12-31**, trunk (F005): the cartographer's, done as wall-16.
 
-Not changed: the four rock fills in the halls and the exit label "Qufim Island" with its arrow. The label check is clean. decor-check names three rock fills and crystal-north-west on wall-6, all intended (see the handoff).
+The exit label "Qufim Island" and its arrow are unchanged. decor-check and the label and leader checks are clean.
 
 Unsure of:
-- The points of crystal-north-east are short and rather blunt: the cliff lines end only 4 to 8 px from the points the remark gives. Slimmer points would need those cliff lines to end nearer the middle of the crystal, or points farther out.
-- The south-east point of crystal-west-hall has a nearly level lower side, as it runs from the wall end at 1121,1106 to 1150,1108.
-- Whether the rock fill in the boulders is wanted, as the game map has no boulders.
+- The links are narrower than the crystals in the texture map, the large ones about 11 to 14 px against about 20, as compose sets their size.
+- In the north the pale cliff lines show a little through the pale end links.
+- The north-west ridge may go on under the rock, to about x 441 and x 567. The chain stops where the remark says.

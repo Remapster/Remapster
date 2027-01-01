@@ -3,63 +3,20 @@
  "role": "decorator",
  "remarks": [
   {
-   "id": "west-hall-crystal-ends",
-   "by": "Bev",
-   "at": "2026-12-29",
-   "kind": "draw",
-   "text": "G-8 to I-9: give crystal-west-hall natural ends. Now each end is closed by a straight line (977,978 to 963,994 and 1136,1089 to 1122,1104). Take these two straight lines away and let the two long sides run together into a narrow, slightly uneven point in the land outside the hall: in the north-west at about 954,968, in the south-east at about 1150,1108. Keep the long sides beside the hall as they are, the paper colour inside, and the ends of the hall walls at 970,998 and 1121,1106 covered.",
-   "why": "Bev's check of 2026-12-29; an editor's word counts more: the game map draws no line across the ends, the sides run out in the land there (L-01). The data has no floor at these ends, only land, and with the straight ends the wall reads as a plank or a bridge over the hall.",
-   "applies_to": {
-    "box": [
-     237.0,
-     238.75,
-     291.25,
-     280.5
-    ]
-   },
-   "units": "map"
-  },
-  {
-   "id": "east-hall-crystal-ends",
-   "by": "Bev",
-   "at": "2026-12-29",
-   "kind": "draw",
-   "text": "J-9 to K-9: give crystal-east-hall natural ends. Now each end is closed by an upright line (x 1243 and x 1370, both from y 1124 to 1146). Take these two lines away and let the two long sides run together into a narrow, slightly uneven point in the land outside the hall: in the west at about 1222,1133, in the east at about 1396,1135. Keep the long sides between x 1254 and 1369 as they are, the paper colour inside, and the ends of the hall walls at 1254,1144 and 1369,1145 covered.",
-   "why": "Bev's check of 2026-12-29; an editor's word counts more: the game map draws no line across the ends, the sides run out in the land there (L-01). The data has no floor at these ends, only land, and with the upright ends the wall reads as a plank or a bridge.",
-   "applies_to": {
-    "box": [
-     303.0,
-     276.5,
-     353.0,
-     292.0
-    ]
-   },
-   "units": "map"
-  },
-  {
-   "id": "north-crystal-ends",
-   "by": "Bev",
-   "at": "2026-12-29",
-   "kind": "draw",
-   "text": "D-7 to F-7: let crystal-north-west and crystal-north-east narrow to a point at both ends, where the cliff lines of the high ground meet, in place of the straight ends that stick out past them. The points: crystal-north-west at about 458,870 and 549,850, crystal-north-east at about 675,846 and 800,846. Keep their middle parts, the paper colour and the half opacity, and leave no gap to wall-5, wall-6, wall-7, wall-8 and wall-9.",
-   "why": "Bev's check of 2026-12-29; an editor's word counts more: the game map draws both as slim bands that narrow at the cliffs, with no line across the ends (L-01). The straight ends look like boxes beside the uneven cliff lines.",
-   "applies_to": {
-    "box": [
-     107.5,
-     205.5,
-     203.0,
-     222.0
-    ]
-   },
-   "units": "map"
-  },
-  {
    "id": "ticket-2026-12-31",
    "by": "remy",
    "at": "2026-12-31",
    "kind": "draw",
    "text": "F-05 (2026-12-29): raised rock that nobody gets onto has a full outline and bare paper inside. The four boulders in the halls are filled grey-brown: rock-1 to rock-4 in H-8 and J-9. Take the fills out and keep the outlines (open finding F004). W-08, open finding F005: in F-7 at (726, 944) a trunk as thick as a pillar, 12.7 square yalms, stands at the mouth of the north way, and the map has plain floor there. Draw a small closed natural outline, about (723, 940) to (730, 947), with no floor inside.",
    "why": "remy's look through all finished maps on 2026-12-31, which Akaden asked for; taken from the map's regeneration ticket. An editor's word counts more."
+  },
+  {
+   "id": "crystal-chains",
+   "by": "Akaden",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "The four long pale crystal shapes are crystal chains (L-06), as on Qufim Island (126/0). Take out crystal-west-hall, crystal-east-hall, crystal-north-west and crystal-north-east, each a filled shape with an outline, and draw each as one open line on decorations along the middle of the ridge, with class=\"rm-s-detail\" and data-chain=\"crystal-chain\"; compose lays the links on it. No smooth outline and no paper fill is left. West hall, G-8 to I-9: from about (970,985) to (1130,1097). East hall, J-9 to K-9: from about (1242,1135) over the sag in the middle, about (1300,1148), to (1370,1135). North, D-7 to F-7: from about (458,870) to (549,850) and from about (675,846) to (800,846); these two stand on high ground nobody reaches, so keep them paler if compose does that for a chain. Take the middle of each ridge from the texture map. The ends of the walls and of the floor beside each chain must leave no gap. Your notes crystal-pointed-ends, crystals-half-opacity and crystals-cover-wall-ends describe the old shapes: bring them in line or take them out.",
+   "why": "Akaden, 2026-12-31, on the finished map, of the two long pale shapes in the halls: \"These are crystal chains\". In the data all four ridges are the meshes cry_line02_m and cry_line03_m, like the chains of Qufim Island (126/0). This replaces the earlier remarks that asked for smooth shapes with pointed ends."
   }
  ]
 }
