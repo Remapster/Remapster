@@ -32,9 +32,19 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1713; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ],
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -133,7 +143,23 @@
    "new_remarks": [
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "e99876fb0adae9a500bb6a9d7d6ea0bc2bc8a59c",
+      "drawing.svg": "49fc1bd1b3278a4db15adbad1e76b584c8d1d4ee",
+      "labels.json": "89d37578c928c3671ea5946abf0147cfa758a505",
+      "map.svg": "16fd931539a091850d69807f70196fcfe5af712f"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:ticket-2026-12-31": "6b540c610b7b"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -142,7 +168,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "decorator:ticket-2026-12-31": "6b540c610b7b"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "174a08f4a743486c420bb0d43cf1d039e209285a",
+      "frame.json": "6acd2c68b6a695bee2e5777ddcd80f685066905f",
+      "walkable.geojson": "096e3d7a3fffce05546db1c3fed94b8a30ebe0ce"
+     },
+     "cartographer": {
+      "edges.geojson": "248bd36030e419c11b651417436e79e9f88baccf",
+      "features.geojson": "174a08f4a743486c420bb0d43cf1d039e209285a",
+      "frame.json": "6acd2c68b6a695bee2e5777ddcd80f685066905f",
+      "trim.json": "926ebd437efc5c18c5b63870ca8755c7b0c46136",
+      "walkable.geojson": "096e3d7a3fffce05546db1c3fed94b8a30ebe0ce"
+     },
+     "decorator": {
+      "decorator.feedback.json": "f013126807846fd3b0c77329a82f38cf91a042d4",
+      "drawing.svg": "49fc1bd1b3278a4db15adbad1e76b584c8d1d4ee",
+      "edges.geojson": "248bd36030e419c11b651417436e79e9f88baccf",
+      "features.geojson": "174a08f4a743486c420bb0d43cf1d039e209285a",
+      "frame.json": "6acd2c68b6a695bee2e5777ddcd80f685066905f",
+      "trim.json": "926ebd437efc5c18c5b63870ca8755c7b0c46136",
+      "walkable.geojson": "096e3d7a3fffce05546db1c3fed94b8a30ebe0ce"
+     }
+    }
+   }
   }
  ]
 }

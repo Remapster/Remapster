@@ -68,6 +68,44 @@
     "I-10": "unchanged, south wall clean"
    },
    "summary": "The three one-way drops now have their red arrows, each across the right edge and pointing down. The rest of the cave is unchanged and clean. What is left is the size of the arrow, which is too large for ways this narrow; that is for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:22Z",
+   "reviewed": {
+    "decor.svg": "e99876fb0adae9a500bb6a9d7d6ea0bc2bc8a59c",
+    "drawing.svg": "49fc1bd1b3278a4db15adbad1e76b584c8d1d4ee",
+    "labels.json": "89d37578c928c3671ea5946abf0147cfa758a505",
+    "map.svg": "16fd931539a091850d69807f70196fcfe5af712f"
+   },
+   "coverage": {
+    "I-6": "Marjami Ravine ends about 7 px short of wall-2 and clears the round end below it; the crystal stands free; walls join",
+    "J-6": "the large cave is closed all round, wall-2 and wall-5 clean",
+    "I-7": "both ways open, walls smooth, nothing across",
+    "J-7": "the way south is open, walls clean",
+    "G-6": "the bend round the rock is open, walls clean",
+    "H-6": "Marjami Ravine stands over the round end with the crystal, small and pale, clear of walls and grid lines",
+    "G-7": "wide way south and the way east both open",
+    "H-7": "junction open to all sides, wall-10 and wall-12 closed round rock",
+    "I-8": "the rock bridge runs west to east with solid edges, the lower way is dashed beneath it (wall-22, wall-23); all ways open",
+    "J-8": "the narrow way ends closed in rock (wall-1), as the data and the game map have it",
+    "F-8": "wall-3 runs clean along the chamber",
+    "G-8": "the rock bridge runs north to south with solid edges, the lower way is dashed beneath it (wall-18, wall-19)",
+    "F-9": "the way west is closed at the right place, the way to the south-west cave open",
+    "G-9": "drop-west is smaller now, crosses wall-25 and has floor on both sides; its head lies on the low side",
+    "H-8": "drop-north crosses wall-24 and has floor on both sides of its head; the ways beside it are open",
+    "H-9": "the south crystal has no name: the data marks it as a place where people only arrive, and N-02 names none of those; round end closed, drop-east clear",
+    "I-9": "drop-east crosses wall-26 clear of wall-7 and wall-9; cave walls clean",
+    "F-10": "the south-west cave is closed all round, wall-4 clean",
+    "G-10": "east end of the same cave, closed as on the game map",
+    "H-10": "the way past the south crystal is open both sides, walls join",
+    "I-10": "south edge of the cave clean, closed"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "Not followed, and rightly so. The brief marks the teleport at (1022, 1182) 'people only arrive here', from Ra'Kaznar Inner Court, and N-02 (Akaden and Spalose, 2026-12-30) says that places of arrival have no name. The editors' rule ranks above this remark by Bev. The same rule asks for Marjami Ravine at the north crystal, where people leave, and the map has it. The mark is set by hand: if people can also leave at the south crystal, the name belongs there."
+   },
+   "summary": "The cave is true to the data and close to the game map, every way is open, and the three one-way arrows now fit their narrow ways. Marjami Ravine stands at the north crystal. The name the ticket asks for at the south crystal is left out, rightly: people only arrive there, and N-02 gives such places no name."
   }
  ],
  "findings": [
@@ -139,7 +177,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The one-way arrow is too large for narrow ways",
@@ -151,6 +189,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop-north, drop-west and drop-east are now 55 to 65 % of the full size, as L-06 allows since 2026-12-28. Each head has floor on both sides and lies on no wall; the ledge lines fade only where the arrow crosses them, as E-09 has it."
     }
    ]
   }
