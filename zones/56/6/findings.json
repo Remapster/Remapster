@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/6",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -58,6 +58,38 @@
     "H-10": "west loft without a stair is paler now; clean"
    },
    "summary": "All five open findings are put right: the rock has its outline, the two lofts step back, the basins are greener, the four banks have their arrows and the way to 56/2 is dashed. Two blemishes of the new arrows are left, both low."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:25Z",
+   "reviewed": {
+    "decor.svg": "7d8c13532d70129a07ae00d41c3066fc28c7b446",
+    "drawing.svg": "1a17cadc3c4667ccea595a0b7b3f5e9a7ad9684b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e755813461e7fda3938a77daaace34fef66d6378"
+   },
+   "coverage": {
+    "G-6": "spiral chamber with its rock and drop line is right; way to 56/2 open, but its sides are dashed while those to 56/5 are solid, see the finding",
+    "H-6": "way to 56/5 open, solid sides fade out; tunnel south open; clean",
+    "G-7": "ledge of the north-east bank unbroken and without arrow, as no-drop-banks asks; rock, pool and bridge end right",
+    "H-7": "five rock pillars closed with paper inside, tunnels open; clean",
+    "F-7": "wall-76, the deck without a stair, is as strong as wall-74 beside it and closed on purpose; the other three decks with their stairs, pillars and tunnels clean",
+    "F-8": "store chamber with two decks and stairs, door _jk5 open, spiral chamber with rock and drop line; clean",
+    "G-8": "ledge of the north-west bank unbroken and without arrow; rope bridge, pools, rock in the water and south wall right",
+    "H-8": "ledges of the south-east and south-west banks unbroken and without arrow; rope bridge over the pool, both bank ends open to it; clean",
+    "I-8": "cavern runs on east to 56/7 north and south of the ravine and fades; the rock there is paper inside, the ravine keeps the river colour",
+    "F-9": "west half of the round cave, closed and even; clean",
+    "G-9": "round cave with its rock, open to the tunnels north and south; clean",
+    "H-9": "door _jk6 open, junction with three pillars, store chamber with two decks and stairs; clean",
+    "G-10": "spiral chamber with rock and drop line, store chamber with two decks and stairs; clean",
+    "H-10": "wall-85, the deck without a stair, is as strong as wall-86 beside it and closed on purpose; clean"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed",
+    "decorator:no-drop-banks": "followed"
+   },
+   "summary": "The map has what the ticket asks for: wall-76 and wall-85 are as strong as the decks beside them, and the four banks have unbroken ledges without an arrow. Ways, levels, water, doors and passages match the data. One blemish is left, low: the sides of the way to 56/2 are dashed, those of the same kind of way to 56/5 solid."
   }
  ],
  "findings": [
@@ -400,6 +432,36 @@
      "at": "2026-12-27T20:14Z",
      "text": "The red arrow is taken out, since the game lets nobody drop here (tried on 2026-12-27). With it goes its light border, and the ledge has its full colour.",
      "status": "fixed"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "G-6/b4",
+   "box": [
+    856,
+    798,
+    873,
+    832
+   ],
+   "ids": [
+    "floor-16"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The way to 56/2 has dashed sides, in a cave they are solid",
+   "text": "The sides of the way past to 56/2 are dashed, because floor-16 has data-covered=\"yes\" from F005. Since 2026-12-30, E-02 asks for solid sides past a passage in a cave, and dashes only under a gate, a building or an upper floor. The way to 56/5 (floor-17, H-6/c4) is the same kind of rock tunnel with a door of the same kind, and its sides are solid now, so one map draws the two in two ways. In mg view both look alike: bare rock on all sides, no gate building or upper floor over the way. Right: take data-covered off floor-16, so that its sides are solid and fade out like those of floor-17; its shape stays.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

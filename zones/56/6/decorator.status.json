@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -43,12 +43,24 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the feedback of 2026-12-27 from the tries in the game is carried out by hand, at the request of Akaden"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "15eecea2a453daf376986dedc1d40e6a5552910d",
+    "drawing.svg": "1a17cadc3c4667ccea595a0b7b3f5e9a7ad9684b",
+    "edges.geojson": "eb611f286c9b034934ccfc3f5a57df64d7f14e15",
+    "features.geojson": "c3a454fec374e4ca3bcd2ad7616147b739af0974",
+    "frame.json": "f3df8fa2c4c17be5ac87825bafd0f0738fb9b927",
+    "trim.json": "52ebad1f11eed7a84d867c98a25b03c4121fbf8b",
+    "walkable.geojson": "068fb0dca8ce9e44982e879105faaa176b304d91"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-labels",
-   "text": "No labels on purpose: the game map prints no name inside the map, only its title, and exits.json has no exits.",
    "applies_to": {
     "box": [
      700,
@@ -57,6 +69,8 @@
      1345
     ]
    },
+   "id": "no-labels",
+   "text": "No labels on purpose: the game map prints no name inside the map, only its title, and exits.json has no exits.",
    "for": [
     "reviewer"
    ],
@@ -65,8 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "water-runs-on-east",
-   "text": "The east pool runs on past the map's edge towards 56/7 and fades there, as the floor beside it does.",
    "applies_to": {
     "box": [
      1140,
@@ -75,6 +87,8 @@
      1060
     ]
    },
+   "id": "water-runs-on-east",
+   "text": "The east pool runs on past the map's edge towards 56/7 and fades there, as the floor beside it does.",
    "for": [
     "reviewer"
    ],
@@ -83,8 +97,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pools-all-drawn",
-   "text": "All pools of the cavern are drawn, also where the game map tints one only faintly: it outlines every one, and water.webp has water in each. The four enclosed ones are rm-f-pond, the ravine in the east is rm-f-water as on 56/7 (F003). The drawing's walls are their shore, so they have no edge of their own.",
    "applies_to": {
     "box": [
      874,
@@ -93,6 +105,8 @@
      1060
     ]
    },
+   "id": "pools-all-drawn",
+   "text": "All pools of the cavern are drawn, also where the game map tints one only faintly: it outlines every one, and water.webp has water in each. The four enclosed ones are rm-f-pond, the ravine in the east is rm-f-water as on 56/7 (F003). The drawing's walls are their shore, so they have no edge of their own.",
    "for": [
     "reviewer"
    ],
@@ -101,8 +115,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "loft-stairs-drawn",
-   "text": "Ten loft stairs are drawn; the game map leaves them out. The chambers are floor with walls, not rooms, so F-08 lets stairs show. The two lofts nobody can reach have none.",
    "applies_to": {
     "box": [
      708,
@@ -111,16 +123,16 @@
      1336
     ]
    },
+   "id": "loft-stairs-drawn",
+   "text": "Ten loft stairs are drawn; the game map leaves them out. The chambers are floor with walls, not rooms, so F-08 lets stairs show. The two lofts without a stair in the data (wall-76, wall-85) have none, and their lines are as strong as those of the others (ticket-2026-12-31).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "drop-arrows",
-   "text": "One arrow for each of the four banks that F004 names, though each bank has a ledge on two sides. The stencil is 96 px long, so each stands on the side where it keeps clear of water and of other lines. The spiral chambers and the lofts have none: F004 does not name them.",
    "applies_to": {
     "box": [
      845,
@@ -129,12 +141,14 @@
      1080
     ]
    },
+   "id": "no-drop-arrows",
+   "text": "No red arrow at the ledges of the four banks, on purpose: in the game nobody can drop there (remark no-drop-banks). stops.geojson has an unseen wall along each of them that stops people both ways. The ledge lines go on without a gap. The spiral chambers and the lofts have no arrow either: stops.geojson lists no drop on this map.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [

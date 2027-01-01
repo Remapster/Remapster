@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -43,12 +43,38 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the feedback of 2026-12-27 from the tries in the game is carried out by hand, at the request of Akaden"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "5f46440f047699934dd1b0e17bf2fddc5023402f",
+    "drawing.svg": "f8aad579ee6836390dec838997911a3368422924",
+    "edges.geojson": "79302c1ae61ee1f9259c558cb3fca2d9c7580526",
+    "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+    "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+    "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced",
+    "walkable.geojson": "91edc66c281ad3d16852b1b6faeeea1774cf3ee4"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "5f46440f047699934dd1b0e17bf2fddc5023402f",
+    "drawing.svg": "e920672a2baac5b1f5081bdcfb093466d6348d0c",
+    "edges.geojson": "79302c1ae61ee1f9259c558cb3fca2d9c7580526",
+    "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+    "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+    "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced",
+    "walkable.geojson": "91edc66c281ad3d16852b1b6faeeea1774cf3ee4"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief lists no exit, and passages to other maps of the zone get no label (E-04).",
    "applies_to": {
     "box": [
      640,
@@ -57,6 +83,8 @@
      1290
     ]
    },
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief lists no exit, and passages to other maps of the zone get no label (E-04).",
    "for": [
     "reviewer"
    ],
@@ -65,8 +93,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "terrace-drops",
-   "text": "Four red arrows show the drop of about 10 yalm from the terraces to the hall floor. That people can drop there is read from the heights and the floor, not tried in the game. The arrow at (1159, 921) is mirrored and 10 % smaller, to pass between the wall and the rock (F006).",
    "applies_to": {
     "box": [
      832,
@@ -75,16 +101,16 @@
      1092
     ]
    },
+   "id": "terrace-drops",
+   "text": "The four terrace edges have no red arrow on purpose (no-drop-terraces): in the game an unseen wall stops people there, so nobody can drop. The ledge lines stay, without a gap. F006 is withdrawn.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "chamber-cliffs",
-   "text": "The cliffs beside the rocks in the five round chambers, up to about 6 yalm, have no arrow: the floor climbs round the rock a few steps away, and the arrow is as long as the chamber is wide.",
    "applies_to": {
     "box": [
      708,
@@ -93,6 +119,8 @@
      1146
     ]
    },
+   "id": "chamber-cliffs",
+   "text": "The cliffs beside the rocks in the five round chambers, up to about 6 yalm, have no arrow: the floor climbs round the rock a few steps away, and the arrow is as long as the chamber is wide.",
    "for": [
     "reviewer"
    ],
@@ -101,8 +129,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "deck-stairs",
-   "text": "Four store decks have stairs. The deck at (1103, 1253) has none in the texture or the heights, so none are drawn.",
    "applies_to": {
     "box": [
      998,
@@ -111,12 +137,32 @@
      1270
     ]
    },
+   "id": "deck-stairs",
+   "text": "Four store decks have stairs. The deck at (1103, 1253) has none in the texture or the heights, so none are drawn. Its line has full strength like the others (ticket-2026-12-31).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-steps",
+   "applies_to": {
+    "box": [
+     783,
+     911,
+     1244,
+     1052
+    ]
+   },
+   "text": "The four rock steps on the hall floors, ledge-41 to ledge-44 (F008), get no red arrow on purpose: by the height map the floor climbs evenly past the inner end of ledge-41, ledge-42 and ledge-44, and round the east side of the rock at ledge-43, so people walk round. stops.geojson says way_back false for three of them; this was measured, not tried in the game.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [

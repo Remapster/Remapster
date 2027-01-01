@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/3",
- "next_id": 8,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -74,6 +74,82 @@
     "I-10": "the deck without steps has a pale line, its room wall stays full; the east flight has laid floor"
    },
    "summary": "All seven open findings are put right. The hall floors are now a step darker than the terraces, all eight basins hold water, the two inner doors are drawn as doorways, and the north terrace of the east hall has its arrow. Every passage is open, no wall closes a way, and nothing new is wrong."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:23Z",
+   "reviewed": {
+    "decor.svg": "322315f1ce1f0cb4b8d93f09076db3938dd68a3a",
+    "drawing.svg": "f8aad579ee6836390dec838997911a3368422924",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "706a058ff91b5fccc016f38e5e12412531905946"
+   },
+   "coverage": {
+    "G-6": "The way to 56/1 through the gate _1k3 is open; its dashed sides fade out. _1k3 is flagged only as the game's box for the gate is wider than the way.",
+    "F-7": "Both walls of the chamber join, the ledge runs from the rock to the wall (chamber-rock-a), the way south to _1k7 is open; _1k7 is flagged for its wide box only.",
+    "G-7": "North cave and round chamber closed and joined, the east way and the south way open; the rock and its ledge are whole (chamber-rock-b).",
+    "J-6": "The tunnel to 56/1 (_1k2) is open and fades out, the bend's walls join, the dead-end niche at b4 is closed all round. The sides past _1k2 are solid, unlike those of the other gates: raised with H-7.",
+    "K-6": "The way to 56/4 through the gate _1k5 is open with dashed sides; _1k5 is flagged only as its box is wider than the way.",
+    "J-7": "The long way from the east cave to the junction is open, both walls whole; the hall's outer wall is closed. The rock step from (1235,916) to (1242,941) has no line: raised with F-8.",
+    "K-7": "South-east edge of the east cave, closed and joined; nothing else here.",
+    "F-8": "The passage to 56/2 (_1k7) is open and fades out; the west basin is filled to its line, the rock wall-23 is closed with paper inside. The rock step from (789,1043) to (813,1050) has no line: raised.",
+    "G-8": "Both terrace edges run whole from wall to bridge, with no red arrow (no-drop-terraces); bridge and the way under it are open, the four ponds reach their lines. _jkd is the bridge, not a door in a wall.",
+    "H-7": "Junction with its three columns, the way to 56/1 (_1k4), the chamber with rock and ledge (chamber-rock-c) and the hall's west mouth are open and joined. The sides past _1k4 are solid, unlike those of the other gates: raised. The rock step at (1050,982) begins just south of here: raised with F-8.",
+    "I-7": "Both north terrace edges run whole from wall to bridge, no red arrow (no-drop-terraces); doorway _1ky is 8 px wide with its short walls. _jke is the bridge. Rock and ledge of chamber-rock-d joined.",
+    "H-8": "East part of the west hall: wall, basin and rock closed; the middle cave below opens east and south as it should. The rock steps at (990,1001) and (1050,982) have no line: raised with F-8.",
+    "I-8": "South terrace with whole edges and no arrow (no-drop-terraces), ponds filled to their lines, bridge open above and below; the way to 56/4 (_1kb) fades out dashed. _1ka: the way is open, only the game's box for the gate is wider.",
+    "J-8": "The east hall's outer wall is closed and smooth, the east basin is filled to its line; nothing crosses the way round it.",
+    "E-9": "The way to 56/2 through the gate _1k8 is open with dashed sides that fade out; _1k8 is flagged only for its wide box.",
+    "F-9": "The tunnel bends south and east into the west cave without a break, both walls joined; the cave's edge is closed.",
+    "G-9": "Junction with three columns open on all sides, doorway _jk0 is 8 px wide with its short walls; _1k9 is flagged for its wide box only, the tunnel there is open.",
+    "H-9": "Round chamber with rock and ledge joined (chamber-rock-e), both south junctions open to the store rooms and along the corridor.",
+    "G-10": "Only the way to 56/5 through the gate _1ke: open, dashed, fading out. _1ke is flagged for its wide box only.",
+    "H-10": "West and middle store rooms: closed walls, three decks at full strength, each with its flight open at the foot; the ways in from the north are open.",
+    "I-9": "The junction with three columns and the tunnel to 56/4 through the gate _1kf are open, walls joined; _1kf is flagged for its wide box only.",
+    "I-10": "The deck at (1103,1253), ledge-t8a7b4, has the same full strength as the decks beside it, no data-unreached is left, its floor is whole and it rightly has no stairs; the east deck and its flight are right too."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: ledge-t8a7b4 has no data-unreached in drawing.svg and is as strong as the lines of the four other decks in map.svg",
+    "decorator:no-drop-terraces": "followed: no red arrow is left anywhere on the map, and the four terrace ledges run from wall to bridge without a gap"
+   },
+   "summary": "The map has both changes this run was for: the deck without stairs in the third store room has its line at full strength, and the four red arrows at the terraces are gone with their ledges whole. Every way is open. Two faults are left from before: four rock steps of about 2 yalm on the hall floors have no line, and two of the gates to 56/1 have solid sides where all other gates have dashed ones."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T04:33Z",
+   "reviewed": {
+    "decor.svg": "322315f1ce1f0cb4b8d93f09076db3938dd68a3a",
+    "drawing.svg": "e920672a2baac5b1f5081bdcfb093466d6348d0c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6d9b75dd5aa47fa5da3542935f6cde55baf5e8b9"
+   },
+   "coverage": {
+    "G-6": "The way to 56/1 through the gate _1k3 is open, its dashed sides fade out; only the hand of the wall line moved a little.",
+    "F-7": "Round chamber, rock and ledge joined as before (chamber-rock-a), the ways south and east open.",
+    "G-7": "North cave and round chamber closed and joined, the ways east and south open; rock and ledge whole (chamber-rock-b).",
+    "J-6": "floor-14 is covered now: the sides past _1k2 are dashed and fade out like those of the other gates (F009); the niche at b4 is closed.",
+    "K-6": "The way to 56/4 through the gate _1k5 is open with dashed sides, both walls joined.",
+    "J-7": "ledge-44 starts on the hall's outer wall and ends in the open at (1242,941), on the rock step of the heights (F008); the floor is open round its end. At the outer wall ledge-44 closes a strip without a step: raised with H-8.",
+    "K-7": "Edge of the east cave, closed and joined, as before.",
+    "F-8": "ledge-41 starts on the outer wall and ends in the open at (813,1050), on the rock step of the heights (F008); the floor is whole and open between its end and the rock wall-23. The way to 56/2 (_1k7) and the basin are as before. At the outer wall ledge-41 closes a strip without a step: raised with H-8.",
+    "G-8": "Terrace edges whole without an arrow (no-drop-terraces), bridge, lower way and ponds as before; nothing changed here.",
+    "H-7": "floor-15 is covered now: the sides past _1k4 are dashed and fade out like those of the other gates (F009); junction, chamber and hall mouth as before.",
+    "I-7": "North terrace whole without an arrow, doorway _1ky 8 px wide, rock and ledge joined; only the hand of the wall line moved.",
+    "I-8": "South terrace, ponds and bridge as before, the way to 56/4 (_1kb) fades out dashed.",
+    "H-8": "ledge-42 and ledge-43 lie on the rock steps of the heights (F008). ledge-42 ends in the open at (979,997); ledge-43 runs from the outer wall to the standing rock, and the ground behind it is open round the rock's east side. Basin, rock and middle cave as before. At the outer wall ledge-43 and ledge-42 close a strip where the floor has no step: raised.",
+    "J-8": "Outer wall and basin of the east hall closed as before, the way round is open.",
+    "E-9": "The way to 56/2 through the gate _1k8 is open with dashed sides that fade out, as before.",
+    "F-9": "Tunnel bends and west cave open and joined, as before.",
+    "G-9": "Junction open on all sides, doorway _jk0 8 px wide, as before.",
+    "H-9": "Round chamber with rock and ledge, south junctions and corridor open and joined, as before.",
+    "G-10": "The way to 56/5 through the gate _1ke is open, dashed, fading out, as before.",
+    "H-10": "West and middle store rooms with three decks at full strength and their flights, as before.",
+    "I-9": "Junction and the tunnel to 56/4 through the gate _1kf open, as before.",
+    "I-10": "The deck at (1103,1253), ledge-t8a7b4, is still at full strength like the decks beside it (ticket-2026-12-31); the east deck and its flight are right."
+   },
+   "summary": "The ticket's deck is still at full strength and no red arrow is on the map. Both findings of the last review are put right: the four rock steps on the hall floors have their ledges, and all nine gates have dashed sides. Every passage is open. One blemish is left: at the outer wall the new ledges close a narrow strip where the floor has no step."
   }
  ],
  "findings": [
@@ -470,6 +546,138 @@
    "title": "Inner doors are drawn as wide as the tunnel",
    "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _1ky at 1184,890, _jk0 at 928,1094.",
    "status": "fixed"
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "F-8/c3",
+   "box": [
+    788,
+    1042,
+    814,
+    1052
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "Four rock steps on the hall floors have no ledge line",
+   "text": "On each side of both halls a rock step about 2 yalm high runs out from the outer wall over the floor, and the map shows open floor there (W-05: a drop of more than about 1 yalm that people cannot walk up has a line). In trim L0: from (789,1043) by (796,1046) to (813,1050), for example 5.1 to 5.4 yalm below and 7.0 above at x 796; from (979,997) by (988,1002) to (1004,1005), 4.5 below and 6.6 above at x 989; from (1044,979) to (1058,982), 5.6 below and 7.6 above at x 1050; from (1235,916) by (1238,928) to (1242,941). stops.geojson has the first three as drops. mg view --of zone shows an upright rock face at the first three, such as from (803,1028) with yaw 180 and pitch -15. The ground above is 12 to 17 px wide up to the drawn wall, so it is no narrow shelf that goes without a line. Right looks like this: one natural ledge line along each step, from the outer wall on, ending in the open where the drop falls under half a yalm. The floor stays whole on both sides: past the inner end, towards the standing rock or the basin, it climbs evenly (at x 818 from 2.4 to 7.0 yalm with no break), and that way stays open. No red arrow is needed, as this slope leads back up in the same hall (E-09). The decorator's handoff hall-steps is right about the slope and the arrow, but the step beside it is real. ticket-2026-12-31 asks for no other change; this is a fault of its own. Also in: H-8, H-7, J-7.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Four natural ledges, one along each step, each starting on the outer wall: ledge-41 (785,1043) to (813,1050), ledge-42 (1007,1008) to (979,997), ledge-43 (1041,979) to (1060,985), ledge-44 (1235,913) to (1242,941). The floor is unchanged. Three end in the open, where the heights turn to an even slope. One differs from the finding: ledge-43 ends on the standing rock wall-t7109d, not in the open at (1058,982). At x 1056 the ground is still 4.5 yalm below and 6.7 above, right beside the rock, so an open end would show a gap of 2 px where nobody gets up. The way up there goes round the east side of the rock, between it and the basin; it is open in the preview, and svgq reach finds nothing cut off.",
+     "changed": [
+      "ledge-41",
+      "ledge-42",
+      "ledge-43",
+      "ledge-44"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four rock steps have their ledge line, and each line lies on the break in the heights. That ledge-43 ends on the standing rock is right: the drop runs up to the rock, and the ground behind it is one floor with the slope east of the rock. F008 is no duplicate of F004: that one was about the pit marks of the eight basins, this one about rock steps beside them. It stays settled."
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "cartographer",
+   "cell": "H-7/c1",
+   "box": [
+    1020,
+    854,
+    1060,
+    873
+   ],
+   "ids": [
+    "floor-15",
+    "floor-14"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "The ways past the gates _1k4 and _1k2 have solid sides",
+   "text": "The brief's table of passages has a door at both: _1k4 at (1024,864) and _1k2 at (1280,736). In 3D (mg view --of zone from (1008,864), yaw 90, and from (1300,736), yaw 270) the same kind of rock gate fills the tunnel there as at _1k3 (928,832). Under a gate the sides of the way past are dashed (E-02), as they are at the seven other passages. These two are not in the brief's table of doors, which is probably why compose leaves them solid; for _1kb, the same case, floor-12 has data-covered=\"yes\". Right looks like this: floor-15 and floor-14 have data-covered=\"yes\" too, and nothing else changes. Also in: J-6.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-15 and floor-14 have data-covered=\"yes\". In the preview both ways past have dashed sides that fade out. No shape changed.",
+     "changed": [
+      "floor-15",
+      "floor-14"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both ways past the gates have dashed sides that fade out, like the seven others; no shape changed."
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "cartographer",
+   "cell": "H-8/c1",
+   "box": [
+    1039,
+    977,
+    1049,
+    983
+   ],
+   "ids": [
+    "ledge-43",
+    "ledge-41",
+    "ledge-42",
+    "ledge-44"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 1,
+   "title": "The new ledges close a strip at the outer wall where the floor has no step",
+   "text": "My finding F008 asked for the lines from the outer wall on; that was not exact. Right at the wall the heights have no break, so people can walk onto the upper ground there (W-05: a ledge has a gap where the heights show a smooth slope). At ledge-43 the floor runs on without a break at x 1041 to 1043; the drop is 0.5 yalm at x 1045, 1.1 at 1047 and 1.5 at 1048. mg view --of zone from (1046,968), yaw 190, pitch -25, shows the rock face sink to nothing before the wall. It counts most at ledge-43, as its other end is shut by the standing rock. Right looks like this: each of the four lines begins where the drop reaches about 1 yalm or a little more, far enough from the wall (more than 6 px) that compose does not join the two: ledge-43 at about (1048,981), ledge-41 at about (792,1045), ledge-42 at about (1000,1003), ledge-44 at about (1237,920). The inner ends and all else stay. Also in: F-8, J-7.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

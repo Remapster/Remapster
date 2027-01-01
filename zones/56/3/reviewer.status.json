@@ -142,6 +142,133 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1823",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31",
+    "decorator:no-drop-terraces"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "322315f1ce1f0cb4b8d93f09076db3938dd68a3a",
+      "drawing.svg": "f8aad579ee6836390dec838997911a3368422924",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "706a058ff91b5fccc016f38e5e12412531905946"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "F-8/c3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Four rock steps on the hall floors have no ledge line"
+      },
+      {
+       "id": "F009",
+       "role": "cartographer",
+       "cell": "H-7/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The ways past the gates _1k4 and _1k2 have solid sides"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "fd9c42651ebc",
+      "decorator:no-drop-terraces": "5dd02d173bd5"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "322315f1ce1f0cb4b8d93f09076db3938dd68a3a",
+      "drawing.svg": "e920672a2baac5b1f5081bdcfb093466d6348d0c",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6d9b75dd5aa47fa5da3542935f6cde55baf5e8b9"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "H-8/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The new ledges close a strip at the outer wall where the floor has no step"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "fd9c42651ebc",
+      "decorator:no-drop-terraces": "5dd02d173bd5"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:no-drop-terraces"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "fd9c42651ebc",
+     "decorator:no-drop-terraces": "5dd02d173bd5"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+      "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+      "walkable.geojson": "91edc66c281ad3d16852b1b6faeeea1774cf3ee4"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "5bf6e0f6c13a5c3e87f54b673e0279015bdae29a",
+      "edges.geojson": "79302c1ae61ee1f9259c558cb3fca2d9c7580526",
+      "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+      "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+      "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced",
+      "walkable.geojson": "91edc66c281ad3d16852b1b6faeeea1774cf3ee4"
+     },
+     "decorator": {
+      "decorator.feedback.json": "5f46440f047699934dd1b0e17bf2fddc5023402f",
+      "drawing.svg": "e920672a2baac5b1f5081bdcfb093466d6348d0c",
+      "edges.geojson": "79302c1ae61ee1f9259c558cb3fca2d9c7580526",
+      "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+      "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+      "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced",
+      "walkable.geojson": "91edc66c281ad3d16852b1b6faeeea1774cf3ee4"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -174,6 +301,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1823; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }
