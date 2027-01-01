@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 6,
@@ -233,7 +233,76 @@
     "decorator:kshama-dot",
     "decorator:arches-thin"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "39d4ff0cd3006469fae6a30154a3c2e8d7d0fdc9",
+      "drawing.svg": "985db9d8d690562e95ad0066d5d3ddf3860826ee",
+      "labels.json": "9f47b93866dc3cc3ea0a3ba87373f713b32b3770",
+      "map.svg": "b0b852a8a3581adfae6318f78bf4a649099db328"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F033",
+       "role": "decorator",
+       "cell": "J-7/b3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The stairs down to the Tenshodo hall are not drawn"
+      },
+      {
+       "id": "F034",
+       "role": "compose",
+       "cell": "J-8/a2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The passage to Aldo's Room is only partly filled with floor colour"
+      },
+      {
+       "id": "F035",
+       "role": "decorator",
+       "cell": "I-6/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "Two leader dots stand close to a line"
+      }
+     ],
+     "remarks": {
+      "cartographer:aldos-room": "7c86063cad2c",
+      "cartographer:kshama-counter-strip": "9d93815d505c",
+      "cartographer:merchants-house": "4737507282a8",
+      "cartographer:rolanberry-road": "f2ed5550c3cf",
+      "cartographer:tenshodo-hall": "99efef18e836",
+      "decorator:arches-thin": "82ae1fbdc62a",
+      "decorator:fountain-basin": "c98db1a6ecf4",
+      "decorator:kshama-counter": "ccc920ff66d7",
+      "decorator:kshama-dot": "8377cb05e88f",
+      "decorator:lower-auction-house": "7af0b9be7feb",
+      "decorator:othon-dot": "28cdf4f0b44d",
+      "decorator:rolanberry-label": "7aec4cb7b8f0",
+      "decorator:stable-stalls": "795559fbf3c2",
+      "reviewer:every-cell": "de72704e5deb",
+      "surveyor:five-problems": "4b7867737824",
+      "surveyor:inn-room-6td": "dc325aa6d7d6",
+      "surveyor:keep-context": "ff168ae38915",
+      "surveyor:review-arcs": "b0699feeb225",
+      "surveyor:review-fountain": "3dc43791b249",
+      "surveyor:review-kshama": "3a23477d5f8b",
+      "surveyor:review-shops": "ecf8d1b16296",
+      "surveyor:review-stables": "7a9d1f561cef",
+      "surveyor:review-stairs": "be75ac2f4703",
+      "surveyor:review-tenshodo": "2d410798cf94"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -270,6 +339,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 7 started: regeneration ticket #1701; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 7 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
   }
  ]
 }
