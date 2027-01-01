@@ -1,12 +1,12 @@
 # Review r0, map 180/102, La'Loff Amphitheater
 
-All 25 cells looked at. One finding, low, for the cartographer: the pier jogs of the corridor (W-07).
+All 25 cells looked at. No new finding. F001 (the pier jogs of the corridor, W-07) is fixed, and ticket-2026-12-31 is followed: one straight line along each side, with the narrowing at the west door kept.
 lint, reach, doors, drops, labels, leaders and decor-check are clear.
 
 ## Routes
 
-- Ru'Aun Gardens (z502) to the arena: C-10, D-9, E-9, F-9, G-8, H-8, I-8, J-8, K-7. Open all the way; both flights of steps read as steps. Raised: the pier jogs.
-- Round the arena: K-7, K-6, L-6, L-7, M-7, L-8, K-8 and back. The rim is closed, and there is floor between each pillar and the stage. The stage edge is lighter than a wall, and the steps show the way up. Nothing raised.
+- Ru'Aun Gardens (z502) to the arena: C-10, D-9, E-9, F-9, G-8, H-8, I-8, J-8, K-7. Open all the way; both flights of steps read as steps and end on the straight walls. Nothing raised.
+- Round the arena: K-7, K-6, L-6, L-7, M-7, L-8, K-8 and back. The rim is closed, and each pillar stands clear of the stage edge, the south one by only about 5 px; people walk over that edge, so no way is shut. The stage edge is lighter than a wall, and the steps show the way up. Nothing raised.
 - Arena back to Ru'Aun Gardens: the way fades out at the west door, with its arrow and name beside it. Nothing raised.
 
 ## Handoffs judged
@@ -18,6 +18,6 @@ lint, reach, doors, drops, labels, leaders and decor-check are clear.
 ## Unsure
 
 - The stage is only 0.4 yalm high, and there is no game map that draws it. W-05 gives a low stage a line only where the game map has one. I left it: it is a thin landmark line, true to the data, and the arena's one feature.
-- The pier jogs are real and mark the arches. W-07 says such bumps "can go", so an editor may prefer to keep them.
+- The piers are real (0.5 yalm deep) and now left out, by W-07 and the ticket. Sister arena 180/104 is not in this folder, so I could not compare the two drawings (T-07).
 - The title's second line says "Map #3 - Northeast Entrance". It comes from zone.json; nothing in this folder can confirm it.
 - With no game map, shapes were judged by the heights and the texture alone.
