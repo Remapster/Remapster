@@ -86,6 +86,86 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1735",
+   "new_remarks": [
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "a67d8af214920ab3ba715ed095f7352717f2ca27",
+      "drawing.svg": "bd248ffc0b1d722d381b6ddc0cfe6ca4f2fdd6bd",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "b86abbeaa0eaef3813a969098b762186c3f48d87"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "J-15/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "the stream's water runs on under the ruler"
+      }
+     ],
+     "remarks": {
+      "decorator:ticket-2026-12-31": "21e865e4d004",
+      "decorator:wood-round-the-arena": "e98bf21fb6e0"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:wood-round-the-arena",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "decorator:wood-round-the-arena": "e98bf21fb6e0",
+     "decorator:ticket-2026-12-31": "21e865e4d004"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "226f498f94e0df80708adc3c5245d47d37444caa",
+      "frame.json": "c62ad7af3e1814ebd759fe7c6201f3e980507d53",
+      "walkable.geojson": "cd2336bd82897d8ec11ee782136b65ca1c7cd51d"
+     },
+     "cartographer": {
+      "edges.geojson": "de28bd4ba92e51deef9a48e3181ac347eb979f84",
+      "features.geojson": "226f498f94e0df80708adc3c5245d47d37444caa",
+      "frame.json": "c62ad7af3e1814ebd759fe7c6201f3e980507d53",
+      "trim.json": "6836a4c6462eb734158e9fc6afa8183141f196f5",
+      "walkable.geojson": "cd2336bd82897d8ec11ee782136b65ca1c7cd51d"
+     },
+     "decorator": {
+      "decorator.feedback.json": "55be0092fe25ce0818ff97fd4975e63afe54af38",
+      "drawing.svg": "bd248ffc0b1d722d381b6ddc0cfe6ca4f2fdd6bd",
+      "edges.geojson": "de28bd4ba92e51deef9a48e3181ac347eb979f84",
+      "features.geojson": "226f498f94e0df80708adc3c5245d47d37444caa",
+      "frame.json": "c62ad7af3e1814ebd759fe7c6201f3e980507d53",
+      "trim.json": "6836a4c6462eb734158e9fc6afa8183141f196f5",
+      "walkable.geojson": "cd2336bd82897d8ec11ee782136b65ca1c7cd51d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -103,6 +183,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #1735; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

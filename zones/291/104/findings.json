@@ -58,6 +58,62 @@
     "decorator:wood-round-the-arena": "followed: the 3D pictures show bamboo on the slope on all sides, and wood.bamboo stands all round the rim with the bamboo stencil, open only where the stream leaves"
    },
    "summary": "The map shows a pond and the stream that leaves it to the south, with a closed shore and bamboo all round. Shore, rocks and water agree with the texture and height maps, and nothing misleads. Three blemishes are left: the shore line gives way to the rock on the east bank, the stream's water runs out under the ruler, and there is no title or compass."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:58Z",
+   "reviewed": {
+    "decor.svg": "a67d8af214920ab3ba715ed095f7352717f2ca27",
+    "drawing.svg": "bd248ffc0b1d722d381b6ddc0cfe6ca4f2fdd6bd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b86abbeaa0eaef3813a969098b762186c3f48d87"
+   },
+   "coverage": {
+    "G-3": "north shore is one unbroken line with the water right up to it; open bank, then bamboo that thins out at its edge; clean",
+    "H-3": "north shore is one unbroken line with the water right up to it; open bank, then bamboo that thins out at its edge; clean",
+    "F-3": "north-west shore is unbroken; the water plants stand clear of the line with their halo on the water; bank open, clean",
+    "E-4": "north-west shore is unbroken; the water plants stand clear of the line with their halo on the water; bank open, clean",
+    "F-4": "north-west shore is unbroken; the water plants stand clear of the line with their halo on the water; bank open, clean",
+    "I-3": "shore runs on without a break round the north-east bend, water up to it; bamboo stays well behind the bank",
+    "J-3": "shore runs on without a break round the north-east bend, water up to it; bamboo stays well behind the bank",
+    "J-4": "shore runs on without a break round the north-east bend, water up to it; bamboo stays well behind the bank",
+    "K-4": "north-east shore unbroken at full strength, bank beside it open; clean",
+    "K-5": "north-east shore unbroken at full strength, bank beside it open; clean",
+    "D-5": "west shore unbroken; six tufts of water plants in the water, none touches the line; clean",
+    "E-5": "west shore unbroken; six tufts of water plants in the water, none touches the line; clean",
+    "D-6": "west shore unbroken; six tufts of water plants in the water, none touches the line; clean",
+    "K-6": "east shore runs straight down without a break, water meets it; clean",
+    "K-7": "east shore runs straight down without a break, water meets it; clean",
+    "D-7": "west shore unbroken as it turns south-east; bamboo edge far behind the bank; clean",
+    "D-8": "west shore unbroken as it turns south-east; bamboo edge far behind the bank; clean",
+    "E-8": "west shore unbroken as it turns south-east; bamboo edge far behind the bank; clean",
+    "K-8": "east shore unbroken round its easternmost bend; the strip of steep bank behind it stays paper, as the handoff bank-sliver says; clean",
+    "K-9": "east shore unbroken round its easternmost bend; the strip of steep bank behind it stays paper, as the handoff bank-sliver says; clean",
+    "E-9": "south-west shore unbroken, water up to the line; bamboo behind an open bank, paler at its edge; clean",
+    "E-10": "south-west shore unbroken, water up to the line; bamboo behind an open bank, paler at its edge; clean",
+    "F-10": "south-west shore unbroken, water up to the line; bamboo behind an open bank, paler at its edge; clean",
+    "G-10": "south shore unbroken as it levels out, no gap between line and water; clean",
+    "H-10": "south shore unbroken to the corner where the pond narrows to the stream; bank open; clean",
+    "I-10": "south shore unbroken to the corner where the pond narrows to the stream; bank open; clean",
+    "I-11": "south shore unbroken to the corner where the pond narrows to the stream; bank open; clean",
+    "K-10": "both shores run unbroken into the narrowing, open water between them; clean",
+    "J-11": "both shores run unbroken into the narrowing, open water between them; clean",
+    "K-11": "both shores run unbroken into the narrowing, open water between them; clean",
+    "J-12": "west shore of the narrowing unbroken; clean",
+    "K-12": "rock-east is open on its east side and meets wall-1, the dark shore now runs past it; rock-small and the two tufts stand clear in the water",
+    "J-13": "west bank of the stream: wall-2 and wall-3 meet, paper beyond, bamboo edge far off; clean",
+    "J-14": "west bank of the stream: wall-2 and wall-3 meet, paper beyond, bamboo edge far off; clean",
+    "K-13": "large rock is a full outline with paper inside and joins wall-1 and wall-3; the gap to the east bank is open; the lower end of rock-east stops on wall-1",
+    "K-14": "both banks unbroken, stream open between them; clean",
+    "I-15": "west bank of the stream reaches the frame unbroken; below the frame the water runs on without banks (F002)",
+    "J-15": "stream open to the south with a bank on each side, no exit in the data so no arrow is missing; water under the ruler (F002)",
+    "K-15": "east bank reaches the frame unbroken, open stream beside it; clean"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed: rock-east is open on its east side with both ends on wall-1, its fill stops at the wall, and the shore is whole from y 1555 to 1611. The bamboo leaves the north-east corner free and the title stands there clear of it; the untrimmed texture map shows bare grass in most of that corner, and bamboo still closes the ring towards the pond, so the picture stays true"
+   },
+   "summary": "The map shows a pond and the stream that leaves it to the south, with a closed shore and bamboo all round. Both wishes of the ticket are in it: the dark shore runs past the rock on the east bank without a break, and the title stands in the north-east corner, where the game has bare grass. One low blemish is left for compose: the stream's water runs on under the ruler without its banks."
   }
  ],
  "findings": [
@@ -76,7 +132,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "rock-east covers the shore line",
@@ -88,6 +144,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The outline of rock-east is open on its east side and its two ends stop on wall-1. The fill is a shape of its own, rock-east-fill, and ends at the inner edge of the wall, x 1441.5. The dark shore runs past the rock without a break. Shape and place of the rock are as before.",
+     "changed": [
+      "rock-east",
+      "rock-east-fill"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen at zoom 8: the outline of rock-east ends on wall-1 at both ends, rock-east-fill stops at the inner edge of the wall, and the dark shore runs past at full strength."
     }
    ]
   },
@@ -118,6 +192,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so: below the frame (y 1984 to 2048) the fill of water.pond runs on without banks under the ruler and the letters I and J, and as a thin strip west to x 885. For compose or an editor to settle; it can be closed if S-05 means the ruler's strip too."
     }
    ]
   },
@@ -136,7 +217,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "no title and no compass on the map",
@@ -148,6 +229,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The title is drawn now, at about x 1410 to 1968, y 79 to 212, clear of the bamboo, so want of room was the reason. There is still no compass, but N-12 asks for one only where it fits, and the title takes most of the one free corner."
     }
    ]
   }
