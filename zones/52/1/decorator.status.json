@@ -78,20 +78,20 @@
    "applies_to": {
     "box": [
      1243,
-     1080,
+     1115,
      1285,
-     1121
+     1157
     ]
    },
-   "id": "east-tower-north-of-room",
+   "id": "east-tower-true-place",
    "meant": true,
-   "text": "The east watchtower, the stencil watchtower-whitegate, stands directly north of its room floor-15, not on its true place, so that the room and its west opening at door _1g0 show (F002, remark watchtowers). It rises over wall-7 on purpose.",
+   "text": "The east watchtower, the stencil watchtower-whitegate, stands on its true place, its middle at (1264,1136), over the place of its eight-sided room, which is not drawn (Akaden, remark watchtowers). That it covers this floor is meant.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
-   "by": "decorator",
+   "by": "Akaden",
    "at": "2026-12-31"
   },
   {
@@ -158,12 +158,12 @@
      1160
     ]
    },
-   "text": "The label exit.whitegate follows the remark whitegate-exit. The data has no zone line for this way, so its id is not in exits.json. Its leader crosses the room's outline, wall-7 and the coast, one line more than N-11 allows, because the remark gives its course. svgq.py leaders says that it crosses the name Ulhaba Signal Tower and runs along the coast: in the preview it passes 15 px east of that name and crosses the coast once, at a slant.",
+   "text": "The label exit.whitegate follows the remark whitegate-exit. The data has no zone line for this way, so its id is not in exits.json. Its leader starts at a dot on the floor beside the tower's east side and crosses wall-7 and the coast. svgq.py leaders says that it crosses the name Ulhaba Signal Tower and runs along the coast: on the map it passes 15 px east of that name and crosses the coast once, at a slant.",
    "for": [
     "reviewer"
    ],
    "units": "px",
-   "by": "decorator",
+   "by": "Akaden",
    "at": "2026-12-31"
   }
  ],
