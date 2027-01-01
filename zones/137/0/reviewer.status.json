@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -175,14 +175,75 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #1791",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "5936057d4985d8aa4e762abbcbd6b7465dc4eadd",
+      "drawing.svg": "6438b80365d9f1f837842be86a2344280478aa23",
+      "labels.json": "eb006fe061076ba5b4fb9df4e99e2ee5ec384c06",
+      "map.svg": "c86b053c22c0d6f59941a3395cc709c01a351b0b"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "G-8/c1",
+       "severity": "low",
+       "category": "missing",
+       "title": "a fourth snow drift with steep sides has no line"
+      }
+     ],
+     "remarks": {
+      "cartographer:far-cliffs-whole": "a20f9d0fc929",
+      "cartographer:southeast-crevice": "7b96dcbe505f"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
    ],
    "done": [
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:far-cliffs-whole",
+     "cartographer:southeast-crevice"
+    ],
+    "remarks": {
+     "cartographer:far-cliffs-whole": "a20f9d0fc929",
+     "cartographer:southeast-crevice": "7b96dcbe505f"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8b6db1de2fb14f63251074d26949697214a6f67f",
+      "frame.json": "23113dd66b1cde5e549bbc3d8f2c2d64887ec38d",
+      "walkable.geojson": "9a527faeb8ff086a3edbf99a60b0f1c5b0a8bdbc"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "2deeca196bcf759a0d9d1c5be038005a7ba98d61",
+      "edges.geojson": "88a9145aefbc176752467480c5c882f9c504ff22",
+      "features.geojson": "8b6db1de2fb14f63251074d26949697214a6f67f",
+      "frame.json": "23113dd66b1cde5e549bbc3d8f2c2d64887ec38d",
+      "trim.json": "95d6a594a1e45bc025c8ea18d06239af160bbe11",
+      "walkable.geojson": "9a527faeb8ff086a3edbf99a60b0f1c5b0a8bdbc"
+     },
+     "decorator": {
+      "drawing.svg": "6438b80365d9f1f837842be86a2344280478aa23",
+      "edges.geojson": "88a9145aefbc176752467480c5c882f9c504ff22",
+      "features.geojson": "8b6db1de2fb14f63251074d26949697214a6f67f",
+      "frame.json": "23113dd66b1cde5e549bbc3d8f2c2d64887ec38d",
+      "trim.json": "95d6a594a1e45bc025c8ea18d06239af160bbe11",
+      "walkable.geojson": "9a527faeb8ff086a3edbf99a60b0f1c5b0a8bdbc"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -220,6 +281,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1791; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
