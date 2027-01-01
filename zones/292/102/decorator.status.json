@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "93080b91abf7cebd1406b4c01498d78156064bf1",
+    "drawing.svg": "eab15b1bcf94e1a9dae52a45a31fb693d3dc3a2d",
+    "edges.geojson": "c85078cd94be5463f59b69068e51aa5792672e9f",
+    "features.geojson": "a761c5cc86f1cb1a13682931d0d8d459316c324d",
+    "frame.json": "0e3cad0f0b749c65558fb848cbf6ae1ead6d2e37",
+    "trim.json": "4fc315ffc96a0ae0607fb2450f6b7c514f420a02",
+    "walkable.geojson": "22bae0fc9770274d6eb1846d15b002be02528ba7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-game-map-no-names",
-   "text": "The game has no map here, and the data names no place in the arena and has no exit. So there are no labels, by N-01, N-02 and T-06. The Eschan portal is a marker of the addon and has no model in the 3D views, so nothing is drawn for it.",
    "applies_to": {
     "box": [
      150,
@@ -52,7 +69,9 @@
      1722
     ]
    },
+   "id": "no-game-map-no-names",
    "meant": true,
+   "text": "The game has no map here, and the data names no place in the arena and has no exit. So there are no labels, by N-01, N-02 and T-06. The Eschan portal is a marker of the addon and has no model in the 3D views, so nothing is drawn for it.",
    "for": [
     "reviewer"
    ],
@@ -61,8 +80,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "bamboo-wood",
-   "text": "The bamboo round the rim is not invented: the 3D views show a dense bamboo wood on every side, right behind the rim. Its outer edge is our choice: in the game the wood runs on farther, and the map stops it to leave paper round it. On the west it is narrow because the frame is near.",
    "applies_to": {
     "box": [
      64,
@@ -71,6 +88,8 @@
      1920
     ]
    },
+   "id": "bamboo-wood",
+   "text": "The bamboo round the rim is not invented: the 3D views show a dense bamboo wood on every side, right behind the rim. Its outer edge is our choice: in the game the wood runs on farther, and the map stops it to leave paper round it. On the west it is narrow because the frame is near. On the north it is narrower than on the east and south on purpose, for ticket-2026-12-31: the paper above it is for the title (N-12). The wood stays closed all round.",
    "for": [
     "reviewer"
    ],
@@ -79,8 +98,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "rock-off-rim",
-   "text": "The mossy rock in the southwest touches the rim in the data, and a few px of it reach over. It is drawn whole, a few px to the southwest, so that light stays between it and the rim and it does not read as a side room. It has the fill of the stencil rock, not paper, so that it reads as a boulder.",
    "applies_to": {
     "box": [
      268,
@@ -89,6 +106,26 @@
      1740
     ]
    },
+   "id": "rock-off-rim",
+   "text": "The mossy rock in the southwest touches the rim in the data, and a few px of it reach over. It is drawn whole, a few px to the southwest, so that light stays between it and the rim and it does not read as a side room. It has the fill of the stencil rock, not paper, so that it reads as a boulder.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "title-room-north",
+   "applies_to": {
+    "box": [
+     80,
+     80,
+     1968,
+     230
+    ]
+   },
+   "text": "ticket-2026-12-31: the paper from y 80 to about 230 is now free over the whole width, enough for the title of 697 x 131 px at full size with 16 px round it. This was measured in the preview, which draws no title; whether mapgen places it shows only in the finished map.",
    "for": [
     "reviewer"
    ],
@@ -129,6 +166,24 @@
    },
    "outputs": {
     "decor.svg": "cbcb563d49dcab7cc75afd51b36c5f48f31502f9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "93080b91abf7cebd1406b4c01498d78156064bf1",
+    "drawing.svg": "eab15b1bcf94e1a9dae52a45a31fb693d3dc3a2d",
+    "edges.geojson": "c85078cd94be5463f59b69068e51aa5792672e9f",
+    "features.geojson": "a761c5cc86f1cb1a13682931d0d8d459316c324d",
+    "frame.json": "0e3cad0f0b749c65558fb848cbf6ae1ead6d2e37",
+    "trim.json": "4fc315ffc96a0ae0607fb2450f6b7c514f420a02",
+    "walkable.geojson": "22bae0fc9770274d6eb1846d15b002be02528ba7"
+   },
+   "outputs": {
+    "decor.svg": "9d038b250d08e51d284d25aa5dad042e6b3db0c0",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

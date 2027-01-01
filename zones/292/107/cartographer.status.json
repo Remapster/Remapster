@@ -19,21 +19,39 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "3838d00bfbc0fff4b15b8443acf96addf0260622",
+    "edges.geojson": "416f466e9625b1f4403527516abe19bbbd93e924",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "9ffc04cb01ad2a78d8c73e3fda76482601d9582f",
+    "trim.json": "ad22ebe70911556ced6cef808bb8ecfbcff36bf3",
+    "walkable.geojson": "2fbdd03bede33e38df44daf19773a374a51745ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "applies_to": {
+    "box": [
+     320,
+     320,
+     1728,
+     1728
+    ]
+   },
    "id": "closed-arena",
    "meant": true,
    "text": "The whole arena is one closed floor: the data has no exit, and unseen walls stop people all along the rim. No opening, no way past it, no exit label (T-06).",
-   "applies_to": {
-    "box": [
-     320,
-     320,
-     1728,
-     1728
-    ]
-   },
    "for": [
     "decorator",
     "reviewer"
@@ -43,16 +61,16 @@
    "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     320,
+     320,
+     1728,
+     1728
+    ]
+   },
    "id": "plinth-parts",
-   "text": "Each of the sixteen plinths has two parts. The inner block stands about 1 yalm over the floor and nobody gets onto it: closed outline, bare paper (F-05). The slab behind it, outside the rim, is as high as the arena floor and out of reach; the brief lists such slabs as floor nobody walks, so it is drawn as floor. The line between them is the step of the block.",
-   "applies_to": {
-    "box": [
-     320,
-     320,
-     1728,
-     1728
-    ]
-   },
+   "text": "Each of the sixteen plinths has two parts. The inner block stands about 1 yalm over the floor and nobody gets onto it: closed outline, bare paper (F-05). The slab behind it, outside the rim, is as high as the arena floor and out of reach; the brief lists such slabs as floor nobody walks, so it is drawn as floor. The line between them is the step of the block. The slab's three outer sides are pale on purpose (F-03, data-unreached); the block's outline, the line between the two included, keeps its full strength.",
    "for": [
     "decorator",
     "reviewer"
@@ -62,16 +80,16 @@
    "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     320,
+     320,
+     1728,
+     1728
+    ]
+   },
    "id": "pillars",
    "text": "The pillars are not drawn here. They stand on the inner blocks and are about 50 px across. Which block has a whole pillar, a broken one, a stump or none is in the surveyor's handoff 'plinths'. Without them the blocks look like empty boxes.",
-   "applies_to": {
-    "box": [
-     320,
-     320,
-     1728,
-     1728
-    ]
-   },
    "for": [
     "decorator"
    ],
@@ -80,8 +98,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "paving-edge",
-   "text": "The ring of stone paving and its sixteen short arms towards the middle are laid floor, the middle is grass. The step between them is at most 0.25 yalm, so it has no line on purpose (W-05).",
    "applies_to": {
     "box": [
      434,
@@ -90,6 +106,8 @@
      1614
     ]
    },
+   "id": "paving-edge",
+   "text": "The ring of stone paving and its sixteen short arms towards the middle are laid floor, the middle is grass. The step between them is at most 0.25 yalm, so it has no line on purpose (W-05).",
    "for": [
     "decorator",
     "reviewer"
@@ -113,6 +131,22 @@
    },
    "outputs": {
     "drawing.svg": "2e63a90ee20dc78a7bc469baa7fb2c88a5b3653e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "3838d00bfbc0fff4b15b8443acf96addf0260622",
+    "edges.geojson": "416f466e9625b1f4403527516abe19bbbd93e924",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "9ffc04cb01ad2a78d8c73e3fda76482601d9582f",
+    "trim.json": "ad22ebe70911556ced6cef808bb8ecfbcff36bf3",
+    "walkable.geojson": "2fbdd03bede33e38df44daf19773a374a51745ba"
+   },
+   "outputs": {
+    "drawing.svg": "c6c8382b245cb80775b3c04fc0ac97974839137f"
    }
   }
  ]

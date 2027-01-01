@@ -1,6 +1,13 @@
 # Reisenjima Henge (292/106), decorator, r0
 
-There was no feedback, no finding and no game map; everything drawn comes from the texture map and the 3D views.
+## This run
+
+- ticket-2026-12-31 and F001, the leaning stone: done. It is wider in the middle and ends in one sharp tip, its two bands follow the curved left side, and its foot is clear of the mound's line.
+- Nothing else was changed.
+
+## The map
+
+There is no game map; everything drawn comes from the texture map and the 3D views.
 
 - Bamboo: a wood on the middle mound, with a clearing on its top and a lane up from the west, and a belt round the rim.
 - Stone gates: one at the west rim, five up the mound, three on its top.

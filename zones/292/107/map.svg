@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster" width="2048" height="2048" viewBox="0 0 512 512">
-<metadata><rm:mapgen map="292/107" zone="292" map_id="107" file_id="None" off_x="-256" off_y="-256" scale="32" vectors="1" tool="tools/mapgen compose" drawing="ee360501b272d701" tokens="7bd3bd0e937d16cc" level="none" edge="torn"/></metadata>
+<metadata><rm:mapgen map="292/107" zone="292" map_id="107" file_id="None" off_x="-256" off_y="-256" scale="32" vectors="1" tool="tools/mapgen compose" drawing="ab9200cd8c3f8d78" tokens="e6f5816bccc4ee1c" level="none" edge="torn"/></metadata>
 <defs><style id="rm-tokens">/* Generated from assets/style/tokens.json by tools/style/build.py. Change the tokens, not this block. */
 /* Strokes in px at 2048, for stencils and the preview: rm-s-NAME */
 .rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -15,6 +15,7 @@
 .rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
 .rm-s-jump{fill:none;stroke:#9c2f2a;stroke-width:6;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:12.6 6.9}
+.rm-s-barrier{fill:none;stroke:#432206;stroke-width:1.25;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
 .rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
@@ -35,6 +36,7 @@
 .rm-m-slope{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-m-wood{fill:none;stroke:#7e522e;stroke-width:0.375;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
 .rm-m-jump{fill:none;stroke:#9c2f2a;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:3.15 1.725}
+.rm-m-barrier{fill:none;stroke:#432206;stroke-width:0.3125;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-room_below{fill:none;stroke:#432206;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:1.25 0.75}
 .rm-m-grid{fill:none;stroke:#d9d0bb;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-ruler{fill:none;stroke:#b0888a;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
@@ -82,7 +84,11 @@
 .rm-f-wave_green{fill:#86c06c}
 .rm-f-wave_blue{fill:#4672bc}
 .rm-f-wave_purple{fill:#9a6fa8}
+.rm-f-mesh{fill:#dfc796}
+.rm-f-mesh_ground{fill:#a48557}
 .rm-f-one_way{fill:#9c2f2a}
+.rm-f-barrier{fill:#94452e}
+.rm-f-gate_locked{fill:#d8971a}
 .rm-f-one_way_light{fill:#fff3cf}
 .rm-c-paper{stroke:#edd08e}
 .rm-c-floor_built{stroke:#f1daa4}
@@ -123,7 +129,11 @@
 .rm-c-wave_green{stroke:#86c06c}
 .rm-c-wave_blue{stroke:#4672bc}
 .rm-c-wave_purple{stroke:#9a6fa8}
+.rm-c-mesh{stroke:#dfc796}
+.rm-c-mesh_ground{stroke:#a48557}
 .rm-c-one_way{stroke:#9c2f2a}
+.rm-c-barrier{stroke:#94452e}
+.rm-c-gate_locked{stroke:#d8971a}
 .rm-c-one_way_light{stroke:#fff3cf}
 /* Labels in px at 2048: rm-t-NAME */
 .rm-t-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:38px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
@@ -206,24 +216,24 @@
 <g id="steps.art" inkscape:groupmode="layer" inkscape:label="steps.art"/>
 </g>
 <g id="walls" inkscape:groupmode="layer" inkscape:label="walls" clip-path="url(#rm-clip-torn)"><g id="walls.gen">
-<g id="walls.gen.hidden"/>
+<g id="walls.gen.thin"><g id="thin.walls.gen.L0"><g opacity="0.5"><g id="wall-t36b0b" data-unreached="1" data-area="plinths"><path class="rm-m-wall_built" d="M232.000,96.000 L229.750,80.250 L213.000,83.500 L216.750,99.000" style="stroke-linecap:round"/></g><g id="wall-t101ff" data-unreached="1" data-area="plinths"><path class="rm-m-wall_built" d="M173.000,118.000 L164.500,103.500 L150.250,113.000 L160.000,126.500" style="stroke-linecap:round"/></g><g id="wall-td82af" data-unreached="1" data-area="plinths"><path class="rm-m-wall_built" d="M126.500,160.000 L113.000,150.250 L103.500,164.500 L118.000,173.000" style="stroke-linecap:round"/></g><g id="wall-t89177" data-unreached="1" data-area="plinths"><path class="rm-m-wall_built" d="M99.000,216.750 L83.500,213.000 L80.250,229.750 L96.000,232.000" style="stroke-linecap:round"/></g><g id="wall-t511e1" data-unreached="1" data-area="plinths"><path class="rm-m-wall_built" d="M96.000,280.000 L80.250,282.250 L83.500,299.000 L99.000,295.250" style="stroke-linecap:round"/></g><g id="wall-td7cc3" data-unreached="1" data-area="plinths"><path class="rm-m-wall_built" d="M118.000,339.000 L103.500,347.500 L113.000,361.750 L126.500,352.000" style="stroke-linecap:round"/></g><g id="wall-ta5868" data-unreached="1" data-area="plinths"><path class="rm-m-wall_built" d="M160.000,385.500 L150.250,399.000 L164.500,408.500 L173.000,394.000" style="stroke-linecap:round"/></g><g id="wall-tf158f" data-unreached="1" data-area="plinths"><path class="rm-m-wall_built" d="M216.750,413.000 L213.000,428.500 L229.750,431.750 L232.000,416.000" style="stroke-linecap:round"/></g><g id="wall-tae2ac" data-unreached="1" data-area="plinths"><path class="rm-m-wall_built" d="M280.000,416.000 L282.250,431.750 L299.000,428.500 L295.250,413.000" style="stroke-linecap:round"/></g><g id="wall-t36524" data-unreached="1" data-area="plinths"><path class="rm-m-wall_built" d="M339.000,394.000 L347.500,408.500 L361.750,399.000 L352.000,385.500" style="stroke-linecap:round"/></g><g id="wall-t41330" data-unreached="1" data-area="plinths"><path class="rm-m-wall_built" d="M385.500,352.000 L399.000,361.750 L408.500,347.500 L394.000,339.000" style="stroke-linecap:round"/></g><g id="wall-tcf19e" data-unreached="1" data-area="plinths"><path class="rm-m-wall_built" d="M413.000,295.250 L428.500,299.000 L431.750,282.250 L416.000,280.000" style="stroke-linecap:round"/></g><g id="wall-td088b" data-unreached="1" data-area="plinths"><path class="rm-m-wall_built" d="M416.000,232.000 L431.750,229.750 L428.500,213.000 L413.000,216.750" style="stroke-linecap:round"/></g><g id="wall-t20acf" data-unreached="1" data-area="plinths"><path class="rm-m-wall_built" d="M394.000,173.000 L408.500,164.500 L399.000,150.250 L385.500,160.000" style="stroke-linecap:round"/></g><g id="wall-tca5d9" data-unreached="1" data-area="plinths"><path class="rm-m-wall_built" d="M352.000,126.500 L361.750,113.000 L347.500,103.500 L339.000,118.000" style="stroke-linecap:round"/></g><g id="wall-tc333f" data-unreached="1" data-area="plinths"><path class="rm-m-wall_built" d="M295.250,99.000 L299.000,83.500 L282.250,80.250 L280.000,96.000" style="stroke-linecap:round"/></g></g></g></g><g id="walls.gen.hidden"/>
 <g id="walls.gen.L0"><g id="wall-t3928c" data-area="arena"><path class="rm-m-wall_built" d="M219.000,108.250 L177.500,125.500" style="stroke-linecap:round"/></g><g id="wall-t8c959" data-area="arena"><path class="rm-m-wall_built" d="M165.250,133.500 L133.500,165.250" style="stroke-linecap:round"/></g><g id="wall-t6525c" data-area="arena"><path class="rm-m-wall_built" d="M125.500,177.500 L108.250,219.000" style="stroke-linecap:round"/></g><g id="wall-t48a11" data-area="arena"><path class="rm-m-wall_built" d="M105.250,233.500 L105.250,278.500" style="stroke-linecap:round"/></g><g id="wall-t68766" data-area="arena"><path class="rm-m-wall_built" d="M108.250,293.000 L125.500,334.500" style="stroke-linecap:round"/></g><g id="wall-te956e" data-area="arena"><path class="rm-m-wall_built" d="M133.500,346.750 L165.250,378.500" style="stroke-linecap:round"/></g><g id="wall-t9aa02" data-area="arena"><path class="rm-m-wall_built" d="M177.500,386.500 L219.000,403.750" style="stroke-linecap:round"/></g><g id="wall-t0356c" data-area="arena"><path class="rm-m-wall_built" d="M233.500,406.750 L278.500,406.750" style="stroke-linecap:round"/></g><g id="wall-t7af4e" data-area="arena"><path class="rm-m-wall_built" d="M293.000,403.750 L334.500,386.500" style="stroke-linecap:round"/></g><g id="wall-t25ed6" data-area="arena"><path class="rm-m-wall_built" d="M346.750,378.500 L378.500,346.750" style="stroke-linecap:round"/></g><g id="wall-td8a72" data-area="arena"><path class="rm-m-wall_built" d="M386.500,334.500 L403.750,293.000" style="stroke-linecap:round"/></g><g id="wall-t8bce9" data-area="arena"><path class="rm-m-wall_built" d="M406.750,278.500 L406.750,233.500" style="stroke-linecap:round"/></g><g id="wall-tdcfe6" data-area="arena"><path class="rm-m-wall_built" d="M403.750,219.000 L386.500,177.500" style="stroke-linecap:round"/></g><g id="wall-t45580" data-area="arena"><path class="rm-m-wall_built" d="M378.500,165.250 L346.750,133.500" style="stroke-linecap:round"/></g><g id="wall-t56ebd" data-area="arena"><path class="rm-m-wall_built" d="M334.500,125.500 L293.000,108.250" style="stroke-linecap:round"/></g><g id="wall-tfecaa" data-area="arena"><path class="rm-m-wall_built" d="M278.500,105.250 L233.500,105.250" style="stroke-linecap:round"/></g><path id="wall-t3acb7" class="rm-m-wall_built" d="M234.5,111.75 L220.5,114.5 L219,108.25 L216.75,99 L232,96 L233.5,105.25 Z" data-area="plinths"/>
-<g id="wall-t36b0b" data-area="plinths"><path class="rm-m-wall_built" d="M232.000,96.000 L229.750,80.250 L213.000,83.500 L216.750,99.000" style="stroke-linecap:round"/></g><path id="wall-101" class="rm-m-wall_built" d="M180.75,130.75 L169,138.75 L165.25,133.5 L160,126.5 L173,118 L177.5,125.5 Z" data-area="plinths"/>
-<g id="wall-t101ff" data-area="plinths"><path class="rm-m-wall_built" d="M173.000,118.000 L164.500,103.500 L150.250,113.000 L160.000,126.500" style="stroke-linecap:round"/></g><path id="wall-td0b1e" class="rm-m-wall_built" d="M138.75,169 L130.75,180.75 L125.5,177.5 L118,173 L126.5,160 L133.5,165.25 Z" data-area="plinths"/>
-<g id="wall-td82af" data-area="plinths"><path class="rm-m-wall_built" d="M126.500,160.000 L113.000,150.250 L103.500,164.500 L118.000,173.000" style="stroke-linecap:round"/></g><path id="wall-t4aae0" class="rm-m-wall_built" d="M114.5,220.5 L111.75,234.5 L105.25,233.5 L96,232 L99,216.75 L108.25,219 Z" data-area="plinths"/>
-<g id="wall-t89177" data-area="plinths"><path class="rm-m-wall_built" d="M99.000,216.750 L83.500,213.000 L80.250,229.750 L96.000,232.000" style="stroke-linecap:round"/></g><path id="wall-t5dd80" class="rm-m-wall_built" d="M111.75,277.5 L114.5,291.5 L108.25,293 L99,295.25 L96,280 L105.25,278.5 Z" data-area="plinths"/>
-<g id="wall-t511e1" data-area="plinths"><path class="rm-m-wall_built" d="M96.000,280.000 L80.250,282.250 L83.500,299.000 L99.000,295.250" style="stroke-linecap:round"/></g><path id="wall-ta0eb5" class="rm-m-wall_built" d="M130.75,331.25 L138.75,343 L133.5,346.75 L126.5,352 L118,339 L125.5,334.5 Z" data-area="plinths"/>
-<g id="wall-td7cc3" data-area="plinths"><path class="rm-m-wall_built" d="M118.000,339.000 L103.500,347.500 L113.000,361.750 L126.500,352.000" style="stroke-linecap:round"/></g><path id="wall-102" class="rm-m-wall_built" d="M169,373.25 L180.75,381.25 L177.5,386.5 L173,394 L160,385.5 L165.25,378.5 Z" data-area="plinths"/>
-<g id="wall-ta5868" data-area="plinths"><path class="rm-m-wall_built" d="M160.000,385.500 L150.250,399.000 L164.500,408.500 L173.000,394.000" style="stroke-linecap:round"/></g><path id="wall-103" class="rm-m-wall_built" d="M220.5,397.5 L234.5,400.25 L233.5,406.75 L232,416 L216.75,413 L219,403.75 Z" data-area="plinths"/>
-<g id="wall-tf158f" data-area="plinths"><path class="rm-m-wall_built" d="M216.750,413.000 L213.000,428.500 L229.750,431.750 L232.000,416.000" style="stroke-linecap:round"/></g><path id="wall-104" class="rm-m-wall_built" d="M277.5,400.25 L291.5,397.5 L293,403.75 L295.25,413 L280,416 L278.5,406.75 Z" data-area="plinths"/>
-<g id="wall-tae2ac" data-area="plinths"><path class="rm-m-wall_built" d="M280.000,416.000 L282.250,431.750 L299.000,428.500 L295.250,413.000" style="stroke-linecap:round"/></g><path id="wall-t4908e" class="rm-m-wall_built" d="M331.25,381.25 L343,373.25 L346.75,378.5 L352,385.5 L339,394 L334.5,386.5 Z" data-area="plinths"/>
-<g id="wall-t36524" data-area="plinths"><path class="rm-m-wall_built" d="M339.000,394.000 L347.500,408.500 L361.750,399.000 L352.000,385.500" style="stroke-linecap:round"/></g><path id="wall-t129ee" class="rm-m-wall_built" d="M373.25,343 L381.25,331.25 L386.5,334.5 L394,339 L385.5,352 L378.5,346.75 Z" data-area="plinths"/>
-<g id="wall-t41330" data-area="plinths"><path class="rm-m-wall_built" d="M385.500,352.000 L399.000,361.750 L408.500,347.500 L394.000,339.000" style="stroke-linecap:round"/></g><path id="wall-t8197a" class="rm-m-wall_built" d="M397.5,291.5 L400.25,277.5 L406.75,278.5 L416,280 L413,295.25 L403.75,293 Z" data-area="plinths"/>
-<g id="wall-tcf19e" data-area="plinths"><path class="rm-m-wall_built" d="M413.000,295.250 L428.500,299.000 L431.750,282.250 L416.000,280.000" style="stroke-linecap:round"/></g><path id="wall-t8dd61" class="rm-m-wall_built" d="M400.25,234.5 L397.5,220.5 L403.75,219 L413,216.75 L416,232 L406.75,233.5 Z" data-area="plinths"/>
-<g id="wall-td088b" data-area="plinths"><path class="rm-m-wall_built" d="M416.000,232.000 L431.750,229.750 L428.500,213.000 L413.000,216.750" style="stroke-linecap:round"/></g><path id="wall-t6e64e" class="rm-m-wall_built" d="M381.25,180.75 L373.25,169 L378.5,165.25 L385.5,160 L394,173 L386.5,177.5 Z" data-area="plinths"/>
-<g id="wall-t20acf" data-area="plinths"><path class="rm-m-wall_built" d="M394.000,173.000 L408.500,164.500 L399.000,150.250 L385.500,160.000" style="stroke-linecap:round"/></g><path id="wall-105" class="rm-m-wall_built" d="M343,138.75 L331.25,130.75 L334.5,125.5 L339,118 L352,126.5 L346.75,133.5 Z" data-area="plinths"/>
-<g id="wall-tca5d9" data-area="plinths"><path class="rm-m-wall_built" d="M352.000,126.500 L361.750,113.000 L347.500,103.500 L339.000,118.000" style="stroke-linecap:round"/></g><path id="wall-t9e680" class="rm-m-wall_built" d="M291.5,114.5 L277.5,111.75 L278.5,105.25 L280,96 L295.25,99 L293,108.25 Z" data-area="plinths"/>
-<g id="wall-tc333f" data-area="plinths"><path class="rm-m-wall_built" d="M295.250,99.000 L299.000,83.500 L282.250,80.250 L280.000,96.000" style="stroke-linecap:round"/></g></g>
+<path id="wall-101" class="rm-m-wall_built" d="M180.75,130.75 L169,138.75 L165.25,133.5 L160,126.5 L173,118 L177.5,125.5 Z" data-area="plinths"/>
+<path id="wall-td0b1e" class="rm-m-wall_built" d="M138.75,169 L130.75,180.75 L125.5,177.5 L118,173 L126.5,160 L133.5,165.25 Z" data-area="plinths"/>
+<path id="wall-t4aae0" class="rm-m-wall_built" d="M114.5,220.5 L111.75,234.5 L105.25,233.5 L96,232 L99,216.75 L108.25,219 Z" data-area="plinths"/>
+<path id="wall-t5dd80" class="rm-m-wall_built" d="M111.75,277.5 L114.5,291.5 L108.25,293 L99,295.25 L96,280 L105.25,278.5 Z" data-area="plinths"/>
+<path id="wall-ta0eb5" class="rm-m-wall_built" d="M130.75,331.25 L138.75,343 L133.5,346.75 L126.5,352 L118,339 L125.5,334.5 Z" data-area="plinths"/>
+<path id="wall-102" class="rm-m-wall_built" d="M169,373.25 L180.75,381.25 L177.5,386.5 L173,394 L160,385.5 L165.25,378.5 Z" data-area="plinths"/>
+<path id="wall-103" class="rm-m-wall_built" d="M220.5,397.5 L234.5,400.25 L233.5,406.75 L232,416 L216.75,413 L219,403.75 Z" data-area="plinths"/>
+<path id="wall-104" class="rm-m-wall_built" d="M277.5,400.25 L291.5,397.5 L293,403.75 L295.25,413 L280,416 L278.5,406.75 Z" data-area="plinths"/>
+<path id="wall-t4908e" class="rm-m-wall_built" d="M331.25,381.25 L343,373.25 L346.75,378.5 L352,385.5 L339,394 L334.5,386.5 Z" data-area="plinths"/>
+<path id="wall-t129ee" class="rm-m-wall_built" d="M373.25,343 L381.25,331.25 L386.5,334.5 L394,339 L385.5,352 L378.5,346.75 Z" data-area="plinths"/>
+<path id="wall-t8197a" class="rm-m-wall_built" d="M397.5,291.5 L400.25,277.5 L406.75,278.5 L416,280 L413,295.25 L403.75,293 Z" data-area="plinths"/>
+<path id="wall-t8dd61" class="rm-m-wall_built" d="M400.25,234.5 L397.5,220.5 L403.75,219 L413,216.75 L416,232 L406.75,233.5 Z" data-area="plinths"/>
+<path id="wall-t6e64e" class="rm-m-wall_built" d="M381.25,180.75 L373.25,169 L378.5,165.25 L385.5,160 L394,173 L386.5,177.5 Z" data-area="plinths"/>
+<path id="wall-105" class="rm-m-wall_built" d="M343,138.75 L331.25,130.75 L334.5,125.5 L339,118 L352,126.5 L346.75,133.5 Z" data-area="plinths"/>
+<path id="wall-t9e680" class="rm-m-wall_built" d="M291.5,114.5 L277.5,111.75 L278.5,105.25 L280,96 L295.25,99 L293,108.25 Z" data-area="plinths"/>
+</g>
 <g id="walls.gen.interiors"/>
 </g>
 <g id="walls.art" inkscape:groupmode="layer" inkscape:label="walls.art"/>

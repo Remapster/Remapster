@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "292/105",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -99,7 +99,85 @@
     "decorator:bamboo-round-the-rim": "followed"
    },
    "summary": "One long grass arena with a closed rim, now with the bamboo wood drawn all round it, as the remark bamboo-round-the-rim asks. The wood stays off the floor and the rim and shows a player why the arena ends. No findings."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T05:41Z",
+   "reviewed": {
+    "decor.svg": "877c47415360d25fdeba8f590d69fd491a4fa2bd",
+    "drawing.svg": "afe71ffafab056d03894fa158ad1fc566da74859",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "409d582849eb1fafdf37388bbfbc671eeb46ba13"
+   },
+   "coverage": {
+    "G-3": "corner of wall-1 is joined, bamboo stays off rim and floor; clean",
+    "H-3": "straight north rim, closed; bamboo behind it without a gap; clean",
+    "G-4": "west rim follows the floor edge, bamboo clear of it; clean",
+    "H-4": "plain open grass floor; clean",
+    "I-3": "north-east corner closed, bamboo clear of the rim; clean",
+    "I-4": "east rim runs on without a break, bamboo and leaves beside it; clean",
+    "G-5": "west rim unbroken, gentle bends, bamboo clear of it; clean",
+    "H-5": "plain open grass floor; clean",
+    "G-6": "west rim steps in a little toward G-7 as the floor does; clean",
+    "H-6": "plain open grass floor; clean",
+    "I-5": "east rim nearly straight and unbroken, bamboo clear of it; clean",
+    "I-6": "east rim unbroken, bamboo clear of it; clean",
+    "G-7": "small bay in the west rim at b4, closed and no opening; clean",
+    "H-7": "plain open grass floor; clean",
+    "G-8": "west rim unbroken, bamboo clear of it; clean",
+    "H-8": "plain open grass floor; clean",
+    "I-7": "east rim unbroken, bamboo clear of it; clean",
+    "I-8": "east rim unbroken with one soft bend at c4, bamboo clear of it; clean",
+    "G-9": "west rim unbroken, bamboo clear of it; clean",
+    "H-9": "plain open grass floor; clean",
+    "G-10": "west rim unbroken; two darker plants of the wood's mix, off the rim; clean",
+    "H-10": "plain open grass floor; clean",
+    "I-9": "east rim unbroken, bamboo clear of it; clean",
+    "I-10": "rim steps out at c1 as the floor does, closed; clean",
+    "H-11": "plain open grass floor; clean",
+    "I-11": "rim bends in at c2 and out again, closed; bamboo clear of it; clean",
+    "G-11": "west rim unbroken, bamboo clear of it; clean",
+    "G-12": "west rim nearly straight; darker plants of the wood's mix, off the rim; clean",
+    "H-12": "plain open grass floor; clean",
+    "G-13": "slanted south-west corner closed, bamboo clear of it; clean",
+    "H-13": "south rim closed, bamboo behind it without a gap; clean",
+    "I-12": "east rim nearly straight and unbroken, bamboo clear of it; clean",
+    "I-13": "south-east corner closed, bamboo clear of it; clean"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "One long grass arena with a closed rim and the bamboo wood whole all round it; the drawing is sound. The map still has no title, though the paper beside the wood has room for one at 80 %. That is for the title's placement, not for the wood."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "A-1",
+   "box": [
+    88,
+    88,
+    646,
+    193
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The map has no title, though one at 80 % fits beside the wood",
+   "text": "map.svg has a compass but no title. The remark ticket-2026-12-31 quotes title.json: no place is free along the edges, not even at 70 %. The finished map says otherwise. Measured on its picture, with 16 px kept from every plant and line, a title of 80 % (558 x 105 px) fits in the top left corner (for instance x 88 to 646, y 88 to 193), in the top right corner (from about x 1376) and in the bottom left corner. At 100 % (697 x 131 px) and at 90 % it fits nowhere. The wood is rightly left whole: in the 3D view the bamboo closes the north side without a gap, and the remark bamboo-round-the-rim wants it all round. Right would be the title at 80 % in the top left corner (N-12). Please check why the placement finds no room there. Its program and title.json are not in this folder, so the cause is not known here.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
 }
