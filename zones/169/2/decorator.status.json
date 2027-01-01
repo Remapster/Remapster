@@ -93,6 +93,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "60f6cb0468609d47ff18ea71b0b0e2e96db12a2d",
+    "drawing.svg": "604f057daa4eb21606d4bf1a59ac94282d52a589",
+    "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+    "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+    "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+    "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+    "walkable.geojson": "c9ddc484e0f5b7aba82c07fe6f626749248a6601"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -171,8 +190,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "covered-wall-among-treads",
-   "text": "The covered south wall of the round room (wall-113) is too short for two dashes, so it shows as one solid, darker line across the stairs, between two treads. It is a wall below, not a step or a closing. The treads beside it are spaced to keep clear of it.",
    "applies_to": {
     "box": [
      1048,
@@ -181,6 +198,8 @@
      1080
     ]
    },
+   "id": "covered-wall-among-treads",
+   "text": "The covered south wall of the round room (wall-113) is too short for two dashes, so it shows as one solid, darker line across the stairs, between two treads. It is a wall below, not a step or a closing. The treads beside it are spaced to keep clear of it.",
    "for": [
     "reviewer",
     "cartographer"
@@ -190,8 +209,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "treads-over-corridor",
-   "text": "By the remark treads-over-corridor: over the dashed sides of the lower corridor (wall-122, wall-123) the treads stand only in the gaps of the dashes, at x 998, 1006, 1014, 1030 and 1038. They are 8 px apart there, wider than the 4 to 6 px of F-08, on purpose. From x 1014 to 1030 is the flat landing. If the dashes move, the treads must move with them.",
    "applies_to": {
     "box": [
      990,
@@ -200,6 +217,8 @@
      1066
     ]
    },
+   "id": "treads-over-corridor",
+   "text": "By the remark treads-over-corridor: over the dashed sides of the lower corridor (wall-122, wall-123) the treads stand only in the gaps of the dashes, at x 998, 1006, 1014, 1030 and 1038. They are 8 px apart there, wider than the 4 to 6 px of F-08, on purpose. From x 1014 to 1030 is the flat landing. If the dashes move, the treads must move with them.",
    "for": [
     "reviewer"
    ],
@@ -208,8 +227,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "channel-drop-arrows",
-   "text": "By the remark channel-drop-arrows: two arrows in each big hall, one for each side of the channel, at scale 0.3, each at a gap in the kerb that the data has. The other gaps have none, on purpose. This replaces channel-drop-no-arrow.",
    "applies_to": {
     "box": [
      788,
@@ -218,6 +235,8 @@
      1336
     ]
    },
+   "id": "channel-drop-arrows",
+   "text": "By the remark channel-drop-arrows: two arrows in each big hall, one for each side of the channel, at scale 0.3, each at a gap in the kerb that the data has. The other gaps have none, on purpose. This replaces channel-drop-no-arrow.",
    "for": [
     "reviewer"
    ],
@@ -226,8 +245,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "ponds-from-data",
-   "text": "The eight sunken floors of the two round halls and the five sumps in the canals are filled as ponds, as the cartographer asks and the brief's table of hollows with water says. The game map and the 3D view show no water there. This replaces no-water.",
    "applies_to": {
     "box": [
      791,
@@ -236,6 +253,8 @@
      1321
     ]
    },
+   "id": "no-water",
+   "text": "By the remark canal-is-dry: this map has no water, so the thirteen ponds of the last run are taken out, in the two round halls and at the ends of the channels. That remark goes before W-12 and the brief's table of hollows with water. This replaces ponds-from-data.",
    "for": [
     "reviewer"
    ],
@@ -328,6 +347,24 @@
    },
    "outputs": {
     "decor.svg": "c150623718ab9d631cd6e756769ef271aa97c2fb",
+    "labels.json": "446ff2152a4695a40eeb6d2e99068d78b44fd03b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "60f6cb0468609d47ff18ea71b0b0e2e96db12a2d",
+    "drawing.svg": "604f057daa4eb21606d4bf1a59ac94282d52a589",
+    "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+    "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+    "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+    "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+    "walkable.geojson": "c9ddc484e0f5b7aba82c07fe6f626749248a6601"
+   },
+   "outputs": {
+    "decor.svg": "de2d76bf11149e0516c67bf44d1fa69f7819c64f",
     "labels.json": "446ff2152a4695a40eeb6d2e99068d78b44fd03b"
    }
   }
