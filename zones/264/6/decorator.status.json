@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "61127705e1c040c47757ca4f46b251a19285ead5",
+    "drawing.svg": "f89b93c7c39ca4acc1f2d9303121ddfe9561994d",
+    "edges.geojson": "ec34a503b63d78f9cd5c593e388debc0cec34631",
+    "features.geojson": "a3805ace2495c2aaf176e13ace7a515f06dccabd",
+    "frame.json": "bfbb9cb6679b86face28750a71f44e0345463651",
+    "trim.json": "7f1307d43823b8fedb71a72eb6207e37bded2e0d",
+    "walkable.geojson": "8cf067bece1c8fb0e4300fb75a71c2726cab4965"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "game-map-treetops",
-   "text": "The game map draws only a patch of treetops, with no paths and no names. The wood outline follows that patch, so trees stand past the edge of the data on purpose. compose keeps them off floor and walls.",
    "applies_to": {
     "box": [
      745,
@@ -34,6 +51,8 @@
      1475
     ]
    },
+   "id": "game-map-treetops",
+   "text": "The game map draws only a patch of treetops, with no paths and no names. The wood outline follows that patch, so trees stand past the edge of the data on purpose. compose keeps them off floor and walls.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +61,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty: the game map prints only the title, the data has no exits to other zones, and the five passages lead to maps of the same zone.",
    "applies_to": {
     "box": [
      824,
@@ -52,6 +69,8 @@
      1421
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty: the game map prints only the title, the data has no exits to other zones, and the five passages lead to maps of the same zone.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hollow-tree-and-log",
-   "text": "The hollow tree and the fallen log are not on the game map. They come from the texture map and the 3D view, and explain the round bay and the two open wall ends. Each uses the drawn wall as its inner side.",
    "applies_to": {
     "box": [
      944,
@@ -70,6 +87,8 @@
      1064
     ]
    },
+   "id": "hollow-tree-and-log",
+   "text": "The hollow tree and the fallen log are not on the game map. They come from the texture map and the 3D view, and explain the round bay and the two open wall ends. Each uses the drawn wall as its inner side.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "tree-over-path",
-   "text": "The big tree with arched roots at (1140, 1348) is left out: a tree stencil would hide the narrow path that runs under it.",
    "applies_to": {
     "box": [
      1115,
@@ -88,12 +105,32 @@
      1378
     ]
    },
+   "id": "tree-over-path",
+   "text": "The big tree with arched roots at (1140, 1348) is left out: a tree stencil would hide the narrow path that runs under it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "log-east-moved",
+   "applies_to": {
+    "box": [
+     958,
+     1020,
+     978,
+     1052
+    ]
+   },
+   "text": "For ticket-2026-12-31, log-east and log-east-fill follow the cartographer's moved wall-3. log-east now runs from the end of wall-3 (970,1050) over (975,1047) to the bank's corner (969,1035), so the east side is closed like the west one. Its outer line lies within about 1.5 px of the wood's outer edge in the texture map. The way between the two sides is unchanged by the decor.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -111,6 +148,24 @@
    },
    "outputs": {
     "decor.svg": "f93110154c087ec438276939342ae0ab67ff88f6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "61127705e1c040c47757ca4f46b251a19285ead5",
+    "drawing.svg": "f89b93c7c39ca4acc1f2d9303121ddfe9561994d",
+    "edges.geojson": "ec34a503b63d78f9cd5c593e388debc0cec34631",
+    "features.geojson": "a3805ace2495c2aaf176e13ace7a515f06dccabd",
+    "frame.json": "bfbb9cb6679b86face28750a71f44e0345463651",
+    "trim.json": "7f1307d43823b8fedb71a72eb6207e37bded2e0d",
+    "walkable.geojson": "8cf067bece1c8fb0e4300fb75a71c2726cab4965"
+   },
+   "outputs": {
+    "decor.svg": "407ff8cef5ddc191af8ee56deff6e4063126dffa",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

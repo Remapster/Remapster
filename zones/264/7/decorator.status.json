@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "744f6be82796b50397787c1414c6db3e8b7604a1",
+    "drawing.svg": "78bdedb29549d69102c1ceedc0970c7b9c807025",
+    "edges.geojson": "f7daea5c141dbc62d2238232f17cf70ca71d0c3c",
+    "features.geojson": "ec006ff5f1e12c59aa2bc61caf63406ba0182e1f",
+    "frame.json": "faf78652a276be4a7f6f61080049c8097c6023a7",
+    "trim.json": "6a3b00eba821e6bd5a25bb579d62272de7557a1c",
+    "walkable.geojson": "8e5057b8b19a9a65cb4a9fb668b97ea0c4345ceb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names-no-water",
-   "text": "labels.json is empty on purpose: the game map prints no name but the title, and the brief lists no exit to another zone. Neither the game map nor the pictures show water, and there are no stairs on the ways.",
    "applies_to": {
     "box": [
      760,
@@ -34,6 +51,8 @@
      1260
     ]
    },
+   "id": "no-names-no-water",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, and the brief lists no exit to another zone. Neither the game map nor the pictures show water, and there are no stairs on the ways.",
    "for": [
     "reviewer"
    ],
@@ -42,21 +61,19 @@
    "at": "2026-12-28"
   },
   {
-   "id": "wood-past-data",
-   "text": "The wood follows the outer edge of the trees on the game map, so it goes on past the data of this map. The game map may sit off the data by an unknown amount, so this edge is approximate. compose keeps the trees clear of the ways, which leaves few on the narrow hilltops.",
    "applies_to": {
     "feature": "wood.weald"
    },
+   "id": "wood-past-data",
+   "text": "The wood follows the outer edge of the trees on the game map, so it goes on past the data of this map. The game map may sit off the data by an unknown amount, so this edge is approximate. compose keeps the trees clear of the ways, which leaves few on the narrow hilltops; four single trees (tree.hill-*) fill the barest two hills (ticket-2026-12-31, F002).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "hollow-trunk-not-drawn",
-   "text": "The hollow trunk over the way at (1078, 988) has no shape of its own: the game map does not draw it, and its two sides are in the walls. Roots, bushes and the low rock on the floor near (1016, 1168) are left out for the same reason.",
    "applies_to": {
     "box": [
      1066,
@@ -65,6 +82,8 @@
      1002
     ]
    },
+   "id": "hollow-trunk-not-drawn",
+   "text": "The hollow trunk over the way at (1078, 988) has no shape of its own: the game map does not draw it, and its two sides are in the walls. Roots, bushes and the low rock on the floor near (1016, 1168) are left out for the same reason.",
    "for": [
     "reviewer"
    ],
@@ -88,6 +107,24 @@
    },
    "outputs": {
     "decor.svg": "9e16c55def374a44eab8da5f527d06014fb9c271",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "744f6be82796b50397787c1414c6db3e8b7604a1",
+    "drawing.svg": "78bdedb29549d69102c1ceedc0970c7b9c807025",
+    "edges.geojson": "f7daea5c141dbc62d2238232f17cf70ca71d0c3c",
+    "features.geojson": "ec006ff5f1e12c59aa2bc61caf63406ba0182e1f",
+    "frame.json": "faf78652a276be4a7f6f61080049c8097c6023a7",
+    "trim.json": "6a3b00eba821e6bd5a25bb579d62272de7557a1c",
+    "walkable.geojson": "8e5057b8b19a9a65cb4a9fb668b97ea0c4345ceb"
+   },
+   "outputs": {
+    "decor.svg": "752f17d97cf1401352f434ddf32ef9dafb8270ad",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
