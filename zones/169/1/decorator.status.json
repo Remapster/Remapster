@@ -104,6 +104,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "5a303735c1fe690e6287b50703cf2be556c8d253",
+    "drawing.svg": "f703c71bf7e8d8a0bd909b108165228b645b6f3b",
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "619fa05ae396c1a2c69e77b949d40bc8ed95a672"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -126,16 +145,16 @@
    "at": "2026-12-27"
   },
   {
-   "id": "bridge-ponds",
-   "text": "New: five ponds, as the cartographer's handoffs bridge-water, sump-west and sump-south ask. Three lie under the small bridges, at (992,800), (1120,928) and (1184,1056), two are the sunk canal ends at (922,736) and (1114,1120). The game map and the pictures show bare stone there, but the data has water, and W-12 follows the data. The rest of the canal bed is dry. The small hollows in the hall have no pond, as the handoff hall-small-water says.",
+   "id": "no-water",
    "applies_to": {
     "box": [
-     917,
+     726,
      729,
      1191,
-     1127
+     1194
     ]
    },
+   "text": "There is no water on this map, as the remark canal-is-dry says: the five ponds of the last run are taken out. That goes before W-12 and before the brief's tables Water and Hollows with water, the small hollows in the hall included. The sunk canal ends at (922,736) and (1114,1120) are plain dry floor, no ponds and no pits.",
    "for": [
     "reviewer"
    ],
@@ -144,8 +163,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "exit-names",
-   "text": "Inner Horutoto Ruins belongs to the way that runs south from the loop: its arrow starts below that way and points south, the name stands left of it, as on the game map. The game map prints only Horutoto Ruins; the name here is the zone's.",
    "applies_to": {
     "box": [
      338,
@@ -154,6 +171,8 @@
      880
     ]
    },
+   "id": "exit-names",
+   "text": "Inner Horutoto Ruins belongs to the way that runs south from the loop: its arrow starts below that way and points south, the name stands left of it, as on the game map. The game map prints only Horutoto Ruins; the name here is the zone's.",
    "for": [
     "reviewer"
    ],
@@ -162,8 +181,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "fountain-name-two-lines",
-   "text": "The northern Full Moon Fountain has a leader to the landing at (768,672) and no brown arrow: remarks exit-names-apart and fountain-arrive-only. It stands on two lines, and svgq.py labels reports the grid line y 832 in its box. That is on purpose: the line runs between the two lines of text and through no letter. Wholly above y 832 there is no room between the corridor and the canal; wholly below, the name stands right over the way to the other Full Moon Fountain and reads as its name. East of the loop, at (990,640), it would be nearer, but the leader would cross both walls of the climbing corridor as well (N-11).",
    "applies_to": {
     "box": [
      766,
@@ -172,6 +189,8 @@
      880
     ]
    },
+   "id": "fountain-name-two-lines",
+   "text": "The northern Full Moon Fountain has a leader to the landing at (768,672) and no brown arrow: remarks exit-names-apart and fountain-arrive-only. It stands on two lines, and svgq.py labels reports the grid line y 832 in its box. That is on purpose: the line runs between the two lines of text and through no letter. Wholly above y 832 there is no room between the corridor and the canal; wholly below, the name stands right over the way to the other Full Moon Fountain and reads as its name. East of the loop, at (990,640), it would be nearer, but the leader would cross both walls of the climbing corridor as well (N-11).",
    "for": [
     "reviewer"
    ],
@@ -180,8 +199,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "fountain-stairs-gone",
-   "text": "The treads west of the landing and on the way south are taken out. The floorplan no longer has the lower way they lay on, and the way south is flat at -8.",
    "applies_to": {
     "box": [
      728,
@@ -190,6 +207,8 @@
      698
     ]
    },
+   "id": "fountain-stairs-gone",
+   "text": "The treads west of the landing and on the way south are taken out. The floorplan no longer has the lower way they lay on, and the way south is flat at -8.",
    "for": [
     "reviewer"
    ],
@@ -320,6 +339,24 @@
    "outputs": {
     "decor.svg": "daa71e62158474660fa27aebf157dfa11c26445b",
     "labels.json": "25c5f21cd9a0cc26f46e73479726da03103c70b9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "5a303735c1fe690e6287b50703cf2be556c8d253",
+    "drawing.svg": "f703c71bf7e8d8a0bd909b108165228b645b6f3b",
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "619fa05ae396c1a2c69e77b949d40bc8ed95a672"
+   },
+   "outputs": {
+    "decor.svg": "d003aa8e89b4dca641e30d6960d5e108a095e5e4",
+    "labels.json": "714f7182e5f0c2b0769c95f140cd6a7dd052ae5e"
    }
   }
  ]
