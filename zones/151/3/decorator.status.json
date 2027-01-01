@@ -38,11 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "77eeec85e5a0732a015bad2b81d3df7d5ec89eaa",
+    "drawing.svg": "7a6a033a692698d24aafd8a924ab35ebd43ac786",
+    "edges.geojson": "7a3feb4110e5bbadaa650321b1c8dec1fa91b2b6",
+    "features.geojson": "f5adee06cca52b915cf074393b39242aa8cd144e",
+    "frame.json": "c7dda72c8ca7281d23c75cb93755887719802ba5",
+    "trim.json": "53f6aaf423bf773ec6bdb92ab6cbfaf05123a61f",
+    "walkable.geojson": "e84c755de0615ef1480342fd2f27ad6333d93907"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "pool",
    "applies_to": {
     "box": [
      1007,
@@ -51,6 +69,7 @@
      1169
     ]
    },
+   "id": "pool",
    "text": "The pool is pond green with a thin water edge, radius 15 px, in the opening of the floor. The brief calls its water flag unsure (44%), but the game map prints green inside the ring: the low share comes from the thick printed ring. No second ring for the wider stone rim: the game map draws one.",
    "for": [
     "reviewer"
@@ -60,7 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs",
    "applies_to": {
     "box": [
      832,
@@ -69,6 +87,7 @@
      1384
     ]
    },
+   "id": "stairs",
    "text": "Four flights are drawn as stairs though the texture shows hardly any lines across the climb and the game map draws none: the height map and the 3D view show real steps of about 0.25 yalm. Lines are 5 px apart, fewer than the steps, and set so that none falls on a grid line. The two corners between the south flights are flat landings and stay plain.",
    "for": [
     "reviewer"
@@ -78,7 +97,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-labels",
    "applies_to": {
     "box": [
      800,
@@ -87,6 +105,7 @@
      1390
     ]
    },
+   "id": "no-labels",
    "text": "labels.json is empty on purpose: the game map prints no name here, and the brief lists no exit. The two open ends are passages to 151/2 (west) and 151/4 (south); by E-04 nothing on a map says where a passage leads.",
    "for": [
     "reviewer"
@@ -96,7 +115,24 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-posts",
+   "applies_to": {
+    "box": [
+     996,
+     1122,
+     1052,
+     1180
+    ]
+   },
+   "id": "lamp-stands",
+   "text": "The four dots round the pool are stone lamp stands, drawn because the remark pool-lamp-stands asks for them, though the game map draws none. Radius 2 px, rm-f-ink_deco. The top right one is at y 1134 and the top left one at y 1133, as the remark gives them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      912,
@@ -105,13 +141,14 @@
      1320
     ]
    },
-   "text": "The four lamp stands round the pool, the two thin posts in the hall and the five fire stands in the wide passages are left out on purpose: the game map draws none of them.",
+   "id": "hall-posts",
+   "text": "The two thin posts in the hall and the five fire stands in the wide passages are left out on purpose: the game map draws none of them, and no remark asks for them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -146,6 +183,24 @@
    },
    "outputs": {
     "decor.svg": "711cbd007f1a4405a3c6ed6df809fae7b126348e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "77eeec85e5a0732a015bad2b81d3df7d5ec89eaa",
+    "drawing.svg": "7a6a033a692698d24aafd8a924ab35ebd43ac786",
+    "edges.geojson": "7a3feb4110e5bbadaa650321b1c8dec1fa91b2b6",
+    "features.geojson": "f5adee06cca52b915cf074393b39242aa8cd144e",
+    "frame.json": "c7dda72c8ca7281d23c75cb93755887719802ba5",
+    "trim.json": "53f6aaf423bf773ec6bdb92ab6cbfaf05123a61f",
+    "walkable.geojson": "e84c755de0615ef1480342fd2f27ad6333d93907"
+   },
+   "outputs": {
+    "decor.svg": "87101d420bb8f355ede9de962b6b223fed807181",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
