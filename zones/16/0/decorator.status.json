@@ -101,11 +101,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "29ee7973640448793c8f0d64fededc91ffb4f1fc",
+    "drawing.svg": "aa565f2b82408225af5cceff99c4612b0a95bb8d",
+    "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+    "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+    "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+    "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+    "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "spire-landmark",
    "applies_to": {
     "box": [
      1404,
@@ -114,6 +132,7 @@
      968
     ]
    },
+   "id": "spire-landmark",
    "text": "By remark spire-tower-from-front the Spire of Holla is the stencil spire, a tower from the front, on the floor the cartographer drew. The game map shows it as a dark blot, from above. The difference is meant.",
    "for": [
     "reviewer"
@@ -123,7 +142,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "exit-without-arrow",
    "applies_to": {
     "box": [
      1420,
@@ -132,6 +150,7 @@
      1090
     ]
    },
+   "id": "exit-without-arrow",
    "text": "By remark spire-no-exit-arrow the exit z0g0 has no arrow, and its name stands right of the tower with no leader. svgq.py labels says that it is 177 px from what it names: it measures from the exit at 1440,1088, which is kept as the anchor. The name is about 57 px from the tower.",
    "for": [
     "reviewer"
@@ -141,7 +160,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "grid-pieces",
    "applies_to": {
     "box": [
      1512,
@@ -150,6 +168,7 @@
      734
     ]
    },
+   "id": "grid-pieces",
    "text": "The 36 pieces of remark grid-signs-at-edges are grid-01 to grid-36, in the order of the remark. 35 stand at the px it gives. grid-27 (L-5) stands at 1539,699 in place of 1543,699: there its bars reached 3.6 px over the edge of the narrow neck, onto floor. Four of the large pieces, grid-12, grid-19, grid-21 and grid-26, have a corner of the foot 1.5 to 2.2 px past the middle of a slanted edge line, about as far as the line is thick.",
    "for": [
     "reviewer"
@@ -175,6 +194,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "hall-of-transference-name",
+   "applies_to": {
+    "box": [
+     1170,
+     915,
+     1315,
+     1055
+    ]
+   },
+   "text": "This answers F004: by N-02 and remark ticket-2026-12-31 the teleport at J-7 has the name Hall of Transference, small and pale (type door), with a leader to the device. Signs that people leave here and do not only arrive: the brief's table of exits says it leads to zone 14, its marker carries that zone, and the data has an event box on the device (e0g0), 3.5 yalms wide like those of the memory streams. The other four promyvion_exit places have boxes of 2.8 yalms and no zone, so they have no name. The data does not say what the event does.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -245,6 +282,24 @@
    "outputs": {
     "decor.svg": "9e75c5642c50c1039fa0d56fc37a9819e944566d",
     "labels.json": "f95860425883006d1b711ba8da38f61ab460ad1d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "29ee7973640448793c8f0d64fededc91ffb4f1fc",
+    "drawing.svg": "aa565f2b82408225af5cceff99c4612b0a95bb8d",
+    "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+    "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+    "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+    "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+    "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+   },
+   "outputs": {
+    "decor.svg": "9e75c5642c50c1039fa0d56fc37a9819e944566d",
+    "labels.json": "34c3dc0d2a29351bf6bcb961c1c132d96ec531d0"
    }
   }
  ]
