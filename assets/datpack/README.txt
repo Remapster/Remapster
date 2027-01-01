@@ -86,7 +86,8 @@ GOOD TO KNOW
   turn them off.
 - If you have another pack with maps, such as an old one of ours, the first in XIPivot's list wins.
   Take the other one out, or put PACK before it.
-- We tested it on a private server, with the game under Wine on Linux.
+- We tested it on a private server with both launchers, and an earlier pack on the retail server with
+  Windower 4, always with the game under Wine on Linux.
 - The addon Remapster draws its own maps and does not need this pack. You can use both.
 
 
@@ -97,7 +98,8 @@ WHEN SOMETHING GOES WRONG
 - Windower says  failed to register overlay "PACK": the folder is not where step 3 says,
   or there is one folder too many, such as DATs\PACK\PACK
 Please tell us which zone and which map it is, and send a screenshot of the map window. The number
-of the map data is in the first line of this file.
+of the map data is in the first line of this file. The place for it is
+https://github.com/Remapster/Remapster/issues
 
 
 LICENCES

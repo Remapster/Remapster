@@ -37,14 +37,15 @@ FIRST STEPS
 COMMANDS
 Alt+M             opens and closes the full map, Escape closes it
 //rmap settings   look and size of the full map, the minimap and the compass
-//rmap size 80    makes everything smaller or larger, from 50 to 150 percent; 75 at the start
+//rmap size 80    makes everything smaller or larger, from 50 to 150 percent; 75 at the start.
+                  A small screen does not go down to 50, as you could not read it
 //rmap edit       move and resize it with the mouse, then press "Done"
 //rmap hide       turns the map off, //rmap show turns it on
 //rmap window     makes the full map a window that you can move and resize, or maximizes it again
 //rmap rotate     what is up on the minimap: north, where you face, or where the camera looks
 //rmap cone       shows on the maps what the camera sees, or not
-//rmap reset      undoes all your changes
-//rmap            lists all commands
+//rmap reset      undoes your changes, //rmap reset all  also those for all characters
+//rmap            lists the commands
 A right click on the full map opens a menu. There you can add pins of your own: a symbol, a colour, a
 number and a name. They are the same for all your characters, and //rmap reset keeps them. The file is
 addons\remapster\settings\pins.toml
@@ -78,11 +79,12 @@ REMOVE
 
 KNOWN LIMITS
 - We tested it mostly on a private server, with the game under Wine on Linux. On Windows with the retail
-  server we tried an earlier test version by hand.
+  server we tried a test package of this version by hand.
 - After an update of the game some parts may be missing until we have a new version, such as the dots.
   The chat says so.
 - The circle of a Wide Scan is not exact. All jobs get 150 yalms, and Ranger and Beastmaster more from
   higher levels. It grows if the scan finds somebody farther away.
+- On a 4K screen the home points and some other small markers are too small.
 - Windower tells addons nothing about gamepads. Open and close the full map with a key, the mouse or a
   command.
 - The name of a pin can have the letters of western and central European languages, no Japanese ones.

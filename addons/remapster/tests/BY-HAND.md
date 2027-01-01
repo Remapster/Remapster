@@ -1,6 +1,6 @@
 # What people have to test
 
-The rest was tested under Wine. The first four need a real computer, the fifth and the sixth the retail server. Install the package by the text inside it, `remapster-install.txt`; if that text is unclear anywhere, note that first. On Windower type `//rmap`, on Ashita `/rmap`.
+The rest was tested under Wine. The first four need a real computer, the fifth and the sixth the retail server, the seventh and the eighth a real Windows. Install the package by the text inside it, `remapster-install.txt`; if that text is unclear anywhere, note that first. On Windower type `//rmap`, on Ashita `/rmap`.
 
 **Note for each test:** what `rmap version` says, the launcher, the version of Windows, the graphics card, the size of the game's picture and whether the game is in a window or fills the screen. After anything odd: a screenshot, and `error.log` if there is one.
 
@@ -15,14 +15,14 @@ GitHub builds the DLL and never loads it, so everything in `crates/game` that ne
 | Unpack the zip. | Neither Windows nor the virus scanner complains. If one does, note its exact words. |
 | Load the map in a town. | The minimap appears within a few seconds, sharp, and the arrow is where you stand. |
 | Walk from Southern San d'Oria through Northern San d'Oria to Port San d'Oria. In Castle Oztroja, or another place with several maps, go up or down. | The map changes with you. Every zone has one. |
-| Talk to somebody, and open a shop. | The map is away during a talk and comes back at its end. |
+| Talk to somebody, and open a shop. | The map is away during a talk and comes back at its end. In a shop it stays. |
 | Alt+M, drag, wheel, a click on an exit, a right click, Escape. | The full map opens, moves, zooms, shows the map behind the exit, opens a menu, and closes the menu first and then the map. The camera does not turn meanwhile and works right afterwards. |
 | Turn "hardware mouse" off in the settings of the launcher, `0021 = 0` on Ashita. Move the mouse over the minimap, the full map, its menus, the settings and the edit mode. Hold the right button and turn the camera. Then the same with it on. | The cursor is over all of it, once and as always in the game, and away while the camera turns. |
-| Click on the region, the zone and the map in the title of the full map. Turn the wheel over a long list and pull its bar. Close one with Escape, one with a click beside it and one with a second click. Choose a zone, then a map, then the arrow back and "Locate me". | The camera and the zoom of the game stay as they are. A zone without a map cannot be chosen. The arrow leads to the map before, and "Locate me" to you, as near as before. |
+| Click on the region, the zone and the map in the title of the full map. Turn the wheel over a long list and pull its bar. Close one with Escape, one with a click beside it and one with a second click. Choose a zone, then a map, then the arrow back and "Locate me". | The camera and the zoom of the game stay as they are. The arrow leads to the map before, and "Locate me" to you, as near as before. |
 | Zoom the full map in and out and drag it into each corner. Copy the position of a few places with a right click. | The letters and numbers at its edges stay in sight, go with their cells and never jump. They say the same as the copied position. |
 | Press the button beside the pin of the full map. Pull the window by its title into each corner of the screen, and make it as small and as large as it goes. Click and drag beside it. Load the addon again, then change the resolution. | The window follows the mouse without a stutter and stays on the screen. Its title and buttons never lie on each other. Clicks beside it go to the game, clicks in it do not. It comes back where it was, and at the other resolution all of it is on the screen. |
 | Go from a town to an [S] zone and to Dynamis, with the full map open just before and right after. Then turn "Background picture" off and on in the settings. | The paper and the colours beside the map change with the zone. No edge shows where the map ends, and nothing stalls. |
-| Put `[markers]`, `scale = 2` and `plate = "disc"` at the end of the `theme.toml` of a theme in a folder. Go through a town and to Dynamis, and open the full map in each. | All markers are large and lie on a disc, on both maps, and each still stands on its place. Take the lines out again, and they are as before. |
+| Set `scale = 2` and `plate = "disc"` below `[markers]` in the `theme.toml` of a theme in a folder; add `[markers]` at the end if it has none. Go through a town and to Dynamis, and open the full map in each. | All markers are large and lie on a disc, on both maps, and each still stands on its place. Change it back, and they are as before. |
 | Add a pin by a right click on the full map. Type a name at once, without a click. Choose another symbol, colour and number, click into the field and type another one with your own keyboard: capitals, accents, @. Paste one with Ctrl+V. Press Alt+Tab twice. With Num Lock off, walk with the number pad while you click into the field. While you type, press keys that you have bound, and the ones that you walk with. | The name is as you typed it. The game does nothing, no bind fires, and you walk on until you let go. After Enter, Escape, "Done" or a click beside the field every key works again. Note each letter that does not come. |
 | Open the big menu of the game, then click "Full map" on the minimap or type `rmap full`. The same while your character has fallen, and there with Alt+M too. | The full map opens over the menu and stays. Alt+M closes it. |
 | Pin the full map and open the big menu of the game. Click on "Magic", go back, and click on "Status", which lies over our Close button. Turn the wheel over the menu. Then drag the map beside the menu and across it. The same with the minimap under the menu, and once with a larger interface, if you use one. | Each entry opens, and the map stays open and as it was. Beside the menu the map moves, also when the mouse goes on over the menu. |
@@ -70,7 +70,7 @@ An old laptop or a card built into the processor. Use the settings that you play
 
 ## 5. Widescan on the retail server (20 minutes)
 
-It was only tested on a private test server, which has its own rules. The button is on the full map, at the left above "Locate me". Scan by hand only, and not more often than you would from the game's menu.
+We tested it mostly on a private test server, which has its own rules. The button is on the full map, at the left above "Locate me". Scan by hand only, and not more often than you would from the game's menu.
 
 | do | should happen |
 |---|---|

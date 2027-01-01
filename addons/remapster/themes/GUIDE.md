@@ -51,7 +51,7 @@ themes
 
 If you use Windows: it hides the endings of files. In a folder window, turn on "File name extensions" in the menu "View", or your `theme.toml` may really be a `theme.toml.txt`.
 
-If you would rather draw first, make the folder and `package.toml` as in step 1 and 2 above, and then go to "3. Draw a picture".
+If you would rather draw first, make the folder and `package.toml` as in step 1 and 2 above, and then the file `moss/moss/fullmap/theme.toml` with this one line: `# What only the full map has.` Type `//rmap theme moss`, and go to "3. Draw a picture".
 
 ## The full example: paper
 
@@ -85,7 +85,7 @@ Their files are in the folders `midnight`, `blueprint` and `dark-clean` beside t
 - `blueprint` leaves out trees, rocks and mountains.
 - `dark-clean` puts a disc under each marker, and another one in Dynamis.
 
-What this guide says about `paper.zip` is true for `midnight.zip`, `blueprint.zip`, `dark-clean.zip` and `game.zip` as well. To make your own out of one of them, copy its folder into your folder `themes`, give both folders and the `name` in `package.toml` a new name, and go on from there. You may share what you make of these four if it names us, see [Share it](#7-share-it). Of `paper` you may share only pieces.
+What this guide says about `paper.zip` is true for `midnight.zip`, `blueprint.zip`, `dark-clean.zip` and `game.zip` as well. To make your own out of one of them, copy its folder into your folder `themes`, give both folders and the `name` in `package.toml` a new name, and go on from there. In a copy of `game`, delete the folders `game-2` to `game-8`, as they need a pack with the name `game`. Your copy then stays with the window type in its `theme.toml`. You may share what you make of these four if it names us, see [Share it](#7-share-it). Of `paper` you may share only pieces.
 
 ## Like the windows of the game: game
 
@@ -93,7 +93,7 @@ With `//rmap theme game` the windows, the frame of the minimap and the compass l
 
 Its files are in the folder `game` beside this guide. The pack `game` is window type 1 and has what all of them have together. The packs `game-2` to `game-8` have the colours of the others. You cannot choose those: the addon takes the right one.
 
-Your own theme can use the game's windows too. All that it needs is `window = 6` below `[game]` in its `theme.toml`, with a number from 1 to 8. It stays with that window type, whatever the player has in the game. If the game's file cannot be read, your own `menu.svg` has its place, so make it fit. Where the full map shows more than the map has, such a window goes on beside the map, and not the paper. The note at a marker is a small window of the game too.
+Your own theme can use the game's windows too. All that it needs is `window = 6` below `[game]` in its `theme.toml`, with a number from 1 to 8. It stays with that window type, whatever the player has in the game. If the game's file cannot be read, your own `panel.svg`, `menu.svg`, `tip.svg`, `pill.svg` and `compass.svg` have its place, so make them fit. Where the full map shows more than the map has, such a window goes on beside the map, and not the paper. The note at a marker is a small window of the game too.
 
 The maps are yours, as in any other theme. With `paper-map = true` below `[game]`, what lies on them looks as in `paper`: the dots, the arrow, the ways out, the pins and the letters of the ruler. That is good for a theme without a `map.toml`, whose colours are made for dark windows.
 
@@ -104,7 +104,7 @@ The maps are yours, as in any other theme. With `paper-map = true` below `[game]
 - A **theme package** is what you share: a folder or a zip with one pack or more in it.
 - Slashes stand between folders: `moss/package.toml` is the file `package.toml` in the folder `moss`.
 
-A name of a pack or a package has at most 24 letters: only a to z, 0 to 9, `-` and `_`, and no spaces.
+A name of a pack or a package has at most 24 letters: only a to z, A to Z, 0 to 9, `-` and `_`, and no spaces. No pack can have the name `minimap`, `fullmap` or `compass`, and no package the name `remapster`.
 
 ## 1. For all parts
 
@@ -254,7 +254,7 @@ Draw the pins that players put on the maps, `pin-*.svg`, and their numbers all o
 | `ship-ferry.svg` | 62 yalms | 60 | 22 |
 | `ship-manaclipper.svg` | 48 yalms | 46, 60 with the bowsprit | 26, 42 with the paddles |
 
-They are on the map, so they have its colours: besides those above, `building`, `floor`, `wall`, `drawing` and `one-way` of `map.toml` work in every picture.
+They are on the map, so they have its colours: besides those of `theme.toml`, these of `map.toml` work in every picture: `paper`, `building`, `floor`, `wall`, `drawing`, `one-way`, `way-out`, `way-home`, `name`, `name-water`, `grid`, `ruler`, `on-ruler`, `bar-dark`, `bar-light`, `cone` and `cone-edge`.
 
 ### Lifts
 
@@ -333,7 +333,7 @@ clock = { at = "bottom-left", shift = [0, 30] }
 
 The minimap is a little larger, the lock moves up along its right side, and the clock shows. The number is an angle: 0 is the top, 90 the right, 180 the bottom and 270 the left. What else you can write there is in `paper/minimap/theme.toml` of our example.
 
-The button for the full map is at the top left, the one for the settings at the top right, the lock at the bottom right, and the two for the zoom are at the right, one on the other. They were at other places in earlier versions. If your theme has something of its own at 315, 45 or 90 degrees, or in an upper corner, look whether two lie on each other now. Give one of them another place, or take it away, such as with `settings = false`.
+The button for the full map is at the top left, the one for the settings at the top right, the lock at the bottom right, and the two for the zoom are at the right, one on the other. All but the lock were at other places in earlier versions. If your theme has something of its own at 315, 45 or 90 degrees, or in an upper corner, look whether two lie on each other now. Give one of them another place, or take it away, such as with `settings = false`.
 
 The full map has its own file for that. Put this into `moss/moss/fullmap/theme.toml`:
 
@@ -345,7 +345,7 @@ ruler = ["top", "left"]
 
 The switches, the zoom and the buttons beside it are on the right now, and the letters and numbers of the cells only at two edges. With `header = "bottom"` the title is below the map, and its lists open upwards. These lists look like the right-click menu: `menu.svg`, `menu-row.svg` and `[menu]` in `theme.toml` are for both.
 
-Earlier versions had the zoom and two buttons in a corner of the map, and the numbers of the maps beside it. A theme from then still works. `controls` below `[place]`, `inset`, `beside`, `bar`, `disc`, `steps` and `here` below `[window]`, and the pictures `ring`, `floor`, `minus` and `plus` do nothing any more, so you can take them out.
+Earlier versions had the zoom and two buttons in a corner of the map, and the numbers of the maps beside it. A theme from then still works. `controls` below `[place]`, `inset`, `beside`, `bar`, `disc`, `steps` and `here` below `[window]`, and the pictures `ring`, `floor`, `minus` and `plus` do nothing any more, so you can take them out. Only keep a `ring.svg` that your theme names as `picture` below `[border]`.
 
 What a player did in the game counts more than your theme:
 
@@ -353,7 +353,7 @@ What a player did in the game counts more than your theme:
 - Where they moved a button is remembered for each theme.
 - A button that they switched on or off stays that way in every theme that has a place for it.
 
-So if something does not move in your game, you have probably moved it yourself before. `//rmap reset` undoes all that, also the choice of the theme. Then type `//rmap theme moss` again.
+So if something does not move in your game, you have probably moved it yourself before. `//rmap reset` undoes all that, also the choice of the theme. If you have used "Use for all characters", type `//rmap reset all`. Then type `//rmap theme moss` again.
 
 ## 5. The compass
 
@@ -382,7 +382,7 @@ The pictures of the compass:
 - `compass.svg` is the bar. It is stretched to its width: its left and right end keep their shape, and what is in the middle gets longer.
 - `compass-notch.svg` is the mark in the middle, at the upper edge. That is where the camera looks.
 - `compass-end.svg` is the small arrow at an end, when the creature that you track is farther to that side. Draw it pointing to the right.
-- `dot-monster.svg`, `dot-party.svg` and `dot-pet.svg` are who is around you, and `target.svg`, `watched.svg` and `tracked.svg` the marks around them. They are the same pictures as on the maps. Put one into `compass/icons` to have another one only here.
+- `dot-monster.svg`, `dot-party.svg` and `dot-pet.svg` are who is around you, and `target.svg`, `watched.svg` and `tracked.svg` the marks around them. `dot-npc.svg`, `found-npc.svg` and `found-monster.svg` are only there for one that you track. They are the same pictures as on the maps. Put one into `compass/icons` to have another one only here.
 
 Whether the compass shows, and whether it shows who is higher up and who is closer, belongs to the player and not to a theme.
 
@@ -410,7 +410,7 @@ One package can have several packs. A second one does not have to repeat the fir
 
 It has the colours, the green disc, the full map and the compass of `moss`, around a square minimap. If you change a colour in `moss`, it changes here too. `base` is always the first line of the file, above everything in `[ ]`. The pack that it names has to be in the same package, and cannot have a `base` itself.
 
-If something is there several times, the nearest one counts: first the folder of the widget in your pack, then the pack itself, then the same two of its base, and then the theme of the addon. That is always the one inside the addon, also when you changed your `paper.zip`. Only the pictures for some zones, such as those in `icons-dynamis`, go before all of these.
+If something is there several times, the nearest one counts: first the folder of the widget in your pack, then the pack itself, then the same two of its base, and then the theme of the addon. That is always the one inside the addon, also when you changed your `paper.zip`. Only what is for some zones goes before all of these: the pictures in folders such as `icons-dynamis`, and files such as `map-dynamis.toml`.
 
 ## 7. Share it
 
@@ -426,7 +426,7 @@ When you change something later, write a higher `version` into `package.toml`, s
 
 **Whose pictures are they?** What you drew is yours. You may also put pieces of our theme `paper` into a theme for Remapster and share it, if you name us. This line in your `package.toml` is enough: `# With pieces of the theme paper of Remapster, by Akaden and Spalose.` You may also begin with a copy of `midnight`, `blueprint`, `dark-clean` or `game`, change it, and share that as a theme of your own for Remapster, with a line such as `# Made from the theme midnight of Remapster, by Akaden and Spalose.` Such a theme may also be part of a changed version of the addon, if it has no pieces of `paper` in it. Our pictures are not for anything else unless we say yes: `ART-LICENCE.txt` in the folder `licences` of the addon has the rules.
 
-You can also make the zip yourself, with Windows or any other program. A package has at most 8 MB as a zip and 12 MB unpacked. A single file has at most 4 MB, and a `.toml` 16 KB.
+You can also make the zip yourself, with Windows or any other program. A package has at most 8 MB as a zip and 12 MB unpacked. A single file has at most 4 MB, a `.toml` 16 KB, and `package.toml` 4 KB. A package has at most 16 packs and 1000 files.
 
 ## 8. When something is wrong
 
@@ -448,7 +448,7 @@ If your theme does not show in the settings, look at the chat: it says once what
 
 - To the look of the addon: type `//rmap theme paper/paper`. Your files stay where they are.
 - To undo one change: delete that line, or that picture.
-- To undo everything you changed with the mouse and in the settings: type `//rmap reset`. The addon keeps what you had in a file, and chat says where.
+- To undo everything you changed with the mouse and in the settings: type `//rmap reset`. What you set with "Use for all characters" goes only with `//rmap reset all`. The addon keeps what you had in a file, and chat says where.
 
 ## Other files of yours
 
