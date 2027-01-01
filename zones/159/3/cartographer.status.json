@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "688587bd499784a4fc0d2c8419083cd7ffc6f186",
+    "edges.geojson": "25fc71607824706fefb5c54ad6ca48dfe26e6ab3",
+    "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+    "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+    "trim.json": "f8181a965a148406980261fad8592a2959ead2f3",
+    "walkable.geojson": "ac7dc57833fb58993d8067127ca88a21edd89d80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -142,7 +160,7 @@
     ]
    },
    "id": "exit-ways",
-   "text": "The way past the exit to Yhoator Jungle now ends at (755,941), after its first bend, as the game map draws it (west-exit-way-shorter). The exit's arrow starts there and points west, and the name moves with it; in the preview both still stand at y 896, beside no way. The walked floor of the data goes on west of x 755 and is left out on purpose. The cave runs on past its zone line at (1569, 1173); the data has walked floor there, so it is this map's floor to the last bend at (1420, 1158), and only the end is context. Both ways are marked not covered: only their own ceiling is over them, and the game map draws the first bend of the way in with solid walls.",
+   "text": "The way past the exit to Yhoator Jungle now ends at (755,941), after its first bend, as the game map draws it (west-exit-way-shorter). The exit's arrow starts there and points west, and the name moves with it; in the preview both still stand at y 896, beside no way. The walked floor of the data goes on west of x 755 and is left out on purpose. The cave runs on past its zone line at (1569, 1173); the data has walked floor there, so it is this map's floor to a seam from (1407,1183) to (1438,1181), and only the end is context. That end is open to the south over its whole width, from (1390,1216) to (1426,1216), where the data ends (F004): the arrow to Den of Rancor starts in this opening, at about (1408,1216), and points south. The seam lies there on purpose: with a slanted one compose draws a wall across the end. Both ways are marked not covered: only their own ceiling is over them, and the game map draws the first bend of the way in with solid walls.",
    "for": [
     "decorator",
     "reviewer"
@@ -234,6 +252,22 @@
    },
    "outputs": {
     "drawing.svg": "6d4f831ea6bc9a285c062aff183c53f65f5fed78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "688587bd499784a4fc0d2c8419083cd7ffc6f186",
+    "edges.geojson": "25fc71607824706fefb5c54ad6ca48dfe26e6ab3",
+    "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+    "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+    "trim.json": "f8181a965a148406980261fad8592a2959ead2f3",
+    "walkable.geojson": "ac7dc57833fb58993d8067127ca88a21edd89d80"
+   },
+   "outputs": {
+    "drawing.svg": "16561e71d4a82bf1e5870394cb3726937a77bfa9"
    }
   }
  ]
