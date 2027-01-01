@@ -1,4 +1,4 @@
-# Periqia, map 56/5, decorator, round r0 (regeneration ticket of 2026-12-31)
+# Periqia, map 56/5, decorator, round r1 (regeneration ticket of 2026-12-31)
 
 ## Remarks
 - no-drop-banks: followed. Neither arrow (one-way.west-bank, one-way.east-bank) is in decor.svg or in the preview; they were already out when this round began. No other arrow is drawn there, and the ledge lines run on without a gap.
@@ -11,8 +11,9 @@
 - No labels: the game map prints only the title, there are no exits, and the data names no place.
 - Goods, broken timber and the gate frames are not drawn: the game map draws none of them.
 
-## Changed this round
-- handoff.json: two new entries say why the arena banks and the cave ledges have no arrow.
+## Changed in this run
+- r0: two new entries in handoff.json say why the arena banks and the cave ledges have no arrow.
+- r1: the floorplan got six short ledges on the slopes of the arena (ledge-31 to ledge-36), and the passage to 56/3 is now dashed like the other three. None of them touches the decor, so decor.svg is unchanged. The six ledges get no arrow: both ends of each are open, and the ground slopes round them (slope-ledges). A new entry in handoff.json says so.
 
 ## Unsure
 - F006 said that 56/3 and 56/9 have a red arrow at the same kind of ledge. If they still do, they may need the same test in the game. I see only this map.

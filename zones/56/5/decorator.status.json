@@ -70,6 +70,20 @@
     "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
     "walkable.geojson": "cf1c52319b66fe2f92d6d54e2003a1140ffcc7c7"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "92af47a372f9d7d91d4615c9a0e8b4b10b3e860a",
+    "drawing.svg": "32cccb26958518ee356490e7f11289c45125720e",
+    "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+    "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+    "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+    "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+    "walkable.geojson": "cf1c52319b66fe2f92d6d54e2003a1140ffcc7c7"
+   }
   }
  ],
  "handoff": [
@@ -130,6 +144,24 @@
   {
    "id": "no-cave-arrows",
    "text": "The ledges in the four round caves (H-7, I-7, G-9, H-9) have no one-way arrow: the cartographer measured a slope round each rock that people should be able to walk both ways (cave-ledges).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-slope-arrows",
+   "applies_to": {
+    "box": [
+     978,
+     915,
+     1070,
+     1132
+    ]
+   },
+   "text": "The six short ledges on the slopes of the arena (ledge-31 to ledge-36) have no one-way arrow on purpose: both ends of each are open and the ground slopes round them, as the cartographer measured (slope-ledges).",
    "for": [
     "reviewer"
    ],
