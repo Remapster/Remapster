@@ -17,7 +17,7 @@ Files and folders are named here as they are in the source repository of the pro
 | the markers | the PNG files in `addons/remapster/themes/paper/paper/icons` and in `assets/markers` |
 | the paper | `assets/paper` |
 | the themes | `paper`, `midnight`, `blueprint`, `dark-clean` and `game`: their folders in `addons/remapster/themes`, and the zip that is made of each |
-| what players get of all this | the files of the maps, the five themes and the DLL's own copies of them, in the packages of the addon |
+| what players get of all this | the files of the maps, the five themes and the DLL's own copies of them, in the packages of the addon; the maps in the PNG pack and the SVG pack; and our picture in each file of the DAT pack. The rest of such a file is not ours and no part of the art |
 
 These parts of `assets` are not art here, but under the licence of the code, as mapgen works with them as with a script:
 
@@ -31,7 +31,7 @@ Two more things are under the licence of the code, although they lie among the a
 - the pictures of ships that are made from the stencils: `ship-airship.svg`, `ship-ferry.svg` and `ship-manaclipper.svg` in the theme `paper`
 - the scripts in `zones/`, which the agents of mapgen wrote for their work: the `.py` and `.sh` files in the folders `mapgen-artifacts`
 
-The fonts in the themes have licences of their own, which lie beside them.
+The fonts in the themes and in the SVG pack have licences of their own, which lie beside them.
 
 ## The community mapping effort
 
@@ -41,7 +41,7 @@ Some of the map data was gathered for the first Remapster, about ten years ago, 
 
 - Look at the art where the project publishes it.
 - Play with it in the addon, as the project publishes the addon.
-- Use it as a DAT mod, if the project publishes one.
+- Use it as the DAT pack, the PNG pack and the SVG pack, as the project publishes them.
 - Show the game with the map in it, in screenshots, streams and videos. You do not have to ask for that.
 - Use our maps from BG-Wiki, as "Who has permission" below says.
 - Change our five themes for yourself, `paper` too, as long as you do not share the result. What you may share is in the next three points.

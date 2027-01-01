@@ -8,7 +8,7 @@ The source of the addon, the maps and the tool that draws them is here too: see 
 
 ## Download
 
-The newest version is under [Releases](https://github.com/Remapster/Remapster/releases). Take one file:
+The newest version is under [Releases](https://github.com/Remapster/Remapster/releases). For the addon take one file:
 
 | you play with | file |
 |---|---|
@@ -17,7 +17,15 @@ The newest version is under [Releases](https://github.com/Remapster/Remapster/re
 
 You need Windows 10 or later.
 
-You only want our maps in the game's own map window, without an addon? Take `remapster-maps-….zip`, and see [how to install it](docs/dat-pack-install.md).
+The other files are our maps without the addon, which does not need them:
+
+| file | what it is |
+|---|---|
+| `remapster-maps-dat-….zip` | the maps for the game's own map window, 1 GB. See [how to install it](docs/dat-pack-install.md) |
+| `remapster-maps-png-….zip` | the maps as pictures of 2048 px. They are in four zips by regions of the game, 1 to 1.5 GB each. Take the regions you want |
+| `remapster-maps-svg-….zip` | the maps as drawings that stay sharp at any size, on a plain ground, 62 MB. Open them in a browser or in Inkscape |
+
+A `README.txt` in each zip says more.
 
 ## Install
 
@@ -116,7 +124,7 @@ There is a form for a wrong map and one for the addon. You want to mend somethin
 
 Remapster is made by Akaden and Spalose. Spalose drew nearly all the markers and the old paper by hand, and the new maps follow Spalose's own. We thank everybody who gathered data for the first Remapster.
 
-All rights to the maps, markers, paper, themes and map data stay with Akaden and Spalose. You may use them with this addon, and show them in screenshots, streams and videos of the game. The code of the addon is under the Apache License 2.0, and its source is [below](#the-source). The addon is built with the work of many others. All licences are in the zip, in the folder `licences`.
+All rights to the maps, markers, paper, themes and map data stay with Akaden and Spalose. You may use them with this addon and in our map packs, and show them in screenshots, streams and videos of the game. The code of the addon is under the Apache License 2.0, and its source is [below](#the-source). The addon is built with the work of many others. All licences are in the zip, in the folder `licences`.
 
 Not made or approved by Square Enix. FINAL FANTASY XI is a trademark of Square Enix. Use it at your own risk.
 
