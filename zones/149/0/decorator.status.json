@@ -62,26 +62,45 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "98e0a597bc3b8ccb0547e093147f36f41d7c8601",
+    "drawing.svg": "60a36cfd3d86f6ed904ae1a6075708ea88e90c67",
+    "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+    "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+    "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+    "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+    "walkable.geojson": "563a3ceadb06431a7efa77529ec25ee730ce073a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "applies_to": {
     "box": [
-     1118,
-     718,
-     1142,
-     756
+     586,
+     712,
+     1592,
+     1254
     ]
    },
    "id": "gold-wells",
-   "text": "Three pools at the ends of ways are gold, because the game map fills them with gold (R-06, L-01). The two like them that the game map leaves out, in the north camp and at the south end of the river, are drawn as pond water, as the data has it.",
+   "text": "The four pools at the ends of ways, at (604,1003), (996,1237), (1580,1124) and (1130,741), are all ponds, filled with rm-f-pond, though the game map tints the first three gold and leaves the fourth out. The brief lists each under 'Hollows with water', and at the bottom of a hollow the data decides (W-12). This is on purpose, and so is the north pool in green, where the ticket asks for gold: the four have one fill, as L-01 wants.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -104,20 +123,21 @@
   {
    "applies_to": {
     "box": [
-     1010,
+     516,
      724,
      1024,
-     750
+     940
     ]
    },
    "id": "river-ends",
-   "text": "The river stops at a thin line at its west and north ends: wooden barriers stand there in the game.",
+   "text": "Question for the editor: are the stakes across the river at (1016,737) and (521,929) closed at all times? Each has the red-brown bar of E-15 now, though no remark names them. For it: the stakes are fixed scenery with no door box, the river bed goes on behind them in the texture, and the data has no floor or water there that people get to. Against it: in the 3D view the stakes leave gaps, and nobody has tried it in the game. If people can pass, the bars come out and the cartographer has the river to carry on.",
    "for": [
+    "editor",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -138,7 +158,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "broken-bridge-arrows",
    "applies_to": {
     "box": [
      976,
@@ -147,6 +166,7 @@
      1134
     ]
    },
+   "id": "broken-bridge-arrows",
    "text": "Four small red arrows, at 0.3 of the full size, stand at the ends of the two broken bridges, as the remark broken-bridge-drops asks, with its positions and directions. The walls under them are closed and the bridges are not drawn, on purpose. At (1115, 998) the wall runs slantwise, so one barb of the head lies on it; the tip is on the river.",
    "for": [
     "reviewer"
@@ -224,6 +244,24 @@
    },
    "outputs": {
     "decor.svg": "dcf3f0e7e585873c129853074d4a935af1fdf385",
+    "labels.json": "5fb25629aa3b16cd2ed1e2b14b801f7d094f53b5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "98e0a597bc3b8ccb0547e093147f36f41d7c8601",
+    "drawing.svg": "60a36cfd3d86f6ed904ae1a6075708ea88e90c67",
+    "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+    "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+    "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+    "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+    "walkable.geojson": "563a3ceadb06431a7efa77529ec25ee730ce073a"
+   },
+   "outputs": {
+    "decor.svg": "396716a8ac46dfc8a7e5dcf5cfc840b612845323",
     "labels.json": "5fb25629aa3b16cd2ed1e2b14b801f7d094f53b5"
    }
   }

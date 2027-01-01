@@ -193,6 +193,132 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1814",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "dcf3f0e7e585873c129853074d4a935af1fdf385",
+      "drawing.svg": "60a36cfd3d86f6ed904ae1a6075708ea88e90c67",
+      "labels.json": "5fb25629aa3b16cd2ed1e2b14b801f7d094f53b5",
+      "map.svg": "19a7958f3f4ccca61bb71ee027c9564d9382b9f4"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "E-8/a2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Three pools are gold like buildings, but they hold water"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "H-6/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The stakes across the river's two ends are a thin brown line, not the bar of E-15"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "I-9/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The glow of the exit sign at z45a pales the lines beside it"
+      }
+     ],
+     "remarks": {
+      "cartographer:abbey-trench-pit": "e9ee12d7fef6",
+      "decorator:broken-bridge-drops": "d542063aaea7"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "396716a8ac46dfc8a7e5dcf5cfc840b612845323",
+      "drawing.svg": "60a36cfd3d86f6ed904ae1a6075708ea88e90c67",
+      "labels.json": "5fb25629aa3b16cd2ed1e2b14b801f7d094f53b5",
+      "map.svg": "b573dd19a154ddcf364aafd9ca5a05f9aefe0f7c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "I-9/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The glow of the exit sign at z45a pales the lines beside it"
+      }
+     ],
+     "remarks": {
+      "cartographer:abbey-trench-pit": "e9ee12d7fef6",
+      "decorator:broken-bridge-drops": "d542063aaea7"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:abbey-trench-pit",
+     "decorator:broken-bridge-drops"
+    ],
+    "remarks": {
+     "cartographer:abbey-trench-pit": "e9ee12d7fef6",
+     "decorator:broken-bridge-drops": "d542063aaea7"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+      "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+      "walkable.geojson": "563a3ceadb06431a7efa77529ec25ee730ce073a"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "dd2ec0f99a67dcc2a8a5b3a21fe49c2c8941bcc2",
+      "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+      "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+      "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+      "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+      "walkable.geojson": "563a3ceadb06431a7efa77529ec25ee730ce073a"
+     },
+     "decorator": {
+      "decorator.feedback.json": "98e0a597bc3b8ccb0547e093147f36f41d7c8601",
+      "drawing.svg": "60a36cfd3d86f6ed904ae1a6075708ea88e90c67",
+      "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+      "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+      "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+      "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+      "walkable.geojson": "563a3ceadb06431a7efa77529ec25ee730ce073a"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -230,6 +356,26 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1814; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }
