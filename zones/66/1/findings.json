@@ -313,6 +313,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "It came back on one of the two ways. floor-3, the way to 66/3 at 928,878 (G-7/d2), now has data-covered=\"no\" and solid sides; floor-4, the way to 66/4 (J-7/c2), still has \"yes\" and dashed sides. In 3D both begin at the same wooden gate, a door of the data (_1u2 and _1u3), with rock over the way behind it; behind floor-3 the rock covers the whole drawn piece. So the two should look alike, dashed (E-02, Z-01). Set data-covered=\"yes\" on floor-3 again. If the \"no\" was set on purpose, say why in the reply."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "question",
+     "text": "Not changed. My last run left data-covered=\"yes\" on floor-3; the drawing placed for this run has \"no\", and nothing here says who set it or why. The message of this run asks me to take back none of the changes made on master, and E-02 of 2026-12-30 wants solid sides in a cave but for the stretch under a gate. Against that, floor-4 is dashed, and your 3D check found the same gate at both ways. Was the \"no\" an editor's choice? If not, \"yes\" on floor-3 makes the two alike; if it was, floor-4 may need \"no\" too."
     }
    ],
    "role": "cartographer",
@@ -429,6 +436,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "Not done yet; no role has run since it was raised. wall-101 to wall-107 are still in drawing.svg and map.svg, and each shows as a dark ring in the crown of its tree, at 759,1024; 771,961; 902,1091; 1013,1154; 1089,1143; 1223,1018; 1201,1061. The regeneration ticket asks for the same: take out these seven rings and close their seven small holes in floor-1, so that the ground runs on under the crowns. The trees tree-1 to tree-7 stay as they are."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The seven rings wall-101 to wall-107 are out, and their seven holes in floor-1 are closed: the ground runs on there. Nothing else in the drawing changed. The preview here holds no trees, so I have not seen the crowns over the new floor.",
+     "changed": [
+      "wall-101",
+      "wall-102",
+      "wall-103",
+      "wall-104",
+      "wall-105",
+      "wall-106",
+      "wall-107",
+      "floor-1"
+     ]
     }
    ]
   }
