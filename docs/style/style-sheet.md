@@ -78,6 +78,7 @@ Measured colours are the median of a box of the art; ink colours are the median 
 | lava | `#b5482a` at 0.7 | | **guess**: no hand-drawn map has lava |
 | crystal | `#a9bcc4` | | **guess**: no hand-drawn map has crystals |
 | wave_red, wave_green, wave_blue, wave_purple | `#c2604c`, `#86c06c`, `#4672bc`, `#9a6fa8` | | the waves of the portals in Pso'Xja (Akaden, 2026-12-30), more muted than on the hand-drawn maps; the white one is `snow` |
+| mesh, mesh_ground | `#dfc796`, `#a48557` | | the net of the `mesh-edge` stencils in Apollyon and what lies under it (Akaden, 2026-12-31); `mesh_ground` is close to what the hand-drawn maps have, `mesh` is by eye. Both are mixes of colours that the themes of the addon have |
 | grid | `#ae8259` | | Oztroja grid; `grid_shade` was taken from it |
 | margin | `#541f07`, multiplied | `#4e1904` on the paper | letters and numbers of the hand-drawn sheet |
 | ruler | `#b4a38f`, multiplied | `#a4814c` on the paper | dark half cells of the same sheet |

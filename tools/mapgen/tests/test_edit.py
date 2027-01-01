@@ -173,7 +173,7 @@ class Calls(Served):
         self.assertEqual({s['id']: s['zones'] for s in got['stencils'] if 'zones' in s}, {'tower-horutoto': [115, 95], 'crag': [102, 108, 117], 'watchtower-aht-urhgan': [51, 52], 'watchtower-whitegate': [51, 52],
                           'giant-clam': [173], 'tower-beaucedine': [111, 136, 134], 'gate-reisenjima': [291], 'great-root': [275, 274, 133, 189], 'teleporter-aht-urhgan': [72, 73, 74, 75, 76],
                           **dict.fromkeys(('wave-red', 'wave-green', 'wave-blue', 'wave-purple', 'wave-white'), [9]),
-                          **dict.fromkeys(('spire', 'grid-edge-1', 'grid-edge-2', 'grid-edge-3'), [16, 18, 20, 22]), **dict.fromkeys(('pine-1', 'pine-2'), [104, 82]), **{f'burrow-{n}': [105, 84] for n in ('hill', 'door-south-west', 'door-south-east', 'door-north-west', 'door-north-east')}})
+                          **dict.fromkeys(('spire', 'grid-edge-1', 'grid-edge-2', 'grid-edge-3'), [16, 18, 20, 22]), **dict.fromkeys(('mesh-edge-1', 'mesh-edge-2', 'mesh-edge-3', 'mesh-edge-4'), [38]), **dict.fromkeys(('pine-1', 'pine-2'), [104, 82]), **{f'burrow-{n}': [105, 84] for n in ('hill', 'door-south-west', 'door-south-east', 'door-north-west', 'door-north-east')}})
 
     def test_a_shape_that_compose_does_not_draw_is_said_and_nothing_written(self):
         doc = self.call('GET', f'/api/map/{MAP}')[1]
