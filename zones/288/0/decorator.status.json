@@ -92,6 +92,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "bc27d4bc29d7de3a7b103db44b1104ecdd8add51",
+    "drawing.svg": "169e8269310f7039cec358c257b072b8e6c326cb",
+    "edges.geojson": "d747884a7d9268645c30d8675ae106b3741a4a16",
+    "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+    "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+    "trim.json": "9a968bc1642e9c714aa59ff89a6bd26ced7fb731",
+    "walkable.geojson": "c5423ccee3f639dc042c8c614e1aa39719e86073"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -105,13 +124,13 @@
     ]
    },
    "id": "one-name",
-   "text": "The game map prints no place names besides its title. The only label is Qufim Island, for the teleport at the undulating confluence, which mg placed; it moved 4 px west, off tree-12. The area names in the drawing (North glade and so on) are working names, not names from the game.",
+   "text": "The game map prints no place names besides its title. The only label is Qufim Island, for the teleport at the undulating confluence, which mg placed; it moved 4 px west, off tree-12. The area names in the drawing (North glade and so on) are working names, not names from the game. It has a thin slanted leader to the teleport (F005, ticket-2026-12-31), which crosses only wall-2 and passes west of the covered way.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -123,13 +142,13 @@
     ]
    },
    "id": "trees",
-   "text": "A tree-giant stands at each of the 20 trees the game map draws with a clear crown, its foot in the bite of the wall. The crowns reach over walls and ways, as on the game map. A crystal-cluster stands at each of the 37 places where the game map shows a trunk without a crown, and in the three closed rings at (1011, 1044), (851, 1324) and (884, 1363). The ids trunk-1 to trunk-37, tree-10, tree-13 and tree-14 are kept from before. Eleven clusters (trunk-2, 5, 6, 9, 15, 18, 26, 28, 34, 36, 37) stand farther back on the land than their bite, so that they do not close a narrow way or cover the south ponds.",
+   "text": "A tree-giant stands at each of the 20 trees the game map draws with a clear crown, its foot in the bite of the wall. The crowns reach over walls and ways, as on the game map. A crystal-cluster stands at each of the 37 places where the game map shows a trunk without a crown, and in the three closed rings at (1011, 1044), (851, 1324) and (884, 1363). The ids trunk-1 to trunk-37, tree-10, tree-13 and tree-14 are kept from before. Eleven clusters (trunk-2, 5, 6, 9, 15, 18, 26, 28, 34, 36, 37) stand farther back on the land than their bite, so that they do not close a narrow way or cover the south ponds. The edge has moved in this run; all keep their places but trunk-4, which moved about 5 px east and is a little smaller, so that the way beside it at F-8 stays open. The crowns of tree-15, tree-16 and tree-17 cover parts of the narrow way at H-11 and I-11.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -150,7 +169,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "ponds",
    "applies_to": {
     "box": [
      646,
@@ -159,6 +177,7 @@
      1363
     ]
    },
+   "id": "ponds",
    "text": "Remark hollows-with-water: the four hollows with a root across them are ponds, no pits. All eight halves (pond-32 to pond-39) are filled with rm-f-pond, on the cartographer's closed lines, which are their edge; the root between two halves stays floor. The three small ponds pond-40, pond-41 and pond-42 are filled the same way, by W-12 and the cartographer's handoff small-ponds. Neither the game map nor the 3D view shows this water; the floor data has it. This takes back the older handoff pits-no-water.",
    "for": [
     "reviewer"
@@ -252,6 +271,24 @@
    "outputs": {
     "decor.svg": "f7e1f631ce8bddc1849f7577b0e730a722c61729",
     "labels.json": "560ac2588363f1b288c2ae0cce9a3a98d4e7959c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "bc27d4bc29d7de3a7b103db44b1104ecdd8add51",
+    "drawing.svg": "169e8269310f7039cec358c257b072b8e6c326cb",
+    "edges.geojson": "d747884a7d9268645c30d8675ae106b3741a4a16",
+    "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+    "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+    "trim.json": "9a968bc1642e9c714aa59ff89a6bd26ced7fb731",
+    "walkable.geojson": "c5423ccee3f639dc042c8c614e1aa39719e86073"
+   },
+   "outputs": {
+    "decor.svg": "c497ea992da994fdfd89c05a923d6fe49afd97e5",
+    "labels.json": "7cf81f9a52fbd363d5d668c9b6ab46475cd32041"
    }
   }
  ]
