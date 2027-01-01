@@ -119,6 +119,85 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1745",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "c74a8e2684a1c1fbf861c93c56f1a8a2f5553822",
+      "drawing.svg": "f257ca74d09bfaa93737d08dc62ab3adb614410a",
+      "labels.json": "6ce51aebfac8ecd7329ef00ddbd9d16a01a90ee5",
+      "map.svg": "c2946dbf18ae1225ac07564f8b50490e26a24d5e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "data",
+       "cell": "F-8",
+       "severity": "critical",
+       "category": "wrong",
+       "title": "The reach data starts on the wrong side of zone line z5q0"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "7d10e3aa8786"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "7d10e3aa8786"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "1db2c0885cc7342be3a5d2d7bb089cdd87a7c180",
+      "frame.json": "93160b459c19affa4a326630d9af3c106a8e74f0",
+      "walkable.geojson": "209dba4d2697383456e2542720d98495451c5bc3"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "cdd7e7cb3dc2d047c00ea184123393b138926092",
+      "edges.geojson": "404898dc46a25bb48b336a4a38ab9b53f5a12fde",
+      "features.geojson": "1db2c0885cc7342be3a5d2d7bb089cdd87a7c180",
+      "frame.json": "93160b459c19affa4a326630d9af3c106a8e74f0",
+      "trim.json": "d8c2a925e9dfffc0d57dddcf07fb7b22875793db",
+      "walkable.geojson": "209dba4d2697383456e2542720d98495451c5bc3"
+     },
+     "decorator": {
+      "drawing.svg": "f257ca74d09bfaa93737d08dc62ab3adb614410a",
+      "edges.geojson": "404898dc46a25bb48b336a4a38ab9b53f5a12fde",
+      "features.geojson": "1db2c0885cc7342be3a5d2d7bb089cdd87a7c180",
+      "frame.json": "93160b459c19affa4a326630d9af3c106a8e74f0",
+      "trim.json": "d8c2a925e9dfffc0d57dddcf07fb7b22875793db",
+      "walkable.geojson": "209dba4d2697383456e2542720d98495451c5bc3"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -141,6 +220,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 2 started: regeneration ticket #1745; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
