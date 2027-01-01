@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "188/0",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -89,7 +89,60 @@
     "cartographer:quadrangle-pits-brown": "followed: all five lines carry data-pit, are filled brown right up to the line with no floor showing, and keep the original's outline; the two wells in the hall are brown as before"
    },
    "summary": "The map follows its approved original and shows what Dynamis changes: the embassy rooms, the room over the north corridor, the two rooms beside the hall and both exits are gone, and the ways that led out are closed. The five openings round the Quadrangle are now brown pits, as the editor asks for this map alone. No fault found."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2027-01-01T06:53Z",
+   "reviewed": {
+    "decor.svg": "4b52fb3b88f00b636232cc4b87e487c3cafd1738",
+    "drawing.svg": "01ef9df042e74858794afcc39b5a4d6b55b34641",
+    "labels.json": "58c37e5d01acdb9e46973f98fc840d50172c6227",
+    "map.svg": "a86e48c4bda7c4be93191fdfe203e89009a2d09a"
+   },
+   "coverage": {
+    "S1": "Place 1: the roof still stands in the texture, so the gold palace stays; its name is gone as nobody can go in (N-15). Clean.",
+    "S2": "Places 5, 7 and 8: the corridor is open with solid walls and its steps, as in the heights and texture. The gallery ends in a wall. The east room is gone; its vestibule is closed, and the texture shows nothing behind it.",
+    "S3": "Place 6: the west room is gone and its vestibule closed, nothing behind it in the texture. The ring is pale and whole.",
+    "S4": "Place 2: the embassy's rooms and name are gone, the door in the lower court is closed. The pits are brown up to their lines, as quadrangle-pits-brown asks.",
+    "S5": "Places 4, 9 and 10: the south way ends at a wall where the floor data ends; no arrow or name past it. The lifts are gold as on the game map. The rooms under the plaza are gone.",
+    "S6": "Place 3: the embassy's rooms and name are gone, the door is closed, the pits are brown. The dot and leader of the label dynamis-jeuno in the covered way do not belong here: raised.",
+    "whole": "Compared with the original, the game map, the texture and the walkable floor: no other way, wall or building differs. Two names are wrong here, dynamis-jeuno (J-10, K-10) and dynamis-jeuno-d (E-8, F-8): raised. No exits, so no arrows to check."
+   },
+   "summary": "The walls, floors, pits and gold follow the approved original and show what Dynamis changes: the embassy rooms, the room over the north corridor, the two rooms beside the hall and both exits are gone. One fault came over with the change on master: the names of the ways into Dynamis - Jeuno stand on the map of Dynamis - Jeuno itself."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "I-9/b4",
+   "box": [
+    1126,
+    1186,
+    1450,
+    1295
+   ],
+   "ids": [
+    "dynamis-jeuno",
+    "dynamis-jeuno-d"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 5,
+   "raised": 0,
+   "title": "The names of the ways into Dynamis - Jeuno stand on its own map",
+   "text": "The labels dynamis-jeuno (dot at 1130, 1190, text in J-10 and K-10) and dynamis-jeuno-d (dot at 815, 1131 in F-9, text in E-8 and F-8) were taken over from 243/0. There they name the ways from Ru'Lude Gardens into Dynamis (N-02). This map is Dynamis - Jeuno: the player is already inside, and the brief lists no exit to Dynamis - Jeuno or to Dynamis - Jeuno [D] here. The names promise two ways that do not exist (E-11). Right is: take these two labels and their leaders out of labels.json, and keep Quadrangle and Upper Auction House as they are. That also ends the crossing of the text dynamis-jeuno with wall-2 and wall-3. Also in: F-9, E-8, F-8, J-10, K-10.",
+   "history": [
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
 }

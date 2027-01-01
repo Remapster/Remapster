@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -244,7 +244,37 @@
    "at": "2027-01-01",
    "why": "regeneration ticket #2094",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "4b52fb3b88f00b636232cc4b87e487c3cafd1738",
+      "drawing.svg": "01ef9df042e74858794afcc39b5a4d6b55b34641",
+      "labels.json": "58c37e5d01acdb9e46973f98fc840d50172c6227",
+      "map.svg": "a86e48c4bda7c4be93191fdfe203e89009a2d09a"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "I-9/b4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The names of the ways into Dynamis - Jeuno stand on its own map"
+      }
+     ],
+     "remarks": {
+      "cartographer:quadrangle-pits-brown": "4d0fb18aae24"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -319,6 +349,11 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 5 started: regeneration ticket #2094; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
