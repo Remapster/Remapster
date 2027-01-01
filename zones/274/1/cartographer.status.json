@@ -46,6 +46,11 @@
    "by": "remy",
    "at": "2027-01-01",
    "what": "pending: the doors that never open (Akaden, 2027-01-01) are drawn by hand, at the request of Akaden"
+  },
+  {
+   "by": "remy",
+   "at": "2027-01-01",
+   "what": "pending: the red-brown bars at the doors that never open (Akaden, 2027-01-01) are drawn by hand, at the request of Akaden"
   }
  ],
  "handoff": [
@@ -165,7 +170,7 @@
   {
    "id": "no-exits",
    "meant": true,
-   "text": "The floor is not one connected piece, and that is meant: twenty doors never open (remark doors-that-never-open, Akaden, 2027-01-01), so people get from one part to the next only by the lifts, the roots and 274/2. Five parts are out of reach altogether, with paler walls (remark parts-nobody-reaches). The reach report names islands for these reasons, and because the brief lists no exit to start from.",
+   "text": "The floor is not one connected piece, and that is meant: twenty doors never open (remark doors-that-never-open, Akaden, 2027-01-01), so people get from one part to the next only by the lifts, the roots and 274/2. Five parts are out of reach altogether, with paler walls (remark parts-nobody-reaches). The reach report does not count the decorator's bars at the shut doors, so it still takes the floor for one piece, and calls it an island because the brief lists no exit to start from.",
    "applies_to": {
     "box": [
      320,
@@ -193,7 +198,7 @@
   },
   {
    "id": "chamber-doors",
-   "text": "Twenty doors have a wall line straight across, since they never open; the ten doors that are open all the time and the door at C-7 have none (remark doors-that-never-open, Akaden, 2027-01-01). The doors report says 'no line' only for those. Each doorway is as wide as its corridor, 14 px between the wall lines for a door of 12.3 px. The gate _pmg is wider than its way (14 of 19.7 px); the way keeps its width.",
+   "text": "Twenty doors have the decorator's red-brown bar across, since they never open, and no wall line; the ten doors that are open all the time and the door at C-7 have none (remark doors-that-never-open, Akaden, 2027-01-01). The doors report says 'no line' at the shut doors too: that is meant, as it does not count the bar. Each doorway is as wide as its corridor, 14 px between the wall lines for a door of 12.3 px. The gate _pmg is wider than its way (14 of 19.7 px); the way keeps its width.",
    "for": [
     "reviewer"
    ],
@@ -262,6 +267,22 @@
    },
    "outputs": {
     "drawing.svg": "ca0661b2dc47b708743813530cbc94fad0c07c44"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2027-01-01",
+   "what": "the red-brown bars at the doors that never open (Akaden, 2027-01-01) are drawn by hand, at the request of Akaden",
+   "inputs": {
+    "cartographer.feedback.json": "36f302dc6d4960ba598a2fa59d172986824f0ea0",
+    "edges.geojson": "2f65b772f2c08671335ded76f2566dc17315de05",
+    "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+    "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+    "trim.json": "0aa0e482edcf0886771950398cba16888aab09d8",
+    "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+   },
+   "outputs": {
+    "drawing.svg": "2c9bcf1aa999e3bd22c1f0e850d4bcc2ea7ced80"
    }
   }
  ]

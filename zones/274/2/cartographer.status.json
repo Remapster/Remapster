@@ -47,6 +47,11 @@
    "by": "remy",
    "at": "2027-01-01",
    "what": "pending: the doors that never open (Akaden, 2027-01-01) are drawn by hand, at the request of Akaden"
+  },
+  {
+   "by": "remy",
+   "at": "2027-01-01",
+   "what": "pending: the red-brown bars at the doors that never open (Akaden, 2027-01-01) are drawn by hand, at the request of Akaden"
   }
  ],
  "handoff": [
@@ -61,7 +66,7 @@
    },
    "id": "connected",
    "meant": true,
-   "text": "The floor is not one connected piece, and that is meant: eight doors never open (remark doors-that-never-open, Akaden, 2027-01-01), so people get from one part to the next only by the lifts and 274/1. The small room in C-8 is out of reach altogether and has paler walls (remark west-chamber-closed). svgq reach names islands for these reasons, and because it finds no exit with an id to start from.",
+   "text": "The floor is not one connected piece, and that is meant: eight doors never open (remark doors-that-never-open, Akaden, 2027-01-01), so people get from one part to the next only by the lifts and 274/1. The small room in C-8 is out of reach altogether and has paler walls (remark west-chamber-closed). svgq reach does not count the decorator's bars at the shut doors, so it still takes the floor for one piece, and calls it an island because it finds no exit with an id to start from.",
    "for": [
     "reviewer"
    ],
@@ -201,7 +206,7 @@
      1085
     ]
    },
-   "text": "F003: the west hall's west wall steps out to x 514 from y 1021 to 1083, with floor in it. The doorway, 12 px wide, moved with the wall and now lies at x 509 to 514. The door, the Demonic Architrave, never opens, so a wall line stands across the way at it (remark doors-that-never-open, Akaden, 2027-01-01). The walkable data stops at x 521; the floor in the recess is from the texture map and the game map.",
+   "text": "F003: the west hall's west wall steps out to x 514 from y 1021 to 1083, with floor in it. The doorway, 12 px wide, moved with the wall and now lies at x 509 to 514. The door, the Demonic Architrave, never opens, so the decorator's red-brown bar lies across the way at it (remark doors-that-never-open, Akaden, 2027-01-01). The walkable data stops at x 521; the floor in the recess is from the texture map and the game map.",
    "for": [
     "decorator",
     "reviewer"
@@ -273,6 +278,22 @@
    },
    "outputs": {
     "drawing.svg": "8f671fe73071a0bff8a7f5387866f7dd12b2aa55"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2027-01-01",
+   "what": "the red-brown bars at the doors that never open (Akaden, 2027-01-01) are drawn by hand, at the request of Akaden",
+   "inputs": {
+    "cartographer.feedback.json": "87666b8958597e3369d3fafe21b2213e7dbb7a5a",
+    "edges.geojson": "a44b85e7bda972ca752f85680d8c9f8d0e5934cb",
+    "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+    "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+    "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b",
+    "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+   },
+   "outputs": {
+    "drawing.svg": "7ed1c80d3c745155a6cd830c285eaa50aec2c631"
    }
   }
  ]
