@@ -20,12 +20,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4b8efc83a53d30cb526efa47aa65342580e768ef",
+    "edges.geojson": "e105742511d3863ffa33b05e373db4669bf4df89",
+    "features.geojson": "9272a26a66c3cb75cc193dcaa17030a703949f07",
+    "frame.json": "52a27147e38fe0362dd551320e94a1304f5b207b",
+    "trim.json": "f5e5ebbb6dae1be664aee37dbfed87d3e9215141",
+    "walkable.geojson": "8cae617d196c5cd0093b98cbba0032df40b8e0d7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "towers-and-spikes-on-wall",
-   "text": "Five corner towers (E-5, F-5, D-6, I-7) and three rock spikes (I-4, H-5) stand on the parapet, so their paper fill covers a short piece of the wall line. decor-check lists these 8; they are meant.",
    "applies_to": {
     "box": [
      530,
@@ -34,6 +50,8 @@
      900
     ]
    },
+   "id": "towers-and-spikes-on-wall",
+   "text": "Five corner towers (E-5, F-5, D-6, I-7) and three rock spikes (I-4, H-5) stand on the parapet, so their paper fill covers a short piece of the wall line. decor-check lists these 8; they are meant.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +60,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "no-names",
-   "text": "The map has no label: there is no game map, and the data names no place here. The conflux at (684, 728) leads to another map of the same zone, so it gets no name (N-02).",
    "applies_to": {
     "box": [
      650,
@@ -52,6 +68,8 @@
      760
     ]
    },
+   "id": "no-names",
+   "text": "The map has no label: there is no game map, and the data names no place here. The conflux at (684, 728) leads to another map of the same zone, so it gets no name (N-02).",
    "for": [
     "reviewer"
    ],
@@ -60,8 +78,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "no-drop-arrows",
-   "text": "The large drops in stops.geojson lie on planes 14 yalms or more below the platforms, not on the drawn floor. Its two short drops at (1250, 1000) and (1140, 1166) are 0.7 yalm bits at the broken edge. None has an arrow.",
    "applies_to": {
     "box": [
      500,
@@ -70,6 +86,8 @@
      1300
     ]
    },
+   "id": "no-drop-arrows",
+   "text": "The large drops in stops.geojson lie on planes 14 yalms or more below the platforms, not on the drawn floor. Its two short drops at (1250, 1000) and (1140, 1166) are 0.7 yalm bits at the broken edge. None has an arrow.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +96,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "sand-left-plain",
-   "text": "The sand patches have no fill or outline of their own, as sand would look like the land outside and read as holes. Trees and bushes mark most of them; the bare strips at the breaks in the east and south stay plain.",
    "applies_to": {
     "box": [
      575,
@@ -88,12 +104,14 @@
      1300
     ]
    },
+   "id": "sand-patches",
+   "text": "The three large sand patches (floor-2, floor-3, floor-4) are the cartographer's natural floor. Six trees and bushes were moved so that they stand on them (finding F001). In the preview they read as ground to me, not as holes: the trees and bushes stand on them and no dark line runs round them. floor-2 is the closest to the colour of the land outside. The small patches and the strips at the breaks stay laid floor; trees and bushes mark some of them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -111,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "86532119f1617fb03fdf9554f64afd39d537ff31",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4b8efc83a53d30cb526efa47aa65342580e768ef",
+    "edges.geojson": "e105742511d3863ffa33b05e373db4669bf4df89",
+    "features.geojson": "9272a26a66c3cb75cc193dcaa17030a703949f07",
+    "frame.json": "52a27147e38fe0362dd551320e94a1304f5b207b",
+    "trim.json": "f5e5ebbb6dae1be664aee37dbfed87d3e9215141",
+    "walkable.geojson": "8cae617d196c5cd0093b98cbba0032df40b8e0d7"
+   },
+   "outputs": {
+    "decor.svg": "b06351e615f6c8f6399de186862514eb170c396b",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

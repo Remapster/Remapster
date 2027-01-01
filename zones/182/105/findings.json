@@ -49,6 +49,56 @@
     "G-10": "The broken stairs end in a ragged closed line where the stone stops."
    },
    "summary": "The ring of four platforms and its walkways is complete, joined and easy to follow; walls, stairs, pillars and towers stand where the data has them. All ends of ways are closed where the stone breaks off. One blemish is left: the sand patches have the colour of laid floor."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T06:08Z",
+   "reviewed": {
+    "decor.svg": "b06351e615f6c8f6399de186862514eb170c396b",
+    "drawing.svg": "4b8efc83a53d30cb526efa47aa65342580e768ef",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6729b8c5cc69573321eba2c02fe4abf2f438cd9a"
+   },
+   "coverage": {
+    "E-5": "Bay with corner-tower-1 joins the wall; bush-2 marks a small sand patch that stays laid floor, as the handoff says.",
+    "F-5": "Bay closed by wall-t297ac between two towers; floor and corner clean.",
+    "E-6": "floor-2 follows the sand of the texture, uneven edge, no wall line; with two trees and a bush on it, it reads as ground. Conflux spot is open floor, pillar-1 right.",
+    "F-6": "floor-3 lies on the sand at the broken edge; tree-3 and bush-3 stand on it, the bush a few px over its west edge. Wall curve joins.",
+    "G-5": "Walkway and platform corner join; stairs start where the heights start to fall.",
+    "H-5": "Stairs 7 to 22 match the falling heights, the floor gets a shade darker to the east; walls unbroken.",
+    "G-6": "East part of floor-3 up to the broken edge wall-tc5c70, as in the texture; darker along that edge (F-01), reads as ground.",
+    "E-9": "Walkway from the north opens into the south-west platform; walls meet at the corners.",
+    "F-9": "Stairs 67 on begin where the heights fall to the east; corner clean.",
+    "E-10": "floor-4 follows the sand at the broken corner; its tone is lighter than the other two with the height of this platform (H-01), faint but visible, with tree-6 and bush-6 on it. Left out: the green mound of the texture, flat floor in the data.",
+    "F-10": "Platform corner and the start of the broken flight; part of the green mound is left out here too, as the height map is flat.",
+    "I-4": "Round corner follows the parapet; spikes 1 and 2 stand outside it at the places of the texture.",
+    "J-4": "Broken walkway closed with a ragged end where stone and heights end.",
+    "I-5": "Platform opens west to the stairs and joins the east walkway; foot of spike-3 on the wall, as meant.",
+    "J-5": "Start of the east walkway, both sides closed, way open to the south.",
+    "D-5": "Broken walkway with stairs 89 to 92, closed where texture and heights end.",
+    "D-6": "Bay closed by wall-t2d7c4, towers 3 and 4 on its corners as in the texture; no way on.",
+    "J-6": "One whole flight, lines even from wall to wall, where the heights rise to the south.",
+    "I-7": "Platform corner with corner-tower-5 as in the texture; walls meet.",
+    "J-7": "Walkway opens into the south-east platform, east wall runs on without a gap.",
+    "E-7": "Platform narrows into the west walkway, open to the south; pillar-3 right, walls meet at the corner.",
+    "F-7": "Curved edge wall-t795f8 follows the parapet of the texture, no gap.",
+    "E-8": "One whole flight, stairs 45 to 66, where the heights rise to the south; both walls unbroken.",
+    "G-8": "Broken flight, stairs 93 to 101, closed with a ragged end where texture and heights end.",
+    "H-8": "Platform opens west into the broken walkway; curve and corner join.",
+    "G-9": "Stairs 73 to 88 match the heights rising to the west; walls unbroken.",
+    "H-9": "South walkway opens into the platform; pillar-5 at its place, the south edge turns into the broken stone.",
+    "I-8": "Pillar-4 right; tree-4 and bush-4 mark the small sand patch, which stays laid floor as F001 allowed.",
+    "J-8": "Broken east edge wall-td67c9 follows the stone; the narrow sand strip there stays laid floor, as F001 allowed.",
+    "I-9": "Broken south edge as in the texture; tree-5 and bush-5 mark the other small patch, laid floor as F001 allowed.",
+    "J-9": "Walkway leaves the platform to the east, stairs start where the heights rise; corner joins.",
+    "K-9": "End of the broken flight, stairs 109 and 110, closed along the slanted break of the texture.",
+    "G-10": "End of the broken flight, stairs 117 to 119, closed along the slanted break; the rocks beside it are scenery and left out."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The ring of four platforms and its walkways is complete, joined and easy to follow. The three large sand patches now have the colour of natural ground and read as ground, not as holes. Nothing is left to change."
   }
  ],
  "findings": [
@@ -67,7 +117,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The sand patches have the colour of laid floor",
@@ -79,6 +129,26 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The three large sand patches are now rm-f-floor_field pieces cut out of floor-1, with an uneven edge after the texture and no new wall line: floor-2 near (620,770), floor-3 near (835,750), floor-4 near (625,1262). In the composed preview they read as ground to me: every real edge of the platforms has a dark line, and these have none. floor-2 is the weakest, as its colour is close to the land outside and my preview has no bushes; please look at it with the decor on. The small patches and strips stay as they were.",
+     "changed": [
+      "floor-1",
+      "floor-2",
+      "floor-3",
+      "floor-4"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-2, floor-3 and floor-4 are natural floor, follow the sand of the texture with an uneven edge and have no wall line on the paving side. With the trees and bushes on them they read as ground in the finished map, floor-2 too. floor-4 is fainter, as its platform is the high one and lighter (H-01), but it shows. The small patches and strips stay laid floor, as the finding allowed."
     }
    ]
   }

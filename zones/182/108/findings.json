@@ -47,6 +47,54 @@
     "K-11": "south-east corridor climbs by steps and breaks off; closed by wall-t7fbba as no exit is there (E-01); stairs right"
    },
    "summary": "The map reads well: five halls, their corridors and stairs are all joined, the walls follow the parapet, and the two cracks are clear pits with a way round each. Only two blemishes: three soil beds of the east hall lack the natural floor colour the fourth has, and the wall of the conflux hall is thinner where the spires meet it."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T06:06Z",
+   "reviewed": {
+    "decor.svg": "387a19349c3e64f2cca1071221e0200fc0a67fdf",
+    "drawing.svg": "4d851777e7bd25cbfaceb19df5605ab9bfd59e66",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "57ade6ca88b1848073c27782fe2c62ba21e9aad4"
+   },
+   "coverage": {
+    "G-6": "round north-west side of the north hall, one even built line, clean",
+    "H-6": "north hall opens into its north corridor at full width, corners joined, clean",
+    "G-7": "round south-west side of the north hall, floor meets the wall, clean",
+    "H-7": "corridor to the east hall leaves at full width, corner joined, clean",
+    "I-6": "north corridor climbs by steps and breaks off; closed by a wall line as no exit is there (E-01)",
+    "I-7": "stairs between north and east hall, thin lines from wall to wall, way open",
+    "J-7": "corridor opens into the east hall, corner joined; tree-west and the pillar stand clear of walls",
+    "K-7": "broken north-east corner has an uneven natural wall that joins both built ones; floor-2 kept with its natural colour, tree on its soil",
+    "D-8": "west corridor ends broken behind its steps; closed as no exit is there (E-01)",
+    "E-8": "west hall with its pillar closed and bare inside; corridor open to the hall, corner joined",
+    "E-9": "west hall narrows into the south-west corridor, open at full width, clean",
+    "F-8": "west hall opens into the corridor to the conflux hall, full width, corner joined",
+    "G-8": "stairs of that corridor, thin lines from wall to wall, way open",
+    "F-9": "slope between west and south hall is wide open, no steps there, so plain floor",
+    "G-9": "round north-east side of the south hall, even built line, clean",
+    "H-8": "corridor opens into the conflux hall at full width; wall still thin at spire-north and spire-west (F002)",
+    "I-8": "round north-east side of the conflux hall; wall still thin at spire-north-east and spire-east (F002)",
+    "H-9": "round south-west side, closed as people leave by the conflux; wall still thin at spire-south and spire-south-west (F002)",
+    "I-9": "conflux at (1104,1108) lies on open floor, no sign for it yet (P-01); wall still thin at spire-south-east (F002)",
+    "J-8": "west bed floor-3 has the natural colour, no wall line; north crack a clear pit; tree-west on the bed's edge, acceptable",
+    "K-8": "north crack ends inside the hall, way round its east end open; middle bed floor-4 coloured along its texture edge",
+    "J-9": "south crack ends inside the hall, way round its west end open; rest of floor-4 and the pillar right",
+    "K-9": "south crack meets the outer wall, pit filled up to its line; south-east bed floor-5 coloured, both trees on it",
+    "E-10": "south-west corridor ends broken behind its steps; closed as no exit is there (E-01)",
+    "F-10": "round south-west side of the south hall, floor meets the wall, clean",
+    "G-10": "south hall opens into the corridor to the east hall, full width, corner joined",
+    "H-10": "first flight of the south corridor with the landing at its east end, way open",
+    "I-10": "second flight of the south corridor, thin lines from wall to wall, way open",
+    "J-10": "corridor opens into the east hall, corner joined, clean",
+    "K-10": "foot of bed floor-5 right; east hall narrows into the south-east corridor, corner joined",
+    "K-11": "south-east corridor ends broken behind its steps; closed as no exit is there (E-01)"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: floor-3, floor-4 and floor-5 have the natural floor colour along the soil's edge in the texture, with no wall line; floor-2 still has it"
+   },
+   "summary": "The map reads well: five halls, their corridors and stairs are all joined, and the two cracks are clear pits with a way round each. All four soil beds of the east hall now have the natural floor colour, as the ticket asks. One blemish is left, for compose: the wall of the conflux hall is thinner where the spires meet it."
   }
  ],
  "findings": [
@@ -66,7 +114,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Three of the four soil beds have the colour of laid floor",
@@ -78,6 +126,25 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Checked in the texture and the 3D view: the three beds show the same bare soil as the north-east one, with a clear edge against the paving. Each has its own rm-f-floor_field shape along that edge, with no wall line. Where bushes hide the edge (north-east side of floor-3, east side of floor-5) it is estimated. floor-2 and floor-1 are as they were.",
+     "changed": [
+      "floor-3",
+      "floor-4",
+      "floor-5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-3, floor-4 and floor-5 lie on the three beds and follow the soil's edge in the texture, in the colour of floor-2 and with no wall line."
     }
    ]
   },
@@ -116,6 +183,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so in the finished map: at all seven spires the paper fill covers the outer half of the wall line, clearest at spire-south (1080,1161) and spire-east (1157,1084)."
     }
    ]
   }

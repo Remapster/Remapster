@@ -53,6 +53,60 @@
     "J-11": "south-east corner of the rim closed and square, as in the texture"
    },
    "summary": "The arena is complete and reads well: one closed rim, all terraces, ramps and stairs joined as in the data, the pond and the opening at their true places. No wall crosses a way and nothing is drawn outside the floor. What is left are three blemishes, and the position of the conflux marker for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T06:09Z",
+   "reviewed": {
+    "decor.svg": "629bc5921e70fafb31fb1926b1aca01699419ee5",
+    "drawing.svg": "673a3f8c2591d9080c99c54a57b3fff404cae235",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f69f23d8acd985201e957b9c0745c0ded49241dc"
+   },
+   "coverage": {
+    "G-5": "Only the top of the rim at the north-west corner; the built and the natural line meet without a gap. Clean.",
+    "H-5": "The north edge of the walkway runs straight through; empty land above. Clean.",
+    "I-5": "North edge of the walkway, straight, with the heads of the north stairs below it. Clean.",
+    "J-5": "North edge of the walkway and of the high terrace, one straight line. Clean.",
+    "K-5": "Only the start of the rounded north-east corner of the high terrace; smooth. Clean.",
+    "G-6": "The bare earth floor-2 has the natural colour, a little browner than the paving, with an uneven rim; its shape agrees with the texture. Tree and bush stand on it and clear of the rim.",
+    "H-6": "The terrace is a shade lighter than I-7 now, the change lies on the ramp. Pillar and inner corner are right.",
+    "G-7": "Rounded south side of the G-6 terrace, smooth and closed. Clean.",
+    "H-7": "The ramp is open, its tone goes from light to plain as it descends; the corner between the terraces is right.",
+    "I-6": "The north stairs reach from wall to wall, thin and faint, and the tone gets lighter up to the east. Clean.",
+    "J-6": "West side of the high terrace, walkway open into it, lightest tone. Clean.",
+    "I-7": "Terrace at -24 yalm in the plain tone; rounded east side, pillar at its place, way down to J-8 open.",
+    "J-7": "The porch north of the pond is closed at its end, as the last review saw a parapet there. South edge of the high terrace is right.",
+    "K-6": "The high terrace at 0 yalm, lightest tone, rounded and closed. Clean.",
+    "K-7": "South-east corner of the high terrace is square as in the data; the start of the K-8 curve below. Clean.",
+    "F-8": "North side of the west stub with its broken corner; closed. Clean.",
+    "G-8": "Rounded terrace, closed in the west, open to the stub. Tree and bush stand close but apart. The inner earth patch at (940, 1080) keeps the laid colour, with a reason I accept (handoff bare-earth).",
+    "F-9": "The west stub ends at a broken edge with a line, its steps are thin and faint; no exit there.",
+    "G-9": "Walkway to the stub, straight south edge; top of the G-10 terrace below. Clean.",
+    "H-8": "West half of the eight-sided opening, outlined and unfilled as W-12 asks until an editor says; free floor round it. Clean.",
+    "I-8": "East half of the opening; the ways round it are open. Clean.",
+    "H-9": "The bare earth floor-5 has the natural colour and gets darker to the uneven rim, so it reads as earth and no gap. Two trees on it, clear of the line.",
+    "I-9": "Terrace at -36 yalm, open on all four ways; the small inner earth patch under plant.11 stays laid, which I accept. Clean.",
+    "J-8": "Pond with its edge, statue and four corner pillars at their places; floor free all round. The conflux marker (F004) is a question of its position, the drawing is right.",
+    "K-8": "The largest earth patch floor-3 has the natural colour, darker to the rim, and agrees with the texture; it reads as earth and no hole. The tree and plant.4 stand clear of each other and the rim.",
+    "J-9": "The narrow earth strip floor-4 along the broken rim has the natural colour; plant.6 keeps a few px from the line. Clean.",
+    "K-9": "South end of floor-3: plant.5 now keeps free of the rim line and of plant.4. The stairs without a way at K-9 to K-10 are left out, with a reason (stairs-no-way).",
+    "F-10": "West half of the lowest terrace, darker tone, closed; straight side down to the stub. Clean.",
+    "G-10": "East half of the lowest terrace; the barrier face of the brief is its rim of 1 yalm and has the line. Clean.",
+    "F-11": "The south-west stub breaks off with a jagged line and its last steps; no exit there. Clean.",
+    "G-11": "Walkway from the low terrace east, straight sides, open. Clean.",
+    "H-10": "South tip of the earth floor-5, natural colour, its uneven rim joins the built edge. Below it the north side of the walkway. Clean.",
+    "I-10": "West side of the J-10 terrace; tree clear of the wall. The small earth strip at (1152, 1310) stays laid, which I accept. Clean.",
+    "H-11": "The south stairs reach from wall to wall, thin and faint; the tone gets darker down to the west. Clean.",
+    "I-11": "Walkway from the stairs to the terrace, open, straight south edge. Clean.",
+    "J-10": "Terrace at -42 yalm in the plain tone, rounded and closed; pillar at its place. Clean.",
+    "J-11": "Square south-east corner, closed. Clean."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The ticket's wish is carried out: the four patches of bare earth on the rim have the natural colour and read as earth, not as holes. The arena is complete, its rim closed and its ways open. Only the position of the conflux marker is left, a question for the editors."
   }
  ],
  "findings": [
@@ -71,7 +125,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the bush plant.5 touches the rim",
@@ -83,6 +137,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "plant.5 is 3 px farther west and 4 px farther north: about 4 px of floor stay free before the rim line. plant.4 is 7 px farther north and, unlike you suggest, 5 px east instead of west, so that it stands more on the bare earth, which now has its own colour. About 3 px stay free between the two bushes.",
+     "changed": [
+      "plant.4",
+      "plant.5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at zoom 8: plant.5 has about 4 px of free floor before the rim line, and plant.4 stands about 4 px clear above it."
     }
    ]
   },
@@ -101,7 +173,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "bare earth has the colour of laid floor",
@@ -113,6 +185,27 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The four patches on the rim (G-6, H-9, J-9 and K-8 to K-9) are now rm-f-floor_field, floor-2 to floor-5. floor-1 is cut back to their edge, with no line between. In my preview, which has no decorations, they read as earth, because the ground darkens along the rim. The inner patches at (940, 1080) and (1092, 1125), which you did not list, I tried and left laid: away from the rim the colour is flat and the same as the land and the opening at H-8, and they looked like gaps.",
+     "changed": [
+      "floor-1",
+      "floor-2",
+      "floor-3",
+      "floor-4",
+      "floor-5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-2 to floor-5 have rm-f-floor_field, follow the texture and have no line towards the paving. In the finished map, with its plants, they get darker to the rim and do not read as holes. The three patches left laid, at about (940, 1080), (1092, 1125) and (1152, 1310), are smaller; the remark asks for the larger ones, and the reason given for them is good."
     }
    ]
   },
@@ -131,7 +224,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "five terraces at different heights have one tone",
@@ -143,6 +236,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "mg tone does not allow -60, -30, 0: it keeps at least 120 yalms from lowest to highest and fell back to -90, -30, 30. Closer steps are possible on one side of the main floor only. I set -120, -30, 0: G-6 is now a shade lighter than I-7, with the change on the ramp between them, and K-6 is lighter still. I-7, G-8, J-8, I-9 and J-10 still share the plain tone. The other choice, -60, -30, 60, sets off J-10 instead of G-6 and makes G-10 much darker; I took the one that keeps the floor lighter."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "mg tone keeps at least 120 yalms from lowest to highest, as its own output says, so five shades for these terraces are not possible. G-6 is now a shade lighter than I-7, with the change on the ramp. The other terraces share the plain tone, and the ways between them can still be read."
     }
    ]
   },
@@ -173,6 +280,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the marker at (1260, 1032) lies in the pond. Only a check in the game can settle where the conflux stands."
     }
    ]
   }
