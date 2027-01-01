@@ -53,12 +53,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "d4f17d6399e18d253342f496e5b5a659af52b495",
+    "edges.geojson": "490bbcdded62c153474e4d6ef05ec4a56d894819",
+    "features.geojson": "d776a9ccc6b771e5d9da69b8e19aaaed4b844e45",
+    "frame.json": "344e4934117f1579a204a5fda9f34932820c0dfa",
+    "trim.json": "958a925d8044dbae86fc1c73df2b01fab8c874e4",
+    "walkable.geojson": "d5b03822d6304b4d594c30a7c342a8d86ec8feea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "west-hole-left-out",
-   "text": "The dark side hole in the west rock is left out on purpose: it lies above a step of about 3 to 4 yalm, ends after a few yalms, and the game map does not draw it. The wall runs across its mouth, and the small walkable piece at (964, 1008) is left out with it.",
    "applies_to": {
     "box": [
      958,
@@ -67,6 +83,8 @@
      1014
     ]
    },
+   "id": "west-hole-left-out",
+   "text": "The dark side hole in the west rock is left out on purpose: it lies above a step of about 3 to 4 yalm, ends after a few yalms, and the game map does not draw it. The wall runs across its mouth, and the small walkable piece at (964, 1008) is left out with it.",
    "for": [
     "decorator",
     "reviewer"
@@ -76,8 +94,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "drain-mouth-left-out",
-   "text": "The wall and the floor pass the mouth of the northeast side hole on purpose (F002): the same drain mouths are on many maps of the zone, and the wall goes straight past them there and on the game map. This replaces F001, which had asked for a bay here.",
    "applies_to": {
     "box": [
      986,
@@ -86,36 +102,36 @@
      1002
     ]
    },
+   "id": "drain-mouth-left-out",
+   "text": "The wall and the floor pass the mouth of the northeast side hole on purpose (F002): the same drain mouths are on many maps of the zone, and the wall goes straight past them there and on the game map. This replaces F001, which had asked for a bay here. The brief's table Hollows with water has a point in this side hole too, (999, 994). It lies behind the wall, outside the drawn floor, so no water is drawn in it; the pond ends at the wall.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "floor-through-the-gap",
-   "text": "The walkable data has a gap here, flagged as water. The surveyor found dry, dark sand and the game map shows one open way, so the floor goes through without a break. Draw no water here.",
+   "id": "pond-across-the-way",
    "applies_to": {
     "box": [
-     968,
-     990,
-     1000,
-     1016
+     970,
+     993,
+     998,
+     1014
     ]
    },
+   "text": "ticket-2026-12-31 and W-12: this hollow is a pond, as the brief's table Hollows with water has deep water here. The floor is left out of it. Decorator: fill it with rm-f-pond on the water layer, up to the wall lines: M971,1004 L976,1001 L981,997 L983,994 L990,996 L997,999 L995,1005 L992,1011 L988,1013 L974,1013 L973,1006 Z . It lies across the whole way from wall to wall, and people go through it. So its two shores, wall-1 and wall-2, are light landing lines and no walls; draw no second edge along them, and nothing that closes the way. This replaces the earlier entry floor-through-the-gap and the surveyor's no-water, which said to draw no water.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "cave-not-a-room",
-   "text": "The brief warns of floor behind doors _2e1 and _2e2. It is cave that people walk through, so it is floor with walls, not a room.",
    "applies_to": {
     "box": [
      855,
@@ -124,6 +140,8 @@
      1024
     ]
    },
+   "id": "cave-not-a-room",
+   "text": "The brief warns of floor behind doors _2e1 and _2e2. It is cave that people walk through, so it is floor with walls, not a room.",
    "for": [
     "decorator",
     "reviewer"
@@ -133,8 +151,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "four-open-ends",
-   "text": "The game map rounds off the four ends. They are passages to 86/1 (north), 86/8 (southwest and south) and 86/7 (east), so they are open and a short way past each fades out.",
    "applies_to": {
     "box": [
      845,
@@ -143,6 +159,8 @@
      1120
     ]
    },
+   "id": "four-open-ends",
+   "text": "The game map rounds off the four ends. They are passages to 86/1 (north), 86/8 (southwest and south) and 86/7 (east), so they are open and a short way past each fades out.",
    "for": [
     "decorator",
     "reviewer"
@@ -152,8 +170,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "boulder-and-rocks",
-   "text": "The boulder at the west wall and the low rocks in the floor have no line: the short drops of 1.1 to 1.2 yalm at them are single faces that people walk round, and the game map draws none.",
    "applies_to": {
     "box": [
      895,
@@ -162,6 +178,8 @@
      1072
     ]
    },
+   "id": "boulder-and-rocks",
+   "text": "The boulder at the west wall and the low rocks in the floor have no line: the short drops of 1.1 to 1.2 yalm at them are single faces that people walk round, and the game map draws none.",
    "for": [
     "decorator",
     "reviewer"
@@ -215,6 +233,22 @@
    },
    "outputs": {
     "drawing.svg": "069173e59231aed7e638ac2cf276fe930fbc65f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "d4f17d6399e18d253342f496e5b5a659af52b495",
+    "edges.geojson": "490bbcdded62c153474e4d6ef05ec4a56d894819",
+    "features.geojson": "d776a9ccc6b771e5d9da69b8e19aaaed4b844e45",
+    "frame.json": "344e4934117f1579a204a5fda9f34932820c0dfa",
+    "trim.json": "958a925d8044dbae86fc1c73df2b01fab8c874e4",
+    "walkable.geojson": "d5b03822d6304b4d594c30a7c342a8d86ec8feea"
+   },
+   "outputs": {
+    "drawing.svg": "9f64042979041e9c328e669bedd3d7fbf79c7e58"
    }
   }
  ]
