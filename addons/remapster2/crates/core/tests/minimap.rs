@@ -198,7 +198,7 @@ fn without_a_map_there_is_nothing_to_see_or_click() {
     let ready = || {
         let mut g = Game::new(PAPER);
         g.settle(&now);
-        assert!(g.hits().unwrap().buttons.len() == 4);
+        assert!(g.hits().unwrap().buttons.len() == 5);
         g
     };
     assert!(hidden(&mut ready(), &Snapshot { visible: false, ..now }), "zoning");

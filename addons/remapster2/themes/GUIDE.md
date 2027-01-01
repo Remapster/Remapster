@@ -131,7 +131,7 @@ What stands in the folder `minimap` counts only there. What all parts have toget
 
 4. Type `//rmap theme moss` once more, as the pack has something for the full map only now.
 
-You can also choose a theme in the settings: type `//rmap settings`. "Theme" changes everything that the pack has a theme for, "Minimap", "Full map" and "Compass" only that part. The compass comes in step 5.
+You can also choose a theme in the settings: type `//rmap settings`. "Theme" changes everything that the pack has a theme for, "Minimap", "Full map" and "Compass" below it only that part. The eye beside the minimap and the compass shows or hides them. The compass comes in step 5.
 
 ## 2. Change colours
 
@@ -331,6 +331,8 @@ clock = { at = "bottom-left", shift = [0, 30] }
 
 The minimap is a little larger, the lock moves up along its right side, and the clock shows. The number is an angle: 0 is the top, 90 the right, 180 the bottom and 270 the left. What else you can write there is in `paper/minimap/theme.toml` of our example.
 
+The button for the full map is at the top left, the one for the settings at the top right, the lock at the bottom right, and the two for the zoom are at the right, one on the other. They were at other places in earlier versions. If your theme has something of its own at 315, 45 or 90 degrees, or in an upper corner, look whether two lie on each other now. Give one of them another place, or take it away, such as with `settings = false`.
+
 The full map has its own file for that. Put this into `moss/moss/fullmap/theme.toml`:
 
 ```toml
@@ -399,8 +401,7 @@ One package can have several packs. A second one does not have to repeat the fir
    shape = "square"
 
    [buttons]
-   zoom-in = "top-left"
-   zoom-out = "top-right"
+   lock = "bottom-right"
    ```
 
 3. In the game, type `//rmap theme moss-square`.

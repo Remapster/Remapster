@@ -6,7 +6,7 @@ use crate::{
     menu::place,
     parts::{Part, Shape},
     sheet::{Icon, Pictures, faint},
-    state::{Action, Tab},
+    state::{Action, Layer, Layers, Tab, ViewKind},
     theme::{Theme, Tint},
     widget::{PerWidget, Widget},
     words::Word,
@@ -59,6 +59,9 @@ enum Row<'a> {
     Heading(Word),
     /// What the arrows to the left and to the right do.
     Choice(Word, Icon, Value<'a>, [Action; 2]),
+    /// The same for one widget, which begins farther in. Before it is an eye, open or closed, that shows the widget or not. The place of
+    /// the eye stays empty for one without.
+    Widget(Word, Icon, Value<'a>, [Action; 2], Option<(bool, Action)>),
     /// It is on or off, or only a button.
     One(Word, Icon, Option<bool>, Action),
     /// It would be a switch, but there is nothing that it could do.
@@ -101,14 +104,16 @@ const VALUES: [Word; 8] = [
     Word::TheCamera,
     Word::You,
 ];
-const TABS: [(Word, Tab); 3] =
-    [(Word::General, Tab::General), (Word::Minimap, Tab::Minimap), (Word::Compass, Tab::Compass)];
-/// The theme of all widgets, and then of each.
-const THEMES: [(Word, Icon, Option<Widget>); 1 + Widget::ALL.len()] = [
-    (Word::Theme, Icon::RowTheme, None),
-    (Word::Minimap, Icon::RowMinimap, Some(Widget::Minimap)),
-    (Word::Full, Icon::RowFullmap, Some(Widget::Fullmap)),
-    (Word::Compass, Icon::RowCompass, Some(Widget::Compass)),
+const TABS: [(Word, Tab); 4] = [
+    (Word::General, Tab::General),
+    (Word::Full, Tab::Full),
+    (Word::Minimap, Tab::Minimap),
+    (Word::Compass, Tab::Compass),
+];
+const WIDGETS: [(Word, Icon, Widget); Widget::ALL.len()] = [
+    (Word::Minimap, Icon::RowMinimap, Widget::Minimap),
+    (Word::Full, Icon::RowFullmap, Widget::Fullmap),
+    (Word::Compass, Icon::RowCompass, Widget::Compass),
 ];
 
 impl PanelState<'_> {
@@ -117,18 +122,15 @@ impl PanelState<'_> {
         let b = self.behaviour;
         match tab {
             Tab::General => {
-                for (word, icon, widget) in THEMES {
-                    let value = match widget {
-                        Some(widget) => Value::Text(self.names[widget]),
-                        None if self.one => Value::Text(self.names[Widget::Minimap]),
-                        None => Value::Word(Word::Mixed),
-                    };
-                    f(Row::Choice(word, icon, value, [false, true].map(|on| Action::NextTheme(widget, on))));
+                let next = |widget| [false, true].map(|on| Action::NextTheme(widget, on));
+                let all = if self.one { Value::Text(self.names[Widget::Minimap]) } else { Value::Word(Word::Mixed) };
+                f(Row::Choice(Word::Theme, Icon::RowTheme, all, next(None)));
+                for (word, icon, widget) in WIDGETS {
+                    let on = if widget == Widget::Minimap { b.minimap } else { b.compass };
+                    let eye = widget.stays().then_some((on, Action::ToggleWidget(widget)));
+                    f(Row::Widget(word, icon, Value::Text(self.names[widget]), next(Some(widget)), eye));
                 }
                 f(Row::Rule);
-                f(Row::Heading(Word::OnScreen));
-                let shown = [(Word::Minimap, b.minimap, Widget::Minimap), (Word::Compass, b.compass, Widget::Compass)];
-                f(Row::Two(shown.map(|(word, on, widget)| Some((word, on, Action::ToggleWidget(widget))))));
                 let size = Value::Percent(self.interface.round() as u32);
                 f(Row::Choice(Word::InterfaceSize, Icon::RowSize, size, [false, true].map(Action::Interface)));
                 f(Row::Rule);
@@ -139,6 +141,11 @@ impl PanelState<'_> {
                 f(Row::Choice(Word::ConeFrom, Icon::RowConeFrom, Value::Word(from), does));
                 let on = Some(b.tracking_continuity);
                 f(Row::One(Word::Continuity, Icon::RowTracked, on, Action::ToggleContinuity));
+            }
+            Tab::Full => {
+                f(Row::One(Word::Maximize, Icon::RowMaximize, Some(b.maximized), Action::ToggleMaximized));
+                f(Row::One(Word::WindowReset, Icon::RowReset, None, Action::ResetWindow));
+                layers(ViewKind::Full, b.layers.full, f);
             }
             Tab::Minimap => {
                 let stands = &self.minimap.place;
@@ -156,17 +163,13 @@ impl PanelState<'_> {
                 f(Row::Heading(Word::OnMinimap));
                 // A switch for one without a place in this theme would do nothing that can be seen.
                 let parts = Part::ALL.into_iter().map(|w| w.1);
-                let mut parts = parts
+                let parts = parts
                     .filter(|part| self.minimap.buttons[*part as usize].is_some())
                     .map(|part| (part_name(part), self.minimap.spot(part).is_some(), Action::TogglePart(part)));
-                while let Some(left) = parts.next() {
-                    f(Row::Two([Some(left), parts.next()]));
-                }
+                pairs(parts, f);
+                layers(ViewKind::Minimap, b.layers.minimap, f);
             }
             Tab::Compass => {
-                // Also here: without it the rest of this tab changes nothing that can be seen.
-                let does = Action::ToggleWidget(Widget::Compass);
-                f(Row::One(Word::Compass, Icon::RowCompass, Some(b.compass), does));
                 let [wide, high] = self.compass.map(|size| Value::Number(size.round() as u32));
                 f(Row::Choice(Word::Width, Icon::RowWide, wide, [false, true].map(Action::Wide)));
                 f(Row::Choice(Word::Height, Icon::RowHigh, high, [false, true].map(Action::High)));
@@ -184,10 +187,28 @@ impl PanelState<'_> {
     }
 }
 
-/// What every tab has below its own.
-fn ends(f: &mut dyn FnMut(Row)) {
+/// Switches, two beside each other.
+fn pairs(mut all: impl Iterator<Item = (Word, bool, Action)>, f: &mut dyn FnMut(Row)) {
+    while let Some(left) = all.next() {
+        f(Row::Two([Some(left), all.next()]));
+    }
+}
+
+/// What shows on a map.
+fn layers(view: ViewKind, on: Layers, f: &mut dyn FnMut(Row)) {
     f(Row::Rule);
-    f(Row::One(Word::Edit, Icon::RowEdit, None, Action::Edit));
+    f(Row::Heading(Word::Layers));
+    let all = Layer::on_map(view == ViewKind::Full);
+    pairs(all.map(|layer| (Word::of_layer(layer), on.has(layer), Action::ToggleLayer(view, layer))), f);
+}
+
+/// What the tabs have below their own.
+fn ends(tab: Tab, f: &mut dyn FnMut(Row)) {
+    f(Row::Rule);
+    // The full map is moved and resized as a window.
+    if tab != Tab::Full {
+        f(Row::One(Word::Edit, Icon::RowEdit, None, Action::Edit));
+    }
     f(Row::One(Word::Share, Icon::RowShare, None, Action::Share));
     f(Row::One(Word::Reset, Icon::RowReset, None, Action::Reset));
 }
@@ -228,7 +249,8 @@ impl Panel {
         }
     }
 
-    /// `over`: what it must not cover when it opens, if there is anything.
+    /// `over`: where the minimap is or would be, and whether it shows. The panel opens beside it, or in the middle of the screen when it
+    /// does not show and would not lie under the panel in its tab.
     #[allow(clippy::too_many_arguments)]
     pub fn draw(
         &mut self,
@@ -236,7 +258,7 @@ impl Panel {
         theme: &Theme,
         now: &PanelState,
         [scale, screen_w, screen_h]: [f32; 3],
-        over: Option<Rect>,
+        (over, shows): (Rect, bool),
         mouse: Option<[f32; 2]>,
         hits: &mut Hits,
     ) {
@@ -255,24 +277,27 @@ impl Panel {
             Row::Rule => {}
             Row::Heading(word) => single = single.max(p.entry_width(word)),
             Row::Choice(word, ..) => choice = choice.max(p.entry_width(word)),
+            Row::Widget(word, ..) => choice = choice.max(p.entry_width(word) + icon + beside),
             Row::One(word, ..) => single = single.max(p.entry_width(word) + icon + 2.0 * beside),
             Row::Not(word, _) => {
                 single = single.max(words(&[word]) + icon + 3.0 * beside + words(&[Word::NotAvailable]));
             }
             Row::Two(two) => two.iter().flatten().for_each(|(word, ..)| half = half.max(p.entry_width(*word))),
         };
-        TABS.iter().for_each(|(_, tab)| now.rows(*tab, &mut measure));
-        ends(&mut measure);
+        for (_, tab) in TABS {
+            now.rows(tab, &mut measure);
+            ends(tab, &mut measure);
+        }
         let row = icon + beside + (choice + 2.0 * beside + values).max(single);
-        let third = words(&TABS.map(|t| t.0)) + 2.0 * beside;
-        let w = (2.0 * pad + row.max(2.0 * (half + icon + 2.0 * beside)).max(TABS.len() as f32 * third)).round();
+        let one = words(&TABS.map(|t| t.0)) + 2.0 * beside;
+        let w = (2.0 * pad + row.max(2.0 * (half + icon + 2.0 * beside)).max(TABS.len() as f32 * one)).round();
 
         // The rows and the lines across, with the title, the tabs and the line below them.
         let measured = |tab: Tab| {
             let (mut rows, mut rules) = (2.0, 1.0);
             let mut count = |row: Row| *if matches!(row, Row::Rule) { &mut rules } else { &mut rows } += 1.0;
             now.rows(tab, &mut count);
-            ends(&mut count);
+            ends(tab, &mut count);
             (rows, rules)
         };
         let away = px(AWAY);
@@ -291,9 +316,10 @@ impl Panel {
         let within = Rect { x: away, y: away, w: screen_w - 2.0 * away, h: screen_h - 2.0 * away };
         // With a longer name it grows to the left, and never gets smaller, so that the arrows at the right stay under the mouse.
         let w = self.at.map_or(w, |at| w.max(at.w));
-        let start = self.at.map(|at| Rect { x: at.x + at.w - w, ..at }).unwrap_or_else(|| match over {
-            Some(over) => place(over, [w, h], within, away),
-            None => Rect { x: (screen_w - w) / 2.0, y: (screen_h - h) / 2.0, w, h },
+        let start = self.at.map(|at| Rect { x: at.x + at.w - w, ..at }).unwrap_or_else(|| {
+            let middle = Rect { x: (screen_w - w) / 2.0, y: (screen_h - h) / 2.0, w, h };
+            let both = middle.and(over);
+            if shows || both.w * both.h > 0.0 { place(over, [w, h], within, away) } else { middle }
         });
         let into = |v: f32, size: f32, from: f32, room: f32| v.min(from + room - size).max(from).round();
         let (x, y) = (into(start.x, w, within.x, within.w), into(start.y, h, within.y, within.h));
@@ -312,7 +338,7 @@ impl Panel {
         rows.tabs(self.tab);
         rows.rule();
         now.rows(self.tab, &mut |row| rows.draw(row));
-        ends(&mut |row| rows.draw(row));
+        ends(self.tab, &mut |row| rows.draw(row));
     }
 }
 
@@ -371,7 +397,18 @@ impl Rows<'_, '_> {
         match row {
             Row::Rule => return self.rule(),
             Row::Heading(word) => self.heading(word),
-            Row::Choice(word, icon, value, does) => self.choice(word, icon, value, does),
+            Row::Choice(word, icon, value, does) => self.choice(word, icon, value, does, 0.0),
+            Row::Widget(word, icon, value, does, eye) => {
+                let w = self.icon + self.beside;
+                if let Some((on, does)) = eye {
+                    let x = self.all.x + self.pad;
+                    let color = self.button(Rect { x, y: self.y, w, h: self.high }, does, false);
+                    let (icon, look) =
+                        if on { (Icon::RowWatch, 1.0) } else { (Icon::RowHide, self.theme.window.quiet.max(0.6)) };
+                    self.p.icon(icon, [(x + self.icon / 2.0).round(), self.middle()], 0.0, faint(color, look));
+                }
+                self.choice(word, icon, value, does, w);
+            }
             Row::One(word, icon, on, does) => {
                 self.row(word, Some(icon), on, does, self.all.x + self.pad, self.all.w - 2.0 * self.pad);
             }
@@ -424,11 +461,12 @@ impl Rows<'_, '_> {
         }
     }
 
-    fn choice(&mut self, word: Word, icon: Icon, value: Value, does: [Action; 2]) {
+    /// `inset`: so much farther in it begins. The arrows are where those of the others are.
+    fn choice(&mut self, word: Word, icon: Icon, value: Value, does: [Action; 2], inset: f32) {
         let (x, y, right) = (self.all.x + self.pad, self.middle(), self.all.x + self.all.w - self.pad);
-        self.p.icon(icon, [(x + self.icon / 2.0).round(), y], 0.0, WHITE);
+        self.p.icon(icon, [(x + inset + self.icon / 2.0).round(), y], 0.0, WHITE);
         let start = x + self.icon + self.beside;
-        self.p.entry(word, [start, y + self.base], WHITE);
+        self.p.entry(word, [start + inset, y + self.base], WHITE);
         let left = (start + self.widest + self.beside).round();
         for (x, icon, does) in [(left, Icon::Left, does[0]), (right - self.icon, Icon::Right, does[1])] {
             let color = self.button(Rect { x, y: self.y, w: self.icon, h: self.high }, does, false);

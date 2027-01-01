@@ -16,12 +16,12 @@ shape = "circle"        # circle or square
 #   { at = "top-left", shift = [0, 30], show = false }
 #                        moved from there, right and down; and hidden until somebody switches it on in the settings
 [buttons]
-zoom-in = 315
-zoom-out = 45
+zoom-in = { at = 90, shift = [0, -15] }     # the two touch: each is moved by half of the size of a button
+zoom-out = { at = 90, shift = [0, 15] }
 layers = { at = 270, show = false }     # the switches of what shows on the minimap
 lock = 135
-full = 225                              # opens the full map
-settings = { at = 90, show = false }
+full = 315                              # opens the full map
+settings = 45
 north = 0                               # its place is always where north is; it can only be hidden
 position = 180                          # such as (H-8)
 clock = { at = "bottom-left", shift = [0, 30], show = false }

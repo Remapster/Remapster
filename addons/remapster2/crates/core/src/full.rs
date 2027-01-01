@@ -206,12 +206,16 @@ impl Full {
     }
 
     pub fn toggle_pin(&mut self) {
-        self.pinned = self.open && !self.pinned;
+        self.pinned = !self.pinned;
         self.asked = None;
     }
 
-    /// It cannot be seen now. A press that is still on it ends here, as its release may never come.
+    /// It cannot be seen now. A press that is still on it ends here, as its release may never come. Of one that is not open, which the
+    /// settings have shown, nothing is left.
     pub fn hide(&mut self) {
+        if !self.open {
+            return self.close();
+        }
         self.release();
         self.shown = None;
     }
@@ -248,9 +252,6 @@ impl Full {
 
     /// Shows a map, all that is drawn on it; `None` when there is no such map yet. `home` is the player's.
     pub fn go(&mut self, map: Option<MapId>, home: Option<MapId>) {
-        if !self.open {
-            return;
-        }
         let Some(map) = map else {
             self.said = SAID;
             return;

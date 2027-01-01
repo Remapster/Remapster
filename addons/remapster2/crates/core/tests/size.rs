@@ -177,8 +177,8 @@ fn all_that_shows_and_all_that_can_be_clicked_follows_the_size() {
                     .collect()
             };
             // Two with as many digits, as the settings show them. At the largest one the track of the zoom gets shorter, as it always
-            // does where the tools have no room.
-            for [one, two] in [[50.0, 90.0], [100.0, if zone == 9 { 110.0 } else { 150.0 }]] {
+            // does where the tools have no room, and so do the rows of the settings, as the tab of the minimap has many.
+            for [one, two] in [[50.0, 90.0], [100.0, if zone == 9 { 110.0 } else { 140.0 }]] {
                 let (before, after, by) = (of(one), of(two), two / one);
                 follows(scene, by, &hits(&before), &hits(&after));
                 follows(scene, by, &drawn(&before), &drawn(&after));

@@ -31,6 +31,8 @@ const FARTHEST: f32 = 60.0;
 pub struct Edit {
     /// As they were when it began.
     before: Settings,
+    /// Shows also while it is switched off: the edit mode began in its tab of the settings.
+    pub of: Option<Widget>,
     held: Option<Held>,
 }
 
@@ -90,8 +92,8 @@ fn corner(r: Rect, right: bool, below: bool) -> [f32; 2] {
 const CORNERS: [(bool, bool); 4] = [(false, false), (true, false), (true, true), (false, true)];
 
 impl Edit {
-    pub fn new(before: Settings) -> Self {
-        Self { before, held: None }
+    pub fn new(before: Settings, of: Option<Widget>) -> Self {
+        Self { before, of, held: None }
     }
 
     pub fn holding(&self) -> bool {
@@ -350,7 +352,7 @@ mod tests {
 
     fn drag(hold: Hold, by: [f32; 2], own: &mut Settings, screen: [u32; 2]) {
         let l = layout(own, screen);
-        let mut edit = Edit::new(own.clone());
+        let mut edit = Edit::new(own.clone(), None);
         edit.hold(hold, [500.0, 500.0], on(&l), 1);
         assert!(
             !edit.drag([500.0 + by[0], 500.0 + by[1]], Some(1), on(&l), Choice::default(), own),
@@ -416,7 +418,7 @@ mod tests {
             let pull = |own: &mut Settings, hold: Hold, by: [f32; 2]| {
                 let before = strip(own, screen);
                 let desk = Desk { minimap: None, compass: Some(&before) };
-                let mut edit = Edit::new(own.clone());
+                let mut edit = Edit::new(own.clone(), None);
                 edit.hold(hold, [500.0; 2], desk, 1);
                 edit.drag([500.0 + by[0], 500.0 + by[1]], Some(2), desk, Choice::default(), own);
                 let after = strip(own, screen);
@@ -493,7 +495,7 @@ mod tests {
         let l = layout(&Settings::default(), [1920, 1080]);
         for bad in [f32::NAN, f32::INFINITY, f32::NEG_INFINITY] {
             let mut own = Settings::default();
-            let mut edit = Edit::new(own.clone());
+            let mut edit = Edit::new(own.clone(), None);
             edit.hold(Hold::Move(Widget::Minimap), [1700.0, 200.0], on(&l), 1);
             assert!(!edit.drag([bad, 100.0], Some(2), on(&l), Choice::default(), &mut own));
             edit.hold(Hold::Move(Widget::Minimap), [bad, 200.0], on(&l), 1);

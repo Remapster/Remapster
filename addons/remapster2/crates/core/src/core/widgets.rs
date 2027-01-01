@@ -56,7 +56,7 @@ impl Core {
             self.hits.buttons.clear();
             let Some(sheet) = &self.sheets.ready[Widget::Fullmap] else { return };
             let mut p = Pictures { list, clip, sheet };
-            let desk = desk(&self.behaviour, &self.layout, &self.strip);
+            let desk = desk(self.laid(), &self.layout, &self.strip);
             let window = Scale::new(clip.h, self.sheets.sizes[Widget::Fullmap]).ui();
             edit.draw(&mut p, &self.themes[Widget::Fullmap], desk, (window, clip), now.mouse, &mut self.hits);
         } else if let (Some(menu), Some(sheet)) = (&self.menu, &self.sheets.ready[Widget::Minimap]) {
@@ -97,7 +97,7 @@ impl Core {
         let mouse = self.pointing(now);
         let (Some(strip), Some(sheet)) = (&self.strip, &self.sheets.ready[Widget::Compass]) else { return };
         // It has no pictures while it is off, nor right after somebody switched it on.
-        if !self.behaviour.compass || sheet.places.is_empty() {
+        if !self.shows(Widget::Compass) || sheet.places.is_empty() {
             return;
         }
         let theme = &self.themes[Widget::Compass];

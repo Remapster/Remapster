@@ -1,7 +1,6 @@
 //! What somebody asks for: every `Action`, and what is dragged and typed.
 use super::Core;
 use crate::{
-    behaviour::Behaviour,
     compass::Strip,
     edit::{Desk, Edit},
     frame,
@@ -16,7 +15,7 @@ use crate::{
     scale,
     scan::Ready,
     settings::Settings,
-    state::{self, Action, Choose, Hold, Layer},
+    state::{self, Action, Choose, Hold, Layer, Tab},
     title,
     widget::Widget,
     work::MapId,
@@ -178,15 +177,15 @@ impl Core {
             }
             Action::Tab(tab) => self.open.panel_mut().into_iter().for_each(|panel| panel.tab = tab),
             Action::Edit => {
-                let begins = self.open.edit().is_none() && self.can_show() && self.known() && self.any_stays();
-                if !self.any_stays() {
-                    self.chat = Some("Switch on the minimap or the compass first, there is nothing to move.".into());
-                }
-                if begins {
-                    self.open.begin_edit(Edit::new(self.own.clone()));
-                    self.full.close();
-                } else if self.open.edit().is_some() {
+                // Somebody who comes from the tab of the compass wants to move that, also while it is switched off.
+                let of = self.open.only().filter(|widget| widget.stays());
+                if self.open.edit().is_some() {
                     self.open.close();
+                } else if of.is_none() && !self.behaviour.minimap && !self.behaviour.compass {
+                    self.chat = Some("Switch on the minimap or the compass first, there is nothing to move.".into());
+                } else if self.can_show() && self.known() {
+                    self.open.begin_edit(Edit::new(self.own.clone(), of));
+                    self.full.close();
                 }
             }
             Action::Undo => {
@@ -202,7 +201,7 @@ impl Core {
                 let (layers, turns) = (self.behaviour.layers.minimap, self.behaviour.turns);
                 let button = self.layout.as_ref().and_then(|l| l.items.iter().find(|i| i.part == Part::Layers));
                 self.menu = button
-                    .filter(|_| menu.is_none() && self.behaviour.minimap)
+                    .filter(|_| menu.is_none() && self.shows(Widget::Minimap))
                     .map(|b| Menu::of_minimap(layers, turns, b.area().rect()));
                 self.opened += 1;
             }
@@ -210,10 +209,17 @@ impl Core {
             Action::ToggleFull if self.can_show() => {
                 self.open.close();
                 self.pins.window = None;
-                self.full.toggle(self.menu_open);
+                // A tab of the settings may have shown or hidden it. Without that it may be as somebody wants it already.
+                if self.full_visible() == in_front {
+                    self.full.toggle(self.menu_open);
+                }
             }
             Action::ToggleFull => {}
-            Action::CloseFull => self.full.close(),
+            Action::CloseFull => {
+                self.full.close();
+                // Its tab would go on showing it.
+                self.open.panel_mut().filter(|p| p.tab == Tab::Full).into_iter().for_each(|p| p.tab = Tab::General);
+            }
             Action::TogglePin => self.full.toggle_pin(),
             Action::ToggleMaximized => self.change(|own, now| own.maximized = Some(!now.behaviour.maximized)),
             // All of it said, as the settings that the characters share may have another one.
@@ -302,8 +308,9 @@ impl Core {
                 }
             }
             Action::Hold(hold, at) => {
+                let laid = self.laid();
                 if let Some(edit) = self.open.edit_mut() {
-                    edit.hold(hold, at, desk(&self.behaviour, &self.layout, &self.strip), self.number);
+                    edit.hold(hold, at, desk(laid, &self.layout, &self.strip), self.number);
                 } else if let Some(window) = &self.window {
                     self.full.hold(hold, at, window);
                 }
@@ -441,6 +448,11 @@ impl Core {
         }
     }
 
+    /// Whether the minimap and the compass show, for `desk`.
+    pub(super) fn laid(&self) -> [bool; 2] {
+        [Widget::Minimap, Widget::Compass].map(|widget| self.shows(widget))
+    }
+
     /// The mouse is here while something is held in the edit mode.
     pub(super) fn drag(&mut self, at: [f32; 2], number: Option<u32>) {
         let Some(edit) = self.open.edit() else { return };
@@ -448,7 +460,7 @@ impl Core {
             return;
         }
         let mut own = self.own.clone();
-        let desk = desk(&self.behaviour, &self.layout, &self.strip);
+        let desk = desk(self.laid(), &self.layout, &self.strip);
         if edit.drag(at, number, desk, self.sheets.worn[Widget::Minimap].of, &mut own) {
             self.change(|to, _| *to = own);
         }
@@ -462,7 +474,7 @@ fn stepped(size: f32, step: f32, larger: bool, sizes: RangeInclusive<f32>) -> f3
     (next * step).clamp(*sizes.start(), *sizes.end())
 }
 
-/// What there is to move.
-pub(super) fn desk<'a>(b: &Behaviour, layout: &'a Option<Layout>, strip: &'a Option<Strip>) -> Desk<'a> {
-    Desk { minimap: layout.as_ref().filter(|_| b.minimap), compass: strip.as_ref().filter(|_| b.compass) }
+/// What there is to move. `laid`: see `Core::laid`.
+pub(super) fn desk<'a>(laid: [bool; 2], layout: &'a Option<Layout>, strip: &'a Option<Strip>) -> Desk<'a> {
+    Desk { minimap: layout.as_ref().filter(|_| laid[0]), compass: strip.as_ref().filter(|_| laid[1]) }
 }

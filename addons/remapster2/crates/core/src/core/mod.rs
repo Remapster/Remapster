@@ -270,16 +270,33 @@ impl Core {
         self.home().filter(|home| home.zone == zone).or_else(|| maps().find(|id| self.can_draw(*id)))
     }
 
-    /// Whether the minimap or the compass is on.
+    /// Whether the minimap or the compass shows, as far as the full map does not lie over them.
     fn any_stays(&self) -> bool {
-        self.behaviour.minimap || self.behaviour.compass
+        self.shows(Widget::Minimap) || self.shows(Widget::Compass)
+    }
+
+    /// Whether a widget shows, as far as nothing lies over it: as the player has it, but a tab of the settings shows its own one alone.
+    fn shows(&self, widget: Widget) -> bool {
+        self.shows_under(widget, self.menu_open)
+    }
+
+    fn shows_under(&self, widget: Widget, menu_open: bool) -> bool {
+        if let Some(only) = self.open.only() {
+            return widget == only;
+        }
+        let on = match widget {
+            Widget::Minimap => self.behaviour.minimap,
+            Widget::Fullmap => self.full.visible(menu_open),
+            Widget::Compass => self.behaviour.compass,
+        };
+        on || self.open.edit().is_some_and(|edit| edit.of == Some(widget))
     }
 
     /// Whether the next frame does something with `Snapshot::camera`. Asked before `frame`.
     pub fn needs_camera(&self) -> bool {
         let b = &self.behaviour;
-        let on_minimap = b.minimap && (b.cone || b.turns == Turning::Camera);
-        !self.hidden && (b.compass || on_minimap || b.cone && self.full.visible(self.menu_open))
+        let on_minimap = self.shows(Widget::Minimap) && (b.cone || b.turns == Turning::Camera);
+        !self.hidden && (self.shows(Widget::Compass) || on_minimap || b.cone && self.shows(Widget::Fullmap))
     }
 
     /// Whether the full map has a place now, as far as the last snapshot says.
@@ -289,14 +306,14 @@ impl Core {
 
     /// Whether the full map is what shows now.
     fn full_visible(&self) -> bool {
-        self.can_show() && self.full.visible(self.menu_open)
+        self.can_show() && self.shows(Widget::Fullmap)
     }
 
     /// Whether the next frame's list belongs over everything the game draws, or under its menus. The renderer asks before `frame`,
     /// with the snapshot that `frame` will get. The full map lies over all of it, but under a menu that is open.
     pub fn on_top(&self, now: &Snapshot) -> bool {
         let shows = now.visible && !self.hidden && self.known() && self.window.is_some();
-        if shows && self.full.visible(now.menu_open) {
+        if shows && self.shows_under(Widget::Fullmap, now.menu_open) {
             return !now.menu_open;
         }
         let ours = !self.open.is_none() || self.menu.is_some();
@@ -391,6 +408,10 @@ impl Core {
             self.floor.see(self.clock, now.number, now.zone, map, |id| index.has(id));
         }
         self.close_what_ended(now);
+        // The compass has pictures only while it shows, and a tab of the settings can change that.
+        if self.shows(Widget::Compass) == self.sheets.asked[Widget::Compass].items.is_empty() {
+            self.ask_for_art(false);
+        }
         self.hits.opens = self.behaviour.open;
         // In a menu the key may be the game's. A fallen player has one open all the time, in which there is nothing to type.
         let has_key = !now.menu_open || now.fallen || self.full_visible();
@@ -404,7 +425,7 @@ impl Core {
                 if let Some(at) = now.mouse {
                     self.drag(at, Some(now.number));
                 }
-                if self.behaviour.minimap {
+                if self.shows(Widget::Minimap) {
                     let from = list.vertices.len();
                     self.minimap(passed, now, list);
                     self.fade(passed, now, &mut list.vertices[from..]);
@@ -449,7 +470,7 @@ impl Core {
     }
 
     fn settings_panel(&mut self, now: &Snapshot, list: &mut DrawList) {
-        let shows = self.behaviour.minimap && !self.full_visible();
+        let shows = self.shows(Widget::Minimap) && !self.full_visible();
         if self.open.panel().is_none() {
             return;
         }
@@ -470,7 +491,7 @@ impl Core {
         let (Some(panel), Some(layout), Some(sheet)) = (self.open.panel_mut(), &self.layout, sheet) else { return };
         let scale = Scale::new(layout.screen.h, self.sheets.sizes[Widget::Fullmap]).ui();
         let mut p = Pictures { list, clip: layout.screen, sheet };
-        let (screen, over) = ([scale, layout.screen.w, layout.screen.h], shows.then_some(layout.view));
+        let (screen, over) = ([scale, layout.screen.w, layout.screen.h], (layout.view, shows));
         panel.draw(&mut p, &self.themes[Widget::Fullmap], &what, screen, over, now.mouse, &mut self.hits);
         self.hits.closes = true;
     }
