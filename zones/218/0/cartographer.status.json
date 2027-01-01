@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "cartographer",
@@ -37,6 +37,24 @@
     "trim.json": "d09c80c7fceb3b8f7c784cb3e6f812e044940587",
     "walkable.geojson": "5bf54a26e80382eb8359fce1207514df839f088a"
    }
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "609f02fa46b32ca989dba6bd3f55c7bc95366592",
+    "edges.geojson": "02e55f10056412fe85d1ae433e27420b337680e2",
+    "features.geojson": "118bf9234379abe85af5d145e6542cbc30bec3fb",
+    "frame.json": "21fc2b7947ba7f2570951816408f44395628dd6c",
+    "trim.json": "d09c80c7fceb3b8f7c784cb3e6f812e044940587",
+    "walkable.geojson": "50dfb535a420572aac8d3b2d67f79ddcec93fb53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -151,6 +169,17 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-30"
+  },
+  {
+   "id": "slab-ledges-drawn",
+   "text": "Remark slab-ledges: four more short built lines stand in the open sand on purpose, ledge-1 at E-6 (677,787), ledge-2 at I-7 (1189,947), ledge-3 at G-9 (869,1171) and ledge-4 at C-10 (421,1331). Each is the west and south edge of a raised stone slab; the slab to the east and north is the high side. Both ends are open, as people walk round. They are no ruin entrances: no covered way, stairs, name or arrow belongs there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -183,6 +212,22 @@
    },
    "outputs": {
     "drawing.svg": "ddfbc0efee369411e9505558bddb625f9596bf1a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "609f02fa46b32ca989dba6bd3f55c7bc95366592",
+    "edges.geojson": "02e55f10056412fe85d1ae433e27420b337680e2",
+    "features.geojson": "118bf9234379abe85af5d145e6542cbc30bec3fb",
+    "frame.json": "21fc2b7947ba7f2570951816408f44395628dd6c",
+    "trim.json": "d09c80c7fceb3b8f7c784cb3e6f812e044940587",
+    "walkable.geojson": "50dfb535a420572aac8d3b2d67f79ddcec93fb53"
+   },
+   "outputs": {
+    "drawing.svg": "fdeeabf918c1a47987e06bba8454c91e45d08d67"
    }
   }
  ]

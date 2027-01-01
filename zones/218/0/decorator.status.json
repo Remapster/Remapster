@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,6 +33,24 @@
     "trim.json": "d09c80c7fceb3b8f7c784cb3e6f812e044940587",
     "walkable.geojson": "5bf54a26e80382eb8359fce1207514df839f088a"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fdeeabf918c1a47987e06bba8454c91e45d08d67",
+    "edges.geojson": "02e55f10056412fe85d1ae433e27420b337680e2",
+    "features.geojson": "118bf9234379abe85af5d145e6542cbc30bec3fb",
+    "frame.json": "21fc2b7947ba7f2570951816408f44395628dd6c",
+    "trim.json": "d09c80c7fceb3b8f7c784cb3e6f812e044940587",
+    "walkable.geojson": "50dfb535a420572aac8d3b2d67f79ddcec93fb53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -64,13 +82,13 @@
     ]
    },
    "id": "no-exits",
-   "text": "The map has no exits (rows 14 to 29 of the brief's table), so it has no exit names or arrows. The three names left are all the game map prints, but for its title.",
+   "text": "The map has no zone lines (rows 13 to 28 of the brief's table), so it has no exit names or arrows. Three names are all the game map prints, but for its title; the fourth, South Gustaberg, is the maw's (N-02).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -82,13 +100,13 @@
     ]
    },
    "id": "small-ruin-stones",
-   "text": "The texture still shows small patches of laid stone and loose stones in the sand, for instance at (1193, 943), (875, 1165), (427, 1325) and (497, 1415). They are 10 to 20 px wide and the game map does not show them, so they are not drawn.",
+   "text": "The texture still shows small patches of laid stone and loose stones in the sand, for instance at (1193, 943), (875, 1165), (427, 1325) and (497, 1415). They are 10 to 20 px wide and the game map does not show them, so they are not drawn. The cartographer's ledge-1 to ledge-4 now mark the edge of the four larger slabs; the paving itself stays undrawn.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -109,22 +127,35 @@
    "at": "2026-12-28"
   },
   {
+   "id": "maw-name-place",
    "applies_to": {
     "box": [
-     1465,
-     656,
+     1268,
+     616,
      1497,
      688
     ]
    },
-   "id": "maw-no-name",
-   "text": "The brief lists one way out, to South Gustaberg, at the maw (1481, 672). It has no name or arrow: it is a marker on open floor, set by hand, and neither a door, a gate nor a boat, and exits.json has no label for it.",
+   "text": "The name South Gustaberg belongs to the maw at (1481, 672), by N-02. It stands where mg placed it, on the high ground north-west of the maw, clear of every line, 47 px from the maw and without a leader. I left it there, as a placed teleport name moves only off something it lies on.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-ledges-no-arrow",
+   "applies_to": {
+    "feature": "ledge-1"
+   },
+   "text": "The four ledges of the remark slab-ledges, ledge-1 to ledge-4, have no red arrow, stairs or name: people walk round both ends, and the remark asks that no arrow comes back.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -143,6 +174,23 @@
    "outputs": {
     "decor.svg": "88119a56895745f8664181b82dc539f421e553b5",
     "labels.json": "bbd840f34df6fd98696b2cc93063c633f5e1f9b1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fdeeabf918c1a47987e06bba8454c91e45d08d67",
+    "edges.geojson": "02e55f10056412fe85d1ae433e27420b337680e2",
+    "features.geojson": "118bf9234379abe85af5d145e6542cbc30bec3fb",
+    "frame.json": "21fc2b7947ba7f2570951816408f44395628dd6c",
+    "trim.json": "d09c80c7fceb3b8f7c784cb3e6f812e044940587",
+    "walkable.geojson": "50dfb535a420572aac8d3b2d67f79ddcec93fb53"
+   },
+   "outputs": {
+    "decor.svg": "88119a56895745f8664181b82dc539f421e553b5",
+    "labels.json": "c4b754f7bcb99885ddab8ec2907035aeda8f4dfc"
    }
   }
  ]

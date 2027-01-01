@@ -1,10 +1,10 @@
 # Review r0 of 218/0, Abyssea - Altepa
 
-One finding, low. All 15 spots and the whole map were compared with the original, the data and the game map.
+No new findings; F001 is fixed. All 15 spots and the whole map were compared with the original, and the map with the heights, the texture and the game map.
 
-## Remark desert-edge-from-125
+## Remark slab-ledges
 
-This map's own heights and texture show the wider desert at all three places, so the lines from 125/0 are right: D-10 (wall-140), E-12 (wall-134), F-9 (wall-133). floor-1 follows them.
+Followed. ledge-1 (E-6), ledge-2 (I-7), ledge-3 (G-9) and ledge-4 (C-10) lie along the west and south edge of their slabs, where the heights step up by about 1 to 2.8 yalms. Both ends are open, the floor runs on under them, and no arrow, trench or covered way came back.
 
 ## Routes
 
@@ -16,8 +16,9 @@ This map's own heights and texture show the wider desert at all three places, so
 - Scorchvale to the high plateau: only by the covered way at C-11 and C-12; back down by the red arrow at D-11.
 - F-12: the short covered way ends at rock, as in the original.
 
+Walked again in this review on the whole map and at zoom 2: the four new ledges close no way.
+
 ## Unsure of
 
-- **The four ledges of the finding** (E-6, I-7, G-9, C-10). The last review let them stay out, as the game map does not show them. The original has them and the platforms still stand here, so I raised it, as low: the edges are only 1 to 2.3 yalm high.
-- **The ten short ledges in the open sand.** They look like stray ticks at full size and the game map does not show them. Each stands at a hollow 4 to 5 yalm deep, more than the 2 yalm in the cartographer's handoff, so W-05 asks for them. An editor may prefer the sand empty.
-- **The paved entrances at J-9 and D-11** have drops of about 2 yalm too. The original has no line there, so I did not raise them.
+- **Two more slabs of the same kind have no line**: J-9 (1270,1102), with a step of about 2 yalms, and D-11 (492,1416), about 1 to 2 yalms. The remark names only four and the original has no line at these two, so I did not raise them. An editor may want them alike.
+- **The short ledges in the open sand**, now fourteen, look like stray ticks at full size, and the game map shows none. They stand at real drops (W-05), so they stay.

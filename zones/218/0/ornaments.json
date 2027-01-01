@@ -14,7 +14,7 @@
     "version": "4",
     "rules": "docs/ornaments/ornament-rules.yaml",
     "client": "2026-11-27",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "orphans": []
   },
   "generated": [
@@ -101,6 +101,34 @@
         "kind": "generated",
         "rule": "mapgen.agent",
         "key": "water.the-oasis-of-hubol",
+        "confidence": "medium"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          370.25,
+          168
+        ]
+      },
+      "id": "teleport.maw_abyssea_left:107",
+      "label": {
+        "align": "right",
+        "offset": [
+          -10.5,
+          -10
+        ],
+        "text": "South Gustaberg",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 107
+      },
+      "type": "door",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "teleport.maw_abyssea_left:107",
         "confidence": "medium"
       }
     }
