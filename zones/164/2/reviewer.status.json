@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -130,7 +130,36 @@
     "cartographer:platform-notch",
     "decorator:platform-ladder"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "7cc352e975145340b3708fe8debc2b3c29814485",
+      "drawing.svg": "3c5d1bfd394afa939d98955b422a3e32e1b0d5c9",
+      "labels.json": "88d3698a4c5bbd312ed1fdffd7c11826a797ebd2",
+      "map.svg": "2197b36df0ea415ae262e0b81f9b264806ee9387"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-10/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "Two ways past gates have solid sides, the other two dashed"
+      }
+     ],
+     "remarks": {
+      "cartographer:gate-hall-corners": "9b457da0972f",
+      "cartographer:gate-ways-covered": "d197822fb3f3",
+      "cartographer:platform-notch": "a3eb440265c9",
+      "cartographer:two-cells-one-wall": "54263ff796cb",
+      "decorator:platform-ladder": "2baf77b8d088"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -141,7 +170,49 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:gate-ways-covered",
+     "cartographer:gate-hall-corners",
+     "cartographer:two-cells-one-wall",
+     "cartographer:platform-notch",
+     "decorator:platform-ladder"
+    ],
+    "remarks": {
+     "cartographer:gate-ways-covered": "d197822fb3f3",
+     "cartographer:gate-hall-corners": "9b457da0972f",
+     "cartographer:two-cells-one-wall": "54263ff796cb",
+     "cartographer:platform-notch": "a3eb440265c9",
+     "decorator:platform-ladder": "2baf77b8d088"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "592c28a19ef6c295b42065b13ba989d0926afc9f",
+      "frame.json": "b7d54bdcffb238501fe7474dba150ef8302bc409",
+      "walkable.geojson": "6abe3ac2389ac98467f5a1d70b28e64ad7110f13"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "63c3a297222c34c30064403be26f4d7b862d9669",
+      "edges.geojson": "309cc3c65c99c30c3861d50d4eae870954977b3b",
+      "features.geojson": "592c28a19ef6c295b42065b13ba989d0926afc9f",
+      "frame.json": "b7d54bdcffb238501fe7474dba150ef8302bc409",
+      "trim.json": "73757f0136ef6c5a4412aff4444fe7695e82e13d",
+      "walkable.geojson": "6abe3ac2389ac98467f5a1d70b28e64ad7110f13"
+     },
+     "decorator": {
+      "decorator.feedback.json": "820e33faf4f47b2fd44a0dbf320fda6ba2fb886f",
+      "drawing.svg": "3c5d1bfd394afa939d98955b422a3e32e1b0d5c9",
+      "edges.geojson": "309cc3c65c99c30c3861d50d4eae870954977b3b",
+      "features.geojson": "592c28a19ef6c295b42065b13ba989d0926afc9f",
+      "frame.json": "b7d54bdcffb238501fe7474dba150ef8302bc409",
+      "trim.json": "73757f0136ef6c5a4412aff4444fe7695e82e13d",
+      "walkable.geojson": "6abe3ac2389ac98467f5a1d70b28e64ad7110f13"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -179,6 +250,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1802; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
