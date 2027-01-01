@@ -44,12 +44,29 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the ship drawn at the dock by hand, as remark ships asks"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c1a263eb39f55c088e586f3e8e4aff150c10e174",
+    "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+    "edges.geojson": "9d355500c8ef84aec75a90de3804d824f8beff3a",
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "15f915cce2b3b2ea067332ef01cfbc29012f90a2",
+    "trim.json": "69ce403ef36c570a0ffad56978a6c165059968b0",
+    "walkable.geojson": "602767be1044ffe86b71151aa5c91cd12d6ade76"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "gold-houses",
-   "text": "By gold-buildings and R-06 the inn, the Mayor's Residence and the two guild houses are gold shapes traced from the game map. They cover on purpose: the rooms 480, 481, 482 and 484 and their doors, the closed north wing of the inn (floor-13), the roofs and outside stairs of the guild houses, and the lower street under the round ends of the inn (west) and of the Mayor's Residence (south-east).",
    "applies_to": {
     "box": [
      787,
@@ -58,6 +75,8 @@
      1221
     ]
    },
+   "id": "gold-houses",
+   "text": "By gold-buildings and R-06 the inn, the Mayor's Residence and the two guild houses are gold shapes traced from the game map. They cover on purpose: the rooms 480, 481, 482 and 484 and their doors, the closed north wing of the inn (floor-13), the roofs and outside stairs of the guild houses, and the lower street under the round ends of the inn (west) and of the Mayor's Residence (south-east).",
    "for": [
     "cartographer",
     "reviewer"
@@ -67,26 +86,24 @@
    "at": "2026-12-23"
   },
   {
-   "id": "guild-houses-one-shape",
-   "text": "The two guild houses and the bridge between them are one gold shape, as the game map fills them without a line between. The short lines across their north ends are inner lines of the game map, not stairs.",
    "applies_to": {
     "box": [
-     957,
+     951,
      1095,
-     1094,
+     1100,
      1204
     ]
    },
+   "id": "guild-houses-one-shape",
+   "text": "The two guild houses and the bridge between them are one gold shape, as the game map fills them without a line between. The short lines across their north ends are inner lines of the game map, not stairs.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
-   "id": "small-shed-on-cliff",
-   "text": "The small shed in the west stands on the cliff line and covers a piece of it, as on the game map. The texture map shows it turned by 45 degrees and a little farther east; the game map's shape was taken, by gold-buildings.",
    "applies_to": {
     "box": [
      824,
@@ -95,6 +112,8 @@
      1255
     ]
    },
+   "id": "small-shed-on-cliff",
+   "text": "The small shed in the west stands on the cliff line and covers a piece of it, as on the game map. The texture map shows it turned by 45 degrees and a little farther east; the game map's shape was taken, by gold-buildings.",
    "for": [
     "reviewer"
    ],
@@ -112,13 +131,13 @@
     ]
    },
    "id": "leaders-cross-cliffs",
-   "text": "The leaders of the two guilds cross both cliff lines and the terrace edge before they reach their house: these lie between each name and its house, and the game map draws its leaders across the same lines. The leaders report also counts the outlines of the rooms 480, 481, 482 and 484, which no longer show under the gold.",
+   "text": "The leaders of the two guilds cross both cliff lines and the terrace edge before they reach their house: these lie between each name and its house, and the game map draws its leaders across the same lines. The leaders report also counts the outlines of the rooms 480, 481, 482 and 484, which no longer show under the gold. For the Sea Travel Agency the report names the ship too: it measures the stencil's square, and the drawn hull lies well south of the leader.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -139,8 +158,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "ships",
-   "text": "Remark ships: the ferry at the dock is there on purpose, though the game map draws none. The place, the size and the direction are those of the game. The stencil carries data-live=\"ship\", so the addon's map has none.",
    "applies_to": {
     "box": [
      954,
@@ -149,12 +166,109 @@
      1474
     ]
    },
+   "id": "ships",
+   "text": "Remark ships: the ferry at the dock is there on purpose, though the game map draws none. The place, the size and the direction are those of the game. The stencil carries data-live=\"ship\", so the addon's map has none.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "house-porches-guild-west",
+   "applies_to": {
+    "box": [
+     949,
+     1119,
+     959,
+     1135
+    ]
+   },
+   "meant": true,
+   "text": "Remark house-porches: the porch of the Fishermen's Guild is part of the gold outline, at the corners the remark gives. It covers the door on purpose, as a gold shape shows no door (R-06); svgq.py reach calls that a closed way.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "house-porches-guild-east",
+   "applies_to": {
+    "box": [
+     1092,
+     1119,
+     1102,
+     1135
+    ]
+   },
+   "meant": true,
+   "text": "Remark house-porches: the porch of the Weavers' Guild is part of the gold outline, at the corners the remark gives. It covers the door on purpose, as a gold shape shows no door (R-06); svgq.py reach calls that a closed way.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "house-porches-inn",
+   "applies_to": {
+    "box": [
+     1209,
+     1129,
+     1226,
+     1139
+    ]
+   },
+   "meant": true,
+   "text": "Remark house-porches: the porch of the inn is part of the gold outline, at the corners the remark gives. It covers the door on purpose, as a gold shape shows no door (R-06); svgq.py reach calls that a closed way.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "house-porches-mayor",
+   "applies_to": {
+    "box": [
+     826,
+     1135,
+     844,
+     1153
+    ]
+   },
+   "meant": true,
+   "text": "Remark house-porches: the porch of the Mayor's Residence is part of the gold outline, at the corners the remark gives. It covers the door on purpose, as a gold shape shows no door (R-06); svgq.py reach calls that a closed way.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exits-without-name",
+   "applies_to": {
+    "box": [
+     1040,
+     912,
+     1072,
+     944
+    ]
+   },
+   "text": "The brief lists two exits without a zone line, both set by hand and not exact: Walk of Echoes at (1056,928), on the floor inside the Main Gate, and Mhaura at (1226,1263), which lies on no floor or boat of the map. Neither has a name on the map. The guide asks for a small name at a teleport to another zone, so Walk of Echoes may want one. It is outside this ticket and was not added: please decide.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -209,6 +323,24 @@
    "outputs": {
     "decor.svg": "1b70351c6f7661b448dee6bf0d7fcc688a0dc357",
     "labels.json": "6c29f9cf83d11871dfbd5ab27cab17f44a33b8ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c1a263eb39f55c088e586f3e8e4aff150c10e174",
+    "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+    "edges.geojson": "9d355500c8ef84aec75a90de3804d824f8beff3a",
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "15f915cce2b3b2ea067332ef01cfbc29012f90a2",
+    "trim.json": "69ce403ef36c570a0ffad56978a6c165059968b0",
+    "walkable.geojson": "602767be1044ffe86b71151aa5c91cd12d6ade76"
+   },
+   "outputs": {
+    "decor.svg": "81634efc531b2bfc27f1b26c3493af0f2ebd2501",
+    "labels.json": "7c82a6451c979c876dc7f8de7021256927d5b381"
    }
   }
  ]

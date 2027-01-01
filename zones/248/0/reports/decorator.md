@@ -1,29 +1,23 @@
 # Selbina, decorator, round r0
 
-## By hand, 2026-12-27
+## Remark house-porches
+Done. Each of the four gold houses has its porch, in one outline with the house and with no line between, at the corners the remark gives:
+- the two guild houses: on the west wall and on the east wall;
+- the inn: on the south wall;
+- the Mayor's Residence: on the north-east wall, turned with the house.
 
-The ferry lies at its dock, as Akaden asked: a stencil with the mark `data-live="ship"`, in its true size, at the place and in the direction that the game gives. The addon leaves it out of its map and shows the ship live. The rest is as before.
+The game map shows a porch at each of these places. Nothing else about the houses changed.
 
 ## Remark gold-buildings
-Done. Every building the game map fills with gold is one gold shape, traced from the game map:
-- the inn with both wings and its round west ends;
-- the Mayor's Residence with its round end and the step in its south-west side;
-- the two guild houses with the bridge between them, one shape, with the two short inner lines of the game map;
-- the guard house, the Sea Travel Agency (two shapes before), the shed by the sheep pen (unchanged) and the small shed in the west.
+Still followed: the gold buildings are as before, but for the porches.
 
-Removed from inside them: the counters of the inn and of the Mayor's Residence, the paper fill of the inn's closed wing, and the outside stairs of the guild houses.
+## Remark ships
+Still followed: the ferry lies at its dock as it was, with its mark and in its true size. Nothing was changed there.
 
-## Finding F001
-Fixed: the paper fill is gone. The closed wing is now part of the gold inn, so its floor does not show.
-
-## Also changed
-- The lines of all stairs are 4 to 6 px apart, as F-08 asks; they were about 8. The stairs beside the inn stop at its round end.
-- The leader of the Fishermen's Guild is steeper, so that it no longer runs along the stairs in the north-west. That of Shepherd's Muster ends farther inside the inn.
-
-The sea, the boat, the palms and the places of the names are as they were.
+## Checks
+I looked at the preview of the whole map, and of the four houses beside the game map. All names are clear, and no fill lies on a wall. The sea, the stairs, the palms and the names are as they were.
 
 ## Unsure
-- The guild houses could also be two shapes and a bridge. The game map has no line between them, so they are one.
-- The small shed follows the game map, which has it square and on the cliff line; the texture map shows it turned and a little farther east.
-- The leaders of the two guilds cross more lines than N-11 allows. The cliffs lie between the names and the houses, and the game map does the same.
-- F002 and F003, the pale spots in the sea and the ends of the shore line, are for compose; nothing was changed for them here.
+- Walk of Echoes (at 1056,928, inside the Main Gate) and Mhaura (by the ferry) are in the list of exits but have no name on the map. Walk of Echoes may want a small one by the newer rule for teleports. The place given for Mhaura lies on no floor or boat. Both are outside this ticket, so I added nothing and asked in the handoff.
+- The leaders of the two guilds still cross more lines than N-11 allows. The cliffs lie between the names and the houses, and the game map does the same.
+- The small shed in the west follows the game map, which has it square and on the cliff line; the texture map shows it turned and a little farther east.
