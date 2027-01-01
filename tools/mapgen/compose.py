@@ -3725,7 +3725,8 @@ def drawn_lines(drawing, decor, coast, land, tapers, frame, tokens):
         stroke = next((c[len('rm-m-'):] for c in cls_of(el) if c.startswith('rm-m-wall')), None)
         if stroke:
             seed = D.wobble_seed(frame, el.get('id')) if stroke == 'wall' and field else None
-            out += [J.Line((id(el), i, 0), ln.coords, stroke, tokens, seed and f'{seed}.{i}', tapers.get((id(el), i), (False, False)))
+            px = float(el.get('data-width') or 0) or None       # thinner where a remark asks for it (Revelation Rock, 125/0)
+            out += [J.Line((id(el), i, 0), ln.coords, stroke, tokens, seed and f'{seed}.{i}', tapers.get((id(el), i), (False, False)), px=px)
                     for i, ln in enumerate(lns)]
     for el, lns in coast + land:
         seed = D.wobble_seed(frame, el.get('id') or 'coast')
@@ -3787,6 +3788,7 @@ def place_wall(root, el, k, lines, tokens):
     names = ''.join(f' {a}={quoteattr(v)}' for a, v in el.attrib.items() if a.startswith('data-'))
     if lines and all(ln.uneven is not None for ln in lines):
         names = ''.join(f' {a}={quoteattr(el.get(a))}' for a in ('data-name', 'data-area', 'data-unreached', 'data-landing') if el.get(a) is not None)
+        names += f' opacity={quoteattr(el.get("data-opacity"))}' if el.get('data-opacity') else ''        # paler, as `data-width` is thinner
         new = D.band(el.get('id'), ' '.join(D.outline_d(ln.middle, ln.half, ln.closed, ln.taper) for ln in lines), names)
     elif any(ln.moved or any(ln.taper) or 'round' in ln.cap for ln in lines):
         d, style, fill, bends = straight([ln for ln in lines if ln.uneven is None], tokens)

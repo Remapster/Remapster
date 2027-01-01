@@ -9,6 +9,23 @@
    "kind": "draw",
    "text": "Draw a red one-way arrow (rm-one-way) at each of the seven cave mouths where people drop from a covered way into a ruin trench. Each points from the covered way into the trench: F-6 at (792, 783) pointing left; F-6 at (720, 824) pointing up; J-7 at (1272, 912) pointing left; H-9 at (984, 1200) pointing left; G-9 at (880, 1128) pointing down; D-10 at (456, 1264) pointing right; D-11 at (488, 1360) pointing right. The px are the arrow's anchor point, about 3 px back in the covered way, so that at size 0.3 the head lies on the trench floor and stops short of the far wall; the trenches are only about 10 px wide. The other cave mouths get none, also not the one at D-12 (528, 1490), where people can walk up beside the drop.",
    "why": "Bev's check of 2026-12-29; an editor's word counts more: in the game's collision data the covered way ends about 2.8 yalms above the trench floor at these seven mouths, with no slope or step back up, so players only come out there (E-09). Without the arrow they look like ways in."
+  },
+  {
+   "id": "revelation-rock-pond",
+   "by": "Akaden",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "applies_to": {
+    "box": [
+     221.5,
+     212.0,
+     236.5,
+     223.0
+    ]
+   },
+   "units": "map",
+   "text": "The map already shows this: the pond on the northwest slope of Revelation Rock, water.rock-pond, px (886,848) to (946,892), has fingers between the rocks on its south and east side. Keep its outline as it is and do not smooth it. Where it touches rock it has the very points of the wall lines (wall-143 and the spurs), so the water ends under them with no gap. Only the short shores in the north, in the west and at the patch of sand in the southwest have the light edge of a pond alone. When the walls of the rock change, take their new points over. The name Revelation Rock stays where it is, north of the rock.",
+   "why": "Akaden, 2026-12-31, looking at the finished map beside the height map: the rock had far too little detail, one outline round the top and about 20 short loose strokes, while the height map shows a crown of long spurs and gullies all round it. The lines come from this map's own full-size height map and its 3D geometry, checked on 2026-12-31."
   }
  ]
 }
