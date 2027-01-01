@@ -70,9 +70,18 @@ The maps come from [`tools/addon/`](../../tools/addon/README.md).
 
 ## Packages
 
-`tools/package.sh` takes the commit that is checked out, and stops when something is not committed. It publishes nothing. The version and the commit are in the name of the zip and in what `rmap version` says.
+After each change of the addon's code on `master` GitHub builds both zips and tests them, and keeps them at the page of the run for 14 days (`addon-packages.yml`). `tools/package.sh` does the same here: it takes the commit that is checked out, and stops when something is not committed. Neither publishes anything. GitHub links the DLL with Microsoft's linker, this script on Linux with LLVM's, so the two DLLs are not the same bytes. The version and the commit are in the name of the zip and in what `rmap version` says.
 
 **The version** has four numbers, such as 0.7.0.1: major, feature, fix, maps. The first three are the code's and stand in `Cargo.toml` and in the Lua file, as Rust takes no more than three. The fourth is in [`zones/version.txt`](../../zones/version.txt) and counts the published sets of maps. The pack carries it in its index and the DLL reads it there, so a new pack with an old DLL shows the right one. `rmap version`, `error.log` and the zip have all four. The launchers' own lists have those of the code: Windower the three with the commit, Ashita 0.7, as it takes only a number there.
+
+Who makes a release raises its numbers first, in the pull request with the notes ([docs/release.md](../../docs/release.md)). A number that was released never comes again with other contents, and the publish script stops when it would.
+
+| number | raise it when |
+|---|---|
+| major | Akaden and Spalose say so, such as for the end of the beta. The other two of the code begin again at 0 |
+| feature | players get something new, or a theme, a setting or a command works in another way. The fix begins again at 0 |
+| fix | only mistakes were repaired |
+| maps | any map, name, exit or marker is another one than in the last release. It only goes up by one, and never begins again |
 
 - **Install and update are the same:** unpack over the launcher's folder. The zip has no file in the players' folder, and none in their folder `themes`, so what players made stays.
 - **An update needs a restart of the game,** as the DLL stays loaded. On Windower the Lua file and the DLL compare their versions, commit included, and chat says so.

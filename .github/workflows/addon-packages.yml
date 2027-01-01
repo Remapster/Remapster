@@ -1,0 +1,103 @@
+name: addon-packages
+
+# Builds the zips that players install, for Windower and Ashita, from one commit, and tests them: after each change of the addon's code on
+# master, by hand (gh workflow run addon-packages.yml --ref BRANCH), and for a release (release-draft.yml). The zips are at the end of the
+# run's page for 14 days. On a public repository everybody who is signed in to GitHub can take them from there. Nothing is published.
+# A change of maps alone starts nothing: the maps come with a release. The stand-in game does not run here, as it needs Microsoft's
+# libraries on Linux and Ashita's SDK.
+on:
+  push:
+    branches: [master]
+    paths:
+      - addons/remapster/**
+      - '!addons/remapster/README.md'
+      - '!addons/remapster/tests/BY-HAND.md'
+      - tools/addon/**
+      - '!tools/addon/README.md'
+      - LICENSE
+      - NOTICE
+      - ART-LICENCE.md
+      - .github/workflows/addon-packages.yml
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      commit:
+        type: string
+        required: true
+      days:
+        description: How long the zips stay at the run
+        type: number
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: addon-packages-${{ inputs.commit || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # With the linker and the libraries that GitHub has on its Windows, so that nobody has to fetch Microsoft's. No cache: what players get
+  # is built from nothing but the commit.
+  dll:
+    if: github.repository == 'Remapster/Remapster'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: addons/remapster
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.commit || github.sha }}
+          sparse-checkout: |
+            /addons/remapster/
+          sparse-checkout-cone-mode: false
+      - run: rustup target add i686-pc-windows-msvc
+      - name: The DLL
+        run: REMAPSTER_VERSION="$(tools/build.sh version)" tools/build.sh
+      - name: Tests of the core and the files
+        run: cargo test --locked --target i686-pc-windows-msvc -p rm-core -p rm-raster
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dll
+          path: addons/remapster/build/remapster.dll
+          retention-days: 1
+
+  tests:
+    if: github.repository == 'Remapster/Remapster'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.commit || github.sha }}
+      - run: sudo apt-get install -y --no-install-recommends lua5.1
+      - run: addons/remapster/tools/build.sh test
+
+  packages:
+    needs: [dll, tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.commit || github.sha }}
+          fetch-depth: 0                      # an alternate not made again yet is a patch on an earlier drawing of its original
+          filter: blob:none
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/download-artifact@v5
+        with:
+          name: dll
+          path: ${{ runner.temp }}/dll
+      - name: The zips
+        run: addons/remapster/tools/package.sh --dll "$RUNNER_TEMP/dll/remapster.dll" --out "$RUNNER_TEMP/out"
+      - name: Tests of the map pack and the packages
+        run: uv run -q --python "$(cat tools/mapgen/python-version)" --with-requirements tools/addon/requirements.txt python -m unittest discover -s tools/addon/tests -t .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packs-addon
+          path: ${{ runner.temp }}/out/
+          compression-level: 0
+          retention-days: ${{ inputs.days || 14 }}
