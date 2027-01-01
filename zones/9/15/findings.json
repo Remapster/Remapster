@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "9/15",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -112,6 +112,38 @@
     "H-9": "two short ways south fade out with their walls; clean"
    },
    "summary": "The map now follows the style guide of today: built walls joined and straight, the hall's pit filled to its line, lifts as plain platforms named Elevator, stairs faint, every way open. Rooms, corridors and hall match the data and the game map. Only two small blemishes are left, both for compose."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T03:53Z",
+   "reviewed": {
+    "decor.svg": "214885cd713de6b18cae94ba10d4f6a04e320eda",
+    "drawing.svg": "ce24f215793d594db5c32cc38f159ddb67d4208e",
+    "labels.json": "8518f865401f85eae02ffc17d1001163c0aee4fb",
+    "map.svg": "f6c1ae7de3744ba7fcc7a2a5aa0d88de9ea93ab5"
+   },
+   "coverage": {
+    "F-6": "corner room and west corridor closed and joined, flight faint and even; clean",
+    "G-6": "both rooms joined, their openings run on into H-6; clean",
+    "F-7": "long west corridor with its flights, door _i99 open at (832, 924); clean",
+    "G-7": "corridor into the hall open, pit filled to its line, lift bridge open; the turned Elevator label is clear of walls and its leader crosses only the hall's wall",
+    "H-6": "rooms and the two corridors into the hall joined; the doorway at x 1082 is narrow as in the data; clean",
+    "I-6": "room, corridor and narrow doorway at x 1158 right, every way open; clean",
+    "H-7": "stage bridge runs free between the two pits, both filled to their lines; clean",
+    "I-7": "lift platform and its bridge open, leader ends in the middle of the lift and crosses one wall; clean",
+    "J-6": "the two joined rooms and the narrow doorway at x 1274 are right, flight faint; clean",
+    "J-7": "long east corridor and its flights, mirror of the west one; clean",
+    "E-7": "bare paper, as in the data; room here for the name of the exit at (704, 960)",
+    "E-8": "the stair corridor goes down to an open end at (704, 960) with no name, no arrow and no way past it: raised twice, F003 goes into it",
+    "F-8": "crossing dashed and right, flights right, tone even across x 819 now (F002); the exit to Promyvion - Vahzl that the brief lists here has no name: raised",
+    "I-8": "side stairs, parapet and the end of the east corridor right; it fades out towards map 9/12; clean",
+    "J-8": "east corridor turns and climbs west, walls joined; clean",
+    "G-8": "upper west corridor fades out towards map 9/12 in one tone; side stairs, walk and pit corner joined; clean",
+    "H-8": "stage stairs, pit and parapet right; the south wall opens at both passages; clean",
+    "H-9": "the two short ways to map 9/14 fade out; passages have no name (E-04); clean"
+   },
+   "summary": "Rooms, corridors, hall, pit and lifts are right, and every wall joins. One thing is missing, and it is what the ticket asks for: the stair corridor in the southwest is the exit to Promyvion - Vahzl, but it breaks off at (704, 960) with no name, no arrow and no way past it. The tone seam of the upper west corridor is gone."
   }
  ],
  "findings": [
@@ -212,7 +244,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The upper west corridor changes tone where it crosses the lower one",
@@ -224,6 +256,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Measured on the finished map: #f5e5bf on both sides of x 819, from x 736 to 860, and the same tone in the east corridor at the same height. No seam is left."
     }
    ]
   },
@@ -243,7 +282,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 2,
    "raised": 0,
    "title": "The stair corridor's walls are cut off square at its open end",
@@ -251,6 +290,72 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "The end is an exit, not a wall that ends in the open, so its walls should go on and fade (E-02) and not taper (W-10). Carried into this review's new finding for the cartographer, The stair corridor breaks off at its exit, with no way past it."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "E-8/d1",
+   "box": [
+    688,
+    900,
+    722,
+    1037
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The exit to Promyvion - Vahzl has no name and no arrow",
+   "text": "The brief's table of exits has Promyvion - Vahzl (22) at (770, 1048), set by hand and not exact: 11 px south of the stair corridor's wall at y 1037. The map names it nowhere, and labels.json has only the two lifts. That corridor leads from door _i99 down to -64 and ends at (704, 960). The view of the whole zone shows an open arch there, 8 yalms wide, with no wall across and nothing of this zone beyond, and the brief lists no passage to another map for it. So people walk out there: it is an exit, not a teleport, and N-02 does not apply. The spot in the table is solid wall in the same view, so the arrow does not belong there. What right looks like: a label of type exit with the text Promyvion - Vahzl, link 22 and the brief as its source (E-04), and its dark brown arrow pointing north from the end of the way past (704, 960) (E-05). That way is asked of the cartographer in this review: start the arrow where it has faded out. The corridor wall at x 723 runs close on the east side, so the name fits on the empty paper to the west or northwest, in E-7, between two grid lines and clear of the arrow's head. Also in: F-8, E-7.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "E-8/d1",
+   "box": [
+    688,
+    912,
+    722,
+    990
+   ],
+   "ids": [
+    "floor-1",
+    "wall-t063f7",
+    "wall-t09d01"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The stair corridor breaks off at its exit, with no way past it",
+   "text": "The corridor's open end at (704, 960) is the exit to Promyvion - Vahzl, which the brief lists in F-8 (set by hand, not exact); the decorator is asked for its name. Floor and both side walls are cut off square at y 960, so it looks like an unfinished drawing. By E-02 the way past an exit goes on for at least 32 px and fades out, as at the ends of the west and east corridors on this map. What right looks like: a piece of floor in context, x 691 to 717, from y 960 north to about y 912, which joins floor-1 without a seam. compose then carries the two side walls on and fades them. Leave floor-1, wall-t063f7 and wall-t09d01 as they are, and draw no line across. The handoff stair-corridor says nothing was found beyond: that is so because another zone begins there, so please bring it up to date. Also in: F-8, E-7, F-7.",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",
