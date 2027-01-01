@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "abcf029593f7450c5a7393352ac6bf22f719e7f7",
+    "drawing.svg": "dfed81b3159a57a6e716a7ba4b2aba3234469ed5",
+    "edges.geojson": "19836b20a023eee988a172c10c3484ef1e210d05",
+    "features.geojson": "e80ac6f590626fb76fd4c40988a650dde93a34c7",
+    "frame.json": "dfbdedc8540635763f73c2a2252ecbf9c09f7a45",
+    "trim.json": "20db92c7bc3399b6ff26bc038525217639b75a04",
+    "walkable.geojson": "c38a45d5dd00556c785a966bef91980324939170"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "basin-north-west-shape",
-   "text": "The north-west basin is one plain water, as on the zone's other maps (F003). The rock spur at (1007, 866) and the pillars that stand in it are left out: the game map shows plain green there.",
    "applies_to": {
     "box": [
      964,
@@ -52,6 +69,8 @@
      894
     ]
    },
+   "id": "basin-north-west-shape",
+   "text": "The north-west basin is one plain water, as on the zone's other maps (F003). The rock spur at (1007, 866) and the pillars that stand in it are left out: the game map shows plain green there.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ponds-colour",
-   "text": "Both waters have the greener pond colour, as the game map tints them green.",
    "applies_to": {
     "box": [
      964,
@@ -70,34 +87,16 @@
      894
     ]
    },
+   "id": "ponds-colour",
+   "text": "Both waters in the north have the greener pond colour, as the game map tints them green. The three ponds across the ways have the same one (S-03).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "wet-hollows-left-dry",
-   "text": "No water is drawn in the three hollows at (1176, 1044), (920, 1064) and (856, 1112): the data marks water, but no surface was found, people walk through, and the game map shows plain floor.",
-   "applies_to": {
-    "box": [
-     844,
-     1032,
-     1200,
-     1120
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "no-labels",
-   "text": "There are no labels on purpose: the game map prints no name but the title, and the map has no exits to other zones. The passages to 86/12, 86/16 and 86/18 get no label (E-04).",
    "applies_to": {
     "box": [
      790,
@@ -106,6 +105,8 @@
      1190
     ]
    },
+   "id": "no-labels",
+   "text": "There are no labels on purpose: the game map prints no name but the title, and the map has no exits to other zones. The passages to 86/12, 86/16 and 86/18 get no label (E-04).",
    "for": [
     "reviewer"
    ],
@@ -114,26 +115,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "pond-shores-angular",
-   "text": "The floor's edge at both waters, (999, 891) to (1018, 869) and (1099, 868) to (1114, 888), stays angular in the preview while the walls come out smooth. A few more points there would make the shore rounder. The decorator's edge follows the floor's points and would then be redrawn to match.",
-   "applies_to": {
-    "box": [
-     996,
-     866,
-     1116,
-     894
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "slopes-steps",
-   "text": "The steps on the two slopes (F002) follow the bands of rock in the texture, five to a slope. In the texture the bands stop at the raised rock on both sides; the lines run on to the walls (F-08), as loose lines in the middle of the floor read badly.",
    "applies_to": {
     "box": [
      984,
@@ -142,12 +123,32 @@
      1016
     ]
    },
+   "id": "slopes-steps",
+   "text": "The steps on the two slopes (F002) follow the bands of rock in the texture, five to a slope. In the texture the bands stop at the raised rock on both sides; the lines run on to the walls (F-08), as loose lines in the middle of the floor read badly.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "ponds-across-the-way",
+   "applies_to": {
+    "box": [
+     844,
+     1032,
+     1190,
+     1118
+    ]
+   },
+   "text": "The ponds at (1176, 1044), (920, 1064) and (856, 1112) are meant (ticket-2026-12-31, W-12): the brief lists all three as hollows with deep water, though the 3D view and the game map show bare ground. They reach from wall to wall, and people walk on through them: no wall stands across. Their two light shores are the cartographer's wall-2 to wall-7, so the decor has only the fill.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -182,6 +183,24 @@
    },
    "outputs": {
     "decor.svg": "f2ac1b6ec1fbe0b124c61e3060754439ecf5fabb",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "abcf029593f7450c5a7393352ac6bf22f719e7f7",
+    "drawing.svg": "dfed81b3159a57a6e716a7ba4b2aba3234469ed5",
+    "edges.geojson": "19836b20a023eee988a172c10c3484ef1e210d05",
+    "features.geojson": "e80ac6f590626fb76fd4c40988a650dde93a34c7",
+    "frame.json": "dfbdedc8540635763f73c2a2252ecbf9c09f7a45",
+    "trim.json": "20db92c7bc3399b6ff26bc038525217639b75a04",
+    "walkable.geojson": "c38a45d5dd00556c785a966bef91980324939170"
+   },
+   "outputs": {
+    "decor.svg": "906c21e358a8d7c708022f0b5f2cbd800d182e26",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
