@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,14 +68,65 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #1772",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "cbd0b53dd067614d4e0143d03fb38db104f63f9e",
+      "drawing.svg": "9a9df2e86a5caa1d6a6634ab5e0b427a5c6aa585",
+      "labels.json": "da0056eeb927d762e06e7929a445319e682645b9",
+      "map.svg": "61679269766eb85b604816acdaaeaa97a6f1071f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-8/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The shrine and the opening in the floor beside it read as one odd shape"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
    ],
    "done": [
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a9c262c343d641f6476e8db448bba97cee8babec",
+      "frame.json": "0591e9dbb5f86229e2d2a34a0cc416565154f02e",
+      "walkable.geojson": "7d8641a9adf7b9eccb95256b6c0adcf74e82e71d"
+     },
+     "cartographer": {
+      "edges.geojson": "c4bc5281e9c8975f8b916c92a4aa946ef26e3abf",
+      "features.geojson": "a9c262c343d641f6476e8db448bba97cee8babec",
+      "frame.json": "0591e9dbb5f86229e2d2a34a0cc416565154f02e",
+      "trim.json": "c740bbd9c6260679e043811a6a8a8c835f8d5aae",
+      "walkable.geojson": "7d8641a9adf7b9eccb95256b6c0adcf74e82e71d"
+     },
+     "decorator": {
+      "drawing.svg": "9a9df2e86a5caa1d6a6634ab5e0b427a5c6aa585",
+      "edges.geojson": "c4bc5281e9c8975f8b916c92a4aa946ef26e3abf",
+      "features.geojson": "a9c262c343d641f6476e8db448bba97cee8babec",
+      "frame.json": "0591e9dbb5f86229e2d2a34a0cc416565154f02e",
+      "trim.json": "c740bbd9c6260679e043811a6a8a8c835f8d5aae",
+      "walkable.geojson": "7d8641a9adf7b9eccb95256b6c0adcf74e82e71d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -98,6 +149,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1772; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
