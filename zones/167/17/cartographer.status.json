@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "cartographer",
@@ -19,12 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "ac60c0b8aad1bb6d0291fc3938a8485a536b31f9",
+    "edges.geojson": "d3f90f123b5bd266fdf2e48adf03cff80fd8f970",
+    "features.geojson": "f514fc17c9e378ddf21b0a56ba749a5bd2b2acb7",
+    "frame.json": "dc0942f6a22516bfbbeb1275611baf363e295ace",
+    "trim.json": "4faad0dc7708beaf3ec752c48f67a9f8d6522011",
+    "walkable.geojson": "215fb303146e89e7dee57f7ccae51ef9efed16e2"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "cross-wall-1",
-   "text": "A brick wall crosses the tunnel here, with one doorway about 4 yalms wide on one side of the middle. The surveyor's handoff 'arches' says no wall crosses, but mg view shows it. The game map leaves it out; drawn on purpose (R-06). The wall ends stop 1 px short of their true place, because the line's square end adds 1.5 px. Keep the doorway free.",
    "applies_to": {
     "box": [
      1108,
@@ -33,6 +44,8 @@
      1100
     ]
    },
+   "id": "cross-wall-1",
+   "text": "A brick wall crosses the tunnel here, with one doorway about 4 yalms wide on one side of the middle. The surveyor's handoff 'arches' says no wall crosses, but mg view shows it. The game map leaves it out; drawn on purpose (R-06). The wall ends stop 1 px short of their true place, because the line's square end adds 1.5 px. Keep the doorway free.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +55,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "cross-wall-2",
-   "text": "A brick wall crosses the tunnel here, with one doorway about 4 yalms wide on one side of the middle. The surveyor's handoff 'arches' says no wall crosses, but mg view shows it. The game map leaves it out; drawn on purpose (R-06). The wall ends stop 1 px short of their true place, because the line's square end adds 1.5 px. Keep the doorway free.",
    "applies_to": {
     "box": [
      1108,
@@ -52,6 +63,8 @@
      1148
     ]
    },
+   "id": "cross-wall-2",
+   "text": "A brick wall crosses the tunnel here, with one doorway about 4 yalms wide on one side of the middle. The surveyor's handoff 'arches' says no wall crosses, but mg view shows it. The game map leaves it out; drawn on purpose (R-06). The wall ends stop 1 px short of their true place, because the line's square end adds 1.5 px. Keep the doorway free.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +74,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "cross-wall-3",
-   "text": "A brick wall crosses the tunnel here, with one doorway about 4 yalms wide on one side of the middle. The surveyor's handoff 'arches' says no wall crosses, but mg view shows it. The game map leaves it out; drawn on purpose (R-06). The wall ends stop 1 px short of their true place, because the line's square end adds 1.5 px. Keep the doorway free.",
    "applies_to": {
     "box": [
      1108,
@@ -71,6 +82,8 @@
      1164
     ]
    },
+   "id": "cross-wall-3",
+   "text": "A brick wall crosses the tunnel here, with one doorway about 4 yalms wide on one side of the middle. The surveyor's handoff 'arches' says no wall crosses, but mg view shows it. The game map leaves it out; drawn on purpose (R-06). The wall ends stop 1 px short of their true place, because the line's square end adds 1.5 px. Keep the doorway free.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,8 +93,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "cross-wall-4",
-   "text": "A brick wall crosses the tunnel here, with one doorway about 4 yalms wide on one side of the middle. The surveyor's handoff 'arches' says no wall crosses, but mg view shows it. The game map leaves it out; drawn on purpose (R-06). The wall ends stop 1 px short of their true place, because the line's square end adds 1.5 px. Keep the doorway free.",
    "applies_to": {
     "box": [
      1108,
@@ -90,6 +101,8 @@
      1212
     ]
    },
+   "id": "cross-wall-4",
+   "text": "A brick wall crosses the tunnel here, with one doorway about 4 yalms wide on one side of the middle. The surveyor's handoff 'arches' says no wall crosses, but mg view shows it. The game map leaves it out; drawn on purpose (R-06). The wall ends stop 1 px short of their true place, because the line's square end adds 1.5 px. Keep the doorway free.",
    "for": [
     "decorator",
     "reviewer"
@@ -99,8 +112,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "cross-wall-5",
-   "text": "A brick wall crosses the tunnel here, with one doorway about 4 yalms wide on one side of the middle. The surveyor's handoff 'arches' says no wall crosses, but mg view shows it. The game map leaves it out; drawn on purpose (R-06). The wall ends stop 1 px short of their true place, because the line's square end adds 1.5 px. Keep the doorway free.",
    "applies_to": {
     "box": [
      980,
@@ -109,6 +120,8 @@
      1228
     ]
    },
+   "id": "cross-wall-5",
+   "text": "A brick wall crosses the tunnel here, with one doorway about 4 yalms wide on one side of the middle. The surveyor's handoff 'arches' says no wall crosses, but mg view shows it. The game map leaves it out; drawn on purpose (R-06). The wall ends stop 1 px short of their true place, because the line's square end adds 1.5 px. Keep the doorway free.",
    "for": [
     "decorator",
     "reviewer"
@@ -118,8 +131,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "cross-wall-6",
-   "text": "A brick wall crosses the tunnel here, with one doorway about 4 yalms wide on one side of the middle. The surveyor's handoff 'arches' says no wall crosses, but mg view shows it. The game map leaves it out; drawn on purpose (R-06). The wall ends stop 1 px short of their true place, because the line's square end adds 1.5 px. Keep the doorway free.",
    "applies_to": {
     "box": [
      980,
@@ -128,6 +139,8 @@
      1276
     ]
    },
+   "id": "cross-wall-6",
+   "text": "A brick wall crosses the tunnel here, with one doorway about 4 yalms wide on one side of the middle. The surveyor's handoff 'arches' says no wall crosses, but mg view shows it. The game map leaves it out; drawn on purpose (R-06). The wall ends stop 1 px short of their true place, because the line's square end adds 1.5 px. Keep the doorway free.",
    "for": [
     "decorator",
     "reviewer"
@@ -137,8 +150,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "cross-wall-7",
-   "text": "A brick wall crosses the tunnel here, with one doorway about 4 yalms wide on one side of the middle. The surveyor's handoff 'arches' says no wall crosses, but mg view shows it. The game map leaves it out; drawn on purpose (R-06). The wall ends stop 1 px short of their true place, because the line's square end adds 1.5 px. Keep the doorway free.",
    "applies_to": {
     "box": [
      900,
@@ -147,6 +158,8 @@
      1260
     ]
    },
+   "id": "cross-wall-7",
+   "text": "A brick wall crosses the tunnel here, with one doorway about 4 yalms wide on one side of the middle. The surveyor's handoff 'arches' says no wall crosses, but mg view shows it. The game map leaves it out; drawn on purpose (R-06). The wall ends stop 1 px short of their true place, because the line's square end adds 1.5 px. Keep the doorway free.",
    "for": [
     "decorator",
     "reviewer"
@@ -156,8 +169,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "cross-wall-8",
-   "text": "A brick wall crosses the tunnel here, with one doorway about 4 yalms wide on one side of the middle. The surveyor's handoff 'arches' says no wall crosses, but mg view shows it. The game map leaves it out; drawn on purpose (R-06). The wall ends stop 1 px short of their true place, because the line's square end adds 1.5 px. Keep the doorway free.",
    "applies_to": {
     "box": [
      948,
@@ -166,6 +177,8 @@
      1260
     ]
    },
+   "id": "cross-wall-8",
+   "text": "A brick wall crosses the tunnel here, with one doorway about 4 yalms wide on one side of the middle. The surveyor's handoff 'arches' says no wall crosses, but mg view shows it. The game map leaves it out; drawn on purpose (R-06). The wall ends stop 1 px short of their true place, because the line's square end adds 1.5 px. Keep the doorway free.",
    "for": [
     "decorator",
     "reviewer"
@@ -175,8 +188,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "arches-wrong",
-   "text": "The handoff 'arches' takes the white gaps at y 1096, 1144, 1160, 1208 (x 1110 to 1130), y 1224, 1272 (x 982 to 1002) and x 904, 952 (y 1238 to 1258) for arches. They are walls with a doorway. The other thin strokes are ceiling beams.",
    "applies_to": {
     "box": [
      856,
@@ -185,6 +196,8 @@
      1320
     ]
    },
+   "id": "arches-wrong",
+   "text": "The handoff 'arches' takes the white gaps at y 1096, 1144, 1160, 1208 (x 1110 to 1130), y 1224, 1272 (x 982 to 1002) and x 904, 952 (y 1238 to 1258) for arches. They are walls with a doorway. The other thin strokes are ceiling beams.",
    "for": [
     "surveyor",
     "reviewer"
@@ -194,8 +207,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "channel-plain",
-   "text": "The sunk channel, 1 yalm below its ledges, is plain floor without water and without a line at its edge: the step is within the climb of 1.0 yalm, the game map has no line, and two more lines would crowd a tunnel 20 px wide. The drops report lists these edges.",
    "applies_to": {
     "box": [
      856,
@@ -204,17 +215,18 @@
      1320
     ]
    },
+   "id": "channel-plain",
+   "text": "Kept after the check that remark ticket-2026-12-31 asks for: the sunk channel stays plain floor, with no line at its edge and no hole in the floor. It is the floor of the tunnel and no hollow beside the way: mg view shows it running on through the doorways of all eight cross walls, and the stairs from map 167/16 end in three steps down into it. The doorways lie by turns on opposite sides (cross-wall-1 west, cross-wall-2 east, cross-wall-3 west, cross-wall-4 east), and each wall closes the ledge on its other side, so people must cross the channel; the pictures show no bridge. The edge is 1 yalm, within the climb. The ledges are about 2.5 px wide and the wall line takes half of that, so with the channel cut out hardly any floor would show. Against it: the floor data has deep water here, by the remark and the brief, and W-12 does not say what holds for water people walk in. Nobody has looked in the game. For the reviewer, or an editor: if it is to show as water, the cartographer must first take the channel out of floor-1; water drawn under the floor as it is now would be hidden.",
    "for": [
     "decorator",
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "grates-niches",
-   "text": "Tunnel ends stop at the wall with the iron bars; the drains behind are left out. The niches high in the chamber walls are left out too, and the 3 px corner notches of the chambers are squared.",
    "applies_to": {
     "box": [
      846,
@@ -223,6 +235,8 @@
      1330
     ]
    },
+   "id": "grates-niches",
+   "text": "Tunnel ends stop at the wall with the iron bars; the drains behind are left out. The niches high in the chamber walls are left out too, and the 3 px corner notches of the chambers are squared.",
    "for": [
     "decorator",
     "reviewer"
@@ -232,8 +246,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-passage",
-   "text": "Stairs, left as plain floor: one flight climbs west from about x 895 (-16) to x 870 (-12), the next north from y 1177 (-12) to y 1155 (-8), and stairs go on past the passage to map 167/16. Three low steps lead down into the channel at x 905 to 910, y 1181 to 1187.",
    "applies_to": {
     "box": [
      858,
@@ -242,6 +254,8 @@
      1190
     ]
    },
+   "id": "stairs-passage",
+   "text": "Stairs, left as plain floor: one flight climbs west from about x 895 (-16) to x 870 (-12), the next north from y 1177 (-12) to y 1155 (-8), and stairs go on past the passage to map 167/16. Three low steps lead down into the channel at x 905 to 910, y 1181 to 1187.",
    "for": [
     "decorator"
    ],
@@ -250,8 +264,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lint-doorways",
-   "text": "svgq lint names 8 loose ends and 8 stubs: they are the two sides of the doorways in the cross walls (wall-1 to wall-16) and are meant. The preview shows them at full width.",
    "applies_to": {
     "box": [
      900,
@@ -260,6 +272,8 @@
      1276
     ]
    },
+   "id": "lint-doorways",
+   "text": "svgq lint names 8 loose ends and 8 stubs: they are the two sides of the doorways in the cross walls (wall-1 to wall-16) and are meant. The preview shows them at full width.",
    "for": [
     "reviewer"
    ],
