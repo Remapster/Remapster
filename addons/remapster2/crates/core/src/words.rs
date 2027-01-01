@@ -9,9 +9,9 @@ const OURS: &str = include_str!("../../../data/words.toml");
 
 named! {
     /// Those of the layers are in the order of `Layer`.
-    Word, 122:
+    Word, 124:
     Travel "travel", Shops "shops", Npcs "npcs", Monsters "monsters", Players "players", Party "party", Pins "pins", Route "route",
-    Back "back", Pin "pin", Unpin "unpin", Close "close", Centre "centre", Here "here", NoMap "no-map", Map "map", Zone "zone", HereToo "same-map",
+    Back "back", Pin "pin", Unpin "unpin", Maximize "maximize", Restore "restore", Close "close", Centre "centre", Here "here", NoMap "no-map", Map "map", Zone "zone", HereToo "same-map",
     CentreHere "centre-here", Copy "copy", Open "open", Details "details", HideTravel "hide-travel", HideShops "hide-shops",
     Watch "watch", Unwatch "unwatch", RotateNorth "rotate-north", Rotate "rotate", RotateCamera "rotate-camera", Lock "lock",
     Turning "turning", NorthUp "north-up", WithYou "with-you", WithCamera "with-camera",

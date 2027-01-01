@@ -84,7 +84,10 @@ impl Core {
         self.strip = Strip::new(&self.themes[Widget::Compass], self.screen, self.sheets.sizes[Widget::Compass]);
         if let Some(l) = &self.layout {
             let minimap = Reach::Round(l.reach);
-            self.tiles.resize(minimap, self.window.as_ref().map_or(minimap, Window::reach));
+            // Enough for the largest window at once, so that no tile is lost while its size changes.
+            let largest =
+                Window::new(&self.themes[Widget::Fullmap], self.screen, self.sheets.sizes[Widget::Fullmap], None);
+            self.tiles.resize(minimap, largest.as_ref().map_or(minimap, Window::reach));
         }
     }
 
@@ -106,11 +109,18 @@ impl Core {
         for widget in Widget::MAPS {
             self.looks[widget] = self.numbers.of(&self.sheets.worn[widget].looks[tone], self.behaviour.paper);
         }
-        self.window = Window::new(&self.themes[Widget::Fullmap], self.screen, self.sheets.sizes[Widget::Fullmap]);
+        self.place_window();
         // Most often both have the same pins, and then nothing is drawn again when another one shows.
         let [a, b] = Widget::MAPS.map(|w| (&self.themes[w], self.sheets.worn[w].pictures));
         let same = a.1 == b.1 && a.0.pins_as(b.0);
         self.pins_of = PerWidget::new(|w| if same { Widget::Minimap } else { w });
+    }
+
+    /// Works out where the full map is, without anything else that depends on the settings: also while the mouse moves it.
+    pub(super) fn place_window(&mut self) {
+        let own = self.held.as_ref().map_or(self.behaviour.window, |held| held.stand);
+        let own = (!self.behaviour.maximized).then_some(&own);
+        self.window = Window::new(&self.themes[Widget::Fullmap], self.screen, self.sheets.sizes[Widget::Fullmap], own);
     }
 
     /// Whose pictures those of the pins are.

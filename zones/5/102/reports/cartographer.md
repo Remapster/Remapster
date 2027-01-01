@@ -1,48 +1,33 @@
-# Uleguerand Range, map 5/102, round r0
+# Uleguerand Range, map 5/102, round r0 of the run for the regeneration ticket
 
-There were no remarks and no findings. The zone has no game map for these caves, so shapes come from the floor data, the pictures and the 3D view.
+There were no open findings. Three remarks by Bev on the west cave were new; two are done, one only in part. The other four caves are as they were.
 
-## What is drawn
+## The remarks
 
-- The five caves as natural floor with natural walls, open at the six exits to Bearclaw Pinnacle and at each way to the surface.
-- The west cave on three storeys. The upper tunnel covers the lower one. Lower walls are dashed where they cross under it, and left out where both run along the same line.
-- Five ledges where a step of about 1.7 yalms crosses a tunnel.
-- The heights of the floor colours are set to -15, 45 and 105 yalms, so that the storeys of the west cave differ. The central cave is then all light.
+- **way-out-in-low-tunnel, in part.** Not done: the way past exit z05a, north of (880, 1098), is still pale, not dark like the low tunnel at (848, 1125). The height map has no height there, and compose seems to take that of the top tunnel beside it, 84 yalms in place of about 9. I tried 14 changes to the drawing. Some made the way slightly darker, none gave the dark tone. One with another colour class came out grey, unlike any floor on the map, so I did not keep it. This needs a height at that place in the height map, or a way to set it in compose.
+  Done: the covered lines of the low tunnel are longer at (875, 1106), (853, 1138) and (816, 1168). The wall of the top tunnel had no gap at (880, 1102) in the preview, and I left it.
+- **low-west-tunnel-goes-on, done.** The round end at (721, 1108) is gone. Both sides run up to the middle tunnel, and covered lines show the way on wherever the low sides do not lie under a wall above. These are short pieces at the bends and crossings.
+- **top-tunnel-over-middle, done.** The sides of the top tunnel run apart at its south end and stop at 1186. The bend of the middle tunnel shows as dashes under it, and its solid walls begin at 1195. The end of the top tunnel is still open.
 
-The outlines are new lines made from the floor data, not the traced ones, which have spikes at most bends. So the traced ids are not kept.
+## Moved or left out on purpose
 
-## Drawn from the 3D view only
-
-- The junction at (1424, 816), which this map's data lacks.
-- The junction at (1360, 720) and the start of its two arms.
-- The tunnel ends at (720, 1036), (752, 1135) and (781, 1047).
-
-Their places can be off by a few px.
-
-## Left out on purpose
-
-- Surface ground over the central cave, and exit z050 on the surface.
-- The rest of the north cave's west arm, which the cut gives to map 5/0.
-- A thin strip of the low tunnel beside the high one at (770, 1048), and three smaller ones.
+- The sides of the top tunnel's south end stand about 5 px farther out than in the data, as the remark suggests.
+- The low tunnel's own bend at (848, 1168) has no covered line any more: it would cross the dashes of the middle tunnel's bend.
+- The covered lines at (848, 1104) and (751, 1105) stay short and faint, as settled in F005.
+- Still left out from the last run: the surface ground over the central cave, exit z050 on the surface, and most of the north cave's west arm.
 
 ## Unsure
 
-- Whether map 5/0 draws the two junctions as well.
+- Whether the short covered lines are enough to follow the low tunnel in F-9 at normal size.
+- Whether map 5/0 also draws the junctions at (1424, 816) and (1360, 720), which here come from the 3D view.
 - Whether people fall in through the shafts from the surface, and whether these need markers.
-- Whether the crossings in the west cave are clear enough at normal size.
-- The colour of the way past exit z05a: the tunnel is low, but it comes out light.
 
-## A command that wrote outside the sandbox
+## Checks
 
-`mg extract view`, run four times, saved four pictures to the surveyor's folder `survey-in/views/`: `low-tunnels-tex-170-248.5-65.png`, `middle-tunnels-tex-170-248.5-65.png`, `high-tunnels-tex-170-248.5-65.png` and `low-tunnels-tex-318.5-170-60.png`. I did not open them, and left them there. Nothing in the drawing comes from them.
+`svgq finish` ran on the final drawing. Every place `reach` names is one the handoff calls meant. Still named:
 
-# Round r1
+- Two loose ends at (734, 1068) and (734, 1076): the west mouth of the top tunnel, open as before.
+- Six doors: _051, _052, _054, _056 and _057 have their foot far above the tunnels, and _058 lies on an open way.
+- Two drops of 2.2 yalms at (1357, 1294) and (1363, 1170), in the south cave. They are under 2 yalms long and close to the wall, so I drew no line. I did not look at them in the 3D view.
 
-- F003, partly: at the high tunnel's south mouth its sides thin out at 1186, and the middle tunnel runs on under it without a gap. The middle walls right under the high ones have no lines of their own, and the high sides go only 3 px past the mouth, as compose squares off a longer end.
-- F004, fixed: the way past the west mouth starts at the bend, at x 746, and fades with its sides.
-- F005, fixed: the two dark covered lines are under 13 px and faint.
-- F006, fixed: the low floor no longer shows beside the high wall.
-
-Unsure: whether the south mouth is clear enough at normal size without a sign of its own.
-
-These changes were made in the drawing itself, so the ids stay. `scratch/build.py` makes the drawing of r0 and must not be run again; `scratch/r1.py` holds the changes.
+`scratch/r2.py` holds this round's changes.

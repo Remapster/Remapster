@@ -4,6 +4,7 @@ use crate::{
     behaviour::Behaviour,
     compass::Strip,
     edit::{Desk, Edit},
+    frame,
     input::Typed,
     list::List,
     menu::Menu,
@@ -31,6 +32,12 @@ impl Core {
             && let Some(window) = &mut self.pins.window
         {
             window.field = None;
+        }
+        // Nothing is held twice, also when the launcher lost the release of the button.
+        if matches!(action, Action::Hold(..)) {
+            self.end_hold();
+            self.full.let_go();
+            self.pins.window.iter_mut().for_each(|w| w.held = None);
         }
         match action {
             // Its own scrolling leaves a list open.
@@ -141,6 +148,7 @@ impl Core {
             Action::Themes => self.chat = Some(self.about_themes()),
             Action::ZipTheme(name) => self.zip = (self.zip.0 + 1, name),
             Action::Reset | Action::ResetAll => {
+                self.held = None;
                 if self.known() {
                     let all = action == Action::ResetAll;
                     let shared = if all { Settings::default() } else { self.shared.clone() };
@@ -207,6 +215,12 @@ impl Core {
             Action::ToggleFull => {}
             Action::CloseFull => self.full.close(),
             Action::TogglePin => self.full.toggle_pin(),
+            Action::ToggleMaximized => self.change(|own, now| own.maximized = Some(!now.behaviour.maximized)),
+            // All of it said, as the settings that the characters share may have another one.
+            Action::ResetWindow => {
+                self.held = None;
+                self.change(|own, _| own.stands[Widget::Fullmap] = frame::first());
+            }
             Action::Centre => self.full.centre(self.home()),
             Action::Back => self.full.back(),
             Action::Go(map) => self.full.go(Some(map).filter(|m| self.can_draw(*m)), self.home()),
@@ -282,12 +296,21 @@ impl Core {
                     window.held = Some((self.number, [place[0] - units[0], place[1] - units[1]]));
                 }
             }
+            Action::Hold(Hold::Frame(side), at) => {
+                if let Some(window) = self.window.as_ref().filter(|w| w.frame.is_some()) {
+                    self.held = frame::Held::new(side, at, self.number, window.all, self.behaviour.window);
+                }
+            }
             Action::Hold(hold, at) => {
                 if let Some(edit) = self.open.edit_mut() {
                     edit.hold(hold, at, desk(&self.behaviour, &self.layout, &self.strip), self.number);
                 } else if let Some(window) = &self.window {
                     self.full.hold(hold, at, window);
                 }
+            }
+            Action::Drop(at) if self.held.is_some() => {
+                self.drag_window(at, None);
+                self.end_hold();
             }
             Action::Drop(at) => {
                 if self.pins.window.as_ref().is_some_and(|w| w.held.is_some()) {
@@ -366,6 +389,23 @@ impl Core {
         {
             let (map, [u, v]) = (map.clone(), view.units(at));
             self.pins.drag(&map, [u + off[0], v + off[1]]);
+        }
+    }
+
+    /// The mouse is here while it holds the window of the full map.
+    pub(super) fn drag_window(&mut self, at: [f32; 2], number: Option<u32>) {
+        if let (Some(held), Some(frame)) = (&mut self.held, self.window.as_ref().and_then(|w| w.frame))
+            && held.drag(at, number, &frame)
+        {
+            self.place_window();
+        }
+    }
+
+    /// Nobody holds it any more: it stays where it is, and that is kept.
+    pub(super) fn end_hold(&mut self) {
+        if let Some(held) = self.held.take() {
+            self.change(|own, _| own.stands[Widget::Fullmap] = held.stand);
+            self.place_window();
         }
     }
 

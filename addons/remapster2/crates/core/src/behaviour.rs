@@ -2,6 +2,7 @@
 //! everybody until a player changes it in the settings.
 use crate::{
     read::Choices,
+    settings::Stand,
     state::{Chord, Key, Layer, Layers},
 };
 use toml::de::DeValue;
@@ -64,6 +65,9 @@ pub struct Behaviour {
     /// Whether it is as strong as `faded` while the mouse is elsewhere.
     pub fades: bool,
     pub faded: f32,
+    /// The full map is as large as the screen allows. Else it is a window that stands here.
+    pub maximized: bool,
+    pub window: Stand,
     pub zoom: Zoom,
     pub layers: ViewLayers,
     /// The maps lie on old paper, not on a flat colour.
@@ -91,6 +95,8 @@ impl Default for Behaviour {
             turns: Turning::North,
             locked: true,
             over: false,
+            maximized: true,
+            window: Stand::default(),
             fades: false,
             faded: 0.5,
             // At 2 the map is as sharp as it gets on a screen 1080 high.

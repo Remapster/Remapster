@@ -55,6 +55,7 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 | `shade` | on the edges of the map, stretched |
 | `tip` | under the small notes, stretched |
 | `back`, `pin`, `close` | the buttons in the header |
+| `maximize`, `restore` | the button beside the pin: makes the full map as large as the screen allows, or a window again |
 | `drop` | beside a name in the title: a list opens under it. Turned, it stands between two names |
 | `centre` | the button that finds you |
 | `knob` | on the line of the zoom. The map turns it, as that line is upright |

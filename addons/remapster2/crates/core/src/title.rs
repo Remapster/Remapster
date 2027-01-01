@@ -65,7 +65,8 @@ impl Title {
         [size.map, size.title, size.map]
     }
 
-    /// Shortens the names until all of them fit into this width: first that of the region, and that of the map last. `sheet`: has the
+    /// Shortens the names until all of them fit into this width: first that of the region, which goes away where that is not enough, and
+    /// that of the map last. `sheet`: has the
     /// letters of the theme.
     pub fn fit(&mut self, room: f32, sheet: &Sheet, theme: &Theme, scale: f32) {
         let sizes = Self::sizes(theme).map(|size| size / theme.text.size.menu);
@@ -75,6 +76,12 @@ impl Title {
             let most = wide(n, &self.names[n]) - (all - room);
             if all <= room {
                 break;
+            }
+            // In a small window the name of the zone says more than what is left of the region.
+            let shortest = |name: &str| name.chars().take(LEAST).collect::<String>().trim_end().to_string() + CUT;
+            if n == 0 && wide(0, &shortest(&self.names[0])) > most {
+                (self.names[0], self.lists[0]) = (String::new(), None);
+                continue;
             }
             let mut letters: Vec<char> = self.names[n].chars().collect();
             while letters.len() > LEAST {
@@ -190,23 +197,24 @@ mod tests {
         };
         assert_eq!(fit(2000.0).0, names);
         let (mut last, mut seen) = (names.map(str::len), [0; 3]);
-        for room in (396..1000).rev() {
+        for room in (300..1000).rev() {
             let (now, wide) = fit(room as f32);
             assert!(wide <= room as f32, "{now:?} needs {wide} of {room}");
             for n in 0..3 {
                 assert!(now[n].len() <= last[n]);
                 if now[n] != names[n] {
                     seen[n] += 1;
-                    assert!(now[n].ends_with(CUT) && !now[n].contains(" ..."), "{now:?}");
-                    // Whatever comes before it is as short as it gets.
-                    assert!(now[..n].iter().all(|before| before.len() <= LEAST + CUT.len()), "{now:?}");
+                    let gone = n == 0 && now[0].is_empty();
+                    assert!(gone || now[n].ends_with(CUT) && !now[n].contains(" ..."), "{now:?}");
+                    // The region gave way before.
+                    assert!(n == 0 || now[0].is_empty(), "{now:?}");
                 }
             }
             last = [0, 1, 2].map(|n| now[n].len());
         }
         assert!(seen[0] > seen[1] && seen[1] > 100 && seen[2] == 0, "{seen:?}");
         // With no room at all it is still a title.
-        assert_eq!(fit(0.0).0, ["The...", "The...", "Map..."]);
+        assert_eq!(fit(0.0).0, ["", "The...", "Map..."]);
         assert_eq!(fit(f32::INFINITY).0, names);
     }
 }

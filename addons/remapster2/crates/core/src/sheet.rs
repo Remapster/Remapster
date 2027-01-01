@@ -47,6 +47,8 @@ pub enum Icon {
     Chosen,
     Back,
     Pin,
+    Maximize,
+    Restore,
     Close,
     Centre,
     /// The settings, on the full map.
@@ -212,7 +214,7 @@ impl Icon {
     }
 
     /// The file, the size and who needs it.
-    const ALL: [(Self, &str, Size, &[Widget]); 123] = [
+    const ALL: [(Self, &str, Size, &[Widget]); 125] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons, M),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons, M),
         (Self::Lock, "lock", |s| s.sizes.buttons, M),
@@ -232,6 +234,8 @@ impl Icon {
         (Self::Chosen, "chosen", |s| s.window.tool, F),
         (Self::Back, "back", |s| s.window.icons, F),
         (Self::Pin, "pin", |s| s.window.icons, F),
+        (Self::Maximize, "maximize", |s| s.window.icons, F),
+        (Self::Restore, "restore", |s| s.window.icons, F),
         (Self::Close, "close", |s| s.window.icons, F),
         (Self::Centre, "centre", |s| s.window.centre, F),
         (Self::Gear, "gear", |s| s.window.centre, F),

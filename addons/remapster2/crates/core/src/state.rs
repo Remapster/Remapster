@@ -3,7 +3,7 @@
 use crate::{
     behaviour::{ConeFrom, Turning},
     pack::UNITS,
-    parts::Part,
+    parts::{Edge, Part},
     pins::{PinColour, Symbol},
     widget::Widget,
     work::MapId,
@@ -244,6 +244,8 @@ pub enum Hold {
     List,
     /// The pin whose window is open.
     Pin,
+    /// The window of the full map while it is not maximized: these sides of it, or 0 and 0 for all of it.
+    Frame(Edge),
     // In the edit mode.
     /// A whole widget.
     Move(Widget),
@@ -471,6 +473,10 @@ pub enum Action {
     /// Pinned: only its own button, the command and the key that opened it close the full map, and it stays while the game has a
     /// menu open.
     TogglePin,
+    /// The full map is as large as the screen allows, or the player's own window.
+    ToggleMaximized,
+    /// That window gets the place and the size that it has at the start.
+    ResetWindow,
     /// To the player: their map, and them in its middle from now on.
     Centre,
     /// The map that was shown before this one.
