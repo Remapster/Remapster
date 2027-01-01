@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -78,7 +78,32 @@
    "new_remarks": [
     "cartographer:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "e984c7ee9d84d226c460d0a6f35d14600774b6a3",
+      "drawing.svg": "2048e30f2cb008744ea84aa23d44e1fbeeb283ad",
+      "labels.json": "2d8973bf47a5652395e0cae7e6fedaee8cda48c2",
+      "map.svg": "80d3f210d011048a5c696e1b433551b8e3579ce8"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "H-8/c4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The protocrystal marker lies outside the arena"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "7f157a50110c"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -89,7 +114,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "7f157a50110c"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3585de0d3ae277014e0c9fe1e7234ae11f496952",
+      "frame.json": "1589c052ef9a14fcdb4b3f8bbfd7546fe2ffeaab",
+      "walkable.geojson": "69dd84cef3c0a343536b019b383411301c47822f"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "0cb03f46b773707d6f5e532636ddce33d523f9e1",
+      "edges.geojson": "6c04367aed47a827857cc030372a9c3ddb49ac6b",
+      "features.geojson": "3585de0d3ae277014e0c9fe1e7234ae11f496952",
+      "frame.json": "1589c052ef9a14fcdb4b3f8bbfd7546fe2ffeaab",
+      "trim.json": "7418f8aea8565d2fcb2ad5fef15e76ce02671999",
+      "walkable.geojson": "69dd84cef3c0a343536b019b383411301c47822f"
+     },
+     "decorator": {
+      "drawing.svg": "2048e30f2cb008744ea84aa23d44e1fbeeb283ad",
+      "edges.geojson": "6c04367aed47a827857cc030372a9c3ddb49ac6b",
+      "features.geojson": "3585de0d3ae277014e0c9fe1e7234ae11f496952",
+      "frame.json": "1589c052ef9a14fcdb4b3f8bbfd7546fe2ffeaab",
+      "trim.json": "7418f8aea8565d2fcb2ad5fef15e76ce02671999",
+      "walkable.geojson": "69dd84cef3c0a343536b019b383411301c47822f"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -112,6 +170,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1722; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

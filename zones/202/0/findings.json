@@ -57,6 +57,64 @@
     "J-12": "south-east rim closed at the foot of the bank, clean"
    },
    "summary": "The map shows one cave way from The Boyahda Tree to the arena, open all the way, with walls at the foot of the rock as the heights have it. Exit, name and arrow are right. One small notch in F-3 is drawn too deep, and the protocrystal marker lies outside the arena, which the editors must settle."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T04:42Z",
+   "reviewed": {
+    "decor.svg": "e984c7ee9d84d226c460d0a6f35d14600774b6a3",
+    "drawing.svg": "2048e30f2cb008744ea84aa23d44e1fbeeb283ad",
+    "labels.json": "2d8973bf47a5652395e0cae7e6fedaee8cda48c2",
+    "map.svg": "80d3f210d011048a5c696e1b433551b8e3579ce8"
+   },
+   "coverage": {
+    "F-3": "The bulge in the north wall is now shallow and round, tip at (775, 400) on the foot of the rock; wall and floor edge run together. Clean.",
+    "G-3": "Side bay up to (920, 357), a real hollow at the height of the way, closed all round.",
+    "F-4": "South wall closed and joined, the way is wide open.",
+    "G-4": "The south wall's rise to (896, 475) keeps its shape, floor edge on the line. Clean.",
+    "D-3": "North side of the way past the exit, solid and fading out as it should in a cave.",
+    "E-3": "North wall joined, runs on across the exit without a break.",
+    "D-4": "The way past the exit fades out evenly; the arrow starts at its faded end and touches no wall.",
+    "E-4": "Open from side to side at the exit to The Boyahda Tree, no seam in the floor, south wall joined.",
+    "H-3": "North wall follows the traced foot of the rock, one unbroken line.",
+    "H-4": "Both sides of the way joined, open between them.",
+    "I-4": "The way turns south, corner open, both walls joined.",
+    "J-4": "East bay, closed along the foot of the rock; level with the way, so right as floor.",
+    "J-5": "South end of the bay and the bulge below it joined, nothing crosses the way.",
+    "D-5": "Only the last faint bit of the way past the exit, its south side fading out. Clean.",
+    "H-5": "Only the west wall's corner touches it; bare rock otherwise, rightly empty.",
+    "I-5": "West wall joined, the way south is wide open.",
+    "H-6": "West side runs along the foot of the rock, past the data's floor but level with the way, as the handoff says.",
+    "I-6": "East wall with its bulge joined, the way stays open between both sides.",
+    "H-7": "West side joined, no gap, floor edge on the line.",
+    "I-7": "The way runs on south, open, both sides joined.",
+    "H-8": "Rim's north-west corner joined. The protocrystal marker (1048, 1072) still lies outside the rim: F002.",
+    "I-8": "The way narrows to about 80 px and opens into the arena, nothing across it.",
+    "J-7": "Only the edge of the east wall, unbroken; rock beyond.",
+    "J-8": "The wall's corner only. The hollow east of it lies behind a face the last review measured at about 64 degrees; leaving it out is right.",
+    "G-9": "West rim of the arena, corner joined; ledges high in the rock rightly left out.",
+    "G-10": "West rim with its bay, closed, floor edge on the line.",
+    "H-9": "North-west rim on the traced foot of the rock, joined.",
+    "I-9": "The way opens into the arena without a line across; east corner joined.",
+    "H-10": "Open arena floor, even tone.",
+    "I-10": "Open arena floor, even tone.",
+    "J-9": "North-east rim on the traced foot of the rock, joined.",
+    "J-10": "East rim bends out without a gap, floor edge on the line.",
+    "K-10": "East bay of the arena, closed; the shelf in the rock beyond it is rightly left out.",
+    "G-11": "South-west rim, one unbroken line with the floor edge on it.",
+    "H-11": "Open arena floor; the passage to 202/101 lies on it and rightly has no sign or name (E-04).",
+    "I-11": "Open arena floor, even tone.",
+    "H-12": "South rim at the foot of the face, joined. The shelf behind it, which the data calls reached, lies over faces too steep to walk; leaving it out is right.",
+    "I-12": "South rim joined. The one drop finish lists, (978, 1544) to (1126, 1582), lies on the unreached shelf, so it needs no line.",
+    "J-11": "South-east rim closed, floor even.",
+    "K-11": "Foot of the east bay, corner joined.",
+    "J-12": "South-east corner of the rim joined, closed."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The map shows one cave way from The Boyahda Tree to the arena, open all the way, with its walls at the foot of the rock. The bulge in F-3 is now shallow and round, as the ticket asks. Only the protocrystal marker outside the arena is left, for the editors to settle."
   }
  ],
  "findings": [
@@ -76,7 +134,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The notch in the north wall is drawn too deep",
@@ -99,6 +157,13 @@
       "wall-1",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The bulge is shallow and round with its tip at (775, 400), where the rock ends in the height map. wall-1 and the edge of floor-1 run through the same points, and the ground south of it is a gentle slope, rightly floor."
     }
    ]
   },
@@ -126,6 +191,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The brief still has the marker at (1048, 1072), on the rock outside the rim; the rim is right by the heights. (1036, 1412) in H-11 stays the likely place, inferred from the square hole in the walkable floor. It needs a check in the game."
     }
    ]
   }
