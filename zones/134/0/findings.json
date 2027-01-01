@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "134/0",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -151,6 +151,31 @@
     "decorator:glacier-tower-stencil": "followed"
    },
    "summary": "The six towers are upright stencils on whole ground, and nothing of their old plans, stairs or closing walls is left. The three ways through rock and the Fei'Yin gate end at a solid wall with nothing newly unreachable behind. The rest is as the approved original has it. Nothing is open."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2027-01-01T07:30Z",
+   "reviewed": {
+    "decor.svg": "05fb86ffdb2d5231d068adc7528bb736596dff6d",
+    "drawing.svg": "7cabb20b1f63a03dbc1a534f6826fa38df04e9fd",
+    "labels.json": "e539a90b9e788fde31f8f7635824234e1c3e8192",
+    "map.svg": "1dfd8dce4e9d4e566b5242e0fd5d2e10a1e20374"
+   },
+   "coverage": {
+    "S1": "The gate to Fei'Yin is one straight solid wall from side to side; the hall behind it is gone. The pale snow behind is meant (feiyin-behind). The fallen grating lies behind the wall, rightly left out.",
+    "S2": "The way to Xarcabard ends at wall-26, where the walkable floor ends; nothing behind it. The northwest tower stands clear, no number, no arrow.",
+    "S3": "The middle tower stands on open ground, clear of the ledges; no number. The hollow beside it is brown: see the finding on the hollows.",
+    "S4": "The north tower stands clear of ledge and wall; no number, no arrow.",
+    "S5": "The east tower stands on open ground, clear of the ledge; no number.",
+    "S6": "The sea's name is in the same place as on the original, on coloured water. The 0.3 px to wall-6 is its text box; the letters are well clear of the coast.",
+    "S7": "The way to Ranguemont Pass ends at wall-20, where the walkable floor ends; the tunnel behind is gone. The pale far cliffs are the original's.",
+    "S8": "The southwest tower stands close to wall-t502a7 but does not touch it, as on the original; no number.",
+    "S9": "The south tower stands clear of the walls; no number, no arrow.",
+    "S10": "The way to Batallia Downs ends at wall-23, where the walkable floor ends; the tunnel behind is gone.",
+    "whole": "Ways, walls, ledges and coast are as on the original, and the reachable floor covers the same ground but for the closed ways. Two things: door.dynamis names this map itself in F-12, and the three hollows (J-7, H-9, G-10) are brown though the brief has water in them."
+   },
+   "summary": "The ten gone exits are closed and nothing is drawn behind them; walls, ledges and towers are as on the original. One name came over from the original that is wrong here: the way out to Beaucedine Glacier is called Dynamis - Beaucedine, the name of this map itself. The three hollows are brown as on the original, though the brief lists water in them; that is a question for the editors."
   }
  ],
  "findings": [
@@ -260,6 +285,68 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "In all six towers a solid built line now stands across the end of the stairs and meets both sides, with no gap. Sides, floor and length are as they were."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "F-12",
+   "box": [
+    687,
+    1357,
+    915,
+    1502
+   ],
+   "ids": [
+    "door.dynamis"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 5,
+   "raised": 0,
+   "title": "The way out to Beaucedine Glacier has the name of this map itself",
+   "text": "door.dynamis reads \"Dynamis - Beaucedine\" with a leader to the way at (801, 1361) in F-11. That is right on the original, 111/0, where people go into Dynamis there. This map is Dynamis - Beaucedine, so here the name leads a player to the place where they already are. The brief's table of exits has, for this map, \"Beaucedine Glacier (111)\" at (800, 1356), and N-02 asks for the name of the zone the way leads to. Right: the text \"Beaucedine Glacier\", with the same type (door), place, leader and dot. Put the label's note right too: it cites the exit into Dynamis.",
+   "history": [
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "data",
+   "cell": "H-9",
+   "box": [
+    1031,
+    1091,
+    1050,
+    1114
+   ],
+   "ids": [
+    "wall-tc261f",
+    "wall-t15ed2",
+    "wall-t515f1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 5,
+   "raised": 0,
+   "title": "For the editors: three hollows are brown pits, but the data has water in them",
+   "text": "The brief lists deep water at the bottom of three hollows: H-9 (1042, 1103), J-7 (1234, 847) and G-10 (946, 1327). W-12 (Akaden, 2026-12-31) makes such a hollow a pond, and the game map tints them green. Here they are brown pits (data-pit), and so they are on the original, 111/0, after W-12's words of 2026-12-29 that call these same three dry. As the original is approved and both maps should look alike, I do not send this map back for it. The editors decide which words count. If ponds: change 111/0 and this map together; the cartographer takes data-pit off the three outlines and keeps the floor out, the decorator fills them with rm-f-pond. Also in: J-7, G-10.",
+   "history": [
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
