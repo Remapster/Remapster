@@ -36,13 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "cdd7e7cb3dc2d047c00ea184123393b138926092",
+    "edges.geojson": "404898dc46a25bb48b336a4a38ab9b53f5a12fde",
+    "features.geojson": "1db2c0885cc7342be3a5d2d7bb089cdd87a7c180",
+    "frame.json": "93160b459c19affa4a326630d9af3c106a8e74f0",
+    "trim.json": "d8c2a925e9dfffc0d57dddcf07fb7b22875793db",
+    "walkable.geojson": "209dba4d2697383456e2542720d98495451c5bc3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "wrong-side-data",
-   "meant": true,
-   "text": "The map is the corridor and the round chamber east of zone line z5q0. walkable.geojson, reachable.geojson and the brief's level table still count only the hall west of the shut gate, so svgq.py reach may call this floor cut off. That is no mistake of the drawing: people arrive at (890, 1028) px, east of the line, and leave by walking west.",
    "applies_to": {
     "box": [
      750,
@@ -51,6 +66,9 @@
      1236
     ]
    },
+   "id": "wrong-side-data",
+   "meant": true,
+   "text": "The map is the corridor and the round chamber east of zone line z5q0. walkable.geojson, reachable.geojson and the brief's level table still count only the hall west of the shut gate, so svgq.py reach may call this floor cut off. That is no mistake of the drawing: people arrive at (890, 1028) px, east of the line, and leave by walking west.",
    "for": [
     "decorator",
     "reviewer",
@@ -61,9 +79,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "hall-behind-gate",
-   "meant": true,
-   "text": "The big hall west of the gate was drawn in r0 and is gone on purpose: it is the place behind the exit, which is never drawn (E-02). My r0 handoffs about the hall and its gate no longer hold.",
    "applies_to": {
     "box": [
      368,
@@ -72,6 +87,9 @@
      1456
     ]
    },
+   "id": "hall-behind-gate",
+   "meant": true,
+   "text": "The big hall west of the gate was drawn in r0 and is gone on purpose: it is the place behind the exit, which is never drawn (E-02). My r0 handoffs about the hall and its gate no longer hold.",
    "for": [
     "decorator",
     "reviewer"
@@ -81,8 +99,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "feiyin-arrow",
-   "text": "My r0 handoff on this was wrong. The generated exit arrow of exit.zone_line:z5q0 (angle 180) points west, and that is right: people leave to the west. Keep its direction.",
    "applies_to": {
     "box": [
      500,
@@ -91,6 +107,8 @@
      1096
     ]
    },
+   "id": "feiyin-arrow",
+   "text": "My r0 handoff on this was wrong. The generated exit arrow of exit.zone_line:z5q0 (angle 180) points west, and that is right: people leave to the west. Keep its direction.",
    "for": [
     "decorator",
     "reviewer"
@@ -100,8 +118,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "way-past-exit",
-   "text": "The way past the exit runs from the zone line at x 829 px to x 752 px and ends before the shut stone gate at x 736 px. The gate is not drawn. The corridor is about 0.5 yalm wider on each side there; that jog is left out (W-07).",
    "applies_to": {
     "box": [
      736,
@@ -110,6 +126,8 @@
      1096
     ]
    },
+   "id": "way-past-exit",
+   "text": "The way past the exit runs from the zone line at x 829 px to x 752 px and ends before the shut stone gate at x 736 px. The gate is not drawn. The corridor is about 0.5 yalm wider on each side there; that jog is left out (W-07).",
    "for": [
     "decorator",
     "reviewer"
@@ -119,8 +137,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "rock-foot",
-   "text": "The walls follow the edge of the flat floor, at the foot of the sloping base, not the traced lines 12 to 18 px further out along its back. The wall ribs in the corridor near x 834 to 865, 1000 to 1032 and 1208 to 1240 px stand out only about 0.5 yalm and are left out (W-07).",
    "applies_to": {
     "box": [
      829,
@@ -129,6 +145,27 @@
      1226
     ]
    },
+   "id": "rock-foot",
+   "text": "The walls follow the edge of the flat floor, at the foot of the sloping stone base, not the traced lines 12 to 18 px further out along its back. The wall ribs in the corridor near x 834 to 865, 1000 to 1032 and 1208 to 1240 px stand out only about 0.5 yalm and are left out (W-07).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1296,
+     917,
+     1568,
+     1139
+    ]
+   },
+   "id": "platform",
+   "text": "A round platform about 0.4 yalm high, with twelve sides, fills the middle of the chamber. People walk over it, so it is plain floor with no ledge (W-05). Two low steps lead up on its west side, x 1296 to 1346, y 998 to 1058 px. Its top has a pale round pattern with groups of hexagons: the chamber's one feature, if a landmark is wanted.",
    "for": [
     "decorator",
     "reviewer"
@@ -138,23 +175,23 @@
    "at": "2026-12-31"
   },
   {
-   "id": "platform",
-   "text": "A round platform about 0.4 yalm high, with twelve sides, fills the middle of the chamber. People walk over it, so it is plain floor with no ledge (W-05). Two low steps lead up on its west side, x 1296 to 1346, y 998 to 1058 px. Its top has a pale round pattern with groups of hexagons: the chamber's one feature, if a landmark is wanted.",
+   "id": "built-stone",
    "applies_to": {
     "box": [
-     1296,
-     917,
-     1568,
-     1139
+     752,
+     830,
+     1656,
+     1226
     ]
    },
+   "text": "Since ticket-2026-12-31 the whole map has built walls and laid floor (W-01, F-01), no longer natural. The stone has no joints or tiles, but it is cut: flat floor, straight moulding along the foot of the walls, ribs, a vaulted ceiling, railed steps and a twelve-sided platform. The shapes did not move. The three pillars are rounded in the data, so their outlines stay curved.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -186,6 +223,22 @@
    },
    "outputs": {
     "drawing.svg": "ddab078debe200958d0abe3df02e90c144940644"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "cdd7e7cb3dc2d047c00ea184123393b138926092",
+    "edges.geojson": "404898dc46a25bb48b336a4a38ab9b53f5a12fde",
+    "features.geojson": "1db2c0885cc7342be3a5d2d7bb089cdd87a7c180",
+    "frame.json": "93160b459c19affa4a326630d9af3c106a8e74f0",
+    "trim.json": "d8c2a925e9dfffc0d57dddcf07fb7b22875793db",
+    "walkable.geojson": "209dba4d2697383456e2542720d98495451c5bc3"
+   },
+   "outputs": {
+    "drawing.svg": "f257ca74d09bfaa93737d08dc62ab3adb614410a"
    }
   }
  ]

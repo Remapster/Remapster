@@ -1,22 +1,19 @@
-# Qu'Bia Arena (206/0), cartographer, round r1
+# Qu'Bia Arena (206/0), cartographer, round r0 of the run for ticket-2026-12-31
 
-## Finding F001: fixed
-In r0 I drew the wrong side of the exit. People arrive east of the zone line and leave westward, so the map is the corridor and the round chamber, not the hall behind the gate. I had seen the exit arrow point west and took the arrow for the mistake.
+## ticket-2026-12-31: done, it holds
+All walls are now built and all floor is laid, in the corridor, the chamber and the short way past the exit. Only the classes changed; no line moved.
 
-## Drawn
-- The corridor from the zone line at x 829 px to the chamber, and the chamber with its three rock pillars.
-- One wall line along the edge of the flat floor, at the foot of the sloping base.
-- A short way past the exit, ending before the shut gate.
+What I saw in the texture map, the height map and the 3D view:
+- The surface is mottled stone without joints or tiles. By the texture alone it could pass for rock, which is why the last run drew it as natural.
+- The shapes are cut. The floor is flat, the walls run straight with an even moulding along their foot, pairs of ribs stand in the corridor, and the ceiling is vaulted.
+- Two steps with stone rails lead to a platform with twelve straight sides and a round pattern on top.
 
-## Left out on purpose
-- The hall west of the gate, and the gate itself (E-02).
-- The corridor's wall ribs, about 0.5 yalm deep (W-07).
-- A line round the platform in the middle, about 0.4 yalm high (W-05).
+## Left as it was
+- The three pillars keep their curved outlines, as they are rounded in the data.
+- The hall west of the gate and the gate (E-02), the corridor's ribs (W-07) and the line round the low platform (W-05) stay out.
 
 ## Unsure
-- Walls and floor are drawn as natural, since the stone looks like rock in the 3D view. The shapes are regular, so an editor may prefer built ones.
+- "Cut stone" rests on the shapes, not on visible joints. An editor who goes by the surface alone may see rock.
+- I could not open 206/101 from this sandbox, so I did not compare the two chambers (T-07). That part of the remark is taken as written.
 - The sloping base outside the wall line is 12 to 18 px wide. The data does not say whether people can stand on it.
-- The walkable data covers only the hall, so nothing measured confirms this floor. It rests on the height map and the 3D view.
-
-## Checks
-`svgq.py finish`: lint, reach and doors are clear. It lists 13 drops with no line, all in the hall or at the gate, where nothing is drawn now.
+- The walkable data covers only the hall, so this floor rests on the height map and the 3D view.
