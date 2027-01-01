@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-26",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e4bf9440d0d5a13250ce5463e6b34c1476805d0f",
+    "drawing.svg": "d1c9363d1a8fcfbd85c6e40fbd6985b165c4719c",
+    "edges.geojson": "1ad95ccfd040c1df9014ecaf1e4fa947cdca2183",
+    "features.geojson": "128006f8e585444b4e736176c1ad8b817a3afc8f",
+    "frame.json": "cc20f0f77c5f0b093d4151cccd56fb9da034a34a",
+    "trim.json": "459860cbd560e3e7e63f6feae15c6e7f1bea6183",
+    "walkable.geojson": "af49f0f71a7845829a77549c63d2a4dda1247eb1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "statue-bases-closed",
-   "text": "The two statue bases are closed landmarks with a rounded front, as the game map draws a closed box there. Their back and sides lie on ledge-901 and ledge-902 on purpose, so decor-check names both.",
    "applies_to": {
     "box": [
      1015,
@@ -34,6 +51,8 @@
      1033
     ]
    },
+   "id": "statue-bases-closed",
+   "text": "The two statue bases are closed landmarks with a rounded front, as the game map draws a closed box there. Their back and sides lie on ledge-901 and ledge-902 on purpose, so decor-check names both.",
    "for": [
     "reviewer",
     "cartographer"
@@ -43,8 +62,6 @@
    "at": "2026-12-26"
   },
   {
-   "id": "hall-stairs-joined",
-   "text": "The south hall has six short flights, in three pairs with a landing of about 8 px between the two of a pair. decor.svg leaves the landing free, but compose puts one more line in it, so each pair reads as one flight on the finished map. The flights are only as wide as the treads in the texture map, x 1014 to 1034; the floor beside them is left plain.",
    "applies_to": {
     "box": [
      1001,
@@ -53,6 +70,8 @@
      1540
     ]
    },
+   "id": "hall-stairs-joined",
+   "text": "The south hall has six short flights, in three pairs with a landing of about 8 px between the two of a pair. decor.svg leaves the landing free, but compose puts one more line in it, so each pair reads as one flight on the finished map. The flights are only as wide as the treads in the texture map, x 1014 to 1034; the floor beside them is left plain.",
    "for": [
     "reviewer"
    ],
@@ -61,8 +80,6 @@
    "at": "2026-12-26"
   },
   {
-   "id": "gate-arm-ends",
-   "text": "The four arms of the gates end square on the preview; on the game map they fade out. They are walls of the floorplan, so nothing is drawn over them.",
    "applies_to": {
     "box": [
      984,
@@ -71,12 +88,32 @@
      1274
     ]
    },
+   "id": "gate-arm-ends",
+   "text": "The four arms of the gates end square on the preview; on the game map they fade out. They are walls of the floorplan, so nothing is drawn over them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-26"
+  },
+  {
+   "id": "gardens-label",
+   "applies_to": {
+    "box": [
+     1020,
+     480,
+     1284,
+     520
+    ]
+   },
+   "text": "The label Ru'Aun Gardens is there by the remark platform-to-gardens: type door, leader to the round platform, and no exit arrow on purpose. The game map does not print this name. Its leader has to cross the platform's edge and both edges of the water. The dot is at (1024, 514), the middle of the drawn platform; the remark gives (1024, 520).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -95,6 +132,24 @@
    "outputs": {
     "decor.svg": "0e5b302b923d0e35548815ef36a06723cf158a1d",
     "labels.json": "e8bc089003498e20956bba60060d69a31baee5c6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e4bf9440d0d5a13250ce5463e6b34c1476805d0f",
+    "drawing.svg": "d1c9363d1a8fcfbd85c6e40fbd6985b165c4719c",
+    "edges.geojson": "1ad95ccfd040c1df9014ecaf1e4fa947cdca2183",
+    "features.geojson": "128006f8e585444b4e736176c1ad8b817a3afc8f",
+    "frame.json": "cc20f0f77c5f0b093d4151cccd56fb9da034a34a",
+    "trim.json": "459860cbd560e3e7e63f6feae15c6e7f1bea6183",
+    "walkable.geojson": "af49f0f71a7845829a77549c63d2a4dda1247eb1"
+   },
+   "outputs": {
+    "decor.svg": "0e5b302b923d0e35548815ef36a06723cf158a1d",
+    "labels.json": "fb3cc49c408423e7b11ea32ad46d3295392c121f"
    }
   }
  ]
