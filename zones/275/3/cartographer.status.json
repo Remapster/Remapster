@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "118f37f7f4332859ff230d99c9b2da162b3892e3",
+    "edges.geojson": "c0ec7c15a0dceb9841f70088b586e6b24fce6e6f",
+    "features.geojson": "9870fc183eee65c5523d9f4402f7b5f6c74a26c5",
+    "frame.json": "85c92299067903f53b2067f63c714386fff260d7",
+    "trim.json": "3a01cf8fd06011695c1495e1316d91cd0e78f370",
+    "walkable.geojson": "6a77fee840638e991e8194a6733e187a6b0c5b07"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "wall-foot",
-   "text": "Corridors are 18 px (11.5 yalm) wide and the round rooms are octagons 54 px across, on the edge of the walkable floor, as on the other maps of the zone (F002). At the doors, and where a corridor opens into one of the two halls, the way narrows to the doorway of 12 px: the small steps in the wall there are on purpose.",
    "applies_to": {
     "box": [
      640,
@@ -50,6 +66,8 @@
      1340
     ]
    },
+   "id": "wall-foot",
+   "text": "Corridors are 18 px (11.5 yalm) wide and the round rooms are octagons 54 px across, on the edge of the walkable floor, as on the other maps of the zone (F002). At the doors, and where a corridor opens into one of the two halls, the way narrows to the doorway of 12 px: the small steps in the wall there are on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -59,8 +77,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hall-strips",
-   "text": "The strips of floor past the corners of both halls, and the floor steps at the hall walls, lie behind slanted walls. The hall walls run straight across them on purpose.",
    "applies_to": {
     "box": [
      1024,
@@ -69,6 +85,8 @@
      892
     ]
    },
+   "id": "hall-strips",
+   "text": "The strips of floor past the corners of both halls, and the floor steps at the hall walls, lie behind slanted walls. The hall walls run straight across them on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -78,8 +96,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "sunken-part",
-   "text": "The south-west part of the north-east hall lies 10 yalm lower. The ledge is drawn along the top of its steep bank; the foot, where the last 3 yalm drop straight, lies 7 px further in. The game map does not show it. The four pointed shapes on the bank are left out as detail. The lower part is reached by the south-west corridor. Whether people can drop in from above was not tested, so no one-way arrow is asked for.",
    "applies_to": {
     "box": [
      1040,
@@ -88,18 +104,17 @@
      876
     ]
    },
+   "id": "sunken-part",
+   "text": "The south-west part of the north-east hall lies 10 yalm lower. Since the remark corner-ledge-on-the-drop, ledge-t92829 runs along the foot of the steep bank, where the last 3 yalm drop straight: (1046,797) to (1118,797) to (1118,870). The bank above it, up to about 8 px wide, has no line of its own on purpose. The game map does not show the drop. The four pointed shapes on the bank are left out as detail. The lower part is reached by the south-west corridor. The red arrow at (1126,830) stays where it is, as the remark says; the line it crosses is now at x 1118.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "terrace-north",
-   "meant": true,
-   "text": "Low terrace of the west hall, 166 yalm, under a ledge at 168 beside the ramp, 6 yalm over the hall floor. No way up on foot from the hall: the closed spot is meant.",
    "applies_to": {
     "box": [
      800,
@@ -108,6 +123,9 @@
      1260
     ]
    },
+   "id": "terrace-north",
+   "meant": true,
+   "text": "Low terrace of the west hall, 166 yalm, under a ledge at 168 beside the ramp, 6 yalm over the hall floor. No way up on foot from the hall: the closed spot is meant.",
    "for": [
     "decorator",
     "reviewer"
@@ -117,9 +135,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "terrace-south",
-   "meant": true,
-   "text": "The same terrace on the south side: the closed spot is meant.",
    "applies_to": {
     "box": [
      800,
@@ -128,6 +143,9 @@
      1334
     ]
    },
+   "id": "terrace-south",
+   "meant": true,
+   "text": "The same terrace on the south side: the closed spot is meant.",
    "for": [
     "decorator",
     "reviewer"
@@ -137,8 +155,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ramp-ledges",
-   "text": "The two ledges beside the ramp of the west hall end in the open near x 866, where the ramp has climbed to their height. The ramp is a plain slope from 160 to about 168 yalm, not stairs.",
    "applies_to": {
     "box": [
      828,
@@ -147,6 +163,8 @@
      1310
     ]
    },
+   "id": "ramp-ledges",
+   "text": "The two ledges beside the ramp of the west hall end in the open near x 866, where the ramp has climbed to their height. The ramp is a plain slope from 160 to about 168 yalm, not stairs.",
    "for": [
     "decorator",
     "reviewer"
@@ -156,8 +174,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "west-hall-passages",
-   "text": "The west hall has two more ways out than the game map shows: west at (777,1312) to 275/9 and south at (924,1331) to 275/0. Both are doors in the data. The ways past all five passages are marked as not covered, so that they look the same.",
    "applies_to": {
     "box": [
      738,
@@ -166,6 +182,8 @@
      1370
     ]
    },
+   "id": "west-hall-passages",
+   "text": "The west hall has two more ways out than the game map shows: west at (777,1312) to 275/9 and south at (924,1331) to 275/0. Both are doors in the data. The ways past all five passages are marked as not covered, so that they look the same.",
    "for": [
     "decorator",
     "reviewer"
@@ -175,8 +193,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-stairs",
-   "text": "No stairs seen on this map: the corridors climb as ramps.",
    "applies_to": {
     "box": [
      640,
@@ -185,6 +201,8 @@
      1340
     ]
    },
+   "id": "no-stairs",
+   "text": "No stairs seen on this map: the corridors climb as ramps.",
    "for": [
     "decorator",
     "reviewer"
@@ -192,6 +210,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "bank-tone",
+   "applies_to": {
+    "box": [
+     1117,
+     808,
+     1126,
+     858
+    ]
+   },
+   "text": "In the preview, compose's shading leaves small ragged patches of darker tone, up to 4 px wide, just east of ledge-t92829 at about y 812 to 824 and 842 to 855, beside the pointed shapes of the bank. They come from the shading, not from the drawing; the line stays where the remark corner-ledge-on-the-drop puts it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -223,6 +259,22 @@
    },
    "outputs": {
     "drawing.svg": "a87b50172e1cf56f093c8871cd36c9d8ac3e3d2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "118f37f7f4332859ff230d99c9b2da162b3892e3",
+    "edges.geojson": "c0ec7c15a0dceb9841f70088b586e6b24fce6e6f",
+    "features.geojson": "9870fc183eee65c5523d9f4402f7b5f6c74a26c5",
+    "frame.json": "85c92299067903f53b2067f63c714386fff260d7",
+    "trim.json": "3a01cf8fd06011695c1495e1316d91cd0e78f370",
+    "walkable.geojson": "6a77fee840638e991e8194a6733e187a6b0c5b07"
+   },
+   "outputs": {
+    "drawing.svg": "760eec97d9c5e78eedbaae7000ffc4cefce3b7b8"
    }
   }
  ]
