@@ -1,4 +1,4 @@
--- Runs windower/remapster.lua with a made-up Windower and DLL: `lua5.1 tests/windower.lua`, from addons/remapster2.
+-- Runs windower/remapster.lua with a made-up Windower and DLL: `lua5.1 tests/windower.lua`, from addons/remapster.
 local events, chat, calls, handlers = {}, {}, {}, {}
 local game = {
     info = { logged_in = true, zone = 245, menu_open = false, time = 754, day = 6, moon = 95, moon_phase = 5, weather = 7 },

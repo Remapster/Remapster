@@ -40,7 +40,7 @@ OTHER = re.compile(r'\.(?:png|webp|jpe?g|gif|bmp|tiff?|ico|p[bgnp]m|x[bp]m|svgz|
                    r'dll|exe|db|sqlite|obj|off|ply|stl|dae|fbx|wkt|glb|gltf|tmp\d+)$', re.I)     # pictures, binary files, 3D geometry
 PICTURE = re.compile(r'data:image/|[A-Za-z\d+/]{1000}')                           # in base64
 NEVER = re.compile(r'^(?:claude(?:\.local)?|agents)\.md$|\.env(?:\.|$)', re.I)     # Claude Code would obey the first; keys
-DRAWN = re.compile(r'img[\\/]+maps|assets[\\/]+examples|remapster2[\\/]+routes|art\.png', re.I)  # the hand-drawn maps
+DRAWN = re.compile(r'img[\\/]+maps|assets[\\/]+examples|remapster2?[\\/]+routes|art\.png', re.I)  # the hand-drawn maps
 WINDOWS_BAD = re.compile(r'[<>:"\\|?*\x00-\x1f]|[. ]$|^(?:con|prn|aux|nul|com\d|lpt\d)(?:\.|$)', re.I)     # no checkout there
 NAME_MAX = 120                              # characters of a file's path below the role's folder
 

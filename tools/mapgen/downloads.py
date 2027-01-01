@@ -60,7 +60,7 @@ FONTS = {     # file: (family, its name in Windows' font list, path in google/fo
     'UncialAntiqua-Regular.ttf': ('Uncial Antiqua', 'Uncial Antiqua (TrueType)', 'ofl/uncialantiqua/UncialAntiqua-Regular.ttf',
                                   '33a5128b59d1c95d4f3788164f4ab3a1196f0a982263cb2cd278c47418366766'),
 }
-FONTS_HERE = os.path.join(CODE, 'addons', 'remapster2', 'themes', 'paper', 'paper', 'fonts')     # the addon has the same files
+FONTS_HERE = os.path.join(CODE, 'addons', 'remapster', 'themes', 'paper', 'paper', 'fonts')     # the addon has the same files
 FAMILIES = sorted({f[0] for f in FONTS.values()})
 WIN_FONTS_KEY = r'Software\Microsoft\Windows NT\CurrentVersion\Fonts'
 

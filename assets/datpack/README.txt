@@ -87,7 +87,7 @@ GOOD TO KNOW
 - If you have another pack with maps, such as an old one of ours, the first in XIPivot's list wins.
   Take the other one out, or put PACK before it.
 - We tested it on a private server, with the game under Wine on Linux.
-- The addon Remapster 2 draws its own maps and does not need this pack. You can use both.
+- The addon Remapster draws its own maps and does not need this pack. You can use both.
 
 
 WHEN SOMETHING GOES WRONG

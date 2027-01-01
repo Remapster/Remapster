@@ -53,7 +53,7 @@ v = -scale / 5 * y - off_y
 
 | field | what it is |
 |---|---|
-| `marker` | the kind. How the new addon shows it is in [`markers.toml`](../addons/remapster2/data/markers.toml) |
+| `marker` | the kind. How the new addon shows it is in [`markers.toml`](../addons/remapster/data/markers.toml) |
 | `map`, `x`, `y`, `z`, `position`, `source`, `old_floor`, `old_x`, `old_y` | see Positions |
 | `tooltip` | what a player reads, when that is not the name of the kind |
 | `layer` | the old addon's layer, when that is not the one of the kind |

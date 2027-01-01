@@ -1,7 +1,5 @@
 # Remapster
 
-The players know it as `remapster`; only this folder is still called `remapster2`, as the data of the first addon is in `addons/remapster`.
-
 A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../zones/README.md) in the game from their SVG, with one DLL for both launchers. It is in beta. How to install and use it is in [`install/`](install/), one text for each launcher.
 
 ## Parts
@@ -46,7 +44,7 @@ tools/package.sh         # what players install: a zip for each launcher, in bui
 Pull requests run the tests and the lints of the DLL on Linux, once they are no draft. Those that change `zones/`, `tools/` or `assets/` build the whole map pack and run the tests of `tools/addon`; when they change only the maps, markers or exits of zones, that is all they run. The tests of the core and of the files on Windows, and a build of the DLL there, run only by hand:
 
 ```sh
-gh workflow run remapster2.yml --ref BRANCH    # add -f job=linux for the tests on Linux, as for a draft
+gh workflow run remapster.yml --ref BRANCH    # add -f job=linux for the tests on Linux, as for a draft
 ```
 
 To update, replace the DLL, the Lua file, `data/` and `maps/`. Leave the players' folder alone.

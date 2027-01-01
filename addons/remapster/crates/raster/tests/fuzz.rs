@@ -347,7 +347,7 @@ fn prepare(folder: &Path) {
 
 fn fuzz(what: &str, changed: impl Fn(&mut Chance, &[(String, Vec<u8>)]) -> Vec<u8>) {
     let (length, seed) = (Duration::from_secs(number("FUZZ").unwrap_or(3)), number("SEED").unwrap_or(1));
-    let folder = std::env::temp_dir().join(format!("remapster2-fuzz-{what}-{}", std::process::id()));
+    let folder = std::env::temp_dir().join(format!("remapster-fuzz-{what}-{}", std::process::id()));
     prepare(&folder);
     let (good, file) = (good(), folder.join("themes/a.zip"));
     let (start, mut told, mut rounds, mut worn) = (Instant::now(), Instant::now(), number("FROM").unwrap_or(0), 0_u64);
@@ -367,7 +367,7 @@ fn fuzz(what: &str, changed: impl Fn(&mut Chance, &[(String, Vec<u8>)]) -> Vec<u
         let zip = changed(&mut chance, &good);
         fs::write(&file, &zip).unwrap();
         let kept =
-            Kept { file: &file, to: std::env::temp_dir().join(format!("remapster2-fuzz-{what}-{seed}-{rounds}.zip")) };
+            Kept { file: &file, to: std::env::temp_dir().join(format!("remapster-fuzz-{what}-{seed}-{rounds}.zip")) };
         MOST.store(NOW.load(Relaxed), Relaxed);
         run.slowest = Duration::ZERO;
         run.go();
@@ -414,7 +414,7 @@ impl Drop for Kept<'_> {
 
 /// Files that once took all of the memory, or minutes.
 fn known() {
-    let folder = std::env::temp_dir().join(format!("remapster2-known-{}", std::process::id()));
+    let folder = std::env::temp_dir().join(format!("remapster-known-{}", std::process::id()));
     let svg = |body: &str| format!("<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'>{body}</svg>");
     let groups = |n: usize| ["<g>", "</g>"].map(|tag| tag.repeat(n)).concat();
     // Each of its names is a table of its own. With 256 KB of it one file took 143 MB.

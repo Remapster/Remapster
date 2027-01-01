@@ -811,7 +811,7 @@ mod tests {
     fn no_picture_is_loaded() {
         // A red pixel as data, and the same file by name.
         let png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==";
-        let file = std::env::temp_dir().join(format!("remapster2-{}.svg", std::process::id()));
+        let file = std::env::temp_dir().join(format!("remapster-{}.svg", std::process::id()));
         std::fs::write(
             &file,
             "<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'><path d='M0 0h9v9z'/></svg>",

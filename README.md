@@ -4,7 +4,7 @@ Remapster shows better maps in Final Fantasy XI: an addon by Akaden, first with 
 
 | folder | what it is |
 |---|---|
-| [`addons/`](addons/) | [`remapster2/`](addons/remapster2/README.md) is the next map addon, for Windower 4 and Ashita v4, in development. The first addon is not in this repository, neither its code nor its pictures, the hand-drawn maps among them. What mapgen reads of its data is in `zones/<zone>/first-addon.json`. |
+| [`addons/`](addons/) | [`remapster/`](addons/remapster/README.md) is the next map addon, for Windower 4 and Ashita v4, in development. The first addon is not in this repository, neither its code nor its pictures, the hand-drawn maps among them. What mapgen reads of its data is in `zones/<zone>/first-addon.json`. |
 | [`assets/`](assets/README.md) | Stencils, the style's data, and example pictures. |
 | [`docs/`](docs/README.md) | Texts: mapgen's spec and installation, the measurements behind the style, the rules for icons and ornaments. |
 | [`tools/`](tools/) | Scripts. [`mapgen/`](tools/mapgen/README.md) makes maps, [`gatherers/`](tools/gatherers/README.md) places markers, [`mapdat/`](tools/mapdat/README.md) puts a PNG into a map file of the game; `style/`, `icons/` and `ornaments/` hold the small ones. |
@@ -20,7 +20,7 @@ At the root are `mg` (mapgen), `mgpy` (Python with its packages) and `xi` (the m
 - **The terms** we use for maps, runs and roles: [the terminology skill](.claude/skills/remapster-terminology/SKILL.md).
 - **Edit the labels of a map by hand:** [`docs/map-editor.md`](docs/map-editor.md). It needs neither the game nor Claude.
 - **Change how maps look:** [`docs/style/README.md`](docs/style/README.md).
-- **Build or change the next addon:** [`addons/remapster2/README.md`](addons/remapster2/README.md).
+- **Build or change the next addon:** [`addons/remapster/README.md`](addons/remapster/README.md).
 
 ## Licences
 

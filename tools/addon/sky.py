@@ -9,7 +9,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-FOLDER = 'addons/remapster2/themes/midnight/midnight/pictures'
+FOLDER = 'addons/remapster/themes/midnight/midnight/pictures'
 SIDE = 1024
 STARS_PAPER, MIST_PAPER = (0x16, 0x1b, 0x33), (0x1d, 0x16, 0x30)   # paper in map.toml and in map-dynamis.toml
 EDGE = 4                                                              # how far a star shines, in pixels

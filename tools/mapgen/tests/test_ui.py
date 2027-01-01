@@ -75,7 +75,7 @@ class Guard(Base):
     def test_the_hand_drawn_maps_are_refused_where_they_stand_now(self):
         """refs.ART_DIR, the crops of assets/examples and the addon's hand-drawn routes, by path and through a link."""
         from tools.mapgen import refs
-        for i, folder in enumerate((refs.ART_DIR, 'assets/examples/style', 'assets/examples/ornaments', 'addons/remapster2/routes')):
+        for i, folder in enumerate((refs.ART_DIR, 'assets/examples/style', 'assets/examples/ornaments', 'addons/remapster/routes')):
             put(os.path.join(self.b.root, *folder.split('/'), '900.png'))
             self.assertIsNone(ui.resolve(self.b.root, f'{folder}/900.png'))
             self.assertIsNone(ui.resolve(self.b.root, f'{folder.upper()}/900.png'))
@@ -182,8 +182,8 @@ class Server(Base):
         got = self.get(f'/file?w={self.w}&map=900&area=run&path=agent-in/out/drawing.svg')
         self.assertEqual(got, (200, MAP.encode()))
         for path in ('ref/art.png', '..%2Fwork%2Fcache%2F900%2F0%2Fref%2Fart.png', 'img/maps/900.png',
-                     'addons/remapster/img/maps/900.png', 'assets/examples/style/900.png', 'addons/remapster2/routes/900.png',
-                     'addons/remapster2/routes/900.svg'):
+                     'addons/remapster/img/maps/900.png', 'assets/examples/style/900.png', 'addons/remapster/routes/900.png',
+                     'addons/remapster/routes/900.svg', 'addons/remapster2/routes/900.png'):
             self.assertEqual(self.get(f'/file?w={self.w}&map=900&area=cache&path={path}')[0], 404, path)
         self.assertEqual(self.get(f'/file?w={self.w}&map=900&area=run&path=..%2F..%2F..%2F..%2Flocal.settings.json')[0], 404)
 

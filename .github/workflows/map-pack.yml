@@ -1,16 +1,16 @@
 name: map-pack
 
-# Builds the whole map pack of addons/remapster2, so that no pull request of a map keeps the players from the next version. A map that
+# Builds the whole map pack of addons/remapster, so that no pull request of a map keeps the players from the next version. A map that
 # the pack cannot take is named at the end (tools/addon/README.md). Then the tests of tools/addon, which read the markers and exits of
-# all zones: remapster2.yml does not run for those.
+# all zones: remapster.yml does not run for those.
 on:
   pull_request:
     paths:
       - zones/**
       - tools/**
       - assets/**
-      - addons/remapster2/data/**
-      - addons/remapster2/themes/**
+      - addons/remapster/data/**
+      - addons/remapster/themes/**
       - .github/workflows/map-pack.yml
 
 permissions:

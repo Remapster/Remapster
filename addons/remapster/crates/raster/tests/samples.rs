@@ -18,7 +18,7 @@ fn real_maps_look_as_librsvg_draws_them() {
     let pack = Path::new(&pack);
     let mut worker = Worker::new(Folders { maps: pack.into(), themes: "".into(), settings: "".into() });
     let Some(Done::Index(index)) = worker.step(&Wanted::default(), &mut Vec::new) else { panic!("no index") };
-    let temporary = std::env::temp_dir().join(format!("remapster2-samples-{}", std::process::id()));
+    let temporary = std::env::temp_dir().join(format!("remapster-samples-{}", std::process::id()));
     std::fs::create_dir_all(&temporary).unwrap();
     println!(
         "map level | largest step, mean step, pixels off by more than 8, more than 32, of 255 | overlap: largest, more than 4"

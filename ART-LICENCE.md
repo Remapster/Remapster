@@ -11,12 +11,12 @@ Files and folders are named here as they are in the source repository of the pro
 | what | where |
 |---|---|
 | the hand-drawn maps | wherever the project publishes them. Only the examples below are not art here |
-| the hand-drawn routes that lie over a map | `addons/remapster2/routes` |
+| the hand-drawn routes that lie over a map | `addons/remapster/routes` |
 | the maps that mapgen draws | `map.svg` and the other drawings in `zones/` |
 | the map data: markers, exits, positions and shapes | everything else in `zones/` but the scripts. The data and text files in the folders `mapgen-artifacts` are part of it, and so are the boxes in `tools/gatherers/bounds.json`, which say which map a part of a zone belongs to |
-| the markers | the PNG files in `addons/remapster2/themes/paper/paper/icons` and in `assets/markers` |
+| the markers | the PNG files in `addons/remapster/themes/paper/paper/icons` and in `assets/markers` |
 | the paper | `assets/paper` |
-| the themes | `paper`, `midnight`, `blueprint`, `dark-clean` and `game`: their folders in `addons/remapster2/themes`, and the zip that is made of each |
+| the themes | `paper`, `midnight`, `blueprint`, `dark-clean` and `game`: their folders in `addons/remapster/themes`, and the zip that is made of each |
 | what players get of all this | the files of the maps, the five themes and the DLL's own copies of them, in the packages of the addon |
 
 These parts of `assets` are not art here, but under the licence of the code, as mapgen works with them as with a script:

@@ -649,7 +649,7 @@ class AgentInTests(Sandbox):
         """The guards know the folder that a checkout of old has the maps in (refs.ART_DIR), that of their crops and that of the addon's
         hand-drawn routes."""
         from tools.mapgen import refs
-        drawn = ['assets/examples/style/map-sandoria.jpg', 'assets/examples/ornaments/compass.jpg', 'addons/remapster2/routes/7-0.png']
+        drawn = ['assets/examples/style/map-sandoria.jpg', 'assets/examples/ornaments/compass.jpg', 'addons/remapster/routes/7-0.png']
         for rel in drawn:
             self.assertTrue(os.path.exists(os.path.join(TC.REPO, rel)), rel)
         for rel in (f'{refs.ART_DIR}/245.png', *drawn):
@@ -666,7 +666,7 @@ class AgentInTests(Sandbox):
     def test_no_role_is_given_a_hand_drawn_map(self):
         """No document of a role comes from their folders, and no file of its sandbox is one of their crops or a hand-drawn route."""
         from tools.mapgen import refs
-        drawn = {sandbox.git_blob(p) for at in ('assets/examples/style', 'assets/examples/ornaments', 'addons/remapster2/routes')
+        drawn = {sandbox.git_blob(p) for at in ('assets/examples/style', 'assets/examples/ornaments', 'addons/remapster/routes')
                  for p in glob.glob(os.path.join(TC.REPO, at, '*.*'))}
         self.assertGreater(len(drawn), 20)
         for role, R in sandbox.ROLES.items():
@@ -678,7 +678,7 @@ class AgentInTests(Sandbox):
     def test_traces(self):
         hit = sandbox.TRACES.search
         for s in ('the art', 'ART.', 'see img/maps/245.png', 'see addons/remapster/img/maps/245.png',
-                  'assets/examples/style/map-sandoria.jpg', 'addons/remapster2/routes/7-0.png', 'addons/remapster2/routes/7-0.svg', 'ref/art.png', 'rule mapgen.agent',
+                  'assets/examples/style/map-sandoria.jpg', 'addons/remapster/routes/7-0.png', 'addons/remapster/routes/7-0.svg', 'addons/remapster2/routes/7-0.png', 'ref/art.png', 'rule mapgen.agent',
                   "Spalose's art", '/home/Spalose/addons/remapster/img/maps/245.png'):
             self.assertIsNotNone(hit(s), s)
         for s in ('art_style', 'start', 'party', 'artisan', 'cartography', 'heart', 'Spalose', 'as Spalose said',

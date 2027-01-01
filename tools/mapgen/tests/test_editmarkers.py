@@ -36,9 +36,9 @@ class Case(unittest.TestCase):
     def setUp(self):
         self.repo = tempfile.mkdtemp()
         self.addCleanup(osys.rmtree, self.repo)
-        for f in ('assets/style', 'assets/stencils', 'addons/remapster2/themes/paper/paper/icons'):
+        for f in ('assets/style', 'assets/stencils', 'addons/remapster/themes/paper/paper/icons'):
             shutil.copytree(os.path.join(REPO, f), os.path.join(self.repo, f))
-        for f in ('addons/remapster2/data/markers.toml', 'zones/world.json', *(f'zones/{z}/zone.json' for z in (238, 161, 138)), *(f'zones/{m}/frame.json' for m in MAPS)):
+        for f in ('addons/remapster/data/markers.toml', 'zones/world.json', *(f'zones/{z}/zone.json' for z in (238, 161, 138)), *(f'zones/{m}/frame.json' for m in MAPS)):
             os.makedirs(os.path.dirname(os.path.join(self.repo, f)), exist_ok=True)
             shutil.copy(os.path.join(REPO, f), os.path.join(self.repo, f))
         for zone, text in ((238, TOWN), (161, GUIDE.format(161, 371.875)), (138, GUIDE.format(138, 371.875))):
