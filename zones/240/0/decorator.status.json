@@ -45,6 +45,11 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the ship drawn at the dock by hand, as remark ships asks"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -247,6 +252,24 @@
    "outputs": {
     "decor.svg": "fcdc7fea5e503765580fbd92fabd3589eb7b2af3",
     "labels.json": "4ec9d73ffb56f6fb1353a3ee4c32b5be1859b7fc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e5b73cb36d077d82fb31a647df76b45dd9134b21",
+    "drawing.svg": "8014d7158b220dcecd6e72a881d24a7c8bd8025f",
+    "edges.geojson": "b6d6405cee64abd82005ee3f9752cea1ed266c3b",
+    "features.geojson": "157bb6634fa867be2f41e1640b25f971e7ea536c",
+    "frame.json": "6ffd287ee680b2337c7f514319f69797eb01fec8",
+    "trim.json": "bdf0ab70e9b4086ec92131465c73af5f928fa5d8",
+    "walkable.geojson": "8867626f22f36c123c3eb15b714eeeb28033b23b"
+   },
+   "outputs": {
+    "decor.svg": "fcdc7fea5e503765580fbd92fabd3589eb7b2af3",
+    "labels.json": "ad59f1b711f333a6e9c72eb705ff1d530c6ab14a"
    }
   }
  ]
