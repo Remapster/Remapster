@@ -7,6 +7,7 @@ use crate::{
     behaviour::{self, Behaviour, CONE_FROM, ConeFrom, TURNINGS, Turning, ZONE_KINDS, ZOOMS},
     parts::{self, EDGES, Edge, FAR, HEIGHTS, Part, Place, SHAPES, SIZES, Shape, Spot, WIDTHS},
     read::{Choices, Mistake, Reader, find, listed},
+    scale,
     state::{Chord, Layer, Layers, Name},
     theme::Theme,
     widget::{PerWidget, Widget},
@@ -18,6 +19,8 @@ pub mod old;
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Settings {
+    /// How large the interface is, in percent.
+    pub interface: Option<f32>,
     pub themes: PerWidget<Option<Choice>>,
     pub stands: PerWidget<Stand>,
     /// Whether the minimap and the compass show.
@@ -126,6 +129,7 @@ impl Settings {
         over(&mut b.cone, self.cone);
         over(&mut b.tracking_continuity, self.tracking_continuity);
         over(&mut b.hides_compass, self.hides_compass);
+        b.interface = self.interface.unwrap_or(b.interface);
         b.turns = self.turns.unwrap_or(b.turns);
         b.cone_from = self.cone_from.unwrap_or(b.cone_from);
         b.faded = self.faded.unwrap_or(b.faded);
@@ -190,6 +194,7 @@ impl Settings {
         self.buttons.retain(|_, moved| *moved != Moved::default());
         self.watched.take_if(|own| own[..] == *under.watched.as_deref().unwrap_or_default());
         let b = behaviour;
+        same(&mut self.interface, &b.interface);
         same(&mut self.on[Widget::Minimap], &b.minimap);
         same(&mut self.on[Widget::Compass], &b.compass);
         same(&mut self.by_height, &b.by_height);
@@ -221,6 +226,7 @@ impl Settings {
             *under = Moved { shape: own.shape.or(under.shape), at };
         }
         Self {
+            interface: self.interface.or(under.interface),
             themes: PerWidget::new(|w| self.themes[w].or(under.themes[w])),
             stands: PerWidget::new(|w| Stand {
                 place: self.stands[w].place.or(under.stands[w].place),
@@ -268,6 +274,7 @@ impl Settings {
         r.top(|s| {
             old::looks(s);
             s.value("open", &mut self.open, some(behaviour::chord));
+            s.maybe("interface-size", scale::SIZES, Behaviour::default().interface, &mut self.interface);
             s.value("watched", &mut self.watched, some(names));
             s.value("tracking_continuity", &mut self.tracking_continuity, some(flag));
         });
@@ -374,6 +381,7 @@ impl Settings {
         self.open
             .into_iter()
             .for_each(|key| put(format!("open = \"{}\"", key.map_or(String::new(), |k| k.to_string()))));
+        self.interface.into_iter().for_each(|size| put(format!("interface-size = {size}")));
         if let Some(watched) = &self.watched {
             let all: Vec<_> = watched.iter().map(|n| quoted(n.as_str())).filter(|n| n != "\"\"").collect();
             put(format!("watched = [{}]", all.join(", ")));
@@ -509,6 +517,7 @@ mod tests {
 
     fn full() -> Settings {
         let mut s = Settings {
+            interface: Some(60.0),
             open: Some(Some(Chord { ctrl: true, alt: false, shift: true, key: Key::F(11) })),
             turns: Some(Turning::Camera),
             locked: Some(false),
@@ -655,6 +664,8 @@ mod tests {
             ("[maps]\ncone-from = \"me\"", "camera, you"),
             ("[compass]\nheight = 300", "a number from 16 to 80"),
             ("[minimap]\nwidth = 300", "width"),
+            ("interface-size = 40", "a number from 50 to 150"),
+            ("interface-size = \"75%\"", "a number from 50 to 150"),
             ("[zoom]\nmin = 5\nmax = 3", "has to be smaller"),
             ("[zoom]\ncity = 100", "a number from 0.1 to 64"),
         ] {

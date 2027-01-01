@@ -559,6 +559,10 @@ pub enum Action {
     High(bool),
     /// The old paper behind the maps, or a flat colour.
     TogglePaper,
+    /// The next size of the interface, larger or smaller.
+    Interface(bool),
+    /// This one, in percent. `None`: says how large it is.
+    InterfaceTo(Option<u16>),
     /// The next size of the minimap, larger or smaller.
     Size(bool),
     TogglePart(Part),

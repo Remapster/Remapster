@@ -13,6 +13,8 @@ use std::sync::Arc;
 pub struct Sheets {
     /// The themes of the pictures in `ready`. Those of the files may be newer, for which `asked` asks.
     pub worn: PerWidget<Worn>,
+    /// The size of the interface that they were drawn for, in percent. As with a theme, a new one counts when they are there.
+    pub sizes: PerWidget<f32>,
     /// There when all pictures of `asked` are uploaded or about to be.
     pub ready: PerWidget<Option<Sheet>>,
     pub asked: PerWidget<Arc<ArtRequest>>,
@@ -51,8 +53,8 @@ impl Sheets {
     }
 
     /// None is of any use now: nothing shows until those of these themes are there. `ask` with `lost` comes next.
-    pub fn forget(&mut self, worn: PerWidget<Worn>) {
-        self.worn = worn;
+    pub fn forget(&mut self, worn: PerWidget<Worn>, size: f32) {
+        (self.worn, self.sizes) = (worn, PerWidget::new(|_| size));
         (self.ready, self.coming, self.around) = (PerWidget::default(), PerWidget::default(), [None; 2]);
     }
 
@@ -131,8 +133,8 @@ impl Sheets {
     }
 
     /// Hands out one picture for each frame, those of `front` first. True when a widget wears another one of the `newest` themes since
-    /// then.
-    pub fn upload(&mut self, front: Widget, newest: &PerWidget<Worn>, to: &mut Vec<Upload>) -> bool {
+    /// then, or has the newest `size` of the interface.
+    pub fn upload(&mut self, front: Widget, newest: &PerWidget<Worn>, size: f32, to: &mut Vec<Upload>) -> bool {
         let front = self.of(front);
         let order = [front].into_iter().chain(Widget::ALL.into_iter().filter(|w| *w != front));
         let [asked, now] = self.joined;
@@ -157,7 +159,10 @@ impl Sheets {
         for widget in Widget::ALL {
             let of = self.of(widget);
             // Also when it needed no other pictures.
-            if self.used[of] == self.asked[of].version && self.worn[widget] != newest[widget] {
+            if self.used[of] == self.asked[of].version
+                && (self.worn[widget] != newest[widget] || self.sizes[widget] != size)
+            {
+                self.sizes[widget] = size;
                 self.worn[widget] = newest[widget].clone();
                 self.ready[widget].iter_mut().for_each(|sheet| sheet.wear(&newest[widget].theme.game));
                 changed = true;

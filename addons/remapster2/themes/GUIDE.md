@@ -281,7 +281,7 @@ On the full map the cone is fainter now, ends after 60 yalms and has no lines al
 
 The home points, shops and all other markers are PNG files, such as `homepoint-1.png` and `itemshop.png`. `markers.toml` in the folder `data` of the addon says which marker has which picture. There are two ways to replace one:
 
-- **A PNG with the same name.** It has at most 96 by 96 pixels and 64 KB, and can be see-through. The map draws it pixel for pixel, with its own colours. A small picture always has its own size. One with a side of more than 48 pixels is a large one: it has exactly half its size on a screen less than 1620 high, and its own on a higher one, such as 4K.
+- **A PNG with the same name.** It has at most 96 by 96 pixels and 64 KB, and can be see-through. The map draws it with its own colours, and pixel for pixel when the player has set "Interface size" to 100%. At another size, such as the 75% that everybody starts with, it is that much smaller or larger. What follows is for 100%. A small picture always has its own size. One with a side of more than 48 pixels is a large one: it has exactly half its size on a screen less than 1620 high, and its own on a higher one, such as 4K.
 
   | you want at 1080 lines | draw | at 4K it has |
   |---|---|---|

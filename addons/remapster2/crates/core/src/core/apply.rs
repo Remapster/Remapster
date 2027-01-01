@@ -7,6 +7,8 @@ use crate::{
     map_look::Tone,
     minimap::Layout,
     parts::Part,
+    pin_window::PinWindow,
+    scale::{self, Scale},
     settings::{Choice, Settings},
     sheet,
     state::Name,
@@ -78,8 +80,8 @@ impl Core {
 
     fn find_places(&mut self) {
         self.dress();
-        self.layout = Layout::new(&self.themes[Widget::Minimap], self.screen);
-        self.strip = Strip::new(&self.themes[Widget::Compass], self.screen);
+        self.layout = Layout::new(&self.themes[Widget::Minimap], self.screen, self.sheets.sizes[Widget::Minimap]);
+        self.strip = Strip::new(&self.themes[Widget::Compass], self.screen, self.sheets.sizes[Widget::Compass]);
         if let Some(l) = &self.layout {
             let minimap = Reach::Round(l.reach);
             self.tiles.resize(minimap, self.window.as_ref().map_or(minimap, Window::reach));
@@ -104,7 +106,7 @@ impl Core {
         for widget in Widget::MAPS {
             self.looks[widget] = self.numbers.of(&self.sheets.worn[widget].looks[tone], self.behaviour.paper);
         }
-        self.window = Window::new(&self.themes[Widget::Fullmap], self.screen);
+        self.window = Window::new(&self.themes[Widget::Fullmap], self.screen, self.sheets.sizes[Widget::Fullmap]);
         // Most often both have the same pins, and then nothing is drawn again when another one shows.
         let [a, b] = Widget::MAPS.map(|w| (&self.themes[w], self.sheets.worn[w].pictures));
         let same = a.1 == b.1 && a.0.pins_as(b.0);
@@ -223,12 +225,24 @@ impl Core {
         }
     }
 
-    /// A theme that is worn from now on changes what everything looks like.
-    pub(super) fn upload_art(&mut self, to: &mut Vec<Upload>) {
-        let front = self.front();
+    /// How large the interface is on this screen, in percent.
+    pub(super) fn size(&self) -> f32 {
+        scale::fitting(self.behaviour.interface, self.screen[1] as f32)
+    }
+
+    /// A theme that is worn from now on changes what everything looks like, and so does another size of the interface.
+    pub(super) fn upload_art(&mut self, mouse: Option<[f32; 2]>, to: &mut Vec<Upload>) {
+        let (front, size, before) = (self.front(), self.size(), self.sheets.sizes[Widget::Fullmap]);
         let Some(files) = &self.files else { return };
-        if self.sheets.upload(front, &files.worn, to) {
+        if self.sheets.upload(front, &files.worn, size, to) {
             self.lay_out();
+            // All windows of ours have the pictures of the full map.
+            let by = self.sheets.sizes[Widget::Fullmap] / before;
+            if by != 1.0 {
+                (self.menu, self.list) = (None, None);
+                self.open.panel_mut().into_iter().for_each(|panel| panel.grow(by, mouse));
+                self.pins.window.iter_mut().for_each(PinWindow::forget);
+            }
             self.names.draw_again();
             self.pins.draw_again(false);
             self.moving.art.draw_again(false);
@@ -240,7 +254,7 @@ impl Core {
     pub(super) fn ask_for_art(&mut self, lost: bool) {
         let Some(files) = &self.files else { return };
         if lost {
-            self.sheets.forget(files.worn.clone());
+            self.sheets.forget(files.worn.clone(), scale::fitting(self.behaviour.interface, self.screen[1] as f32));
             self.names.forget();
             self.pins.draw_again(true);
             self.moving.art.draw_again(true);
@@ -250,19 +264,21 @@ impl Core {
         let words = &files.words.with_key(self.behaviour.open);
         let minimap = self.arranged(Widget::Minimap, &files.worn[Widget::Minimap]);
         let compass = self.arranged(Widget::Compass, &files.worn[Widget::Compass]);
-        let Some(layout) = Layout::new(&minimap, self.screen) else { return };
+        let (size, high) = (self.size(), self.screen[1] as f32);
+        let Some(layout) = Layout::new(&minimap, self.screen, size) else { return };
+        let scale = Scale::new(high, size);
         let shows_compass = self.behaviour.compass;
         let all = Widget::ALL.map(|widget| {
             let worn = &files.worn[widget];
             let (theme, pictures, tone) = (&worn.theme, worn.pictures, worn.drawn_in(self.tone));
             let art = match widget {
-                Widget::Minimap => layout.art(&minimap, words, &self.marks.pictures, pictures),
+                Widget::Minimap => layout.art(&minimap, words, scale, &self.marks.pictures, pictures),
                 Widget::Fullmap => ArtRequest {
                     widget,
                     files: pictures,
                     css: theme.css(),
                     map_css: theme.map_css(),
-                    items: sheet::items(widget, theme, words, layout.scale, &self.marks.pictures),
+                    items: sheet::items(widget, theme, words, scale, &self.marks.pictures),
                     ..Default::default()
                 },
                 Widget::Compass if shows_compass => ArtRequest {
@@ -270,7 +286,7 @@ impl Core {
                     files: pictures,
                     css: compass.css(),
                     map_css: compass.map_css(),
-                    items: sheet::items(widget, &compass, words, layout.scale, &[]),
+                    items: sheet::items(widget, &compass, words, scale, &[]),
                     ..Default::default()
                 },
                 Widget::Compass => ArtRequest { widget, ..Default::default() },

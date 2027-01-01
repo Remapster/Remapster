@@ -6,6 +6,7 @@ use crate::{
     pack::UNITS,
     paper::darkens,
     ruler,
+    scale::Scale,
     scan::{REST, Ready},
     sheet::{Icon, Pictures, Sheet, faint},
     state::{Action, Cell, Hold, Layer, Layers, ViewKind},
@@ -30,8 +31,10 @@ const LEAST_TRACK: f32 = 40.0;
 const GRID_LINE: f32 = 0.5;
 
 pub struct Window {
-    /// Pixels per pixel of a screen 1080 high.
+    /// Pixels per pixel of a screen 1080 high, in the size that the player has chosen.
     pub scale: f32,
+    /// The same without that size: for the zoom of the map.
+    pub screen_scale: f32,
     /// With its border.
     pub all: Rect,
     /// Where the map shows.
@@ -84,13 +87,14 @@ fn around(all: Rect, inner: Rect) -> [Rect; 4] {
 }
 
 impl Window {
-    /// `None` when the screen has no room for it.
-    pub fn new(theme: &Theme, screen: [u32; 2]) -> Option<Self> {
+    /// `None` when the screen has no room for it. `size`: that of the interface, in percent.
+    pub fn new(theme: &Theme, screen: [u32; 2], size: f32) -> Option<Self> {
         if !screen.iter().all(|s| (1..=16384).contains(s)) {
             return None;
         }
         let [w, h] = screen.map(|s| s as f32);
-        let (scale, sizes, full) = (h / 1080.0, theme.window, &theme.place);
+        let (of, sizes, full) = (Scale::new(h, size), theme.window, &theme.place);
+        let scale = of.ui();
         let px = |size: f32| (size * scale).round();
         let all = Rect { x: 0.0, y: 0.0, w, h }.inside([px(full.margin); 4]);
         let (band, header, strip) = (px(sizes.band), px(sizes.header + sizes.band), px(sizes.strip));
@@ -117,6 +121,7 @@ impl Window {
         let centre = track.y - from_line;
         Some(Self {
             scale,
+            screen_scale: of.screen,
             all,
             map,
             track,
@@ -140,9 +145,14 @@ impl Window {
     /// Behind the title, in windows like those of the game.
     fn title_bar(&self) -> Rect {
         let px = |size: f32| (size * self.scale).round();
-        let (all, band, line) = (self.all, px(self.sizes.band), px(5.0));
+        let (all, band, line, side) = (self.all, px(self.sizes.band), px(5.0), px(2.0));
         let top = if self.below { self.map.y + self.map.h + band } else { all.y } + line;
-        Rect { x: all.x + 2.0, y: top, w: all.w - 4.0, h: px(self.sizes.header + self.sizes.band) - band - line }
+        Rect {
+            x: all.x + side,
+            y: top,
+            w: all.w - 2.0 * side,
+            h: px(self.sizes.header + self.sizes.band) - band - line,
+        }
     }
 
     pub fn reach(&self) -> Reach {
@@ -496,7 +506,7 @@ mod tests {
     use crate::widget::Widget;
 
     fn window(screen: [u32; 2]) -> Option<Window> {
-        Window::new(&Theme::ours(Widget::Fullmap), screen)
+        Window::new(&Theme::ours(Widget::Fullmap), screen, 100.0)
     }
 
     /// In the strip no button and no part of the zoom lies on another one or outside.
@@ -521,12 +531,12 @@ mod tests {
     fn a_strip_without_room_shortens_the_zoom_and_then_moves_the_buttons() {
         let mut theme = Theme::ours(Widget::Fullmap);
         theme.window.track = 400.0;
-        let w = Window::new(&theme, [1280, 720]).unwrap();
+        let w = Window::new(&theme, [1280, 720], 100.0).unwrap();
         fits(&w);
         assert!(w.track.h < 390.0 * w.scale && w.step == (49.0 * w.scale).round(), "{} {}", w.track.h, w.step);
         (theme.window.tool, theme.window.gap) = (100.0, 40.0);
         for screen in [[1280, 720], [1920, 1080], [400, 200]] {
-            let w = Window::new(&theme, screen).unwrap();
+            let w = Window::new(&theme, screen, 100.0).unwrap();
             fits(&w);
             assert!((w.track.h - LEAST_TRACK * w.scale).abs() <= 1.0 && w.step < 100.0 * w.scale);
         }
@@ -589,7 +599,7 @@ mod tests {
             let mut theme = Theme::ours(Widget::Fullmap);
             theme.place.header_below = below;
             theme.place.strip_right = right;
-            let w = Window::new(&theme, [1920, 1080]).unwrap();
+            let w = Window::new(&theme, [1920, 1080], 100.0).unwrap();
             assert_eq!([w.map.w, w.map.h], [usual.map.w, usual.map.h]);
             fits(&w);
             let (lists, up) = w.lists();
