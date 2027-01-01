@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -118,7 +118,32 @@
    "new_remarks": [
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "30cb267cff2546e08aac7a3742d175088b750e8d",
+      "drawing.svg": "1155772f6e2c698b762baac9902e6cb1bb191050",
+      "labels.json": "c21f5ea507f4ec9046742469028439bfaa8d7541",
+      "map.svg": "055a78bbf1df7f5b6809f91d030d687f12b4d78e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "data",
+       "cell": "H-2/a1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The line under the title calls the whole gully West Entrance"
+      }
+     ],
+     "remarks": {
+      "decorator:ticket-2026-12-31": "505155ea2c8c"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -127,7 +152,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "decorator:ticket-2026-12-31": "505155ea2c8c"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "05d15e16cb06f9c564fdd5501b404b8b35f40565",
+      "frame.json": "d1e800448f31c86a3044f5c06cb8d800aa0ea5f8",
+      "walkable.geojson": "9288dbbd3df40bbf945f88e2b8f7c07ac85fa7f5"
+     },
+     "cartographer": {
+      "edges.geojson": "187dc91565c47f7df542aca2990cea0b4f400b9e",
+      "features.geojson": "05d15e16cb06f9c564fdd5501b404b8b35f40565",
+      "frame.json": "d1e800448f31c86a3044f5c06cb8d800aa0ea5f8",
+      "trim.json": "062d22cbc4e58e53c235f785f92d091f353d1fa7",
+      "walkable.geojson": "9288dbbd3df40bbf945f88e2b8f7c07ac85fa7f5"
+     },
+     "decorator": {
+      "decorator.feedback.json": "894eb9d401a95d0af60d5b100eea13efb44dcbcf",
+      "drawing.svg": "1155772f6e2c698b762baac9902e6cb1bb191050",
+      "edges.geojson": "187dc91565c47f7df542aca2990cea0b4f400b9e",
+      "features.geojson": "05d15e16cb06f9c564fdd5501b404b8b35f40565",
+      "frame.json": "d1e800448f31c86a3044f5c06cb8d800aa0ea5f8",
+      "trim.json": "062d22cbc4e58e53c235f785f92d091f353d1fa7",
+      "walkable.geojson": "9288dbbd3df40bbf945f88e2b8f7c07ac85fa7f5"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -155,6 +213,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1779; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
