@@ -53,12 +53,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "07c340eb12c400353e086bf4286fc27f4ca421da",
+    "edges.geojson": "75ee5cd62e89fc6438dd4fa5bf486751628e61de",
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "trim.json": "dfae4257bbc007365551614997b16ba1335da567",
+    "walkable.geojson": "1c86b59bdf12f7922bfee179336e2ddca6742ba1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "pools-as-floor",
-   "text": "The floor is one piece and runs on over the walked pools (west half of both caverns, the southwest tunnel, the bend at H-8, the puddles), because the game map draws plain ground there and people walk through them. Water drawn under this floor would be hidden. If the pools are to show as water, the cartographer has to cut them out of floor-1 first: send it back for that.",
+   "id": "pools-cut",
    "applies_to": {
     "box": [
      744,
@@ -67,17 +84,74 @@
      1345
     ]
    },
+   "text": "Three pools are cut out of the floor, for remark ticket-2026-12-31: the west half of the north cavern round (1082, 755); the bend round (1014, 960), a closed hole in floor-1; the west half of the south cavern round (930, 1265) with the tunnel to 176/4 up to y 1152. Each needs rm-f-pond. Water lies under the floor, so a fill may run on under the banks, but where a pool meets the cave wall directly it must end on that wall line. The shores are wall-3 to wall-16, all data-landing, since people wade in and out. This replaces the older handoffs that called the pools floor.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "tunnel-ledges",
-   "text": "Four ledges the game map does not show: drops of about 1.1 to 2 yalm on the way down to the south cavern. They cross the way from wall to wall on purpose, because the steps do. At the east end of ledge-1 and the west end of ledge-3 the last few px are steep ground and not a step, too narrow for a way. People get down over them; whether they can get back up is not known from the data. They are no stairs.",
+   "id": "pools-are-ways",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     744,
+     632,
+     1270,
+     1345
+    ]
+   },
+   "text": "The water cuts the floor into pieces: the north passage, the two halves of the map and the banks along the walls. People wade from one to the other, so these islands are no mistake and no wall stands between them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pool-at-cut",
+   "applies_to": {
+    "box": [
+     744,
+     1104,
+     792,
+     1160
+    ]
+   },
+   "text": "At y 1152 this map's data ends, and the water with a straight light line, wall-12. In the 3D view the same pebble bed and its banks run on towards 176/4. The short way past the passage is plain floor all the same: with floor only on the banks, compose drew dark walls along both sides of each bank, and with no line at the cut it drew a wall across the way.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-puddles",
+   "applies_to": {
+    "box": [
+     1020,
+     728,
+     1200,
+     1320
+    ]
+   },
+   "text": "Six small puddles in the two caverns, each under 50 square yalms, stay plain floor, as remark ticket-2026-12-31 allows: (1178, 790), (1167, 739), (1147, 755), (1050, 1258), (1039, 1309), (1019, 1293). The two largest are about 47 square yalms. Water drawn there would be hidden by the floor.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      1005,
@@ -86,6 +160,8 @@
      1142
     ]
    },
+   "id": "tunnel-ledges",
+   "text": "Four ledges the game map does not show: drops of about 1.1 to 2 yalm on the way down to the south cavern. They cross the way from wall to wall on purpose, because the steps do. At the east end of ledge-1 and the west end of ledge-3 the last few px are steep ground and not a step, too narrow for a way. People get down over them; whether they can get back up is not known from the data. They are no stairs.",
    "for": [
     "decorator",
     "reviewer"
@@ -95,8 +171,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rock-door",
-   "text": "Door _4w9 is two short straight lines across the tunnel, wall-1 and wall-2, with an opening of 15 px, as on the other maps of the zone. The game map draws no door there.",
    "applies_to": {
     "box": [
      1132,
@@ -105,6 +179,8 @@
      905
     ]
    },
+   "id": "rock-door",
+   "text": "Door _4w9 is two short straight lines across the tunnel, wall-1 and wall-2, with an opening of 15 px, as on the other maps of the zone. The game map draws no door there.",
    "for": [
     "decorator",
     "reviewer"
@@ -114,8 +190,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "southwest-tunnel",
-   "text": "The tunnel to 176/4 is not on the game map, which closes the cavern in the west. It is in the data and drawn on purpose. The shelf in its bend, 1.4 to 2.2 yalm over the way, has two ledges, open between them at about (781, 1196) where the ground slopes. The narrower banks along the water have no line.",
    "applies_to": {
     "box": [
      744,
@@ -124,17 +198,17 @@
      1270
     ]
    },
+   "id": "southwest-tunnel",
+   "text": "The tunnel to 176/4 is not on the game map, which closes the cavern in the west. It is in the data and drawn on purpose. Its middle is water (see pools-cut). The shelf in its bend, 1.4 to 2.2 yalm over the way, keeps its two ledges; between them, at about (781, 1196), the ground slopes and the edge is a light shore line.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "wall-shafts",
-   "text": "The narrow holes high in the rock round the west ends of both caverns, and the two low roped-off hollows at (1128, 695) and (999, 1352), are left out on purpose: the wall runs across their mouths, as on 176/1 and 176/4. The data counts them as walkable floor.",
    "applies_to": {
     "box": [
      872,
@@ -143,6 +217,8 @@
      1364
     ]
    },
+   "id": "wall-shafts",
+   "text": "The narrow holes high in the rock round the west ends of both caverns, and the two low roped-off hollows at (1128, 695) and (999, 1352), are left out on purpose: the wall runs across their mouths, as on 176/1 and 176/4. The data counts them as walkable floor.",
    "for": [
     "reviewer"
    ],
@@ -151,9 +227,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tunnel-steps-island",
-   "meant": true,
-   "text": "The floor between the ledges is shut off on the drawing because the steps cross the whole way. People coming from the north drop down through it, so it is reached and no mistake.",
    "applies_to": {
     "box": [
      1008,
@@ -162,6 +235,9 @@
      1144
     ]
    },
+   "id": "tunnel-steps-island",
+   "meant": true,
+   "text": "The floor between the ledges is shut off on the drawing because the steps cross the whole way. People coming from the north drop down through it, so it is reached and no mistake.",
    "for": [
     "decorator",
     "reviewer"
@@ -215,6 +291,22 @@
    },
    "outputs": {
     "drawing.svg": "7f4d04f3c78e739aee6cbf47c0e78027338c3a70"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "07c340eb12c400353e086bf4286fc27f4ca421da",
+    "edges.geojson": "75ee5cd62e89fc6438dd4fa5bf486751628e61de",
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "trim.json": "dfae4257bbc007365551614997b16ba1335da567",
+    "walkable.geojson": "1c86b59bdf12f7922bfee179336e2ddca6742ba1"
+   },
+   "outputs": {
+    "drawing.svg": "aa009aa1cef79968747c3ecdce1db7639adbafb9"
    }
   }
  ]
