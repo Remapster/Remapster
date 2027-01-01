@@ -80,6 +80,25 @@
     "whole": "Same hall, ramp, planks, rocks and way to 42/2 as the original; game map and walkable floor show no other way, wall or water. The two gone exits have no name or arrow. Only the small name Dynamis - Tavnazia should not have come over from the original."
    },
    "summary": "The drawing is right: both tunnels end at their closing walls with nothing drawn behind them, and the hall, ramp, rocks and the way at H-8/a4 are as on the approved original. One name came over from the original that is wrong here: Dynamis - Tavnazia, this map's own zone, stands beside the closed south tunnel as if a way led there."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2027-01-01T07:25Z",
+   "reviewed": {
+    "decor.svg": "662445b22750c89746f7a0ed299f8340f535fdd5",
+    "drawing.svg": "299d1fe9f63c53576e9231eb6d07239a38d7fd22",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c687621fa54af5fbcb46cc08fa486d5a95a21afe"
+   },
+   "coverage": {
+    "G-8": "Bare paper, no change. Clean.",
+    "H-8": "Hall, ramp, planks, three rocks and the way to 42/2 at a4 are unchanged and as on the original. Clean.",
+    "I-8": "Only wall-t9c31f of the north tunnel in a1, unchanged. Clean.",
+    "G-9": "Bare paper but for the faded end of the way at floor-3 in the corner, unchanged. Clean.",
+    "H-9": "The label door.dynamis is gone and left no trace. wall-10 still closes the tunnel and joins both side walls. The marker of F003 is still south of it."
+   },
+   "summary": "The name Dynamis - Tavnazia is gone from beside the closed south tunnel, and nothing else in the drawing changed. The map is right as it stands: both tunnels end at their closing walls and the rest is as on the approved original. One low question for the editors is left, the marker outside the drawn floor."
   }
  ],
  "findings": [
@@ -188,6 +207,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "features.geojson still has dynamis_threshold at (1035, 1113), 14 px south of wall-10 on bare paper, and no editor has answered yet. It stays a question for the editors; the drawing is right."
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "features.geojson still has dynamis_threshold at (1035, 1113), south of wall-10 on bare paper, and no editor has answered yet. It stays a question for the editors; the drawing is right."
     }
    ]
   },
@@ -206,7 +232,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The map names its own zone as a way at the closed south tunnel",
@@ -228,6 +254,13 @@
      "changed": [
       "door.dynamis"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "door.dynamis is out of labels.json and map.svg, with its glow, and no other name stands in its place. Walls and floor are unchanged."
     }
    ]
   }

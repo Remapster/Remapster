@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -270,6 +270,31 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "662445b22750c89746f7a0ed299f8340f535fdd5",
+      "drawing.svg": "299d1fe9f63c53576e9231eb6d07239a38d7fd22",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "c687621fa54af5fbcb46cc08fa486d5a95a21afe"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "data",
+       "cell": "H-9/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The marker dynamis_threshold lies outside the drawn floor"
+      }
+     ],
+     "remarks": {
+      "cartographer:north-gate-closed": "785afbb6c106",
+      "cartographer:south-tunnel-closed": "1476ecf336d8"
+     }
     }
    ],
    "ticket": true,
@@ -278,7 +303,42 @@
    ],
    "done": [
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:north-gate-closed",
+     "cartographer:south-tunnel-closed"
+    ],
+    "remarks": {
+     "cartographer:north-gate-closed": "785afbb6c106",
+     "cartographer:south-tunnel-closed": "1476ecf336d8"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ddddbe4a6c24618faa7f3c2197f2268f28a13f78",
+      "frame.json": "e788a88a4e3959039a3542d92fd706e661700e79",
+      "walkable.geojson": "8a74f8525b1cc47849e066ad7daf3d9a80466a10"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "9d66c9d818395b4fc10d129e745d62e2cb892a0c",
+      "edges.geojson": "1c42f388917c49c1308be1861b376f05f1dff3b3",
+      "features.geojson": "ddddbe4a6c24618faa7f3c2197f2268f28a13f78",
+      "frame.json": "e788a88a4e3959039a3542d92fd706e661700e79",
+      "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91",
+      "walkable.geojson": "8a74f8525b1cc47849e066ad7daf3d9a80466a10"
+     },
+     "decorator": {
+      "drawing.svg": "299d1fe9f63c53576e9231eb6d07239a38d7fd22",
+      "edges.geojson": "1c42f388917c49c1308be1861b376f05f1dff3b3",
+      "features.geojson": "ddddbe4a6c24618faa7f3c2197f2268f28a13f78",
+      "frame.json": "e788a88a4e3959039a3542d92fd706e661700e79",
+      "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91",
+      "walkable.geojson": "8a74f8525b1cc47849e066ad7daf3d9a80466a10"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -336,6 +396,16 @@
    "by": "reviewer",
    "at": "2027-01-01",
    "what": "loop 4 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }
