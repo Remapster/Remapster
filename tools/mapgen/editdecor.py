@@ -80,6 +80,7 @@ KINDS = {
     'gate': ('Line of a shut gate', 'decorations', 'rm-f-ink', True),
     'gate_locked': ('Yellow of a locked gate', 'decorations', 'rm-f-gate_locked', True),
     'covered': ('Covered edge, dashed', 'landmarks', 'rm-s-trail', False),
+    'barrier': ('Barrier across a way', 'decorations', 'rm-f-barrier rm-s-barrier', True),
     'stair': ('Stair tread', 'stairs', 'rm-s-stair', False),
 }
 COMMON = {'id', 'class', 'fill', 'fill-rule', 'data-layer', 'data-name', 'data-tree', 'data-chain', 'data-unreached', 'data-sub-area', BY_HAND}

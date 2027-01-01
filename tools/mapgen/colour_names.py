@@ -26,14 +26,15 @@ SVG = V.SVG
 PALETTE = {'paper': 'paper', 'floor_built': 'floor', 'floor_field': 'ground', 'floor_edge': 'ground_edge', 'road': 'road', 'building': 'building',
            'edge_glow': 'pit', 'pit': 'pit', 'snow': 'snow', 'sand': 'sand', 'lava': 'lava', 'ink': 'wall', 'ink_deco': 'drawing',
            'water': 'water', 'water_city': 'water', 'water_line': 'water_line', 'pond': 'pond', 'vegetation': 'grass', 'tree': 'tree', 'palm': 'palm',
-           'canopy': 'canopy', 'rock': 'rock', 'mountain_wash': 'mountain', 'crystal': 'crystal', 'one_way': 'one_way', 'gate_locked': 'building', 'one_way_light': 'one_way_edge',
+           'canopy': 'canopy', 'rock': 'rock', 'mountain_wash': 'mountain', 'crystal': 'crystal', 'one_way': 'one_way', 'barrier': 'one_way', 'gate_locked': 'building',
+           'one_way_light': 'one_way_edge',
            'label': 'way_out', 'label_residential': 'way_home', 'grid_shade': 'grid'}
 # The waves of the portals (L-06) have no name: their colour says which portal it is, so a theme leaves it as it is.
 KEPT = {'wave_red', 'wave_green', 'wave_blue', 'wave_purple'}
 # Of the classes for lines, whose names are not those of their colours.
 LINES = {'wall': 'wall', 'wall_built': 'wall', 'building': 'wall', 'room': 'wall', 'room_below': 'wall', 'step': 'wall', 'stair': 'stairs',
          'slope': 'stairs', 'water_edge': 'water_edge', 'decoration': 'drawing', 'detail': 'drawing', 'trail': 'trail', 'ripple': 'water_line',
-         'highlight': 'paper', 'leader': 'way_out', 'grid': 'grid', 'jump': 'one_way'}
+         'highlight': 'paper', 'leader': 'way_out', 'grid': 'grid', 'jump': 'one_way', 'barrier': 'wall'}
 SYMBOLS = {'tree': 'tree', 'conifer': 'tree', 'palm': 'tree', 'canopy': 'tree', 'wood': 'tree', 'rock': 'rock', 'mountain': 'mountain', 'hill': 'mountain',
            'bush': 'tree', 'high': 'mountain', 'pine': 'tree'}          # by the first word of the stencil's name
 SHAPES = {'tree': 'tree', 'palm': 'tree', 'canopy': 'tree', 'rock': 'rock'}
