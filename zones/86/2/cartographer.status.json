@@ -19,31 +19,47 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "e17514bb8f444f0f7456ec744117ec7a0313b8cb",
+    "edges.geojson": "2ed9d09e553d17f9a6d10222106f736e17774dcc",
+    "features.geojson": "12b9939ab1bbf3edfc79126a293a574313d7c1f9",
+    "frame.json": "60cb10a014f5bf2ffb04cb3887c366a128b99f40",
+    "trim.json": "288bb67849f9921140d9163d8d90b0abdd0d9941",
+    "walkable.geojson": "575330fb738d098a027b359bcb9c8e9c8e284d0f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "hollow-is-floor",
-   "text": "The dark hollow in the north-east is drawn as plain floor, as on the game map. The data flags it as water, but the pictures show dry sand about 1 yalm lower, and it is the only way to the passage to 86/3. Draw no water here.",
+   "id": "hollow-is-pond",
    "applies_to": {
     "box": [
      1096,
-     976,
-     1124,
+     986,
+     1120,
      1016
     ]
    },
+   "text": "The hollow in the north-east is a pond now (ticket-2026-12-31, W-12); this replaces the earlier entry hollow-is-floor. The brief lists it under Hollows with water, deep, as two hollows that are one sheet of water here. The floor is cut out and the decorator fills it with rm-f-pond, shape: M1099,1010 L1099,997 L1100,992 L1107,989 L1113,990 L1117,997 L1115,1002 L1111,1008 L1110,1014 L1107,1012 L1101,1013 Z. The shore lines are drawn already (wall-2, wall-3, wall-4): add no second edge. The water reaches from wall to wall across the only way to 86/3, so the west and east shores are light landing lines in place of the closed wall line of W-12, and no wall crosses. Game map and 3D view show no water there: that is known.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "side-holes-closed",
-   "text": "The wall runs past two small dark holes in the rock at the north end of the west chamber, about (922, 1000) and (937, 1000). They are not on the game map and are no passages in the brief.",
    "applies_to": {
     "box": [
      914,
@@ -52,6 +68,8 @@
      1012
     ]
    },
+   "id": "side-holes-closed",
+   "text": "The wall runs past two small dark holes in the rock at the north end of the west chamber, about (922, 1000) and (937, 1000). They are not on the game map and are no passages in the brief.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "side-holes-closed-east",
-   "text": "The wall runs past two dark holes beside the hollow, about (1120, 984) and (1104, 1020). They are not on the game map and are no passages in the brief.",
    "applies_to": {
     "box": [
      1099,
@@ -71,17 +87,17 @@
      1026
     ]
    },
+   "id": "side-holes-closed-east",
+   "text": "The wall runs past two dark holes beside the hollow, about (1120, 984) and (1104, 1020). They are not on the game map and are no passages in the brief. The brief's Water table has 41 square yalms of water in the hole at (1120, 984): it lies behind the wall, an unseen wall closes its mouth, and it is not in the table Hollows with water, so none is drawn.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "passages-open",
-   "text": "The ways to 86/1 (west), 86/7 (south) and 86/3 (east) are open, with a short straight way past each. The game map draws a closed rim there; the brief lists a door at each, and in 3D a rock slab fills it. The short ways do not follow the exact shape of the neighbour maps.",
    "applies_to": {
     "box": [
      860,
@@ -90,6 +106,8 @@
      1188
     ]
    },
+   "id": "passages-open",
+   "text": "The ways to 86/1 (west), 86/7 (south) and 86/3 (east) are open, with a short straight way past each. The game map draws a closed rim there; the brief lists a door at each, and in 3D a rock slab fills it. The short ways do not follow the exact shape of the neighbour maps.",
    "for": [
     "decorator",
     "reviewer"
@@ -99,8 +117,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "low-rock-steps",
-   "text": "The low rock steps and boulders inside the cave have no line. They are short pieces, mostly 1 to 1.5 yalm high, the game map shows none, and the walkable floor runs on round or over them. The drops report lists them.",
    "applies_to": {
     "box": [
      909,
@@ -109,6 +125,8 @@
      1140
     ]
    },
+   "id": "low-rock-steps",
+   "text": "The low rock steps and boulders inside the cave have no line. They are short pieces, mostly 1 to 1.5 yalm high, the game map shows none, and the walkable floor runs on round or over them. The drops report lists them.",
    "for": [
     "decorator",
     "reviewer"
@@ -118,11 +136,11 @@
    "at": "2026-12-28"
   },
   {
-   "id": "pillar",
-   "text": "The closed line in the middle of the west chamber is a solid rock pillar, also on the game map. It is no hole and no pit.",
    "applies_to": {
     "feature": "wall-t92658"
    },
+   "id": "pillar",
+   "text": "The closed line in the middle of the west chamber is a solid rock pillar, also on the game map. It is no hole and no pit.",
    "for": [
     "decorator",
     "reviewer"
@@ -146,6 +164,22 @@
    },
    "outputs": {
     "drawing.svg": "ed4204409c4d31099d0fbc7fbe016923e2c7671b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "e17514bb8f444f0f7456ec744117ec7a0313b8cb",
+    "edges.geojson": "2ed9d09e553d17f9a6d10222106f736e17774dcc",
+    "features.geojson": "12b9939ab1bbf3edfc79126a293a574313d7c1f9",
+    "frame.json": "60cb10a014f5bf2ffb04cb3887c366a128b99f40",
+    "trim.json": "288bb67849f9921140d9163d8d90b0abdd0d9941",
+    "walkable.geojson": "575330fb738d098a027b359bcb9c8e9c8e284d0f"
+   },
+   "outputs": {
+    "drawing.svg": "cfe4bebf293d7f7f7c461e5d1b65ee7417cb9f5b"
    }
   }
  ]
