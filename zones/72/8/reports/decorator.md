@@ -1,15 +1,14 @@
-# Decorator, map 72/8, r0 of the regeneration run
+# Decorator, map 72/8, r0 of the regeneration run for the pale terrace
+
+Nothing in `decor.svg` or `labels.json` changed. The ticket concerns the outer wall of the low terrace in I-8, which is the cartographer's and is pale in the drawing now. In the preview it shows pale; the ledge, the walls of the hall and the two pillars keep full strength. No decor of mine lies on the terrace.
 
 Remarks:
-- no-drop-low-hall: done. The arrow one-way-hall-drop was already out of the file on master; it stays out, and no other one is drawn. In the preview the ledge line runs through without a gap.
-- platform-stencil: done. Both platforms are the stencil `teleporter-aht-urhgan`, upright, 20 px square, middles at 1066,982 and 1093,1024. The four old shapes basin-north, basin-north-disc, basin-east and basin-east-disc are out. Over the texture both lie on the platforms.
+- no-drop-low-hall: still followed. No arrow at the ledge, and the ledge line has no gap.
+- platform-stencil: still followed. Both platforms are the stencil `teleporter-aht-urhgan`, upright, 20 px square, middles at 1066,982 and 1093,1024.
 
-No open findings. Unchanged:
-- Water: none. The game map and the data show none.
-- Stairs: one flight in the corridor, x 950 to 970, five lines.
-- Labels: the exit Bhaflau Thickets, in one line above the grid line, with its arrow.
+No open findings. The checks of labels, leaders and decor are clean.
 
-Left out: the lattices in the floor (ornament, walked over), and what lies past the east arc.
+Changed: the handoff entry no-drop-arrow. It left the paler lines open; Akaden has decided them, so it now says that they are meant.
 
 Unsure of:
-- Nobody can drop into the lower east part, so it may be out of reach altogether. Its lines are full ones; whether they should be paler (F-03) is in the handoff, for the cartographer and the reviewer.
+- Whether the terrace looks the same as on the other eleven maps of the zone: this folder has only this map.
