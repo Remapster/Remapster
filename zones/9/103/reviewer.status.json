@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,14 +68,65 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #1768",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d03d17e52434f4f2df81c71a265d3b9132ffd4c9",
+      "drawing.svg": "4c533d19b4926d05ce9c519453b80c170e6e59a3",
+      "labels.json": "64dc9f303fa76fe1649515e0cf00f4b5af3a805f",
+      "map.svg": "8de34bb6b41ffd25dc322269c3de2f192893448c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-6/b2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The low steps round the north hall are missing"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
    ],
    "done": [
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8ceeeef3f71451a9cdf1a674571f8a881e9563b6",
+      "frame.json": "9ebb52562e494a176ed1d042d08f51b5ef1897cf",
+      "walkable.geojson": "a7a12a68b76b740462cf1cd1cd44814adc86ca28"
+     },
+     "cartographer": {
+      "edges.geojson": "721ac8d86b15a5db14b2b832262d1a27e4ea23d7",
+      "features.geojson": "8ceeeef3f71451a9cdf1a674571f8a881e9563b6",
+      "frame.json": "9ebb52562e494a176ed1d042d08f51b5ef1897cf",
+      "trim.json": "8678485ffefa42b9782bcd7f6d64b91faedfbe72",
+      "walkable.geojson": "a7a12a68b76b740462cf1cd1cd44814adc86ca28"
+     },
+     "decorator": {
+      "drawing.svg": "4c533d19b4926d05ce9c519453b80c170e6e59a3",
+      "edges.geojson": "721ac8d86b15a5db14b2b832262d1a27e4ea23d7",
+      "features.geojson": "8ceeeef3f71451a9cdf1a674571f8a881e9563b6",
+      "frame.json": "9ebb52562e494a176ed1d042d08f51b5ef1897cf",
+      "trim.json": "8678485ffefa42b9782bcd7f6d64b91faedfbe72",
+      "walkable.geojson": "a7a12a68b76b740462cf1cd1cd44814adc86ca28"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -98,6 +149,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1768; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
