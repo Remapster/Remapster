@@ -1,41 +1,44 @@
 {
  "format": "remapster-run-record/1",
  "map": "169/1",
- "run": "2026-12-31T04:18:35",
- "ended": "2026-12-31T04:28:17",
+ "run": "2026-12-31T21:23:29",
+ "ended": "2026-12-31T21:43:11",
  "outcome": "ended",
  "end": "r0: no open medium+",
- "mapgen": "ea3cd00c",
+ "mapgen": "57235594",
  "launcher": "claude-p",
  "sessions": [
-  {"role": "decorator", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-31T04:20:53", "s": 137.7, "api_s": 62.8, "turns": 21, "tokens": {"input": 20, "cache_write": 73229, "cache_read": 476419, "output": 6582, "thinking": 2042}, "cost_usd": 0.8128, "refused": false, "crashed": []},
-  {"role": "reviewer", "round": 0, "part": 1, "why": "review", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-31T04:25:09", "s": 159.8, "api_s": 115.3, "turns": 51, "tokens": {"input": 36, "cache_write": 146663, "cache_read": 1451597, "output": 11243, "thinking": 2248}, "cost_usd": 1.6886, "refused": false, "crashed": []}
+  {"role": "cartographer", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-31T21:24:52", "s": 433.8, "api_s": 142.5, "turns": 43, "tokens": {"input": 36, "cache_write": 117005, "cache_read": 1309600, "output": 16968, "thinking": 4948}, "cost_usd": 1.5375, "refused": false, "crashed": []},
+  {"role": "decorator", "round": 0, "part": 1, "why": "findings", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-31T21:32:13", "s": 369.5, "api_s": 156.3, "turns": 38, "tokens": {"input": 30, "cache_write": 133989, "cache_read": 1351190, "output": 16982, "thinking": 8500}, "cost_usd": 1.6819, "refused": false, "crashed": []},
+  {"role": "reviewer", "round": 0, "part": 1, "why": "review", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-31T21:39:40", "s": 182.0, "api_s": 109.1, "turns": 54, "tokens": {"input": 38, "cache_write": 166712, "cache_read": 1871378, "output": 12183, "thinking": 2553}, "cost_usd": 1.9518, "refused": false, "crashed": []}
  ],
  "steps": [
-  {"step": "lock wait", "start": "2026-12-31T04:18:35", "s": 49.5},
-  {"step": "setup", "start": "2026-12-31T04:19:31", "s": 77.3, "ok": true, "parts": {"brief": 2.1, "floor": 32.3, "geometry": 6.8, "texture": 35.0}},
-  {"step": "commit", "start": "2026-12-31T04:20:48", "s": 1.2},
-  {"step": "agent-in", "role": "decorator", "start": "2026-12-31T04:20:49", "s": 4.0},
-  {"step": "agent-out", "role": "decorator", "start": "2026-12-31T04:23:11", "s": 0.8},
-  {"step": "commit", "start": "2026-12-31T04:23:12", "s": 0.3},
-  {"step": "compose", "start": "2026-12-31T04:23:12", "s": 14.5, "ok": true},
-  {"step": "commit", "start": "2026-12-31T04:23:27", "s": 0.2},
-  {"step": "agent-in", "role": "reviewer", "start": "2026-12-31T04:23:27", "s": 8.9},
-  {"step": "lock wait", "role": "reviewer", "start": "2026-12-31T04:23:36", "s": 60.8},
-  {"step": "cells", "role": "reviewer", "start": "2026-12-31T04:24:37", "s": 32.0},
-  {"step": "agent-out", "role": "reviewer", "start": "2026-12-31T04:27:50", "s": 0.4},
-  {"step": "commit", "start": "2026-12-31T04:27:50", "s": 0.1},
-  {"step": "picture", "start": "2026-12-31T04:27:50", "s": 9.9, "ok": true},
-  {"step": "compare", "start": "2026-12-31T04:28:00", "s": 1.7, "ok": true},
-  {"step": "debrief", "start": "2026-12-31T04:28:02", "s": 15.6, "ok": true, "cost_usd": 0.099879, "sessions": 2, "from_reports": 0, "part": 1}
+  {"step": "lock wait", "start": "2026-12-31T21:23:29", "s": 16.9},
+  {"step": "setup", "start": "2026-12-31T21:23:46", "s": 62.5, "ok": true, "parts": {"brief": 1.8, "floor": 24.8, "geometry": 4.1, "texture": 30.7}},
+  {"step": "commit", "start": "2026-12-31T21:24:49", "s": 0.2},
+  {"step": "agent-in", "role": "cartographer", "start": "2026-12-31T21:24:49", "s": 3.4},
+  {"step": "agent-out", "role": "cartographer", "start": "2026-12-31T21:32:07", "s": 0.5},
+  {"step": "commit", "start": "2026-12-31T21:32:07", "s": 0.3},
+  {"step": "agent-in", "role": "decorator", "start": "2026-12-31T21:32:08", "s": 5.4},
+  {"step": "agent-out", "role": "decorator", "start": "2026-12-31T21:38:23", "s": 0.5},
+  {"step": "commit", "start": "2026-12-31T21:38:24", "s": 0.6},
+  {"step": "compose", "start": "2026-12-31T21:38:24", "s": 14.2, "ok": true},
+  {"step": "commit", "start": "2026-12-31T21:38:38", "s": 0.2},
+  {"step": "agent-in", "role": "reviewer", "start": "2026-12-31T21:38:38", "s": 7.7},
+  {"step": "cells", "role": "reviewer", "start": "2026-12-31T21:38:46", "s": 53.8},
+  {"step": "agent-out", "role": "reviewer", "start": "2026-12-31T21:42:43", "s": 0.8},
+  {"step": "commit", "start": "2026-12-31T21:42:44", "s": 0.5},
+  {"step": "picture", "start": "2026-12-31T21:42:44", "s": 13.4, "ok": true},
+  {"step": "compare", "start": "2026-12-31T21:42:58", "s": 1.9, "ok": true},
+  {"step": "debrief", "start": "2026-12-31T21:43:00", "s": 11.2, "ok": true, "cost_usd": 0.179822, "sessions": 3, "from_reports": 0, "part": 1}
  ],
  "rounds": [
-  {"loop": 3, "round": 0, "open": {"critical": 0, "high": 0, "low": 2, "medium": 0}, "sent_back_to": null, "sends": 1, "cells_needed": 24, "cells_opened": 24}
+  {"loop": 4, "round": 0, "open": {"critical": 0, "high": 0, "low": 0, "medium": 0}, "sent_back_to": null, "sends": 1, "cells_needed": 23, "cells_opened": 23}
  ],
  "files": {
-  "cartographer": {"run": "2026-12-27T01:48:39", "files": {"holes.py": 200, "wk.py": 786, "wk2.py": 1145, "build_b.py": 11268, "build.py": 12659, "finish.txt": 10365, "lines.txt": 19539}, "left_out": {}, "left_out_n": 0},
-  "decorator": {"run": "2026-12-31T04:18:35", "files": {}, "left_out": {}, "left_out_n": 0},
-  "reviewer": {"run": "2026-12-31T04:18:35", "files": {"add.py": 386}, "left_out": {}, "left_out_n": 0},
+  "cartographer": {"run": "2026-12-31T21:23:29", "files": {"r.sh": 474, "h.py": 490, "r0.py": 555, "r0b.py": 1552}, "left_out": {}, "left_out_n": 0},
+  "decorator": {"run": "2026-12-31T21:23:29", "files": {"r0.sh": 116, "ponds.sh": 475}, "left_out": {}, "left_out_n": 0},
+  "reviewer": {"run": "2026-12-31T21:23:29", "files": {}, "left_out": {}, "left_out_n": 0},
   "surveyor": {"run": "2026-12-27T01:48:39", "files": {}, "left_out": {}, "left_out_n": 0}
  }
 }
