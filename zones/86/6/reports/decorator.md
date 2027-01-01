@@ -1,21 +1,17 @@
-# Decorator, map 86/6 (Everbloom Hollow), round r0
+# Decorator, map 86/6 (Everbloom Hollow)
 
-There were no remarks and no findings.
+## Round r0, regeneration ticket of 2026-12-31
 
-- **Water, landmarks, decorations:** none drawn. The game map shows only the outline of the cave.
-- **Stairs:** none. The floor changes height over sand and rock, and the texture shows no treads.
-- **Labels:** none. The game map prints only the zone's title, there are no exits, and passages get no label.
-- **Checks:** I looked at the preview beside the game map. `decor-check`, `labels` and `reach` report nothing.
+- **ticket-2026-12-31: carried out.** It holds: the brief's table Hollows with water lists the dark patch at (972, 997) to (995, 1013), with deep water. It is now a pond, `water.pond`, in the pond colour. It follows the gap the cartographer left in the floor, from wall to wall. The two shores are the cartographer's light lines. I drew no edge of my own, and the way through stays open.
+- **The table's other point, (999, 994),** lies in the northeast side hole. The wall passes its mouth on purpose (F002), so no water is drawn there and the pond ends at the wall.
+- **Landmarks, decorations, stairs, labels:** none, as before. The game map draws only the outline of the cave and prints no name but the zone's title. There are no exits, and passages get no label.
+- **Checks:** I looked at the preview of the whole cave, and at the pond beside the game map, the texture and the floor data. `decor-check`, `labels` and `reach` report nothing.
 
 ## Unsure
 
-- The dark patch at (972, 997) to (995, 1013) was handed on as dry sand. In the 3D view it could be a shallow, clear pool, and the data flags it as water. The game map shows plain ground, so it is not drawn.
+- The game map and the texture show dark, bare ground where the pond is. That it is water rests on the floor data and W-12 alone.
 - Plants grow in the cave. They are left out because the game map draws none.
 
-## Round r1
+## Earlier run, 2026-12-28
 
-The cartographer opened the small bay in the northeast rock, at (986, 986) to (1010, 1002). It is a dead end that the game map does not draw, so it gets no decor and no label. I looked at the new preview; `decor.svg` and `labels.json` stay empty. The question of the dark patch still stands: its water flag runs on into the bay.
-
-## Round r2
-
-The cartographer closed the northeast bay again: the wall passes the drain's mouth, as on the game map (F002). This replaces what r1 says about the bay. Nothing of mine lay there, so `decor.svg` and `labels.json` stay empty. The question of the dark patch at (972, 997) to (995, 1013) still stands; I took the bay out of its handoff entry.
+Nothing was drawn then. The dark patch was left as floor, with the question whether it is a pool. The ticket settles that.
