@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -196,7 +196,43 @@
    "at": "2027-01-01",
    "why": "regeneration ticket #2090",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "1b2f41e5da182db549cd121bf1db816325eeb406",
+      "drawing.svg": "6873611c4231ad057d1333390912b516b607d5e0",
+      "labels.json": "a3299ded9a4bc6c126d8346d4a87f5549708db98",
+      "map.svg": "a585ec4fe83654cc672d907e4d74ec10bddfe922"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "M-6/b1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two names mark ways into Dynamis that are not in this zone"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "M-5/b1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The way out to Southern San d'Oria has no name"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -256,6 +292,11 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 4 started: regeneration ticket #2090; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
   }
  ]
 }
