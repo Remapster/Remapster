@@ -75,6 +75,25 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2e7fbd6d0546cd8efca5029852acd957b5ace94f",
+    "drawing.svg": "171b3ad5b433b45d92c249dbcc77b76e32898e87",
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "62669a5bb4c44b78c42603a724893191ef27ca91"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -119,13 +138,13 @@
     ]
    },
    "id": "middle-exit-box",
-   "text": "svgq.py labels reports the box of the middle Quicksand Caves (exit.zone_line:z36a) on the court and the tunnel, and svgq.py leaders reports its leader on its own label. Both measure one box round the wide first line and the lines under it. The letters are set to the right and are clear of the court, the tunnel, the pit ledge-4 and the leader.",
+   "text": "svgq.py labels reports the box of the middle Quicksand Caves (exit.zone_line:z36a) on the court and the tunnel, and svgq.py leaders reports its leader on its own label. Both measure one box round the wide first line and the lines under it. The letters are set to the right and are clear of the court, the tunnel, the pit ledge-4 and the leader. The same holds for what it reports there on ledge-8, ledge-9 and the arrows drop.court-east and drop.gate-middle.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -188,6 +207,24 @@
     ]
    },
    "text": "The arrow of the north exit (exit.zone_line:z362) starts at 1149,677, just outside the cliff wall-2, and not at the end of the drawn tunnel at 1158,732. This is meant: the ticket asks for an arrow clear of the cliff line. The game map draws its arrow clear of the cliff too, about 50 px further east.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "middle-court-arrows",
+   "applies_to": {
+    "box": [
+     968,
+     1030,
+     1068,
+     1084
+    ]
+   },
+   "text": "The red arrows at the two tunnel mouths of the middle court (drop.gate-middle on ledge-9, drop.gate-cloister on ledge-10) have the smallest size allowed, 0.3. Their heads are about 8 px long and the court is 6 to 7 px wide between its lines, so they are turned along the court, and the back of each head lies on the line; the 2 px of free floor on both sides are not there. The leaders of Quicksand Caves and Cloister of Tremors now start inside the court, beside the mouth, as the arrows stand in the mouths. svgq.py leaders reports both on an arrow: it measures the arrow's box, and the strokes are clear.",
    "for": [
     "reviewer"
    ],
@@ -264,6 +301,24 @@
    "outputs": {
     "decor.svg": "72aac088967d258cfca332130bce0030824cb505",
     "labels.json": "8371ce1021a047d84f5f2adfacad4a116a1fa2a6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2e7fbd6d0546cd8efca5029852acd957b5ace94f",
+    "drawing.svg": "171b3ad5b433b45d92c249dbcc77b76e32898e87",
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "62669a5bb4c44b78c42603a724893191ef27ca91"
+   },
+   "outputs": {
+    "decor.svg": "8ad15c942acb2732896ef694a7b6b73ded6d299d",
+    "labels.json": "0579edbca36e4440add7d05a0a5057b81ee40c09"
    }
   }
  ]
