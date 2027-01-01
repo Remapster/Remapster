@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -145,14 +145,72 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #1820",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "83a0fcdbf4eb64f5c8947e66154f660b6c1a3e3c",
+      "drawing.svg": "8ed4710bf130c64b4cf0da754ec902139d051e71",
+      "labels.json": "62ed643be4cba6f0b017035eb55cdfbc81c5d8a3",
+      "map.svg": "961389c8df11c3e4ee3b75748e741cd70e5ebaf0"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "H-6/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "Elevator is lettered as a building, not small and slanted"
+      }
+     ],
+     "remarks": {
+      "decorator:south-exit-arrow-off-terrace": "89b333761a05"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
    ],
    "done": [
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:south-exit-arrow-off-terrace"
+    ],
+    "remarks": {
+     "decorator:south-exit-arrow-off-terrace": "89b333761a05"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "01c61ae411843f1620be19e861c22f48bce700f5",
+      "frame.json": "920571b52e308a319f70006c8ac8c28fce75ffee",
+      "walkable.geojson": "6e6dcbaa645608708a560f7d41b9719e6ecb9192"
+     },
+     "cartographer": {
+      "edges.geojson": "4ecc833395ab5cef86e672bd6c035caa8b89bc9a",
+      "features.geojson": "01c61ae411843f1620be19e861c22f48bce700f5",
+      "frame.json": "920571b52e308a319f70006c8ac8c28fce75ffee",
+      "trim.json": "76c88051e7b04651aa2973e4dcbf9b5a51571226",
+      "walkable.geojson": "6e6dcbaa645608708a560f7d41b9719e6ecb9192"
+     },
+     "decorator": {
+      "decorator.feedback.json": "299b1d2818cbd38bd945bef6e306ccdaf8339e63",
+      "drawing.svg": "8ed4710bf130c64b4cf0da754ec902139d051e71",
+      "edges.geojson": "4ecc833395ab5cef86e672bd6c035caa8b89bc9a",
+      "features.geojson": "01c61ae411843f1620be19e861c22f48bce700f5",
+      "frame.json": "920571b52e308a319f70006c8ac8c28fce75ffee",
+      "trim.json": "76c88051e7b04651aa2973e4dcbf9b5a51571226",
+      "walkable.geojson": "6e6dcbaa645608708a560f7d41b9719e6ecb9192"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -190,6 +248,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1820; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

@@ -1,6 +1,10 @@
 # Review r0, Fort Ghelsba (141/0), regeneration ticket
 
-All 24 cells were looked at. One finding, low, for the decorator: the word Elevator has the type `building`; E-10 asks for `door`. F001 (height tones) is accepted. The remark south-exit-arrow-off-terrace is followed.
+All 24 cells were looked at again, and the routes walked on the new map.
+
+**The ticket is not done.** It asks for Elevator in the type `door`, and for a look for a nearer place. No role reran, so `labels.json` still has `building` and the map shows the word upright and strong. F002 (decorator, low) stays open. A low finding does not send the map back by itself, so the decorator has to be run for it.
+
+Nothing new was found. F001 (height tones) stays accepted; the remark south-exit-arrow-off-terrace is still followed.
 
 ## Routes
 
@@ -14,7 +18,7 @@ All 24 cells were looked at. One finding, low, for the decorator: the word Eleva
 
 ## Unsure
 
-- **Drops (H-6, H-7, I-6, J-6).** `stops.geojson` has drops from the terraces to the yards below. At the three spots I looked at in 3D a palisade stands along the edge, and the data has walls along most of the rest. So I asked for no red arrow. Nobody has tried it in the game; I did not look at every metre of the edge.
+- **Drops (H-6, H-7, I-6, J-6).** `stops.geojson` has drops from the terraces to the yards below. At the three spots looked at in 3D in the run of 2026-12-30 (not again now) a palisade stands along the edge, and the data has walls along most of the rest. So I asked for no red arrow. Nobody has tried it in the game; I did not look at every metre of the edge.
 - **South exit (H-10).** The arrow ends at y 1255, not at about 1275 as the remark says, because Map #1 now stands under the name. I count that as followed.
 - **Leader of Elevator (H-6, H-7).** It crosses four lines, where N-11 allows its own building and one more. No nearer free place was found, also not for the smaller type.
 - **Height tones.** The upper terrace (60 yalm) and the top one (84) are nearly the same colour.
