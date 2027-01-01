@@ -80,6 +80,37 @@
     "I-11": "The corridor behind the southeast rubble is pale with plain floor; its ends at x 1120 are still square (F001)."
    },
    "summary": "The map is clear and true to the data, but what the ticket asks for is not there yet: the three ways closed by rubble still have no wall line across them, only loose stones. Everything else is as it was at the last review; the square ends of the pale walls are still a blemish."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2027-01-01T03:54Z",
+   "reviewed": {
+    "decor.svg": "914fa54c8024fa123b523e0fb8aa4555475c572d",
+    "drawing.svg": "08badd0d2c096cd000528d18879530ba0c7088dc",
+    "labels.json": "fe4cf311ff2f8364fc311bea9260a22516060e3e",
+    "map.svg": "27e62d5a065b1e88058e4f24dc6c53e35480a3e9"
+   },
+   "coverage": {
+    "G-5": "Pale corridor behind the north rubble unchanged; its ends at x 928 are still square (F001).",
+    "G-6": "A full-strength wall line now closes the way at y 764 and joins both sides; the stones lie clear of it, pale walls behind.",
+    "F-7": "Corridor and junction south as before; clean.",
+    "G-7": "The way north still opens off the corridor, walls joined at the corners; clean.",
+    "I-6": "Pale corridor behind the northeast rubble unchanged; its ends at x 1184 are still square (F001).",
+    "H-7": "Stairs down to the halls, walls closed on both sides as before; clean.",
+    "I-7": "A full-strength wall line now closes the way at y 890 and joins both sides; the stones lie clear of it, pale walls behind.",
+    "J-7": "Passage to 28/2 open and fading out as before; clean.",
+    "H-8": "Hall as before; the doorway from the stairs is still open after the walls were joined into one; clean.",
+    "I-8": "Hall as before; the doorway to the northeast way is open; clean.",
+    "H-9": "Hall as before, doorways open; clean.",
+    "I-9": "Hall as before; the doorway to the southeast way is open; clean.",
+    "J-8": "Hall as before, doorway to the north passage open; clean.",
+    "J-9": "Hall as before, doorway to the south passage open; clean.",
+    "I-10": "A full-strength wall line now closes the way at y 1290 and joins both sides; the stones lie clear of it, pale walls behind.",
+    "J-10": "Passage to 28/2 open and fading out as before; clean.",
+    "I-11": "Pale corridor behind the southeast rubble unchanged; its ends at x 1120 are still square (F001)."
+   },
+   "summary": "The three ways closed by rubble now each have a wall line across them, with the stones clear of it and the pale walls kept behind, so the ticket's main point is met. What is left is low: nobody has compared the stones with those on 28/2, and the pale walls still end square."
   }
  ],
  "findings": [
@@ -124,6 +155,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Looked again: the pale walls still end square at x 928, x 1184, x 1120 and y 1216. It is for compose and low."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked again in G-5, I-6 and I-11: the pale walls still end square; the stub in F-9 has not changed. It is for compose and low."
     }
    ]
   },
@@ -145,7 +183,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "No wall line across the three ways closed by rubble",
@@ -172,6 +210,13 @@
       "wall-tb3c67",
       "wall-t6e919"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "A wall line at full strength runs across each way, at y 764, 890 and 1290, and joins both side walls with no gap and nothing poking out. The pale walls and the floor behind are as before, and the doorways to the halls are still open. Drawing it as one line with the side walls is fine."
     }
    ]
   },
@@ -233,6 +278,13 @@
       "rubble-southeast-3",
       "rubble-southeast-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The part about the new wall line is done: the stones lie on both sides of it and leave it free. The comparison with 28/2 (Z-01) is still to do. Neither the decorator's folder nor mine holds that map, so the decorator cannot do it as things are: somebody who has both maps must compare them, or the decor.svg of 28/2 must be put in the decorator's folder."
     }
    ]
   }
