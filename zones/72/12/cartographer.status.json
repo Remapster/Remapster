@@ -36,13 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "9ec38ae79b4722dd1b5a7eb7470cc3e338ac8d7b",
+    "edges.geojson": "f74e4fb0c9017f40a54c8fad4d5683266c2d3bc3",
+    "features.geojson": "10099ebcf105dc9afeb17316c4339f7c47611e86",
+    "frame.json": "cb5607928361c19dc9abe558c4afd70fd4a428d9",
+    "trim.json": "798d47503c0fd66c064fec814f9385a1dda7e1f4",
+    "walkable.geojson": "7234f86e5190ccbecc51ccd27c99cb00eecd2409"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lower-floor-nw",
-   "text": "The window side of the hall lies 4.5 yalms under the rest. The ledge with the round balcony is a real drop that the game map leaves out. No stairs or ramp down were found, so this floor is an island on purpose.",
-   "meant": true,
    "applies_to": {
     "box": [
      833,
@@ -51,18 +66,18 @@
      954
     ]
    },
+   "id": "lower-floor-nw",
+   "meant": true,
+   "text": "The window side of the hall, a low terrace, lies 4.5 yalms under the rest. Nobody gets there: an unseen wall stands on the edge (stops.geojson, and tried in the game on 2026-12-27). Its outer walls wall-t9fa99.2, wall-td132f.2 and wall-101 are pale on purpose (data-unreached, remark ticket-2026-12-31, F-03). The ledge with the round balcony, which the game map leaves out, the hall's walls and the floor stay full. No arrow belongs here.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "lower-floor-se",
-   "text": "As lower-floor-nw, for the south-east hall, which is the same hall turned.",
-   "meant": true,
    "applies_to": {
     "box": [
      1094,
@@ -71,18 +86,18 @@
      1216
     ]
    },
+   "id": "lower-floor-se",
+   "meant": true,
+   "text": "As lower-floor-nw, for the south-east hall, which is the same hall turned. Pale here: wall-t9222a.2, wall-te9fc1.2 and wall-201.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "two-halls",
-   "text": "The two halls do not join on this map: each has only its own exit to Caedarva Mire. svgq reach therefore calls one exit cut off from the other; that is so in the game too.",
-   "meant": true,
    "applies_to": {
     "box": [
      832,
@@ -91,6 +106,9 @@
      836
     ]
    },
+   "id": "two-halls",
+   "meant": true,
+   "text": "The two halls do not join on this map: each has only its own exit to Caedarva Mire. svgq reach therefore calls one exit cut off from the other; that is so in the game too.",
    "for": [
     "reviewer"
    ],
@@ -99,8 +117,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "window-curve",
-   "text": "The curved wall is the row of arches, drawn as one closed line as on the game map. The terrace and parapet outside it are left out: the data does not count them as reached.",
    "applies_to": {
     "box": [
      833,
@@ -109,17 +125,17 @@
      956
     ]
    },
+   "id": "window-curve",
+   "text": "The curved wall is the row of arches, drawn as one line as on the game map, and pale (see lower-floor-nw). The strip with a parapet outside it is another one and is left out: the data does not count it as reached and the game map ends at the arches.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "window-curve-se",
-   "text": "As window-curve, for the south-east hall.",
    "applies_to": {
     "box": [
      1092,
@@ -128,6 +144,8 @@
      1216
     ]
    },
+   "id": "window-curve-se",
+   "text": "As window-curve, for the south-east hall.",
    "for": [
     "decorator",
     "reviewer"
@@ -137,8 +155,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-ways",
-   "text": "The way past each exit is drawn straight for 32 px and marked as not covered, because the game map draws its walls solid. In the data it bends after that; the bend is left out.",
    "applies_to": {
     "box": [
      832,
@@ -147,6 +163,8 @@
      717
     ]
    },
+   "id": "exit-ways",
+   "text": "The way past each exit is drawn straight for 32 px and marked as not covered, because the game map draws its walls solid. In the data it bends after that; the bend is left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -156,8 +174,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-nw",
-   "text": "Stairs across the corridor from about v 752 to v 780, from 4 yalms in the north down to 0 in the south. Plain floor in the drawing.",
    "applies_to": {
     "box": [
      884,
@@ -166,6 +182,8 @@
      780
     ]
    },
+   "id": "stairs-nw",
+   "text": "Stairs across the corridor from about v 752 to v 780, from 4 yalms in the north down to 0 in the south. Plain floor in the drawing.",
    "for": [
     "decorator"
    ],
@@ -174,8 +192,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-se",
-   "text": "Stairs across the corridor from about u 1264 to u 1292, from 4 yalms in the east down to 0 in the west. Plain floor in the drawing.",
    "applies_to": {
     "box": [
      1264,
@@ -184,6 +200,8 @@
      1164
     ]
    },
+   "id": "stairs-se",
+   "text": "Stairs across the corridor from about u 1264 to u 1292, from 4 yalms in the east down to 0 in the west. Plain floor in the drawing.",
    "for": [
     "decorator"
    ],
@@ -202,8 +220,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-frame-nw",
-   "text": "The door frame at the zone line is drawn with its true narrow opening, about 7 px clear (R-06); the game map draws the exit as wide as the corridor. The way through is open, though svgq reach calls it shut because it expects 40 px.",
    "applies_to": {
     "box": [
      858,
@@ -212,7 +228,9 @@
      718
     ]
    },
+   "id": "exit-frame-nw",
    "meant": true,
+   "text": "The door frame at the zone line is drawn with its true narrow opening, about 7 px clear (R-06); the game map draws the exit as wide as the corridor. The way through is open, though svgq reach calls it shut because it expects 40 px.",
    "for": [
     "decorator",
     "reviewer"
@@ -222,8 +240,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-frame-se",
-   "text": "The door frame at the zone line is drawn with its true narrow opening, about 7 px clear (R-06); the game map draws the exit as wide as the corridor. The way through is open, though svgq reach calls it shut because it expects 40 px.",
    "applies_to": {
     "box": [
      1330,
@@ -232,7 +248,9 @@
      1126
     ]
    },
+   "id": "exit-frame-se",
    "meant": true,
+   "text": "The door frame at the zone line is drawn with its true narrow opening, about 7 px clear (R-06); the game map draws the exit as wide as the corridor. The way through is open, though svgq reach calls it shut because it expects 40 px.",
    "for": [
     "decorator",
     "reviewer"
@@ -243,14 +261,32 @@
   },
   {
    "id": "pillars",
-   "text": "The four small closed outlines on the lower floors, at (868, 902), (924, 902), (1146, 1124) and (1146, 1180), are large round columns, not holes. The game map leaves them out.",
+   "text": "The four small closed outlines on the lower floors, at (868, 902), (924, 902), (1146, 1124) and (1146, 1180), are large round columns, not holes. The game map leaves them out. They keep full lines: remark ticket-2026-12-31 makes only the outer walls of the terrace pale.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
+  },
+  {
+   "id": "pale-joins",
+   "text": "At (949, 892), (843, 892), (1156, 1099) and (1156, 1205), where a pale wall starts at the ledge, compose lets the full line stick out about 2 px into the pale one. It comes from compose's corner join, not from the drawing, and shows only when enlarged.",
+   "applies_to": {
+    "box": [
+     840,
+     889,
+     952,
+     897
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -282,6 +318,22 @@
    },
    "outputs": {
     "drawing.svg": "e77962b2c226e5d6b09792c3e3e21eb39ebb8a33"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "9ec38ae79b4722dd1b5a7eb7470cc3e338ac8d7b",
+    "edges.geojson": "f74e4fb0c9017f40a54c8fad4d5683266c2d3bc3",
+    "features.geojson": "10099ebcf105dc9afeb17316c4339f7c47611e86",
+    "frame.json": "cb5607928361c19dc9abe558c4afd70fd4a428d9",
+    "trim.json": "798d47503c0fd66c064fec814f9385a1dda7e1f4",
+    "walkable.geojson": "7234f86e5190ccbecc51ccd27c99cb00eecd2409"
+   },
+   "outputs": {
+    "drawing.svg": "701ac8e7e3432398a7838876a10c155a51a4af92"
    }
   }
  ]
