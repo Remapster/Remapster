@@ -1,15 +1,16 @@
 # Report of the decorator, 294/0, r0
 
-There were no remarks and no findings.
+## Remarks
+- **ticket-2026-12-31**: done. I checked it first, and it holds: the brief's table of exits lists this way out to Southern San d'Oria, and N-02 gives a teleport to another zone that zone's name. "Southern San d'Oria" now stands beside (1458, 1271) in K-10, small and pale, on two lines. There is no room for it on the street under the word Eastgate, so it stands just outside the wall, with a thin leader to the spot.
 
-## What changed from the original
-- Eight names are gone with their leaders, because nobody can enter these buildings here (N-15): Count Caffaule's Manor, Lion Springs Tavern, Helbort's Blades, Rosel's Armour Shop, Raimbroy's Grocery, Tanners' Guild, Taumila's Sundries, Chocobo Stables.
-- The four gone exits have no label, arrow or decor left.
+There were no findings for me. F001, which is for the data, asks for the same name.
 
 ## What stayed
-- decor.svg as on the original. When I got it, no decor lay in the gone rooms or behind the closed gates. The stables and the strips of the Tanners' Guild keep their gold shape.
-- The names of the streets and squares, and South Auction House, in their approved places.
+- decor.svg and all other labels are unchanged.
 
 ## Not sure
-- South Auction House: kept, as it is a landmark with an open counter and no room. The data calls the platform out of reach, the 3D view shows stairs.
-- The way out to Southern San d'Oria in Eastgate has no name: its place is set by hand and it has no zone line. N-02 could be read to ask for a small one.
+- The spot of the way out is set by hand and not exact. If it moves, the dot of the leader moves with it.
+- The leader crosses the closed wall beside the spot. Someone could take that for a way through the wall.
+- I could not look at 296/0 and 297/0 from here, so I did not compare how they place their names.
+- The battlefield page leaves starting points without a name. I read this spot as a way out, as the brief lists it, and not as a starting point.
+- South Auction House keeps its name, as in the last run: it is a landmark with an open counter. The data calls its platform out of reach.
