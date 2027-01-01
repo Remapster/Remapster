@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -194,7 +194,33 @@
    "new_remarks": [
     "cartographer:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "c860d40c2096f5028ed38ab96fa78b14797a1961",
+      "drawing.svg": "4bdd94f441b85c3587104e0f5f166261d736bcd7",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "9cc8f6286bf76126635b3d91cfc3984ddf2273b4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "H-10/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The free ends of the screen crosses are cut off square"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "9ee595496075",
+      "decorator:platform-stencil": "40f35a208a02"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -205,7 +231,43 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:platform-stencil"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "9ee595496075",
+     "decorator:platform-stencil": "40f35a208a02"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "1c004b852824bfde57e9bc68b332039459d90415",
+      "frame.json": "24085fecd9d4eb6a73fcac2072ca3f45bd67d469",
+      "walkable.geojson": "d37f952b920c111752ddc7f37a72e6342d8f35c2"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "094ca3d6d3e1b43c643016dd9ed198f6b0d687ad",
+      "edges.geojson": "ae0082611a618682f4ef06d3a5f68bbb71b3963c",
+      "features.geojson": "1c004b852824bfde57e9bc68b332039459d90415",
+      "frame.json": "24085fecd9d4eb6a73fcac2072ca3f45bd67d469",
+      "trim.json": "dfd6979825754c8be660f7afe65f0c7a564cf5ea",
+      "walkable.geojson": "d37f952b920c111752ddc7f37a72e6342d8f35c2"
+     },
+     "decorator": {
+      "decorator.feedback.json": "eb1a8094f8cca0d6b55ef9ff11d5bd352b52e94c",
+      "drawing.svg": "4bdd94f441b85c3587104e0f5f166261d736bcd7",
+      "edges.geojson": "ae0082611a618682f4ef06d3a5f68bbb71b3963c",
+      "features.geojson": "1c004b852824bfde57e9bc68b332039459d90415",
+      "frame.json": "24085fecd9d4eb6a73fcac2072ca3f45bd67d469",
+      "trim.json": "dfd6979825754c8be660f7afe65f0c7a564cf5ea",
+      "walkable.geojson": "d37f952b920c111752ddc7f37a72e6342d8f35c2"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -258,6 +320,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #1842; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
