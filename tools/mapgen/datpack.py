@@ -18,6 +18,8 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import numpy as np
 
+from tools.addon import packsjson
+
 from . import datfiles, targets, title, zonefile
 
 PACK = 'remapster-maps'                 # the folder that players put into XIPivot's DATs, and the name they tell it
@@ -294,7 +296,7 @@ def map_data():
 def main(argv):
     p = argparse.ArgumentParser(prog='mapgen datpack', description='Make the zip with all finished maps as map files of the game, for XIPivot. '
                                 'It needs the installed game, which it only reads, and mapdat (SPEC 59, 60).')
-    p.add_argument('maps', nargs='*', help='only these maps, to try it. The zip then has "part" in its name')
+    p.add_argument('maps', nargs='*', help='only these maps, to try it. The zip then has "trial" in its name')
     p.add_argument('--out', default=os.path.join('build', 'datpack'), help='the folder for the zip (default: build/datpack). It needs 2.5 GB of room')
     p.add_argument('--jobs', type=int, default=6, help='how many maps at once (default: 6)')
     a = p.parse_args(argv)
@@ -333,12 +335,13 @@ def main(argv):
         texts['README.txt'] = windows(page.replace('NUMBER', f'{number} (commit {commit[:9]})').replace('PACK', PACK))
         if clean_commit() != commit:
             raise SystemExit('No pack: the checkout changed while it was made')
-        name = f'{PACK}-{number}-{commit[:9]}{"-part" if a.maps else ""}.zip'
+        name = f'{PACK}-dat-{number}{"-trial" if a.maps else ""}.zip'
         new = os.path.join(folder, name)
         write_zip(new, texts, made, folder, time.gmtime(int(git('show', '-s', '--format=%ct', commit)))[:6])
         check_zip(new, texts, made)
         out = os.path.join(a.out, name)
         os.replace(new, out)
+        packsjson.add(a.out, commit, 'dat', len(jobs), [name], **({'trial': True} if a.maps else {}))
     print(f'{out}: {os.path.getsize(out) / 1e6:.0f} MB, {len(made) * LENGTH / 1e6:.0f} MB unpacked, {len(made)} files from {len(jobs)} maps, '
           f'map data {number}, commit {commit[:9]}, in {time.time() - began:.0f} s')
     print(f'the farthest from its picture: {max(m["apart"] for m in made.values()):.1f} of 255')

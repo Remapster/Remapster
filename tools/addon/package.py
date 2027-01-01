@@ -1,6 +1,7 @@
 """Builds what players install: a zip for each launcher, from one commit. Run it by addons/remapster/tools/package.sh, which says what
 it needs."""
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -9,7 +10,7 @@ import tempfile
 import time
 import zipfile
 
-from . import leaks, licences, pack
+from . import leaks, licences, pack, packsjson
 from .rules import Atlas, Stop
 
 REPO, SOURCE = leaks.REPO, leaks.SOURCE
@@ -34,7 +35,7 @@ def build_dll(version):
 
 
 def build_maps():
-    """The map pack. All finished maps have to be in it."""
+    """(the map pack, how many maps and zones it has). All finished maps have to be in it."""
     atlas = Atlas(REPO)
     pack.check_frame(atlas)
     files, count = pack.compose_and_build(atlas)
@@ -44,7 +45,7 @@ def build_maps():
         for name in os.listdir(out):
             with open(os.path.join(out, name), 'rb') as fh:
                 packed[name] = fh.read()
-    return packed, count
+    return packed, count, len(json.loads(files['index.json'])['zones'])
 
 
 # {name in the packages: ours in the repository}. The first is the Apache License, word for word.
@@ -95,7 +96,9 @@ def clean_commit():
 def main(argv=None):
     p = argparse.ArgumentParser(prog='tools/package.sh', description='Builds the zips for Windower and Ashita from the commit that is checked out.')
     p.add_argument('--out', default=os.path.join(REPO, 'build/packages'), help='the folder for them (default: build/packages)')
-    out = os.path.realpath(p.parse_args(argv).out)
+    p.add_argument('--dll', help='remapster.dll, already built from this commit. Without it, it is built here')
+    a = p.parse_args(argv)
+    out = os.path.realpath(a.out)
     commit = clean_commit()
     with open(os.path.join(WORKSPACE, 'Cargo.toml'), encoding='utf-8') as fh:
         number = re.search(r'(?m)^version = "([\d.]+)"', fh.read())[1]
@@ -110,8 +113,12 @@ def main(argv=None):
     fonts = [(os.path.basename(p).removesuffix('-OFL.txt'), b.decode()) for p, b in data.items() if p.endswith('-OFL.txt')]
     legal = {name: lines_of_windows(git('cat-file', 'blob', f'{commit}:{path}').decode()) for name, path in OURS.items()}
     legal |= {'LICENCES.txt': lines_of_windows(licences.collect(WORKSPACE, fonts)), 'rust-standard-library.html': licences.of_rust(WORKSPACE)}
-    dll = build_dll(leaks.of_code(version))
-    maps, count = build_maps()
+    if a.dll:
+        with open(a.dll, 'rb') as fh:       # leaks.check looks for the version and the commit in it
+            dll = fh.read()
+    else:
+        dll = build_dll(leaks.of_code(version))
+    maps, count, zones = build_maps()
     lua = of_commit(commit, 'windower')['windower/remapster.lua']
 
     if clean_commit() != commit:
@@ -135,6 +142,7 @@ def main(argv=None):
                         'nothing in them that must not leave')
         for name in os.listdir(folder):
             os.replace(os.path.join(folder, name), os.path.join(out, name))
+            packsjson.add(out, commit, name.split('-')[-1].removesuffix('.zip'), count, [name], zones=zones)
     print('\n'.join(said))
 
 
