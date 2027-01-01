@@ -93,6 +93,7 @@ Data and tools:
 | `./mg compose --target bg-wiki 246` | the finished map as a PNG for BG-Wiki, with its vortices, Cavernous Maws, chests and coffers, in the work root's `targets/bg-wiki/`; commits nothing. `--target addon` is `compose-addon` (SPEC 56) |
 | `./mg compose --target dat 246` | the finished map as a PNG in all colours and as the DAT of the game's own map window, in the work root's `targets/dat/`; commits nothing. Needs the game and [`mapdat`](../mapdat/README.md) for the DAT (SPEC 59) |
 | `./mg datpack [--out DIR]` | all finished maps as map files of the game, checked, in one zip for XIPivot, by default in `build/datpack/`; commits and publishes nothing. Needs the same, and a clean checkout ([docs/dat-pack.md](../../docs/dat-pack.md), SPEC 60) |
+| `./mg pack png --out DIR`, `./mg pack svg --out DIR` | all finished maps as zips to download, as pictures in all colours or as SVG without pictures, and `packs.json`; commits and publishes nothing. Needs a clean checkout, and no game. Maps named after it make a trial (SPEC 61) |
 | `./mg tone 246 [--lowest H] [--main H] [--highest H] [--clear]` | the heights the floor colours run between: show them, or set them in the cartographer's drawing (SPEC 23) |
 | `./mg check 246` | the report against the game map and SPEC 13's checks; it fails nothing, and a run no longer makes it by itself |
 | `./mg regress` | setup and `check` on 151/1, 230, 235, 100 and 245 against `baselines.json` |

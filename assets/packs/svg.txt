@@ -1,0 +1,41 @@
+Remapster maps as drawings, map data NUMBER
+
+New maps of the zones of FINAL FANTASY XI, one SVG for each map. An SVG is made of shapes and text, so it
+stays sharp at any size. There is no picture in these files. The old paper of our other maps is one, so
+here the ground is a plain colour.
+
+Made by Akaden and Spalose. Not made or approved by Square Enix. FINAL FANTASY XI is a trademark of
+Square Enix.
+
+
+HOW TO USE THEM
+1. Unpack the whole zip. The folders maps and fonts have to stay side by side.
+2. Open a file from the folder maps with your browser, such as Firefox or Chrome, or with Inkscape 1.4.
+The names on the map use the files in the folder fonts. If they look like those of an ordinary web page,
+the map does not find that folder: you opened it inside the zip, or moved it out of its folder.
+In Inkscape the layers of the map have names, such as walls and labels.
+
+Some other programs do not look into the folder fonts. Install the fonts for them, and start the program
+again after it:
+- Windows: select the three .ttf files in the folder fonts, right-click them, and choose Install
+- macOS: open each .ttf file, and choose Install
+- Linux: copy the .ttf files into the folder ~/.local/share/fonts, and run  fc-cache
+
+
+GOOD TO KNOW
+- MAPS.txt lists all maps, with the file, the zone and the number of each.
+- Chests, coffers, Cavernous Maws and Swirling Vortices are drawn on the maps, in the layer markers. Home
+  points, shops and the like are not: the addon Remapster shows those while you play.
+- In a web page, an SVG inside <img> cannot load fonts. Use <object> there, or install the fonts.
+
+
+WHEN SOMETHING IS WRONG
+Tell us at https://github.com/Remapster/Remapster/issues, with the zone, the number of the map and the first
+line of this file.
+
+
+LICENCES
+All rights to the maps stay with Akaden and Spalose. ART-LICENCE.txt says what you may do with them,
+and how to ask for more.
+The fonts are Crimson Pro and Uncial Antiqua, under the SIL Open Font License. Its text lies beside them
+in the folder fonts.
