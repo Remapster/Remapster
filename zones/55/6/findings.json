@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "55/6",
- "next_id": 11,
+ "next_id": 12,
  "rounds": [
   {
    "loop": 1,
@@ -114,6 +114,47 @@
     "I-9": "three plank bridges open; the way east still ends hard on the water; reach's spots at c1 and d1 are sea bed"
    },
    "summary": "All five findings for the cartographer and the decorator are fixed: the cave rock, the closed boulder in the south-west, the simpler wreck and the dashed tunnel sides. Nothing round them broke. What is left is low and for compose: two ways that end in a hard edge on the water, and a jump in tone on the south-west coast."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T05:47Z",
+   "reviewed": {
+    "decor.svg": "53aceff3716d4af4e2d28fc16f30456ef679dabd",
+    "drawing.svg": "eee9d62ee794b5bf74124ef11980178ee4dbda81",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "74964ec799d2b78ac81b796748ea09d4282e692e"
+   },
+   "coverage": {
+    "F-6": "The passage to 55/9 is open and fades out with dashed sides under its gate; clean.",
+    "G-6": "T-shaped cave joined to the passage in the west and to the cave south of it; clean.",
+    "F-7": "Rim of the west beach closed, shore line on the water; clean.",
+    "G-7": "Cave with two rocks, high cave and terrace are there; the terrace's ledge is closed and has its shadow. ledge-2 is checked with the heights below.",
+    "H-6": "The cave rim, the tunnel north and the pond's north shore are closed lines, the way to 55/10 is open; clean.",
+    "I-6": "The passage to 55/10 is open and fades out with dashed sides; clean.",
+    "H-7": "Beach between rim and lagoon is open all the way round the rock wall-21; clean.",
+    "I-7": "East beach and the tunnel to the east cave are open, shore and rim closed; clean.",
+    "D-8": "The passage to 55/9 is open and fades out; its sides are solid here, see F009.",
+    "E-7": "Two caves joined, the rock wall-46 closed with floor round it, ledge-4 joins the wall; clean.",
+    "E-8": "Dead end in the south closed, cave open to the north and to the door in the east, ledge-3 joins the wall; clean.",
+    "I-8": "East beach open from north to the bridge in the south, the cave open to 55/7; the boulder at (1218, 1046) is closed. The bridge's top is looked at with I-9.",
+    "J-8": "The passage to 55/7 is open and fades out; its sides are solid here, see F009. The pale coast east of the boulder ends in the open on purpose (handoff coast-east).",
+    "F-8": "West beach, the cave of the door and its three rocks are clear; the way south to 55/2 is open between the walls and the big rock; clean.",
+    "G-8": "The beach's east end, the islet with its rock, and five pale rocks in the lagoon are there; the bridge south is open; clean.",
+    "F-9": "Passage to 55/2 open with dashed sides, the boulder closed. The coast still jumps from dark to pale at (826, 1184), F010, for compose.",
+    "G-9": "Bridge from the islet lands on the south part, the shore is closed and the floor runs on both sides of the big rock; clean.",
+    "H-8": "Open water of the lagoon and the north edge of the boulder at the scaffold; clean.",
+    "H-9": "The narrow way between the two rocks is open, the big rock closed, the shore and the bridge in the east join; clean.",
+    "I-9": "Three bridges land on the small beach and are open. The top of wall-32 has a small barb; the east bridge still ends in a hard pale edge, F004, for compose.",
+    "G-10": "Shore closed, floor open on both sides of the rock wall-23; clean.",
+    "H-10": "The raised spot before the plank has its ledge with the way up in the east, the plank leads onto the wreck; clean.",
+    "G-11": "The way past the stern is open; it still ends in a hard pale edge on the water, F004, for compose.",
+    "H-11": "stair-10 and stair-11 are gone and the last step at the stern is plain deck; the two flights to the bow deck, the one to the stern deck and ledge-7 are still there; clean."
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The map has the ticket's change: the last step at the wreck's stern is plain deck, and the other three flights are still there. The whole map can be followed: caves, beaches, bridges and the wreck join as in the data and on the game map. What is left is low: a small barb at a bridge, solid sides on two of the five cave passages, and two older points for compose."
   }
  ],
  "findings": [
@@ -300,6 +341,13 @@
     },
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: pale square ends still stand on the water past the stern at (943, 1432) and past the east bridge at (1200, 1119)."
+    },
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",
@@ -555,6 +603,13 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "Both strips, to 55/7 and to 55/9, have dashed sides that fade out."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "It is back: floor-11 and floor-12 now have data-covered=\"no\", so the sides of the ways to 55/7 and to 55/9 in the west are solid again. The other three cave passages of this map (floor-9, floor-10, floor-13) have dashed sides. The brief lists a door at all five (_1jh and _1jf at these two), and mg view shows the same rock arch at _1jf, _1jh and _1jk. Under a gate the sides are dashed (E-02), so these two should be as the other three. If \"no\" was set on purpose, say so in the reply."
     }
    ],
    "role": "cartographer",
@@ -573,7 +628,7 @@
    "category": "design",
    "title": "Tunnel passages solid here, dashed on the other map",
    "text": "The strips east to 55/7 and west to 55/9 (at 559,991) have solid sides; 55/7 and 55/9 draw the same two tunnels with dashed ones. All these tunnels have rock over them in the 3D view. Right: dashed sides on both maps (data-covered=\"yes\" on the strips named here).",
-   "status": "fixed"
+   "status": "open"
   },
   {
    "id": "F010",
@@ -599,6 +654,44 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: wall-47 is in full ink down to (826, 1184), and coast-south goes on from there at about half the strength."
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "role": "cartographer",
+   "cell": "I-8/b4",
+   "box": [
+    1119,
+    1062,
+    1128,
+    1073
+   ],
+   "ids": [
+    "wall-32",
+    "wall-13"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "wall-32 has a barb at the top of the bridge",
+   "text": "At the north end of the bridge at (1120, 1076), wall-32 goes up to (1123, 1068) and turns back in a sharp corner to wall-13 at (1124, 1069). The built line's corner grows to a point there, which stands about 4 px out into the floor at (1122, 1064) and shows as a small barb at zoom 2. Right: wall-32 ends on the start of wall-13 at (1124, 1069) without the turn, so nothing pokes out past the join (W-04).",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",
