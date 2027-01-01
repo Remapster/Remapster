@@ -156,6 +156,66 @@
     "decorator:banner-san-doria": "followed: the banner stands at full size on empty paper, its words between two grid lines and 47 px from the exit's name; its box ends 5 px below row 5, as banner-place says, but the crest lies inside the area"
    },
    "summary": "The three changes the feedback asks for are all on the map: the banner of San d'Oria stands in the north-west, the two hill signs beside the small rocks are gone, and the three trees stand beside their roads. Ways, cliffs, river and both exits are as sound as at the last review. What is left is a blemish: the crowns of three other trees still cover a part of a road."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T05:20Z",
+   "reviewed": {
+    "decor.svg": "e3853e91437e71b3f569337fcbd3f1c246ef0c68",
+    "drawing.svg": "c30d61b71c8c358fdbc2e75cbfca7b88e8bc6752",
+    "labels.json": "32c46161db5ec1217e49efda10cd67ff8edcf06f",
+    "map.svg": "2ab083c996c5fb99e186e017902a8c56a73fce95"
+   },
+   "coverage": {
+    "F-6": "city-outer and city-inner-west run side by side 8 px apart, city-outer meets wall-4 without a gap, city-west starts on it",
+    "G-6": "gate open, both wall lines end on the gate's sides, dashed way fades out, river starts at the wall; clean",
+    "F-7": "west wall closed as west-gate-closed says, city-west and wall-4 end on the cliff; clean",
+    "G-7": "river, road-1, road-2 and trees clear of each other; the cliff joins the wall",
+    "H-4": "the northern nook of the cliff is closed, East Ronfaure stands clear of it",
+    "G-5": "city-inner-east and wall-3 side by side, wall-3 meets the cliff; arrow and name clear",
+    "H-5": "stream, footbridge and road-5 over it are clear; the hill's outline is closed",
+    "K-4": "north-east valley closed all round, a dead end as on the game map",
+    "J-5": "cliff line whole, road-8 and trees clear of it",
+    "K-5": "both tongues of the valley closed, the way between them open",
+    "H-6": "stream ends at the hill (river-under-hill), hill closed with signs inside, tree-4 to tree-6 clear of road-2 and road-3",
+    "I-5": "cliff and its tongue whole, small square as on the game map, road-5 and road-7 free",
+    "I-6": "east side of the hill closed, hill signs all inside it, road-7 free",
+    "J-6": "both rocks closed with paper inside and no sign, trees clear of road-8",
+    "K-6": "east cliff whole, nothing else here",
+    "H-7": "tree-9 now stands clear below road-2, footbridge open; tree-18's crown only touches road-1's soft edge, the road reads whole",
+    "G-8": "west cliff whole, trees clear of it",
+    "H-8": "campaign fort's tower clear, river whole, trees clear of both",
+    "I-7": "tree-12 now stands clear below road-2 and left of road-6, footbridge open, river comes out of the hill",
+    "J-7": "the tunnel's west mouth is open between both cliff ends, door _291 lies inside it, trees clear",
+    "I-8": "road-6 unbroken, tree-22 and tree-26 beside it, river whole",
+    "J-8": "east cliff whole",
+    "K-7": "dashed tunnel whole, its east mouth opens into the basin",
+    "L-7": "the basin's corner closed",
+    "K-8": "basin closed, both rocks outlined with paper inside",
+    "L-8": "east side of the basin closed",
+    "F-9": "pale valley fades out where the game map stops (west-valley), meant",
+    "G-9": "palisade closes the way from cliff to cliff, the valley behind is pale; the listed drop is the palisade itself",
+    "H-9": "rock tongue closed, tree-33 north of road-4, the way to the palisade open",
+    "G-10": "cliff whole, small structure at the cliff drawn, wall-21 beside it",
+    "H-10": "road-4 unbroken, ruin walls free-standing with tapered ends, trees clear",
+    "I-9": "tree-30 now right of road-6, clear of the cliff and of wall-17's tip, road-6 unbroken; footbridge open, tree-32 clear",
+    "J-9": "east cliff whole",
+    "I-10": "river whole, the name's dot lies in the middle of the water, its leader crosses the cliff once",
+    "J-10": "cliff whole, road-6 runs free beside it",
+    "J-11": "ramp and gatehouse open at both ends, door _290 lies inside the open way, road-6 ends free, wall-20 tapered",
+    "K-11": "covered way to Jugner Forest [S] dashed and open, cliff closed beside it",
+    "G-11": "long ruined wall closed, its side walls meet it, the land behind it pale (south-land)",
+    "H-11": "road-4 ends free, ruin walls meet the long wall, tree-41 clear of wall-14",
+    "G-12": "pale yard closed, pale outline whole",
+    "H-12": "pale outline meets the dark cliff",
+    "I-11": "river ends at the cliff as on the game map, cliff whole on both sides",
+    "J-12": "only the bend of the covered way, dashed; clean"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed: city-outer turns at (668, 755) and runs north to y 572, where city-inner-west ends too, 8 px beside it and about 8.5 px on the slanted piece; no loose end stays at the west corner. tree-9, tree-12 and tree-30 stand clear of road-2 and road-6"
+   },
+   "summary": "Both things the ticket asks for are on the map: the outer line of San d'Oria's city wall runs on north beside the inner one to the end, and the three trees stand beside their roads. Ways, cliffs, river and both exits are sound. Nothing is left to fix."
   }
  ],
  "findings": [
@@ -370,7 +430,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Three more tree crowns cover a part of a road",
@@ -382,6 +442,25 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All three trees stand beside their roads. tree-9 moved 8 px south and is 3 px clear of road-2. tree-12 moved 8 px south and is 2.4 px clear of road-6. tree-30 moved 11 px east and 15 px south; it is 2.5 px clear of road-6 and 2.3 px clear of the cliff. Distances are from the drawn crown to the road's shape.",
+     "changed": [
+      "tree-9",
+      "tree-12",
+      "tree-30"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Measured crown against road: tree-9 is 3.1 px clear of road-2, tree-12 2.5 px clear of road-2 and road-6, tree-30 2.3 px clear of road-6 and the cliff, and its crown ends above the tip of wall-17. Both roads read unbroken at zoom 5 and 12."
     }
    ]
   }

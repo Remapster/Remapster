@@ -57,6 +57,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4b239b0da21906097be6eb86c9045bfbec850c2c",
+    "drawing.svg": "c30d61b71c8c358fdbc2e75cbfca7b88e8bc6752",
+    "edges.geojson": "8d4cf866e1cfbe97a7616fa828e6ef208ef69d85",
+    "features.geojson": "d421d12655c8935d1230b939f668e468b1272d6e",
+    "frame.json": "2046b26108babade7d67a2d796f31fb0b5105403",
+    "trim.json": "1d8c59d086ed9bc1c5db89ff88dd5568251b608f",
+    "walkable.geojson": "dc26f092c21a15cd8f421a5159d9ad062d3c5347"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -153,20 +172,20 @@
   {
    "applies_to": {
     "box": [
-     670,
+     660,
      565,
      912,
      912
     ]
    },
    "id": "city-outline",
-   "text": "West and north of the gate the walls of San d'Oria follow the data as far as it goes. The long sides up to y = 572 come from the game map alone.",
+   "text": "West and north of the gate the walls of San d'Oria follow the data as far as it goes. The long sides up to y = 572 come from the game map. The outer line on the west side, x 668 from y 755 to 572, is on neither: ticket-2026-12-31 asks for it. On the east side the outer line is the floorplan's wall-3, which ends where the cliff meets it at (910, 626); from there to y 572 only the inner line goes on, as on the game map. The ticket does not name that piece.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -187,7 +206,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "banner-place",
    "applies_to": {
     "box": [
      144,
@@ -196,6 +214,7 @@
      709
     ]
    },
+   "id": "banner-place",
    "text": "The banner stands at full size, close to where the game map has it. svgq.py banner lists four places nearer to the gate, but they lie wholly or partly south of E-5, and banner-san-doria asks for A-2 to E-5. This is the nearest listed place in that area; its box ends 5 px below row 5, the crest itself inside it.",
    "for": [
     "reviewer"
@@ -205,22 +224,22 @@
    "at": "2026-12-30"
   },
   {
-   "id": "trees-at-road-edges",
    "applies_to": {
     "box": [
-     1150,
-     1060,
-     1204,
-     1116
+     939,
+     938,
+     983,
+     994
     ]
    },
-   "text": "trees-off-the-roads names three trees and wants the others left as they are. tree-30 at (1180, 1090) still touches the edge of road-6 with its left crown; the road reads unbroken beside it. L-07 would have it a few px further east.",
+   "id": "trees-at-road-edges",
+   "text": "tree-18 at (961, 992) touches the soft lower edge of road-1 with the top of its crown, by about 1 px. The road reads unbroken. Neither F005 nor ticket-2026-12-31 names it, and trees-off-the-roads leaves the other trees as they are, so it stays. 3 px further south would clear it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -274,6 +293,24 @@
    "outputs": {
     "decor.svg": "ef2242a1f74b1dbc176d2df2ae37c62a6c2b2ab8",
     "labels.json": "8c6952e03146d187db4e928238e9610c46983273"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4b239b0da21906097be6eb86c9045bfbec850c2c",
+    "drawing.svg": "c30d61b71c8c358fdbc2e75cbfca7b88e8bc6752",
+    "edges.geojson": "8d4cf866e1cfbe97a7616fa828e6ef208ef69d85",
+    "features.geojson": "d421d12655c8935d1230b939f668e468b1272d6e",
+    "frame.json": "2046b26108babade7d67a2d796f31fb0b5105403",
+    "trim.json": "1d8c59d086ed9bc1c5db89ff88dd5568251b608f",
+    "walkable.geojson": "dc26f092c21a15cd8f421a5159d9ad062d3c5347"
+   },
+   "outputs": {
+    "decor.svg": "e3853e91437e71b3f569337fcbd3f1c246ef0c68",
+    "labels.json": "32c46161db5ec1217e49efda10cd67ff8edcf06f"
    }
   }
  ]
