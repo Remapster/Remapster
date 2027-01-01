@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "151/15",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -65,6 +65,37 @@
     "J-11": "corridor turns north to the passage, stairs clear, outer corner closed"
    },
    "summary": "The map follows the game map and the data, and has the looks of today's style guide: straight built walls, laid floor with height tones, thin stairs, open ends that fade, the pool as a pond, one exit label with its arrow at the road's end. It has no hole or pit to fill. One fault is left, for compose: the pale border of the one-way arrow washes out the walls and the ledge in the narrow east corridor."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T03:50Z",
+   "reviewed": {
+    "decor.svg": "ec3bd94f05f758b673505fd9f986f5776af8552b",
+    "drawing.svg": "43ceddecc0b6c401324df776cb21e070025b5209",
+    "labels.json": "46b9ed0f11626409dd0318a113927a70ec45a3a4",
+    "map.svg": "3bef04d912569325ddb92014dcb3ebe5b4208282"
+   },
+   "coverage": {
+    "G-5": "corridor and small square room closed and joined, corners cut as the handoff says; clean",
+    "H-5": "stairs thin across the climb, walls join at the corner; clean",
+    "G-6": "the passage to 151/6 is open and fades out; clean",
+    "H-6": "three flights with gaps at the landings, walls continuous round both bends; clean",
+    "H-7": "last flight, then plain corridor, both walls unbroken; clean",
+    "G-8": "ring corner and small square room join, doorway narrow as it is; clean",
+    "H-8": "north corridor opens into the ring; wavy hall edge is meant; pool, posts as dots (the drops listed there need no line); clean",
+    "I-8": "ring corner joins; tip of drop-arrow fills the corridor, see the new finding in I-9; the closed trapdoor room over the dashed corridor end is meant (_47d is a door in its floor, so it has no gap)",
+    "I-9": "drop-arrow touches both walls and hides the middle of the ledge: new finding; the walls themselves have full strength; stairs of the low east corridor clean",
+    "G-9": "ring, closed block in the middle and both branches join; clean",
+    "H-9": "shrine dais and statue clear of the wall; the openings at _474 and _475 are there; _47y, _47z and _m70 are boxes of 1 px beside them, no openings of their own",
+    "G-10": "_47o is open; the way to the Altar Room is open and fades, its arrow starts past the end; clean",
+    "H-10": "the branch north and the ring's south corridor are open, all corners join; clean",
+    "I-10": "ring corner and the low east corridor with its stairs, walls unbroken; clean",
+    "J-10": "the passage to 151/5 is open and fades out; clean",
+    "I-11": "two flights round the bend, corners join; clean",
+    "J-11": "stairs up to the passage, corners join; clean"
+   },
+   "summary": "The map follows the game map and the data: every way is open, walls join, the exit and both passages are clear. What the ticket asks for is not done: the one-way arrow in the ring's east corridor still has 0.5 of its size, touches both walls and hides the middle of the ledge. The walls beside it are no longer washed out."
   }
  ],
  "findings": [
@@ -135,7 +166,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "the one-way arrow's pale border washes out the ledge and the corridor walls",
@@ -143,6 +174,43 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both corridor walls now have their full dark colour beside the arrow. The border lightens only the ledge where the arrow crosses it, as E-09 wants. That the arrow is too large for the corridor is a fault of its own, for the decorator, and is raised as a new finding."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "I-9/a1",
+   "box": [
+    1113,
+    1082,
+    1127,
+    1109
+   ],
+   "ids": [
+    "drop-arrow"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "the one-way arrow touches both walls of the corridor and hides the ledge",
+   "text": "drop-arrow has 0.5 of the stencil's size (width 56, height 20). Its head is 10.5 px wide, from about x 1114.7 to 1125.2, but the corridor's free floor is only 9 px, from 1115.5 to 1124.5 between the wall lines at x 1114 and 1126. So both wings lie on the walls, and the shaft with its light border covers the middle of ledge-t4cca5 at y 1100, of which only two stubs show. E-09 asks for floor free on both sides, about 2 px. Right: the smallest size L-06 allows, 0.3, in the same place and direction (across the ledge, pointing north). With X, Y = 1119.7, 1100 the formula of L-06 gives width 33.6, height 12, x 1106.5, y 1093.7, transform rotate(-90 1119.7 1100). The head is then 6.3 px wide with about 1.3 px free on each side; the full 2 px would need less than 0.3, so this is enough. The ledge stays as it is. Also in: I-8 (the tip).",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -140,7 +140,35 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #1815",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ec3bd94f05f758b673505fd9f986f5776af8552b",
+      "drawing.svg": "43ceddecc0b6c401324df776cb21e070025b5209",
+      "labels.json": "46b9ed0f11626409dd0318a113927a70ec45a3a4",
+      "map.svg": "3bef04d912569325ddb92014dcb3ebe5b4208282"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-9/a1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "the one-way arrow touches both walls of the corridor and hides the ledge"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -185,6 +213,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1815; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
