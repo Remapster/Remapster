@@ -43,11 +43,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "129077cb7c3c0f321d34beac4c6d84077a268078",
+    "drawing.svg": "472e279085769bd16f9dc61458a3df02b4197a35",
+    "edges.geojson": "0b79bcd025764734ede4585a62e79597192b2b6e",
+    "features.geojson": "3b6afdb7742ce73d929c1daae8a2b72277ace5f7",
+    "frame.json": "c7eaeee0d4d84c31b08093c2b7ed454e6110dace",
+    "trim.json": "755ceb5600f3535d4717a0a3c5789c652fc7418e",
+    "walkable.geojson": "2d43c0b062a53eb71d7bbb0947c90ebf82021a86"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lift-labels",
    "applies_to": {
     "box": [
      840,
@@ -56,16 +74,16 @@
      916
     ]
    },
-   "text": "The label Elevator (E-10) stands above each hall with a leader: at 26 px, the smallest type, it is about 88 px wide and does not fit between the platform and the hall's wall. The leader crosses two lines, the platform's own edge and the hall's wall. svgq.py leaders reports this; I read N-11 as allowing it (its own shape and one line more). The game's map draws no lift and prints no name but its title.",
+   "id": "lift-labels",
+   "text": "The label Elevator (E-10) stands above each hall with a leader: at 26 px, the smallest type, it is about 88 px wide and does not fit between the platform and the hall's wall. The leader crosses two lines, the platform's own edge and the hall's wall. svgq.py leaders reports this; I read N-11 as allowing it (its own shape and one line more). The game's map draws no lift and prints no name but its title. The upper ends stand under the last letters of the west word and the first letters of the east one (remark elevator-leaders-meet-word). The space of about 5 px between a leader and its word's box is the one compose leaves at every label.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "decor-empty",
    "applies_to": {
     "box": [
      774,
@@ -74,6 +92,7 @@
      1082
     ]
    },
+   "id": "decor-empty",
    "text": "decor.svg has no shapes on purpose. The game's map shows no water, landmarks or decorations here. The old circle and cross on each lift are gone, as a lift is a plain platform (E-10). The four floor holes have no red arrow (E-09, W-11); compose fills them. The floor has no stairs.",
    "for": [
     "reviewer"
@@ -133,6 +152,24 @@
    "outputs": {
     "decor.svg": "cb5b8b5d03eabcc7cd4ec07a0e4edb4869ec1e1e",
     "labels.json": "ef80728cbb4b393441bd59ad52923da41f6f1696"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "129077cb7c3c0f321d34beac4c6d84077a268078",
+    "drawing.svg": "472e279085769bd16f9dc61458a3df02b4197a35",
+    "edges.geojson": "0b79bcd025764734ede4585a62e79597192b2b6e",
+    "features.geojson": "3b6afdb7742ce73d929c1daae8a2b72277ace5f7",
+    "frame.json": "c7eaeee0d4d84c31b08093c2b7ed454e6110dace",
+    "trim.json": "755ceb5600f3535d4717a0a3c5789c652fc7418e",
+    "walkable.geojson": "2d43c0b062a53eb71d7bbb0947c90ebf82021a86"
+   },
+   "outputs": {
+    "decor.svg": "cb5b8b5d03eabcc7cd4ec07a0e4edb4869ec1e1e",
+    "labels.json": "3beddb1d006e80c9a000ac524a7f1b3e99502b7c"
    }
   }
  ]

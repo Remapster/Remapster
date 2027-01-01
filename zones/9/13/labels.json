@@ -11,19 +11,24 @@
       "label": {
         "align": "center",
         "offset": [
-          -74,
-          -86
+          -66,
+          -91.8
         ],
         "text": "Elevator"
       },
-      "note": "brief: lift @096, the word from style guide E-10; the game map prints no name here. Moved out of the hall with a leader: between the platform and the hall's wall there is no room for it, even as type door. Set to the side so that the leader does not lie on the vertical grid line through the lift.",
-      "type": "door",
       "leader": {
-        "points": [],
+        "attach": "bottom",
+        "points": [
+          [
+            -34,
+            -71
+          ]
+        ],
         "shape": "straight",
-        "start": "dot",
-        "attach": "bottom"
-      }
+        "start": "dot"
+      },
+      "note": "brief: lift @096, the word from style guide E-10; the game map prints no name here. Moved out of the hall with a leader: between the platform and the hall's wall there is no room for it, even as type door. Set to the side, with the leader's upper end under the word's last letters (feedback elevator-leaders-meet-word), so that the leader does not lie on the vertical grid line through the lift.",
+      "type": "door"
     },
     {
       "anchor": {
@@ -36,19 +41,24 @@
       "label": {
         "align": "center",
         "offset": [
-          74,
-          -86
+          66,
+          -91.8
         ],
         "text": "Elevator"
       },
-      "note": "brief: lift @095, the word from style guide E-10; the game map prints no name here. Moved out of the hall with a leader: between the platform and the hall's wall there is no room for it, even as type door. Set to the side so that the leader does not lie on the vertical grid line through the lift.",
-      "type": "door",
       "leader": {
-        "points": [],
+        "attach": "bottom",
+        "points": [
+          [
+            34,
+            -71
+          ]
+        ],
         "shape": "straight",
-        "start": "dot",
-        "attach": "bottom"
-      }
+        "start": "dot"
+      },
+      "note": "brief: lift @095, the word from style guide E-10; the game map prints no name here. Moved out of the hall with a leader: between the platform and the hall's wall there is no room for it, even as type door. Set to the side, with the leader's upper end under the word's first letters (feedback elevator-leaders-meet-word), so that the leader does not lie on the vertical grid line through the lift.",
+      "type": "door"
     }
   ],
   "units": "px"
