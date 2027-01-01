@@ -39,6 +39,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "dfa3c355ac25b75b19aa478554581759fbb2ab78",
+    "drawing.svg": "8ed4710bf130c64b4cf0da754ec902139d051e71",
+    "edges.geojson": "4ecc833395ab5cef86e672bd6c035caa8b89bc9a",
+    "features.geojson": "01c61ae411843f1620be19e861c22f48bce700f5",
+    "frame.json": "920571b52e308a319f70006c8ac8c28fce75ffee",
+    "trim.json": "76c88051e7b04651aa2973e4dcbf9b5a51571226",
+    "walkable.geojson": "6e6dcbaa645608708a560f7d41b9719e6ecb9192"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -52,13 +71,13 @@
     ]
    },
    "id": "elevator-leader",
-   "text": "The leader of Elevator crosses four lines: the plank bridge north of it (two), the yard's edge and the lift's own side. No free land nearer holds the name: between bridge and lift the grid line y=832 runs through it, and the land to the south is too narrow.",
+   "text": "Elevator has the type door now (E-10, F002, ticket-2026-12-31). Its place and leader are unchanged, and the leader still crosses four lines: the plank bridge north of it (two), the yard's edge and the lift's own side. A nearer place was looked for with the smaller word, 88 by 27 px: between bridge and lift the grid line y=832 runs through it, and on the land south of the lift and on the terrace east of it, it crosses a wall. North of the plank bridge it could come about 13 px closer, but would then sit tight between two walls and the leader would cross the same four lines.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -185,6 +204,24 @@
    "outputs": {
     "decor.svg": "83a0fcdbf4eb64f5c8947e66154f660b6c1a3e3c",
     "labels.json": "62ed643be4cba6f0b017035eb55cdfbc81c5d8a3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "dfa3c355ac25b75b19aa478554581759fbb2ab78",
+    "drawing.svg": "8ed4710bf130c64b4cf0da754ec902139d051e71",
+    "edges.geojson": "4ecc833395ab5cef86e672bd6c035caa8b89bc9a",
+    "features.geojson": "01c61ae411843f1620be19e861c22f48bce700f5",
+    "frame.json": "920571b52e308a319f70006c8ac8c28fce75ffee",
+    "trim.json": "76c88051e7b04651aa2973e4dcbf9b5a51571226",
+    "walkable.geojson": "6e6dcbaa645608708a560f7d41b9719e6ecb9192"
+   },
+   "outputs": {
+    "decor.svg": "83a0fcdbf4eb64f5c8947e66154f660b6c1a3e3c",
+    "labels.json": "f9c827653159388042d10def8cde787e392d055d"
    }
   }
  ]
