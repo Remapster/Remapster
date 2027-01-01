@@ -19,12 +19,27 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c5549e1d0e7bce7c67933ae69911531c3545c613",
+    "features.geojson": "f104e985b2a5922061987fb1804c6faecf5828fa",
+    "frame.json": "f48a2a04fa4995bd4626150e1892176eeb95a836",
+    "trim.json": "cd995163fdd84a1049e3e4472b0f76a84499371e",
+    "walkable.geojson": "fe222e2f6f55608babbbff4a0ddec71c206588d6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "unreached-north",
-   "text": "Nobody reaches the upper way north of the rubble at (1280, 812), nor the low way east of the crossing. Both are drawn to the end of the data with paler lines, further than on the game map. Their ends are open because the data stops there.",
    "applies_to": {
     "box": [
      1262,
@@ -33,7 +48,9 @@
      819
     ]
    },
+   "id": "unreached-north",
    "meant": true,
+   "text": "Nobody reaches the upper way north of the rubble at (1280, 812), nor the low way east of the crossing. Both are drawn to the end of the data with paler lines, further than on the game map. Their ends are open because the data stops there.",
    "for": [
     "decorator",
     "reviewer"
@@ -43,8 +60,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "unreached-south",
-   "text": "Nobody reaches the low way east of the fallen slabs at (1152, 1328), nor the upper way south of the crossing. Both are drawn to the end of the data with paler lines, further than on the game map. Their ends are open because the data stops there.",
    "applies_to": {
     "box": [
      1134,
@@ -53,37 +68,37 @@
      1458
     ]
    },
+   "id": "unreached-south",
    "meant": true,
+   "text": "Nobody reaches the low way east of the fallen slabs at (1152, 1328), nor the upper way south of the rubble at (1280, 1363). Both are drawn to the end of the data with paler lines, further than on the game map. Their ends are open because the data stops there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "blocks-need-rubble",
-   "text": "Rubble or fallen slabs block the way at (1280, 812), (1280, 704), (1152, 1328) and (1280, 1352). No wall is drawn there, only the change to paler lines. Rubble drawn at these spots would explain it.",
    "applies_to": {
     "box": [
      1134,
-     690,
+     686,
      1300,
-     1360
+     1368
     ]
    },
+   "id": "rubble-walls",
+   "text": "Heaps of rocks fill the way from side to side at four places, and each has a full wall line across it (E-01): (1280, 819), (1152, 1325), (1293, 704) and (1280, 1363). At the last two the line stands at the far side of the heap, because people get some way into it and a chest stands at its near edge. The line at (1293, 704) closes the low way under the crossing, not the upper way; it lies on the upper way's edge. The ways behind go on with paler lines (F-03).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "fallen-slab",
-   "text": "A fallen part of the ceiling narrows the way here but does not close it. The way is drawn plain, as on the game map.",
    "applies_to": {
     "box": [
      800,
@@ -92,6 +107,8 @@
      836
     ]
    },
+   "id": "fallen-slab",
+   "text": "A fallen part of the ceiling narrows the way here but does not close it. The way is drawn plain, as on the game map.",
    "for": [
     "decorator",
     "reviewer"
@@ -101,8 +118,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-doors-by-great-hall",
-   "text": "The game map draws 12 small shapes beside the two ways to the great hall. In the geometry there are shallow recesses there; the one looked at in 3D, on the north side of the north way, holds a closed wooden door, and none has floor behind it. The wall is drawn straight past them, without the recesses. The shapes are left to the decorator.",
    "applies_to": {
     "box": [
      1228,
@@ -111,6 +126,8 @@
      1146
     ]
    },
+   "id": "closed-doors-by-great-hall",
+   "text": "The game map draws 12 small shapes beside the two ways to the great hall. In the geometry there are shallow recesses there; the one looked at in 3D, on the north side of the north way, holds a closed wooden door, and none has floor behind it. The wall is drawn straight past them, without the recesses. The shapes are left to the decorator.",
    "for": [
     "decorator",
     "reviewer"
@@ -120,8 +137,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pits",
-   "text": "The four squares at each of the two junctions are pits with a floor 2 yalm down that nobody walks on. They are marked data-pit though the brief lists their bottoms under floor nobody walks. Their outer corners touch the stepped corners of the junction, as in the data.",
    "applies_to": {
     "box": [
      1118,
@@ -130,6 +145,8 @@
      1250
     ]
    },
+   "id": "pits",
+   "text": "The four squares at each of the two junctions are pits with a floor 2 yalm down that nobody walks on. They are marked data-pit though the brief lists their bottoms under floor nobody walks. Their outer corners touch the stepped corners of the junction, as in the data.",
    "for": [
     "reviewer"
    ],
@@ -138,8 +155,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rock-doors",
-   "text": "The ways narrow to 16 px at the two rock doors, between the door frames. The upper-level pieces P1 to P4 of the brief are the tops of these frames, not floor, and are left out. The features _0rw and _0su are 1 px boxes in the wall beside the doors, not ways through; svgq doors reports them as walled.",
    "applies_to": {
     "box": [
      748,
@@ -148,6 +163,8 @@
      870
     ]
    },
+   "id": "rock-doors",
+   "text": "The ways narrow to 16 px at the two rock doors, between the door frames. The upper-level pieces P1 to P4 of the brief are the tops of these frames, not floor, and are left out. The features _0rw and _0su are 1 px boxes in the wall beside the doors, not ways through; svgq doors reports them as walled.",
    "for": [
     "reviewer"
    ],
@@ -156,8 +173,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "passage-doorways",
-   "text": "Both ways to map 28/1 end in a doorway about 14 px wide, narrower than the corridor. The game map draws the corridor at full width.",
    "applies_to": {
     "box": [
      625,
@@ -166,6 +181,8 @@
      1160
     ]
    },
+   "id": "passage-doorways",
+   "text": "Both ways to map 28/1 end in a doorway about 14 px wide, narrower than the corridor. The game map draws the corridor at full width.",
    "for": [
     "reviewer"
    ],
@@ -174,8 +191,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ways-not-on-game-map",
-   "text": "The ways south of the rock doors, the store room and the hall at (1024, 1140) are reached floor that the game map leaves out.",
    "applies_to": {
     "box": [
      728,
@@ -184,6 +199,8 @@
      1200
     ]
    },
+   "id": "ways-not-on-game-map",
+   "text": "The ways south of the rock doors, the store room and the hall at (1024, 1140) are reached floor that the game map leaves out.",
    "for": [
     "reviewer"
    ],
@@ -192,8 +209,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "store-room-step",
-   "text": "The west part of the store room lies 2 yalm lower, hence the ledge. The stairs down are at the north end of it, about (786, 973). The bars at x 801 to 845 are shelves, which people walk round.",
    "applies_to": {
     "box": [
      731,
@@ -202,6 +217,8 @@
      1055
     ]
    },
+   "id": "store-room-step",
+   "text": "The west part of the store room lies 2 yalm lower, hence the ledge. The stairs down are at the north end of it, about (786, 973). The bars at x 801 to 845 are shelves, which people walk round.",
    "for": [
     "decorator",
     "reviewer"
@@ -211,8 +228,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "great-hall-stairs",
-   "text": "The ledge in the great hall is the front of a platform 1.2 yalm high, with short stairs through its two gaps at (1537, 970) and (1537, 1078). Wide stairs go down from the west part of the hall, about x 1430 to 1490. The game map draws neither.",
    "applies_to": {
     "box": [
      1388,
@@ -221,17 +236,17 @@
      1115
     ]
    },
+   "id": "great-hall-stairs",
+   "text": "The east end of the great hall is a platform 1 yalm high. It has no line, as the game map draws none (W-05, F003). Short stairs lead up to it at (1537, 970) and (1537, 1078). Wide stairs go down from the west part of the hall, about x 1430 to 1490. The game map draws neither.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "hall-furniture",
-   "text": "Benches, tables and shelves in the halls are left out of the drawing. The floor runs under them.",
    "applies_to": {
     "box": [
      721,
@@ -240,6 +255,8 @@
      1455
     ]
    },
+   "id": "hall-furniture",
+   "text": "Benches, tables and shelves in the halls are left out of the drawing. The floor runs under them.",
    "for": [
     "decorator",
     "reviewer"
@@ -249,8 +266,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs",
-   "text": "The corridors have stairs, left as plain floor: before the six halls at y 743 to 761 and 1286 to 1306, before the inner hall at y 1030 to 1050, before the store room at y 918 to 938, before the great hall at x 1357 to 1385, and on the four climbs round the crossings (x 1222 to 1267 at y 832 and 1216; y 774 to 805 and 1222 to 1274 at x 1280; y 718 to 762 and 1286 to 1325 at x 1152; x 1165 to 1210 at y 704 and 1344).",
    "applies_to": {
     "box": [
      721,
@@ -259,6 +274,8 @@
      1360
     ]
    },
+   "id": "stairs",
+   "text": "The corridors have stairs, left as plain floor: before the six halls at y 743 to 761 and 1286 to 1306, before the inner hall at y 1030 to 1050, before the store room at y 918 to 938, before the great hall at x 1357 to 1385, and on the four climbs round the crossings (x 1222 to 1267 at y 832 and 1216; y 774 to 805 and 1222 to 1274 at x 1280; y 718 to 762 and 1286 to 1325 at x 1152; x 1165 to 1210 at y 704 and 1344).",
    "for": [
     "decorator"
    ],
@@ -281,6 +298,21 @@
    },
    "outputs": {
     "drawing.svg": "30cdbcf7725500fb3057d2db997c6b6abe515cb0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c5549e1d0e7bce7c67933ae69911531c3545c613",
+    "features.geojson": "f104e985b2a5922061987fb1804c6faecf5828fa",
+    "frame.json": "f48a2a04fa4995bd4626150e1892176eeb95a836",
+    "trim.json": "cd995163fdd84a1049e3e4472b0f76a84499371e",
+    "walkable.geojson": "fe222e2f6f55608babbbff4a0ddec71c206588d6"
+   },
+   "outputs": {
+    "drawing.svg": "32866773c5c83e629b8fed3a18bcebd23f85dc57"
    }
   }
  ]
