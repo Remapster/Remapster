@@ -37,6 +37,44 @@
     "I-10": "pond-6 filled to its walls and wall-6; corner of the tunnel open, walls whole"
    },
    "summary": "The map shows the whole cave as the game map has it: three heights, five closed dead ends and six ponds, with every way open and every wall joined. No fault in the drawing found. One question on the data: two dead ends hold a crystal that may be a way out."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:17Z",
+   "reviewed": {
+    "decor.svg": "26f6e3adfed4dea3f950c160b4650a41e7e954b6",
+    "drawing.svg": "c75ea70acae63cbcd45ff1288e0bdf1040351417",
+    "labels.json": "d9735122b6053b19204d3c759cb8f7b8fc28546b",
+    "map.svg": "e11f8a98624de7e04ef516bea4f7ba319d9183cf"
+   },
+   "coverage": {
+    "G-6": "north dead end closed all round, neck open to the hall, walls join; new name Foret de Hennetiel stands on bare paper west of the teleport, clear of wall-t6f474",
+    "H-6": "both walls of the north-east way whole, width as on the game map, ramp floor without lines",
+    "G-7": "north hall and middle hall both closed along their rock, no line across either",
+    "H-7": "walls of the middle way join, the hall's corner at a4 is open to the south as it should be",
+    "I-6": "the way bends south between two whole walls; the tone steps down along the ramp, as H-02 has it",
+    "I-7": "junction open on all three ways, pond-1 fills its grotto up to the thin shore line wall-1",
+    "J-7": "east dead end closed, as on the game map; no teleport in the data here",
+    "F-7": "west bend whole on both sides; the ramp at d1 goes shade by shade, no step line needed",
+    "F-8": "the way turns east between unbroken walls wall-tc597d and wall-t4a0ed",
+    "G-8": "middle hall open to the west, south and south-west ways; no wall across any of them",
+    "F-9": "fork open to the north-east, east and south-west; the rock between the two ways is closed",
+    "G-9": "ramp way and way into the south hall both open, walls join",
+    "H-8": "narrow mouth at a2 into the east way open; pond-2 meets its rock and the shore line wall-2",
+    "I-8": "sloping way whole on both sides, no line across",
+    "H-9": "pond-3 closed by wall-3 towards the south hall, east wall of the hall whole",
+    "I-9": "way runs on south to the junction, open to J-9 and I-10",
+    "J-9": "east dead end closed as on the game map; pond-4 fills its grotto up to wall-4",
+    "F-10": "south end of the west dead end closed by a whole wall",
+    "G-10": "dead end closed all round, walls right; no name at the arrival point (866,1314), which is right by N-02 as the brief marks it arrival only; direction asked in F001",
+    "H-10": "south hall opens east and west, pond-5 filled up to its shore line wall-5, rock between closed",
+    "I-10": "south-east corner open to the north and west ways, pond-6 meets wall-6"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "Not followed, and rightly so on the data as it is: the map has no name Ra'Kaznar Inner Court in G-10. The brief's table of exits marks (866,1314) as \"Teleport from\", people only arrive here, and N-02 says places of arrival have no name; the remark leaves that sentence out, and the style guide ranks before it. The marker there is called zone_to, which speaks for the remark, so F001 asks an editor for the direction. The walls are closed, as the remark wants."
+   },
+   "summary": "The cave is drawn whole: three heights, five closed dead ends and six ponds, every way open and every wall joined. New is the name Foret de Hennetiel at the north teleport. The name Ra'Kaznar Inner Court, which the ticket asks for in G-10, is not on the map: the brief marks that point as arrival only, and N-02 gives those no name. Whether the brief has the direction right is a question for the editors (F001)."
   }
  ],
  "findings": [
@@ -64,6 +102,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Now narrower. The brief's table of exits has both teleports: (925,727) leads to Foret de Hennetiel (262), leave only, and the map names it; (866,1314) is from Ra'Kaznar Inner Court (276), arrive only. But the marker at (866,1314) in features.geojson is called zone_to, and remark ticket-2026-12-31 takes it for a way out. Editor, please check in the game: can people leave for Ra'Kaznar Inner Court from the crystal at (858,1309)? If yes, correct the direction in the data, and the decorator adds the name there, type door (N-02). If no, the map is right as it is. The walls stay closed either way."
     }
    ]
   }

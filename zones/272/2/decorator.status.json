@@ -20,30 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "42c9e64c78ac0b5ca8666c8ec7a92fc9ada188ee",
+    "drawing.svg": "c75ea70acae63cbcd45ff1288e0bdf1040351417",
+    "edges.geojson": "55d30eaf90540efad5db13c2c68c877d3245cf25",
+    "features.geojson": "d0084f12b7eee1e3f1e4e0c02a03cd253d7fb03d",
+    "frame.json": "a34f8aa58f7c31ca93ef978e073f91fa0f645b83",
+    "trim.json": "2f3614543c4b62ee3f218a4c2a8f9b9ff0f49538",
+    "walkable.geojson": "ba002a483716e7f5a42c0760de6900c17257e4f1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose. The game map prints no name but the title, which mapgen adds, and the brief and exits.json list no exit.",
-   "applies_to": {
-    "box": [
-     680,
-     680,
-     1360,
-     1360
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "zone-to-target",
-   "text": "features.geojson gives the marker zone_to at (866, 1314) the target zone 276, and zone_from_3 at (842, 573) the zone 262, though the brief calls the target of zone_to unnamed. So the south-west dead end may be an exit. Both markers have origin hand, no file here names zone 276, and exits.json has no exit, so I added no label or arrow. If the exit is confirmed, the wall there must be opened and the exit entered in the data; the label can then follow.",
+   "id": "arrival-without-name",
    "applies_to": {
     "box": [
      842,
@@ -52,18 +52,35 @@
      1328
     ]
    },
+   "text": "Remark ticket-2026-12-31 asks for the name Ra'Kaznar Inner Court at the teleport in G-10. It is left out on purpose. The brief's table of exits marks that point (866, 1314) as \"Teleport from\", people only arrive here, and N-02 says that places of arrival have no name; the remark quotes N-02 without that sentence. The style guide ranks before the remark. One thing speaks for the remark: the marker in features.geojson is called zone_to, with zone 276. Editor, please confirm the direction: if people can leave here for Ra'Kaznar Inner Court, the brief's data is wrong and the name belongs here, type door. The walls stay closed either way, which also bears on F001.",
    "for": [
-    "surveyor",
-    "cartographer",
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "pond-mouths",
-   "text": "The six ponds end at the shore lines wall-1 to wall-6. The data's water runs a few px further into each hall, under drawn floor; the game map closes each pond with a line at its mouth, and the drawing follows that.",
+   "id": "foret-teleport-named",
+   "applies_to": {
+    "box": [
+     720,
+     705,
+     950,
+     755
+    ]
+   },
+   "text": "The name Foret de Hennetiel in G-6 is new and the remark ticket-2026-12-31 does not ask for it; it says nothing else needs to change. N-02 asks for it: the brief's table marks (925, 727) as \"Teleport to\" Foret de Hennetiel (262), people only leave here. The crystals stand at that point. It is a teleport and no opening: the walls stay closed, and there is no exit arrow.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      950,
@@ -72,6 +89,8 @@
      1345
     ]
    },
+   "id": "pond-mouths",
+   "text": "The six ponds end at the shore lines wall-1 to wall-6. The data's water runs a few px further into each hall, under drawn floor; the game map closes each pond with a line at its mouth, and the drawing follows that.",
    "for": [
     "reviewer"
    ],
@@ -96,6 +115,24 @@
    "outputs": {
     "decor.svg": "26f6e3adfed4dea3f950c160b4650a41e7e954b6",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "42c9e64c78ac0b5ca8666c8ec7a92fc9ada188ee",
+    "drawing.svg": "c75ea70acae63cbcd45ff1288e0bdf1040351417",
+    "edges.geojson": "55d30eaf90540efad5db13c2c68c877d3245cf25",
+    "features.geojson": "d0084f12b7eee1e3f1e4e0c02a03cd253d7fb03d",
+    "frame.json": "a34f8aa58f7c31ca93ef978e073f91fa0f645b83",
+    "trim.json": "2f3614543c4b62ee3f218a4c2a8f9b9ff0f49538",
+    "walkable.geojson": "ba002a483716e7f5a42c0760de6900c17257e4f1"
+   },
+   "outputs": {
+    "decor.svg": "26f6e3adfed4dea3f950c160b4650a41e7e954b6",
+    "labels.json": "d9735122b6053b19204d3c759cb8f7b8fc28546b"
    }
   }
  ]

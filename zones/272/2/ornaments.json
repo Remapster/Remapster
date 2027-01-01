@@ -14,10 +14,35 @@
     "version": "4",
     "rules": "docs/ornaments/ornament-rules.yaml",
     "client": "2026-11-27",
-    "date": "2026-12-29",
+    "date": "2026-12-31",
     "orphans": []
   },
-  "generated": [],
+  "generated": [
+    {
+      "id": "agent:door.foret-de-hennetiel",
+      "type": "door",
+      "anchor": {
+        "map": [
+          231.25,
+          181.75
+        ]
+      },
+      "label": {
+        "text": "Foret de Hennetiel",
+        "offset": [
+          -29,
+          -0.5
+        ],
+        "align": "center"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "door.foret-de-hennetiel",
+        "confidence": "medium"
+      }
+    }
+  ],
   "manual": [],
   "overrides": {}
 }

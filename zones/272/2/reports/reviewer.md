@@ -1,13 +1,28 @@
-# Review r0, map 272/2 (Dho Gates)
+# Review r0, map 272/2 (Dho Gates), regeneration ticket of 2026-12-31
 
-All 21 cells were looked at, on the map and beside the height map, the texture and the game map. The drawing has no fault that I found. One low finding goes to `data`.
+All 21 cells were looked at on the finished map. No fault in the drawing found, and no new finding. F001 (low, for `data`) stays open with a narrower question.
+
+## The ticket
+
+The ticket asks for the name "Ra'Kaznar Inner Court" at the teleport in G-10. **The map does not have it.** The decorator left it out on purpose, and I agree on the data as it is: the brief marks (866,1314) as "Teleport from", arrive only, and N-02 gives places of arrival no name.
+
+The decorator added "Foret de Hennetiel" in G-6, which the ticket does not ask for. N-02 does: the brief marks (925,727) as "Teleport to", leave only. The name is clear of the walls and the grid line above it.
 
 ## Unsure
 
-- **Two possible ways out.** A small group of crystals stands in the south-west dead end at (858,1309) and a similar one in the north dead end at (925,727). The marker `zone_to` (target zone 276) is beside the first. Nothing in the files says what the crystals do. The rock behind both is unbroken in the 3D view, so I would not open a wall there, though two handoffs suggest it if the exit is confirmed.
-- **The three heights hardly differ in tone.** The north halls are near 20 yalm, the middle ones near 10, the south ones near 0. mapgen's own setting gives this range little more than one step of tone. H-01 says a map with little height hardly changes colour, so I raised nothing. An editor who wants the three floors to stand apart can ask the cartographer to set the three heights.
+- **The direction of the G-10 teleport.** The brief says arrive only, but the marker there is called `zone_to`, with zone 276. I cannot settle this from the files. If people can leave there, the ticket is right and the name is missing. An editor has to check it in the game (F001).
+- The direction of the G-6 teleport rests on the brief's table alone, which is marked "set by hand, not exact".
+
+## Routes
+
+- North teleport (G-6) to the middle hall (G-8) by the west bend: G-6, G-7, F-7, F-8, G-8. Clear.
+- North hall to the middle hall by the east side: H-6, I-6, I-7, H-7, G-7. Clear; the dead end in J-7 is closed, as on the game map.
+- Middle hall to the south hall by the west: G-8, G-9, F-9, G-9. Clear; the dead end in F-10 is closed.
+- Middle hall to the south hall by the east: H-8, I-8, I-9, I-10, H-10. Clear; the dead end in J-9 is closed.
+- South hall to the arrival point: G-10. Closed end without a name; a player cannot tell from the map why it is there. See F001.
 
 ## Checks
 
-- lint, doors, labels, leaders and decor-check are clean. Reach lists the cave as one island, because the data has no exit; the floor is all joined.
-- The drops check lists rock steps of up to about 3.6 yalm at the foot of the walls and the rock over the pond mouths. I looked at these areas in the cell pictures and the height map, not at each listed step, and agree with the cartographer that they need no line.
+- lint, reach, doors, labels, leaders and decor-check are clean; reach has one place that the cartographer's handoff explains.
+- The drops check lists 14 rock steps of up to 1.6 yalm. Most are about 1 yalm long. I did not look at each one; the cartographer's handoff calls them bulges at the foot of the walls, and the cell pictures show nothing against that.
+- The six unseen walls in `stops.geojson` lie at the mouths of the six ponds, where the map has its shore lines.
