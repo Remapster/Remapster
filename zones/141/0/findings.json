@@ -119,6 +119,47 @@
     "I-10": "The south terrace ends at its notched wall, which is whole; the three war machines are clear of it."
    },
    "summary": "The ways, huts, tunnels and exits match the game map and the data, and all four exits can be reached. What the ticket asks for is not on the map: no role reran, and Elevator still has the type building, upright and strong, with its leader across four lines. That is F002, still open and low; nothing new was found."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T04:11Z",
+   "reviewed": {
+    "decor.svg": "83a0fcdbf4eb64f5c8947e66154f660b6c1a3e3c",
+    "drawing.svg": "8ed4710bf130c64b4cf0da754ec902139d051e71",
+    "labels.json": "f9c827653159388042d10def8cde787e392d055d",
+    "map.svg": "184657b853d3fa48fe38b21ad98d92263c659156"
+   },
+   "coverage": {
+    "H-6": "Elevator is now small, slanted and pale, clear of wall-18 and the grid lines; its leader still crosses the plank bridge (wall-19, wall-20). Yard and bridges join cleanly.",
+    "I-6": "The bridge bends over to the north yard with both sides whole; the terrace way below it is closed along wall-22 and wall-15. Watchtower is clear.",
+    "H-7": "The leader's dot sits on the lift, whose platform is open to the yard and, over the plank bridge, to the terrace. Terrace walls all join.",
+    "I-7": "The way from the lift terrace forks up to the upper terrace, open all along; the hut's gap at wall-51 is its doorway.",
+    "F-6": "The corridor turns east to the north yard, both walls whole and smooth.",
+    "G-6": "North yard with its watchtower opens east onto the plank bridge; the pale word Elevator stands on free land, clear of wall-tdfafa.",
+    "F-7": "One corridor going north, both walls unbroken.",
+    "G-7": "Two corridors apart from each other, as on the game map; the yard at the lift's foot is open to the east. Nothing loose.",
+    "J-6": "Plank bridge wall-16/wall-23 joins both yards, and the way round leads back down to the hut; every wall meets its corner.",
+    "J-7": "The hut is open on two sides, its free wall ends are doorways; the dashed tunnel behind it fades out to exit z3x4 and the arrow starts at its end.",
+    "E-8": "The dashed tunnel to Ghelsba Outpost fades out, its arrow starts just past it and points west to the name.",
+    "F-8": "The west yard is open to the tunnel and to the corridors north and south; walls whole.",
+    "F-9": "The corridor bends east round a closed corner, no gap and nothing across.",
+    "G-8": "Two corridors with one open cross way between them; the land on both sides is closed, as on the game map.",
+    "H-8": "The middle terrace and the upper one are kept apart by wall-14 and wall-te8a72; the dashed tunnel leaves to the south with open mouths.",
+    "G-9": "The dead-end yard with watchtower-4 is closed all round; the corridor below leads on to the south tunnel's open mouth.",
+    "H-9": "The tunnel's dashes run on under the south terrace, whose wall lies over them; the middle way comes out of its tunnel and forks. The spot of 2.6 yalm at 990,1098 is off the drawn floor.",
+    "I-8": "Upper and top terrace stand apart with land between, the top one a little lighter; the hut's gap at wall-53 is its doorway.",
+    "J-8": "The hut is open east and west, so the way runs through it to the dashed tunnel and exit z3x2.",
+    "I-9": "The ramp from the upper terrace runs on east between whole walls; the south hut's gap at wall-63 is its doorway.",
+    "J-9": "The ramp turns north to the top terrace; the faint change of shade across it is the step in tone of a long ramp (H-02).",
+    "G-10": "Yughott Grotto with Map #1 stands between the grid lines, clear of the yard's wall above.",
+    "H-10": "The short arrow points down to the name on free land, off the terrace; the terrace's notched south wall is whole and explained by the war machines.",
+    "I-10": "The east half of the south terrace is closed by its notched wall, which the war machines explain; a clear dead end."
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The ways, huts, tunnels and exits match the game map and the data, and all four exits can be reached. Elevator is now small, slanted and pale, as the ticket asks. A place nearer the lift was looked for and there is none, so its leader still crosses four lines; nothing new was found."
   }
  ],
  "findings": [
@@ -175,7 +216,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Elevator is lettered as a building, not small and slanted",
@@ -204,6 +245,13 @@
      "changed": [
       "elevator"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at on the new map: Elevator has the type door, small, slanted and pale, at 916,731 to 1004,759, clear of walls and grid lines. The leader still crosses four lines, more than N-11 allows, but the reply's reason is good: the strip between the plank bridge and the lift is cut by the grid line y=832, and labelspot finds only boxes that cross a wall or lie no better. The word is easy to tie to the lift, so that stays as it is."
     }
    ]
   }
