@@ -1,13 +1,21 @@
 import json
 p='out/review-delta.json'; d=json.load(open(p))
-d["summary"]="All seven open findings are put right. The hall floors are now a step darker than the terraces, all eight basins hold water, the two inner doors are drawn as doorways, and the north terrace of the east hall has its arrow. Every passage is open, no wall closes a way, and nothing new is wrong."
-d["remarks"]={}; d["new"]=[]
-w={"F001":"Seen on the whole map and close up: both hall floors are a visible step darker than the terraces, and the step lies on the cliffs. The small lighter patches at the outer walls are too faint to disturb.",
-"F002":"The laid floor of all four decks runs over the flight to its foot, and no tone edge is left at the top step.",
-"F003":"The deck's line is pale, and the room's own wall beside it keeps its full strength.",
-"F004":"No outline has data-pit any more, the brown fill is gone, and the lines are whole.",
-"F005":"All eight basins have the pond colour right up to their line, with no strip of floor between and none on the terraces or bridges.",
-"F006":"The arrow starts on the north terrace, crosses its west ledge and ends on the hall floor. It lies on neither the rock nor the wall, only its light border reaches them.",
-"F007":"Both doorways have a short built wall from each side that joins the tunnel wall, and the way between them is open."}
-d["changes"]=[{"id":k,"status":"fixed","why":v} for k,v in w.items()]
+d["new"]=[n for n in d["new"] if "rock step" not in n["title"]]
+d["new"].insert(0,{"role":"cartographer","cell":"F-8/c3","box":[788,1042,814,1052],"ids":["floor-1"],"severity":"medium","category":"missing",
+"title":"Four rock steps on the hall floors have no ledge line",
+"text":"On each side of both halls a rock step about 2 yalm high runs out from the outer wall over the floor, and the map shows open floor there (W-05: a drop of more than about 1 yalm that people cannot walk up has a line). In trim L0: from (789,1043) by (796,1046) to (813,1050), for example 5.1 to 5.4 yalm below and 7.0 above at x 796; from (979,997) by (988,1002) to (1004,1005), 4.5 below and 6.6 above at x 989; from (1044,979) to (1058,982), 5.6 below and 7.6 above at x 1050; from (1235,916) by (1238,928) to (1242,941). stops.geojson has the first three as drops. mg view --of zone shows an upright rock face at the first three, such as from (803,1028) with yaw 180 and pitch -15. The ground above is 12 to 17 px wide up to the drawn wall, so it is no narrow shelf that goes without a line. Right looks like this: one natural ledge line along each step, from the outer wall on, ending in the open where the drop falls under half a yalm. The floor stays whole on both sides: past the inner end, towards the standing rock or the basin, it climbs evenly (at x 818 from 2.4 to 7.0 yalm with no break), and that way stays open. No red arrow is needed, as this slope leads back up in the same hall (E-09). The decorator's handoff hall-steps is right about the slope and the arrow, but the step beside it is real. ticket-2026-12-31 asks for no other change; this is a fault of its own. Also in: H-8, H-7, J-7."})
+d["summary"]="The map has both changes this run was for: the deck without stairs in the third store room has its line at full strength, and the four red arrows at the terraces are gone with their ledges whole. Every way is open. Two faults are left from before: four rock steps of about 2 yalm on the hall floors have no line, and two of the gates to 56/1 have solid sides where all other gates have dashed ones."
+c=d["coverage"]
+c["F-8"]="The passage to 56/2 (_1k7) is open and fades out; the west basin is filled to its line, the rock wall-23 is closed with paper inside. The rock step from (789,1043) to (813,1050) has no line: raised."
+c["H-8"]="East part of the west hall: wall, basin and rock closed; the middle cave below opens east and south as it should. The rock steps at (990,1001) and (1050,982) have no line: raised with F-8."
+c["H-7"]="Junction with its three columns, the way to 56/1 (_1k4), the chamber with rock and ledge (chamber-rock-c) and the hall's west mouth are open and joined. The sides past _1k4 are solid, unlike those of the other gates: raised. The rock step at (1050,982) begins just south of here: raised with F-8."
+c["J-7"]="The long way from the east cave to the junction is open, both walls whole; the hall's outer wall is closed. The rock step from (1235,916) to (1242,941) has no line: raised with F-8."
 json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
+r=open('out/report.md').read()
+r=r.replace("There is one new finding, low: two gates have solid sides where the others have dashed ones.","There are two new findings. Medium: four rock steps of about 2 yalm on the hall floors have no line. Low: two gates have solid sides where the others have dashed ones.")
+r=r.replace("F-7, F-8, G-8. Clear; the way goes on under the rope bridge.","F-7, F-8, G-8. Raised: the rock step at (802,1047) has no line. The way goes on under the rope bridge.")
+r=r.replace("H-8, H-9, the middle cave, I-8 and its south terrace. Clear.","H-8, H-9, the middle cave, I-8 and its south terrace. Raised: the rock step at (990,1001) has no line.")
+r=r.replace("I-7, I-8, J-8. Clear.","I-7, I-8, J-8. Raised: the rock steps at (1050,982) and (1238,928) have no line.")
+i=r.index("- **Steps on the hall floors.**"); j=r.index("- **Other maps of the zone.**")
+r=r[:i]+"- **Rock steps on the hall floors.** The earlier reviews let them pass, and the decorator's handoff hall-steps calls them an even climb. The heights show a break of about 2 yalm at all four, and the 3D view an upright face at the three I looked at; nobody has tried them in the game. The fourth, at (1238,928), is not in `stops.geojson`. The other maps of the zone with the same halls may lack these lines too.\n"+r[j:]
+open('out/report.md','w').write(r)
