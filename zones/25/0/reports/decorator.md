@@ -2,21 +2,18 @@
 
 ## This round
 
-- **high-hills**: done. All 111 pointed hills and 15 mountains are gone. 65 high hills, the three variants mixed, stand where the game map draws its round hills, clear of walls, dashed ways, names and arrows. They are about 74 to 106 px wide. The trees and the waterfall are unchanged.
-- **riverne-exit-names**: done. "Riverne - Site #A01" and "Riverne - Site #B01" stand on the sea below the headland, each on one line, with one arrow west from the tip of the ledge.
-- **The nation's banner** (N-16): the banner of Tavnazia stands at full size in the north-east, at (1400, 323) to (1824, 709). There was no small label of that name to take out.
-- **Teleport names** (N-02), which no remark asked for: "Qufim Island" by the swirling vortex, and "Escha - Ru'Aun" by the undulating confluence, with a leader.
-- **From the cartographer's handoff**: the hand-made fill of the ravine is out, so the pit is brown with the rope bridge on top. The sea follows the new coast at E-11.
+- **ticket-2026-12-31** and finding **F009**: done. The name "Escha - Ru'Aun" (F-5) moved 12 px to the left. About 12 px of its leader now show on the land between the name and the river bank, so the line starts at the name and no longer at the bank. The dot at (896, 632) stays.
+- **high-hills** and **riverne-exit-names**: done in the last run, and unchanged.
 
-There were no findings to answer. The other names and exits are as they were.
+Nothing else changed: `decor.svg` and all other labels are as they were.
 
 ## Unsure
 
-- The remark gives about 60 to 90 px for a hill. The two wide variants are up to about 106 px in their own size, and I made them no more than 10 % smaller (L-07), so some are wider than 90 px.
+Nothing new. These points from the last run still hold:
+
+- Some high hills are wider than the 60 to 90 px of the remark, up to about 106 px, since a stencil may be made no more than 10 % smaller (L-07).
 - The pocket at (1216, 1380) and the ground south of the pool at (765, 664) have no hill, though the game map draws one at each.
-- The leader of Escha - Ru'Aun crosses the river. No place without a leader was free, unless a tree moves.
 - The label check still names three labels: the two Riverne names, over water as asked, and Sea of Zafmlug, of which only the empty corner of the box lies over the shore.
-- I drew no red arrows: the four drops in the data are 4 to 7 px long and have a way back up. The drop at D-6 is the Riverne exit.
-- I did not search the slopes for stairs again.
-- The preview shows no title or compass, so I could not see how they make way for the banner.
+- The decor check names the deck of the broken rope bridge on the line of the pit at J-9. That is meant.
+- There are no red arrows: the last run found the four drops in the data to be 4 to 7 px long, with a way back up. The drop at D-6 is the Riverne exit.
 - The sea north of (586, 396) and south of (1634, 1853) has no shore in the data; it ends there in the fade.
