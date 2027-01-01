@@ -41,6 +41,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "f4bbe94a895d1e4361243b5a507eb954ccfdad64",
+    "edges.geojson": "c4de5ed728c1c7f41e6b48fb36e02612c8181810",
+    "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+    "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+    "trim.json": "7718128f71e5af4b553b26cbae31271b8a3c7cb7",
+    "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -56,8 +74,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-west-beach-end",
-   "text": "The floor data stops at x 704. The zone's geometry shows the beach going on to a cliff at about x 682, as on the game map, so floor and wall are drawn to there. The coast line west of it to (580,1279) is from the game map; its free end is meant.",
    "applies_to": {
     "box": [
      576,
@@ -66,6 +82,8 @@
      1284
     ]
    },
+   "id": "south-west-beach-end",
+   "text": "The floor data stops at x 704. The zone's geometry shows the beach going on to a cliff at about x 682, as on the game map, so floor and wall are drawn to there. The coast line west of it to (580,1279) is from the game map; its free end is meant.",
    "for": [
     "decorator",
     "reviewer"
@@ -75,8 +93,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rocks",
-   "text": "The 13 great rocks are closed rings with no floor inside: rock, no holes and no water. People walk through the gap between the two rocks of each pair; the reports call these gaps shut because the door boxes reach into the rocks.",
    "applies_to": {
     "box": [
      780,
@@ -85,6 +101,8 @@
      1216
     ]
    },
+   "id": "rocks",
+   "text": "The 13 great rocks are closed rings with no floor inside: rock, no holes and no water. People walk through the gap between the two rocks of each pair; the reports call these gaps shut because the door boxes reach into the rocks.",
    "for": [
     "decorator",
     "reviewer"
@@ -94,8 +112,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "sea-rock",
-   "text": "A small rock in the sea that nobody reaches. The game map has a small ring at about (1023,995) on the shore instead; here it is at its place in the data.",
    "applies_to": {
     "box": [
      1030,
@@ -104,6 +120,8 @@
      1034
     ]
    },
+   "id": "sea-rock",
+   "text": "A small rock in the sea that nobody reaches. The game map has a small ring at about (1023,995) on the shore instead; here it is at its place in the data.",
    "for": [
     "decorator",
     "reviewer"
@@ -124,8 +142,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "wreck-stairs",
-   "text": "Stairs on the wreck's deck: two flights side by side at about (795,1299) and (799,1308), up to the fore deck, and one at (767,1311), up to the aft deck. A short flight at about (748,1327) leads up to the stern platform, between two short ledges. The short ledge at (776,1324) is the front of the aft deck. Rails, masts and hatches are left out.",
    "applies_to": {
     "box": [
      732,
@@ -134,16 +150,17 @@
      1346
     ]
    },
+   "id": "wreck-stairs",
+   "text": "Stairs on the wreck's deck: two flights side by side at about (795,1299) and (799,1308), up to the fore deck, and one at (767,1311), up to the aft deck. The short ledge at (776,1324) is the front of the aft deck and the one line across the ship. The last step, up to the stern platform at about (748,1327), is 1.3 yalms high and has no ledge and no stairs, on purpose (ticket-2026-12-31, W-05, Z-01): ledge-4 and ledge-5, which F001 had asked for, are taken out. For the decorator: stair.wreck-10 and stair.wreck-11 go too. Rails, masts and hatches are left out.",
    "for": [
-    "decorator"
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "gangway-rock",
-   "text": "The rock at the gangway has steep sides with a ledge on the west and the east. People climb it from the north, about (831,1251), where it is open on purpose.",
    "applies_to": {
     "box": [
      810,
@@ -152,6 +169,8 @@
      1276
     ]
    },
+   "id": "gangway-rock",
+   "text": "The rock at the gangway has steep sides with a ledge on the west and the east. People climb it from the north, about (831,1251), where it is open on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -161,8 +180,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "north-coast-gap",
-   "text": "Between (1168,858) and (1191,865) the cliff stands straight in the water: a wall with no floor beside it.",
    "applies_to": {
     "box": [
      1164,
@@ -171,6 +188,8 @@
      869
     ]
    },
+   "id": "north-coast-gap",
+   "text": "Between (1168,858) and (1191,865) the cliff stands straight in the water: a wall with no floor beside it.",
    "for": [
     "decorator",
     "reviewer"
@@ -180,8 +199,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-mouth",
-   "text": "The mouth to 55/8 is the gap between two rocks at y 865 to 878. The rows of the brief at (1408,857) and (1408,847) lie under the north rock and have no floor on purpose. Both rocks are in the data of 55/8 only, so this map's pictures show open beach where the coast now runs. A third rock, taken as door _1jr, closes the gap in the full geometry; it is left out like the one at door _1jo. The game map's coast line running south-west from about (1388,885) is left out.",
    "applies_to": {
     "box": [
      1382,
@@ -190,6 +207,8 @@
      892
     ]
    },
+   "id": "east-mouth",
+   "text": "The mouth to 55/8 is the gap between two rocks at y 865 to 878. The rows of the brief at (1408,857) and (1408,847) lie under the north rock and have no floor on purpose. Both rocks are in the data of 55/8 only, so this map's pictures show open beach where the coast now runs. A third rock, taken as door _1jr, closes the gap in the full geometry; it is left out like the one at door _1jo. The game map's coast line running south-west from about (1388,885) is left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -244,6 +263,22 @@
    },
    "outputs": {
     "drawing.svg": "264628964593525d4d51284a1f8210b5df39b89b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "f4bbe94a895d1e4361243b5a507eb954ccfdad64",
+    "edges.geojson": "c4de5ed728c1c7f41e6b48fb36e02612c8181810",
+    "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+    "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+    "trim.json": "7718128f71e5af4b553b26cbae31271b8a3c7cb7",
+    "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+   },
+   "outputs": {
+    "drawing.svg": "0ec10c316471e490358349fae0382a2cd663439f"
    }
   }
  ]
