@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -212,7 +212,37 @@
    "new_remarks": [
     "cartographer:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "d8d41f52346641ce00dfc0134d6cb25d62cec8ff",
+      "drawing.svg": "70f3984f69c495ea86b15ddfcb10194826528b08",
+      "labels.json": "6fdd6808bb22bed5c35bd3b09b2828882662cb4f",
+      "map.svg": "9bd8328e6bf97341de5b4640f82da6f11b4050ad"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "I-12/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "Two pale cave outlines end blunt beside the Newton Movalpolos signs"
+      }
+     ],
+     "remarks": {
+      "cartographer:hall-drop-k10": "e680e5a9e5cd",
+      "cartographer:scaffold-gap-pit-f7": "d672d8a26617",
+      "cartographer:scaffold-gaps-pit-k10": "70b850e6a803",
+      "cartographer:ticket-2026-12-31": "aeb843fe7187",
+      "decorator:hall-drop-k10": "a93d323f9b7c",
+      "reviewer:hall-drop-k10": "f371755c5d4f"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -223,7 +253,51 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:scaffold-gaps-pit-k10",
+     "cartographer:scaffold-gap-pit-f7",
+     "cartographer:hall-drop-k10",
+     "cartographer:ticket-2026-12-31",
+     "decorator:hall-drop-k10",
+     "reviewer:hall-drop-k10"
+    ],
+    "remarks": {
+     "cartographer:scaffold-gaps-pit-k10": "70b850e6a803",
+     "cartographer:scaffold-gap-pit-f7": "d672d8a26617",
+     "cartographer:hall-drop-k10": "e680e5a9e5cd",
+     "cartographer:ticket-2026-12-31": "aeb843fe7187",
+     "decorator:hall-drop-k10": "a93d323f9b7c",
+     "reviewer:hall-drop-k10": "f371755c5d4f"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "907046c33470b7ec06e1a793486b3e8d6a7ee347",
+      "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+      "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "9ab24cc79c923dd97aa0e424bd8d09f33d522fc6",
+      "edges.geojson": "77e93fe7d1e3c5871da74ed7a11beb825c7a3dec",
+      "features.geojson": "907046c33470b7ec06e1a793486b3e8d6a7ee347",
+      "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+      "trim.json": "d62fc29e21976bb61a064cfaa85d0019e4b457f0",
+      "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+     },
+     "decorator": {
+      "decorator.feedback.json": "de55d4451638d9ad6f0970bc0977ee6ca0b2b0d0",
+      "drawing.svg": "70f3984f69c495ea86b15ddfcb10194826528b08",
+      "edges.geojson": "77e93fe7d1e3c5871da74ed7a11beb825c7a3dec",
+      "features.geojson": "907046c33470b7ec06e1a793486b3e8d6a7ee347",
+      "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+      "trim.json": "d62fc29e21976bb61a064cfaa85d0019e4b457f0",
+      "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -266,6 +340,16 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 3 started: regeneration ticket #1778; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
