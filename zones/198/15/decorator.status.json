@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -25,30 +25,78 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "ef67e64d202e2ab200531703fbf4ed420f764a7e",
+    "drawing.svg": "98a9635840015b4512ddf3468f308835b6a6b81d",
+    "edges.geojson": "595783db01fa44e7c503212fee4e14baa931cdf7",
+    "features.geojson": "ac81ecbea03d8e5003efd0ae1612582b20ec9908",
+    "frame.json": "8b75848ef1c35160c862d758cefdfd01e924304f",
+    "trim.json": "ea69cfeb97ca37379f31bb9cf3cb0adf20c93a63",
+    "walkable.geojson": "876697648d9bb61260c69ed04142fc7ef35eb3d4"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "arrows-wider-than-tunnel",
-   "text": "The three red arrows (drop-north, drop-middle, drop-south) have the stencil's own size, as L-06 asks. The tunnels are about 18 px wide and the arrowhead is 21 px, so its wings lie over the walls and cannot be kept off them. Each arrow is moved 6 to 14 px past its ledge and turned a little, so that its tail starts on the high floor and its tip ends on the low floor (E-09); with the anchor on the ledge the tail stood in rock. The tail and the tip of drop-middle still touch the wall lines, as that tunnel bends. A smaller arrow for narrow tunnels would read better, but that is for the editors to decide.",
+   "id": "drop-middle-wings",
    "applies_to": {
     "box": [
-     1225,
-     715,
-     1530,
-     1145
+     1380,
+     918,
+     1410,
+     938
     ]
    },
+   "text": "The red arrows were made smaller since the last review, not by this session: drop-north and drop-south have size 0.4, drop-middle 0.5. All three now fit in their tunnels, with tail and tip on floor. The wings of drop-middle have about 0.7 px free in the north and 1 px in the south, where E-09 asks for about 2; those of the other two have 2 px or more. I left the size, as this run keeps the files as they are. Size 0.4 on the same anchor would give about 2 px, if you want it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-stairs",
-   "text": "No stairs on this map. The short striped patches in the texture at (1208,768), (1400,1152), (905,843) and (850,883) are steep rock at the edge of raised ground; the first two were also seen in 3D. The slopes beside them are ramps, plain floor by F-08.",
+   "id": "shelf-arrow",
+   "applies_to": {
+    "box": [
+     880,
+     868,
+     928,
+     918
+    ]
+   },
+   "text": "The arrow drop-shelf is asked for by the remark g7-shelf-arrow and stays as it is, although a ramp at the west end of the shelf leads back up. The east edge of the shelf, at about (928,870), is a drop too; the remark asks for one arrow only, at the south edge, so none is added there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-lips",
+   "applies_to": {
+    "box": [
+     780,
+     1055,
+     1245,
+     1165
+    ]
+   },
+   "text": "stops.geojson has two more short drops, of 1.6 yalm at (1240,1160) and 2.1 yalm at (787,1065). Both are lips of rock at the foot of a wall, about 4 yalm long, and lie across no way. They get no arrow.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      840,
@@ -57,6 +105,8 @@
      1165
     ]
    },
+   "id": "no-stairs",
+   "text": "No stairs on this map. The short striped patches in the texture at (1208,768), (1400,1152), (905,843) and (850,883) are steep rock at the edge of raised ground; the first two were also seen in 3D. The slopes beside them are ramps, plain floor by F-08.",
    "for": [
     "reviewer"
    ],
@@ -65,8 +115,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "bones-left-out",
-   "text": "The bone huts, fossil skeletons and rock pillars that the texture shows are not drawn: the game map draws none of them and prints no name for them. The game map has no water and no landmarks here, only three exit names.",
    "applies_to": {
     "box": [
      440,
@@ -75,6 +123,8 @@
      1210
     ]
    },
+   "id": "bones-left-out",
+   "text": "The bone huts, fossil skeletons and rock pillars that the texture shows are not drawn: the game map draws none of them and prints no name for them. The game map has no water and no landmarks here, only three exit names.",
    "for": [
     "reviewer"
    ],
@@ -83,8 +133,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "buburimu-anchor",
-   "text": "The anchor of the Buburimu Peninsula label is 10 px south of the zone line, so that its arrow starts at the end of the drawn way, which bends south there (E-05).",
    "applies_to": {
     "box": [
      1700,
@@ -93,6 +141,8 @@
      1345
     ]
    },
+   "id": "buburimu-anchor",
+   "text": "The anchor of the Buburimu Peninsula label is 10 px south of the zone line, so that its arrow starts at the end of the drawn way, which bends south there (E-05).",
    "for": [
     "reviewer"
    ],
