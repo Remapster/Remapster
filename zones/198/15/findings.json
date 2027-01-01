@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "198/15",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -57,6 +57,64 @@
     "N-10": "exit to Buburimu Peninsula open and fading, arrow starts just past the end of the way"
    },
    "summary": "The map follows the game map and the data closely: both halves of the cave, all three exits, all eight passages, and the three exit names are there, and no wall closes a way that is open in the game. The three one-way drops, the mound and the pits agree with the heights. Only blemishes are left: no tone by height, and red arrows that are crowded in their tunnels."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:41Z",
+   "reviewed": {
+    "decor.svg": "0d2397ef5672870f77c31740a4bbc72233bd9676",
+    "drawing.svg": "98a9635840015b4512ddf3468f308835b6a6b81d",
+    "labels.json": "c203abc512f12fe094af63f917b48ef130528354",
+    "map.svg": "df8dd782b2db68b30441d3298b27c39981fb6461"
+   },
+   "coverage": {
+    "F-5": "Way to Attohwa Chasm open and fading, arrow starts at its end; side chamber and tunnel closed and joined.",
+    "E-6": "Only the top of the north bay of the west chamber, closed and clean.",
+    "F-6": "Tunnel from the exit runs on without a break; top of the bay closed.",
+    "G-5": "Tunnel and its round end chamber closed, as on the game map.",
+    "H-5": "Passage to map 198/16 open, sides fade out.",
+    "G-6": "Two tunnels meet above the mound; the north-east one is the open passage and fades out.",
+    "H-6": "Passage joins the big east chamber without a gap; west wall clean.",
+    "I-6": "North wall of the east chamber joined and clean, floor even.",
+    "J-6": "ledge-2 crosses the tunnel from wall to wall, the red arrow points east to the low side and now keeps clear of both walls, which have full strength.",
+    "I-7": "Chamber narrows to the south-west tunnel, rock pillar between them closed, no line across a way.",
+    "J-7": "Pit wall-4 filled and clear of the wall; passage to map 198/16 open to the west and fading.",
+    "K-6": "East side of the north-east chamber closed and joined.",
+    "K-7": "Pit wall-5 filled and clear; ledge-4 closes the tunnel, arrow drop-middle has tail and tip on floor, but its wings nearly touch both walls.",
+    "L-7": "Tunnel bends south without a break, no line across it; top of the next chamber closed.",
+    "E-7": "West end of the chamber and the tunnel south are joined, no gaps.",
+    "E-8": "Tunnel opens into the south-west chamber, east wall clean.",
+    "F-7": "Chamber walls clean, floor even in tone.",
+    "F-8": "Pit wall-1 filled and clear of the wall; passage to map 198/16 open and fading; door _nio is the mouth of a bone hut at the end chamber, so no gap is needed.",
+    "G-7": "Remark g7-shelf-arrow kept: drop-shelf stands across the south edge of the shelf at (904,890), points south, size 0.35, tail on the shelf and head on the low floor. Ledges round the shelf with their two ramps are there.",
+    "G-8": "Chamber and the loop below joined, no wall across a way.",
+    "H-7": "Tunnel leaves the chamber to the south without a break.",
+    "H-8": "Tunnel goes down to the passage to map 198/16, open and fading, floor a little darker at the low end.",
+    "M-7": "North-east corner of the last chamber closed and clean.",
+    "M-8": "Chamber runs into the tunnel south without a break, walls joined.",
+    "D-8": "West side of the south-west chamber closed and joined.",
+    "C-9": "Way to Tahrongi Canyon open and fading, arrow starts at its end; tunnel joined.",
+    "D-9": "Tunnel opens into the chamber, south wall clean.",
+    "I-8": "Two tunnels round the rock pillar are open; pit wall-3 lies against the west wall, the way past it on the east stays open to the dead end.",
+    "J-8": "Chamber walls joined and clean, floor even.",
+    "I-9": "Passage to map 198/16 open, sides fade out.",
+    "J-9": "Loop round the rock is open on all sides, south wall joined.",
+    "K-8": "Corner of the east chamber closed and clean.",
+    "K-9": "ledge-3 crosses the tunnel from wall to wall; arrow drop-south points east to the low side and is clear of both walls.",
+    "L-8": "Tunnel from the west and the chamber join, both ways south open.",
+    "L-9": "Tunnel joins the way south; passage to map 198/16 open and fading.",
+    "E-9": "Passage to map 198/16 open, sides fade out.",
+    "F-9": "Small end chamber closed; pit wall-2 stands at its mouth against the north wall, with the way in open beside it on the south.",
+    "G-9": "Loop round the rock open on both sides, tunnel west joined.",
+    "M-9": "Tunnel from the chamber bends to the exit, floor gets lighter as it climbs.",
+    "M-10": "Tunnel to the exit joined, lighter than the chambers as it lies about 20 yalm higher.",
+    "N-10": "Way to Buburimu Peninsula open and fading, arrow starts just past its end."
+   },
+   "remarks": {
+    "decorator:g7-shelf-arrow": "followed"
+   },
+   "summary": "The map shows both halves of the cave with all three exits, all eight passages and the three exit names, and no wall closes a way that is open in the game. The shelf arrow the editors asked for in G-7 is there as asked, and the three red arrows in the tunnels are now small enough to leave the walls clear. One blemish is left: drop-middle in K-7 is a little too large for its tunnel."
   }
  ],
  "findings": [
@@ -76,7 +134,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The floor has the same tone at every height",
@@ -88,6 +146,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The tone does follow the height, in steps of 15 yalm: the tunnel to Buburimu Peninsula (M-10, about 20 yalm) is clearly lighter and the low end at H-8 (about -16 yalm) is darker. The spots that stay plain that I measured, at F-5, C-9 and L-7, lie about 10 to 16 yalm from the main floor, at or near one step. mg tone keeps a range of at least 120 yalm, and H-01 says a map with little height hardly changes colour."
     }
    ]
   },
@@ -106,7 +171,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arrow drop-middle starts and ends on the south wall",
@@ -118,6 +183,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Already settled in the files this run started from, so I changed nothing. The arrow is now half size (it was full size when the finding was raised). Its tail lies at (1382,926), west of ledge-4, and its tip at (1407,931), east of it. Both are on floor, about 4 px clear of the edge of the nearest wall line, measured against drawing.svg and seen in the preview. The wings are inside the tunnel too, but with only about 1 px free; see drop-middle-wings in the handoff."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen at zoom 8: the tail lies on floor west of ledge-4 and the tip on floor east of it, both clear of the south wall. The little room at the wings is another fault and has its own new finding."
     }
    ]
   },
@@ -138,7 +217,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The light border of the red arrows fades the walls of narrow tunnels",
@@ -146,6 +225,43 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen at zoom 8 at J-6 and K-7 and at zoom 5 at K-9: the arrows are smaller, and the walls beside them have their full strength. Only the ledge fades where the arrow crosses it, which E-09 wants."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "K-7/b4",
+   "box": [
+    1380,
+    914,
+    1410,
+    938
+   ],
+   "ids": [
+    "drop-middle"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The wings of drop-middle nearly touch both walls",
+   "text": "E-09 asks for about 2 px free on both sides of a red arrow. The wings of drop-middle, size 0.5, leave about 1 px to the north wall wall-tcac51 and to the south wall wall-t8100f, so the head fills the tunnel. drop-north and drop-south have size 0.4 in tunnels of the same kind and stand clear. Right would be size 0.4 on the same spot (1390,927) with the same turn: width 44.8, height 16, x 1372.8, y 918.45. Tail and tip then still lie on floor on the two sides of ledge-4.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",

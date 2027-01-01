@@ -1,15 +1,20 @@
-# Decorator, map 198/15, round r0
+# Decorator, map 198/15, round r0 (regeneration ticket)
 
-There was no feedback and there were no findings.
+Nothing in `decor.svg` or `labels.json` changed in this round. What was asked for is already in the files.
 
-## Done
+## Remarks and findings
 
-- **Labels**: the three names the game map prints, all exits: Attohwa Chasm, Tahrongi Canyon, Buburimu Peninsula. Each stands where the game map prints it, on one line; Attohwa Chasm is 6 px higher, to keep clear of its arrowhead. The arrows start at the end of the drawn ways.
-- **One-way drops**: a red arrow pointing east at each of the three ledges the cartographer named. I looked at all three in 3D and on the height map.
-- **Water, landmarks, stairs**: none. The game map draws no water or landmarks. The striped patches at the raised ground are steep rock, not steps.
+- **g7-shelf-arrow**: kept as it is. The arrow `drop-shelf` crosses the south edge of the shelf at about (904,890), points south and has size 0.35. In the preview its tail is on the shelf and its head on the floor below.
+- **F002** (`drop-middle` starts and ends on the south wall): no longer so. The arrow is now half size. Its tail and tip lie on floor, one on each side of the ledge, about 4 px clear of the walls.
+
+## Checked
+
+- The whole preview, and all four red arrows close up. The checks of labels, leaders and decor are clean.
+- Two more short drops in the data, at (1240,1160) and (787,1065), are lips of rock at the foot of a wall. They get no arrow.
+- The three exit names stand as before. The game map has no water or landmarks here.
 
 ## Unsure
 
-- The red arrows are larger than their tunnels: the head is 21 px, the tunnel about 18 px. The wings lie over the walls. I kept the stencil's size (L-06) and moved the arrows a little past the ledges. A smaller arrow for narrow tunnels is a question for the editors.
+- The wings of `drop-middle` have only about 1 px free on each side; the rule asks for about 2. Size 0.4, as on the other two tunnel arrows, would give that. I left it, as the size was changed after the last review and this run keeps such changes.
 - The bone huts and fossils are left out, as on the game map. They could help players find their way, if the editors want them.
 - I do not know whether the five pits move people to map 198/16. They have no label.
