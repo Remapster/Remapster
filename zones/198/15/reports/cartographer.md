@@ -1,6 +1,17 @@
 # Maze of Shakhrami, map 198/15: cartographer, r0
 
-No remarks and no findings were open.
+## Remark ticket-tone (F001): followed in part
+
+The tone heights are now lowest -80, main 0, highest 40. Only these three numbers changed in the drawing; every shape is as it was.
+
+- The remark's example, -20 / 0 / 40, is not possible: `mg tone` keeps at least 120 yalm from lowest to highest, and used -40 / 0 / 80 instead. With that, the dark part at H-8 grew a little, and the climbs at F-5 and C-9 stayed plain.
+- With -80 / 0 / 40, one step is 10 yalm upward and 20 downward. The climbs to all three exits are lighter: Attohwa Chasm (F-5), Tahrongi Canyon (C-9) and Buburimu Peninsula (M-10, two steps). The chambers stay plain.
+- **The price: the way down at H-8 does not show.** It had a faint darker end with the old range (-60 / 0 / 60), and that is gone. The tunnel at L-7 (-10 yalm) is plain, as before.
+- Of the nine ranges compared, none shows H-8 and the climbs at F-5 and C-9 together. H-8 needs a step under 20 yalm downward, those climbs one of about 10 upward, and the two steps always add up to at least 30.
+
+If H-8 matters more than the climbs, `mg tone 198/15 --lowest=-40 --main=0 --highest=80` is the other choice. To have both, the minimum of 120 yalm in mapgen would have to be lower.
+
+No findings were open. The rest of this report is from the run of 2026-12-27 and still holds.
 
 ## Drawn
 - The west and the east caves as natural floor with natural walls, from the walkable floor and the traced lines. Nooks and bone or rock splinters are smoothed away.
