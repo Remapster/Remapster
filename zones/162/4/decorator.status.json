@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f5d7e0740c9f2a794a50d5e529e43a825a329b7d",
+    "drawing.svg": "284c79795008a3d4b0300718dd34d5cc09722814",
+    "edges.geojson": "1fac8598fe2fa2de40de12d4b5f7f7d25620d742",
+    "features.geojson": "62b6df9841cce50f8bb107be7de2cc700f609d35",
+    "frame.json": "0271023124058563bfdcc7b320d5a31624139d0d",
+    "trim.json": "887c3e3635238c855ae61b8c25186e14206a8ab0",
+    "walkable.geojson": "bc03bc81104e19227a5358b594032c2998616485"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-names-on-game-map",
-   "text": "The game map prints only its title on this map. The one label is therefore the exit to the Throne Room. The east passage to map 3 has none, by E-04.",
    "applies_to": {
     "box": [
      848,
@@ -34,6 +46,8 @@
      1090
     ]
    },
+   "id": "no-names-on-game-map",
+   "text": "The game map prints only its title on this map. The one label is therefore the exit to the Throne Room. The east passage to map 3 has none, by E-04.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +56,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "round-platforms",
-   "text": "Three low round platforms, about 1.4 yalm high on the terraces and lower in the hidden chamber, are not on the game map. The height map and 3D show them. The data has an event point on each (e4i6, e4i7, e4i5). They are walked floor, so they have an outline and no paper fill. The outline is the raised top; the short ramps and pillars round it are left out.",
    "applies_to": {
     "box": [
      940,
@@ -52,6 +64,8 @@
      980
     ]
    },
+   "id": "round-platforms",
+   "text": "Three low round platforms, about 1.4 yalm high on the terraces and lower in the hidden chamber, are not on the game map. The height map and 3D show them. The data has an event point on each (e4i6, e4i7, e4i5). They are walked floor, so they have an outline and no paper fill. The outline is the raised top; the short ramps and pillars round it are left out.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +74,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "terrace-drops-no-arrow",
-   "text": "The terrace edges drop about 4 yalm to the way and show no railing in 3D, so people brought up there could perhaps jump down (E-09). No red arrow is drawn: it is not known that players get up there, and the stencil is 112 px long, while the way beside the edge is only 25 px wide.",
    "applies_to": {
     "box": [
      918,
@@ -70,16 +82,17 @@
      1002
     ]
    },
+   "id": "terrace-drops-no-arrow",
+   "text": "No red arrow on the two terrace edges; checked again for the remark ticket-2026-12-31. What holds: the edges drop 3.7 to 3.9 yalm, have no railing in 3D, and no way back up is known (stops.geojson, way_back false). Size is no longer a reason: at 0.3 (L-06) the arrow fits the 25 px way. What does not hold is that people are known to get up there. stops.geojson has the top of every one of these drops as not reached, and reachable.geojson leaves both terraces out. The arrival from 162/3 that this map's data has is in the east chamber, at (1127, 929) with the marker teleporter_e at (1121, 938), both set by hand, and not on a terrace. The event points e4i6 and e4i7 have no target or arrival in the data, and the hidden chamber has one of the same kind (e4i5). Question for the editor: are players brought up onto the terraces? If so, each edge gets one rm-one-way at 0.3 pointing east, on decorations, width 33.6, height 12: x 966.8, y 878.7 on the north one, and x 966.8, y 964.7 on the south one.",
    "for": [
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "porch-steps-two-lines",
-   "text": "The flight up to the porch is only 6 px deep, x 915.5 to 921.5. At the 4 to 6 px spacing of F-08 that is two lines, near the two the game map draws there.",
    "applies_to": {
     "box": [
      912,
@@ -88,6 +101,8 @@
      940
     ]
    },
+   "id": "porch-steps-two-lines",
+   "text": "The flight up to the porch is only 6 px deep, x 915.5 to 921.5. At the 4 to 6 px spacing of F-08 that is two lines, near the two the game map draws there.",
    "for": [
     "reviewer"
    ],
