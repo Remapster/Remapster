@@ -15,6 +15,7 @@ Machine settings go in `local.settings.json` at the repository root (git ignores
 | `ffxi_dir` | the FFXI install, read-only (or `$FFXI_DIR`, or `--client`) |
 | `workDir` | the work root, for everything written outside git (default `build/`; SPEC 24) |
 | `workDirCapacity` | its size budget in GB, for pruning archives (default: the disk's) |
+| `captureData` | the folder of the database of players' files, outside git ([tools/capturedb](../capturedb/README.md)) |
 | `editorName`, `editorEmail` | who a run commits as (default: git's user) |
 | `handDrawnMaps` | the folder of the hand-drawn maps (`100.png`, `153_2.png`), for the comparison in `mg edit` (default: none). The editor only shows them on this computer |
 | `commitTrailer` | a line added to each of those commits |

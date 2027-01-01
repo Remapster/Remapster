@@ -44,7 +44,7 @@ def build_parser():
     p.add_argument('--report', help=f'the report (default {REPORT}; with --out or --allow-lsb, report.md in that folder)')
     p.add_argument('--dry-run', action='store_true', help='print the summary, write nothing')
     p.add_argument('--client', default=DEFAULT_ROOT, help='FINAL FANTASY XI install folder (read-only)')
-    p.add_argument('--captures', nargs='*', help=f'live capture JSON files or folders (default {DEFAULT_CAPTURES} '
+    p.add_argument('--captures', nargs='*', help=f'live capture files (.json, .txt) or folders (default {DEFAULT_CAPTURES} '
                    'when it exists)')
     p.add_argument('--allow-lsb', metavar='LSB_CHECKOUT', help='use LandSandBoat npcs.yaml positions from this local '
                    'checkout as the last source (fallback_2). Output must stay out of git.')

@@ -31,7 +31,7 @@ python3 -m tools.gatherers --allow-lsb ~/src/lsb   # adds LSB positions; writes 
 | `--report` | the report. Default `build/gatherers-report.md`, or `report.md` in the folder of `--out`. |
 | `--dry-run` | print the totals, write nothing. |
 | `--client` | the FFXI install folder (read-only). Default: `$FFXI_DIR`, else `ffxi_dir` in `local.settings.json` (`dat.install_root`). |
-| `--captures` | live capture files or folders. Default `tools/gatherers/captures/` if it exists. |
+| `--captures` | live capture files (`.json`, `.txt`) or folders. Default `tools/gatherers/captures/` if it exists. |
 | `--allow-lsb` | path to a LandSandBoat checkout you cloned yourself. Adds `npcs.yaml` positions as the last source. |
 | `--tolerance`, `--pair-radius` | validation thresholds in map px (40 and 250). |
 | `-v` | log what each source loads. |
@@ -68,9 +68,12 @@ LSB-derived output must never be committed. `--allow-lsb` refuses an `--out` ins
 
 ## Live capture format
 
-Our addon [remapster_capture](https://github.com/Remapster/remapster_capture), for Windower 4 and Ashita v4, records such positions. **Its files cannot be read here yet.** Since version 2 it writes another format, [`remapster-capture/2`](https://github.com/Remapster/remapster_capture/blob/master/FORMAT.md), text with a record per line. The reader in [`positions.py`](positions.py) knows only the format below, `remapster-capture/1`, of the addon's first version. To read the new one is planned.
+Our addon [remapster_capture](https://github.com/Remapster/remapster_capture), for Windower 4 and Ashita v4, records such positions. Two formats are read:
 
-Copy files in the format below to `tools/gatherers/captures/` or pass `--captures`. They are tier `own`. A capture joins its DAT entity by `(zone, id)`. When several captures hold the same entity, the newest `captured_at` wins.
+- `.txt`, [`remapster-capture/2`](https://github.com/Remapster/remapster_capture/blob/master/FORMAT.md), which the addon writes since version 2. Only its NPCs and objects are used here. **What players send goes through [`tools/capturedb`](../capturedb/README.md) first**, whose export has the same format and only what several of them agree on.
+- `.json`, `remapster-capture/1`, of the addon's first version, below.
+
+Copy files in either format to `tools/gatherers/captures/` or pass `--captures`. They are tier `own`. A capture joins its DAT entity by `(zone, id)`. When several captures hold the same entity, the newest one wins, also within a file: the things that these gatherers look for stand in one place.
 
 ```json
 {
@@ -94,7 +97,7 @@ Copy files in the format below to `tools/gatherers/captures/` or pass `--capture
 | `model`, `spawn_type` | from the mob array. `spawn_type` 2 or 34 for NPCs. |
 | `captured_at` | ISO 8601 UTC time |
 
-Every field is required. [`tests/data/sample_capture.json`](tests/data/sample_capture.json) is a hand-made sample for the tests, not a real capture.
+Every field is required in this format. [`tests/data/sample_capture.json`](tests/data/sample_capture.json) is a hand-made sample for the tests, not a real capture.
 
 ## Which map
 
