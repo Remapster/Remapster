@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "79/4",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -403,6 +403,34 @@
     "decorator:h8-north-drop-arrow": "followed"
    },
    "summary": "The red arrow on ledge-6 is there as the remark asks, and the coasts, basins, tunnel, exit and bushes read well. But the map still shows an open way round the east end of that ledge, where the remark, the simulated walker and the game map all have a hedge. The shelf in the south-east of the hollow is drawn past its hedge too. F003 stays open, low."
+  },
+  {
+   "loop": 6,
+   "round": 1,
+   "at": "2027-01-01T06:11Z",
+   "reviewed": {
+    "decor.svg": "8a867bc47f2694e265dd8c5e9dfa4c498c58f64f",
+    "drawing.svg": "f3babdb83d9e4d4b41c842ed9fff3a3610b3164c",
+    "labels.json": "984074d4da67c89407015a32c608f63d257056c4",
+    "map.svg": "9abaaffe57b32c28ae6bc706934392fd999cb40e"
+   },
+   "coverage": {
+    "H-8": "the hill's wall follows the hedge with no way left round ledge-6, wall-7 follows its hedge down to the tunnel's mouth; both red arrows stand; the way round ledge-4's south end is narrow but open",
+    "I-8": "ledge-10 still closes the east basin; unchanged",
+    "H-9": "tunnel mouth and dashed sides unchanged, the neck above it is open",
+    "I-9": "open sea, unchanged",
+    "H-6": "west side of the north basin and coast, unchanged",
+    "I-6": "north basin open to the south only, unchanged",
+    "H-7": "the inner hill's east side, ledges 1 and 2 and both ways east are as before; bushes stay inside the hill",
+    "I-7": "ways into both basins open; the floor still ends at y 924 in a hard straight line (F003)",
+    "G-6": "north-west cape, unchanged",
+    "F-7": "west cape, coast unchanged",
+    "G-7": "the corridor narrows along the hedge now, about 9 px at its tightest, and stays open",
+    "F-8": "open strait, unchanged",
+    "G-8": "wall-1 and ledge-6 meet; the shelf along the foot of wall-1 is about 7 to 10 px wide and 2 yalms high, so it needs no line; coast and bushes unchanged",
+    "G-9": "tunnel end, exit arrow and bushes unchanged and clear of each other"
+   },
+   "summary": "Both wall faults in the hollow are put right: the inner hill and the south-east wall follow the hedges, as on the game map, and the two red arrows now show the only ways between the south and the north half. Nothing else on the map changed. What stays is low: F003 for compose, and a small pocket of floor behind a hedge in the south wall."
   }
  ],
  "findings": [
@@ -576,6 +604,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the floor of the east basin still stops at y 924 (x 1159 to 1190) in a hard straight line; compose has not changed it"
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the floor of the east basin still stops at y 924 (x 1159 to 1190) in a hard straight line; compose has not changed it"
     }
    ]
   },
@@ -642,7 +677,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 6,
    "raised": 0,
    "title": "A way is open between ledge-6 and wall-8, but a hedge shuts it",
@@ -668,6 +703,13 @@
       "ledge-4",
       "floor-1"
      ]
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-8 follows the hedge down to y 1008 and meets ledge-6 at (976, 969) and ledge-4 at (1030, 1008) without a gap; the land behind it is bare paper and the arrow one-way-2 is unchanged"
     }
    ]
   },
@@ -686,7 +728,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 6,
    "raised": 0,
    "title": "wall-7 takes in ground behind a hedge in the south-east of the hollow",
@@ -710,6 +752,43 @@
       "ledge-3",
       "floor-1"
      ]
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-7 follows the edge of the reached floor and the game map's line from ledge-3 down to the tunnel's mouth; ledge-3 ends on it and the mouth is open"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "H-8/b3",
+   "box": [
+    974,
+    1036,
+    1002,
+    1058
+   ],
+   "ids": [
+    "wall-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 6,
+   "raised": 1,
+   "title": "wall-1 has a pocket about 12 px too deep between ledge-7 and ledge-5",
+   "text": "Between ledge-7 and ledge-5 wall-1 runs by (981, 1052) and (990, 1053), but reachable.geojson ends at about y 1040 there, for x 981 to 998, and the game map draws its wall at about y 1044. The heights are flat (15.4 to 15.9 yalm), as at the other hedges. It shuts or opens no way. Right is wall-1 along about y 1041 to 1044 between the two ledges, which then end on it. The strip at the foot of wall-1 in the west, x 938 to 948, which the handoff hollow-west-strip names too, can stay: it is a shelf about 2 yalms high and 7 to 10 px wide.",
+   "history": [
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
