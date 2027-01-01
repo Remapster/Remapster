@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "295/0",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -54,6 +54,30 @@
     "decorator:ticket-2026-12-31": "followed: Bastok Mines stands in the type door beside the threshold at (991, 1224), as N-02 asks, with no arrow and the wall left shut. It ends 28 px west of the threshold, outside the wall, because the floor between wall, stairs, gate and grid line is too small for it."
    },
    "summary": "The map is its approved original with the four ways out closed and five names of shut buildings taken out, all at the right spots. The name Bastok Mines now stands beside the threshold in H-10, small and pale, as the ticket asks. No new findings."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T06:40Z",
+   "reviewed": {
+    "decor.svg": "014f270b97dd375463bb585a4db879630b568e40",
+    "drawing.svg": "9da3d2249b7bcf5150fb0c49c895dd46fb29d337",
+    "labels.json": "93feb3a7a33cb8cecd8d43416447d73373ca39e8",
+    "map.svg": "e788996f6fcaf49f4a7b465c19222f3e7b5ad49c"
+   },
+   "coverage": {
+    "S1": "Place 16: the floor ends a few px inside the gate, where the unseen wall is, and wall-t0a9bc closes it from side to side. Nothing is drawn behind it (E-11).",
+    "S2": "Places 4, 11, 12: the sheet shows a roof eave about 6 yalm up and bits of floor behind the doors, nothing to draw. The gold keeps its shape without the name Bat's Lair Inn (N-15).",
+    "S3": "Places 1, 5, 6, 9: eaves over the walkway and rooms inside the gold, nothing to draw. Walkways and sunken street fit the height map; the Alchemists' Guild has no name, rightly.",
+    "S4": "Place 15: the wall runs on across the mouth and joins both sides. No tunnel, name or arrow behind it.",
+    "S5": "Places 2, 3, 10: an eave and bits of floor behind doors, nothing to draw. Walkways and bars are as in the original; the two shop names are gone, rightly.",
+    "S6": "Places 14, 18: wall-t97461 runs across all three doors, and the floors behind, the name and the arrow are gone. But the leader of Dynamis - Bastok starts in this court, where no such way exists: see the finding.",
+    "S7": "Place 17: wall-tbe711 closes the gate a few px in, nothing behind it. Bastok Mines stands beside the threshold in the type door, as ticket-2026-12-31 asks.",
+    "S8": "Places 8, 13: the building is shut, so Chocobo Stables has no name (N-15), the reason for the change at J-9. Yard and gold shape are as in the original.",
+    "S9": "Place 7: the new ground is at street height up to wall-t6ed5e, which fits the edge of the height map. Nothing to draw.",
+    "whole": "Beside the original only the closed ways and the names differ; texture, floor data and stops show no other new way, wall, road, water or building. No exit arrow is left over. Two names are wrong here: Dynamis - Bastok (K-8, L-8) and Dynamis - Bastok [D] (H-9, I-9), see the finding. changes.md cannot list them, as the original has them too. The drops without a line are settled by the handoff crates. Ground out of reach: E-8 is two gold buildings; the terrace at H-8 stays open, as its stairs are plain in the texture (handoff auction-stairs)."
+   },
+   "summary": "The four ways out of the original are closed at the right spots, and the names of buildings nobody can enter are gone. New since the last review are two names that came over from the original, Dynamis - Bastok and Dynamis - Bastok [D]. They name ways into Dynamis that lie in Bastok Mines and not in this zone, so they have to go. Nothing else is to be changed."
   }
  ],
  "findings": [
@@ -88,6 +112,37 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "Bastok Mines stands beside the threshold in H-10, in the type door, with no arrow and no opening in the wall."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "I-9/a4",
+   "box": [
+    1037,
+    1094,
+    1147,
+    1212
+   ],
+   "ids": [
+    "door.dynamis_d",
+    "door.dynamis"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Two names of ways into Dynamis that are not in this zone",
+   "text": "The labels door.dynamis_d, \"Dynamis - Bastok [D]\" with its dot at (1124, 1208), and door.dynamis, \"Dynamis - Bastok\" with its dot at (1415, 1042), came over from the original 234/0. There they name the ways from Bastok Mines into Dynamis (N-02). This map is Dynamis - Bastok [D] itself: one label names the zone the player is already in, the other promises a way to another zone. The brief's table of exits has one way only, to Bastok Mines at (991, 1224), and its markers have only dynamis_threshold there; nothing is listed at the two dots. Their notes cite the brief's table of exits, but this map's table has neither. A player would look for two ways out that do not exist. Right: take both labels out of labels.json with their leaders, as the game differs here, and keep teleport.bastok-mines as it is. Also in: H-9, K-8, L-8.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
