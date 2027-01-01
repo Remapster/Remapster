@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "93/14",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -47,6 +47,32 @@
     "I-9": "the ramp to the south-east passage, open and fading, unchanged; its tone step is the shade change of a long ramp (H-02)"
    },
    "summary": "The hall, its tunnels and the three open passages are sound. Both lifts are now plain platforms named Elevator, and the shelter reads as open. Nothing is left to fix."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T05:47Z",
+   "reviewed": {
+    "decor.svg": "f4071f5f3933e7e609931578e5ee60b66d568739",
+    "drawing.svg": "9d1b8845eeb7e769834cd24aa09994e48e7b56ce",
+    "labels.json": "a5fc534e15bac1b05523b81ac5dd7eb91a77ccef",
+    "map.svg": "1e2d40f4b708dd78753dd987dfe0d0dab2f61c96"
+   },
+   "coverage": {
+    "H-7": "north passage open and fading, rock outline follows the game map, wall-1 is a pillar with paper inside; the shed is gone and nothing is left of it; lift-north has the dark building line",
+    "I-7": "north-east corner of the hall closed; the leader crosses the lift's own line and the hall's wall only; Elevator in the door lettering, clear of lines",
+    "H-8": "the shelter is gone, no loose bracket left; lift-south is dark and clear; wall-3 and wall-4 are pillars with paper inside; west tunnel open into the hall; ledge-2 shuts the south shelf",
+    "I-8": "hall's east wall closed, leader of lift-south crosses only its own line and the wall; east tunnel opens into the hall; ledge-3 shuts the east shelf",
+    "H-9": "south-west tunnel runs on without a gap, walls join",
+    "I-9": "south-east tunnel climbs as a plain ramp, lighter step by step (H-02); passage to 93/5 open and fading",
+    "G-8": "west tunnel's two short arms end closed in rock, as on the game map (handoff west-tunnel-dead-ends)",
+    "F-9": "west passage to 93/13 open, both sides fade out",
+    "G-9": "long widening of the west tunnel has both walls whole, no stray lines, door _kll open"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed: lift-north and lift-south are rm-s-building on landmarks, as dark as the walls and only a little thinner; shed and shelter are out of decor.svg and of the finished map"
+   },
+   "summary": "Both ticket changes are on the map: the two lifts have the dark building line, and the shed and the shelter are gone without a trace. Hall, tunnels and the three open passages are sound. One blemish is left: the three rock shelves nobody can climb have floor colour inside instead of bare paper."
   }
  ],
  "findings": [
@@ -152,6 +178,39 @@
    "title": "The two lifts have no \"Elevator\" label",
    "text": "It is the same covered lift tower on a plank platform that 93/1 and 93/2 draw and name (seen with mg view). Here both are drawn, but without a name, and with cross lines inside, so they read as carts or crates. E-10 asks for a plain platform with the label \"Elevator\", and Z-01 for one style on all maps. Right: both named as on 93/2 (type building), and the two cross lines inside each of lift-north and lift-south left out.",
    "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-7/c3",
+   "box": [
+    1035,
+    919,
+    1062,
+    931
+   ],
+   "ids": [
+    "floor-1",
+    "ledge-1",
+    "ledge-2",
+    "ledge-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "the three closed rock shelves have floor colour inside",
+   "text": "The shelves behind ledge-1, ledge-2 and ledge-3 are closed all round, and nobody gets onto them: across their faces the height map rises from 1.4 to about 3.8 yalms within 1 to 2 px, and in 3D (mg view from 1050,950, yaw 0) the front is a steep rock face. floor-1 runs on under them, so each reads as a small alcove of the hall. F-05 wants bare paper inside raised ground that nobody can get onto, also where the data has some ground on it, and alike on the whole map; the four rock pillars wall-1 to wall-4 already have it. Right: take floor-1 out between each ledge and the outer wall, so that its edge runs along the ledge; the ledges and the outer wall stay as they are. Also in: H-8 (1045,1053 to 1076,1065), I-8 (1117,970 to 1129,1003).",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
