@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster" width="2048" height="2048" viewBox="0 0 512 512">
-<metadata><rm:mapgen map="38/106" zone="38" map_id="106" file_id="None" off_x="-472" off_y="8" scale="3" vectors="1" tool="tools/mapgen compose" drawing="691a7302ac884243" tokens="1be917bee524bbb7" level="none" edge="torn"/></metadata>
+<metadata><rm:mapgen map="38/106" zone="38" map_id="106" file_id="None" off_x="-472" off_y="8" scale="3" vectors="1" tool="tools/mapgen compose" drawing="691a7302ac884243" tokens="622014f86e6384c8" level="none" edge="torn"/></metadata>
 <defs><style id="rm-tokens">/* Generated from assets/style/tokens.json by tools/style/build.py. Change the tokens, not this block. */
 /* Strokes in px at 2048, for stencils and the preview: rm-s-NAME */
 .rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -15,6 +15,7 @@
 .rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
 .rm-s-jump{fill:none;stroke:#9c2f2a;stroke-width:6;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:12.6 6.9}
+.rm-s-barrier{fill:none;stroke:#432206;stroke-width:1.25;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
 .rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
@@ -35,6 +36,7 @@
 .rm-m-slope{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-m-wood{fill:none;stroke:#7e522e;stroke-width:0.375;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
 .rm-m-jump{fill:none;stroke:#9c2f2a;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:3.15 1.725}
+.rm-m-barrier{fill:none;stroke:#432206;stroke-width:0.3125;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-room_below{fill:none;stroke:#432206;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:1.25 0.75}
 .rm-m-grid{fill:none;stroke:#d9d0bb;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-ruler{fill:none;stroke:#b0888a;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
@@ -85,6 +87,7 @@
 .rm-f-mesh{fill:#dfc796}
 .rm-f-mesh_ground{fill:#a48557}
 .rm-f-one_way{fill:#9c2f2a}
+.rm-f-barrier{fill:#94452e}
 .rm-f-one_way_light{fill:#fff3cf}
 .rm-c-paper{stroke:#edd08e}
 .rm-c-floor_built{stroke:#f1daa4}
@@ -128,6 +131,7 @@
 .rm-c-mesh{stroke:#dfc796}
 .rm-c-mesh_ground{stroke:#a48557}
 .rm-c-one_way{stroke:#9c2f2a}
+.rm-c-barrier{stroke:#94452e}
 .rm-c-one_way_light{stroke:#fff3cf}
 /* Labels in px at 2048: rm-t-NAME */
 .rm-t-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:38px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}

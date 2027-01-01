@@ -58,7 +58,6 @@ Here two rules pull against each other, or none says anything.
 | E-05, L-08 | Say whether exits to the same zone that are more than 160 px apart may share one name in their middle, with an arrow from each, when their names would push out mountains of the game map. | 5 (H-7 to I-9) |
 | L-01, L-02, E-08 | Say what goes first where a landmark of the game map lies over a covered way: its lines stay whole, or its inner lines stop short of the dashed sides. | 61 (D-7, the volcano on Vozold Island) |
 | E-11, F-03 | On an alternate, say whether land that nobody can reach because its only exit is gone, with no gate or wall in between, is left out or stays with paler lines. | 88 (the foot of the gorge, C-8 to G-7) |
-| S-03, F-03 | Say how water that people wade in is told from water nobody can reach, where both meet without a shore between them. | 33 (five mouths of the water round the Celestial Capital) |
 | L-01, S-03 | Say which goes first for a landmark whose parts the game map tints like the water round it: that tint, or the paper colour inside. | 33 (ring and spokes of the Celestial Capital) |
 | E-11, F-03 | On an alternate, say what becomes of a gorge or pit that people could enter on the original but not here, when the game map still draws it: keep it, pale lines, or leave it out. | 132 (C-5, E-8, J-6, K-6, H-10) |
 | N-15 | On an alternate, say whether a name of the original stays when this zone's own game map prints no names. | 132 (The Ephemere) |
