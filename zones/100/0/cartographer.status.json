@@ -90,6 +90,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "16b8b8240ceb48ea250427d2dc62a7a76109ccaa",
+    "edges.geojson": "c85f704bf5a20d60cf6abdde8b5cb14ce451059f",
+    "features.geojson": "a0b48199333e06ccbd2492d6d0d79e3d6fa687e4",
+    "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "0e3b998a6c6f770d0f52b3d76c27d1fee08c250a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -219,13 +237,13 @@
     ]
    },
    "id": "small-ruins",
-   "text": "Ruined field walls of about 24 px or more in all are drawn, though the game map has only the long one. Shorter ones are left out as small. New in this run (F009): wall-t6740a and wall-tafe08.",
+   "text": "Ruined field walls of about 24 px or more in all are drawn, though the game map has only the long one. Shorter ones are left out as small. New in this run, by ruined-walls-three-more: wall-15 (I-11), wall-16 (H-11) and wall-17 (F-10). The walkable data runs through all three, but the height map shows them standing; the floor goes on round them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -292,16 +310,69 @@
     ]
    },
    "id": "tree-on-ruin",
-   "text": "wall-t6740a is new here (F009). By the finding, tree.31 stands over it: move that tree a little.",
+   "text": "By F009, tree.31 stood over wall-t6740a: if it still does, move that tree a little.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "hills-closed",
+   "id": "new-ruin-wall-15",
+   "applies_to": {
+    "box": [
+     1202,
+     1372,
+     1226,
+     1389
+    ]
+   },
+   "text": "wall-15 is new here, by ruined-walls-three-more. Clear any tree, tuft or label that stands on it.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "new-ruin-wall-16",
+   "applies_to": {
+    "box": [
+     1005,
+     1404,
+     1022,
+     1428
+    ]
+   },
+   "text": "wall-16 is new here, by ruined-walls-three-more. Clear any tree, tuft or label that stands on it.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "new-ruin-wall-17",
+   "applies_to": {
+    "box": [
+     812,
+     1331,
+     836,
+     1348
+    ]
+   },
+   "text": "wall-17 is new here, by ruined-walls-three-more. Clear any tree, tuft or label that stands on it.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
    "applies_to": {
     "box": [
      842,
@@ -310,6 +381,7 @@
      1340
     ]
    },
+   "id": "hills-closed",
    "text": "The rows of low hills are closed now, by saddles-rocks-g-6, hillocks-closed and saddles-closed-other: nobody gets over their saddles in the game. Each row is a closed outline with bare paper inside, or a small rock tied to the next by one line along a narrow rock neck (wall-1, wall-5, wall-6, wall-10, wall-tb0847), with floor on both sides of the line. The walkable data still has floor over the saddles; that is no mistake here. The three arches (ledge-3, ledge-4, ledge-5) are gone. The rock at (1088, 1151) is now part of the east cliff, wall-tb183b. Clear trees, tufts or labels that stand on the new outlines.",
    "for": [
     "decorator",
@@ -320,7 +392,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "hill-ways-open",
    "applies_to": {
     "box": [
      842,
@@ -329,6 +400,7 @@
      1340
     ]
    },
+   "id": "hill-ways-open",
    "text": "The wide ways between the rows stay open, for example x 936 to 984 at y 990, x 1064 to 1097 at y 1025, x 1032 to 1048 at y 1150 and x 1206 to 1225 at y 1215: the ground there is nearly level.",
    "for": [
     "decorator",
@@ -339,7 +411,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "spur-saddle",
    "applies_to": {
     "box": [
      842,
@@ -348,6 +419,7 @@
      974
     ]
    },
+   "id": "spur-saddle",
    "text": "One more saddle is closed that no remark names: between the cliff spur at (846, 948) to (845, 972) and the small rock at (864, 958), which is now part of the cliff wall-tbffc1. Nobody has tried it in the game. The simulated walker does not get over it, its easiest way up is as steep as at the saddles that were tried, and the game map draws the ridge closed there. If someone gets over it in the game, open it again.",
    "for": [
     "reviewer",
@@ -358,8 +430,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "oubliette-ledge-line",
-   "meant": true,
    "applies_to": {
     "box": [
      660,
@@ -368,6 +438,8 @@
      986
     ]
    },
+   "id": "oubliette-ledge-line",
+   "meant": true,
    "text": "ledge-6 closes the mouth of the cave way from Bostaunieux Oubliette (z2se), by oubliette-ledge: the cave floor lies about 8 yalms above the bay. People only arrive here and drop down to the east, so the exit is not reached from the field. By E-09 it needs a red one-way arrow across the ledge, pointing east, at about (694, 976), and no brown exit arrow.",
    "for": [
     "decorator",
@@ -455,6 +527,22 @@
    },
    "outputs": {
     "drawing.svg": "6f265ff6626de2d3ba6adc9faa232c723a09b898"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "16b8b8240ceb48ea250427d2dc62a7a76109ccaa",
+    "edges.geojson": "c85f704bf5a20d60cf6abdde8b5cb14ce451059f",
+    "features.geojson": "a0b48199333e06ccbd2492d6d0d79e3d6fa687e4",
+    "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "0e3b998a6c6f770d0f52b3d76c27d1fee08c250a"
+   },
+   "outputs": {
+    "drawing.svg": "9e4cf55c2b7855c2bf6cbf8ed264e6fe6532196a"
    }
   }
  ]
