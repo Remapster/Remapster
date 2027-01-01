@@ -1,13 +1,17 @@
 # Decorator, map 200/2 (Garlaige Citadel), r0
 
-No remarks and no findings were open.
+No remarks and no findings were open for the decorator. The ticket, remark corner-chambers-one-wall, is the cartographer's.
 
-## Drawn
-- Stairs: the 16 flights the cartographer listed, each extent read from the texture and the height map, treads 4 to 5 px apart.
-- Two one-way arrows at the broken flights, (1133,864) down to the east and (864,1235) down to the north.
-- The exit label, Sauromugue Champaign: moved up off the grid line at y 448; its arrow now starts where the drawn road ends.
+## Checked
+- The single walls at y 958 and y 1026 are in the floorplan. No stairs, arrow or label lies near them, so nothing of the decor had to follow.
+
+## Changed
+- The two one-way arrows, (1133,864) down to the east and (864,1235) down to the north, are smaller: 0.3 of the stencil's size in place of 0.5. Their heads ran into both walls of the corridor (E-09, L-06).
+
+## Left as it was
+- The 16 flights of stairs and the exit label, Sauromugue Champaign.
 - No water, landmarks or place names: the game map shows none. The six holes are filled by compose and have no arrow (W-11).
 
 ## Unsure of
-- **The arrows are smaller than the rule allows.** L-06 wants a stencil in its own size, but at 112 x 40 px it runs through the walls of these 12 px corridors, against E-09. Both are drawn at 42 %. The reviewer decides; how to go back is in handoff.json.
-- `svgq.py reach` reports a gap under 4 px beside the holes near (822,1125). It is the cartographer's floor, in a short dead end, and I left it.
+- **The size of the arrows.** My last report says 0.42, but the file I was given had 0.5, and nothing in my folder says who changed it. It had no mark of an editor, so I followed the style guide. 0.3 is the smallest size allowed and leaves a little over 1 px on each side, not the 2 px of E-09.
+- `svgq.py reach` notes a gap under 4 px beside the holes near (822,1125). It is the cartographer's floor, in a short dead end, and I left it.

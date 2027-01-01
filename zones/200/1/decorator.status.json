@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,12 +38,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "97b046c9c3acfd8fe18e41bd00870c53056a393e",
+    "edges.geojson": "a1221c44a65af494bacd872ec2aba8119acf92bf",
+    "features.geojson": "551d266a6e555038f7b405ebd6fc1ef3d16194d2",
+    "frame.json": "deabe694f4a4202c56e37069833918a4503e3e60",
+    "trim.json": "4e1f4f5a5fac55116266bb7a45e3ed501a4cfa64",
+    "walkable.geojson": "b0c089873429ad3ec87dd9c6d4c1e0817f0fcee0"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "broken-stairs-one-tread",
-   "text": "The upper rest of the broken flight is only 6 px long and has one stair line, y 937, with ledge-1 at y 941 as its lower end. With a second line at y 933 or 934, compose drew a line of its own (stair-mid-north-5.half0, y 926) across the flat landing between the two flights.",
    "applies_to": {
     "box": [
      1048,
@@ -52,6 +63,8 @@
      942
     ]
    },
+   "id": "broken-stairs-one-tread",
+   "text": "The upper rest of the broken flight is only 6 px long and has one stair line, y 937, with ledge-1 at y 941 as its lower end. With a second line at y 933 or 934, compose drew a line of its own (stair-mid-north-5.half0, y 926) across the flat landing between the two flights.",
    "for": [
     "reviewer"
    ],
@@ -60,17 +73,17 @@
    "at": "2026-12-27"
   },
   {
-   "id": "broken-stairs-arrow",
-   "text": "The red arrow asked for in F002 is there, at half the stencil's size (56 by 20 px): at full size its tail lay in the flight above the junction and its head on the crossing at (1056, 992). I cannot see the arrows of 200/2 from here, so please compare the size. Whether people can climb back over the rubble block at the west wall, (1050 to 1053, 942 to 943), 1.0 yalm high under an edge at 2.0, is still not checked in the game; if they can, the arrow is wrong here, and perhaps on 200/2 too.",
    "applies_to": {
     "feature": "ledge-1"
    },
+   "id": "broken-stairs-arrow",
+   "text": "The red arrow asked for in F002 is unchanged, at half the stencil's size (56 by 20 px). Two points to decide. 1. Size: its head is about 10 px wide in a corridor about 9 px wide inside, so the wings touch the walls. E-09 and L-06 ask for about 2 px free on both sides; the smallest size allowed, 0.3, has a head of about 6 px and would leave about 1.4 px. The review of F002 accepted half size, and the arrows of 200/2 should match, which I cannot see from here, so I did not change it. 2. Direction: stops.geojson lists no drop at ledge-1, only drops at the holes, and no unseen wall there. This may mean that the simulated walker gets back up, perhaps over the rubble block at the west wall, (1050 to 1053, 942 to 943), 1.0 yalm high under an edge at 2.0. It is a hint and no proof; it needs a check in the game. If people can climb back, the one-way arrow is wrong here, and perhaps on 200/2 too.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [

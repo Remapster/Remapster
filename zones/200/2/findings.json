@@ -33,6 +33,40 @@
     "H-10": "gate _5k9 open, the way past is dashed and fades: clean"
    },
    "summary": "The map shows the citadel as the game map does, with true doorways, and adds the corridors to the exit that the game map leaves out. Every way, passage and gate is open, and the holes and broken stairs are where the data has them. Only one blemish was found, at two wall ends."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T04:45Z",
+   "reviewed": {
+    "decor.svg": "6a26499290314cb6ed817aa9f66be87cf9eb5cfb",
+    "drawing.svg": "432c80943205f3c37bcd68efbeb67daf88a54de7",
+    "labels.json": "7f7d94f380473fde6eca8e563bc5d044c12129ee",
+    "map.svg": "f3dd72e9fbb1ab7eac617ac18f93e73296b9e6a3"
+   },
+   "coverage": {
+    "F-8": "the way to map 200/1 is open and fades out; the dead end in the south is closed; clean",
+    "G-8": "one wall line at y 1026 behind the south corner chambers, the doorways are open; the wall ends beside the two holes are as in F001",
+    "F-9": "the crossing, its three dead ends and the four holes are as in the data; clean",
+    "G-9": "the four chambers have their doorways, the fork is open; clean",
+    "G-6": "eight chambers with doorways, the hole lies across the corridor with a way round through the side chambers; clean",
+    "G-7": "one wall line at y 958 behind the north corner chambers, the dead end in the north is closed; clean",
+    "H-7": "cave mouth joins the stairs, the rock spur is right, the corner chamber ends on the one line; clean",
+    "I-5": "the exit corridor runs on past the exit and fades under the arrow, stairs in place; clean",
+    "H-6": "the gate at (992,770) is open, the corridor fork and both flights are right; clean",
+    "I-6": "corridor, side way south and stairs are open and joined; clean",
+    "I-7": "the broken stairs have their ledge and a small one-way arrow clear of both walls; the dead end is closed; clean",
+    "H-8": "the corner chamber ends on the one line at y 1026, the east way and its stairs are open; clean",
+    "I-8": "both caverns are joined by the gap at (1120,990), natural lines; clean",
+    "H-9": "four chambers with doorways, the cave joins the stairs from the north; clean",
+    "I-9": "the rock spur and both flights are right, the tunnel is open; clean",
+    "G-10": "the broken stairs have their ledge and a small one-way arrow clear of both walls; the way to map 200/3 fades out; clean",
+    "H-10": "the way past the south gate to map 200/3 is open, its sides dashed under the gate; clean"
+   },
+   "remarks": {
+    "cartographer:corner-chambers-one-wall": "followed: one line at y 958 and one at y 1026, each from x 870 to 922 and from x 934 to 986; the upright walls and floors end on them, and every doorway is open where the game map has it"
+   },
+   "summary": "The map has what the remark asks for: behind the four small corner chambers stands one wall line, at y 958 and at y 1026, and every doorway is open. Every way, passage and gate is open and agrees with the game map, and the two one-way arrows now stand clear of the walls. Only the old blemish at two wall ends beside holes (F001, for compose) is left."
   }
  ],
  "findings": [
@@ -66,6 +100,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so at zoom 9: wall-52 ends at a slant at (922,972) where the hole wall-66 touches it, and wall-48 ends round at (934,1004) beside the hole wall-67. In drawing.svg both are straight, so it stays with compose. The cartographer's handoff wall-beside-hole says the same."
     }
    ]
   }

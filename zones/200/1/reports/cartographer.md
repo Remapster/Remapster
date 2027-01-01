@@ -1,9 +1,8 @@
-# Garlaige Citadel, map 200/1, round r1
+# Garlaige Citadel, map 200/1, round r0
 
 ## This round
-- F001, fixed: the tail of the hole at (995, 1077) runs straight south as in the data. The end of wall-15 beside it is drawn so that compose no longer pulls it onto the hole.
-- F003, fixed: the bend past the exit is the faded way, from y 830 to y 768, as on 200/2. compose dashes its sides; whether 200/2 has them dashed too is for the reviewer to check.
-- Nothing else changed.
+- Remark east-gate-hall-corners, done: at I-9 the two eastern corners of the gate hall are cut at a slant, from (1144, 1107) to (1150, 1115) in the north and from (1144, 1133) to (1150, 1125) in the south. The floor follows. The opening to the east, y 1115 to 1125, is as it was.
+- Nothing else changed in the drawing.
 
 ## The drawing as a whole
 The whole map is drawn: the entrance way, the corridors, the twelve cells, the east hall, the exit and the two ways to other maps.
