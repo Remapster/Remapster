@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 2,
@@ -244,6 +244,22 @@
      }
     }
    }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #2076",
+   "new_remarks": [
+    "decorator:dynamis-name"
+   ],
+   "rounds": [],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -291,6 +307,11 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 4 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 5 started: regeneration ticket #2076; first the decorator"
   }
  ]
 }
