@@ -184,6 +184,51 @@
     "decorator:ramp-drop-arrow": "followed"
    },
    "summary": "The red arrow the ticket asks for stands on the ramp's edge west of the shaft, with its tail on the ramp and its head over the pit; pit, ramp and lines are as before. The far ends of the ways to 26/3 and 26/1 now fade softly into the brown. All routes are open and readable; only low blemishes are left."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2027-01-01T05:39Z",
+   "reviewed": {
+    "decor.svg": "df737b774ebb9a233a28d1f37b3c068c3ce1d070",
+    "drawing.svg": "f3ebc115a010dbb113f76391c47e27105fa29df8",
+    "labels.json": "02c71a3c6d6537a465e3ed241a678ec84993ca6e",
+    "map.svg": "ceca05f87f7cb1324f0d48300568f0584b782edc"
+   },
+   "coverage": {
+    "G-5": "North road to Misareaux Coast: both sides run on and fade, open at the exit; clean",
+    "H-5": "Cave's north wall is one soft line, pillar wall-35 and wall-36 drawn; clean",
+    "G-6": "South road to Misareaux Coast, open and fading at its end; clean",
+    "H-6": "Mouth of the south-west road is open; four pillars and the small boulder stand free with room round them; clean",
+    "I-5": "North road to Lufaise Meadows, open and fading, its arrow starts past the end; clean",
+    "I-6": "South road to Lufaise Meadows leaves the cave open between wall-1 and wall-2; clean",
+    "J-6": "The road's end fades, the arrow stands clear of it; clean",
+    "E-8": "Short room behind door _0q4, closed at its end as the data has it; clean",
+    "F-7": "Door _0q3 open into its short room, north hall's wall and pillar joined; clean",
+    "F-8": "Upper hall with two pillars, door _0q4 open; the lower way beside it is darker, with its ledge on both sides and the steep corner at wall-15; clean",
+    "G-7": "Door _0q2 open into its short room, hall wall meets it on both sides; clean",
+    "G-8": "Road to the ring hall is open from the north hall; the lower passage is dashed only under the ramp and solid after it; clean",
+    "H-7": "Winding way from the cave to the gate hall, open at both ends; clean",
+    "I-7": "East side of the same way, one soft line; clean",
+    "H-8": "The gate _0q0/_0qk is open, as people walk through; the road from the north hall meets the ring with one soft bend; clean",
+    "I-8": "Gate side _0ql open, ring's outer wall runs on; the leader of Breakaway Bridge crosses it once, slanted; clean",
+    "F-9": "Channel west and middle have the pond's green up to their banks; plank bridge between them is open; the west tunnel is dashed only under the walkway; clean",
+    "E-10": "Short room behind door _0q5, closed at its end as the data has it; clean",
+    "F-10": "Upper hall with two pillars, door _0q5 open; the lower way is darker between its ledges, dashed under the ramp; clean",
+    "G-9": "Channel and pool have the pond's green up to their banks (F008 done); both plank bridges open, the east end fades between its banks; clean",
+    "G-10": "Road from the south hall to the ring is open; the lower passage is dashed only under the ramp; clean",
+    "H-9": "The bridge's west edge is one straight even line with the brown up to it; the ramp to 26/3 is open at the ring and fades into the brown, the red arrow crosses its edge; only compose's speck at the far end is left (F004)",
+    "I-9": "The bridge's east edge is straight and even; the stairs to 26/1 are open at the arch and fade; compose's speck at their far end stays (F004)",
+    "H-10": "Road from the south hall opens on the ring; altar steps between two low walls, as on the game map; clean",
+    "I-10": "Altar table in its niche, its leader crosses only the niche's own wall; clean",
+    "F-11": "Door _0q6 open into its short room; pillar stands free in the south hall; clean",
+    "G-11": "Door _0q7 open into its short room, south hall's wall meets it; clean"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed",
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "Both wishes of the ticket are on the map: the fishing cave's water is green as a pond in all three parts, and the plank bridge has one straight, even line on both sides with the brown up to it. All routes are open and readable. Only one low blemish is left, for compose, at the faded ends of the two ways in the shaft."
   }
  ],
  "findings": [
@@ -385,6 +430,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still there at zoom 8: the line of wall-42 turns at about (1138, 1150) and runs on faintly for some 12 px along the open end of floor-30, and small ragged dark specks stand where each way's end meets the ring, at about (1158, 1141) and (1052, 1090). compose makes them; low."
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still there at zoom 8: the line of wall-42 runs on faintly for some 12 px along the open end of floor-30, from about (1138, 1150) north-east, and a dark ragged speck of about 2 px stands where each way's end meets the ring, at about (1159, 1143) and (1052, 1090). At zoom 2 the two specks just show. compose makes them; low."
     }
    ]
   },
@@ -506,7 +558,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 1,
    "title": "The bridge's edges are uneven on the pit side",
@@ -541,6 +593,13 @@
       "floor-23",
       "floor-30"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 8 both edges of the bridge are one straight line of an even 3 px from y 1104 to 1200, with the brown up to it and nothing on the planks. wall-41 and wall-42 are built lines on the same x as wall-33 and wall-34. That they are built along the rock too is fine: one closed outline has one class, the ticket asks for the even edge, and the curved bends still read as rock."
     }
    ]
   },
@@ -561,7 +620,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The fishing cave's water has the river's colour, not the pond's",
@@ -585,6 +644,13 @@
       "water.channel-middle",
       "water.pool"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "water.channel-west, water.channel-middle and water.pool have rm-f-pond and are the pond's green up to their banks, the same in all three. The east end still fades out between its banks, and the plank bridges stay free."
     }
    ]
   }
