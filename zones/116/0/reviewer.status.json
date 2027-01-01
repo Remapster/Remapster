@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -320,7 +320,45 @@
     "decorator:horutoto-towers-on-their-place",
     "decorator:horutoto-towers-leaders"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "cf7591b40c03cbd3d11f41e16de2039208827ba9",
+      "drawing.svg": "1bdf5e52be3bc3ea95452c8fcff95d46c0b8731d",
+      "labels.json": "e3598481cbe3850b83bbd41df6b2a841a4af83a1",
+      "map.svg": "ec1266b21da12c96182f3f35eb8de264415c77f3"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "I-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Small pale patches with hard edges on the open ground"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "E-4/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The short way to West Sarutabaruta has a seam and does not fade"
+      }
+     ],
+     "remarks": {
+      "cartographer:horutoto-towers-no-floor": "a9a05ce72506",
+      "cartographer:west-way-open-end": "27d978167fd6",
+      "decorator:banner-windurst": "fecb5d2338d5",
+      "decorator:horutoto-towers-leaders": "66c61bbe7406",
+      "decorator:horutoto-towers-on-their-place": "6087898884a3",
+      "decorator:lake-name-beside-lake": "c970a9ba335b"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -331,7 +369,51 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:west-way-open-end",
+     "cartographer:horutoto-towers-no-floor",
+     "decorator:lake-name-beside-lake",
+     "decorator:banner-windurst",
+     "decorator:horutoto-towers-on-their-place",
+     "decorator:horutoto-towers-leaders"
+    ],
+    "remarks": {
+     "cartographer:west-way-open-end": "27d978167fd6",
+     "cartographer:horutoto-towers-no-floor": "a9a05ce72506",
+     "decorator:lake-name-beside-lake": "c970a9ba335b",
+     "decorator:banner-windurst": "fecb5d2338d5",
+     "decorator:horutoto-towers-on-their-place": "6087898884a3",
+     "decorator:horutoto-towers-leaders": "66c61bbe7406"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+      "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+      "walkable.geojson": "6bd7076d71411c3d248e11b5b52fd0071e2984b9"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "6fd47e3fd5c18d50ff0635a8695720662f665154",
+      "edges.geojson": "2e49a38371d21d9c29abdf162d9ba2070d194884",
+      "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+      "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+      "trim.json": "4b83200457c1d60c159c0fbe60fe9d427ee1d5ac",
+      "walkable.geojson": "6bd7076d71411c3d248e11b5b52fd0071e2984b9"
+     },
+     "decorator": {
+      "decorator.feedback.json": "6ee80cdc373e78d886cf709956545d7733fb4ba6",
+      "drawing.svg": "1bdf5e52be3bc3ea95452c8fcff95d46c0b8731d",
+      "edges.geojson": "2e49a38371d21d9c29abdf162d9ba2070d194884",
+      "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+      "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+      "trim.json": "4b83200457c1d60c159c0fbe60fe9d427ee1d5ac",
+      "walkable.geojson": "6bd7076d71411c3d248e11b5b52fd0071e2984b9"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -389,6 +471,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #2006; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
