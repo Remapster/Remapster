@@ -7,7 +7,7 @@ Span arrays (bake.read_spans): i, j (cell), y (floor, ch units above bmin[1]), h
 import functools
 import math
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -482,7 +482,14 @@ def zone_boxes(bundle, client):
     """(the boxes of the zone, those an alternate without a zone line borrows from its original, as Dynamis has none to start from: None on any other map)."""
     own = rid_boxes(client, bundle.frame()['zone'])
     of = None if alternate.of_its_own(bundle) else alternate.original(bundle)
-    return own, rid_boxes(client, int(of.split('/')[0])) if of and not any(b.kind == 'z' for b in own) else None
+    return own, lent_boxes(bundle, client, of) if of and not any(b.kind == 'z' for b in own) else None
+
+
+def lent_boxes(bundle, client, of):
+    """The boxes of the zone of `of`, the original, where the alternate has those places."""
+    dx, dn = alternate.shift(bundle, type(bundle)(of, bundle.repo))
+    boxes = rid_boxes(client, int(of.split('/')[0]))
+    return [replace(b, x=b.x + dx, n=b.n + dn) for b in boxes] if dx or dn else boxes
 
 
 def build(bundle, client, settings):

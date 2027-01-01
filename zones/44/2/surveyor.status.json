@@ -1,146 +1,16 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
-   "at": "2026-12-27",
-   "what": "extract cover passed (island 0.989; all floor 0.989); marked not floor, in none of these shares: 131.7 m.u.² of reached floor: island.ops[2] 44.8 (small ledges in the leaning rock walls, 10 yalms over the sand: nobody gets up there); island.ops[3] 86.9 (tops of boulders with steep sides, on the sand and in the shallows: people walk round them); agent-out took trim.json into zones/",
+   "at": "2026-12-31",
+   "what": "by hand: the trim that the surveyor made for 44/1 before it was an alternate; it passes here",
    "inputs": {
     "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
-    "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
-    "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
-   }
-  },
-  {
-   "by": "coordinator",
-   "at": "2026-12-27",
-   "what": "pending: mapgen run"
-  }
- ],
- "handoff": [
-  {
-   "id": "tunnels",
-   "text": "The sand clearings and beaches are joined by short low tunnels through the rock. The game map draws only the open clearings, each on its own; the data has players walk through all the joints, so the trim opens them. They are covered ways in the sense of the style guide. The rock pieces that make them are 8 by 8 map units, centred at (map units): (268, 252); (244, 252); (268, 324); (252, 324); (228, 300); (228, 316); (292, 292); (284, 300); (284, 308); (260, 308); (284, 260); (292, 268); (284, 316); (252, 316); (228, 260); (212, 300); (228, 284).",
-   "for": [
-    "cartographer",
-    "decorator",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "leaning-rock",
-   "text": "The rock walls lean over the sand, so the floor goes further than the open sand of the game map. The dark band along each clearing in the picture is the underside and foot of the rock with floor in it, up to the wall line. The white land between the clearings is jungle on top of the rock, cut away: the data has no walkable floor there.",
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "mountains-isles",
-   "text": "Kept because the game map draws them: the two mountains in the middle and the small isles in the water. Nobody reaches them and there is no floor under them.",
-   "for": [
-    "cartographer",
-    "decorator",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "boulders-removed",
-   "text": "Boulders 5 to 7 yalms high stood on the sand and are dropped: the floor goes on under them and the game map does not draw them. Their tops are marked as no floor. The larger ones, for whoever wants to draw rocks, are at (map units): (287, 263); (216, 303); (263, 247); (234, 256); (280, 319); (220, 307); (218, 312); (279, 256); (278, 320); (241, 255); (272, 254); (265, 301); (216, 308); (299, 282); (257, 341); (206, 283).",
-   "for": [
-    "cartographer",
-    "decorator",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "plants-removed",
-   "text": "All palms, bushes and hanging plants are dropped, and the jungle ground cut. The game map draws palms along the coast on that ground: no floor under those, place them from the game map.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "water-data",
-   "text": "The brief lists water and says the game map shows none for most of it. The texture and the game map both show sea round the isle; the shallows off the four beaches and the channel between the two southern beaches are water too. The coast has no wall lines, since it is far from walkable floor: take it from the picture. Straight edges of the sea, such as the square at the box given, are edges of the data and no coast.",
-   "applies_to": {
-    "box": [
-     216,
-     320,
-     224,
-     328
-    ]
-   },
-   "for": [
-    "cartographer",
-    "decorator",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "south-shore",
-   "text": "The southern beach is two pieces of floor with shallow water between them. The data counts the far one as reached, so people wade across; the game map draws both as one shape.",
-   "applies_to": {
-    "box": [
-     246,
-     322,
-     274,
-     349
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "jetty",
-   "text": "A wooden jetty with a small gate at its end, 3 yalms high: floor, and on the game map.",
-   "applies_to": {
-    "box": [
-     246,
-     229,
-     251,
-     236
-    ]
-   },
-   "for": [
-    "cartographer",
-    "decorator"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-27"
-  }
- ],
- "pending": [
-  {
-   "by": "coordinator",
-   "at": "2026-12-27",
-   "what": "mapgen run",
-   "inputs": {
-    "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
-    "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
-    "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
-   },
-   "outputs": {
-    "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6"
+    "frame.json": "1d0fc62811db7e2ff06b5501987aa489c25956bb",
+    "walkable.geojson": "d1afabaf15dd165f6b64b9b6c75b0e0e2bdc941a"
    }
   }
  ]
