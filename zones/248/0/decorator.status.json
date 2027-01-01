@@ -63,6 +63,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c1a263eb39f55c088e586f3e8e4aff150c10e174",
+    "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+    "edges.geojson": "9d355500c8ef84aec75a90de3804d824f8beff3a",
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "15f915cce2b3b2ea067332ef01cfbc29012f90a2",
+    "trim.json": "69ce403ef36c570a0ffad56978a6c165059968b0",
+    "walkable.geojson": "602767be1044ffe86b71151aa5c91cd12d6ade76"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -252,19 +271,36 @@
    "at": "2026-12-31"
   },
   {
-   "id": "exits-without-name",
+   "id": "walk-of-echoes-leader",
    "applies_to": {
     "box": [
-     1040,
-     912,
-     1072,
-     944
+     924,
+     903,
+     1066,
+     958
     ]
    },
-   "text": "The brief lists two exits without a zone line, both set by hand and not exact: Walk of Echoes at (1056,928), on the floor inside the Main Gate, and Mhaura at (1226,1263), which lies on no floor or boat of the map. Neither has a name on the map. The guide asks for a small name at a teleport to another zone, so Walk of Echoes may want one. It is outside this ticket and was not added: please decide.",
+   "text": "The name Walk of Echoes stands outside the court, as its two lines do not fit inside clear of the walls and the grid line. Its leader crosses both cliff lines, which lie between the name and the teleport.",
    "for": [
-    "reviewer",
-    "editor"
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "mhaura-without-name",
+   "applies_to": {
+    "box": [
+     1210,
+     1247,
+     1242,
+     1279
+    ]
+   },
+   "text": "The brief lists an exit to Mhaura at (1226,1263), set by hand and not exact. The place lies on no floor, door or boat of the map, so it has no name (E-04).",
+   "for": [
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -341,6 +377,24 @@
    "outputs": {
     "decor.svg": "81634efc531b2bfc27f1b26c3493af0f2ebd2501",
     "labels.json": "7c82a6451c979c876dc7f8de7021256927d5b381"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c1a263eb39f55c088e586f3e8e4aff150c10e174",
+    "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+    "edges.geojson": "9d355500c8ef84aec75a90de3804d824f8beff3a",
+    "features.geojson": "fa78532ec9e47665defb2bc86d5ef653c83fa756",
+    "frame.json": "15f915cce2b3b2ea067332ef01cfbc29012f90a2",
+    "trim.json": "69ce403ef36c570a0ffad56978a6c165059968b0",
+    "walkable.geojson": "602767be1044ffe86b71151aa5c91cd12d6ade76"
+   },
+   "outputs": {
+    "decor.svg": "d657ab47bed9defcbc3f4287bdde33bdc8e61771",
+    "labels.json": "9278170d329a16d30550154cbb06bc9cacd27ce5"
    }
   }
  ]
