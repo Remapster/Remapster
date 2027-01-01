@@ -58,63 +58,65 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a6455baa46c87b01aa664b2dbbf2ec9346f8f781",
+    "drawing.svg": "74f25620c687fe15ee741b211076dc8a71dd6718",
+    "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
+    "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+    "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+    "trim.json": "43a284dcc1b063b868dd523191d4aa5e75528e10",
+    "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "crystal-chains-drawn",
    "applies_to": {
     "box": [
-     456,
-     836,
-     1398,
+     956,
+     980,
+     1376,
      1160
     ]
    },
-   "id": "crystal-pointed-ends",
-   "text": "All four walls of crystal end in points on purpose, by the remarks west-hall-crystal-ends, east-hall-crystal-ends and north-crystal-ends. The texture map shows square ends; the remarks and L-01 go before it here. The middle parts follow the texture map as before. The points of crystal-north-east are short and rather blunt, because its sides must pass through the wall ends only a few px from the points the remark gives.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-30"
-  },
-  {
-   "applies_to": {
-    "box": [
-     456,
-     836,
-     802,
-     884
-    ]
-   },
-   "id": "crystals-half-opacity",
-   "text": "The two walls of crystal north of the plateau (crystal-north-west, crystal-north-east) have half-opacity lines on purpose: they stand on high ground nobody reaches, like the cliff lines they join. The two in the halls are at full strength, as they close walkable floor.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-30"
-  },
-  {
-   "applies_to": {
-    "box": [
-     456,
-     836,
-     802,
-     884
-    ]
-   },
-   "id": "crystals-cover-wall-ends",
-   "text": "The outlines of the two north crystals run through the ends of wall-5 to wall-9, so that the cliff lines stop at the crystal with no gap. decor-check names crystal-north-west on wall-6: this is intended, the paper fill covers the last few px of that line at both its ends.",
+   "text": "The two crystals in the halls are crystal chains, by the remark crystal-chains. chain-west-hall has the points of wall-17. chain-east-hall has those of wall-18, but runs on 3 px at its east end, to 1373,1135, so that the last link covers the round end of the wall. If either wall moves, the chain has to move with it.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-chains-pale",
+   "applies_to": {
+    "box": [
+     456,
+     836,
+     802,
+     884
+    ]
+   },
+   "text": "chain-north-west and chain-north-east are at half opacity on purpose: they stand on high ground nobody reaches, like the cliff lines they join. They pass over the four points where wall-5 to wall-9 meet, and those pale lines show a little through the pale end links. Both follow the middle of the ridge in the full texture map, with the sag at 507,868 and 736,855. The ends are those of the remark crystal-chains: farther out, toward x 441 and x 567, that picture shows rock and snow over the north-west ridge.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -126,7 +128,7 @@
     ]
    },
    "id": "boulders-bare-paper",
-   "text": "The four boulders in the halls have no fill, by ticket-2026-12-31 and F-05: bare paper inside the cartographer's outlines. The game map leaves the boulders out. The one at 1004,1036 stands half behind crystal-west-hall: its outline is open there, and the crystal's edge closes it. In the preview no gap and no straight floor edge shows.",
+   "text": "The four boulders in the halls have no fill, by ticket-2026-12-31 and F-05: bare paper inside the cartographer's outlines. The game map leaves the boulders out. The outline of the one at 1004,1036 ends on wall-17, under the links of chain-west-hall.",
    "for": [
     "reviewer"
    ],
@@ -204,6 +206,24 @@
    },
    "outputs": {
     "decor.svg": "df5380d1b7e600773ac02dfeecc7df4638c90f0e",
+    "labels.json": "bd8cdb9264363b6036584f15c15177ba59e487e3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a6455baa46c87b01aa664b2dbbf2ec9346f8f781",
+    "drawing.svg": "74f25620c687fe15ee741b211076dc8a71dd6718",
+    "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
+    "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+    "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+    "trim.json": "43a284dcc1b063b868dd523191d4aa5e75528e10",
+    "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+   },
+   "outputs": {
+    "decor.svg": "228ad8fb6b9de8e07de5834bcd64be28b687be73",
     "labels.json": "bd8cdb9264363b6036584f15c15177ba59e487e3"
    }
   }
