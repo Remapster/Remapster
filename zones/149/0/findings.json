@@ -235,6 +235,51 @@
     "J-11": "the river ends in a closed basin with its pool in pond green; the gravel banks have shore lines; clean"
    },
    "summary": "Walls, ways, huts, exits and names are right, and both remarks are still followed. The ticket asks for a gold north pool, but the newer rule W-12 makes every hollow with water in the data a pond: the north pool is right in green, and the three gold pools are the ones to change. Two blemishes are left: the stakes across the river's ends, and the glow of one exit sign."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T04:13Z",
+   "reviewed": {
+    "decor.svg": "396716a8ac46dfc8a7e5dcf5cfc840b612845323",
+    "drawing.svg": "60a36cfd3d86f6ed904ae1a6075708ea88e90c67",
+    "labels.json": "5fb25629aa3b16cd2ed1e2b14b801f7d094f53b5",
+    "map.svg": "b573dd19a154ddcf364aafd9ca5a05f9aefe0f7c"
+   },
+   "coverage": {
+    "D-7": "the red-brown bar closes the river's west end from wall to wall, as E-15 asks",
+    "E-6": "unchanged, the ways are clean",
+    "E-7": "unchanged, the way south and its turn east are clean",
+    "G-6": "unchanged, the block and the ways round it are clean",
+    "F-7": "unchanged, camp and huts are clean",
+    "G-7": "unchanged, the way to z456 ends open at its sign",
+    "H-6": "the red-brown bar closes the river's north end from wall to wall, as E-15 asks",
+    "I-6": "the north pool is pond green like the other three now",
+    "H-7": "unchanged, footbridge and river are clean",
+    "I-7": "unchanged, both ways are clean",
+    "D-8": "unchanged, river and landing are clean",
+    "E-8": "the west pool is pond green inside the same walls, as W-12 asks",
+    "D-9": "unchanged, the ground is closed and its two ways are open",
+    "E-9": "unchanged, both ways are clean",
+    "F-8": "unchanged, the footbridge joins both banks",
+    "F-9": "unchanged, palisade and red arrow are right",
+    "G-9": "unchanged, the camp's huts and the Elevator label are clean",
+    "H-8": "unchanged; abbey, pits and lift are as meant, the lift's and abbey's doors need no opening",
+    "I-8": "unchanged; the sign's glow still pales the end of the lines at the cave mouth (F008)",
+    "H-9": "unchanged; the pit's east end still fades beside the sign (F008)",
+    "I-9": "unchanged; the glow still pales the river bank beside the sign (F008)",
+    "K-8": "unchanged, only the leader crosses",
+    "L-8": "unchanged, the ways are clean",
+    "K-9": "unchanged, camp and huts are clean",
+    "L-9": "the east pool is pond green inside the same walls, as W-12 asks",
+    "G-10": "unchanged, huts and the way east are clean",
+    "H-10": "the camp pool is pond green inside the same walls, as W-12 asks",
+    "H-11": "unchanged, the way to z458 ends at its sign",
+    "I-10": "unchanged, footbridge and river are clean",
+    "K-10": "unchanged, the camp's south part is clean",
+    "L-10": "unchanged, the way round the block is clean"
+   },
+   "summary": "The four pools at the ends of ways are all pond green now, as W-12 and L-01 ask, and both ends of the river have the red-brown bar of E-15. Walls, ways, exits and names are as before. One blemish for compose is left: the glow of the exit sign at z45a pales the lines beside it."
   }
  ],
  "findings": [
@@ -491,7 +536,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Three pools are gold like buildings, but they hold water",
@@ -515,6 +560,13 @@
       "water.camp-pool",
       "water.east-pool"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "water.west-pool, water.camp-pool and water.east-pool have the pond fill up to the same walls, no gold is left at them, and they match water.north-pool"
     }
    ]
   },
@@ -534,7 +586,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The stakes across the river's two ends are a thin brown line, not the bar of E-15",
@@ -557,6 +609,13 @@
       "barrier.north",
       "barrier.west"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "barrier.north and barrier.west are red-brown bars with a dark line on both long sides and end on the walls; whether the stakes always close the river is asked of the editor in the handoff river-ends"
     }
    ]
   },
@@ -588,6 +647,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose ran again, but the glow still fades the east end of ledge-971 and wall-962 beside the sign"
     }
    ]
   }
