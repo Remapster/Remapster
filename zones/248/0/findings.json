@@ -140,6 +140,34 @@
     "decorator:ships": "followed"
    },
    "summary": "The ticket is done: all four gold houses have their porch, each in one shape with its house, and the ferry lies at its dock as asked. The map is sound and every way reads well. Two things are missing: the name of Walk of Echoes at its teleport inside the Main Gate, and a red arrow at a ledge people can drop down."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T05:05Z",
+   "reviewed": {
+    "decor.svg": "d657ab47bed9defcbc3f4287bdde33bdc8e61771",
+    "drawing.svg": "b196e554f3fbe9565b53f36e7e6f02778e4b836d",
+    "labels.json": "9278170d329a16d30550154cbb06bc9cacd27ce5",
+    "map.svg": "f7130715ca5776c2687ce95633e008a3ecebe347"
+   },
+   "coverage": {
+    "H-6": "unchanged, road and cliff tops fade cleanly",
+    "I-6": "unchanged, clean",
+    "H-7": "Walk of Echoes is named west of the cliff, pale and slanted, its leader ends on the floor of the court",
+    "I-7": "unchanged; guard house, fence and Main Gate label clean",
+    "H-8": "unchanged, gate stairs and cliffs clean",
+    "I-8": "unchanged, inn north wing and stairs clean",
+    "F-8": "unchanged, clean",
+    "G-8": "unchanged, clean",
+    "F-9": "unchanged, Mayor's Residence with its porch",
+    "G-9": "red arrow crosses the ledge to the lower street, clear of the gold house and the stairs; both porches still there",
+    "F-10": "unchanged, clean",
+    "G-10": "unchanged, quay stairs open; the arrow above keeps clear of them",
+    "H-9": "unchanged, guild houses and bridge one gold shape, stairs open",
+    "H-10": "unchanged, quay, boat and pier clean"
+   },
+   "summary": "The map is sound. Walk of Echoes now has its name at the teleport inside the Main Gate, and the ledge below the Mayor's Residence has its red arrow. The porches of the four gold houses are as the remark asks. Nothing is open."
   }
  ],
  "findings": [
@@ -282,7 +310,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "the teleport to Walk of Echoes has no name",
@@ -304,6 +332,13 @@
      "changed": [
       "teleport-name.walk-of-echoes"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the name stands west of the court in the type door, clear of every line; its leader ends in a dot on the floor of the court, 6 px beside the listed spot. It crosses both cliff lines, one more than N-11 allows, but they lie between the name and the teleport"
     }
    ]
   },
@@ -322,7 +357,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "no red arrow at the ledge below the Mayor's Residence",
@@ -344,6 +379,13 @@
      "changed": [
       "drop-west-terrace"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "a small red arrow crosses ledge-t3ae04 at 890,1185 from the terrace down to the street, clear of the gold house and the quay stairs"
     }
    ]
   }
