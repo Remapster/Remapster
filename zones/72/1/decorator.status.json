@@ -86,11 +86,29 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "13201bdd574ffe13f9d543a8988762ca4c15aa2b",
+    "drawing.svg": "a5c53f6498f42af1be5d5f569e4573679de46099",
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "191091a8d2c5af35a40d7193dd55cddf8741e753",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "platforms-stencil",
    "applies_to": {
     "box": [
      968,
@@ -99,6 +117,7 @@
      1138
     ]
    },
+   "id": "platforms-stencil",
    "text": "The three teleporter platforms are the stencil teleporter-aht-urhgan at 20 px instead of its own 24, as the remark platform-stencil asks. Their blue-grey disc belongs to the stencil and is no water. The game map draws neither them nor the four large pillars, which are added because people find their way by them.",
    "for": [
     "reviewer"
@@ -108,7 +127,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "no-arrow-at-ledge",
    "applies_to": {
     "box": [
      960,
@@ -117,16 +135,16 @@
      1160
     ]
    },
-   "text": "No red arrow at the drop to the south terrace, on purpose: the remark no-drop-low-hall says nobody can drop there, and stops.geojson has an unseen wall along the whole ledge. F004 is withdrawn. Older notes in the brief (south-ledge, south-terrace-drop) still speak of a possible drop or count the terrace as reached; that is out of date.",
+   "id": "no-arrow-at-ledge",
+   "text": "No red arrow at the drop to the south terrace, on purpose: the remark no-drop-low-hall says nobody can drop there, and stops.geojson has an unseen wall along the whole ledge. F004 is withdrawn. The surveyor's older note south-terrace-drop in the brief still counts the terrace as reached; that is out of date.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "terrace-out-of-reach",
    "applies_to": {
     "box": [
      957,
@@ -135,14 +153,14 @@
      1180
     ]
    },
-   "text": "To decide: as nobody can drop down, the south terrace is out of reach, also in reachable.geojson, yet its outer walls and pillars have full lines. F-03 asks for paler lines round a part nobody can reach. The ledge itself borders floor people walk on and stays full, without a gap (no-drop-low-hall).",
+   "id": "terrace-out-of-reach",
+   "text": "Decided by Akaden on 2026-12-31 (ticket-2026-12-31), which answers F008: the outer wall of the south terrace, wall-t9d5eb, is pale on purpose. The ledge, the walls of the hall and the two free pillars wall-t7c7a7 and wall-t114b5 keep full lines, as the ticket asks for the outer walls only. The decor has nothing on the terrace.",
    "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -181,22 +199,22 @@
    "at": "2026-12-31"
   },
   {
-   "id": "remnants-door-exit",
+   "id": "remnants-door-name",
    "applies_to": {
     "box": [
-     848,
-     836,
-     1200,
-     1000
+     1008,
+     920,
+     1244,
+     980
     ]
    },
-   "text": "For F007 the door at (1024,960) has the exit label Zhayolm Remnants above the stair hall and a short arrow in the hall's north corridor, pointing at the door. The whole arrow stands before the door, on purpose: the opening is about 7 px wide between the ink and the arrowhead about 15, so an arrow through it would lie on the door's walls. The name is on the map twice, as F007 wants: place.zhayolm-remnants tells which map this is (F003), exit.zhayolm-remnants names the door.",
+   "text": "The door at (1024,960) has the small pale label door.zhayolm-remnants beside the stair hall, type door and without an arrow, as its note says for 72/2, 72/3 and 72/4 too (N-02). It came so from master and replaces the exit label and arrow of F007. The name is on the map twice on purpose: place.zhayolm-remnants tells which map this is (F003).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -304,6 +322,24 @@
    "outputs": {
     "decor.svg": "9da0d75b761e7f6e1ee01b1f14c6e1d0736df2c6",
     "labels.json": "36a51aebd64f311aaf03b4c514cc673ddd8ba7c2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "13201bdd574ffe13f9d543a8988762ca4c15aa2b",
+    "drawing.svg": "a5c53f6498f42af1be5d5f569e4573679de46099",
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "191091a8d2c5af35a40d7193dd55cddf8741e753",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   },
+   "outputs": {
+    "decor.svg": "9da0d75b761e7f6e1ee01b1f14c6e1d0736df2c6",
+    "labels.json": "631628134c9a47e583ed042caf8f3b1a9098e8dc"
    }
   }
  ]
