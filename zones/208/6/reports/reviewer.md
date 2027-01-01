@@ -1,5 +1,7 @@
 # Review r0 after the zone review, 208/6, Quicksand Caves
 
+> Out of date since 2027-01-01: the sand pit at E-7. Its rim is whole and has a red one-way arrow, as people drop in and cannot climb out. Akaden's remarks `pit-rim-whole` and `pit-drop-arrow` say so.
+
 All 21 cells of this review looked at. F002 is fixed, F001 is withdrawn, and its point goes on as a new low finding for compose.
 
 What I am unsure of:

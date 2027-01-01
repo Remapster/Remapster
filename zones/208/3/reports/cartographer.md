@@ -1,5 +1,7 @@
 # Report, 208/3, round r1
 
+> Out of date since 2027-01-01: the sand pit at K-6. Its rim is whole and has a red one-way arrow, as people drop in and cannot climb out. Akaden's remarks `pit-rim-whole` and `pit-drop-arrow` say so.
+
 ## Findings
 - F001: the sand pit's trap floor is plain floor now. The tunnel below has its round west end, dashed.
 - F002: a natural ledge follows the pit's rim, open on the west where the slope is gentler. It joins the cave's wall at (1368,781), a little north of the point the finding proposed.
