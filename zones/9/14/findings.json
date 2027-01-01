@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "9/14",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -190,6 +190,25 @@
     "J-9": "end wall at x 1280 meets both side walls, as the remark asks; the stretch behind the blocks has full lines though nobody is known to get there: in the finding of I-9"
    },
    "summary": "Rooms, doors, holes, stairs, hall and the one name are sound. The southeast corridor is closed at x 1280, but not at the fallen blocks: they fill it from wall to wall, and the map still shows a way past them and full lines behind."
+  },
+  {
+   "loop": 5,
+   "round": 1,
+   "at": "2027-01-01T04:00Z",
+   "reviewed": {
+    "decor.svg": "c4a55dfa586886a9caa5788a3a1eac31b1687b1a",
+    "drawing.svg": "cd6c9155598ba66cc01542ac10c33fefd681e1d9",
+    "labels.json": "710aa57d99006f9fbba76f3dcf32b69039a384dc",
+    "map.svg": "5b84d3e59b90c74c6dd088f7ca2f29675af6403c"
+   },
+   "coverage": {
+    "H-8": "unchanged: terrace, flights and both corridor mouths open, clean",
+    "I-8": "unchanged: east landing and its stairs between whole walls, clean",
+    "H-9": "unchanged: both corridors open, walls joined, clean",
+    "I-9": "wall-3 closes the corridor at the heap and joins both side walls; rubble-block covers half of the line, raised as low",
+    "J-9": "wall-4 is pale up to the end wall at x 1280 and the floor is unchanged (F-03); the blocks at full strength show why the way is shut, clean"
+   },
+   "summary": "The southeast corridor is now closed by a wall line at the fallen blocks, and the part behind it is pale, as the ticket and E-01 ask. One blemish is left: a drawn block covers half of the new line. The rest of the map is unchanged and sound."
   }
  ],
  "findings": [
@@ -433,7 +452,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 5,
    "raised": 0,
    "title": "The southeast corridor is open at the fallen blocks that fill it",
@@ -458,6 +477,43 @@
       "wall-tb9737",
       "wall-2"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-3 crosses the corridor at the heap from side wall to side wall at full strength; wall-4 behind it, with the end wall at x 1280, is pale; the floor and the blocks stay"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "I-9/d3",
+   "box": [
+    1174,
+    1137,
+    1203,
+    1167
+   ],
+   "ids": [
+    "wall-3"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 5,
+   "raised": 1,
+   "title": "A drawn block covers half of the new wall line",
+   "text": "wall-3 runs under rubble-block for about 15 px, so only two short stubs of it show, one above and one below the block; it also touches the tip of rubble-slab. The way still reads as shut, as the block fills the break. Right: the line passes west of all the blocks and shows whole, for instance (1197, 1139), (1187, 1145), (1176, 1154), (1174, 1165), with the joints of wall-tb9737, wall-2 and wall-4 moved along to its ends. The blocks keep their shapes and places.",
+   "history": [
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
