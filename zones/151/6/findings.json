@@ -105,6 +105,29 @@
     "decorator:no-gallery-arrow": "followed"
    },
    "summary": "The map is right and reads well. The red arrow at the gallery's edge is gone, as the remark asks; the ledge has its full line, and palm.7 stands at its true place. The low findings F010 and F011 on the bridge's east end stay open for compose; one new low finding asks for the island's drop into the pool to be marked."
+  },
+  {
+   "loop": 6,
+   "round": 0,
+   "at": "2027-01-01T03:58Z",
+   "reviewed": {
+    "decor.svg": "43d48a8ab6169d5f757fc3316be4177690e7d740",
+    "drawing.svg": "1cae68e53f1ac1aecde1f7efda944b1978b91e01",
+    "labels.json": "b6eeaac480bbbdf5ee3078cc94e062e77d0c2126",
+    "map.svg": "9f63b4b41b242c7dc197a5964acc32f830f05268"
+   },
+   "coverage": {
+    "G-7": "the covered way to the Altar Room has two dashed sides from the fading end to the gallery wall, with nothing across it; clean",
+    "H-7": "gallery, bays and north-west tower are closed where they should be; the dashed way runs on under the gallery to its edge; the bay's front across it is meant (F004, F005); clean",
+    "H-8": "island.tower is paper inside its full outline; drop.island crosses the island's west edge, its head on the water clear of the shore, its tail clear of the tower; the gallery's edge has no arrow, by the remark no-gallery-arrow; clean",
+    "I-7": "the way to 151/15 is open in the north wall and fades out between dashed sides; north-east tower open to the gallery, bays whole; clean",
+    "I-8": "the bridge is open at both ends; its east end still has the faint wedge (F010) and square line ends (F011); the two storeys' ways at the east opening read as before; the rest is clean",
+    "I-9": "the south-east tower is closed and open to the gallery; the way to 151/2 fades out between dashed sides; clean"
+   },
+   "remarks": {
+    "decorator:tower-paper": "followed"
+   },
+   "summary": "The map is right and reads well. The tower on the island has the paper colour with its outline whole, and one small red arrow marks the island's drop into the pool. Only the two low findings on the bridge's east end stay open, both for compose."
   }
  ],
  "findings": [
@@ -621,6 +644,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "still there at zoom 16: the bridge's floor changes tone along the slant from about (1101,989) to (1099,994). It is faint and hard to see at normal size"
+    },
+    {
+     "loop": 6,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "still there at zoom 10: the bridge's floor is a little lighter east of the slant from about (1101,989) to (1099,994). Very faint at normal size"
     }
    ]
   },
@@ -659,6 +689,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "both edges of the bridge still end square and at full width at about x 1107, with no line within 6 px"
+    },
+    {
+     "loop": 6,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-t34ce4 and wall-t6ae6a still end square and at full width at about x 1107 in the open garden"
     }
    ]
   },
@@ -677,7 +714,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 5,
    "raised": 0,
    "title": "The island's drop into the pool has no red arrow",
@@ -699,6 +736,13 @@
      "changed": [
       "drop.island"
      ]
+    },
+    {
+     "loop": 6,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop.island crosses ledge-t2655f at (1033,990) and points west: its tail is on the island about 9 px from the tower's outline, its head on the water about 8 px from the shore line. It has the smallest size of L-06, and still reads as an arrow at zoom 2"
     }
    ]
   }
