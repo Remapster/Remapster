@@ -125,6 +125,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6b0229756408713814f1b70cee8e1c38d386020f",
+    "drawing.svg": "c40491f9b82e26a72d8973e3cdbbb2d8f179d695",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -184,7 +203,7 @@
   },
   {
    "id": "ways-cut-to-composed-walls",
-   "text": "ways-west and ways-east run up to the edge of the wall lines as compose draws them, which differs a little from drawing.svg. So decor-check says the fill lies on walls; on the composed map it does not cover them, but for ledge-5, see ledge-5-hidden. In the run of 2026-12-31 ways-west changed only at the two mended spots of the west plain (F005); ways-east did not change.",
+   "text": "ways-west and ways-east run up to the edge of the wall lines as compose draws them, which differs a little from drawing.svg. So decor-check says the fill lies on walls; on the composed map it does not cover them. In the run of 2026-12-31 ways-west changed only at the two mended spots of the west plain (F005) and along ledge-5 (F006); ways-east did not change.",
    "for": [
     "reviewer"
    ],
@@ -336,25 +355,6 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
-  },
-  {
-   "id": "ledge-5-hidden",
-   "applies_to": {
-    "box": [
-     753,
-     1025,
-     759,
-     1037
-    ]
-   },
-   "text": "ledge-5, a line in drawing.svg between the hills wall-639 and wall-636, does not show on the composed map: ways-west lies over it, so the way looks open there. The approved original has the same overlap, and the finding does not name it, so it was left. The height map shows a narrow gap in the floor along that line, and the brief's data has a rock face of 2 to 3 yalm just south of it. Should the line show? Then ways-west needs a gap along it.",
-   "for": [
-    "reviewer",
-    "editor"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -498,6 +498,24 @@
    },
    "outputs": {
     "decor.svg": "a8b114e44f3375dd0536cc2693d4e1ba319c7490",
+    "labels.json": "b883fb4752f563df3614f45756aceb3f88f2f5de"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6b0229756408713814f1b70cee8e1c38d386020f",
+    "drawing.svg": "c40491f9b82e26a72d8973e3cdbbb2d8f179d695",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "decor.svg": "56bbe16f6d2069324c08e3cb25f8400e9900c8da",
     "labels.json": "b883fb4752f563df3614f45756aceb3f88f2f5de"
    }
   }
