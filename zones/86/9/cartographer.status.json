@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "5d34fa83a63bb43dfdf3ff7157a1fd564db64835",
+    "edges.geojson": "538b6cd36d604ad7cb416710d543d21e48222c30",
+    "features.geojson": "72e335de70c596492f3a596a1a82ed504cd58ce2",
+    "frame.json": "8a57ed422e9ed697375a2819ccf712292e31556e",
+    "trim.json": "bd87ac091c98f703b7bd8733e723c895a83656e8",
+    "walkable.geojson": "85c46cf570f489a90065e1a3a074de61b5f4a492"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "pond-hollow",
-   "text": "The hollow in the south-east corner of the low hall is a pond: lily pads float at about -10.6 yalm over ground that falls to -19, and the game map has its green patch there. The floor is cut out along the pond on purpose, so bare paper shows until the decorator lays water in it, up to the rock wall wall-2. The edge toward the hall is the decorator's thin pond edge: polygon 1115,1099 1107,1096 1100,1098 1096,1104 1096,1110 1098,1114, then along wall-2 by 1108,1118 1117,1118 1119,1112 1118,1104. If no water is wanted there, the floor has to be closed again.",
    "applies_to": {
     "box": [
      1092,
@@ -33,6 +49,8 @@
      1122
     ]
    },
+   "id": "pond-hollow",
+   "text": "The hollow in the south-east corner of the low hall is a pond: lily pads float at about -10.6 yalm over ground that falls to -19, and the game map has its green patch there. The floor is cut out along the pond on purpose, so bare paper shows until the decorator lays water in it, up to the rock wall wall-2. The edge toward the hall is the decorator's thin pond edge: polygon 1115,1099 1107,1096 1100,1098 1096,1104 1096,1110 1098,1114, then along wall-2 by 1108,1118 1117,1118 1119,1112 1118,1104. If no water is wanted there, the floor has to be closed again.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,16 +60,16 @@
    "at": "2026-12-28"
   },
   {
-   "id": "dips-dry",
-   "text": "The dips at (1172, 918), (916, 1044) and (876, 1064) are flagged as water in the data, but the game map draws the way unbroken over them. They are plain floor here and the ways run on.",
    "applies_to": {
     "box": [
-     1160,
-     900,
-     1190,
-     940
+     896,
+     790,
+     1256,
+     1254
     ]
    },
+   "id": "ways-open",
+   "text": "All eight passages are open. The game map closes most of them with a round end; the ways beyond follow the neighbour maps' rock seen from above, about 35 px far. Door _2em at (928, 1024) is an opening inside this map.",
    "for": [
     "decorator",
     "reviewer"
@@ -62,7 +80,6 @@
   },
   {
    "id": "burrows-closed",
-   "text": "The small dark holes in the rock (two in the north bay, two at each dip, five on the low hall) are left out on purpose: the walls run past their mouths, as on the game map.",
    "applies_to": {
     "box": [
      852,
@@ -71,49 +88,70 @@
      1088
     ]
    },
+   "text": "The small dark holes in the rock (two in the north bay, two at each of the three ponds in the ways, five on the low hall) are left out on purpose: the walls run past their mouths, as on the game map.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "ways-open",
-   "text": "All eight passages are open. The game map closes most of them with a round end; the ways beyond follow the neighbour maps' rock seen from above, about 35 px far. Door _2em at (928, 1024) is an opening inside this map.",
+   "id": "pond-north-east",
    "applies_to": {
     "box": [
-     896,
-     790,
-     1256,
-     1254
+     1162,
+     902,
+     1182,
+     932
     ]
    },
+   "text": "The dip at (1172, 918) is a pond now (W-12, ticket-2026-12-31): the floor data has deep water there. The floor is cut out from wall to wall, so bare paper shows until the decorator fills it with the pond colour: polygon 1163,909 1163,924 1165,928 1171,930 1177,931 1180,922 1176,913 1174,907 1175,903 1170,906. Its two shores across the way are drawn here, light, as wall-3 (west) and wall-4 (east); it needs no second edge. The way to the passage at (1184, 896) leads over it and stays open: no wall and no barrier there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
+  },
+  {
+   "id": "ponds-west",
+   "applies_to": {
+    "box": [
+     866,
+     1036,
+     926,
+     1076
+    ]
+   },
+   "meant": true,
+   "text": "The dips at (916, 1044) and (876, 1064) are ponds now (W-12, ticket-2026-12-31), each from wall to wall. Bare paper shows until the decorator fills them with the pond colour: polygons 915,1039 921,1043 924,1048 923,1054 917,1055 913,1048 910,1043 and 876,1056 879,1063 882,1068 878,1072 877,1074 870,1067 868,1062 870,1059. Their shores across the way are drawn here, light, as wall-5 to wall-8; they need no second edge. The way leads over both and stays open. The floor between them is no island: people get to it over the ponds.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   },
   {
    "id": "low-drops",
-   "text": "The drops that measure.py still lists are short pieces, up to 2 yalm, on boulders and on scree along the walls and slopes. People walk round them and the game map has none, so they have no ledge. The mound at (1085, 1030) is the largest of these.",
    "applies_to": {
     "box": [
-     1074,
-     1016,
-     1096,
-     1042
+     856,
+     832,
+     1216,
+     1216
     ]
    },
+   "text": "The drops that measure.py still lists are short pieces, up to 2.3 yalm, on boulders and on scree along the walls and slopes. People walk round them and the game map has none, so they have no ledge. The mound at (1085, 1034) has one, ledge-1, open to the north where people walk up; both its free ends are meant.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -130,6 +168,22 @@
    },
    "outputs": {
     "drawing.svg": "1a9cf61d407dfca24f64edde12399221c11b4adc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "5d34fa83a63bb43dfdf3ff7157a1fd564db64835",
+    "edges.geojson": "538b6cd36d604ad7cb416710d543d21e48222c30",
+    "features.geojson": "72e335de70c596492f3a596a1a82ed504cd58ce2",
+    "frame.json": "8a57ed422e9ed697375a2819ccf712292e31556e",
+    "trim.json": "bd87ac091c98f703b7bd8733e723c895a83656e8",
+    "walkable.geojson": "85c46cf570f489a90065e1a3a074de61b5f4a492"
+   },
+   "outputs": {
+    "drawing.svg": "74d721f291b62062602d034a458ef5a9518e5f14"
    }
   }
  ]
