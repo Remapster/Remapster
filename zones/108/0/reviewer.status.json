@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -182,7 +182,39 @@
    "new_remarks": [
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "72fd488d61b4ca42262e5baf8ae52157e211041f",
+      "drawing.svg": "7449af929e2d8a498ff458165312d20bcae65c7d",
+      "labels.json": "c7775c62582e597c7bdafc02ff89a89111b04d64",
+      "map.svg": "6a11c4fc88fd3476a96e1b421334c881955cda36"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "I-7/b2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The teleport to the Hall of Transference has no name"
+      }
+     ],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "6e6be97f11fe",
+      "cartographer:tone-highest-southwest": "4837337fe310",
+      "decorator:crag-front-view": "c745d141bc94",
+      "decorator:crag-leader-crossing": "8843c48bf9f5",
+      "decorator:crystal-ridges-as-chains": "59608e0cdb45",
+      "decorator:rock-off-road": "a60c6ca20c20",
+      "decorator:ticket-2026-12-31": "17e1311b9c74",
+      "decorator:trees-bare": "44b54126094d"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -191,7 +223,55 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:tone-highest-southwest",
+     "cartographer:crystal-chain-walls",
+     "decorator:rock-off-road",
+     "decorator:crag-leader-crossing",
+     "decorator:trees-bare",
+     "decorator:crystal-ridges-as-chains",
+     "decorator:crag-front-view",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:tone-highest-southwest": "4837337fe310",
+     "cartographer:crystal-chain-walls": "6e6be97f11fe",
+     "decorator:rock-off-road": "a60c6ca20c20",
+     "decorator:crag-leader-crossing": "8843c48bf9f5",
+     "decorator:trees-bare": "44b54126094d",
+     "decorator:crystal-ridges-as-chains": "59608e0cdb45",
+     "decorator:crag-front-view": "c745d141bc94",
+     "decorator:ticket-2026-12-31": "17e1311b9c74"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "39e469d5ba22b7242047fef0b740c7defa1cceb3",
+      "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+      "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "c035f465e5f879dca7a3cf6dee16f83e13c9c11c",
+      "edges.geojson": "bbabc59b795e5b9e59d3241dbce605b55d49d829",
+      "features.geojson": "39e469d5ba22b7242047fef0b740c7defa1cceb3",
+      "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+      "trim.json": "b9f5c87745a44cb36ca52f97a60b64db7e2ba08d",
+      "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+     },
+     "decorator": {
+      "decorator.feedback.json": "fcbeab003120f1169b2fe918d344f8fba7c09feb",
+      "drawing.svg": "7449af929e2d8a498ff458165312d20bcae65c7d",
+      "edges.geojson": "bbabc59b795e5b9e59d3241dbce605b55d49d829",
+      "features.geojson": "39e469d5ba22b7242047fef0b740c7defa1cceb3",
+      "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+      "trim.json": "b9f5c87745a44cb36ca52f97a60b64db7e2ba08d",
+      "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -229,6 +309,16 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 3 started: regeneration ticket #1874; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
