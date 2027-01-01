@@ -31,16 +31,28 @@ jobs:
     timeout-minutes: 5
     outputs:
       commit: ${{ steps.which.outputs.commit }}
+      maps: ${{ steps.which.outputs.maps }}
     steps:
       - id: which
         env:
           GH_TOKEN: ${{ github.token }}
           COMMIT: ${{ inputs.commit || github.sha }}
+          TEST: ${{ inputs.test || inputs.maps != '' }}
         run: |
           [[ $COMMIT =~ ^[0-9a-f]{40}$ ]] || { echo "::error::The commit has to have all 40 digits"; exit 1; }
           status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$COMMIT...$GITHUB_SHA" --jq .status)
           [[ $status == ahead || $status == identical ]] || { echo "::error::The commit is not in the history of $GITHUB_REF_NAME"; exit 1; }
+          # A release with the maps of an earlier one brings no new packs: they would be other files with the same number.
+          number=$(gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/zones/version.txt?ref=$COMMIT")
+          [[ $number =~ ^[0-9]+$ ]] || { echo "::error::zones/version.txt has no number"; exit 1; }
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v" --jq '.[].ref')
+          maps=true
+          if [[ $TEST != true ]] && grep -qE "^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+\.$number$" <<<"$tags"; then
+            maps=false
+            echo "::notice::Maps $number are released already, so only the addon is built"
+          fi
           echo "commit=$COMMIT" >> "$GITHUB_OUTPUT"
+          echo "maps=$maps" >> "$GITHUB_OUTPUT"
 
   addon:
     needs: commit
@@ -51,6 +63,7 @@ jobs:
 
   maps:
     needs: commit
+    if: needs.commit.outputs.maps == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -81,6 +94,7 @@ jobs:
   # The only job that can write. It runs nothing but the publish script, and that from the branch of this workflow.
   draft:
     needs: [commit, addon, maps]
+    if: ${{ !cancelled() && needs.addon.result == 'success' && (needs.maps.result == 'success' || needs.commit.outputs.maps == 'false') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -103,10 +117,11 @@ jobs:
           path: ${{ runner.temp }}/packs
       - run: python3 -m tools.addon.release draft "$RUNNER_TEMP"/packs/* ${{ (inputs.test || inputs.maps) && '--test' || '' }}
 
-  # Everybody who is signed in could take the packs from the page of the run, before they are published.
+  # Everybody who is signed in could take the packs from the page of the run, before they are published. After a failure they stay for
+  # their one day, so that "Re-run failed jobs" finds them.
   tidy:
-    needs: [commit, addon, maps, draft]
-    if: always() && needs.commit.result == 'success'
+    needs: draft
+    if: ${{ !cancelled() && needs.draft.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

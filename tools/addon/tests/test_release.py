@@ -53,10 +53,14 @@ class GitHub:
 class Release(unittest.TestCase):
     def setUp(self):
         self.hub, self.said = GitHub(), io.StringIO()
+        text = io.open(release.NOTES, encoding='utf-8').read()
         box = tempfile.TemporaryDirectory()
         self.addCleanup(box.cleanup)
         self.box = box.name
-        for p in (mock.patch.object(release, 'run', self.hub.run), contextlib.redirect_stdout(self.said)):
+        self.notes = os.path.join(self.box, 'notes.md')
+        with open(self.notes, 'w', encoding='utf-8') as fh:
+            fh.write(text.replace(release.TO_WRITE, 'Something'))
+        for p in (mock.patch.object(release, 'run', self.hub.run), mock.patch.object(release, 'NOTES', self.notes), contextlib.redirect_stdout(self.said)):
             p.__enter__()
             self.addCleanup(p.__exit__, None, None, None)
 
@@ -124,6 +128,8 @@ class Release(unittest.TestCase):
         release.check([fix('windower')], False)
         self.stops('the maps are others than in v0.7.1.2', fix('windower', maps=b'new'))
         self.stops('has another remapster-maps-dat-2.zip', fix('dat'))
+        self.hub.releases[0]['draft'] = True            # taken off the page again
+        self.stops('the maps are others than in v0.7.1.2', fix('windower', maps=b'new'))
 
     def test_a_draft_is_completed(self):
         release.draft([self.folder('windower', 'ashita'), self.folder('png')], False)
@@ -143,6 +149,22 @@ class Release(unittest.TestCase):
         self.hub.versions[OTHER] = '0.7.1', '2'
         with self.assertRaisesRegex(release.Stop, 'the draft v0.7.1.2 is of commit a'):
             release.draft([self.folder('svg', commit=OTHER)], False)
+
+    def test_an_upload_that_broke_off(self):
+        folder = self.folder('windower', 'ashita')
+        release.draft([folder], False)
+        draft, = self.hub.releases
+        draft['assets'] = [a for a in draft['assets'] if a['name'].endswith('-ashita.zip')]
+        release.draft([folder], False)
+        self.assertEqual(len(draft['assets']), 4)
+
+    def test_notes_that_nobody_wrote(self):
+        with open(self.notes, 'a', encoding='utf-8') as fh:
+            fh.write(release.TO_WRITE)
+        with self.assertRaisesRegex(release.Stop, 'what is new'):
+            release.draft([self.folder('windower')], False)
+        self.assertEqual(self.hub.releases, [])
+        release.draft([self.folder('windower')], True)
 
     def test_a_trial_is_never_offered_for_publishing(self):
         release.draft([self.folder('windower', 'ashita')], True)

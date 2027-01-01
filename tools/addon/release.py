@@ -19,6 +19,7 @@ from . import packsjson
 REPO = 'Remapster/Remapster'
 ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 NOTES = os.path.join(ROOT, 'docs/release-notes.md')
+TO_WRITE = '(write it here)'
 SUMS = 'SHA256SUMS'
 LARGEST = 2 << 30                       # of a file on GitHub, which has to be smaller
 TEXTS = ('README.txt', 'remapster-install.txt')
@@ -102,7 +103,8 @@ def check_numbers(version, packs, there):
     tags = [t['name'] for page in json.loads(run('gh', 'api', '--paginate', '--slurp', f'repos/{REPO}/tags?per_page=100')) for t in page]
     if f'v{version}' in tags or any(r['tag_name'] == f'v{version}' and not r['draft'] for r in there):
         raise Stop(f'{version} is released already. Raise a number, see "The version" in addons/remapster/README.md')
-    out = [r for r in there if not r['draft'] and re.fullmatch(r'v[\d.]+', r['tag_name'])]
+    # One that was taken off the page again is a draft, but has its tag still: players may have it.
+    out = [r for r in there if (not r['draft'] or r['tag_name'] in tags) and re.fullmatch(r'v[\d.]+', r['tag_name'])]
     for r in out:
         for a in r['assets']:
             if a['name'] in packs and a['digest'] != f'sha256:{packs[a["name"]]["sha256"]}':
@@ -154,6 +156,8 @@ def notes(packs):
 
 def draft(folders, test):
     packs, commit, version, there = check(folders, test)
+    if not test and TO_WRITE in notes(packs.values()):
+        raise Stop(f'docs/release-notes.md does not say yet what is new: it has {TO_WRITE!r}')
     tag, title = f'v{version}', f'Remapster {version} beta'
     if test:
         tag, title = f'test-{tag}', f'TEST {title}'
@@ -162,7 +166,8 @@ def draft(folders, test):
         raise Stop(f'there are {len(drafts)} drafts {tag}. Delete all but one at https://github.com/{REPO}/releases')
     with tempfile.TemporaryDirectory() as folder:
         before = []
-        if drafts:
+        # Without the list an upload broke off before. What is there then counts for nothing, and the check at the end finds what is too much.
+        if drafts and any(a['name'] == packsjson.NAME for a in drafts[0]['assets']):
             run('gh', 'release', 'download', tag, '-R', REPO, '-p', packsjson.NAME, '-D', folder)
             before = packsjson.read(folder)
             if other := {p['commit'] for p in before} - {commit}:

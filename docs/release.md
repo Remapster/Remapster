@@ -13,10 +13,11 @@ On a public repository everybody who is signed in to GitHub can take the zips fr
 ## Step by step
 
 1. **Numbers.** Raise them as [the addon's README](../addons/remapster/README.md#packages) says, and write into [`release-notes.md`](release-notes.md) what is new. Merge that.
-2. **Build.** On GitHub: Actions, `release-draft`, "Run workflow". Or `gh workflow run release-draft.yml`, with `-f commit=…` for an older commit of `master`. At the end there is a draft.
-3. **DAT pack.** On the PC with the game, check out the same commit, build the pack and add it:
+2. **Build.** On GitHub: Actions, `release-draft`, "Run workflow". Or `gh workflow run release-draft.yml`, with `-f commit=…` for an older commit of `master`. At the end there is a draft. When an earlier release has the same number of the maps, only the addon is built: the packs of that number are out already, so say in the notes which release has them. Step 3 then falls away.
+3. **DAT pack.** On the PC with the game, check out the same commit and build the pack. Then go back to the newest `master`, where the newest notes are, and add it:
    ```sh
-   ./mg pack dat --out FOLDER
+   git checkout COMMIT && ./mg pack dat --out FOLDER
+   git checkout master && git pull
    python3 -m tools.addon.release draft FOLDER
    ```
    It stops when the commit, the version or a checksum does not fit, or when a number is released already. `check` in place of `draft` only looks. It writes the notes into the draft again, so a change of them belongs into the file.
