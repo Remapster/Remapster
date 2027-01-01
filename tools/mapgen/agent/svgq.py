@@ -108,7 +108,7 @@ The label commands (leaders, room, inside, decor-vs-drawing, decor-check, label,
 svglabels.py beside this file; `svgq <command> --help` says more about each. `reach`, `doors` and `diff --cells` are in
 svgreach.py beside this file; its docstring says how they work. They report and never refuse.
 
-An exit label's zone name is read from tools/gatherers/zone_names.json, else the addon's metadata/zones (found from
+An exit label's zone name is read from tools/gatherers/zone_names.json, else the zone's first-addon.json (found from
 $REMAPSTER_REPO, this file's folder or the current one); without the repository, exit labels with a zone name are skipped as before.
 
 Needs numpy, shapely and lxml (reach also pillow and scipy). Exit codes: 0 done; 2 wrong arguments or a wrong id, nothing
@@ -1330,13 +1330,13 @@ def read_labels(path):
             if lab.get('id') in lines and (lab.get('label') or {}).get('text') else lab for lab in labels]
 
 
-ZONES = 'addons/remapster/metadata/zones'
+FIRST_ADDON = 'zones/{}/first-addon.json'            # its first line has the name of the zone
 NAMES = 'tools/gatherers/zone_names.json'            # the names that are misspelled or missing there
 _NAMES = {}
 
 
 def repo_root():
-    """The repository (the folder holding ZONES): $REMAPSTER_REPO, else an ancestor of this file's folder or
+    """The repository (the folder holding NAMES): $REMAPSTER_REPO, else an ancestor of this file's folder or
     of the current folder; None in a sandbox with neither."""
     tries = [os.environ.get('REMAPSTER_REPO')]
     for start in (os.path.dirname(os.path.abspath(__file__)), os.getcwd()):
@@ -1348,24 +1348,22 @@ def repo_root():
                 break
             d = up
     for d in tries:
-        if d and os.path.isdir(os.path.join(d, ZONES)):
+        if d and os.path.isfile(os.path.join(d, NAMES)):
             return d
     return None
 
 
 def zone_name(zone):
-    """A zone's name from NAMES, else from the first line of ZONES/<zone>.json (`// Name`), as compose names it; None
+    """A zone's name from NAMES, else from the first line of the zone's FIRST_ADDON (`// Name`), as compose names it; None
     when the repository is not found."""
     if zone in _NAMES:
         return _NAMES[zone]
     root = repo_root()
     if root is None:
         return None
-    name = ''
-    if os.path.exists(os.path.join(root, NAMES)):
-        with open(os.path.join(root, NAMES), encoding='utf-8') as fh:
-            name = json.load(fh).get(str(zone), '')
-    p = os.path.join(root, ZONES, f'{zone}.json')
+    with open(os.path.join(root, NAMES), encoding='utf-8') as fh:
+        name = json.load(fh).get(str(zone), '')
+    p = os.path.join(root, FIRST_ADDON.format(zone))
     if not name and os.path.exists(p):
         with open(p, encoding='utf-8', errors='replace') as fh:
             m = re.search(r'//\s*(.+)', fh.readline())

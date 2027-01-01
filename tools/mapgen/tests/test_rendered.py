@@ -81,7 +81,7 @@ class Touched(Repository):
         self.assertEqual(self.maps({f'zones/900/0/{n}': 'new' for n in (
             RD.PICTURE, 'findings.json', 'cartographer.status.json', 'cartographer.history.json',
             'handoff.json', 'reports/cartographer.md', 'mapgen-artifacts/run.json', 'mapgen-artifacts/drawing.svg', 'walkable.geojson')}
-            | {'zones/900/debrief.json': '[]', 'zones/900/review.json': '{}', 'assets/paper/default.webp': 'x', 'tools/mapgen/compose.py': 'x'}), {})
+            | {'zones/900/debrief.json': '[]', 'zones/900/review.json': '{}', 'zones/900/first-addon.json': '{}', 'assets/paper/default.webp': 'x', 'tools/mapgen/compose.py': 'x'}), {})
 
     def test_zone_json_counts_for_the_titles_it_changes(self):
         z = 'zones/900/zone.json'

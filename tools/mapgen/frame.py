@@ -5,14 +5,13 @@ import os
 import re
 import time
 
+from tools import zonedata
 from tools.gatherers.dat import MapRecord, zone_model_file
 
 from . import geopatch
 from . import params as P
 from . import zonefile
 from .bundle import Bundle
-
-ZONES_DIR = 'addons/remapster/metadata/zones'      # the old addon's: the floor numbers and pictures of the hand-drawn maps
 
 
 def load_lenient(path):
@@ -25,7 +24,8 @@ def load_lenient(path):
 
 
 def zone_doc(zone, repo='.'):
-    p = os.path.join(repo, ZONES_DIR, f'{zone}.json')
+    """What the first addon has of a zone: the numbers and pictures of its hand-drawn maps, and where they lie."""
+    p = zonedata.path(zone, zonedata.FIRST_ADDON, repo)
     if not os.path.exists(p):
         raise FileNotFoundError(f'no {p}')
     return load_lenient(p)
@@ -117,7 +117,7 @@ def build(bundle, client, repo='.'):
     frame = {
         'format': 'remapster-mapframe/1',
         'map': bundle.map, 'zone': zone, 'map_id': rec.map_id,
-        'remapster_map': entry.get('remapster'),  # its place in the addon's metadata/zones, or None (zone.json)
+        'remapster_map': entry.get('remapster'),  # its place in first-addon.json, or None (zone.json)
         **style,                                  # none on a map drawn before there were types
         'record': {'scale': rec.scale, 'off_x': rec.off_x, 'off_y': rec.off_y, 'file_id': rec.file_id},
         'record_found_by': entry.get('linked_by') or 'map id',

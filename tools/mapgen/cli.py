@@ -30,7 +30,7 @@ that was over before runs did that themselves (`artifacts -h`). `timings <map>`
 writes the run's times, `decide <map> --what W --why Y --by WHO` logs a decision for the editor. `view <zone> <map> --at X,Y --yaw DEG` renders a perspective picture of the full textured
 geometry (`view -h`). `cut <zone>` gives each object of a zone to one of its maps and finds where the maps meet (SPEC 32,
 `cut -h`); the steps of a map do it themselves when it is missing. `tone <map>` shows or sets the three heights its floor colours run between (`tone -h`). `filters [<map> ...]` lists the picture filters the roles used. `zones [<zone> ...]`
-writes zones/<zone>/zone.json, the list of a zone's maps, again from the client and metadata/ (SPEC 32), and `move-names
+writes zones/<zone>/zone.json, the list of a zone's maps, again from the client and first-addon.json (SPEC 32), and `move-names
 [--go]` gives this computer's own runs, caches and archives the map names of 2026-12-22 (`move-names -h`); `new-terms [--go]` gives
 them, and the zones/ files of a branch, the terms of 2026-12-22 (`new-terms -h`). `workdir` prints
 the work root

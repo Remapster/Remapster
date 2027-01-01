@@ -2,7 +2,7 @@
 
 What stands where in each zone, and where its exits lead. One file per kind of data in `zones/<zone>/`, one entry per line.
 
-**These are the files to edit.** They began as a copy of the old addon's data (`addons/remapster/metadata`), made on 2026-12-24. The old addon still reads its own files and does not see changes made here. The new addon reads these, by way of the [map pack](../tools/addon/README.md).
+**These are the files to edit.** They began as a copy of the old addon's data, made on 2026-12-24. The old addon is not in this repository. It reads its own files and does not see changes made here. The new addon reads these, by way of the [map pack](../tools/addon/README.md).
 
 | file | what is in it | who writes it |
 |---|---|---|
@@ -11,6 +11,7 @@ What stands where in each zone, and where its exits lead. One file per kind of d
 | `zones/<zone>/exits.generated.json` | the exits that [`tools/gatherers`](../tools/gatherers/README.md) finds in the game's files | the gatherers; a new run replaces it, so never edit it |
 | `zones/<zone>/markers.generated.json` | the same for what is not an exit. No zone has one until there are captures | the gatherers |
 | `zones/<zone>/seen.json` | what the old addon's debug mode saw in the game (`metadata/debug/auto_data.json`) | nobody now |
+| `zones/<zone>/first-addon.json` | the old addon's own file of the zone, as it was: its maps with their pictures and places, and the markers that the files above were copied from. mapgen reads the maps (SPEC 32) | nobody now |
 | `zones/<zone>/floors.json` | the floor boxes made by hand, where a zone has them | people |
 | `zones/<zone>/moving.json` | the things of a zone that move and that the addon draws as they stand in the game, such as a drawbridge | people |
 | `zones/<zone>/moving.generated.json` | where each of them is, from the game's files | [`tools/gatherers/moving.py`](../tools/gatherers/README.md#moving-things); a new run replaces it, so never edit it |

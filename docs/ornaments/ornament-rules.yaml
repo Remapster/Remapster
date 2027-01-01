@@ -99,7 +99,7 @@ sources:
            entity index (Banishing Gate #1 = index 346 in zone 200) do not share a visible key.'
     tier: fallback_2
   remapster_zone:
-    file: addons/remapster/metadata/zones/<zone>.json
+    file: zones/<zone>/first-addon.json
     gives: 'style (margin theme), maps[] order (Remapster map number), per-map bounds boxes, hand-placed transition markers
             (zone, map_*, drop_*, land_*)'
     tier: own
@@ -126,7 +126,7 @@ rules:
     scope: all
     anchor: {source: none, how: whole map}
     style: {by: theme, map: {default: furniture.parchment}}
-    notes: 'Theme = addons/remapster/metadata/zones style (abyssea 9 zones, dynamis 14, shadowreign 25, escha 2, woe 2), else default.
+    notes: 'Theme = zones/<zone>/first-addon.json style (abyssea 9 zones, dynamis 14, shadowreign 25, escha 2, woe 2), else default.
             The paper colour and stains come from the theme; `seed` keeps one map''s stains stable between renders.'
     evidence: 'Median parchment colour of 437 maps: 289 default (~#e4cc84), 45 shadowreign-grey, 26+ abyssea-purple; matches the zone style key.'
     id_key: map
@@ -179,7 +179,7 @@ rules:
                409 at the top, 16 at the bottom. OCR read the title on 232 maps: 150 match the zone name; the rest are OCR
                fragments or the exceptions below.'
     pitfalls:
-    - "'Map #n' in the art is the Remapster map number (maps[] order), not the record's `number` column: Oztroja's map_id 15 is record number 1 and Remapster map 7, and Oztroja map_id 1 (record number 2) is drawn as 'Map #1'. Use the Remapster order, or define the order from map_id and pin it in addons/remapster/metadata/zones."
+    - "'Map #n' in the art is the Remapster map number (maps[] order), not the record's `number` column: Oztroja's map_id 15 is record number 1 and Remapster map 7, and Oztroja map_id 1 (record number 2) is drawn as 'Map #1'. Use the Remapster order, or define the order from map_id and pin it in zones/<zone>/first-addon.json."
     - "Shared titles: 157 Middle, 158 Upper and 184 Lower Delkfutt's Tower all say DELKFUTT'S TOWER; 192/194 say HORUTOTO RUINS with the tower name as subtitle."
     - "Content names instead of zone names: 279 Walk of Echoes [P2] is titled ODYSSEY SHEOL with subtitle 'Perdition A-3'."
     - "Sub-area suffixes: Temenos and Apollyon maps are titled 'TEMENOS - NORTH', 'APOLLYON - NORTHEAST'; subtitle 'Floor #1'."
@@ -281,7 +281,7 @@ rules:
     sources: [dat_rid, dat_zone_name, dat_mzb, remapster_zone]
     fallback: {tier: fallback_1, for: 'multi-map zones only: which map a zone line is on, and the arrival map number (mapId under the box)'}
     to_remove: 'own MZB decoder. Without it, single-map zones need nothing, and multi-map zones can use the Remapster bounds boxes
-                in addons/remapster/metadata/zones (own data, less exact) or the map_id from a live capture standing in the zone line.'
+                in zones/<zone>/first-addon.json (own data, less exact) or the map_id from a live capture standing in the zone line.'
     scope: all
     anchor: {source: dat_rid, how: 'RID boxes with prefix z and a non-empty linked id; centre (x, north, height). Keep the boxes whose
                                     floor mapId (dat_mzb, triangle under the centre) is this map''s map_id.'}
@@ -353,7 +353,7 @@ rules:
     verdict: auto
     sources: [dat_mzb, dat_map_record, remapster_zone]
     fallback: {tier: fallback_1, for: the seams between mapIds}
-    to_remove: 'own MZB decoder. Meanwhile the hand-placed map_* markers in addons/remapster/metadata/zones (own) give the positions.'
+    to_remove: 'own MZB decoder. Meanwhile the hand-placed map_* markers in zones/<zone>/first-addon.json (own) give the positions.'
     scope: multi_map
     anchor: {source: dat_mzb, how: 'midpoint of each connected run of shared edges between floor triangles of this mapId and another
                                     mapId that has a map record'}

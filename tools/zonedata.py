@@ -6,6 +6,7 @@ import os
 ZONES = 'zones'
 WORLD = 'world.json'
 MARKERS, EXITS, SEEN, FLOORS = 'markers.json', 'exits.json', 'seen.json', 'floors.json'
+FIRST_ADDON = 'first-addon.json'           # what the first addon knew of the zone's maps: only mapgen reads it (frame.zone_doc)
 GENERATED_EXITS, GENERATED_MARKERS = 'exits.generated.json', 'markers.generated.json'
 MOVING, GENERATED_MOVING = 'moving.json', 'moving.generated.json'
 LISTS = {MARKERS: 'markers', EXITS: 'exits', SEEN: 'markers', FLOORS: 'floors', GENERATED_EXITS: 'exits', GENERATED_MARKERS: 'markers',

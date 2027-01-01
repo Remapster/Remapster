@@ -151,7 +151,7 @@ Our map against one other picture of it. The page asks for the list when a map i
 
 - **Height map**: `heightmap.L<k>.webp` of the map's folder, one for each level. **Texture map**: `texturemap.*` in the work root's cache, made smaller in memory. Both are in the map's own frame. A texture map in another scale than `frame.json` is not offered.
 - **Game map**: `gamemap.webp` of the cache, else decoded from the game (`ffxi_dir`). It is moved by the shift that `refs` measures, as in `ximap`. A map with a frame of ours has none (SPEC 32).
-- **Hand-drawn map**: the `image` of zone.json in the folder `handDrawnMaps`. It is placed by the transform that the old addon has for it (`bounds` in `addons/remapster/metadata/zones/`), else it lies in the frame of the game's record. A map with a frame of ours and no transform has none, since nothing says where it would lie; nor has one that shares its picture with another map and whose transform is not its frame (205/18).
+- **Hand-drawn map**: the `image` of zone.json in the folder `handDrawnMaps`. It is placed by the transform that the old addon has for it (`bounds` in `zones/<zone>/first-addon.json`), else it lies in the frame of the game's record. A map with a frame of ours and no transform has none, since nothing says where it would lie; nor has one that shares its picture with another map and whose transform is not its frame (205/18).
 
 These pictures stay where they are. Nothing copies one into the checkout, a log or a pull request.
 

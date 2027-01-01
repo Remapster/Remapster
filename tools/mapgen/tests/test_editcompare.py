@@ -152,7 +152,7 @@ class Places(Made):
         """The map `key` as it is in this repository, with a made-up picture."""
         self.drawn(image)
         zone = key.split('/')[0]
-        for f in (f'zones/{zone}/zone.json', f'zones/{key}/frame.json', f'addons/remapster/metadata/zones/{zone}.json'):
+        for f in (f'zones/{zone}/zone.json', f'zones/{key}/frame.json', f'zones/{zone}/first-addon.json'):
             if os.path.exists(os.path.join(REPO, f)):
                 os.makedirs(os.path.dirname(os.path.join(self.repo, f)), exist_ok=True)
                 shutil.copy(os.path.join(REPO, f), os.path.join(self.repo, f))
