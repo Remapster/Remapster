@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -200,7 +200,54 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #1814",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "dcf3f0e7e585873c129853074d4a935af1fdf385",
+      "drawing.svg": "60a36cfd3d86f6ed904ae1a6075708ea88e90c67",
+      "labels.json": "5fb25629aa3b16cd2ed1e2b14b801f7d094f53b5",
+      "map.svg": "19a7958f3f4ccca61bb71ee027c9564d9382b9f4"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "E-8/a2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Three pools are gold like buildings, but they hold water"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "H-6/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The stakes across the river's two ends are a thin brown line, not the bar of E-15"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "I-9/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The glow of the exit sign at z45a pales the lines beside it"
+      }
+     ],
+     "remarks": {
+      "cartographer:abbey-trench-pit": "e9ee12d7fef6",
+      "decorator:broken-bridge-drops": "d542063aaea7"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -250,6 +297,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1814; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
   }
  ]
 }

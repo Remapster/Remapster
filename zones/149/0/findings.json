@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "149/0",
- "next_id": 6,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -177,6 +177,64 @@
     "decorator:broken-bridge-drops": "followed: four rm-one-way at 0.3 size with their anchors at (1115,998), (1098,1006), (988,1121) and (1012,1105), in the asked directions, tails on the floor and heads on the river; the walls stay closed and the bridges undrawn"
    },
    "summary": "Both changed remarks are followed: the trench round the abbey hilltop is three brown pits with no floor in them, and four small red arrows stand at the ends of the two broken bridges. Walls, ways, exits, river and names are right, and nothing of the last map is gone. One blemish is left: the north pool is green while the three pools like it are gold."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:07Z",
+   "reviewed": {
+    "decor.svg": "dcf3f0e7e585873c129853074d4a935af1fdf385",
+    "drawing.svg": "60a36cfd3d86f6ed904ae1a6075708ea88e90c67",
+    "labels.json": "5fb25629aa3b16cd2ed1e2b14b801f7d094f53b5",
+    "map.svg": "19a7958f3f4ccca61bb71ee027c9564d9382b9f4"
+   },
+   "coverage": {
+    "I-6": "the north pool is pond green, as W-12 asks for a hollow with water in the data; its wall and ledge are closed",
+    "J-6": "the way to Jugner Forest fades at its open end, the arrow starts there; clean",
+    "I-7": "the way east of the river and the turn to the south are clean",
+    "J-7": "the short way west ends closed, the way from Jugner Forest opens into the ground; clean",
+    "F-5": "the arc of the northern way is clean on both sides",
+    "E-6": "two ways south and the top way are open and joined; clean",
+    "F-6": "camp with three huts, closed on its north side; clean",
+    "G-6": "the block between the two ways and the outer way are closed and joined; clean",
+    "H-6": "the river with its banks; its north end has a thin line, where E-15 may want the red-brown bar (see the finding)",
+    "G-7": "the way to z456 ends at its sign with dashed sides under rock; gate _459 stays open; clean",
+    "H-7": "the footbridge joins both ways, the river runs under it; the gravel bank has its shore line; clean",
+    "D-7": "the river's west end has a thin line where stakes close it, see the E-15 finding; the gravel bank is fine",
+    "D-8": "river, gravel bank and the landing of the way south are joined and clean",
+    "E-7": "the way south and its turn east are open and joined; clean",
+    "F-7": "camp with its huts, closed to the south; the way west of it is clean",
+    "E-8": "well.west is gold, but the data has deep water there, so W-12 asks for a pond (see the finding); river and banks are clean",
+    "F-8": "the footbridge joins both banks over the river; clean",
+    "K-7": "the tunnel to z452 has dashed sides and ends at its sign; clean",
+    "L-7": "the ways north and west join the way down the east side; clean",
+    "K-8": "the east edge of Devil's Finger ground is closed; only the leader crosses, as on the game map",
+    "L-8": "the way south and its turn west are open; the leader crosses it as on the game map",
+    "G-8": "the way along the north bank, the river and both gravel banks are clean; the sign of z456 stands clear",
+    "H-8": "abbey, pits and hilltop as the remark asks; the lift's doors _450 to _456 and the abbey's two lie on the platform and in the gold shape, as meant",
+    "G-9": "the south camp's north part with its huts is clean; Elevator and its leader are clear",
+    "H-9": "two small red arrows at the broken bridge, river and way south are clean; the abbey's leader crosses as on the game map",
+    "I-8": "red arrows, footbridge and cave mouth are as meant; river and terrace edge are closed",
+    "J-8": "the platform and gangway over the pond are clean, the way under them runs on to the south",
+    "I-9": "the sign of z45a stands at the cave's dashed end; its glow pales the pit's end and the river bank (see the finding); banks and gravel are clean",
+    "J-9": "the way south to z454 and the camp's north-west corner are clean; its three gates stay open",
+    "D-9": "the ground at Maison de Beaulaurand is closed, its two ways are open; the leader crosses one line, as allowed",
+    "E-9": "the ways east and south of Maison de Beaulaurand are clean",
+    "F-9": "the palisade closes the way from wall to wall and its red arrow points east over it; huts clean",
+    "E-10": "the dead end ends closed, as on the game map; the way round the west block is clean",
+    "F-10": "the block in the south camp, its huts and the south way are clean",
+    "K-9": "the east camp's north part, its huts and the ways in are clean",
+    "L-9": "well.east is gold, but the data has deep water there, so W-12 asks for a pond (see the finding); the ways are clean",
+    "K-10": "the east camp's south part and its huts are clean",
+    "L-10": "the way round the block is closed on both sides; clean",
+    "G-10": "the south camp's huts and the way east along the south are clean",
+    "H-10": "well.south is gold, but the data has deep water there, so W-12 asks for a pond (see the finding); the ways join and are clean",
+    "H-11": "the way to z458 ends at its sign with dashed sides; clean",
+    "I-10": "the footbridge joins both ways, the river turns east; the abbey's leader crosses as on the game map",
+    "J-10": "the two ways round the block are open, the sign of z454 stands just north of the wall; clean",
+    "J-11": "the river ends in a closed basin with its pool in pond green; the gravel banks have shore lines; clean"
+   },
+   "summary": "Walls, ways, huts, exits and names are right, and both remarks are still followed. The ticket asks for a gold north pool, but the newer rule W-12 makes every hollow with water in the data a pond: the north pool is right in green, and the three gold pools are the ones to change. Two blemishes are left: the stakes across the river's ends, and the glow of one exit sign."
   }
  ],
  "findings": [
@@ -394,7 +452,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 2,
    "raised": 0,
    "title": "The north pool is green, the three pools like it are gold",
@@ -402,6 +460,107 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "My request was wrong by the newer rule W-12 (Akaden, 2026-12-31): the brief lists this hollow with deep water, so the pond green of water.north-pool is right. That the four pools should have one fill goes on in the new finding on well.west, well.south and well.east, which are to become ponds too."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "E-8/a2",
+   "box": [
+    592,
+    994,
+    622,
+    1010
+   ],
+   "ids": [
+    "well.west",
+    "well.south",
+    "well.east"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Three pools are gold like buildings, but they hold water",
+   "text": "well.west (604,1003), well.south (996,1237) and well.east (1580,1124) have the gold fill of a building. The brief lists all three under 'Hollows with water': deep water, 11.3 yalm under the floor beside them. W-12 (Akaden, 2026-12-31) says that such a hollow is a pond, filled with rm-f-pond, and the brief adds that at the bottom of a hollow the data decides, not the game map, which tints these three gold. So the gold of R-06 and L-01 does not hold here. Right: the same three outlines with rm-f-pond on the water layer, drawn as water.north-pool is, in place of the gold shapes on landmarks; the cartographer's walls round them stay. water.north-pool (1130,741) is right in green and stays, though the ticket asks for gold there: with this change all four have one fill, as L-01 wants. The handoff gold-wells needs a new text. Also in: H-10, L-9.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "decorator",
+   "cell": "H-6/b2",
+   "box": [
+    1008,
+    726,
+    1022,
+    746
+   ],
+   "ids": [
+    "barrier.north",
+    "barrier.west"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The stakes across the river's two ends are a thin brown line, not the bar of E-15",
+   "text": "At (1016,737) and (521,929) wooden stakes stand across the river. At the north end the texture shows the river bed going on west behind them, and people can walk in the river. The map closes both ends with a thin rm-s-decoration line, which looks like a bank. E-15 (Akaden, 2026-12-31) gives a barrier that always closes such water a red-brown bar from shore to shore: one closed shape with four corners, 4 px wide, rm-f-barrier with rm-s-barrier, on decorations, its ends on the wall lines, in place of barrier.north and barrier.west. That the stakes never open is read from the data, not tried in the game; if that is not enough for you, keep the lines and ask the editor in your handoff. Also in: D-7.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "compose",
+   "cell": "I-9/a1",
+   "box": [
+    1080,
+    1082,
+    1124,
+    1110
+   ],
+   "ids": [
+    "ledge-971",
+    "wall-962"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The glow of the exit sign at z45a pales the lines beside it",
+   "text": "Round the blue sign at the cave mouth the light glow lies over the lines: the east end of the pit ledge-971 near (1086,1086) and the river bank wall-962 near (1121,1087) and (1100,1107) fade beside it. L-06 lets a halo take away from fills, but from no line. Right: the glow lies under the walls, and the sign itself stays on top.",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",
