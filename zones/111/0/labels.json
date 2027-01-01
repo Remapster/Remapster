@@ -8,16 +8,16 @@
         ]
       },
       "arrow": {
-        "angle": 76.9,
+        "angle": 72.9,
         "gap": 20,
-        "length": 219
+        "length": 308
       },
       "id": "exit.zone_line:z338",
       "label": {
         "align": "center",
         "offset": [
-          74,
-          274
+          106,
+          356
         ],
         "text": "Pso'Xja",
         "valign": "middle",
@@ -26,7 +26,7 @@
       "link": {
         "zone": 9
       },
-      "note": "exits.json: the name of the zone it leads to; not printed on the game map. Placed and arrowed after feedback psoxja-one-arrow",
+      "note": "exits.json: the name of the zone it leads to; not printed on the game map. Placed and arrowed after feedback psoxja-one-arrow; moved clear of the far cliffs drawn on 2027-01-01",
       "style": "label.exit",
       "type": "exit"
     },
@@ -38,16 +38,16 @@
         ]
       },
       "arrow": {
-        "angle": 35.1,
+        "angle": 32.5,
         "gap": 25,
-        "length": 57
+        "length": 97
       },
       "id": "exit.zone_line:z33a",
       "label": {
         "align": "center",
         "offset": [
-          118,
-          108
+          125,
+          100
         ],
         "text": "Pso'Xja",
         "valign": "middle",
@@ -56,7 +56,7 @@
       "link": {
         "zone": 9
       },
-      "note": "exits.json: the name of the zone it leads to; not printed on the game map. Placed and arrowed after feedback psoxja-one-arrow",
+      "note": "exits.json: the name of the zone it leads to; not printed on the game map. Placed and arrowed after feedback psoxja-one-arrow; moved clear of the far cliffs drawn on 2027-01-01",
       "style": "label.exit",
       "type": "exit"
     },
@@ -68,16 +68,16 @@
         ]
       },
       "arrow": {
-        "angle": 283.8,
+        "angle": 247.6,
         "gap": 23,
-        "length": 107
+        "length": 184
       },
       "id": "exit.zone_line:z33c",
       "label": {
         "align": "center",
         "offset": [
-          20,
-          -168
+          -110,
+          -236
         ],
         "text": "Pso'Xja",
         "valign": "middle",
@@ -86,7 +86,7 @@
       "link": {
         "zone": 9
       },
-      "note": "exits.json: the name of the zone it leads to; not printed on the game map. Placed and arrowed after feedback psoxja-one-arrow",
+      "note": "exits.json: the name of the zone it leads to; not printed on the game map. Placed and arrowed after feedback psoxja-one-arrow; moved clear of the far cliffs drawn on 2027-01-01",
       "style": "label.exit",
       "type": "exit"
     },
@@ -128,16 +128,16 @@
         ]
       },
       "arrow": {
-        "angle": 258.3,
+        "angle": 252.8,
         "gap": 25,
-        "length": 228
+        "length": 345
       },
       "id": "exit.zone_line:z33g",
       "label": {
         "align": "center",
         "offset": [
-          -32,
-          -292
+          -166,
+          -396
         ],
         "text": "Pso'Xja",
         "valign": "middle",
@@ -146,7 +146,7 @@
       "link": {
         "zone": 9
       },
-      "note": "exits.json: the name of the zone it leads to; not printed on the game map. Placed and arrowed after feedback psoxja-one-arrow",
+      "note": "exits.json: the name of the zone it leads to; not printed on the game map. Placed and arrowed after feedback psoxja-one-arrow; moved clear of the far cliffs drawn on 2027-01-01",
       "style": "label.exit",
       "type": "exit"
     },
@@ -319,6 +319,32 @@
       },
       "note": "gamemap: printed at (1645, 1003), on three lines; 11 px higher so that no grid line runs through a word (regeneration ticket, #350)",
       "type": "sea"
+    },
+    {
+      "id": "door.dynamis",
+      "type": "door",
+      "anchor": {
+        "map": [
+          801,
+          1361
+        ]
+      },
+      "label": {
+        "text": "Dynamis - Beaucedine",
+        "offset": [
+          0,
+          125
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot",
+        "attach": "top"
+      },
+      "note": "feedback: dynamis-name; brief: exits, Dynamis - Beaucedine (134) at (800, 1356). The way is too narrow for the name, so it stands below with a leader; the dot is in the middle of the way"
     }
   ],
   "units": "px"
