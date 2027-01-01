@@ -1,25 +1,26 @@
-# Review r1, map 127/0 (Behemoth's Dominion)
+# Review r2, map 127/0 (Behemoth's Dominion)
 
-No role has run since r0 and the map is the same. Akaden's two new remarks on the crystals (crystal-chain-walls, crystal-chains) are not in it yet: two findings, both medium, one for the decorator and one for the cartographer. F006, the dashed sides past the exit, stays open. F004 and F005 were fixed in r0. This review looked at M-9 and the four crystals; the other cells and the routes are from r0.
+No new findings, and none is open. F006 (dashed sides past the exit), F007 (crystals as smooth shapes) and F008 (no wall under the crystals) are fixed; F004 and F005, the ticket's two wishes, were fixed in r0 and are still in the map. All 27 cells were looked at again.
 
 ## Routes
 
-- Qufim Island exit to the east hall, by M-9, L-9, K-9, K-10, J-10: open, name and arrow clear. Raised: the dashed sides past the exit. The crystal closes the hall to the north.
-- East hall to the west hall, by J-9, I-9, H-9: open. The boulders read as things to walk round; the crystal reads as a barrier, and the pale walls behind it as ground out of reach.
-- West hall to the plateau by the north way, H-8, G-8, G-7, F-7: open; the covered part has open mouths. The trunk at its west mouth is drawn and leaves the way free.
+- Qufim Island exit to the east hall, by M-9, L-9, K-9, K-10, J-10: open, name and arrow clear, the sides past the exit solid. The crystal chain closes the hall to the north.
+- East hall to the west hall, by J-9, I-9, H-9: open. The boulders read as things to walk round; the chain reads as a barrier, and the pale walls behind it as ground out of reach.
+- West hall to the plateau by the north way, H-8, G-8, G-7, F-7: open; the covered part has open mouths. The trunk at its west mouth leaves the way free.
 - West hall to the plateau by the south way, H-9, G-9, G-8, F-8, E-8: open; the covered part has open mouths.
 
 ## What the checks flag, and why it is fine
 
-- lint, 12 loose ends: ten lie under or at the edge of the two hall crystals, which close them for now; with the chains they need the new wall lines (raised in r1). The other two, wall-5 and wall-11, taper out where the game map's edge of the high ground ends.
+- lint, 6 loose ends: four are the ends of wall-17 and wall-18, which run on into the rock under the last links, as the handoffs say. The other two, wall-5 and wall-11, taper out where the game map's edge of the high ground ends.
+- reach, 2 islands marked as meant: the cave floor behind the two hall chains. Nobody gets there, and its walls are pale (F-03).
 - drops, 3: at 602,883 and 590,878 at the foot of the plateau's north wall; at 904,1169 a step of 1.5 yalms at the wall. Judged from the pictures, not in 3D.
-- decor-check, 1: crystal-north-west over the ends of wall-6, as its handoff says; it goes with the chains.
 - Holes of over 9 square yalms in the floor data with no outline: one, 14.1 square yalms at 613,911 to 634,925 in E-7. The texture map shows two thin crossed logs there, which W-08 leaves out.
-- gone.md: nothing is gone.
+- gone.md, 4 spots: all are the outlines of the old crystal shapes, which Akaden's remark takes out.
 
 ## Unsure
 
-- Who mends the dashes past the exit: the cartographer can with a mark on floor-5, but compose chose them, perhaps because the map's type is world. Other world maps with a cave at an exit may have the same.
-- Crystals: r0 raised nothing on their shape, as the remarks of that time asked for bands. Akaden's remarks settle it: they are chains.
-- The north-west ridge shows in the texture map from about x 441 to x 567, longer than the remark's 458 to 549. The remark says "about"; the decorator has to look at the ends.
+- The links are narrower than the real ridges, which are about 20 px wide in the halls. That is the size of the stencil, so I raised nothing.
+- The pale cliff lines show a little through the pale end links of the two north chains, at about 462,869, 547,851, 680,845 and 796,846. It shows only close up.
+- The boulder at 1004,1036 is drawn longer than the rock, as its outline has to reach the middle line of the chain. The remark asks for that.
+- compose chose the dashes past the exit by itself. Other world maps with a cave at an exit may have the same.
 - The arrow starts about 30 px after the drawn way ends. The game map has a similar space, so I raised nothing.

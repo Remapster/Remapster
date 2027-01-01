@@ -194,6 +194,47 @@
     "decorator:crystal-chains": "not followed yet: the decorator has not run since it came; all four old shapes are still there and no line has data-chain (raised)"
    },
    "summary": "The map itself has not changed since r0: both wishes of the ticket are in it, and every way is open. Akaden's two new remarks on the crystals are not in it yet: all four are still smooth filled outlines, where chains of links are wanted, and the two halls have no wall line of their own under them. The dashed sides past the exit are still there too."
+  },
+  {
+   "loop": 4,
+   "round": 2,
+   "at": "2027-01-01T05:43Z",
+   "reviewed": {
+    "decor.svg": "228ad8fb6b9de8e07de5834bcd64be28b687be73",
+    "drawing.svg": "74f25620c687fe15ee741b211076dc8a71dd6718",
+    "labels.json": "bd8cdb9264363b6036584f15c15177ba59e487e3",
+    "map.svg": "8492834a00ce006e3c37bf20ca3a1734f470fcca"
+   },
+   "coverage": {
+    "C-7": "pale wall-5 whole, clean",
+    "D-6": "pale wall-6 as on the game map, clean",
+    "D-7": "chain-north-west has links, pale, passes over the joins of wall-5 to wall-7 with no gap; plateau edge closed",
+    "E-6": "pale wall-8 only, clean",
+    "E-7": "plateau edge closed, floor even; wall-7 and wall-8 meet under the first link of chain-north-east, no gap; the logs stay out by W-08",
+    "F-6": "pale wall-8 whole, clean",
+    "F-7": "chain-north-east has links, pale, over the join of wall-8 and wall-9; trunk wall-16 still there and bare inside, mouth of the covered way open",
+    "G-7": "north way open at the covered part, pale wall-9 meets wall-1, clean",
+    "F-8": "covered south way dashed with open mouths, clean",
+    "G-8": "both ways open to the west hall, the old crystal end is gone with no rest, clean",
+    "D-8": "west edge of the plateau closed, pale wall-5 clear of it, clean",
+    "E-8": "plateau edge and wall-4 closed, south way starts open, clean",
+    "E-9": "pale wall-5 only, clean",
+    "G-9": "south pocket closed, way open, pale wall-11 tapers out, clean",
+    "H-8": "chain-west-hall lies link by link on wall-17 and closes the hall; wall-1, the pale wall-2 and the boulder end on it with no gap or bare floor edge; both boulders bare inside",
+    "H-9": "hall open, walls whole, clean",
+    "I-8": "east part of chain-west-hall whole, clean",
+    "I-9": "last link runs a little into the rock, wall-t12180 ends under it, way south and east open, clean",
+    "L-9": "way to the exit whole and open, clean",
+    "M-9": "sides past the exit are solid now and fade out at the open end; name and arrow clear of all lines",
+    "E-10": "pale wall-5 only, clean",
+    "F-10": "pale wall-5 tapers out at 815,1279 as the game map's edge does, clean",
+    "J-9": "chain-east-hall lies on wall-18 with its sag and closes the hall; wall-t12180 and the pale wall-3 end under it, no gap; both boulders bare inside",
+    "I-10": "hall edge whole, clean",
+    "J-10": "hall open to the east way, walls whole, clean",
+    "K-9": "chain-east-hall ends just past wall-tee0e1, which ends under it, no gap; way to the exit open, clean",
+    "K-10": "narrow way open, walls whole, clean"
+   },
+   "summary": "The map is clean. All four crystals are now chains of links, as Akaden's two remarks ask; in the two halls they lie on a wall line of their own, and every wall ends on it with no gap. The sides past the Qufim Island exit are solid, both wishes of the ticket are still in the map, and every way is open. No new findings."
   }
  ],
  "findings": [
@@ -427,7 +468,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The sides of the way past the Qufim Island exit are dashed, though it lies in a cave",
@@ -456,6 +497,13 @@
      "changed": [
       "floor-5"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both sides of floor-5 are solid past the exit and fade out at about x 1638; wall-12 to wall-15 are still dashed, as they should be"
     }
    ]
   },
@@ -477,7 +525,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 1,
    "title": "The four crystal chains are drawn as smooth filled outlines",
@@ -506,6 +554,13 @@
       "chain-north-west",
       "chain-north-east"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the four smooth shapes are gone and each ridge is a chain of links: in the halls on wall-17 and wall-18, in the north pale and over the joins of wall-5 to wall-9 with no gap. It is no duplicate of F004, which was about the fills of the four boulders. The north-west chain keeps the remark's ends, which is right"
     }
    ]
   },
@@ -530,7 +585,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 1,
    "title": "No wall line closes the two halls under the crystal chains",
@@ -565,6 +620,13 @@
       "wall-8",
       "wall-9"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-17 and wall-18 close the halls on the middle line of the crystals; wall-1, wall-2, wall-3, wall-t12180, wall-tee0e1 and the boulder ledge-t0d5c0 end on them, and at zoom 8 to 12 no gap and no bare floor edge shows. The other names than in the remark are fine, as the drawing takes only a kind and a number"
     }
    ]
   }
