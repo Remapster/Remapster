@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -202,6 +202,21 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "17ae8541bf1fc574cfe66d06b7ae0a9d2ab2aac8",
+      "drawing.svg": "6bb2186802341152465fd76b9c236e771a7b1043",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "1628a3afdd992bdaff48c3d4632e7ffc78a205e4"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "6fa256272427"
+     }
     }
    ],
    "ticket": true,
@@ -214,7 +229,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "6fa256272427"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a57b361b58fd9e3430a1f64fdf30572e1b02dc0c",
+      "frame.json": "537345c2190870b5f4b00d3119a5954754eb430b",
+      "walkable.geojson": "a3f365e5378a42888b003a44ac0f0f33ade59af0"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "3bf42e35013d179235225c1da45d5c3a815e6434",
+      "edges.geojson": "1040992c1966ca2db45aa0da7b1e4e447565680e",
+      "features.geojson": "a57b361b58fd9e3430a1f64fdf30572e1b02dc0c",
+      "frame.json": "537345c2190870b5f4b00d3119a5954754eb430b",
+      "trim.json": "408bd7fe493fee8b69c9027e476f7d495aaf95e5",
+      "walkable.geojson": "a3f365e5378a42888b003a44ac0f0f33ade59af0"
+     },
+     "decorator": {
+      "drawing.svg": "6bb2186802341152465fd76b9c236e771a7b1043",
+      "edges.geojson": "1040992c1966ca2db45aa0da7b1e4e447565680e",
+      "features.geojson": "a57b361b58fd9e3430a1f64fdf30572e1b02dc0c",
+      "frame.json": "537345c2190870b5f4b00d3119a5954754eb430b",
+      "trim.json": "408bd7fe493fee8b69c9027e476f7d495aaf95e5",
+      "walkable.geojson": "a3f365e5378a42888b003a44ac0f0f33ade59af0"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -257,6 +305,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }
