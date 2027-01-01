@@ -487,6 +487,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The height map has 1 yalm north of the step and 4 yalms south of it, on both sides of the map. Added a ledge from wall to wall: ledge-335 from the pool's corner 704,1264 by 710,1266, 722,1262 and 731,1260 to 738,1260 on wall-223, and ledge-336 as its mirror from 1344,1264 to 1310,1260 on wall-274. They are natural lines (rm-s-wall), as the ground there is. I then searched the height maps for other steps that the drops tool misses for the same reason. That gave one more place, in E-9 and K-9: the side of the ramp south-west of the pool, up to about 2 yalms high, which the game map draws too. It has ledge-337 (696,1073 to 670,1096) and ledge-338 now.",
+     "changed": [
+      "ledge-335",
+      "ledge-336",
+      "ledge-337",
+      "ledge-338"
+     ]
     }
    ]
   },
@@ -545,6 +558,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "ledge-212 now runs on by 580,1148 to 598,1119, and ledge-263 by 1468,1148 to 1450,1119. That is 5 px past the 595,1124 you name: the step is still over half a yalm there, the game map's line goes about as far, and compose thins the last 28 px.",
+     "changed": [
+      "ledge-212",
+      "ledge-263"
+     ]
     }
    ]
   },
@@ -580,6 +604,21 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each of the six floors has the corner of its line now: 998,1299 in floor-190, 1050,1299 in floor-241, 762,812 in floor-186, 1286,812 in floor-237. In floor-187 and floor-238 the points moved to 625,1270 and 1423,1270. No wall moved.",
+     "changed": [
+      "floor-190",
+      "floor-241",
+      "floor-187",
+      "floor-238",
+      "floor-186",
+      "floor-237"
+     ]
     }
    ]
   },

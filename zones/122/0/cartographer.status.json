@@ -37,6 +37,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "65e80da923e409b3eaaa3df077d61f4ab7ece4fe",
+    "edges.geojson": "2bf5597b532ae969f6acadd486023540257cef06",
+    "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+    "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+    "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961",
+    "walkable.geojson": "54ed657dc3e9a929692ef9af14e5ae20278fb025"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -298,6 +316,63 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "ring-road-step",
+   "text": "ledge-335 closes the inner ring road from wall to wall on purpose: a step of 3 yalms, high in the south (4 yalms), low in the north (1 yalm). People can only get down it, northwards. The arrow is yours (F006).",
+   "applies_to": {
+    "box": [
+     702,
+     1254,
+     742,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-road-step-east",
+   "text": "As ring-road-step, on the east side: ledge-336.",
+   "applies_to": {
+    "box": [
+     1306,
+     1254,
+     1346,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramp-side",
+   "text": "ledge-337 and its mirror ledge-338 are the side of a ramp, high in the north-west. They end in the open on purpose, where the ramp comes down to the ground; people walk round the end.",
+   "applies_to": {
+    "box": [
+     668,
+     1070,
+     698,
+     1098
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -330,6 +405,22 @@
    },
    "outputs": {
     "drawing.svg": "14e7dd87018ccc5da94d97729be727b84fd53028"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "65e80da923e409b3eaaa3df077d61f4ab7ece4fe",
+    "edges.geojson": "2bf5597b532ae969f6acadd486023540257cef06",
+    "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+    "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+    "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961",
+    "walkable.geojson": "54ed657dc3e9a929692ef9af14e5ae20278fb025"
+   },
+   "outputs": {
+    "drawing.svg": "4c0c87e6d2170d7b23cf88dbb9de0c24795c647a"
    }
   }
  ]
