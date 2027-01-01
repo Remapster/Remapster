@@ -44,6 +44,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "638e38131e7f1067272ea5e05e2f0093f002e641",
+    "drawing.svg": "8b3cff1e6a57796d03c6457f8ec3ca8179a89b55",
+    "edges.geojson": "e6f35ef743cc4049e8933c6ae469b21fb5c1612c",
+    "features.geojson": "13f471a44ecf5f39539b30b7af4b0cf5c08edf0a",
+    "frame.json": "2e0160925e5edc1907daafc85bf20655f45714a7",
+    "trim.json": "fc7ae6f6d8b52f7a39dcba78346a1fce22ddb946",
+    "walkable.geojson": "023654e8ecf5179a8ece83a167f76c930e8f710b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -184,10 +203,27 @@
     ]
    },
    "id": "water-wall-top",
-   "text": "A pale patch is left in the water at the top of the hall's east wall, about x 1205 to 1254, y 600 to 690. water.docks has exactly the shape that remark harbour-water-east gives; compose fades it round the inner corner at (1254, 640) too. Filling the patch needs either some water east of the wall below y 640, which the remark rules out, or a fade in compose that leaves this corner alone. Which of the two is wanted?",
+   "text": "The pale patch in the water at the top of the hall's east wall, about x 1205 to 1254, y 600 to 690, comes from compose's fade round the inner corner at (1254, 640); finding F007 has it for compose. water.docks keeps exactly the shape that remark harbour-water-east gives.",
    "for": [
-    "reviewer",
-    "editor"
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     934,
+     660,
+     976,
+     694
+    ]
+   },
+   "id": "avenue-north-stairs",
+   "text": "The avenue's north flight has five lines, y 667 to 687. The sixth, at y 692, is left out because wall-3 lies there now. The flight lies on the side nobody reaches and stays, as the floor there does (F-03). The rope is the cartographer's wall line; no bar (E-15) is drawn.",
+   "for": [
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -245,6 +281,24 @@
    },
    "outputs": {
     "decor.svg": "4a9bb4bbd37244e94680d07d88dcc951d22a30ce",
+    "labels.json": "137e1a4c9eda999189e180e21beb6144d6e67320"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "638e38131e7f1067272ea5e05e2f0093f002e641",
+    "drawing.svg": "8b3cff1e6a57796d03c6457f8ec3ca8179a89b55",
+    "edges.geojson": "e6f35ef743cc4049e8933c6ae469b21fb5c1612c",
+    "features.geojson": "13f471a44ecf5f39539b30b7af4b0cf5c08edf0a",
+    "frame.json": "2e0160925e5edc1907daafc85bf20655f45714a7",
+    "trim.json": "fc7ae6f6d8b52f7a39dcba78346a1fce22ddb946",
+    "walkable.geojson": "023654e8ecf5179a8ece83a167f76c930e8f710b"
+   },
+   "outputs": {
+    "decor.svg": "29184f7004709e49782d90955e1a177dd2d1ec7a",
     "labels.json": "137e1a4c9eda999189e180e21beb6144d6e67320"
    }
   }
