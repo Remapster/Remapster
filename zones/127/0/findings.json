@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "127/0",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -130,6 +130,51 @@
     "decorator:north-crystal-ends": "followed: all four points are at the places given, half opacity and paper colour kept, no gap to wall-5 to wall-9; the points of crystal-north-east are short and blunt, because the cliff lines end only a few px from them"
    },
    "summary": "The map reads well: the way from the Qufim Island exit through both halls to the plateau is open on both branches, and the name and arrow stand where the game map has them. All four walls of crystal now end in points as the three remarks ask, with no gap to the walls beside them. Two blemishes are left: the fill of the boulders and one large trunk that is not drawn."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T05:26Z",
+   "reviewed": {
+    "decor.svg": "df5380d1b7e600773ac02dfeecc7df4638c90f0e",
+    "drawing.svg": "2391e7027afe0cfb082ce54d3d91840b55eafc69",
+    "labels.json": "bd8cdb9264363b6036584f15c15177ba59e487e3",
+    "map.svg": "818544c5117f2fc3d360a5b74f5aba4210e418e1"
+   },
+   "coverage": {
+    "C-7": "pale cliff wall-5 whole, joins the west point of crystal-north-west, clean",
+    "D-7": "crystal-north-west ends in points and meets wall-5, wall-6 and wall-7 with no gap; plateau edge closed, clean",
+    "D-6": "pale cliff wall-6 as on the game map, clean",
+    "E-6": "pale cliff wall-8 only, clean",
+    "E-7": "north edge of the plateau closed, pale wall-7 joins crystal-north-east, floor even; the hole of 14.1 square yalms at 613,911 to 634,925 is two thin crossed logs, left out by W-08, as are the other logs",
+    "F-6": "pale cliff wall-8 whole, clean",
+    "F-7": "trunk outline wall-16 at 723,940 to 730,947 is there, closed, bare inside, floor free between it and wall-4; mouth of the covered way open; crystal-north-east joins wall-8 and wall-9",
+    "G-7": "bend of the north way open at the covered part, pale wall-9 meets wall-1, clean",
+    "F-8": "covered south way dashed with open mouths, pale wall-10 stays clear, clean",
+    "G-8": "both ways open to the west hall, west point of crystal-west-hall runs out in the land, clean",
+    "D-8": "west edge of the plateau closed, pale wall-5 clear of it, clean",
+    "E-8": "south edge and wall-4 closed, the south way starts open; the barriers of the brief are a fallen log and rough ground at the wall, left out by W-08",
+    "E-9": "pale wall-5 only, clean",
+    "G-9": "south pocket closed, way to the plateau open, pale wall-11 tapers out as the game map's edge does; the small step at 904,1169 lies at the wall's foot",
+    "H-8": "both boulders, ledge-t2fda2 and ledge-t0d5c0, have bare paper inside; the crystal closes the second with no gap or straight floor edge; way open round both",
+    "H-9": "hall open from G-9 to I-9, walls whole, clean",
+    "I-8": "east part of crystal-west-hall whole, clean",
+    "I-9": "crystal ends in a point in the land and covers the end of wall-t12180; way south and east open, clean",
+    "L-9": "way from the east hall to the exit whole and open, clean",
+    "M-9": "exit open, name and arrow clear of all lines; the sides of floor-5 are dashed though it is a cave (raised)",
+    "E-10": "pale wall-5 only, clean",
+    "F-10": "pale wall-5 tapers out at 815,1279 where the game map's edge of the high ground ends",
+    "J-9": "boulders ledge-1 and ledge-t6ecab have bare paper inside, outlines whole, way open round them; crystal-east-hall covers the wall ends, clean",
+    "I-10": "hall edge whole, clean",
+    "J-10": "hall open to the east way, walls whole; the face in the brief at 1260,1240 is the drawn wall",
+    "K-9": "crystal-east-hall ends in a point at 1396,1135 and covers the wall end, way to the exit open, clean",
+    "K-10": "narrow way round the south open, walls whole, clean"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: wall-16 is a closed natural outline at 723,940 to 730,947 with no floor inside, and the outlines of the four boulders are kept, with a hole in floor-1 in each",
+    "decorator:ticket-2026-12-31": "followed: the fills rock-1 to rock-4 are gone and bare paper shows inside all four boulders; the trunk has no fill"
+   },
+   "summary": "Both wishes of the ticket are in the map: the four boulders in the halls have bare paper inside their outlines, and the trunk at the mouth of the north way has its small closed outline with floor free on all sides. The way from the Qufim Island exit through both halls to the plateau is open on both branches, and nothing else got lost. One blemish is new: the sides of the exit's way are dashed, though it lies in a cave."
   }
  ],
  "findings": [
@@ -263,7 +308,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The four boulders in the halls are filled with grey-brown instead of bare paper",
@@ -288,6 +333,13 @@
       "rock-3",
       "rock-4"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "rock-1 to rock-4 are gone; at zoom 4 all four boulders show bare paper inside whole outlines, and the crystal's edge closes the one at 1004,1036 with no gap and no straight floor edge"
     }
    ]
   },
@@ -307,7 +359,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "A thick trunk at the mouth of the north way is not drawn",
@@ -331,6 +383,43 @@
       "floor-2",
       "wall-4"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-16 stands round the hole of the floor data at 723,940 to 730,947, closed and bare inside; at zoom 8 floor shows between it and wall-4, whose new bend follows the floor data"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "M-9/a2",
+   "box": [
+    1600,
+    1110,
+    1644,
+    1134
+   ],
+   "ids": [
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The sides of the way past the Qufim Island exit are dashed, though it lies in a cave",
+   "text": "From 1603,1114 and 1603,1127 to about x 1640 both sides of floor-5 are dashed. E-02 (2026-12-30) asks for solid sides past an exit in a cave, as rock lies over everything there, and for dashes only under a gate, a building or an upper floor. The 3D views from 1595,1120 to the east and to the west show one rock tunnel with a roof on both sides of the zone line, and the view from 1290,1200 shows the same roof over the east hall, where the walls are solid. No gate or building stands at the exit, and the game map draws both sides solid up to about x 1645. Right: both sides go on solid and fade out at the open end, such as with data-covered=\"no\" on floor-5. The dashed ways wall-12 to wall-15 to the plateau are right and stay (E-08).",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

@@ -155,7 +155,40 @@
     "cartographer:ticket-2026-12-31",
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "df5380d1b7e600773ac02dfeecc7df4638c90f0e",
+      "drawing.svg": "2391e7027afe0cfb082ce54d3d91840b55eafc69",
+      "labels.json": "bd8cdb9264363b6036584f15c15177ba59e487e3",
+      "map.svg": "818544c5117f2fc3d360a5b74f5aba4210e418e1"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "M-9/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The sides of the way past the Qufim Island exit are dashed, though it lies in a cave"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "3bc4cbe0ed8b",
+      "decorator:east-hall-crystal-ends": "5e3dd4ceaa2e",
+      "decorator:north-crystal-ends": "39ae80ac8cd5",
+      "decorator:ticket-2026-12-31": "3bc4cbe0ed8b",
+      "decorator:west-hall-crystal-ends": "a01face48181"
+     },
+     "late_remarks": [
+      "cartographer:crystal-chain-walls",
+      "decorator:crystal-chains"
+     ]
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -204,6 +237,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #1788; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "another review: cartographer:crystal-chain-walls, decorator:crystal-chains written while the reviewer worked"
   }
  ]
 }
