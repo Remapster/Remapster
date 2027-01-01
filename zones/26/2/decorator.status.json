@@ -75,6 +75,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "0141e8ce77d8035c12b6d7023831f84e31a88c0b",
+    "drawing.svg": "f3ebc115a010dbb113f76391c47e27105fa29df8",
+    "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+    "features.geojson": "819969321253b985ccac3e9e33f3f069ef6731f4",
+    "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "ebb3ac8b65dc46ec45c1cf9d8fc08947d79ebdde"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -169,7 +188,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "ramp-drop-arrow-on-pit",
    "applies_to": {
     "box": [
      1038,
@@ -178,7 +196,26 @@
      1176
     ]
    },
+   "id": "ramp-drop-arrow-on-pit",
    "text": "The red one-way arrow from the ramp into the west pit is asked for by the remark ramp-drop-arrow (Bev). It is meant, though a pit has no arrow as a rule (E-09) and bridge-pits asks for nothing on the brown. It is rm-one-way at scale 0.44, about 22 px long, with its anchor on (1048, 1168) as the remark gives it. The shaft of the arrow crosses the edge at about y 1168, inside the 1164 to 1171 of the remark; the head is 9 px high and lies over the pit, its lower wing reaching y 1173, next to the edge line.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fishing-cave-pond",
+   "applies_to": {
+    "box": [
+     787,
+     1115,
+     934,
+     1190
+    ]
+   },
+   "text": "The water of the fishing cave is a pond (rm-f-pond) in all three parts, as F008 and ticket-2026-12-31 ask, also where water.pool runs on into the east tunnel. That piece fades out at its east end like a river's, which is compose's doing and was so before. Only the fill changed.",
    "for": [
     "reviewer"
    ],
@@ -254,6 +291,24 @@
    },
    "outputs": {
     "decor.svg": "122e998239d58b7bbaa61f9a5592ce57aa6ad8eb",
+    "labels.json": "02c71a3c6d6537a465e3ed241a678ec84993ca6e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "0141e8ce77d8035c12b6d7023831f84e31a88c0b",
+    "drawing.svg": "f3ebc115a010dbb113f76391c47e27105fa29df8",
+    "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+    "features.geojson": "819969321253b985ccac3e9e33f3f069ef6731f4",
+    "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "ebb3ac8b65dc46ec45c1cf9d8fc08947d79ebdde"
+   },
+   "outputs": {
+    "decor.svg": "df737b774ebb9a233a28d1f37b3c068c3ce1d070",
     "labels.json": "02c71a3c6d6537a465e3ed241a678ec84993ca6e"
    }
   }

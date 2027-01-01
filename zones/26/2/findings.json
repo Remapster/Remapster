@@ -573,6 +573,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All three shapes now have rm-f-pond in place of rm-f-water; their outlines are unchanged. I take the water for a pond, not a river: the brief lists all three parts as hollows with water, the game map tints them green, and the texture shows the dark water ending at about x 896, with the east tunnel's own ground beyond it. The short piece in the east tunnel belongs to water.pool, so it is green too, as on the game map, and still fades out to the east.",
+     "changed": [
+      "water.channel-west",
+      "water.channel-middle",
+      "water.pool"
+     ]
     }
    ]
   }
