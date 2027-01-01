@@ -43,6 +43,57 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "iron-gates",
+   "by": "Akaden",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "The map has been drawn like this since 2026-12-31, so nothing is to do as long as it looks so: keep it. The 5 Iron Gates of this map: draw each as a gate that stands shut across an open way (R-03), in the locked form, since it opens only with an item. Two parallel bars, closed shapes 1.5 px thick and 6 px apart, rm-f-ink, straight across the way from wall to wall, and the space between them filled with rm-f-gate_locked, all on decorations. At each stands the sack (E-14), rm-sack, 48 px, never turned, just outside the gate on the side from which a player needs the item; it hides neither the gate nor a junction of the walls. The side from which the gate opens freely has the gate alone. In px: _1i9 in E-11 at (704,1376), bars from north to south, sack west of it at (682,1376); _1ia in F-10 at (826,1248), bars from north to south, sack east of it at (848,1248); _1ib in H-10 at (962,1312), bars from north to south, sack west of it at (940,1312); _1ic in H-11 at (992,1408), bars from west to east, sack south of it at (992,1435); _1id in I-11 at (1120,1414), bars from west to east, sack north of it at (1120,1387). No name, no key, no arrow and no red one-way bar.",
+   "why": "Akaden, 2026-12-31: the locked gates of Arrapago Reef are missing on the maps. The places are the doors of the zone's data. The side of the sack follows from the place of each door in its frame and is proved by the server's script for _1ie only.",
+   "applies_to": {
+    "box": [
+     165.95,
+     299.5,
+     290.0,
+     366.05
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "camp-gate",
+   "by": "Akaden",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "The map has been drawn like this since 2026-12-31, so nothing is to do as long as it looks so: keep it. G-5, the way into the camp from the west: draw door _jib, Heavy Iron Gate, as a gate that stands shut across an open way (R-03), in the plain form, since a player opens it by examining it. Two thin parallel bars, closed shapes 1.5 px thick and 6 px apart, rm-f-ink, on decorations, go straight from wall to wall on both sides of x 907. The walls stay open at it and the floor goes on through it. No yellow, no sack.",
+   "why": "Akaden, 2026-12-31: the staging points of Aht Urhgan get their gate. In the zone's data it stands at px (909, 608).",
+   "applies_to": {
+    "box": [
+     222.0,
+     145.0,
+     232.0,
+     159.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "staging-point-name",
+   "by": "Akaden",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "The map has been drawn like this since 2026-12-31, so nothing is to do as long as it looks so: keep it. G-4 and G-5, the camp behind the gate _jib, two rooms and the way between them: name it \"Ilrusi Atoll / Staging Point\" on two lines, type region. The lower room has no space beside it, so the name stands north-west of the upper room, right-aligned with its right edge at about x 874 and its middle at y 456, above the name Aht Urhgan Whitegate and clear of the name Ilrusi Atoll at (992,470). A thin leader with a dot goes to the floor of the upper room at (924,530). No arrow. The name Ilrusi Atoll stays: it names what lies behind the tunnel.",
+   "why": "Akaden, 2026-12-31: the staging points get their names on all maps of Aht Urhgan that have one. bg-wiki has this one in G-5.",
+   "applies_to": {
+    "box": [
+     175.0,
+     108.0,
+     234.0,
+     136.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }
