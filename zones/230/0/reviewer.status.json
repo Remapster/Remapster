@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 4,
@@ -470,7 +470,57 @@
    "new_remarks": [
     "decorator:dynamis-name"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "77eca28fb20a31fe8c106a37995f68fb34419fee",
+      "drawing.svg": "aa01de1149530d48b052c8b8b11509c715a4d318",
+      "labels.json": "26bc5ecc8a83219f73cd9f24122cd386b3c00e4f",
+      "map.svg": "94d7b6d0567358440c89439e1dfd0ced3d74643e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F037",
+       "role": "compose",
+       "cell": "D-7/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "Built ledges that end in the open are cut off square"
+      },
+      {
+       "id": "F040",
+       "role": "compose",
+       "cell": "F-10/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way past the exit to West Ronfaure ends in a small hook"
+      },
+      {
+       "id": "F043",
+       "role": "compose",
+       "cell": "K-6/d2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The tavern's balcony has no shadow at its foot"
+      }
+     ],
+     "remarks": {
+      "cartographer:keep-arcade-ways": "3dd890722101",
+      "cartographer:keep-victory-openings": "c281898a7974",
+      "cartographer:tanners-one-room": "7ebbbfedd1f0",
+      "cartographer:tanners-walkway-steps": "86a015b5d9cf",
+      "cartographer:tavern-front-closed": "1b51924e5107",
+      "decorator:dynamis-name": "709f1f17b26e",
+      "decorator:labels-balanced": "190a28ca49f1",
+      "decorator:no-auction-block": "8c2dd7f5f2ad",
+      "decorator:raimbroy-on-room-333": "3509bd7b2066",
+      "decorator:tanners-gold-strip": "eede33159c24"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -479,7 +529,59 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:tanners-one-room",
+     "cartographer:keep-arcade-ways",
+     "cartographer:keep-victory-openings",
+     "cartographer:tanners-walkway-steps",
+     "cartographer:tavern-front-closed",
+     "decorator:no-auction-block",
+     "decorator:raimbroy-on-room-333",
+     "decorator:labels-balanced",
+     "decorator:tanners-gold-strip",
+     "decorator:dynamis-name"
+    ],
+    "remarks": {
+     "cartographer:tanners-one-room": "7ebbbfedd1f0",
+     "cartographer:keep-arcade-ways": "3dd890722101",
+     "cartographer:keep-victory-openings": "c281898a7974",
+     "cartographer:tanners-walkway-steps": "86a015b5d9cf",
+     "cartographer:tavern-front-closed": "1b51924e5107",
+     "decorator:no-auction-block": "8c2dd7f5f2ad",
+     "decorator:raimbroy-on-room-333": "3509bd7b2066",
+     "decorator:labels-balanced": "190a28ca49f1",
+     "decorator:tanners-gold-strip": "eede33159c24",
+     "decorator:dynamis-name": "709f1f17b26e"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "30507d486bdca79b73943cd367115519a3b00560",
+      "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+      "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "2a9d00d74a13ba92ce5e7050c29368cbe18cf6ed",
+      "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+      "features.geojson": "30507d486bdca79b73943cd367115519a3b00560",
+      "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+      "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+      "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+     },
+     "decorator": {
+      "decorator.feedback.json": "5eb13908c2b7ab4d563e65f15463a43039a47c8e",
+      "drawing.svg": "aa01de1149530d48b052c8b8b11509c715a4d318",
+      "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+      "features.geojson": "30507d486bdca79b73943cd367115519a3b00560",
+      "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+      "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+      "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -542,6 +644,16 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 7 started: regeneration ticket #2079; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 7 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 7 completed: r0: no open medium+"
   }
  ]
 }
