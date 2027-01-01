@@ -71,6 +71,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-31",
+   "what": "pending: the three Horutoto towers drawn as towers by hand, at the request of Akaden"
   }
  ],
  "handoff": [
@@ -172,25 +177,6 @@
   {
    "applies_to": {
     "box": [
-     960,
-     395,
-     1362,
-     1426
-    ]
-   },
-   "id": "towers-rooms",
-   "text": "Three round tower rooms with a doorway to the field and a stairway on the other side: at (976,432) door south, (1328,944) door west, (1232,1392) door north. The buttresses are not drawn. The floor past each zone line is the stairway under the field and crosses under the cliff in the north and east on purpose. The two sides of each stairway are dashed lines of their own (wall-101 to wall-106, F006), because compose adds none there. Stairs go in the room and beyond it. A tower landmark may stand here if the room and doorway stay readable.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-30"
-  },
-  {
-   "applies_to": {
-    "box": [
      680,
      400,
      1420,
@@ -243,6 +229,26 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     954,
+     388,
+     1348,
+     1404
+    ]
+   },
+   "id": "towers-no-floor",
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "text": "The three Horutoto towers, at (976,432), (1328,944) and (1232,1392), are drawn as plain field on purpose: no round room, no ring, no doorway, no stairs (remark horutoto-towers-no-floor, an exception for the Sarutabaruta maps). This takes back the older handoff towers-rooms. Each needs its tower stencil. The exits z388, z38a and z38c lie under the towers, so their names belong to the towers and no way to them is drawn; that they are reported as not reachable is no mistake.",
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -305,6 +311,22 @@
    },
    "outputs": {
     "drawing.svg": "c80870d24cdae82b88ca72b1bccfd4ffbf708c6d"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-31",
+   "what": "the three Horutoto towers drawn as towers by hand, at the request of Akaden",
+   "inputs": {
+    "cartographer.feedback.json": "6fd47e3fd5c18d50ff0635a8695720662f665154",
+    "edges.geojson": "2e49a38371d21d9c29abdf162d9ba2070d194884",
+    "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+    "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+    "trim.json": "4b83200457c1d60c159c0fbe60fe9d427ee1d5ac",
+    "walkable.geojson": "63946641180f00e882e190481d5a2ec74b9930bb"
+   },
+   "outputs": {
+    "drawing.svg": "588cc21e535b971ac8ffce283be519329ec9a4c2"
    }
   }
  ]
