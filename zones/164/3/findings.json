@@ -80,6 +80,34 @@
     "cartographer:north-way-covered": "followed: floor-3 has data-covered=\"yes\", both sides are dashed north of y 960, its shape and open end are as before"
    },
    "summary": "The map is sound: ways, doors, cells, halls and cave follow the data and are easy to match with the game map, and the way past the north gate has the dashed sides its remark asks for. The platform in the cave now has its shadow. One low finding: a free rock in the cave that people walk round is not drawn."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T04:26Z",
+   "reviewed": {
+    "decor.svg": "8ee25fddbd58514be22f2423a1b903a973f140bb",
+    "drawing.svg": "c00c73c21815072a958ae57242bac7a1ab1c0f59",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "84372c1dbf2274a9f3d2c0c531e7c60a9a6aae07"
+   },
+   "coverage": {
+    "G-7": "only the closed north end of the cave arm, clean",
+    "H-7": "cave, platform with ladder and shadow, closed tunnel behind door _mkh; the low hut stage has no line, by W-05. Clean",
+    "G-8": "the free rock is there: wall-25, closed thin outline, bare paper inside, both sides open. Stairs, door _mk2 and the cave mouth are clean",
+    "H-8": "cave arms, south stage with its crates and no ledge (W-05), stairs by door _mk3. The free end of wall-5 is a real rock spur. Clean",
+    "E-7": "way to 164/2 past door _4kv: open, solid sides that fade out. Clean",
+    "F-7": "way to 164/2 past gate _4k9: open, dashed sides that fade out, as north-way-covered asks. Clean",
+    "E-8": "corner of the west corridor with both flights of stairs, clean",
+    "F-8": "west corridor with its two bends and the fork to gate _4k9, walls join. Clean",
+    "I-7": "upper hall with furnace and four pillars, door _4kr and both flights open. Clean",
+    "I-8": "fork and the four cells, every door open, one shared wall between neighbours. Clean",
+    "J-8": "bend, door _mk5 and the last hall, which ends closed as in the data. Clean"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: wall-25 is a closed natural outline round the rock, its floor is taken out of floor-4, and both ways round it are open"
+   },
+   "summary": "The map is sound: ways, doors, cells, halls and cave follow the data and are easy to match with the game map. The free rock in the cave that the ticket asks for is drawn, and nothing else is open."
   }
  ],
  "findings": [
@@ -500,7 +528,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The free rock in the west part of the cave is not drawn",
@@ -523,6 +551,13 @@
       "wall-25",
       "floor-4"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-25 runs round the rock, x 940 to 954 and y 987 to 993, along the gap in the height map. In map.svg its line is about 1.8 px wide with bare paper inside, and floor stays open on both sides"
     }
    ]
   }
