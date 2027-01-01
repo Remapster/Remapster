@@ -36,12 +36,47 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "d6d15063a5af5411aaf08ead86fd6819977ea95d",
+    "edges.geojson": "36269f22d40c33c06cebd8acebf15594ae86f9ee",
+    "features.geojson": "79a53e9b982c4b281269d3c56b55d9cff949ee5e",
+    "frame.json": "bd826f03867669897bac05d934ffacf0d328cfe5",
+    "trim.json": "8b9790fc81b65b5fe004b6b313bd86730cab629d",
+    "walkable.geojson": "8d264b4e31e3394d22ead11f1b01364c0495e0a8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ledge-in-hall",
-   "meant": true,
+   "id": "pale-terrace",
+   "applies_to": {
+    "box": [
+     960,
+     1082,
+     1088,
+     1148
+    ]
+   },
+   "text": "The outer walls of the low terrace, wall-t362f0.2, are pale on purpose (data-unreached, ticket-2026-12-31, F-03): nobody gets there. They start at the corners (971, 1084) and (1077, 1084). The hall's two walls overlap the ledge by 4 px there on purpose, so that compose sets no dark stub on the pale sides. The ledge, the walls of the hall and the floor keep their full colour. So do the two columns on the terrace, wall-t73159 and wall-t38336, as the remark names the outer walls only; whether the other maps of the zone have them pale cannot be seen from here.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
    "applies_to": {
     "box": [
      960,
@@ -50,21 +85,23 @@
      1148
     ]
    },
-   "text": "The ledge across the hall is meant, though the game map leaves it out: the north part stands 4.7 yalms over the south part, with no stairs or ramp in the data. People can drop into the south part, and nothing in the data shows a way back up. The marker map_to_j lies there, at (1022, 1123).",
+   "id": "ledge-in-hall",
+   "meant": true,
+   "text": "The ledge across the hall is meant, though the game map leaves it out: the north part stands 4.7 yalms over the south part. Nobody gets to the south part: an unseen wall stands on the edge (ticket-2026-12-31). So ledge-t0d5c8 is whole and no red arrow belongs there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "exit-doorway",
-   "meant": true,
    "applies_to": {
     "feature": "z202"
    },
+   "id": "exit-doorway",
+   "meant": true,
    "text": "The way to Caedarva Mire is open: a doorway 8 px wide at (1056, 896), its true width. The check counts it as shut because the zone line is 40 px long, wider than the corridor.",
    "for": [
     "decorator",
@@ -75,7 +112,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-end-left-out",
    "applies_to": {
     "box": [
      1056,
@@ -84,6 +120,7 @@
      912
     ]
    },
+   "id": "east-end-left-out",
    "text": "Past the exit the corridor runs straight on for 36 px and fades out, much as on the game map. The bend north to a closed double door at (1088, 864) is in the data and left out on purpose, as it lies behind the exit. The marker zone_5 at (1091, 903) lies in the faded end.",
    "for": [
     "decorator",
@@ -94,7 +131,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "doorways",
    "applies_to": {
     "box": [
      1010,
@@ -103,6 +139,7 @@
      996
     ]
    },
+   "id": "doorways",
    "text": "The game map draws no doorways in the corridor. The data has three, at (1024, 992), (1024, 928) and (1056, 896). Each is one cross wall with an 8 px opening; the wall there is about 5 px thick, too little for two lines.",
    "for": [
     "reviewer"
@@ -112,7 +149,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "arcade-bow",
    "applies_to": {
     "box": [
      960,
@@ -121,17 +157,17 @@
      1150
     ]
    },
-   "text": "The bowed south wall is an open arcade, drawn as one line as on the game map. Its pillars and the terrace outside are left out on purpose.",
+   "id": "arcade-bow",
+   "text": "The bowed south wall is an open arcade, drawn as one line as on the game map. Its pillars and the ground outside are left out on purpose. It is part of the pale wall-t362f0.2, see pale-terrace.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "corridor-stairs",
    "applies_to": {
     "box": [
      1012,
@@ -140,6 +176,7 @@
      976
     ]
    },
+   "id": "corridor-stairs",
    "text": "Stairs here over the width of the corridor, up from 0 yalm in the south to 4 in the north. Left as plain floor.",
    "for": [
     "decorator"
@@ -149,7 +186,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pools-and-pillars",
    "applies_to": {
     "box": [
      968,
@@ -158,14 +194,15 @@
      1104
     ]
    },
-   "text": "Three round pools on low square bases, centres (982, 1066), (1066, 1066) and (1024, 1092). The two free-standing round columns at (996, 1094) and (1052, 1094) are now drawn as walls, wall-t73159 and wall-t38336 (F002): add none of your own there. The red arrow at the ledge runs close by the west column by the reviewer's box in F001, so check that it keeps clear of it.",
+   "id": "pools-and-pillars",
+   "text": "Three round pools on low square bases, centres (982, 1066), (1066, 1066) and (1024, 1092). The two free-standing round columns at (996, 1094) and (1052, 1094) are drawn as walls, wall-t73159 and wall-t38336 (F002): add none of your own there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -197,6 +234,22 @@
    },
    "outputs": {
     "drawing.svg": "716a77b1bb8eccdd113cc8e3c17121102556a7a3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "d6d15063a5af5411aaf08ead86fd6819977ea95d",
+    "edges.geojson": "36269f22d40c33c06cebd8acebf15594ae86f9ee",
+    "features.geojson": "79a53e9b982c4b281269d3c56b55d9cff949ee5e",
+    "frame.json": "bd826f03867669897bac05d934ffacf0d328cfe5",
+    "trim.json": "8b9790fc81b65b5fe004b6b313bd86730cab629d",
+    "walkable.geojson": "8d264b4e31e3394d22ead11f1b01364c0495e0a8"
+   },
+   "outputs": {
+    "drawing.svg": "8da7c89af4cc540e204ddb00bc3dff5dc3118a15"
    }
   }
  ]
