@@ -253,12 +253,12 @@ class AllZones(unittest.TestCase):
             self.assertEqual({e['label'] for e in out if e['label']}, {a['id'] for a in labels if a.get('link')}, m.key)
             self.assertTrue(all(e['label'] or e['kind'] for e in out), m.key)
 
-    def test_the_exits_that_are_left_out(self):
+    def test_exits_that_were_once_left_out(self):
         self.atlas.notes.clear()
         out = {k: [(e['kind'], e['zone']) for e in self.atlas.exits(self.atlas.maps[k], [], {})] for k in ('211/0', '249/0', '261/0')}
         self.assertIn(('protocrystal', 211), out['211/0'])          # in the shallow water
         self.assertLessEqual({('ferry', 248), ('ferry', 50)}, set(out['249/0']))
-        self.assertNotIn(('zone_to_2', 268), out['261/0'])          # on empty paper, and only where a warp out of Sih Gates ends
+        self.assertIn(('zone_to_2', 268), out['261/0'])             # where the warp out of Sih Gates ends, no longer in the margin
 
     def test_every_exit_leads_to_a_map_that_is_there(self):
         for zone, entries in self.atlas.hand.items():

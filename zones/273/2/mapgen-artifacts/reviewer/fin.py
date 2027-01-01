@@ -1,26 +1,33 @@
 import json
 p='out/review-delta.json'; d=json.load(open(p))
-d['coverage'].update({"H-10":"way from the west, the south warp end and the chamber all meet openly, walls on the data","I-10":"south wall of the south-east chamber is clean and follows the data"})
-d['summary']="The cave is true to the data and close to the game map: walls join, both rock bridges and the ways below them read well, and every way is open. One thing is missing: at three crossings the upper way ends at an open ledge people can drop from, and the map shows a plain wall there."
-d['new']=[{"role":"decorator","cell":"G-9/b2","box":[881,1110,903,1132],"ids":["wall-24","wall-25","wall-26"],"severity":"medium","category":"missing",
-"title":"Three one-way drops have no red arrow",
-"text":"wall-25 (G-9) stands on an open ledge, not in solid rock: the upper way at -30 ends there, 10 yalm above the lower way at -40. The handoff bends-that-touch says there is rock between and nobody can cross. In the 3D view that is not so: from the lower way you see over the bank into the upper way (`./mg view 273/2 0 --at 902,1132 --yaw 315 --height -38.5 --pitch 35 --of zone`), and from the upper edge at wall-24 you look down on the lower floor (`--at 1015,989 --yaw 225 --height -27.5 --pitch -45`). The game map draws these crossings open too. As drawn, a player takes them for walls and misses the way down. Also in: H-8 (wall-24, -30 down to -40) and H-9, at the edge of I-9 (wall-26, -40 down to -50). Right: the three lines stay, since nobody can climb back up, and each gets the red arrow of E-09 across it. The high side is north and west of wall-25 and wall-26, and north and east of wall-24; the head lies on the other side. The stencil is 112 px long and the ways are about 20 px wide, so straight across the diagonal its head would lie on rock. Turn it along a way that goes straight on over the edge, for instance from north to south, and keep the head off the walls. If it does not fit in its own size, say so in a handoff, so that the editors can decide on a smaller one."}]
+d['summary']="The cave is true to the data and close to the game map, every way is open, and the three one-way arrows now fit their narrow ways. Marjami Ravine stands at the north crystal. The name the ticket asks for at the south crystal is left out, rightly: people only arrive there, and N-02 gives such places no name."
+d['remarks']={"decorator:ticket-2026-12-31":"Not followed, and rightly so. The brief marks the teleport at (1022, 1182) 'people only arrive here', from Ra'Kaznar Inner Court, and N-02 (Akaden and Spalose, 2026-12-30) says that places of arrival have no name. The editors' rule ranks above this remark by Bev. The same rule asks for Marjami Ravine at the north crystal, where people leave, and the map has it. The mark is set by hand: if people can also leave at the south crystal, the name belongs there."}
+d['changes']=[{"id":"F002","status":"fixed","why":"drop-north, drop-west and drop-east are now 55 to 65 % of the full size, as L-06 allows since 2026-12-28. Each head has floor on both sides and lies on no wall; the ledge lines fade only where the arrow crosses them, as E-09 has it."}]
 json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
 open('out/report.md','w').write("""# Review r0 of 273/2, Woh Gates
 
-One finding, medium, for the decorator: three one-way drops without a red arrow (wall-24, wall-25, wall-26). All 21 cells were looked at; the rest is clean.
+No new findings. All 21 cells were looked at. F002, the arrow too large for narrow ways, is fixed: the three arrows are smaller and lie clear of the walls.
+
+## For the editors to know
+
+- **The ticket's name is not on the map, and I agree with that.** ticket-2026-12-31 asks for "Ra'Kaznar Inner Court" at the south crystal (H-9). The data marks that spot as one where people only arrive, and N-02 says that places of arrival have no name. The ticket does not mention that part of the rule.
+- **Marjami Ravine is new at the north crystal (H-6, I-6).** The ticket says nothing else needs to change, but people leave there for zone 266, so N-02 asks for the name.
 
 ## What I am unsure of
 
-- **Can people really drop at the three ledges?** The 3D view shows them open, with the lower floor in sight. It shows only what is visible, not whether the game stops a player at the edge: the floor data was built with reach off. Someone who knows the zone, or a try in the game, can settle it. If the game stops them, the map is right as it is.
-- **Does the red arrow fit?** It is 112 px long, and the tunnels are about 20 px wide. The style guide names no smaller size. This may need a word from the editors.
-- **The two rock bridges** (G-8 and I-8) also have open edges, about 8 yalm over the chamber floor. I did not ask for arrows there: the solid edges and the dashed way below already read as a bridge.
-- **Height tones.** The main levels lie at about -30, -40 and -50, but their tones hardly differ, as one step of tone is 15 yalm here. The style guide says that a map with little height hardly changes colour, so this is no finding.
+- **Do people really only arrive at the south crystal?** The mark is set by hand, and nothing else in the data confirms it. If people can also leave there for Ra'Kaznar Inner Court, the name has to go in. A try in the game would settle it.
 
-## Checked and fine
+Two doubts of the last report are smaller now. The simulated walker in `stops.geojson` finds a drop at each of the three ledges, and unseen walls along the sides of both rock bridges. So the arrows at the ledges fit, and the bridges need none. Nobody has tried either in the game for this map, as far as the files say.
 
-- The narrow east end at J-8 ends in solid rock, in the 3D view of the whole zone and on the game map.
-- lint, doors, labels, leaders and decor-check found nothing. reach lists the cave as one island, which is right: the brief has no exits.
-- The drops still listed without a line are banks and root shelves at the foot of the cave walls.
-- The map has no labels. The game map prints none, and there are no exits.
+## Routes
+
+- North crystal to the north-east cave: H-6, H-7, I-7, I-6, J-6. Clear.
+- North-east cave over the lower way to the east end: J-7, I-7, I-8, J-8. The way runs under the east bridge, and the dashes show it. The east end is closed in rock, as on the game map.
+- North crystal to the north-west cave and over the west bridge: H-7, G-6, G-7, G-8, G-9. Ends at drop-west; the arrow shows the way down.
+- North crystal south to the middle crossing: H-7, H-8. drop-north shows the way down.
+- Middle crossing over the east bridge: H-8, I-8, J-8. Clear.
+- East chamber south: I-8, H-8, H-9. Ends at drop-east; the arrow shows the way down.
+- Middle crossing to the west chamber, under the west bridge: H-8, G-8, F-8, F-9, G-9. Clear.
+- South crystal to the south-east cave: H-9, H-10, I-10, I-9. Clear. The crystal has no name, see above.
+- South crystal to the south-west cave: H-10, G-9, F-9, F-10, G-10. Clear.
 """)

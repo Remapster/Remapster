@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -114,6 +114,20 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "89644e260ab8a4ec26f55efcf2e05853b5baec3f",
+    "drawing.svg": "960b515ac4c6ab1c798f3ce263dee30c4e72e994",
+    "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+   }
   }
  ],
  "handoff": [
@@ -127,13 +141,13 @@
     ]
    },
    "id": "no-arrow-hall",
-   "text": "No red arrow at the four short ledges beside the rock bridge: the data does not show whether people can jump down to the hall.",
+   "text": "No red arrow at the rock bridge over the middle hall, and this is meant. stops.geojson has unseen walls along most of both sides of the bridge, at its height, that stop people both ways. Only short gaps at the outer corners are left; whether people can drop there is not tried in the game. The cartographer's handoff one-way-hall says the same.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {

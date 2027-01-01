@@ -14,10 +14,35 @@
     "version": "4",
     "rules": "docs/ornaments/ornament-rules.yaml",
     "client": "2026-11-27",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "orphans": []
   },
-  "generated": [],
+  "generated": [
+    {
+      "id": "agent:teleport-marjami",
+      "type": "door",
+      "anchor": {
+        "map": [
+          271.75,
+          199.5
+        ]
+      },
+      "label": {
+        "text": "Marjami Ravine",
+        "offset": [
+          -6,
+          -10
+        ],
+        "align": "center"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "teleport-marjami",
+        "confidence": "medium"
+      }
+    }
+  ],
   "manual": [],
   "overrides": {}
 }

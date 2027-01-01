@@ -1,10 +1,16 @@
 # Mog Garden (280/0), decorator, r0
 
-There were no remarks and no findings to answer.
+This run is for a regeneration ticket.
+
+## Answered
+- ticket-2026-12-31 and F002: the ore boulder has inner lines for its facets. Its outline, place and size are unchanged, and the rock face joins it on both sides. The rm-rock stencil is smaller than the boulder, so I did not use it.
+- ticket-2026-12-31, F001: the cartographer's. The new corner of the cove keeps clear of my coast line, so nothing of mine had to move.
+
+All else in the decor is as it was in the last run.
 
 ## Drawn
 - Water: the sea out to the edge of the map, and the pond in the pond colour with its rock and lily pads. The stream bed has stones and no water.
-- Garden: three furrows, the ore boulder, the wooden platform, three palms on the lawn, and the parasol, crate and barrel on the beach.
+- Garden: three furrows, the ore boulder with its facets, the wooden platform, three palms on the lawn, and the parasol, crate and barrel on the beach.
 - Outside the garden: single palms and trees about where the 3D view has them, the forest behind them as woods in simplified shapes, two woods on the far land, two rocks in the sea.
 - Two pale coast lines where the floorplan has none.
 

@@ -1,4 +1,17 @@
-# Decorator, map 275/15, round r1
+# Decorator, map 275/15, regeneration run, round r0
+
+There were no remarks and no findings for me. The decor and the labels stay empty: the game map shows only walls and floor here, with no name but the title, and there are no exits.
+
+The ticket's two remarks are the cartographer's, and I see both carried out in the preview:
+
+- **wall-blocks-in-halls**: the square hall has its four points, the long hall its two. Nothing of mine lies there.
+- **door-without-blots**: one short line stands on each side of door _pmc, with clear floor between them and no blots.
+
+`decor-check`, `labels`, `leaders` and `reach` found nothing.
+
+Unsure: **the roots**. A root hangs from the ceiling in two chambers, at (796, 956) and (1436, 1020). In 3D both end above the floor, over low rubble. The sheet of L-09 draws nothing for roots that hang in, so I left them out. L-06 now names the stencil `great-root` for Ra'Kaznar, which shows a root standing on a broken floor. The editors may want it here; it is in the handoff.
+
+The sections below are from the run before this one.
 
 ## Round r1
 

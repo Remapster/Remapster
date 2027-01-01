@@ -1,9 +1,9 @@
-# Cartographer, map 275/3, round r1
+# Cartographer, map 275/3, round r0 (regeneration ticket)
 
 ## This round
-- F002, fixed: corridors are 18 px wide and round rooms full octagons 54 px across, on the edge of the walkable floor, as on the other maps of the zone and the game map. Only doorways are 12 px wide: the four doors and the mouths of the two halls.
-- All five passages are marked as not covered, so that they look alike.
-- Halls and ledges are unchanged. F001 is for compose and F003 for the decorator.
+- corner-ledge-on-the-drop, done: ledge-t92829 now runs from the west wall at (1046,797) to (1118,797) and down to the south wall at (1118,870), on the sheer 3 yalm drop at the foot of the bank. Both ends meet the walls. The height map shows the drop there, within 1 px.
+- The arrow is the decorator's and was not touched. By its place at (1126,830) it should still cross the line; the preview here does not show it.
+- Nothing else in the drawing changed.
 
 ## Done
 - Two halls, eight round rooms, fourteen corridors and five passages, all as floor with built walls. The map has no rooms.
@@ -20,5 +20,6 @@
 ## Unsure
 - In the 3D view the corridor walls stand about 3 px inside the floor's edge on each side. The width follows the zone's other maps instead.
 - Whether the other maps also narrow a corridor to 12 px where it opens into a hall could not be seen from here.
-- The bank of the sunken part is steep, then drops 3 yalm. It has one line, along its top; the line was moved there from the traced foot. People may be able to drop down it.
+- The bank of the sunken part is steep, then drops 3 yalm. It has one line, on that drop at its foot.
+- compose's shading leaves small ragged patches of tone just east of the moved line, near (1120,818) and (1120,848).
 - The short ledge between each terrace and the higher ledge beside the ramp marks a steep 2 yalm bank; it may be possible to climb.

@@ -33,12 +33,23 @@
     "trim.json": "0a6ef6e211adb73d3e6054daf650caf781b84902",
     "walkable.geojson": "010faec6d421e22ce21ee66b1eccf912bfb9ab2c"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "83d605fc0a71c2b8ff4814966c956bf71014c5c8",
+    "edges.geojson": "c1b8da8f653d5900f321bc0a2d490d49edaafda3",
+    "features.geojson": "f7e34e46f61f340c3ccc390d5e67b57d7baae292",
+    "frame.json": "26411bf561e94a5a0110560d73d6bb0e1bc8a377",
+    "trim.json": "0a6ef6e211adb73d3e6054daf650caf781b84902",
+    "walkable.geojson": "010faec6d421e22ce21ee66b1eccf912bfb9ab2c"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "decor-empty-on-purpose",
-   "text": "decor.svg has no shapes and labels.json no labels, on purpose. The game map shows only walls and floor here: no water, no gold, no landmark and no name but the title. The brief has no exits and no named places. The two passages get no label (E-04).",
    "applies_to": {
     "box": [
      576,
@@ -47,6 +58,8 @@
      1184
     ]
    },
+   "id": "decor-empty-on-purpose",
+   "text": "decor.svg has no shapes and labels.json no labels, on purpose. The game map shows only walls and floor here: no water, no gold, no landmark and no name but the title. The brief has no exits and no named places. The two passages get no label (E-04).",
    "for": [
     "reviewer"
    ],
@@ -55,8 +68,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ramps-without-stairs",
-   "text": "The corridors that change height are ramps. I saw no treads in the texture map on any of them, nor in 3D on the three I looked along (from 796,975 south; from 1436,995 north; from 1222,1084 east). So no stair lines (F-08).",
    "applies_to": {
     "box": [
      687,
@@ -65,6 +76,8 @@
      1175
     ]
    },
+   "id": "ramps-without-stairs",
+   "text": "The corridors that change height are ramps. I saw no treads in the texture map on any of them, nor in 3D on the three I looked along (from 796,975 south; from 1436,995 north; from 1222,1084 east). So no stair lines (F-08).",
    "for": [
     "reviewer"
    ],
@@ -73,8 +86,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hall-floor-pattern",
-   "text": "The light bands and squares on the floor of both halls are paving and slabs under 1 yalm high that people walk over. The game map leaves them out, and so do I. The small spots about 4 yalms over the floor in the height map, such as (636, 1036) and (1084, 1036), show as nothing standing on the floor in 3D; what they are I could not tell.",
    "applies_to": {
     "box": [
      585,
@@ -83,6 +94,8 @@
      1103
     ]
    },
+   "id": "hall-floor-pattern",
+   "text": "The light bands and squares on the floor of both halls are paving and slabs under 1 yalm high that people walk over. The game map leaves them out, and so do I. The small spots about 4 yalms over the floor in the height map, such as (636, 1036) and (1084, 1036), show as nothing standing on the floor in 3D; what they are I could not tell.",
    "for": [
     "reviewer"
    ],
@@ -91,8 +104,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "passages-differ",
-   "text": "Past door _pmc the way to 275/13 is 18 px wide again, past door _pmb the way to 275/14 stays 12 px. In 3D a corridor goes on behind _pmc, but behind _pmb a hall of 275/14 begins at once. The 12 px piece there is only the way through the door, running out; I see no mistake in it.",
    "applies_to": {
     "box": [
      1360,
@@ -101,12 +112,33 @@
      920
     ]
    },
+   "id": "passages-differ",
+   "text": "Past door _pmc the way to 275/13 is 18 px wide again, past door _pmb the way to 275/14 stays 12 px. In 3D a corridor goes on behind _pmc, but behind _pmb a hall of 275/14 begins at once. The 12 px piece there is only the way through the door, running out; I see no mistake in it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "roots-left-out",
+   "text": "A root hangs from the ceiling in two chambers: the north-west one of the west ring (796, 956) and the north-east one of the east ring (1436, 1020). In 3D it ends well above the floor, over a few low pieces of rubble that look smaller than 10 px. The sheet of L-09 shows roots hanging in with nothing drawn, and the game map has none, so I left them out. L-06 names the stencil great-root for Ra'Kaznar, but it shows a trunk that stands on a broken floor. If the editors want it here too, these are the two places.",
+   "applies_to": {
+    "box": [
+     769,
+     929,
+     1463,
+     1047
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [

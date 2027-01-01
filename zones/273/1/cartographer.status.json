@@ -88,20 +88,43 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "ee08ac211f928135279641f4f61b7a72eb53cff8",
+    "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "applies_to": {
     "box": [
-     1190,
-     870,
-     1240,
-     922
+     1184,
+     864,
+     1244,
+     924
     ]
    },
    "id": "hall-bridge",
-   "text": "A natural rock bridge about 6 yalms wide joins the north arm and the east arm over the middle hall, at about -12, some 8 yalms above the hall. The trim cut it away, so texture, heights and walkable floor do not show it, and the handed-on remark hall-ledges speaks of ledges only. mg view shows it (at 1212,896, yaw 0, pitch -90, height -4) and the game map draws it. It is floor-L1 with its edges as walls; the hall's walls run on under it on walls-hidden.",
+   "text": "A natural rock bridge joins the north arm and the east arm over the middle hall, at about -13, some 8 yalms above the hall. Its sides follow the remark hall-bridge-shape: one uneven line each, about 12 px apart at the narrowest. Each side is three pieces that share their ends (west ledge-9, wall-93, ledge-10; east ledge-11, wall-94, ledge-12), so that svgq.py reach knows the middle piece as the bridge's edge and the hall goes on under it. The bridge is floor-20 on floor-L1; the two covered lines under it, wall-90 and wall-91, end on its sides and slant a little on purpose, as the upper floor in the height map ends near there. Check arrows and labels near it against the new sides.",
    "for": [
     "surveyor",
     "decorator",
@@ -109,7 +132,7 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -181,14 +204,14 @@
    },
    "id": "one-way-hall",
    "meant": true,
-   "text": "The lines north and south of the middle hall are drops of about 7 yalms from the mouths of the north and east arms down to the hall. Whether the game lets people jump there is not shown by the data.",
+   "text": "The sides of the bridge and of the two arm mouths are drops of about 7 yalms down to the middle hall. stops.geojson has an unseen wall along most of both sides, at the height of the bridge, that stops people both ways. Only short gaps are left at the outer corners; the brief lists possible drops at (1193,914), (1231,878), (1197,880) and (1228,912), not tried in the game. So the data speaks against a red arrow (E-09) on the bridge itself.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -297,14 +320,14 @@
     ]
    },
    "id": "outer-rakaznar-gate",
-   "text": "Settled by the editors' remark outer-rakaznar-opening: the way to Outer Ra'Kaznar leaves the west chamber at the built, carved front in D-8. The wall is open from (457,1019) to (470,1036), and floor-21 on context goes on about 33 px to the south-west, marked as covered, since the front and rock lie over it: its sides are dashed. This replaces F009, which had the chamber closed. The exit has no zone line; its name and arrow (E-04) belong at this opening, about (464,1028), pointing south-west. The unseen wall across it shuts the way only until the player has defeated Kumhau, so the gap is meant. The game map draws the chamber closed there.",
+   "text": "Settled by the editors' remark outer-rakaznar-opening: the way to Outer Ra'Kaznar leaves the west chamber at the built, carved front in D-8. The wall is open from (457,1019) to (470,1036), and floor-21 on context goes on about 33 px to the south-west, marked as not covered: its sides are solid and fade out, as past the other exits of this cave (E-02). This replaces F009, which had the chamber closed. The exit has no zone line; its name and arrow (E-04) belong at this opening, about (464,1028), pointing south-west. The unseen wall across it shuts the way only until the player has defeated Kumhau, so the gap is meant. The game map draws the chamber closed there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -382,6 +405,38 @@
    },
    "outputs": {
     "drawing.svg": "a1789d71e3cb787979e75c4d38e853a8fdfe9e1d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "ee08ac211f928135279641f4f61b7a72eb53cff8",
+    "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+   },
+   "outputs": {
+    "drawing.svg": "82744ed16912082568f31813050dd34134b036ca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "ee08ac211f928135279641f4f61b7a72eb53cff8",
+    "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+   },
+   "outputs": {
+    "drawing.svg": "960b515ac4c6ab1c798f3ce263dee30c4e72e994"
    }
   }
  ]
