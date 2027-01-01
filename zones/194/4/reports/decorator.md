@@ -1,6 +1,13 @@
-# Decorator, map 194/4, round r1
+# Decorator, map 194/4, round r0 of the regeneration run
 
-## Findings
+## This round
+
+- No remarks and no open findings for the decorator.
+- The two barred gates, at (992, 1024) and (1120, 1088), are now wall lines in the floorplan (remark barred-gates). They need nothing from the decor, so `decor.svg` and `labels.json` are unchanged.
+- Looked at the preview beside the game map: stairs, device steps, machine and both labels are clear of the new lines.
+- The handoff entry that said the gates are not drawn is replaced.
+
+## Findings of the last run
 
 - F003, fixed: Dahlia Tower is a place label under the large hall, at (1216, 1166).
 - F004, fixed: the twelve orb circles at the six devices are taken out. Their steps stay.
@@ -16,5 +23,4 @@ There is no water on this map, and the game map shows no other landmark.
 
 ## Unsure
 
-- The two barred gates, at (992, 1023) and (1120, 1088), are not drawn. Whether players can open them is unknown.
 - The round chamber's floor has low rings of under 0.5 yalm. They are left as plain floor.
