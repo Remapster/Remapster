@@ -1,20 +1,19 @@
 # Report, map 182/108, round r0
 
-No remarks and no findings were open. There is no game map, so shapes come from the texture, the height map, the floor data and the 3D view.
+## Remark and finding
+- ticket-2026-12-31 and F001: done. I checked the remark first, and it holds: the texture and the 3D view show the same bare soil in all four beds of the east hall. The other three now have the natural floor colour too, with no wall line round them:
+  - J-8: `floor-3`, x 1259 to 1278, y 963 to 1007, against the west wall.
+  - J-8 to K-9: `floor-4`, x 1336 to 1367, y 1068 to 1103.
+  - K-9 and K-10: `floor-5`, x 1352 to 1396, y 1167 to 1225.
+- Nothing else in the drawing changed. The north-east bed (`floor-2`) is as it was.
+- F002 is for compose, so I left it.
 
-## Drawn
-- Five halls and the corridors between them, as one floor on level 0, with one closed wall line. The line follows the inner side of the parapet, where people stop; the ragged outer edge of the stone is left out.
-- Halls of the same shape have the same curve. Pilasters about 1 yalm deep are left out (W-07).
-- The four broken corridor ends are closed (E-01).
-- The broken north-east corner of the east hall is a natural line with natural ground beside it.
-- The two cracks in the east hall are pits (W-12), widened by 1 to 2 px in the middle. The three free-standing pillars are closed squares.
+I looked at the preview of the whole map. The checks for loose ends, ways cut off, doors and drops found nothing to put right.
 
 ## Left out on purpose
-- The spires round the conflux hall, outside its parapet.
-- The halls and islands in the background, which have no floor in the data.
-- Lines at trees and bushes, which the drops report lists.
-- The long drops of `stops.geojson` that run in straight lines through the empty air: they follow no ground.
+- The narrow rim of the same soil along both cracks stays laid floor. Nobody asked for it, and it is mostly under 8 px wide.
+- As before: the spires outside the conflux hall, the halls and islands in the background, and lines at trees and bushes.
 
 ## Unsure
-- Whether one sees dark rock or the sky in the cracks in the game.
-- Whether an editor wants the background halls shown pale.
+- Bushes hide the edge on the north-east side of `floor-3` and the east side of `floor-5`; there I estimated it, which may be a few px off.
+- From the last run, still open: whether one sees dark rock or the sky in the cracks in the game, and whether an editor wants the background halls shown pale.
