@@ -68,7 +68,7 @@ LSB-derived output must never be committed. `--allow-lsb` refuses an `--out` ins
 
 ## Live capture format
 
-Our addon remapster_capture (not public yet), for Windower 4 and Ashita v4, records such positions. **Its files cannot be read here yet.** Since version 2 it writes another format, `remapster-capture/2`, text with a record per line. The reader in [`positions.py`](positions.py) knows only the format below, `remapster-capture/1`, of the addon's first version. To read the new one is planned.
+Our addon [remapster_capture](https://github.com/Remapster/remapster_capture), for Windower 4 and Ashita v4, records such positions. **Its files cannot be read here yet.** Since version 2 it writes another format, [`remapster-capture/2`](https://github.com/Remapster/remapster_capture/blob/master/FORMAT.md), text with a record per line. The reader in [`positions.py`](positions.py) knows only the format below, `remapster-capture/1`, of the addon's first version. To read the new one is planned.
 
 Copy files in the format below to `tools/gatherers/captures/` or pass `--captures`. They are tier `own`. A capture joins its DAT entity by `(zone, id)`. When several captures hold the same entity, the newest `captured_at` wins.
 
