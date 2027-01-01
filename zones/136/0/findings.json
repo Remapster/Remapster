@@ -317,6 +317,48 @@
     "decorator:ticket-2026-12-31": "followed: in mg view an iron leaf hangs shut between the posts at _3s0 (seen from above) and at _3s1 (from above and from the south); gate-south-shut-1 and -2 and gate-north-shut-1 and -2 are 1.5 px thick, 2.5 px apart, straight from post to post and plain; walls and floor go on through, and the front of the black fort rightly has none"
    },
    "summary": "Both gates now show as shut: two thin lines between the posts, with walls and floor going on through, and nothing else of the map was lost. All ways, ramps, towers and exits are right. One thing needs work: the three hollows are filled brown as dry pits, though the data has deep water in them and the game map tints them like water, so they are ponds."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2027-01-01T08:10Z",
+   "reviewed": {
+    "decor.svg": "0c6051350619565ed7426254674a5d3896d0e372",
+    "drawing.svg": "00f06b9d441163b3d3e684480e6b99c3673012d0",
+    "labels.json": "6b6fe18402add198a126c5730ad5dba2e43a4ea8",
+    "map.svg": "da223e7050b6ec62bbec3793693739243c9feb3b"
+   },
+   "coverage": {
+    "K-4": "the coast fades out a little sooner to the north than before; the dark dot of F001 at (1465, 565) is still there",
+    "K-5": "the coast gains its full strength south of y 600; the far cliffs are as before",
+    "I-6": "far cliffs, unchanged and pale",
+    "J-6": "unchanged; the north edge of the pond's field is closed",
+    "I-7": "unchanged; tower-2 stands clear and the way north-east to the pond is open",
+    "J-7": "the hollow is a pond now: green right up to wall-1, same place and shape, no brown left",
+    "K-6": "unchanged: the coast at full strength, the far cliffs pale with even joins",
+    "K-7": "unchanged: wall-56 and wall-57 end on the coast, the sea reaches its line",
+    "G-8": "unchanged: ramp-3 open, both black structures free",
+    "F-9": "unchanged: both ways open, far cliffs pale",
+    "G-9": "unchanged: the small hole wall-85 is still a hole, tower-5 stands clear",
+    "H-8": "unchanged: tower-3 clear of wall-12, the way between the cliffs open",
+    "I-8": "unchanged: ramp-2 open, the spired structure free",
+    "H-9": "the hollow is a pond now, filled up to wall-3; ramp-4 and the cliffs are as before",
+    "I-9": "unchanged: ramp-5 and the way south open",
+    "J-8": "unchanged: tower-4 and the squat structure stand free on open snow",
+    "K-8": "unchanged: wall-26 ends on the coast, the sea's name is clear of it",
+    "F-10": "unchanged: the south-west field is closed at the bank",
+    "G-10": "the hollow is a pond now, filled up to wall-2; its field and the ledge beside it are as before",
+    "F-11": "unchanged: far cliffs pale and tapered",
+    "G-11": "unchanged: wall-14 closes the pond's field, the far cliffs are pale",
+    "H-10": "unchanged: tower-6 clear, the sunken way open, wall-87 still a hole",
+    "I-10": "unchanged: the way narrows to the south gate, whose two lines are still there",
+    "H-11": "unchanged: the way runs open to the tunnel's mouth and dashed after it",
+    "J-10": "unchanged: the front of the black fort on its cliff, no way through",
+    "K-10": "unchanged: the coast is whole",
+    "J-11": "unchanged: the tapered end of wall-46",
+    "K-11": "the coast fades out a little farther south than before, softly and together with the sea"
+   },
+   "summary": "The three hollows are ponds now, filled right up to their lines at the same places, and both gates still show as shut. Nothing else in the drawing changed but the soft ends of the coast, and there are no new findings. What is left is the low dark knot in the north coast, for compose."
   }
  ],
  "findings": [
@@ -383,6 +425,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "looked at zoom 14: the dark dot at (1465, 565) is still there, and both coast lines are see-through beside it"
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "looked at zoom 12: the dark dot at (1465, 565) is still there, and both coast lines are see-through beside it"
     }
    ]
   },
@@ -752,7 +801,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "Three hollows with water are drawn as dry pits",
@@ -777,6 +826,13 @@
       "wall-3",
       "floor-1"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "at zoom 12 wall-1, wall-2 and wall-3 have the same shape and place, no pit mark and no brown, and the pond colour fills each right up to its line; the three small holes are still holes"
     }
    ]
   }

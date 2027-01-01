@@ -1,8 +1,8 @@
-# Review r0, Beaucedine Glacier [S] (136/0), regeneration ticket #1869
+# Review r1, Beaucedine Glacier [S] (136/0), regeneration ticket #1869
 
 The changed remark is followed. In the 3D view both gates stand shut, and each now has two thin plain lines from post to post, with walls and floor going on through. The black fort has a front only, so it rightly has no mark.
 
-One new finding, medium, for the cartographer: the three hollows at (1232, 848), (944, 1328) and (1040, 1104) are drawn as dry pits. The brief lists deep water in them, and the game map tints them blue. By W-12 (Akaden, 2026-12-31) they are ponds. Once the pit marks are gone, the decorator has to fill them.
+The one finding of r0, F009, is fixed: the three hollows at (1232, 848), (944, 1328) and (1040, 1104) were drawn as dry pits and are ponds now, as W-12 (Akaden, 2026-12-31) asks. There are no new findings. Besides the ponds, only the soft ends of the coast moved a little.
 
 F001, the dark knot in the north coast, is still there; it is low and for compose.
 
@@ -13,9 +13,9 @@ F001, the dark knot in the north coast, is still there; it is low and for compos
 - Middle terraces to the high west field and tower 1: ramp-3 (G-9, G-8), then F-8, F-7. Clear; the way ends at the tower.
 - Middle terraces to the south-west field: past tower 5 (G-9), F-9, F-10. It ends at a closed line at (814, 1331); the pale lines show the land going on.
 - Middle terraces to tower 3 and down to the east: H-8, ramp-4 (H-9), ramp-2 (H-8, I-8) and ramp-5 (H-9, I-9). Clear.
-- East snow to tower 2 and the north-east pit: J-8, I-7, J-7. The way is clear and the terrace beside it is bare paper; the hollow there is brown and should be a pond (raised).
+- East snow to tower 2 and the north-east pond: J-8, I-7, J-7. The way is clear and the terrace beside it is bare paper; the hollow there is a pond now (F009).
 - East snow to tower 4 and the black fort: J-8, J-9, J-10. A front with a closed door, no way on.
-- East snow to tower 6, the south-west pit and Batallia Downs [S]: I-9, I-10, H-10, G-10, then the south gate (I-11), which reads as shut, and the tunnel (H-11, H-12). Clear.
+- East snow to tower 6, the south-west pond and Batallia Downs [S]: I-9, I-10, H-10, G-10, then the south gate (I-11), which reads as shut, and the tunnel (H-11, H-12). Clear.
 
 ## What the tools flag, and why it is no finding
 
