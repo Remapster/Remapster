@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -95,6 +95,20 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "5e7ec26d921d1072ec19d7f3177b63f2f5916040",
+    "drawing.svg": "1d5f6158d568f1c39bcd5c8e3382378642f56c58",
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "80db423edf21f206540a7eaea2c66530a4ac6fda",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "bc7d75d0d26ded6f46dc29c20c24f11fc146d480"
+   }
   }
  ],
  "handoff": [
@@ -225,8 +239,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pond-sand-clearing-fill",
-   "text": "The hollow at (828,1485) is filled with the pond colour (rm-f-pond, S-03), after the cartographer's remark hollows-with-water. The fill, water.pond.sand-clearing, has the points of the closed line wall-101, which is its edge, so no thin pond edge of mine is added. The greener colour beside the sea is meant.",
    "applies_to": {
     "box": [
      818,
@@ -235,12 +247,32 @@
      1495
     ]
    },
+   "id": "pond-sand-clearing-fill",
+   "text": "The hollow at (828,1485) is filled with the pond colour (rm-f-pond, S-03), after the cartographer's remark hollows-with-water. The fill, water.pond.sand-clearing, has the points of the closed line wall-101, which is its edge, so no thin pond edge of mine is added. The greener colour beside the sea is meant.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "teleport-arrival-h11",
+   "applies_to": {
+    "box": [
+     1020,
+     1352,
+     1052,
+     1384
+    ]
+   },
+   "text": "H-11: no name beside the teleport from Dho Gates at about (1037,1369), on purpose. People only arrive there: the remark teleport-name says so, and the brief's table of exits marks it the same way. N-02 gives places of arrival no name. This answers the question in ticket-2026-12-31.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
