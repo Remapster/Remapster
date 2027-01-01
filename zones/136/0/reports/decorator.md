@@ -1,6 +1,10 @@
-# Decorator, map 136/0, r0 of the regeneration for the shut gates
+# Decorator, map 136/0, regeneration for the shut gates, up to r1
 
-There were no findings. One remark was new.
+There were no findings for the decorator. One remark was new.
+
+## r1: three ponds
+
+The cartographer took the pit mark off the three hollows, as they hold deep water (F009, W-12). Each now has the pond colour along its wall line: (1232, 848), (944, 1328) and (1040, 1104). The remark glacier-tower-stencil says the pits stay as they are; the reviewer ranks the editor's later rule above it. Nothing else of the decor changed in r1.
 
 ## The remark ticket-2026-12-31: it holds at both gates, done
 
@@ -20,7 +24,7 @@ The six towers were not touched.
 
 ## Everything else
 
-Comparing the finished map before and after shows four added shapes, the lines of the two gates, and no other change. The labels are as they were.
+The two gates (r0) and the three ponds (r1) are all that is new. The labels are as they were.
 
 ## What the checks still list
 
@@ -30,5 +34,4 @@ Comparing the finished map before and after shows four added shapes, the lines o
 ## Unsure
 
 - How the two gates open. No file here tells it, so they are plain, as the remark has it for a gate that is opened by examining it. If one needs a key or an item, the space between its lines has to be golden yellow.
-- The three hollows at (1042, 1103), (946, 1327) and (1234, 847). The brief now says they hold deep water and are ponds; the drawing has them as pits, and the remark glacier-tower-stencil says the pits stay. Left as they are, and handed on (pits-or-ponds).
 - From earlier runs, not looked at again: the nine deep cliff drops have no arrow (handoff cliff-drops); that people can fall through the three holes is likely, not proved; the edge of the sea north and south of the drawn coast is a guess.
