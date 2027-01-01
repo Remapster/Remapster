@@ -56,7 +56,7 @@
       "link": {
         "zone": 111
       },
-      "note": "gamemap: printed at (1628, 1194) as \"Beaucedine Glacier\"; exits.json and the brief spell it \"Beaucidine\". Anchor at the open end of the drawn road, so that the arrow leads on from it (F005)",
+      "note": "gamemap: printed at (1628, 1194) as \"Beaucedine Glacier\". Anchor at the open end of the drawn road, so that the arrow leads on from it (F005)",
       "style": "label.exit",
       "type": "exit"
     },
@@ -91,21 +91,20 @@
       "type": "exit"
     },
     {
-      "id": "building.outpost",
-      "type": "building",
       "anchor": {
         "map": [
           1023,
           1128
         ]
       },
+      "id": "building.outpost",
       "label": {
-        "text": "Outpost",
+        "align": "left",
         "offset": [
           34,
           0
         ],
-        "align": "left",
+        "text": "Outpost",
         "valign": "middle"
       },
       "leader": {
@@ -113,7 +112,8 @@
         "shape": "straight",
         "start": "dot"
       },
-      "note": "feedback: outpost-name; the zone's markers have an outpost at (1023, 1128). The game map prints no name here (N-02)"
+      "note": "feedback: outpost-name; the zone's markers have an outpost at (1023, 1128). The game map prints no name here (N-02)",
+      "type": "building"
     }
   ],
   "units": "px"
