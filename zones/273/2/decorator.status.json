@@ -38,12 +38,34 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f013126807846fd3b0c77329a82f38cf91a042d4",
+    "drawing.svg": "49fc1bd1b3278a4db15adbad1e76b584c8d1d4ee",
+    "edges.geojson": "248bd36030e419c11b651417436e79e9f88baccf",
+    "features.geojson": "174a08f4a743486c420bb0d43cf1d039e209285a",
+    "frame.json": "6acd2c68b6a695bee2e5777ddcd80f685066905f",
+    "trim.json": "926ebd437efc5c18c5b63870ca8755c7b0c46136",
+    "walkable.geojson": "096e3d7a3fffce05546db1c3fed94b8a30ebe0ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "nothing-printed",
-   "text": "The game map prints no name, landmark or water inside the cave, and the data lists no exit, so labels.json is empty on purpose. Ways with a change of height are smooth in the texture: ramps, no stairs.",
    "applies_to": {
     "box": [
      760,
@@ -52,17 +74,16 @@
      1316
     ]
    },
+   "id": "nothing-printed",
+   "text": "The game map prints no name, landmark or water inside the cave, and exits.json lists no exit. The only label is the teleport's name Marjami Ravine, from the brief's table of exits (N-02). Ways with a change of height are smooth in the texture: ramps, no stairs.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "warp-crystal-north",
-   "text": "The crystal is not on the game map. The texture and the 3D view show it at (1087, 798); the stencil is centred near there so that it clears the walls. The closed round end is meant.",
-   "meant": true,
    "applies_to": {
     "box": [
      1064,
@@ -71,6 +92,9 @@
      820
     ]
    },
+   "id": "warp-crystal-north",
+   "meant": true,
+   "text": "The crystal is not on the game map. The texture and the 3D view show it at (1087, 798); the stencil is centred near there so that it clears the walls. The closed round end is meant.",
    "for": [
     "reviewer",
     "cartographer"
@@ -80,9 +104,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "warp-crystal-south",
-   "text": "The crystal is not on the game map. The texture and the 3D view show it at (1022, 1181); the stencil is centred there. The closed round end is meant.",
-   "meant": true,
    "applies_to": {
     "box": [
      998,
@@ -91,6 +112,9 @@
      1206
     ]
    },
+   "id": "warp-crystal-south",
+   "meant": true,
+   "text": "The crystal is not on the game map. The texture and the 3D view show it at (1022, 1181); the stencil is centred there. The closed round end is meant.",
    "for": [
     "reviewer",
     "cartographer"
@@ -100,8 +124,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "one-way-size",
-   "text": "The three one-way arrows of F001 stand in their own size (112 px) and run north to south. The ways are only about 21 px wide, as wide as the head, so there is no room round it as E-09 asks: beside wall-24 about 2 px are free, beside wall-25 under 1 px, and at wall-26 the head just touches the line of the wall. The soft border of the arrows also pales the walls beside them. For the editors to decide: at 60 % of the size each head would have about 3 px free on both sides.",
    "applies_to": {
     "box": [
      1008,
@@ -110,6 +132,8 @@
      1164
     ]
    },
+   "id": "one-way-size",
+   "text": "The three one-way arrows of F001 stand in their own size (112 px) and run north to south. The ways are only about 21 px wide, as wide as the head, so there is no room round it as E-09 asks: beside wall-24 about 2 px are free, beside wall-25 under 1 px, and at wall-26 the head just touches the line of the wall. The soft border of the arrows also pales the walls beside them. For the editors to decide: at 60 % of the size each head would have about 3 px free on both sides.",
    "for": [
     "reviewer",
     "editor"
@@ -119,8 +143,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "drops-not-rock",
-   "text": "This corrects the cartographer's bends-that-touch: at wall-24, wall-25 and wall-26 the upper floor ends at an open edge, seen in the 3D view and the height map, and people can drop about 10 yalm to the lower way. The three lines are right and stay, as nobody can climb back.",
    "applies_to": {
     "box": [
      880,
@@ -129,6 +151,8 @@
      1134
     ]
    },
+   "id": "drops-not-rock",
+   "text": "This corrects the cartographer's bends-that-touch: at wall-24, wall-25 and wall-26 the upper floor ends at an open edge, seen in the 3D view and the height map, and people can drop about 10 yalm to the lower way. The three lines are right and stay, as nobody can climb back.",
    "for": [
     "reviewer",
     "cartographer"
@@ -136,6 +160,44 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "arrival-unnamed",
+   "applies_to": {
+    "box": [
+     998,
+     1159,
+     1040,
+     1206
+    ]
+   },
+   "text": "ticket-2026-12-31 asks for the name Ra'Kaznar Inner Court here. Left out on purpose: the brief marks this spot 'people only arrive here', and N-02 (Akaden and Spalose, 2026-12-30) says that places of arrival have no name. The ticket quotes N-02 without that sentence, and an editor's rule ranks above Bev's remark. The mark is set by hand: if people can leave here for zone 276, the name belongs here after all.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "teleport-north-named",
+   "applies_to": {
+    "box": [
+     978,
+     746,
+     1148,
+     820
+    ]
+   },
+   "text": "Marjami Ravine is new at the north crystal, though ticket-2026-12-31 says that nothing else needs to change. The brief marks this teleport 'people only leave here', to zone 266, so N-02 asks for its name.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -171,6 +233,42 @@
    "outputs": {
     "decor.svg": "91d3cbb6350788f2d7a886ff55b83402dae15e88",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f013126807846fd3b0c77329a82f38cf91a042d4",
+    "drawing.svg": "49fc1bd1b3278a4db15adbad1e76b584c8d1d4ee",
+    "edges.geojson": "248bd36030e419c11b651417436e79e9f88baccf",
+    "features.geojson": "174a08f4a743486c420bb0d43cf1d039e209285a",
+    "frame.json": "6acd2c68b6a695bee2e5777ddcd80f685066905f",
+    "trim.json": "926ebd437efc5c18c5b63870ca8755c7b0c46136",
+    "walkable.geojson": "096e3d7a3fffce05546db1c3fed94b8a30ebe0ce"
+   },
+   "outputs": {
+    "decor.svg": "e99876fb0adae9a500bb6a9d7d6ea0bc2bc8a59c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f013126807846fd3b0c77329a82f38cf91a042d4",
+    "drawing.svg": "49fc1bd1b3278a4db15adbad1e76b584c8d1d4ee",
+    "edges.geojson": "248bd36030e419c11b651417436e79e9f88baccf",
+    "features.geojson": "174a08f4a743486c420bb0d43cf1d039e209285a",
+    "frame.json": "6acd2c68b6a695bee2e5777ddcd80f685066905f",
+    "trim.json": "926ebd437efc5c18c5b63870ca8755c7b0c46136",
+    "walkable.geojson": "096e3d7a3fffce05546db1c3fed94b8a30ebe0ce"
+   },
+   "outputs": {
+    "decor.svg": "e99876fb0adae9a500bb6a9d7d6ea0bc2bc8a59c",
+    "labels.json": "89d37578c928c3671ea5946abf0147cfa758a505"
    }
   }
  ]
