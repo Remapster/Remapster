@@ -1,23 +1,23 @@
-# Ghoyu's Reverie (129/8), round r0
+# Ghoyu's Reverie (129/8), round r0 of the regeneration ticket
 
-No remarks and no findings were open.
-
-## Drawn
-- The whole cave as one natural floor with natural walls, from the traced lines, simplified. Gaps the surveyor named are closed.
-- All eight passages are open, each with a short piece of floor past it.
-- The two fissures in the south-west of the chamber, as pits. Their rims come from the texture map.
+## Done
+- **ticket-2026-12-31, F001**: the brown pit ends at the east rim, (1003, 1189) to (1001, 1203). The shelf east of it is floor, with a ledge on its other sides.
+- **ticket-2026-12-31, F002**: the hollow round the rock stub has one natural line along its edge. The stub has none.
+- The rest of the drawing is as it was. F003 (the tone step in the tunnel) is for compose.
 
 ## Left out on purpose
-- Rock pillars in the fissures, the rock stub with the hollow round it, the boulders (the one level 1 piece), and small bumps and stones in the floor.
+- The rock pillars in the fissures, the rock stub, the boulders (the one level 1 piece), and small bumps and stones in the floor.
 - A thin sill at door _3lk.
 
 ## Checks
-- `lint` and `reach`: nothing found.
-- `doors`: names _3lk. The tunnel is narrower than the box of the door; the way is open.
-- `drops`: 27 beside walked floor have no line, the tallest 3.1 yalm. Going by the list, the crops and heights at a few spots, I took them for stones, sills, the feet of walls and the hollow, and did not view each one.
+- `lint`: nothing found.
+- `reach`: all eight ways are drawn. Its two islands are the shelf and the hollow, both meant.
+- `doors`: names _3lk, as before. The tunnel is narrower than the box of the door; the way is open.
+- `drops`: 7 beside walked floor have no line, the tallest 3 yalm. Four are the boulders. The other three are 1.1 to 1.2 yalm high and 1 to 2 yalm long; I did not look at them one by one.
 
 ## Unsure
+- Whether people can drop onto the shelf or into the hollow. The data has unseen walls along parts of both edges only. No red arrow is asked for.
+- walls.svg was not in the folder. The hollow's line comes from the height map and the texture map, not from the traced line.
+- Both shapes are small, about 11 px across, and the game map shows neither.
 - The fissures are larger and stronger here than the crack lines of the game map.
-- The shelf on the east side of the eastern fissure is drawn as part of the pit.
-- The hollow by the rock stub is about 2 yalm deep and has no ledge. I judged its sides walkable from the heights alone.
 - The pieces past the passages run straight on for 32 px; the other maps were not compared in plan.
