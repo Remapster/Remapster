@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "28/2",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -65,6 +65,69 @@
     "K-11": "end of the unreached low way, open where the data stops, meant"
    },
    "summary": "The map is clean and close to the game map, with the inner ways, store room and inner hall added in their true shape. Every reached spot can be walked to, all real doors are open, and both crossings read as one way over another. One blemish is left, where full lines meet paler ones in the south-east."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T03:45Z",
+   "reviewed": {
+    "decor.svg": "cc609ebf324a8f9901ea6f368bfaf64f5edce26f",
+    "drawing.svg": "30cdbcf7725500fb3057d2db997c6b6abe515cb0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b27a2d97e39a4d8ca060b09ac1f2b3b18eb4b13c"
+   },
+   "coverage": {
+    "F-5": "north-west hall, closed outline, furniture clear of the walls",
+    "G-5": "north middle hall, closed outline, furniture as in F-5",
+    "F-6": "door _0s1 open, stairs clean, corridor joins; top rock of the fallen slab at the north wall",
+    "G-6": "door _0s2 open, stairs and the jog round the block clean",
+    "H-5": "north-east hall of the three, closed outline, furniture clear",
+    "I-5": "corner of the low way and its stairs clean",
+    "H-6": "door _0s3 open, stairs and corridor clean",
+    "I-6": "stairs clean, upper two pits filled to their lines, way open between them",
+    "J-5": "heap in the low way under the crossing has no wall line across, see the finding; pale way north open at the data edge, meant",
+    "K-5": "end of the unreached low way, paler, open at the data edge, meant",
+    "J-6": "heap at the foot of the upper way has no wall line across, see the finding; stairs clean",
+    "K-6": "corner of the unreached low way, paler, joined",
+    "E-6": "corner of the north way joined, clean",
+    "E-7": "passage to 28/1 open through its doorway and fading, clean",
+    "F-7": "rock door _0sv open; fallen slab drawn as three rocks, about 9 px of reached floor free between them, rightly no line; stairs clean",
+    "G-7": "corner of the inner way joined, clean",
+    "F-8": "store room, door _0s9 open, ledge with stairs at its north end, shelves clear; the drop listed at (778,1043) is part of this drawn ledge",
+    "G-8": "door _0s8 open, jog of the inner way joined",
+    "H-7": "rock door _0st open; _0su is a 1 px box in its frame, no way through",
+    "I-7": "lower two pits filled to their lines, way open between them",
+    "H-8": "stairs and door _0sa to the inner hall open, clean",
+    "I-8": "long way and the mouth of the north way to the great hall clean",
+    "J-7": "three game-map shapes on the closed door niches, wall runs on past them; corner of the climb joined",
+    "K-7": "stairs and recess of the great hall clean",
+    "J-8": "six game-map shapes on the niches, ways stay shut there as in the data",
+    "K-8": "door _0s6 open, wide stairs follow the hall, clean",
+    "L-7": "north edge of the great hall joined, short stair to the platform",
+    "L-8": "platform 1.0 yalm high has a wall line that the game map does not draw, see the finding; short stairs and desk clean",
+    "K-9": "door _0s7 open, recess and stairs clean",
+    "L-9": "south corner of the great hall joined; ledge-3 belongs to the platform finding",
+    "E-9": "passage to 28/1 open through its doorway and fading, clean",
+    "F-9": "north wall of the south way, straight, clean",
+    "E-10": "corner of the south way joined",
+    "F-10": "stairs and door _0s4 open, clean",
+    "G-9": "way runs round the block, joined",
+    "H-9": "inner hall closed, chests at the walls; its south wall lies 6 px from that of the south way, still two lines",
+    "G-10": "jog, stairs and door way to the south middle hall clean",
+    "H-10": "stairs and door _0s5 open, clean",
+    "I-9": "upper two pits filled to their lines, way open between them",
+    "J-9": "three game-map shapes on the closed niches; corner of the climb joined",
+    "I-10": "fallen slabs fill the way at its foot and have no wall line, see the finding; stairs and lower pits clean",
+    "J-10": "stairs of the upper way clean, full lines run over the pale low way",
+    "F-11": "south-west hall, closed outline, furniture clear",
+    "G-11": "south middle hall, closed outline, furniture clear",
+    "H-11": "south-east hall of the three, closed outline, furniture clear",
+    "I-11": "corner of the unreached low way, paler, joined; stairs clean",
+    "J-11": "F001 still there: dark stubs at the crossing; the heap in the upper way has no wall line, see the finding; pale way beyond open at the data edge, meant",
+    "K-10": "corner of the unreached low way, paler, joined",
+    "K-11": "end of the unreached low way, paler, open where the data stops, meant"
+   },
+   "summary": "The map is drawn as at the last review, and compose alone ran: none of the four ways that rubble closes has its wall line yet, and the dark stubs at the south crossing are still there. The rest is clean, every reached spot can be walked to, and the fallen slab in the north way rightly has no line. The front of the low platform in the great hall has a line that the newer part of W-05 leaves out."
   }
  ],
  "findings": [
@@ -92,6 +155,80 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked at again at zoom 5: the dark stubs at (1264, 1357) and (1296, 1357) and the round blob at (1139, 1325) are still there, as the drawing has not changed. Let wall-tdc1f6 and wall-tb5a47 run past the low way to y 1363 as plain lines, and start the paler wall-t61a41 and wall-413 there. The line across at (1139, 1325) to (1165, 1325), asked for in the new finding on the rubble, takes care of the blob."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "J-6/b4",
+   "box": [
+    1134,
+    686,
+    1300,
+    1368
+   ],
+   "ids": [
+    "wall-t61316",
+    "wall-t27fa1",
+    "wall-tc143d",
+    "wall-t1433e",
+    "wall-tdc1f6",
+    "wall-tb5a47"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Four ways closed by rubble have no wall line",
+   "text": "E-01: a heap of rocks that fills a way from side to side is a wall line. At four places the lines only turn paler at the heap and the way looks open. The texture, the 3D view and the end of the reached floor show each way filled. Draw a full-strength line (rm-s-wall_built, no data-unreached) from side wall to side wall at each. 1) J-6, upper way: from (1267, 819) to (1293, 819), where wall-t61316 and wall-t27fa1 end; the reached floor stops at about y 822. 2) I-10, foot of the stairs: from (1139, 1325) to (1165, 1325), where wall-t1433e and wall-tdc1f6 end; the reached floor stops at y 1325. 3) J-5, low way under the north crossing: the heap lies from about x 1264 to 1298, the reached floor runs into it up to x 1289, and a chest stands at (1273, 700), so the line belongs at the far side: from (1293, 691) to (1293, 717), along the edge of the upper way, over the pale wall-tc143d there. Put it on walls, as a dashed line under the upper way would not read as closed. 4) J-11, upper way at the south crossing: the heap lies from about y 1335 to 1362, the reached floor runs up to y 1353, and a chest stands at (1279, 1330). Let wall-tdc1f6 and wall-tb5a47 run on to y 1363 and close them there, from (1267, 1363) to (1293, 1363). That also cures the stubs of F001. The floor and the paler lines behind each stay as they are (F-03). The fallen slab at (815, 832) in F-6 and F-7 leaves the way open and gets no line. Also in: J-5, I-10, J-11.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "L-8/b2",
+   "box": [
+    1520,
+    944,
+    1534,
+    1104
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The low platform in the great hall has a wall line",
+   "text": "ledge-1, ledge-2 and ledge-3 draw the front of the platform as strongly as a wall. It is 1.0 yalm high (floor at -1.0 before it, 0.0 on it), and the game map draws nothing there. W-05 (2026-12-30) gives a platform up to about 1.5 yalms a line only where the game map draws one. Right: plain floor without these three lines; the short stairs at (1537, 970) and (1537, 1078) still show the step. The platform is of stone and the rule begins with a wooden stage: if you read it as wood only, say so in your reply. The ledge in the store room (F-8) is 2 yalms high and stays. Also in: L-7, L-9.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",
