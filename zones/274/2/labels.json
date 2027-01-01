@@ -1,34 +1,53 @@
 {
-  "units": "px",
   "labels": [
     {
-      "id": "lift.elevator.north",
-      "type": "door",
       "anchor": {
         "map": [
           1052,
           991
         ]
       },
+      "id": "lift.elevator.north",
       "label": {
-        "text": "Elevator",
-        "offset": [
-          86,
-          -46
-        ],
         "align": "center",
+        "offset": [
+          -86,
+          -50
+        ],
+        "text": "Elevator",
         "valign": "middle"
       },
-      "note": "brief: lift-shaft handoff, the label Elevator (E-10). The game map prints no name here. Beside the way to the north platform, as on 274/1 (F004).",
       "leader": {
-        "attach": "left",
+        "attach": "right",
         "points": [],
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "note": "brief: lift-shaft handoff, the label Elevator (E-10). The game map prints no name here. Beside the way to the north platform (F004); west of it, no longer east, to leave room for the east Elevator and its zone's name, and 4 px higher, off the grid line at y 960 (N-05).",
+      "type": "door"
     },
     {
+      "anchor": {
+        "map": [
+          1113,
+          1052
+        ]
+      },
       "id": "lift.elevator.east",
+      "label": {
+        "text": "Elevator",
+        "align": "left",
+        "valign": "middle",
+        "offset": [
+          17.4,
+          -109
+        ]
+      },
+      "note": "brief: lift-shaft handoff, the label Elevator (E-10). The game map prints no name here. First line of one block with lift.elevator.east.zone, which has the leader for both: three lines in one label do not fit between the grid line at y 960 and the walls (N-05, N-06).",
+      "type": "door"
+    },
+    {
+      "id": "lift.elevator.east.zone",
       "type": "door",
       "anchor": {
         "map": [
@@ -37,73 +56,78 @@
         ]
       },
       "label": {
-        "text": "Elevator",
+        "text": "Ra'Kaznar\nInner Court",
+        "align": "left",
+        "valign": "middle",
         "offset": [
-          78,
-          -56
-        ],
-        "align": "center",
-        "valign": "middle"
+          17.4,
+          -67
+        ]
       },
-      "note": "brief: lift-shaft handoff, the label Elevator (E-10). The game map prints no name here. Beside the way to the east platform, as on 274/1 (F004).",
       "leader": {
         "attach": "bottom",
-        "points": [],
+        "points": [
+          [
+            28,
+            -31.5
+          ]
+        ],
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "note": "brief: table of exits, Ra'Kaznar Inner Court (276), \"Elevator to\", at (1112, 1056). N-02 and ticket-2026-12-31 ask for the zone's name beside the word. The game map prints no name here."
     },
     {
-      "id": "lift.elevator.south",
-      "type": "door",
       "anchor": {
         "map": [
           1052,
           1113
         ]
       },
+      "id": "lift.elevator.south",
       "label": {
-        "text": "Elevator",
+        "align": "center",
         "offset": [
           86,
           46
         ],
-        "align": "center",
+        "text": "Elevator",
         "valign": "middle"
       },
-      "note": "brief: lift-shaft handoff, the label Elevator (E-10). The game map prints no name here. Beside the way to the south platform, as on 274/1 (F004).",
       "leader": {
         "attach": "left",
         "points": [],
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "note": "brief: lift-shaft handoff, the label Elevator (E-10). The game map prints no name here. Beside the way to the south platform, as on 274/1 (F004).",
+      "type": "door"
     },
     {
-      "id": "lift.elevator.west",
-      "type": "door",
       "anchor": {
         "map": [
           991,
           1052
         ]
       },
+      "id": "lift.elevator.west",
       "label": {
-        "text": "Elevator",
+        "align": "center",
         "offset": [
           -78,
           -56
         ],
-        "align": "center",
+        "text": "Elevator",
         "valign": "middle"
       },
-      "note": "brief: lift-shaft handoff, the label Elevator (E-10). The game map prints no name here. Beside the way to the west platform, as on 274/1 (F004).",
       "leader": {
         "attach": "bottom",
         "points": [],
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "note": "brief: lift-shaft handoff, the label Elevator (E-10). The game map prints no name here. Beside the way to the west platform, as on 274/1 (F004).",
+      "type": "door"
     },
     {
       "anchor": {
@@ -135,5 +159,6 @@
       "style": "label.exit",
       "type": "exit"
     }
-  ]
+  ],
+  "units": "px"
 }

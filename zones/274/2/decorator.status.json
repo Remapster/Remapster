@@ -43,6 +43,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "799170c7ffd339d152c92c1728daf13e93f2bd9c",
+    "drawing.svg": "9b7b3afd6e3d8bd28eb7569bbb5f0c3209a3568a",
+    "edges.geojson": "a44b85e7bda972ca752f85680d8c9f8d0e5934cb",
+    "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+    "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+    "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b",
+    "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -57,8 +76,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "diamond-crosses-left-out",
-   "text": "The dark red crosses in the middle of the four diamond halls are not drawn: people walk over them, and the game map leaves them out. The others are at (796,1052), (1308,1052) and (1052,1308).",
    "applies_to": {
     "box": [
      1022,
@@ -67,6 +84,8 @@
      826
     ]
    },
+   "id": "diamond-crosses-left-out",
+   "text": "The dark red crosses in the middle of the four diamond halls are not drawn: people walk over them, and the game map leaves them out. The others are at (796,1052), (1308,1052) and (1052,1308).",
    "for": [
     "reviewer"
    ],
@@ -75,22 +94,40 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-gate-no-name",
-   "text": "The niche in the east hall may be a way out (a zone marker lies behind it), but the brief lists no exit and the game map draws none, so it has no name and no arrow.",
+   "id": "east-elevator-two-labels",
    "applies_to": {
     "box": [
-     1572,
-     1028,
-     1600,
-     1076
+     1105,
+     925,
+     1255,
+     1060
     ]
    },
+   "text": "The east Elevator has its zone's name, Ra'Kaznar Inner Court, for N-02 and ticket-2026-12-31. It is two labels read as one block: lift.elevator.east (the word, above the grid line at y 960) and lift.elevator.east.zone (the name in two lines, below it, with the leader for both). One label of three lines in the type door is about 82 px high and 122 px wide and would cross the diamond hall's wall or the grid line. svgq says that the word is far from its lift with no leader: that is meant.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-elevator-moved-west",
+   "applies_to": {
+    "box": [
+     918,
+     925,
+     1055,
+     995
+    ]
+   },
+   "text": "The north Elevator label stands west of its corridor now, no longer east as F004 placed it, so that it is not read together with the east Elevator and its zone's name. It is also clear of the grid line at y 960, which ran through its box before. On 274/1 it may still stand east.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -144,6 +181,24 @@
    "outputs": {
     "decor.svg": "0a2ac3200227a51b4c48d0db069d355e41114a11",
     "labels.json": "f78ee39153d1190aeca6794005960fc67bb7289f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "799170c7ffd339d152c92c1728daf13e93f2bd9c",
+    "drawing.svg": "9b7b3afd6e3d8bd28eb7569bbb5f0c3209a3568a",
+    "edges.geojson": "a44b85e7bda972ca752f85680d8c9f8d0e5934cb",
+    "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+    "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+    "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b",
+    "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+   },
+   "outputs": {
+    "decor.svg": "deb1384f92b7aae97301566b1cb1e253c4200b59",
+    "labels.json": "57428965f3106a56f0c77942976adf6249c07268"
    }
   }
  ]
