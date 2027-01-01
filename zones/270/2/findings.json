@@ -67,6 +67,40 @@
     "decorator:ticket-2026-12-31": "followed"
    },
    "summary": "The ticket's name, Ra'Kaznar Inner Court, stands beside the north teleport as asked, small, pale and clear of the walls. The cave is drawn true to its rock edge, with every way open. One question for the editors: the data contradicts itself on which way the two teleports work, and by N-02 that decides which of them has a name."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T05:27Z",
+   "reviewed": {
+    "decor.svg": "0f04f5e6a811b13831bfdc8e5a909c1c305c1324",
+    "drawing.svg": "560741355667934d8fc27cb80b3de9593ff488bb",
+    "labels.json": "3e1cdf3b58c50e0c3e9b5d8baa43df12f876cde0",
+    "map.svg": "00746f530aa07d7031319b6cd40c49c13703a825"
+   },
+   "coverage": {
+    "H-6": "north chamber closed all round, its tunnel open to the hall; no name, as teleport-name asks",
+    "G-7": "tunnel from the north hall to the north-west hall open, both walls join",
+    "H-7": "north hall open to the chamber, the west tunnel and the south-east tunnel; walls clean",
+    "F-7": "west side of the north-west hall, one clean wall line, open to G-7 and south to F-8",
+    "F-8": "tunnel south from the north-west hall open all the way, both sides joined",
+    "G-8": "rock island closed with bare paper inside (W-08), open floor all round it; its corner at (852, 998) is in the rock too",
+    "I-7": "tunnel between the north hall and the east hall open, walls join at both cell edges",
+    "H-8": "west tunnel runs south without a break, the junction at the east edge is open to three ways",
+    "I-8": "junction, tunnel to the east hall and both rock blocks clean; the hanging rock at (1163, 1020) has no line, as ceiling-tips says",
+    "F-9": "south-west hall, rounded south end closed, open to the north and east; the question mark is a marker and not drawn",
+    "G-9": "hall and both tunnels east open; the south chamber with the teleport at (922, 1210) is whole, its name stands just below in G-10",
+    "J-8": "east side of the east hall closed, the way south into J-9 open",
+    "I-9": "south-east hall with its rounded end, open north to the junction and east to J-9",
+    "J-9": "tunnel bends from the south-east hall north to the east hall, both walls whole",
+    "H-9": "hall open to the west, north and to the south chamber; walls join",
+    "G-10": "Yorcia Weald in door type just below the chamber, 5 px clear of the wall, between two grid lines, no arrow",
+    "H-10": "only the chamber tunnel's south wall and the end of the name, clear of each other"
+   },
+   "remarks": {
+    "decorator:teleport-name": "followed"
+   },
+   "summary": "Yorcia Weald stands beside the south teleport, small, pale and clear of the walls, and the north chamber has no name, as teleport-name asks. The cave is drawn true to its rock edge, with every way open. No new findings."
   }
  ],
  "findings": [
@@ -85,7 +119,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The data contradicts itself on the direction of the two teleports",
@@ -97,6 +131,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "teleport-name settles it: the table of exits is right. The name in H-6 is gone, and Yorcia Weald stands beside (922, 1210)."
     }
    ]
   }
