@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -218,7 +218,32 @@
    "new_remarks": [
     "cartographer:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "91ebda7fca7b57f9b92846c29de5a396baba8c32",
+      "drawing.svg": "2cb78f1d696cdbe1340b516fcf5ab9689dbf9b0a",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "9869e5394d482ad74229678a45a6366f6c85c125"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-7/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "The ways past the passages have solid sides, other maps have them dashed"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "ddf681e751fa"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -229,7 +254,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "ddf681e751fa"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+      "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+      "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "17ecd378812c49668db164fbe39656bdd1117554",
+      "edges.geojson": "f2c8e9e5468cb3d5e1dface93ffa5868f6259e5c",
+      "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+      "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+      "trim.json": "89c64a514f409a443df9743527c5507643639d9b",
+      "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+     },
+     "decorator": {
+      "drawing.svg": "2cb78f1d696cdbe1340b516fcf5ab9689dbf9b0a",
+      "edges.geojson": "f2c8e9e5468cb3d5e1dface93ffa5868f6259e5c",
+      "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+      "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+      "trim.json": "89c64a514f409a443df9743527c5507643639d9b",
+      "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -282,6 +340,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #1968; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

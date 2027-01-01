@@ -83,6 +83,36 @@
     "J-9": "arena corner with its two footbridges clean"
    },
    "summary": "The ticket's change is not on the map: all seven trunk rings, wall-101 to wall-107, still show in the crowns of the trees, so F005 stays open. The way to 66/3 has solid sides again while the way to 66/4 is dashed, so F003 is open again. Everything else is clean: every way is open and every ledge, footbridge and tree is in place."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T05:19Z",
+   "reviewed": {
+    "decor.svg": "91ebda7fca7b57f9b92846c29de5a396baba8c32",
+    "drawing.svg": "2cb78f1d696cdbe1340b516fcf5ab9689dbf9b0a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9869e5394d482ad74229678a45a6366f6c85c125"
+   },
+   "coverage": {
+    "F-7": "the crown of tree-1 is clean, the ring and its hole are gone; ledges, footbridges and the outline join",
+    "G-7": "the way to 66/3 is open with solid sides that fade (F003); the tunnels are open, ledge-16 and ledge-17 are short steps",
+    "F-8": "the crown of tree-2 is clean, the ground runs on under it; the gap between ledge-ta4b5e and ledge-t308ba is the slope down",
+    "G-8": "the tunnel loop and the way from the west arena are open; the north ledge of the middle arena has its gap at the slope",
+    "I-7": "the tunnel runs open from J-7 to I-8, both walls join all along",
+    "J-7": "the way to 66/4 is open, its sides dashed where those of 66/3 are solid (F003); the tunnels south and west are open",
+    "I-8": "the crown of tree-6 is clean; the tunnel mouth in the west wall of the arena is open between ledge-14 and ledge-15",
+    "J-8": "the crown of tree-7 is clean; the tunnel to the north is open, the gap between ledge-tf495c and ledge-t05ee7 is the slope down",
+    "H-8": "both dead ends, in a2 and d2, are closed as on the game map; the corner ledges and footbridges join",
+    "G-9": "the crown of tree-3 is clean; the platform and its ramp read as upper floor and the ledges below join",
+    "H-9": "the crown of tree-4 is clean; the tunnel mouth in c1 is open, the free end of ledge-tb2632 is where the mound runs out",
+    "I-9": "tree-5, half in this cell, is clean; the tunnel at b2 is open at both ends and the corner footbridges join",
+    "J-9": "the south-east corner of the east arena: outline, both ledges and the footbridges join, no gap"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The map has what the ticket asks for: the seven trunk rings are out, the floor runs on under the seven trees, and nothing else was lost. Every way is open and every ledge, footbridge and tree is in place. One low finding is left: the way to 66/4 is dashed while the way to 66/3, past the same kind of gate, is solid."
   }
  ],
  "findings": [
@@ -320,6 +350,13 @@
      "by": "cartographer",
      "reply": "question",
      "text": "Not changed. My last run left data-covered=\"yes\" on floor-3; the drawing placed for this run has \"no\", and nothing here says who set it or why. The message of this run asks me to take back none of the changes made on master, and E-02 of 2026-12-30 wants solid sides in a cave but for the stretch under a gate. Against that, floor-4 is dashed, and your 3D check found the same gate at both ways. Was the \"no\" an editor's choice? If not, \"yes\" on floor-3 makes the two alike; if it was, floor-4 may need \"no\" too."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The two ways still differ, but the one to change is now floor-4, not floor-3. This replaces what the finding asked for. E-02 (2026-12-30), later than this finding, wants solid sides past a passage in a cave, dashed only under the gate itself. Both ways go on from rock tunnels with solid walls and start at the same wooden gate; the gate's box is 2.5 yalms deep, about 4 px, but floor-4 is dashed over its whole 36 px. In 3D (--of zone) rock lies over floor-4 up to about px 1300, and then there are only trees and sky, which call for solid sides too. So floor-3 (data-covered=\"no\", solid, 928,878) is right and stays, whoever set it. Set data-covered=\"no\" on floor-4 (1299,864, J-7/c2) as well, so that the two look alike (Z-01). An editor's word for dashes on this zone would go before this."
     }
    ],
    "role": "cartographer",
@@ -417,7 +454,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The trunk rings show through the crowns of the trees",
@@ -453,6 +490,13 @@
       "wall-107",
       "floor-1"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-101 to wall-107 are in neither drawing.svg nor map.svg, and floor-1 has no hole left but the two blocks of rock inside the tunnel loops. All seven crowns, tree-1 to tree-7, are clean and the trees are still there."
     }
    ]
   }
