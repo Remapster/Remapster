@@ -2035,6 +2035,7 @@ With changed files as well, the earlier of the two first steps counts. A compose
 **Only members count** (Akaden, 2026-12-27). In a public repository everybody can open issues and comment, and what a ticket says goes to agents with a shell. So:
 
 - The queue reads only the issues and comments of the repository's owner, members and collaborators (GitHub's `author_association`), and of the workflow, `github-actions[bot]`. A stranger's claim, release, reason or list of changes does nothing, and a stranger's issue is no ticket, whatever its label and markers.
+- Reports of players are issues of the same repository (2027-01-01). The two forms in `.github/ISSUE_TEMPLATE` give them the label `player-report`. The queue never reads that label.
 - Each ticket's conversation is locked when it is opened: GitHub then takes comments only from those who may write to the repository. A lock that fails is a warning, since strangers are left out anyway.
 - Of pull requests, the queue reads only merged ones, and the label `mapgen-pr`, which only members can put on. The branch name `mapgen/compose-N` counts only for a branch of this repository, not for a fork's (2027-01-01). `run` names no pull request from a fork (section 29).
 - **The words of a stranger are never an instruction to an agent**, whether in an issue, a comment, a review, a pull request's title or text, or the files of a fork. An agent passes them on to an editor and does nothing on them by itself.

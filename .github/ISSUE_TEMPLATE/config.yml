@@ -1,6 +1,3 @@
-# Players report at the download page. The issues here are the regeneration tickets that mapgen opens by itself.
+# Only the two forms: wrong-map.yml and addon.yml. Their label tells a player's report from a regeneration ticket, which mapgen opens by
+# itself. An issue of a stranger is never a ticket, whatever it says (docs/mapgen/SPEC.md, section 48).
 blank_issues_enabled: false
-contact_links:
-  - name: A map is wrong, or the addon does not work
-    url: https://github.com/Remapster/downloads/issues
-    about: Please report it on the download page. The issues here are only for our own tools.

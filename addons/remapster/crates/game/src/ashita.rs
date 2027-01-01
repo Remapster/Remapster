@@ -389,7 +389,7 @@ macro_rules! method {
 method!(name() -> *const c_char { NAME.as_ptr() });
 method!(author() -> *const c_char { c"Akaden".as_ptr() });
 method!(description() -> *const c_char { c"Maps, drawn from vectors.".as_ptr() });
-method!(link() -> *const c_char { c"https://github.com/Remapster/downloads".as_ptr() });
+method!(link() -> *const c_char { c"https://github.com/Remapster/Remapster".as_ptr() });
 method!(version() -> f64 {
     // Ashita shows a number: 0.1.2 is 0.1.
     const TEXT: &str = concat!(env!("CARGO_PKG_VERSION_MAJOR"), ".", env!("CARGO_PKG_VERSION_MINOR"));

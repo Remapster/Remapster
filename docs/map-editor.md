@@ -4,7 +4,7 @@ Change the labels, stencils and shapes of a finished map by hand, in your browse
 
 You need about 3 GB of free disk space, and a GitHub account to send what you changed. You do not need the game or Claude.
 
-**Sending is for those who may write to this repository.** Anybody can try the editor, but **Send** and the lines under "Send it by hand" push a branch here, which GitHub refuses from everybody else. Is a map wrong and you cannot send it? [Report it](https://github.com/Remapster/downloads/issues).
+**Sending is for those who may write to this repository.** Anybody can try the editor, but **Send** and the lines under "Send it by hand" push a branch here, which GitHub refuses from everybody else. Is a map wrong and you cannot send it? [Report it](https://github.com/Remapster/Remapster/issues).
 
 - [Set up on Windows](#set-up-on-windows), once
 - [Set up on Linux](#set-up-on-linux), once
