@@ -37,65 +37,84 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "3e1d7a52ffde9947840170b051d9626f29aae690",
+    "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
+    "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+    "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+    "trim.json": "43a284dcc1b063b868dd523191d4aa5e75528e10",
+    "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "crystal-foot-open",
    "applies_to": {
     "box": [
-     960,
-     976,
-     1138,
+     966,
+     980,
+     1134,
      1108
     ]
    },
-   "id": "crystal-foot-open",
-   "text": "The walls of crystal in the two halls close the way, and their outline is the only line there. The floor runs on under them, and the hall walls (wall-1, wall-2, wall-3, wall-t12180, wall-tee0e1, ledge-t0d5c0) end open, to be covered by the crystals. The crystals must be drawn at their true places, or the hall edges stay open: west hall from 977,978 / 963,993 to 1136,1090 / 1122,1104.",
+   "text": "West hall (crystal-chain-walls): wall-17 is the remark's chain-wall-1, as the drawing takes no such name. It closes the hall on the middle line of the crystal, and the chain lies exactly on it, by these points: 970,985 979,997 991,1008 1006,1017 1010,1021 1020,1031 1030,1039 1040,1044 1052,1048 1061,1054 1074,1064 1083,1071 1096,1076 1109,1082 1117,1087 1130,1097. The hall walls, the pale wall-2 and the boulder end on it; nothing is open any more. Its two ends, 970,985 to 979,997 and 1117,1087 to 1130,1097, stick out into the rock on purpose, as far as the crystal does: the chain is to cover them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
+   "id": "crystal-foot-open-east",
    "applies_to": {
     "box": [
-     1240,
+     1238,
      1120,
-     1372,
+     1374,
      1160
     ]
    },
-   "id": "crystal-foot-open-east",
-   "text": "The same in the east hall: the crystal spans 1242,1125 to 1370,1146 and sags to y 1159 in the middle. It covers the open wall ends and the bare floor edges at both sides.",
+   "text": "East hall: wall-18 is the remark's chain-wall-2, on the middle line of the crystal, by these points: 1242,1135 1256,1135 1268,1139 1282,1145 1292,1148 1306,1148 1320,1147 1332,1145 1344,1140 1356,1136 1365,1135 1370,1135. The hall walls and the pale wall-3 end on it at 1256,1135 and 1365,1135. Its short ends past these two points stick out into the rock on purpose, under the chain.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
+   "id": "behind-crystals",
+   "meant": true,
    "applies_to": {
     "box": [
-     984,
-     992,
-     1368,
-     1138
+     978,
+     994,
+     1064,
+     1056
     ]
    },
-   "id": "behind-crystals",
-   "text": "The cave floor behind both hall crystals is out of reach. It is drawn as floor, and its walls wall-2 and wall-3 are at half opacity on purpose. A sliver of cave at 1100,1070, behind the crystal, is left out.",
+   "text": "The cave floor behind the west hall's crystal is out of reach, closed off by wall-17. It is drawn as floor, and its wall-2 is at half opacity on purpose. A sliver of cave at 1100,1070, behind the crystal, is left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -107,14 +126,14 @@
     ]
    },
    "id": "high-ground-lines",
-   "text": "The half-opacity lines round the plateau (wall-5 to wall-11) are the cliffs of the high ground the game map hatches, read from a 3D view of the uncut geometry. Nobody gets there, so they have no floor. The texture map does not show them. The gaps at 462-543,850-878 and 678-796,832-868 are for the two north crystals.",
+   "text": "The half-opacity lines round the plateau (wall-5 to wall-11) are the cliffs of the high ground the game map hatches, read from a 3D view of the uncut geometry. Nobody gets there, so they have no floor. The texture map does not show them. They run up to the two north chains and get no wall there (crystal-chain-walls): wall-5 and wall-6 meet at 462,869, wall-6 and wall-7 at 547,851, wall-7 and wall-8 at 680,845, wall-8 and wall-9 at 796,846. The chains should pass over these four points.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -159,12 +178,12 @@
    "applies_to": {
     "box": [
      994,
-     1028,
-     1014,
+     1019,
+     1022,
      1043
     ]
    },
-   "text": "The boulder of ledge-t0d5c0 stands half behind the crystal of the west hall. Its outline is open to the north-east, and the hole in floor-1 ends on a straight edge from 1005,1030 to 1012,1039. The crystal has to cover that edge and both line ends. If a bare straight edge shows there, tell the cartographer: the outline then needs closing.",
+   "text": "The outline of the boulder ledge-t0d5c0 now ends on wall-17 at 1010,1021 and 1020,1031, as crystal-chain-walls asks, and its hole in floor-1 closes along that wall. The rock itself is shorter, about 996,1030 to 1012,1041: the outline is drawn longer on purpose, to reach the middle line.",
    "for": [
     "decorator",
     "reviewer"
@@ -184,6 +203,26 @@
     ]
    },
    "text": "wall-16 is a thick tree trunk people walk round (F005), no hole to fall into, so it has no mark and no fill. wall-4 was bent south-east here on purpose, to the edge of the floor data, so that the floor between them stays open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "behind-crystal-east",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1254,
+     1120,
+     1368,
+     1150
+    ]
+   },
+   "text": "The same in the east hall: cave floor nobody reaches, closed off by wall-18, its wall-3 at half opacity on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -223,6 +262,22 @@
    },
    "outputs": {
     "drawing.svg": "2391e7027afe0cfb082ce54d3d91840b55eafc69"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "3e1d7a52ffde9947840170b051d9626f29aae690",
+    "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
+    "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+    "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+    "trim.json": "43a284dcc1b063b868dd523191d4aa5e75528e10",
+    "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+   },
+   "outputs": {
+    "drawing.svg": "74f25620c687fe15ee741b211076dc8a71dd6718"
    }
   }
  ]

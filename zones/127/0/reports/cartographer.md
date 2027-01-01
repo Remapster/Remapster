@@ -1,19 +1,24 @@
-# Cartographer, 127/0, round r0 (regeneration ticket)
+# Cartographer, 127/0, round r1 (regeneration ticket)
 
-## ticket-2026-12-31
+## This round
 
-- F005, the trunk in F-7: drawn as a small closed natural outline (wall-16), with no floor inside. wall-4 cut the corner beside it and left almost no floor between the two, so it now follows the floor data there, up to about 2.5 px from where it was.
-- The four boulders: their outlines are as they were. The floor ran on under them, so it now has a hole in each, and bare paper shows inside (F-05). The fills rock-1 to rock-4 (F004) are the decorator's to take out; I did not touch them.
+- crystal-chain-walls and F008: each hall is closed by one natural wall on the middle line of its crystal, wall-17 in the west and wall-18 in the east. They are the remark's chain-wall-1 and chain-wall-2: the drawing's check refuses those names. The hall walls, the pale walls behind and the boulder in H-8 end on them, and the floor edge follows.
+- The cliff lines wall-5 to wall-9 run up to the course of the two north chains, which get no wall.
+- F006: the sides of the way past the Qufim Island exit are solid and fade out, as it lies in a cave.
 
-Nothing else in the drawing changed.
+## Round r0, unchanged
+
+- F005: the trunk in F-7 is wall-16, with no floor inside; wall-4 bends round it.
+- ticket-2026-12-31: bare paper in the four boulders, by holes in floor-1.
 
 ## Checks
 
-- reach and doors: nothing to report.
-- lint names 12 loose ends. None is new: they are the ends the crystals cover and the open ends of the far cliffs.
-- drops names three short ones without a line, 1.2 to 2.2 yalms long, at the plateau's north wall and in G-9. I left them as they were and did not look at them closely.
+- lint: 6 loose ends. Four are the ends of wall-17 and wall-18 in the rock, which the chains are to cover; two are the far cliffs, as before.
+- reach: the exit is reachable. It names two islands, the cave floor behind the crystals, which nobody reaches: meant, and in the handoff.
+- drops: the same three short ones as in r0, not looked at closely.
 
 ## Unsure of
 
-- The boulder ledge-t0d5c0 stands half behind the west hall's crystal. Its hole ends on a straight edge that the crystal has to cover. My preview has no crystals, so I could not check it.
-- From earlier, and still so: where the covered ways begin and end in the east, and the far cliffs, read by eye, may be a few px off.
+- The boulder in H-8 is drawn about 10 px longer than the rock, so that it reaches the middle line of the crystal as the remark asks.
+- My preview has no chains, so I could not see whether they cover the wall ends in the rock, nor whether the north chains pass over the points where the cliff lines meet. F007 says the north-west one may lie farther out than the remark's "about".
+- From earlier: where the covered ways begin and end in the east, and the far cliffs, read by eye, may be a few px off.

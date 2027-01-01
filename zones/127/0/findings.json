@@ -446,6 +446,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "nobody has worked on it yet and the map is unchanged: both sides of floor-5 are still dashed from x 1603 to about x 1640"
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-5 has data-covered=\"no\". In the preview both sides go on solid past the exit and fade out at the open end. The 3D view from 1595,1120 to the east shows the rock roof and no gate. wall-12 to wall-15 stay dashed.",
+     "changed": [
+      "floor-5"
+     ]
     }
    ]
   },
@@ -515,6 +525,29 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both halls are closed by a natural wall on the middle line of the crystal, measured between its two edges in the texture map: wall-17 in the west hall (the remark's chain-wall-1), 970,985 to 1130,1097, and wall-18 in the east hall (chain-wall-2), 1242,1135 over 1292,1148 and 1306,1148 to 1370,1135. The names chain-wall-1 and chain-wall-2 are refused by the check of the drawing, which takes only a kind and a number. wall-1, wall-t12180 (both ends), wall-tee0e1, the pale wall-2 and wall-3 and both ends of the boulder ledge-t0d5c0 now end on points of these lines. floor-1 and its hole for the boulder follow them, so no bare floor edge is left. wall-5 to wall-9 run up to the course of the north chains. The three handoffs are brought in line.",
+     "changed": [
+      "wall-17",
+      "wall-18",
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-t12180",
+      "wall-tee0e1",
+      "ledge-t0d5c0",
+      "floor-1",
+      "wall-5",
+      "wall-6",
+      "wall-7",
+      "wall-8",
+      "wall-9"
+     ]
     }
    ]
   }
