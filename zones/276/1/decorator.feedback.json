@@ -18,6 +18,15 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "teleport-names-follow",
+   "by": "remy",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "Two teleports stand at new places, measured in the game's files: Sih Gates at (1684,760) px instead of (1689, 771), and Woh Gates at (468,952) px instead of (471, 960). Move the anchors of teleport-sih and teleport-woh there, so that both names stay beside their markers as before. Nothing else changes.",
+   "why": "Pull request 2014 moved the markers in zones/276/exits.json; the names still stand at the old places.",
+   "units": "map"
   }
  ]
 }
