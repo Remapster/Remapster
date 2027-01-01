@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "169/2",
- "next_id": 10,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -187,6 +187,53 @@
     "decorator:channel-drop-arrows": "followed"
    },
    "summary": "The three new remarks are followed: the lower corridor runs on under the long stairs into the round room, the treads stand in the gaps of its dashes, and each side of both big channels has a small red arrow at a real gap in its kerb. The sunken floors of the round halls and the five ends of the canals are now ponds, as the data has water there. I found nothing new, and both older low findings are settled."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T04:08Z",
+   "reviewed": {
+    "decor.svg": "de2d76bf11149e0516c67bf44d1fa69f7819c64f",
+    "drawing.svg": "604f057daa4eb21606d4bf1a59ac94282d52a589",
+    "labels.json": "446ff2152a4695a40eeb6d2e99068d78b44fd03b",
+    "map.svg": "10b2dfd89d01721ba87dcc6d8bfa2745f393e88c"
+   },
+   "coverage": {
+    "F-6": "the way to map 1 at (832, 800) runs on west and fades out open",
+    "G-6": "north round room with its pillar, open to the tunnel; the way west is open",
+    "F-7": "the tunnel bends south with both sides whole",
+    "G-7": "the tunnel runs under the bridge ledge-3 into the north channel; the stairs into the channel are open at the foot",
+    "H-6": "the exit way goes straight north and fades below the arrow; stairs round both bends are clear",
+    "H-7": "the channel end at (998, 864) has no pond now, but is paler than the channel beside it; both round rooms are open, warp pad drawn",
+    "I-7": "corridor leads into the walkways round the canal; the channel end at (1120, 921) is dry floor, paler than the channel",
+    "D-8": "the way to map 1 at (576, 1056) fades out open to the west",
+    "E-8": "the tunnel turns south, both sides whole",
+    "D-9": "two round rooms with pillars, both narrow mouths open, full strength",
+    "E-9": "tunnel forks are open, no line across, same darker tone throughout",
+    "F-8": "both ways to map 1 fade out open; stairs lead into the canal from the alcove",
+    "G-8": "no pond and no pit in the round hall: all four sunken floors are floor, both kerb gaps open without a shore line, faint lines under the walkways",
+    "F-9": "the channel end at (800, 1126) is dry floor in the channel's tone; stairs down to the west hall clear",
+    "G-9": "west stairs of the middle hall whole round the bend, the west hall's corner floors are reached by the short flights",
+    "H-8": "the lower corridor runs on dashed under the long stairs into the round room, no line across its mouth; the doors of the furnished room are open",
+    "I-8": "canal corner whole, the stairs from the alcove open into it; the way to the east hall is clear",
+    "H-9": "no pond and no pit in the south-east round hall: four sunken floors are floor, both kerb gaps open without a shore line",
+    "I-9": "the channel end at (1120, 1113) is dry floor in about the channel's tone; stairs into the canal open at the foot",
+    "J-8": "small red arrow points east into the channel, kerb and steps stay readable; the tunnel joins the channel under the walkway",
+    "J-9": "small red arrow points west into the channel; the south tunnel joins under the walkway, kerbs whole",
+    "E-10": "round room with its pillar, mouth open to the north",
+    "F-10": "the west tunnel joins the channel under the walkway; small red arrow points south into the channel, kerbs readable",
+    "G-10": "small red arrow points north into the channel; the channel end at (922, 1312) is dry floor, paler than the channel; round room east of the hall open",
+    "H-10": "stairs into the south canal open at the foot, the bridge and the tunnel behind it clear",
+    "G-11": "plain round room, open to the north",
+    "H-11": "round room with its pillar, mouth open",
+    "I-10": "the south tunnel forks twice, every opening clear",
+    "J-10": "round room with its pillar, narrow mouth open"
+   },
+   "remarks": {
+    "cartographer:canal-is-dry": "followed",
+    "decorator:canal-is-dry": "followed"
+   },
+   "summary": "The map is dry again: no pond, pit or shore line is left, and the eight sunken floors of the two round halls and the five channel ends are plain floor, with all four kerb gaps open. The corridor under the long stairs and the four red arrows of the last run are still there. Nothing is wrong for a role; one low blemish of tone goes to compose."
   }
  ],
  "findings": [
@@ -672,6 +719,37 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the west tunnels, their round rooms, the west hall's channel and the round room at (928, 1248) are now darker than the walkways, like the north and south tunnels"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "compose",
+   "cell": "H-7/b2",
+   "box": [
+    995,
+    859,
+    1001,
+    869
+   ],
+   "ids": [
+    "ledge-t29941.1",
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "Three channel ends are paler than the channel, though they lie deeper",
+   "text": "The end of the north channel, between ledge-t29941.1 and ledge-1, lies about 2 yalms deeper than the channel bed beside it (handoff channel-end-1), but its floor is paler: about (231, 203, 148) against (221, 192, 138) in the channel on the finished map. Lower floor should not be lighter than the floor beside it (H-01), and a patch this small, about 15 square yalms, has no tone of its own (H-04). Right: the same tone as the channel. Perhaps the small patch gets the main floor's tone; I have not checked how compose decides. The ends at (800, 1126) and (1120, 1114) already have nearly the channel's tone. Also in: I-7 at (1120, 921), G-10 at (922, 1312).",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
