@@ -20,13 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "59276e3050207e8ea65a1c60407c58a17cc55737",
+    "drawing.svg": "b53a38ae76c49c01e297251f3a7b66316edaecce",
+    "edges.geojson": "bb562b74649e1a07f6c066e62d1c0b5d0093142e",
+    "features.geojson": "e8e2078630ecf43714cf7ea29644a95e7c3931ee",
+    "frame.json": "9ad74b616ba54ee55ab24990cbdee9d6dfa7258b",
+    "trim.json": "7f91248560f15b0555889ae61533266075343467",
+    "walkable.geojson": "a997db73c8e215f4bf60688b6ebc380f79f5731e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "nothing-to-name",
-   "meant": true,
-   "text": "The game map prints no name and draws no landmark or water on this map, and there is no exit to another zone. So labels.json is empty and the decor is the two one-way signs only.",
    "applies_to": {
     "box": [
      780,
@@ -35,16 +51,17 @@
      1300
     ]
    },
+   "id": "nothing-to-name",
+   "meant": true,
+   "text": "The game map prints no name and draws no landmark or water on this map, and there is no exit to another zone. So labels.json is empty and the decor is the two two-way arrows only.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "one-way-signs",
-   "text": "The game map does not show the two drops of 10 yalms (ledge-101, ledge-102). Each has the one-way sign at 65 % of its size (L-06), as the ways are only about 34 px wide.",
    "applies_to": {
     "box": [
      840,
@@ -53,16 +70,16 @@
      1130
     ]
    },
+   "id": "two-way-arrows",
+   "text": "Changed for ticket-2026-12-31 (F002): drop.west-pocket and drop.south now have the two-way arrow (E-09) in place of the one-way sign, at 65 % of its size (L-06), as the ways are only about 34 px wide. In 3D the same stump with a long vine hangs down the rock face at each, nearly to the lower floor, and E-09 calls a rock face with a vine a climb. NOT CHECKED: the comparison with the five climbs of 270/1 that the remark asks for. This sandbox opens 271/12 only. Please compare before you close F002: ./mg view 271/12 --at 880,1024 --yaw 90 --pitch 25 --gamma 1.8 and --at 957,1112 --yaw 0 --pitch 20 --gamma 1.8 beside the climbs of 270/1. If another thing hangs there, the one-way signs come back. The data does not say whether people can climb here. The ids still begin with drop. so that F002 finds them. The game map does not show the two ledges (ledge-101, ledge-102).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "slopes-not-stairs",
-   "text": "The floor falls by about 10 yalms in three tunnels, near (1080, 910), (835, 945) and (1143, 1230). The texture has no lines across the climb there, only rock floor: they are ramps, so no stairs are drawn (F-08).",
    "applies_to": {
     "box": [
      815,
@@ -71,6 +88,8 @@
      1255
     ]
    },
+   "id": "slopes-not-stairs",
+   "text": "The floor falls by about 10 yalms in three tunnels, near (1080, 910), (835, 945) and (1143, 1230). The texture has no lines across the climb there, only rock floor: they are ramps, so no stairs are drawn (F-08).",
    "for": [
     "reviewer"
    ],
@@ -79,8 +98,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ways-past-hook",
-   "text": "To check: past the four northern passages (floor-101 to floor-104) the pale way bends sharply sideways, at (965, 768), (870, 835), (805, 900) and (1195, 832). The game map lets these tunnels fade out nearly straight, without a bend. If the bend is the true shape on the next map it may stay; ending the floor before the bend would look more like the game map (E-02 asks for at least 32 px).",
    "applies_to": {
     "box": [
      779,
@@ -89,6 +106,8 @@
      928
     ]
    },
+   "id": "ways-past-hook",
+   "text": "To check: past the four northern passages (floor-101 to floor-104) the pale way bends sharply sideways, at (965, 768), (870, 835), (805, 900) and (1195, 832). The game map lets these tunnels fade out nearly straight, without a bend. If the bend is the true shape on the next map it may stay; ending the floor before the bend would look more like the game map (E-02 asks for at least 32 px).",
    "for": [
     "cartographer",
     "reviewer"
@@ -113,6 +132,24 @@
    },
    "outputs": {
     "decor.svg": "190802b0549a742d480cb808144e8bad8e9d4f32",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "59276e3050207e8ea65a1c60407c58a17cc55737",
+    "drawing.svg": "b53a38ae76c49c01e297251f3a7b66316edaecce",
+    "edges.geojson": "bb562b74649e1a07f6c066e62d1c0b5d0093142e",
+    "features.geojson": "e8e2078630ecf43714cf7ea29644a95e7c3931ee",
+    "frame.json": "9ad74b616ba54ee55ab24990cbdee9d6dfa7258b",
+    "trim.json": "7f91248560f15b0555889ae61533266075343467",
+    "walkable.geojson": "a997db73c8e215f4bf60688b6ebc380f79f5731e"
+   },
+   "outputs": {
+    "decor.svg": "c0ad1fd8c89f05e3edd9f16dd37ba503812ec031",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
