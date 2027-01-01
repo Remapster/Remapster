@@ -41,6 +41,48 @@
     "E-10": "south wall wall-1 right; pier jog as in I-8"
    },
    "summary": "The map reads well: one way in from Ru'Aun Gardens, a straight corridor with two short flights of steps, and the round arena with its stage and three pillars. Walls, openings, exit and steps agree with the heights and the texture. Only one blemish: the corridor keeps every small pier as a jog."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:57Z",
+   "reviewed": {
+    "decor.svg": "e0aed3bda8a99a8353ba447657d96561e7a8df7d",
+    "drawing.svg": "d87fe2f810b90bd476f60a12c84497dc83b16f11",
+    "labels.json": "2688599bd9f6cbd4b2b0a1a4438b614294ba98ac",
+    "map.svg": "5ba2108b6623011e7f0dbf6aef6167ccbad86ba3"
+   },
+   "coverage": {
+    "K-6": "rim wall-2 and wall-te39af join at (1389,777); the north-west pillar front is closed, clean",
+    "L-6": "rim wall-2 runs on without a gap, stage edge thinner than the wall, clean",
+    "K-7": "pillar front closed with floor left beside the stage, rails and step lines meet the stage edge, clean",
+    "L-7": "stage edge whole, east pillar front closed, floor between them, clean",
+    "M-6": "rim corner at (1613,826) joined, bare paper outside, clean",
+    "M-7": "east pillar and rim wall-3 join at (1639,905), the outer traced line is moulding and rightly left out",
+    "I-7": "only the north wall in the south-east corner, straight, clean",
+    "J-7": "north wall straight up to the arena corner (1316,923), no pier jog left",
+    "I-8": "both corridor walls straight, no pier jog left, floor up to the lines",
+    "J-8": "south wall straight to the arena corner (1341,1001), the corridor opens into the arena with no line across",
+    "K-8": "south pillar front closed; its tip lies about 5 px from the stage edge, people walk over that edge so no way is shut; rails and steps clean",
+    "L-8": "rim wall-3 whole, south pillar joins it at (1469,1063), stage edge clean",
+    "M-8": "rim corner at (1622,988) clean, bare paper outside",
+    "F-8": "north wall clips the corner, straight, step lines end at it",
+    "G-8": "north wall straight where the pier at (920,1056) stepped in before",
+    "F-9": "both flights run from wall to wall on the straight walls, wall-1 and wall-t02749 join at (782,1183)",
+    "G-9": "south wall straight, last step lines end on it, clean",
+    "H-8": "both walls straight, no pier jog left, floor up to the lines",
+    "H-9": "south wall straight, the traced moulding line further out is rightly left out",
+    "C-9": "only the north wall in the south-east corner, straight, clean",
+    "D-9": "north wall straight, no pier jog left",
+    "C-10": "the narrowing at the west door is kept on both sides, the way is open there and fades out with dashed sides, arrow beside it",
+    "D-10": "south wall straight, no pier jog left",
+    "E-9": "north wall straight, first step lines end at it, clean",
+    "E-10": "south wall straight, no pier jog left, moulding line rightly left out"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: no pier jog is left from C-10 to J-8, each side is one straight line, and the narrowing at the west door stays"
+   },
+   "summary": "The map reads well: one way in from Ru'Aun Gardens, a straight corridor with two short flights of steps, and the round arena with its stage and three pillars. The corridor's walls are now one straight line along each side, as the ticket asks, and the narrowing at the west door is kept. Nothing new to raise."
   }
  ],
  "findings": [
@@ -62,7 +104,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Twelve pier jogs of half a yalm in the corridor walls",
@@ -88,6 +130,13 @@
       "wall-t02749",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both corridor walls and floor-1 run straight, north from (384,1226) to (1316,923) and south from (410,1304) to (1341,1001); all twelve jogs are gone, the steps end on the new lines, and the narrowing at the west door is unchanged."
     }
    ]
   }
