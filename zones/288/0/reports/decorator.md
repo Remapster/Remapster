@@ -1,18 +1,15 @@
 # Escha - Zi'Tah, map 288/0, decorator, r0
 
-There were no remarks or findings for the decorator. This run is for the regeneration ticket about the cartographer's remark hollows-with-water.
+## Remarks and findings
+- ticket-2026-12-31 and F005: Qufim Island now has a thin slanted leader, from just above the name at (674, 1286) to its teleport at (717, 1235). The name has not moved. The leader crosses only the glade's edge, wall-2, and keeps west of the covered way's dashed side. The part of the remark about the edge is the cartographer's.
 
-## Changed
-- Eleven ponds are filled with the pond colour: the eight halves of the four hollows the remark names (pond-32 to pond-39), and three small ones that the cartographer added from the data (pond-40 at F-8, pond-41 at G-9, pond-42 at H-11). The root across each of the four stays floor.
-- tree-15 is a little smaller and 3 px farther west, so that its crown keeps off pond-42.
-- The name Qufim Island, new on this map and placed by mg, moved 4 px west, off tree-12.
-- The older handoff that called the four hollows dry pits is taken back.
+## Changed because the edge moved in
+- trunk-4, the crystal cluster at F-8, covered most of the mouth of the narrow way beside it. It moved about 5 px east and is a little smaller.
 
 ## As before
-- 20 giant trees, 40 crystal clusters and the great tree east of the east clearing. No stairs and no zone exits.
+- All other trees and crystals, the great tree and the eleven ponds, whose edges have not moved. No stairs and no zone exits.
 
 ## Unsure
-- The three small ponds are not named in the remark. Whether people walk round them or wade through is not known.
-- Qufim Island stands 56 px from its teleport, without a leader, with the wall and the covered way between. I kept it near where mg placed it; the nearer places found need two lines of text or a leader across a wall.
-- The crowns of tree-15 and tree-16 cover a piece of the narrow south way. It can be seen on both sides of each.
-- The great tree is in the data, not on the game map. The west side of its trunk is estimated, as the ground hides it.
+- The crowns of tree-15, tree-16 and tree-17 cover parts of the narrow way at H-11 and I-11, which is narrower now than before. It can be seen on both sides of each. The game map's crowns cover it too, so I left them.
+- Whether people walk round the three small ponds or wade through is not known.
+- The great tree is in the data, not on the game map. The west side of its trunk is estimated.
