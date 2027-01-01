@@ -67,6 +67,25 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "3deeb4680dd9af04018f6ff2be413b1ebb0de4c6",
+    "drawing.svg": "5b256a6edcbff2ae387b192399160b202e3e1407",
+    "edges.geojson": "99ba5d5675d882e6fdf89afccf7bd14f878db34b",
+    "features.geojson": "5257b1b266d9679f1d4b9c91d814324036b1ba20",
+    "frame.json": "27388d01dfe692a181a43cfc98894899cd0ccbe8",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "062706342a5032a376fcd4a2c57370ba1128e633"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -80,13 +99,13 @@
     ]
    },
    "id": "boats-l6-drawn",
-   "text": "L-6, by the remark l6-north-boat: two wrecked boats are drawn, the western and the eastern one, in front of the wall that closes the way. The northern one, at about (1475, 699), lay behind that wall and is taken out. Each hull is 1 to 3 px larger than in the data, because at true size its outline closes up. Their outlines touch the side walls: in the data too the wrecks and rocks reach from wall to wall. The game map does not show the boats, and still shows the way going on north.",
+   "text": "L-6, by the remark l6-north-boat: two wrecked boats are drawn, the western and the eastern one, in front of the wall that closes the way. The northern one, at about (1475, 699), lay behind that wall and is taken out. After F001 each is one plain, pointed hull, clear of the walls and of the other boat. They are simplified and not exact: in the data the wrecks and rocks reach from wall to wall, and the slivers of floor beside the hulls are no way through. The game map does not show the boats, and still shows the way going on north.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -161,6 +180,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     808,
+     776,
+     1352,
+     1172
+    ]
+   },
+   "id": "no-teleport-names",
+   "text": "After F002 the three teleport names of the original, 103/0, are taken out: Abyssea - Misareaux, Lufaise Meadows and Dynamis - Valkurm. This zone's data has none of these teleports. The brief lists a way to Valkurm Dunes (103) at (964, 936), set by hand and without an id; it has no name on the map, as F002 asks to put nothing in their place.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -249,6 +286,24 @@
    "outputs": {
     "decor.svg": "4af507fc671fbb281b5540b2b7b87d6fe5d284a5",
     "labels.json": "52fbe5add9cb7c4f4163731c3270036d94cf85a6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "3deeb4680dd9af04018f6ff2be413b1ebb0de4c6",
+    "drawing.svg": "5b256a6edcbff2ae387b192399160b202e3e1407",
+    "edges.geojson": "99ba5d5675d882e6fdf89afccf7bd14f878db34b",
+    "features.geojson": "5257b1b266d9679f1d4b9c91d814324036b1ba20",
+    "frame.json": "27388d01dfe692a181a43cfc98894899cd0ccbe8",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "062706342a5032a376fcd4a2c57370ba1128e633"
+   },
+   "outputs": {
+    "decor.svg": "026ae6a3a6aa18e8b0ebe30f0b5dc2abb3f5e155",
+    "labels.json": "fb00f41b096812c0adbba994012bda5356dbcb31"
    }
   }
  ]
