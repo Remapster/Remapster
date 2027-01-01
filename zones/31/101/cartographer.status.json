@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "626cea6e50b84898fe406dc4d8cc64af9d91bbc2",
+    "edges.geojson": "de42c5c80d1592681f456197a32266852984de13",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "b2e47cf4a1d756dc701a8701304595afadce689c",
+    "trim.json": "4a8ef331498109ee542b56f6f5b20bb16e59fee5",
+    "walkable.geojson": "50dc343c989ccd3220ee82d001b738d3e351e798"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "arena",
-   "text": "The reached floor: the grass disc (-2 yalms), the stone steps at its east rim and the lower cave (about 0) with its closed chamber. The data has no exit, so the rim has no opening. It is meant that nothing leads out.",
    "applies_to": {
     "box": [
      983,
@@ -33,7 +49,9 @@
      1182
     ]
    },
+   "id": "arena",
    "meant": true,
+   "text": "The reached floor: the grass disc (-2 yalms), the stone steps at its east rim and the lower cave (about 0) with its closed chamber. The data has no exit, so the rim has no opening. It is meant that nothing leads out.",
    "for": [
     "decorator",
     "reviewer"
@@ -43,8 +61,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "gap",
-   "text": "The black gap round the disc is a pit (W-12, data-pit): the bottom is a black plane at -32 yalms, and the 3D view from the rim shows black. No unseen wall is recorded along the rim, and nobody has tried it in the game. The closed shapes in it are free rock pillars, bare paper inside (F-05). The disc meets the south cliff from x 1077 to 1110, so the pit is in two parts.",
    "applies_to": {
     "box": [
      877,
@@ -53,6 +69,8 @@
      1290
     ]
    },
+   "id": "gap",
+   "text": "The black gap round the disc is a pit (W-12, data-pit): the bottom is a black plane at -32 yalms, and the 3D view from the rim shows black. No unseen wall is recorded along the rim, and nobody has tried it in the game. The closed shapes in it are free rock pillars, bare paper inside (F-05). The disc meets the south cliff from x 1077 to 1110, so the pit is in two parts.",
    "for": [
     "decorator",
     "reviewer",
@@ -63,8 +81,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "west-terrace",
-   "text": "The west terrace (4 to 14 yalms) is drawn pale as a part nobody reaches (F-03), with its ledges and two side clefts. No way between it and the disc was found. If players do arrive there, its lines should have full strength.",
    "applies_to": {
     "box": [
      509,
@@ -73,7 +89,9 @@
      1206
     ]
    },
+   "id": "west-terrace",
    "meant": true,
+   "text": "The west terrace (4 to 14 yalms) is drawn pale as a part nobody reaches (F-03), with its ledges and two side clefts. Each cleft has two ledges across it, at drops of 3 to 4 yalms (ledge-9 to ledge-12); nobody is known to use them, so they need no arrow. No way between it and the disc was found. If players do arrive there, its lines should have full strength.",
    "for": [
     "decorator",
     "reviewer",
@@ -84,8 +102,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "north-cave",
-   "text": "The cave high in the north cliff (12 yalms) is pale: nobody was found to reach it. Its mouth is a drop to the gap, and it is closed at y 576 because the terrain ends there with no exit or passage.",
    "applies_to": {
     "box": [
      1084,
@@ -94,7 +110,9 @@
      828
     ]
    },
+   "id": "north-cave",
    "meant": true,
+   "text": "The cave high in the north cliff (12 yalms) is pale: nobody was found to reach it. Its mouth is a drop to the gap, and it is closed at y 576 because the terrain ends there with no exit or passage.",
    "for": [
     "decorator",
     "reviewer"
@@ -104,8 +122,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "upper-cave",
-   "text": "Left out on purpose: the upper cave (P19, floor 16 yalms) lies right over the lower cave, with nearly the same outline, and nobody was found to reach it. Drawn as a bar it would hide the reached cave and dash its walls. This differs from the brief, which asks for a bar on floor-L1.",
    "applies_to": {
     "box": [
      1288,
@@ -114,6 +130,8 @@
      1091
     ]
    },
+   "id": "upper-cave",
+   "text": "Left out on purpose: the upper cave (P19, floor 16 yalms) lies right over the lower cave, with nearly the same outline, and nobody was found to reach it. Drawn as a bar it would hide the reached cave and dash its walls. This differs from the brief, which asks for a bar on floor-L1.",
    "for": [
     "reviewer",
     "editor",
@@ -124,8 +142,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "steps",
-   "text": "Stone steps lead from the disc up into the lower cave, climbing east from about -2 to 0 yalms. The floor is left plain there.",
    "applies_to": {
     "box": [
      1277,
@@ -134,6 +150,8 @@
      1042
     ]
    },
+   "id": "steps",
+   "text": "Stone steps lead from the disc up into the lower cave, climbing east from about -2 to 0 yalms. The floor is left plain there.",
    "for": [
     "decorator"
    ],
@@ -142,8 +160,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "outer-rock",
-   "text": "No floor is drawn for the bare rock strips in the far west, the small shelves on the cliffs and the cliff tops: steep or unreached rock. The straight stepped outline of the black plane is no wall. The boulder at the terrace's southwest is drawn; the high one northwest of it, wedged in the outer cliffs, is not.",
    "applies_to": {
     "box": [
      416,
@@ -152,6 +168,8 @@
      1472
     ]
    },
+   "id": "outer-rock",
+   "text": "No floor is drawn for the bare rock strips in the far west, the small shelves on the cliffs and the cliff tops: steep or unreached rock. The straight stepped outline of the black plane is no wall. The boulder at the terrace's southwest is drawn; the high one northwest of it, wedged in the outer cliffs, is not.",
    "for": [
     "decorator",
     "reviewer"
@@ -175,6 +193,22 @@
    },
    "outputs": {
     "drawing.svg": "eb8223be42fd0b125a6ca7eba7f354055ecfdcab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "626cea6e50b84898fe406dc4d8cc64af9d91bbc2",
+    "edges.geojson": "de42c5c80d1592681f456197a32266852984de13",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "b2e47cf4a1d756dc701a8701304595afadce689c",
+    "trim.json": "4a8ef331498109ee542b56f6f5b20bb16e59fee5",
+    "walkable.geojson": "50dc343c989ccd3220ee82d001b738d3e351e798"
+   },
+   "outputs": {
+    "drawing.svg": "a06f285464f0ea281ef9d06a38ab16fee43dbb15"
    }
   }
  ]
