@@ -2,7 +2,7 @@
 
 **How a map looks is in the style guide**, `.claude/skills/remapster-style-guide/`. This file is how mapgen works; where a sentence here says how something looks and the guide says otherwise, the guide counts (section 37).
 
-Status (2026-12-20): v2 is built, and maps are drawn with it: `mg run` takes a map from its data to its pull request (section 29). Later sections change earlier ones; each says what it changes, and what was removed is struck through. First drafted 2026-12-14, revised after review round 1. It replaces [SPEC-v1.md](SPEC-v1.md), which was built as steps 1-5 and produced Lower Jeuno attempt 1 (its report, `245-attempt-1.md`, left git with the other run reports in section 24; it is in the history).
+Status (2027-01-01): v2 is built, and 791 maps are drawn with it: `mg run` takes a map from its data to its pull request (section 29). The file grew with mapgen. Sections 0 to 20 are the plan for the first map, of 2026-12-14 to 12-16, and keep its words: "today", "this phase" and "the owner", who is Akaden. Later sections, nearly all with the day on which they were added, change earlier ones and say so. Where two differ, the later one counts. What was removed is struck through. The commands of today are in the [README of mapgen](../../tools/mapgen/README.md). First drafted 2026-12-14, revised after review round 1. It replaces [SPEC-v1.md](SPEC-v1.md), which was built as steps 1-5 and produced Lower Jeuno attempt 1 (its report, `245-attempt-1.md`, left git with the other run reports in section 24; it is in the history).
 
 **Removed 2026-12-19** (tooling plan, P2): `drawcheck` and `decorcheck` with their rounds, previews and calibration (`tests/calibrate.py`, `tests/scripted.py`); `check` as a step of the review loop (it is a report now, and `all` ends at `brief`); the decorator's stairs and door symbols (compose skips a `stairs` or `doors` group and names it in `compose.json` `decor_skipped`; `steps.gen.stairs` and `buildings.gen.doors` stay in the layer contract, empty); compose's stair ramps; `measure treads`; and criteria L2, L3, L4, L6, L8 and `decor` (L5 and L12 are recomputed from `svgread.py`). The only role check left is the surveyor's `extract cover`. Rooms are separate outlines, open at their doors, even where stacked rooms cross. Text that describes what was removed is struck through (~~like this~~) and kept for the record.
 
@@ -30,7 +30,7 @@ Height becomes part of the look. Higher floors are lighter and lower floors dark
 2. A drawing a reader would take for one of Spalose's maps: simplified ruled walls, clear crossings, stairs where there are stairs, and height read from light and dark.
 3. Every drawing is checked against measured data, so it stays true to the game.
 4. The build-time rules of v1 hold:
-   - What ships is the SVG. Today the addon loads PNGs from `addons/remapster/img/maps`. Rasterising `map.svg` into those PNGs is a later, separate step, and so is any runtime change.
+   - What ships is the SVG. Today the addon loads PNGs from `addons/remapster/img/maps`. Rasterising `map.svg` into those PNGs is a later, separate step, and so is any runtime change. (That was the first addon. The new one draws the maps from `map.svg` on the player's computer: section 41.)
    - Recast is fetched at build time, never vendored.
    - GordianXI-derived decoders (MIT) run only at build time inside `tools/`, marked with their origin.
    - Nothing from LandSandBoat is used.
@@ -103,7 +103,7 @@ zones/
     npcs.json, icons.json, ...     zone-wide files (none are written by mapgen yet; names reserved)
     zone.json                      the zone's maps (section 32)
     0/
-      frame.json                   the map's frame: record, transform, bounds, grids, levels, tiers
+      frame.json                   the map's frame: record, `s` (map units in a yalm), bounds, grids, levels, tiers
       heightmap.L0.webp .json      8-bit height per level (height grid), that level's min and max in the sidecar
       heightmap.L1.webp .json
       walkable.geojson             pieces, interiors, water, water beds (section 52) and unreached components per level, in map units
@@ -1064,6 +1064,8 @@ Added 2026-12-17. `tools/mapgen/agent/ximap.py` replaces the agents' `view.py`, 
 | `map` | the composed map; in a sandbox the last `compose --preview`, which now also leaves `preview/map.svg`, or in the reviewer's the `map.svg` agent-in places |
 | `floorplan`, `decor` | the drawing in its own style; the decor over the faded floorplan |
 | `texture`, `height`, `steps` | the place from above; the height on one Turbo scale for all layers (blue low, red high, white above the highest floor, grey nothing) with its key; the texture with the height steps over 1 yalm in blue |
+| `walls` | the texture map with the traced wall lines (section 30) |
+| `original` | the finished map of the original, for the reviewer of an alternate (section 46) |
 | `water` | the water seen from above, with the floorplan's lines |
 | `gamemap` | the game map, moved by its measured shift (512 to 2048 px at zoom 1) |
 | `gamemap-overlay`, `texture-overlay`, `height-overlay` | the floorplan's walls, hidden walls (dashed), rooms and ledges as red lines over each |
@@ -1116,13 +1118,13 @@ After the decorator the map is composed and the reviewer looks at it, cell by ce
 **Its output** is one round, `out/review-delta.json`:
 
 ```json
-{"format": "remapster-review-delta/1", "summary": "1 med", "notes": {"cartographer:westgate": "followed"},
- "new": [{"agent": "decorator", "cell": "G-5/d3", "box": [1100, 610, 1180, 650], "severity": "med",
+{"format": "remapster-review-delta/1", "summary": "1 medium", "remarks": {"cartographer:westgate": "followed"},
+ "new": [{"role": "decorator", "cell": "G-5/d3", "box": [1100, 610, 1180, 650], "severity": "medium",
           "category": "readability", "title": "East Gate label crosses the gangway", "text": "..."}],
  "changes": [{"id": "F003", "status": "fixed", "why": "the gap is closed"}]}
 ```
 
-`agent` is `surveyor`, `cartographer`, `decorator`, `data` or `compose`; `severity` `critical`, `high`, `medium` or `low`; `category` `missing`, `wrong`, `correctness`, `readability` or `design`. `remarks` answers every remark `round.json` asks about. An entry that cannot be taken is skipped and named in the reviewer's next message. A round that may have lost a medium or worse finding that way is sent again as the same review.
+`role` is `surveyor`, `cartographer`, `decorator`, `data` or `compose`; `severity` `critical`, `high`, `medium` or `low`; `category` `missing`, `wrong`, `correctness`, `readability` or `design`. `remarks` answers every remark `round.json` asks about. An entry that cannot be taken is skipped and named in the reviewer's next message. A round that may have lost a medium or worse finding that way is sent again as the same review.
 
 **The cells it looks at** (2026-12-20, `looked.py`). The first review of a run needs every drawn cell, but on an alternate the spots of section 46. Every later one needs the cells where the composed map changed since the last review (its drawing, decoration, labels and height shading, compared as pictures: `sandbox.changed_cells`), their neighbours, and the places of the open findings and of the editors' new remarks. Its message says which cells are there for which reason, and that it may open any other. An open finding's place is its own cell and the drawn cells in its box, not the empty paper under a large box (2026-12-21: 244's F003 made 81 needed cells of 34). When the session ends, mg reads its transcript and counts the cells whose pictures of the map were opened with Read. Listing a cell does not count. A picture counts at zoom 4 or closer, for every cell it shows whole when those are 6 at most, a wider one for its middle cell only.
 - A picture read before the session's last compaction does not count, unless in one of the last few messages the compaction keeps as they were (`preservedMessages` in its line): the compaction took it out of the reviewer's context (2026-12-20: in review 2 of 230 and 235 twelve blocks dropped out of context and were still counted). The transcript of one session is read from the review's first part on, so a compaction in a later part takes out the cells of the earlier ones too; cells counted in another session's transcript stay counted. The reviewer reads one picture per turn and writes its cells' words at once.
@@ -1152,7 +1154,7 @@ Its wording was tried on copies of finished maps whose faults an earlier check h
 
 **The loop.**
 1. A map never reviewed starts loop 1 with its first review.
-2. With a `critical`, `high` or `med` finding open for a role, every open finding goes out, low ones too, word for word in the round messages. The earliest role with one runs, then every later role, `compose`, and the reviewer again.
+2. With a `critical`, `high` or `medium` finding open for a role, every open finding goes out, low ones too, word for word in the round messages. The earliest role with one runs, then every later role, `compose`, and the reviewer again.
 3. With only low findings open, or none, the loop ends. The low ones go in the PR for the editors. A remark written while the reviewer worked gets another review first.
 4. A loop has at most 8 reviews. After the fixes for the 8th it ends, those fixes unreviewed.
 
@@ -1196,7 +1198,7 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 
 | launcher | how |
 |---|---|
-| `claude-p` (default where `claude` is) | `claude -p`, in the role's sandbox, with the role's agent definition, model and effort; the reviewer and the cartographer with an 800K auto-compact window (section 27) |
+| `claude-p` (default where `claude` is) | `claude -p`, in the role's sandbox, with the role's agent definition, model and effort; the reviewer, the zone reviewer and the cartographer with an 800K auto-compact window (section 27) |
 | `agent-tool` | the coordinator starts the agent itself with the message printed, then `advance <map> --done ROLE` (Codex) |
 | `fake` | canned outputs, for tests (`--fake DIR`) |
 
@@ -1210,7 +1212,7 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 
 **An editor's edit wins.** A map file an editor changed replaces the role's copy at the next refresh. One changed while the role works stops `agent-out`, which copies nothing and names both files; the role then runs again on the person's version.
 
-**What a role leaves** in `out/`: its outputs (`trim.json`; `drawing.svg`; `decor.svg` and `labels.json`), `replies.json` (section 27), `handoff.json`, `[{id, for, text, applies_to}]` for later roles, `reviewer` or `editor` (the whole list; unchanged, the last one stands, and `[]` clears it), and `notes.md`, kept as `reports/<role>.md`. Roles never write feedback files.
+**What a role leaves** in `out/`: its outputs (`trim.json`; `drawing.svg`; `decor.svg` and `labels.json`), `replies.json` (section 27), `handoff.json`, `[{id, for, text, applies_to}]` for later roles, `reviewer` or `editor` (the whole list; unchanged, the last one stands, and `[]` clears it), and `report.md`, kept as `reports/<role>.md`. Roles never write feedback files.
 
 **When something fails**, the same session gets the error word for word: a trim that fails its cover, an output that is missing or cannot be read. A failed `compose` goes to the role whose file it could not read, then through every later role. After 3 extra rounds of a role or step in a loop the run stops and the coordinator decides (22.7).
 
@@ -1234,7 +1236,7 @@ The surveyor has `extract` and `trim` (section 16): `extract rooms` and `cover` 
 
 **Small records** (2026-12-21). `mg wait` looks at a working session every second (`run.POLL`; it was 5 s, and 243 and 245 lost 22 to 24 s a run noticing a finished one late). A review's line in `run.json`'s `rounds` holds the time of the compose it reviewed (`compose_s`; it went to the review before, 234). A compose that fails, a role's preview too, has its line in the map's `log.txt` (`compose ... failed="..."`; 236's left none).
 
-**The heavy lock.** What loads a zone's geometry (a zone's cut, setup, the surveyor's agent-out with its cover and replay) runs under one lock per machine, `heavyLock` in `local.settings.json` (default `/tmp/remapster-heavy.lock`). Do not wrap `run` or `wait` in it. A wait for it of a second or more is in the run log (`lock-wait`) and in `run.json`'s steps (`lock wait`, with the role it was for and who held the lock). While mg holds it, the lock file names the holder: pid, map, role and since when. The light steps (compose, the reviewer's cells, the pictures of a zone's maps) do not wait for it ("Light steps" below). A role's time in the timings starts at its launch, not at its `agent-in`: the reviewer's cells come between.
+**The heavy lock.** What loads a zone's geometry (a zone's cut, setup, the surveyor's agent-out with its cover and replay) runs under one lock per machine, `heavyLock` in `local.settings.json` (default `/tmp/remapster-heavy.lock`, on Windows in `%LOCALAPPDATA%\Remapster\`). Do not wrap `run` or `wait` in it. A wait for it of a second or more is in the run log (`lock-wait`) and in `run.json`'s steps (`lock wait`, with the role it was for and who held the lock). While mg holds it, the lock file names the holder: pid, map, role and since when. The light steps (compose, the reviewer's cells, the pictures of a zone's maps) do not wait for it ("Light steps" below). A role's time in the timings starts at its launch, not at its `agent-in`: the reviewer's cells come between.
 
 **Settings of a PC** (Akaden, 2026-12-21; `config.py`). `mapgen.settings.json` at the repository root has the defaults. The same key in `local.settings.json` changes one for the PC: this checkout's file, else the main checkout's when this one is a git worktree. A value that is none stops `run`, `wait` and `advance` before they do anything, naming the file, the key and what it must be; `doctor` says so too. `mg config` shows the values, their files and the slots. A benchmark can later write its limits as those keys in the main checkout's `local.settings.json`.
 
@@ -1330,11 +1332,11 @@ Added 2026-12-19, asked by the owner: a picture of the textured geometry from a 
 
 Added 2026-12-22, the first part of the plan for zones with several maps. It changes the names in sections 3, 4 and 24.
 
-**A map is `<zone>/<id>`**, `<id>` the number the game gives the map. It is on every collision piece of the zone (0 to 31) and in the client's map records. A map we make ourselves, such as a lift's, gets a number from 101 up. The same name is used everywhere: `9/3` in commands, `zones/9/3/`, `runs/9/3/`, `cache/9/3/`, and `9-3` in branch and file names (`pipeline/9-3-1`, `2026-12-22-9-3.tar.xz`).
+**A map is `<zone>/<id>`**, `<id>` the number the game gives the map. It is on every collision piece of the zone (0 to 31) and in the client's map records. A map we make ourselves, such as a lift's, gets a number from 101 up. The same name is used everywhere: `9/3` in commands, `zones/9/3/`, `runs/9/3/`, `cache/9/3/`, and `9-3` in branch and file names (`mapgen/9-3-1`, `2026-12-22-9-3.tar.xz`).
 
 - `239` still works where a zone has one map to draw. Where it has more, the command lists them.
 - `151_1` still means Remapster's map 1, the way `addons/remapster/img/maps` names its pictures. The command says which map of the game that is. Where Remapster has one picture for two of the game's maps, or a map the game does not have, it says that instead.
-- The addon's `metadata/` and `img/` keep Remapster's numbers.
+- The first addon's `metadata/` and `img/`, which are not in this repository, have Remapster's numbers.
 
 **`zones/<zone>/zone.json`** lists the zone's maps. `mg zones [<zone> ...]` writes it from the client and the zone's `first-addon.json`, and keeps what the editors wrote.
 
@@ -2014,7 +2016,7 @@ Added 2026-12-24. When something that a finished map is composed from changes on
 - `--all`, `--type T,T` and `--event E,E` choose finished maps, alternates too. Values of one flag are "or", type and event together "and". `--type` goes by the type in `zone.json`, `--event` by the `theme` in `zones/world.json`. They go together with named maps. `--except M,M` takes zones and maps out again and always wins.
 - The finished alternates of a map are named in the output and taken with `--alternates`.
 - `--dry-run` shows the maps and what each would get, and writes nothing.
-- A zone without a `zone.json` is refused: the game has no map record of it, and a run takes a map's place and scale from that (`frame.py`). So 156 and 222 cannot run at all.
+- A zone without a `zone.json` is refused: the game has no map record of it, and a run takes a map's place and scale from that (`frame.py`). For a zone that the game has no map of, somebody writes it by hand first (section 32).
 - A third marker, `mapgen-asked`, has the reason, `fresh` and the named kind. A ticket that has the same one already gets nothing more, so a command that broke off can be given again. Two writes are at least a second apart, and a "too much" of GitHub is waited out; GitHub takes about 500 new issues and comments an hour. In the visible text the reason cannot format, mention or link anything, and in the marker it cannot end it. A reason that names the hand-drawn maps is refused, as in feedback.
 - A claimed ticket gets the comment too, but the run under way does not have it, and its merge closes the ticket. The command says so.
 
@@ -2085,8 +2087,8 @@ Added 2026-12-25. Akaden wants the torn, burnt edge of the hand-drawn maps, as s
 
 **Which maps.** All but the towns, as on the hand-drawn maps (the survey, `docs/ornaments/survey.md`). `edge.torn` goes by the type in `zone.json`: a `city`, and a `battlefield` with the look `city`, stays straight. That covers the [S] towns and the Dynamis versions of towns. The exceptions are named in `edge.py`:
 
-- straight all the same: Outer Ra'Kaznar [U1] (275), and Heavens Tower (242) and the Dynamis [D] towns (294 to 297), which have no `zone.json`;
-- torn all the same: the ships, ferries and airships (1, 3, 46, 47, 58, 59, 220, 221, 223 to 228) and Leafallia (281). They have the type `city`, and the survey does not count them among the clean maps. Mog Garden (280), which has no `zone.json`, is not in the survey either and is torn.
+- straight all the same: Outer Ra'Kaznar [U1] (275);
+- torn all the same: the ships, ferries and airships (1, 3, 46, 47, 58 to 60, 220, 221, 223 to 228) and Leafallia (281). They have the type `city`, and the survey does not count them among the clean maps. Mog Garden (280) and Celennia Memorial Library (284) are not in the survey either and are torn.
 
 The cloisters were clean only because they were unfinished, so they are torn. An alternate (section 46) goes by its own zone.
 
@@ -2348,7 +2350,7 @@ Added 2026-12-30, decided by Akaden and Spalose. How it looks is in the style gu
 - What is wrong in `by_hand` (an unknown key, a word for a number) is named, and the map is composed without signs.
 - The colour is the exit's `color` in `exits.json`. Without one a zone gets the first colour of `signs.COLOURS` that the map does not have yet. An editor sets it in `exits.json`.
 
-**For the map editor** (remy): `signs.read(bundle)` gives the file, `signs.work_out(bundle, repo, hand)` what the step would write for this `by_hand`, and `signs.drawn(bundle, tokens, repo, doc)` each sign, number and the box as SVG with its frame in px, by the file or by `doc`, such as a change not saved yet. Until the editor uses them, its page shows the names in `labels.json` and no signs; the composed map has them.
+**For the map editor** (remy): `signs.read(bundle)` gives the file, `signs.work_out(bundle, repo, hand)` what the step would write for this `by_hand`, and `signs.drawn(bundle, tokens, repo, doc)` each sign, number and the box as SVG with its frame in px, by the file or by `doc`, such as a change not saved yet. The editor shows the signs and moves them ([EDITOR.md](EDITOR.md)).
 
 **The addon** gets the brackets as shapes and the numbers and the box's names as label data (section 41).
 ## 58. The jumps: `jumps.py`, `zones/<zone>/jumps.json`

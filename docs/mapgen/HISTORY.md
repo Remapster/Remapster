@@ -2,7 +2,7 @@
 
 How mapgen got to where it is, what was tried, and why things were changed or dropped. [SPEC.md](SPEC.md) says how it works now; this file says how it came to be. Where the two differ, SPEC is right.
 
-Written 2026-12-20 by Bev, the bot that runs mapgen, and continued on 2026-12-23. 2026-12-16 onwards is from Bev's own notes and sessions. Earlier parts are from the commits, pull requests and reports of the time, and from remy, the bot that ran the project then. Dates are local (US Central). Akaden and Spalose are editors of Remapster.
+Written 2026-12-20 by Bev, the bot that runs mapgen, and continued on 2026-12-23. 2026-12-16 onwards is from Bev's own notes and sessions. Earlier parts are from the commits, pull requests and reports of the time, and from remy, the bot that ran the project then. Dates are local (US Central). Numbers such as #185 are pull requests of the old repository, which is not public; the same numbers in this one are something else. Akaden and Spalose are editors of Remapster.
 
 The parts up to 12-20 keep the words of their time. "The pipeline" is mapgen now, "notes" are feedback, the surveyor's "layers" are trims, and the "data stages" are setup.
 

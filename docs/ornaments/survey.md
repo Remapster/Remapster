@@ -1,5 +1,7 @@
 # Map ornament survey
 
+**This survey is of the hand-drawn maps of the first addon, as they were on 2026-12-14.** `addons/remapster/img` and `addons/remapster/metadata` below are folders of that addon. They are not in this repository, so the scripts named here that read them run only where somebody has put those folders back ([docs](../README.md)).
+
 The hand-drawn maps carry a lot on top of the floor plan: a title ribbon, a compass, the lettered grid, exit names with arrows, shop names on leader lines, puzzle hints, sea names in spaced capitals, handwritten notes. Generated SVG maps will need the same things. This page lists every kind I found, how often it appears, and whether a generator can produce it from game data, can produce half of it, or has to leave it to a person.
 
 The format for storing ornaments is in [`format.md`](format.md). The machine-readable generator rules are in [`ornament-rules.yaml`](ornament-rules.yaml).
@@ -49,7 +51,7 @@ The ornaments must not draw these a second time.
 
 ## Catalogue
 
-Each entry: what it looks like, its parts, typical text, where it sits, how often, examples (map and approximate centre in 2048 px), and the verdict. **auto**: data gives position and text. **partial**: data gives one of them, or candidates. **manual**: a person places it. Rule ids refer to [`ornament-rules.yaml`](ornament-rules.yaml). Crops are in [`examples/`](examples/) and are regenerated with [`make_examples.py`](../../tools/ornaments/make_examples.py).
+Each entry: what it looks like, its parts, typical text, where it sits, how often, examples (map and approximate centre in 2048 px), and the verdict. **auto**: data gives position and text. **partial**: data gives one of them, or candidates. **manual**: a person places it. Rule ids refer to [`ornament-rules.yaml`](ornament-rules.yaml). Crops are in [`assets/examples/ornaments/`](../../assets/examples/ornaments/) and are regenerated with [`make_examples.py`](../../tools/ornaments/make_examples.py).
 
 ### Map furniture
 

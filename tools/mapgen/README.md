@@ -20,7 +20,9 @@ Machine settings go in `local.settings.json` at the repository root (git ignores
 | `commitTrailer` | a line added to each of those commits |
 | `heavyLock` | the machine's lock for heavy steps (default `/tmp/remapster-heavy.lock`) |
 | `agentPlaces` | the machine's folder for the slots of the sessions (default `/tmp/remapster-agents`) |
-| `uiBind`, `uiPort`, `uiLock` | `mg ui`'s address (default `127.0.0.1`), port (default 8790) and lock (default `/tmp/remapster-ui.lock`) |
+| `uiBind`, `uiPort`, `uiLock` | `mg ui`'s address (default `127.0.0.1`), port (default 8790, any free one when that is taken) and lock (default `/tmp/remapster-ui.lock`) |
+
+On Windows, what is in `/tmp/` here is in `%LOCALAPPDATA%\Remapster\`.
 
 What an editor tunes for a PC has its defaults in `mapgen.settings.json`, which is committed. To change one on this PC, put the same key in `local.settings.json`; in a git worktree without that key, the main checkout's `local.settings.json` counts. `./mg config` shows the values in use, the file each comes from, and who has the slots now.
 
@@ -37,7 +39,7 @@ What an editor tunes for a PC has its defaults in `mapgen.settings.json`, which 
 
 Below, `<run>` is `<work root>/runs/<zone>/<id>/` and `<cache>` is `<work root>/cache/<zone>/<id>/`. The commands take a map as `<zone>/<id>`, `<id>` the number the game gives the map (`9/3`; `9-3` in branch and file names), or only the zone where it has one map (`246` is `246/0`). `151_1`, the way the first addon named its pictures, is the map with Remapster number 1: the commands look up the game's map in `zones/<zone>/zone.json` and say which it is ([SPEC section 32](../../docs/mapgen/SPEC.md#32-map-names-and-zonejson)).
 
-Three wrappers at the repository root work from any folder: `./mg` (mapgen), `./mgpy` (Python with the packages the tools need) and `./xi` (ximap).
+Three wrappers at the repository root work from any folder: `./mg` (mapgen), `./mgpy` (Python with the packages the tools need) and `./xi` (ximap). `./mg` runs in the repository root wherever you call it, so give it absolute paths.
 
 ## Commands
 
@@ -63,6 +65,7 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 | `./mg findings list\|reply\|render 246` | the map's findings |
 | `./mg decide 246 --what W --why Y --by WHO` | log a decision for the editors |
 | `./mg feedback 246`, `./mg stale 246` | check the feedback and status files; the roles whose inputs changed since they ran. Both list what waits for an editor's merge |
+| `./mg feedback pending 246 --role R --by WHO --what WHY` | note in a role's status file that its work waits for an editor |
 | `./mg feedback approve 246 --role R --by WHO --what ANSWER` | an editor's approval by hand; a merged PR needs none (SPEC 21) |
 | `./mg timings 246` | times and costs |
 | `./mg ui` | start the page that shows the runs (below) and print its URL; `run` and `wait` start it too |
@@ -70,6 +73,9 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 | `./mg fresh 246 --by WHO` | start the map over, keeping the editors' feedback, the findings and the places of the labels (`--force`, here and for `archive`: its session is dead) |
 | `./mg archive 246`, `./mg archive --sweep` | archive a run; every ended run whose map PR has merged, then prune old archives |
 | `./mg stop 246` | stop a run on purpose: its session is ended and not retried. `./mg run 246` goes on. `./mg stop 9` stops a zone run |
+| `./mg edit [246 9/3 ...]` | the map editor: change the labels, title, compass, signs, stencils and shapes of finished maps in the browser, and write remarks ([for editors](../../docs/map-editor.md), [for code](../../docs/mapgen/EDITOR.md)) |
+| `./mg build 82`, `./mg patch 82 [--update]` | of an alternate: build its `drawing.svg` and `decor.svg` from its original and `alternate.patch`; put your edits of the two into the patch. `--update` brings in what the original changed since (SPEC 46) |
+| `./mg alternates [--late]` | the alternates on `origin/master`; `--late`: only those whose original has changed since. `git fetch` first |
 | `./mg config` | the settings in use on this PC, where each comes from, and who has the slots now |
 | `./mg doctor [--smoke]` | what this machine lacks; `--smoke` also asks claude for an answer |
 | `./mg agent-in\|agent-out 246 --role R` | one role's sandbox by hand (`run` does this) |
@@ -78,7 +84,7 @@ Data and tools:
 
 | command | what it does |
 |---|---|
-| `./mg install [fonts] [rsvg] [recast]` | download and install what needs no administrator: the fonts for this user, rsvg-convert and Recast into `build/third_party/`, every file checked against a SHA-256 pinned in the repository (`librsvg.lock.json`, `pins/`, `downloads.py`; docs/mapgen/INSTALL.md). Without a name, all three. `--force` downloads, unpacks and builds again what is there |
+| `./mg install [fonts] [rsvg] [recast]` | install what needs no administrator: the fonts for this user, from this checkout, and rsvg-convert and Recast, downloaded into `build/third_party/`, every file checked against a SHA-256 pinned in the repository (`librsvg.lock.json`, `pins/`, `downloads.py`; docs/mapgen/INSTALL.md). Without a name, all three. `--force` downloads, unpacks and builds again what is there |
 | `./mg build-recast` | fetch and build Recast into `build/third_party/` (checked against a pinned SHA-256), with zig c++ or `$CXX` |
 | `./mg setup 246` | setup: the steps `frame` to `brief` |
 | `./mg artifacts 246` | write the map's `mapgen-artifacts/` from a run that was over before runs did that themselves; commits nothing (SPEC 34) |
@@ -93,12 +99,12 @@ Data and tools:
 | `./mg compose --target bg-wiki 246` | the finished map as a PNG for BG-Wiki, with its vortices, Cavernous Maws, chests and coffers, in the work root's `targets/bg-wiki/`; commits nothing. `--target addon` is `compose-addon` (SPEC 56) |
 | `./mg compose --target dat 246` | the finished map as a PNG in all colours and as the DAT of the game's own map window, in the work root's `targets/dat/`; commits nothing. Needs the game and [`mapdat`](../mapdat/README.md) for the DAT (SPEC 59) |
 | `./mg datpack [--out DIR]` | all finished maps as map files of the game, checked, in one zip for XIPivot, by default in `build/datpack/`; commits and publishes nothing. Needs the same, and a clean checkout ([docs/dat-pack.md](../../docs/dat-pack.md), SPEC 60) |
-| `./mg pack png --out DIR`, `./mg pack svg --out DIR` | all finished maps as zips to download, as pictures in all colours or as SVG without pictures, and `packs.json`; commits and publishes nothing. Needs a clean checkout, and no game. Maps named after it make a trial (SPEC 61) |
+| `./mg pack png --out DIR`, `./mg pack svg --out DIR` | all finished maps as zips to download, as pictures in all colours or as SVG without pictures, and `packs.json`; commits and publishes nothing. Needs a clean checkout, and no game. Maps named after it make a trial. `./mg pack dat --out DIR` is the same as `datpack` (SPEC 61) |
 | `./mg tone 246 [--lowest H] [--main H] [--highest H] [--clear]` | the heights the floor colours run between: show them, or set them in the cartographer's drawing (SPEC 23) |
 | `./mg check 246` | the report against the game map and SPEC 13's checks; it fails nothing, and a run no longer makes it by itself |
 | `./mg regress` | setup and `check` on 151/1, 230, 235, 100 and 245 against `baselines.json` |
 | `./mg extract -h`, `./mg trim -h` | the surveyor's tools (SPEC 16) |
-| `./mg zones [<zone> ...]` | writes `zones/<zone>/zone.json` again from the client and `metadata/`; keeps the names, marks and types the editors gave |
+| `./mg zones [<zone> ...]` | writes `zones/<zone>/zone.json` again from the client and `zones/<zone>/first-addon.json`; keeps the names, marks and types the editors gave |
 | `./mg zones 85 --type dungeon [--look L] [--wade on\|off]` | the type of a zone, or of one map (`85/1`), which the style guide goes by (SPEC 37). A map takes it when it is next drawn from the start |
 | `./mg cut <zone>` | gives each object of a zone to one of its maps, finds where the maps meet, and lists what an editor should look at (SPEC 32). A map's steps do it themselves when it is missing |
 | `./mg cut <zone> move <hash or id> ... --to 3 --by WHO --why ...` | gives objects to another map in `zones/<zone>/geometry_patch.json`; `unmove`, and `map` / `unmap` for a map the game does not have (from 101) |
@@ -130,7 +136,7 @@ Data and tools:
 
 It reads the run folders and writes only `<run>/history.jsonl`: every 2 s it looks at those SVGs of each run that has not ended and keeps each new version, LZMA-packed, mostly as line edits of the one before. The timeline goes with the run when it is archived. The page's one action extracts an archived run back into `runs/`, refused while the map has a run there.
 
-There is one server per machine. The first `mg run` or `mg wait` starts it in the background and prints the URL. It stops 15 minutes after no run is at work, and `mg ui` starts it again. Every checkout that starts it or finds it running adds itself to `/tmp/remapster-ui.repos`, so runs from all work roots show up. It binds to localhost; set `uiBind` to `0.0.0.0` to reach it from another machine. Its log is `/tmp/remapster-ui.log`. It never serves anything under `addons/remapster/img/maps`, an `art.*` file, a `ref/` folder, or anything outside the run folder, the map's cache and its `zones/` folder. The SVGs it draws inline lose their scripts and event attributes first.
+There is one server per machine. The first `mg run` or `mg wait` starts it in the background and prints the URL. It stops 15 minutes after no run is at work, and `mg ui` starts it again. Every checkout that starts it or finds it running adds itself to `/tmp/remapster-ui.repos`, so runs from all work roots show up. It binds to localhost; set `uiBind` to `0.0.0.0` to reach it from another machine. The page has no login, so do that only in a network you trust. Its log is `/tmp/remapster-ui.log`. It never serves anything under `addons/remapster/img/maps`, an `art.*` file, a `ref/` folder, or anything outside the run folder, the map's cache and its `zones/` folder. The SVGs it draws inline lose their scripts and event attributes first.
 
 To try the page without a role at work, run `./mgpy -m tools.mapgen.tests.demo_ui 20`: a rehearsal run on a made-up map, where each fake session takes 20 s while it edits its SVG a step at a time and leaves pictures. It uses the server of this checkout's `uiLock`, so set `uiLock` and `uiPort` in `local.settings.json` to keep it off the machine's own server.
 
@@ -144,6 +150,7 @@ Each needs the ones before it; `frame` alone resets what later steps add to `fra
 | `collision`, `bake`, `reach` | the collision, Recast's walkable spans for the zone and each room, and what is reachable, by level and piece |
 | `features` | the RID boxes and markers, zone-line destinations, exit ornaments |
 | `walkable`, `heights` | the floor, rooms, unreached and water pieces and their edges; the height maps |
+| `barriers`, `drops` | for the brief: rock faces and thin walls that the walkable floor runs across, and drops that people cannot walk back up (SPEC 52) |
 | `stops` | the unseen walls, and the drops people cannot get back up, from a simulated walker (SPEC 53) |
 | `reachable` | the part of the walkable floor that people get to from the exits, from the same walker (SPEC 54) |
 | `render`, `texture` | the top-down views and level cuts; the texture maps |
@@ -163,13 +170,13 @@ A trim in `trim.json` may change how, in its optional `tracing` object; the defa
 
 ## Where things go
 
-- **Committed**, in `zones/<zone>/<id>/` ([`zones/README.md`](../../zones/README.md)): the data files, `trim.json`, `drawing.svg`, `decor.svg`, `labels.json`, `map.svg`, `renders/map.webp`, `<role>.feedback.json` (the editors'), `<role>.status.json`, `findings.json`, `reports/<role>.md`. An alternate has `alternate.patch` in place of `drawing.svg` and `decor.svg` ([SPEC 46](../../docs/mapgen/SPEC.md)). Also the `generated` section of `zones/<zone>/<id>/ornaments.json`, and per-map settings in `zones/<zone>/<id>/settings.json` (`params`, and `hidden`: ids `compose` hides).
+- **Committed**, in `zones/<zone>/<id>/` ([`zones/README.md`](../../zones/README.md)): the data files, `trim.json`, `drawing.svg`, `decor.svg`, `labels.json`, `title.json`, `compass.json`, `signs.json`, `map.svg`, `renders/map.webp`, `<role>.feedback.json` (the editors'), `<role>.status.json`, `<role>.history.json`, `findings.json`, `reports/<role>.md`, `mapgen-artifacts/`. An alternate has `alternate.patch` in place of `drawing.svg` and `decor.svg` ([SPEC 46](../../docs/mapgen/SPEC.md)). Also the `generated` section of `zones/<zone>/<id>/ornaments.json`, and per-map settings in `zones/<zone>/<id>/settings.json` (`params`; `seeds`, more places from which setup looks for walkable floor; `block`, boxes that nobody walks through; `sea_as`, the map whose pattern of the sea this one takes; `hidden`, ids `compose` hides).
 - **`<cache>`**, rebuilt from the DATs: texture maps, game map, collision, bake, heights, renders and the replay of `trim.json` (`extract/`).
 - **`<run>`**: the sandboxes, `run.json`, `sessions/`, `brief.md`, `check/`, `review/`, `pr/`, `maps/`.
 
 Renders and decoded images are Square Enix data: they stay in the work root, never in git or on GitHub. `collision.py` and `mmb.py` are GordianXI-derived (MIT) and Recast (Zlib) is fetched at build time: [`THIRD_PARTY.md`](THIRD_PARTY.md).
 
-The tests write into a temporary work root, so those that need a built 245 skip.
+The tests write into a temporary work root. Those that need `rsvg-convert`, OpenGL, Recast, the game or an older commit skip without it.
 
 ## After an update: the names of 2026-12-22
 
@@ -196,10 +203,10 @@ Old runs and archives still open. One thing is no longer shown: a debrief of a r
 
 ## view: a perspective picture from a spot on a map
 
-`./mg view <zone> <map> --at X,Y --yaw DEG [--pitch DEG] [--fov DEG] [--size WxH] [--level Ln | --height YALMS] [--out PATH]` renders the map's FULL textured geometry (every placed mesh of it, roofs and overhangs included, not the trims of `extract`; sky meshes left out) through a perspective camera, with `texture`'s render state (vertex colour x 2 x texture, alpha test, blended submeshes drawn last), the depth test and no cut. In a zone with several maps it shows the map's own geometry; `--of zone` shows the whole zone's, `--of 3` map 3's. Use it to see what the maps flatten: a wall against a low edge, what is under an overhang, a ledge against a ramp, which way stairs run, stacked levels.
+`./mg view <zone> <map> --at X,Y|CELL --yaw DEG [--pitch DEG] [--fov DEG] [--size WxH] [--level Ln | --height YALMS] [--out PATH]` renders the map's FULL textured geometry (every placed mesh of it, roofs and overhangs included, not the trims of `extract`; sky meshes left out) through a perspective camera, with `texture`'s render state (vertex colour x 2 x texture, alpha test, blended submeshes drawn last), the depth test and no cut. In a zone with several maps it shows the map's own geometry; `--of zone` shows the whole zone's, `--of 3` map 3's. Use it to see what the maps flatten: a wall against a low edge, what is under an overhang, a ledge against a ramp, which way stairs run, stacked levels.
 
 - `<zone> <map>`: `246 0` (or `246/0`); the map's `frame.json` turns its pixels into world coordinates.
-- `--at X,Y`: pixels of the map's 2048 x 2048 drawing (x right, y down; map units x 4), as in `drawing.svg`.
+- `--at X,Y`: pixels of the map's 2048 x 2048 drawing (x right, y down; map units x 4), as in `drawing.svg`. Or a cell (`H-8`) or sub-cell (`H-8/b3`): its middle.
 - `--yaw`: degrees clockwise from the map's top: 0 looks up the map (north on the drawing), 90 right, 180 down, 270 left.
 - `--pitch`: degrees, 0 level, negative looks down (-90 straight down, the map's top at the picture's top, as the texture map), positive up. Default 0.
 - `--fov`: the horizontal field of view in degrees (default 90); the vertical one follows from `--size` (default 1024x768).

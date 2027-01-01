@@ -7,7 +7,9 @@ This is the format for the labels and ornaments that sit on top of a generated m
 - Generator rules: [`ornament-rules.yaml`](ornament-rules.yaml).
 - Check files with `uv run --with jsonschema python3 -I tools/ornaments/validate.py <map files> <theme files>`. It runs the schema, then checks what a schema can't: override ids that point at nothing, overrides that break an ornament, duplicate ids and style keys missing from the theme.
 
-Nothing here is read by the addon yet.
+The addon reads nothing of this.
+
+**Most maps have no `ornaments.json`.** The labels of every generated map are in its `labels.json`, and `compose` draws those. mapgen writes an `ornaments.json` only for a map that has a `settings.json` or has the file already.
 
 **The title is built another way** (2026-12-24, [mapgen's spec](../mapgen/SPEC.md), section 43). It takes the place of `banner` and `floor_stack` below:
 
@@ -29,6 +31,8 @@ The owner settled three points on 2026-12-14. The rest of this page follows them
 
 ## Where the files live
 
+Only the first row exists. The other three, and what this page says that the runtime does, were a plan for the first addon.
+
 | file | owner | content |
 |---|---|---|
 | `zones/<zone>/<id>/ornaments.json` | generator and people | one zone map: `generated`, `manual`, `overrides` |
@@ -36,7 +40,7 @@ The owner settled three points on 2026-12-14. The rest of this page follows them
 | `addons/remapster/metadata/ornaments/strings/<lang>.json` | generator and translators | string table for text keys |
 | `addons/remapster/img/ornaments/symbols/*.svg` | artist | compass, banner ribbon, crests, stamps, arrows |
 
-`<id>` is the number the game gives the map. `map` in the file is the Remapster map number: the 1-based index into `zones/<zone>/first-addon.json` `maps[]`. `map_id` is the client's map record id, which can differ (Oztroja map 1 is map_id 1, but its map_id 15 is Remapster map 7).
+`<id>` is the number the game gives the map. `map` in the file is the Remapster map number: the 1-based index into `zones/<zone>/first-addon.json` `maps[]`, or `null` for a map that the first addon did not have. `map_id` is the client's map record id, which can differ (Oztroja map 1 is map_id 1, but its map_id 15 is Remapster map 7).
 
 ## Map file
 
@@ -69,9 +73,9 @@ An override is a JSON merge patch (RFC 7386): objects merge key by key, arrays a
 }
 ```
 
-Overrides survive regeneration because generated ids are stable: `<rule id>:<data key>`, where the data key comes from the client data, not from list order. A zone line is keyed by its RID box id (`exit.zone_line:z470`), a floor seam by the two mapIds and a run index (`floor_link.seam:1-2#0`), an entity by its entity id. When a run no longer produces an id that has an override, the generator keeps the override and lists the id in `generator.orphans`, so a person can delete or re-key it. Nothing is lost silently.
+Overrides survive regeneration because generated ids are stable: `<rule id>:<data key>`, where the data key comes from the client data, not from list order. A zone line is keyed by its RID box id (`exit.zone_line:z470`), a floor seam by the two mapIds and a run index (`floor_link.seam:1-2#0`), an entity by its entity id. When a run no longer produces an id that has an override, the generator keeps the override and lists the id in `generator.orphans`, so a person can delete or re-key it. Nothing is lost silently. A label that the decorator placed has the id `agent:<name>`. Its rule, `mapgen.agent`, is not in the rules file.
 
-**Exit labels placed on a generated map.** On a map mapgen made, the decorator places the exit labels in `zones/<zone>/<id>/labels.json`, and `compose` draws those in `map.svg`. This file still has the generator's entry for each exit. A reader of `ornaments.json` applies `labels.json` by id: an entry there (px of the 2048 map when the file says `"units": "px"`, else map units) replaces the `generated` entry with the same id.
+**Exit labels placed on a generated map.** On a map mapgen made, the decorator places the exit labels in `zones/<zone>/<id>/labels.json`, and `compose` draws those in `map.svg`. Where a map has an `ornaments.json`, that still has the generator's entry for each exit. A reader of `ornaments.json` applies `labels.json` by id: an entry there (px of the 2048 map when the file says `"units": "px"`, else map units) replaces the `generated` entry with the same id.
 
 Manual ornaments use ids starting with `m:`.
 

@@ -100,7 +100,7 @@ Which fill goes where is in the style guide. The values:
 
 - **Laid floor.** Flat `floor_built`, no glow.
 - **Natural ground.** `floor_field`, darkening to `floor_edge` over the last 90 px before a natural wall, at most a quarter of a narrow way (`ground_edge`). compose works it out from the drawing; the filter `rm-ground-edge` is for the preview.
-- **Sea and lakes.** Plain wash, no lines. Where the wash meets open paper (outside the map) its edge is blurred about 12 px (`rm-soft-edge`); where it meets a coast the coast line covers it.
+- **Sea and lakes.** Plain wash, no lines. Where the wash meets open paper (outside the map) its edge is blurred about 12 px (`rm-soft-edge`); where it meets a coast the coast line covers it. The open sea has its full colour at the coast, begins to fade about 40 px out and is gone by about 380 px (`fills.water.sea`; Spalose, 2026-12-25).
 - **Ponds, farms.** Small green washes.
 - **Cliffs.** `cliff-edge` ticks repeat every 32 px. The art itself marks cliffs only with the thick edge and the glow.
 - **Mountains.** Single peaks and ranges use the `mountain` and `hill` stencils, which match the art (Mount Yuhtunga, Bibiki Bay, Buburimu). The hachure pattern `rm-hatch-mountain` is not used.
@@ -111,17 +111,17 @@ Patterns are in px; each has a `-m` twin for the finished map (`fill="url(#rm-ha
 
 ## Shading
 
-The generator shades from its height maps. What the shading must show is in the style guide; these are its values. Everything here sits in the `shading` layer, multiplied (`mix-blend-mode: multiply`) over the walkable fill and clipped to the drawn floor. Every value is a **guess** (map generator spec v2, section 10); set an opacity to 0 to turn a part off.
+The generator shades from its height maps. What the shading must show is in the style guide; these are its values. Everything here sits in the `shading` layer, multiplied (`mix-blend-mode: multiply`) over the walkable fill and clipped to the drawn floor. A value without a name and a date is a **guess** (map generator spec v2, section 10); set an opacity to 0 to turn a part off.
 
 **Height tone**, every map. The main floor (the street most of the map stands on) keeps the plain floor colour. Floors below it are tinted toward `shading.height.low` (`#5a3a1a`) at 35% opacity, down to the scale's low end; floors above it are lightened toward `shading.height.light` (white) at up to `light_opacity` (0.6), up to its high end. In towns and dungeons the first step up already has half of that (`light_first`; Spalose, 2026-12-28). The scale runs over the map's own walkable heights, from the 5th to the 95th percentile, but over at least `min_range` (120 yalm, Beaucedine Glacier's), so a map with little height keeps nearly one colour. The same height step means the same change above and below, unless the cartographer set the scale's ends or its main floor.
 - City and dungeon looks: each area between the drawn walls gets one flat tone from its median height, in 5 bands. The tone edges are the drawn walls. An area that still spans more than one band (a long ramp) is banded inside.
-- World look: 12 bands, which read as a smooth gradient.
+- World look: the light follows the height, without steps.
 
 This replaces the earlier rule that towns are flat: the hand-drawn Lower Jeuno looks flat, the later hand-drawn maps do not.
 
 In the open the tone only goes lighter (`shading.height.darker.field`, a proposal; that it never gets as dark as water is Spalose's, 2026-12-23), as natural ground is dark already.
 
-**Shadow at drops**, every map (H-06, Spalose, 2026-12-23): `#d6cbb5`, multiplied, on the lower ground along the foot of a drop. That is 20% darker, the darkest tenth of the shadows measured on the hand-drawn maps. 50% of it up to 2 yalm, 70% at 5, all of it at 20. Across, it is a band of 32 px blurred by 15.
+**Shadow at drops**, every map (H-06, Spalose, 2026-12-23): `#e4d7c5`, multiplied, on the lower ground along the foot of a drop. That is 15% darker, three quarters of the darkest tenth of the shadows measured on the hand-drawn maps. 50% of it up to 2 yalm, 70% at 5, all of it at 20. Across, it is a band of 16 px blurred by 7.5, gone after about 32 px.
 
 **No light on slopes** (H-03, Spalose, 2026-12-23). Stencils keep their own light from the north-west: shadow facets face south-east (rock, mountain, hut, crystal, the compass's dark halves face clockwise).
 
@@ -134,7 +134,8 @@ The sizes and opacities of areas, buildings, regions, doors and water are Spalos
 | label | font | size |
 |---|---|---|
 | zone title | serif, capitals | 38 px, the height of the capitals; `assets/ornaments/title.svg` sets them in 62 px type, weight 400 |
-| nation header | serif, capitals | 52 px |
+| nation, in its banner | serif, capitals | 82 px, weight 500; the letters 1.17 times as wide |
+| the line over it, such as The Kingdom of | serif | 52 px |
 | exit | serif | 42 px |
 | exit in a town, town side | serif | 48 px |
 | area, street, square | serif italic | 36 px, 75% |
@@ -149,7 +150,7 @@ Write capitals into the text itself. rsvg and Inkscape ignore CSS `text-transfor
 
 Where a label stands is in the style guide. Measured on the hand-drawn maps ([ornament survey](../ornaments/survey.md)):
 
-- An exit's label sits about 194 px out from the exit, along its direction, with a thin arrow between. Its head is 28 px long and 20 wide, with a notch of 8 (`draw.HEAD`), three quarters of that up to 52 px from tail to tip and whole from 80 px on (`draw.head_scale`; Spalose, 2026-12-23); on the hand-drawn maps heads are 26 to 35 long and 15 to 20 wide. To the Residential Area it is 0.8 times that.
+- An exit's label sits about 194 px out from the exit, along its direction, with a thin arrow between. Its head is 28 px long and 20 wide, with a notch of 8 (`draw.HEAD`), three quarters of that up to 52 px from tail to tip and whole from 80 px on (`draw.head_scale`; Spalose, 2026-12-23); on the hand-drawn maps heads are 26 to 35 long and 15 to 20 wide. To the Residential Area it is about three quarters of that.
 - The leader of a building's label runs level and bends once into the building.
 - Labels share the ink shadow, and have a soft glow in the paper's colour where they lie mostly on plain paper (`shading.label_glow`); on a tint the paper shows round them as round symbols (`halo`; Spalose, 2026-12-23).
 - Round symbols the paper shows (`halo`): a mask that takes away floor, ground and water, no glow.
@@ -168,8 +169,8 @@ Order, bottom to top, with the ids the generator writes:
 | `walls` | both | thick walkable edge; `walls.art` for walls you redraw |
 | `buildings` | both | buildings, towers, huts |
 | `decorations` | both | trees, tufts, rocks, mountains, dunes, cliff ticks |
-| `labels` | both | text ornaments from the map's `ornaments.json` |
-| `ornaments` | both | banner, compass, floor stack, legend, nation header |
+| `labels` | both | the labels, from the map's `labels.json` |
+| `ornaments` | both | the title with its levels, the compass, the nation's banner, the signs and their box |
 | `grid` | generated | grid lines and the letters and numbers of the cells, multiplied over everything, labels too, so that each is a darker shade of what lies under it (Spalose, 2026-12-23) |
 | `texture` | generated | the paper sheet over everything: two pictures of `assets/paper/`, linked (SPEC 47) |
 | `edge` | generated | the burn along the torn edge and its rim, on every map but the towns' (SPEC 49) |
@@ -181,7 +182,7 @@ The POC's `walkable` group becomes the walkable fill inside `terrain`; its `wall
 - `<g id="walls.gen">`: the generator deletes and rewrites it on every run. Edits made here are lost.
 - `<g id="walls.art">`: Spalose's. The generator copies it through unchanged and never writes into it. It sits above `.gen`.
 
-Layers marked "generated" only have `.gen`. To change a generated label or ornament, use the overrides in the map's ornament file. To replace a piece of generated geometry, draw the new one in `.art`; until question 11 in the [README](README.md) is settled, hide the generated original by listing its id under `hidden` in `zones/<zone>/<id>/settings.json`. To change how every map looks, edit `tokens.json` or a stencil instead.
+Layers marked "generated" only have `.gen`. To change a label, the title, the compass or a sign, use the [map editor](../map-editor.md). To replace a piece of generated geometry, draw the new one in `.art`; until question 11 in the [README](README.md) is settled, hide the generated original by listing its id under `hidden` in `zones/<zone>/<id>/settings.json`. To change how every map looks, edit `tokens.json` or a stencil instead.
 
 Map geometry takes its look from classes, so a token change restyles every map on the next build without touching the paths.
 

@@ -14,6 +14,7 @@ On Windows that is so far:
   - `mg install`: 240 seconds the first time, 1.9 seconds the second. That covers rsvg-convert, Recast and the fonts. `--force` works too, except that once in four tries a font that another program held for a moment could not be replaced (the font there went on working; run it again).
   - `bake.exe`, built by `mg install` with `-mcpu=baseline` and `-ffp-contract=off`, bakes the same bytes as on Linux on four made-up terrains, up to 950,000 spans. No real map was tried, because no game files may be on that VM.
   - rsvg-convert draws 48/0, 231/0 and 246/0 at 2048 px into the same PNG files as on Linux, with `PANGOCAIRO_BACKEND=fc`.
+  - A whole run, on another test computer: Rabao (247/0) on 2026-12-23, 20 minutes ([HISTORY.md](HISTORY.md)).
   - The doctor's checks of Git Bash beside `git.exe`, of a `claude.exe` in `.local\bin` but not on `PATH`, of the `claude.cmd` of npm, of the memory, and of a work root longer than 60 characters, on a network share, or on a drive that is not there.
 - tried on GitHub's Windows runner (2026-12-27), and works: a clone of the old repository, and `compose` and `picture` without the game, claude or Recast. The `renders/map.webp` of 16 maps of all kinds have the same bytes as on Linux. In five of the `map.svg` some corners of the shading lie up to 0.15 map units elsewhere, and in a sixth one path begins at another corner. The picture does not show it.
 - **not tried**:
@@ -56,7 +57,7 @@ Windows, in PowerShell (240 seconds the first time on Bev's VM, most of it the f
 | Git, and on Windows Git Bash | the repository itself; Claude Code on Windows runs its commands in Git Bash |
 | claude | starting the sessions of the roles |
 
-Node is not needed. Nothing in the repository runs JavaScript.
+Node is not needed. The only JavaScript runs in your browser, in the map editor and the page that shows the runs.
 
 ## 0. Git, gh and the repository
 
@@ -98,6 +99,14 @@ Then clone the repository: about 600 MB to download, 2 GB on the disk. `--filter
 git clone --filter=blob:none https://github.com/Remapster/Remapster.git
 cd Remapster
 ```
+
+**Without the right to push here,** make a fork once, from that folder:
+
+```
+gh repo fork --remote --remote-name fork
+```
+
+The remote `origin` stays this repository, which mapgen compares with. Push a branch with `git push -u fork HEAD`, also where a text says `git push -u origin HEAD`.
 
 **A clone from before 2026-12-27** belongs to the old repository, `AkadenTK/Remapster`. Make a new clone; never pull into the old one or push from it, as the two histories have nothing in common. Copy over `local.settings.json` (its `editorEmail`, if it is there, has to be your GitHub no-reply address) and the unsaved drafts of the map editor, the folder `build/edit/drafts`.
 
@@ -214,11 +223,13 @@ Everything mapgen writes outside git (the runs, the caches rebuilt from the DATs
  "bot": "Bev"}
 ```
 
-`editor` is the name under which this computer's runs go into the roles' history in git, and `bot`, optional, the agent that runs mapgen for you. Names only, no email address. `mapgen doctor` says when `editor` is missing, and names a key of before 2026-12-22 that is still there.
+`editor` is the name under which this computer's runs go into the roles' history in git, and `bot`, optional, the agent that runs mapgen for you. Names only, no email address. `mg doctor` says when `editor` is missing, and names a key of before 2026-12-22 that is still there.
+
+mapgen commits under the name and email address that git has, and stops when there is none. Set them in this repository with `git config user.name "..."` and `git config user.email "..."`. They are public in every commit, so take your GitHub no-reply address. `editorName` and `editorEmail` in `local.settings.json` go first.
 
 `"muteTickets": true`, optional, keeps GitHub from notifying you about the regeneration tickets that `mg q` opens, comments on, claims or releases as your account. Without it nothing is muted.
 
-`python -m tools.mapgen workdir` prints the work root. Renders and decoded images are Square Enix data, so they stay there and are never committed.
+`./mg workdir` prints the work root. Renders and decoded images are Square Enix data, so they stay there and are never committed.
 
 ## 6. Fonts
 
@@ -264,7 +275,7 @@ Then sign in: run `claude` once.
 
 From the repository root, `./mg doctor` (`.\mg.cmd doctor` in PowerShell). Each line is `ok`, `warning` or `missing`, and a fault says how to mend it on your system. Only a `missing` line stops a run, and makes the doctor end with exit code 1. The checks added on 2026-12-22 only warn, even when one cannot run; one of the checks of before that cannot run (no `git` on `PATH`, a file it may not read) is `missing`. It checks:
 
-- the settings, the FFXI install, who commits and the git user (as before);
+- the settings, the limits of `mg config`, the FFXI install, who commits, whose name goes into the roles' history, and the git user (as before);
 - git, and on Windows Git Bash, which Claude Code needs (`$CLAUDE_CODE_GIT_BASH_PATH`, else beside `git.exe`; a `$CLAUDE_CODE_GIT_BASH_PATH` that names no file is a warning). Step 0;
 - gh, and whether it is signed in to github.com;
 - claude and its version. On Windows it must be a real `claude.exe`, as the native installer puts it: mg cannot start the `claude.cmd` of an npm install. When claude is not on `PATH` but `%USERPROFILE%\.local\bin\claude.exe` is there, it says to add that folder (step 9);
@@ -301,4 +312,4 @@ Then the tests:
 ./mgpy -m unittest discover -s tools/mapgen/tests -t .
 ```
 
-Tests that need OpenGL or `rsvg-convert` skip without them. Those that read the game's files skip without the client, and a few of these also without Recast. Without the fonts of step 6 some tests of finished pictures fail: run `mg install` first.
+Tests that need OpenGL or `rsvg-convert` skip without them. Those that read the game's files skip without the client, and a few of these also without Recast. On Linux the tests do not find the `rsvg-convert` of `mg install` by themselves. Without one of the system, put it on `PATH`: `PATH="$PWD/build/third_party/librsvg/bin:$PATH" ./mgpy -m unittest discover -s tools/mapgen/tests -t .` Without the fonts of step 6 some tests of finished pictures fail: run `mg install` first.
