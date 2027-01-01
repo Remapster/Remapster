@@ -91,65 +91,34 @@
       "type": "building"
     },
     {
+      "id": "door.bastok_mines",
+      "type": "door",
       "anchor": {
         "map": [
-          1415,
-          1042
+          1446,
+          1031
         ]
       },
-      "id": "door.dynamis",
       "label": {
+        "text": "Bastok Mines",
+        "offset": [
+          54,
+          -14
+        ],
         "align": "left",
-        "offset": [
-          85,
-          -25
-        ],
-        "text": "Dynamis - Bastok",
         "valign": "middle"
       },
       "leader": {
         "points": [
           [
-            25,
-            -25
+            14,
+            -14
           ]
         ],
         "shape": "straight",
         "start": "dot"
       },
-      "note": "feedback: dynamis-name; name as in the brief's table of exits. No room in the Mog Court, so it stands east of it with a leader",
-      "type": "door"
-    },
-    {
-      "anchor": {
-        "map": [
-          1124,
-          1208
-        ]
-      },
-      "id": "door.dynamis_d",
-      "label": {
-        "align": "center",
-        "offset": [
-          -32,
-          -89
-        ],
-        "text": "Dynamis -\nBastok [D]",
-        "valign": "middle"
-      },
-      "leader": {
-        "attach": "bottom",
-        "points": [
-          [
-            10,
-            -10
-          ]
-        ],
-        "shape": "straight",
-        "start": "dot"
-      },
-      "note": "feedback: dynamis-name; name as in the brief's table of exits. Wrapped, as one line does not fit between the steps and the stables. Dot 8 px east of the marker, clear of the steps",
-      "type": "door"
+      "note": "brief: table of exits, Bastok Mines (234) at 1465,1011, set by hand, not exact (N-02). No room in the Mog Court, so it stands east of it with a leader; dot 27 px from the marker, clear of the walls (N-11)"
     }
   ],
   "units": "px"
