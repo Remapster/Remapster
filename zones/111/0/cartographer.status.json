@@ -72,11 +72,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "29b1c88eb1f67338aec784f4ee20c7900bdc65e2",
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "e9e0f82765975e3e8dc26f6a93c2df2250b42d3e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tower-rings-gone",
    "applies_to": {
     "box": [
      730,
@@ -85,6 +102,7 @@
      1330
     ]
    },
+   "id": "tower-rings-gone",
    "text": "As the remark tower-rings-out asks, nothing of the six towers' plan is drawn any more: no ring, no laid floor, no covered way. The natural ground runs on under each, with no hole and no line. Each needs its tower stencil to make sense (L-01). Middles of the towers: (752,912), (1104,912), (1008,1072), (880,1200), (1232,1040), (1072,1296). Zone lines to Pso'Xja: (752,895), (1104,895), (1008,1055), (863,1200), (1215,1040), (1072,1313), in the same order.",
    "for": [
     "decorator",
@@ -95,7 +113,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "tower-stairwell-drops",
    "applies_to": {
     "box": [
      730,
@@ -104,6 +121,7 @@
      1330
     ]
    },
+   "id": "tower-stairwell-drops",
    "text": "The check for drops names drops of 8 to 13 yalms beside the six towers, for instance at (1010,1041) and (1201,1043). They are the stairwells to Pso'Xja, which lie under the ground round the towers. They have no line on purpose, by the remark tower-rings-out. No way past these six exits is drawn either: the tower stands for the door.",
    "for": [
     "reviewer"
@@ -122,14 +140,15 @@
     ]
    },
    "id": "three-pits-holes",
-   "text": "The three closed outlines near (1232,847), (1040,1103) and (944,1327) are dry pits about 15 yalms deep that nobody can walk in. Each has data-pit=\"1\", as the remark dry-hollows-pits asks, and compose fills it brown up to its line; the floor has a hole along each. The game map tints them grey-green like its water, but they hold none: draw no water, pond edge or arrow there.",
+   "text": "The three closed outlines near (1232,847), (1040,1103) and (944,1327) are dry pits about 15 yalms deep that nobody can walk in. Each has data-pit=\"1\", as the remark dry-hollows-pits asks, and compose fills it brown up to its line; the floor has a hole along each. The game map tints them grey-green like its water, but by the remark they are dry: draw no water, pond edge or arrow there. For the editor: the brief's table \"Hollows with water\" gives all three deep water in the floor data. The remark and W-12 name them as pits, so they stay pits unless an editor says otherwise.",
    "for": [
     "decorator",
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -189,23 +208,43 @@
    "at": "2026-12-27"
   },
   {
+   "id": "far-cliffs-pale",
    "applies_to": {
     "box": [
-     640,
-     460,
-     1440,
-     1460
+     655,
+     457,
+     1376,
+     1446
     ]
    },
-   "id": "outer-heights-left-out",
-   "text": "The game map also outlines high ground nobody reaches, north of the way to Xarcabard, between the western canyons, west of the Fei'Yin field and in the south-east. These lines are left out: the data given here does not show their true shape, and they would look like ground to walk on.",
+   "text": "As the remark ticket-2026-12-31 asks, the far cliffs of the high land round the field are drawn, each with data-unreached=\"1\" (group far-cliffs, wall-20 to wall-31): E-9 to F-11, F-6 to J-6 and on up the west side of the Fei'Yin field to I-4, and I-10 to K-10. Nobody gets to them and the land between them has no floor: no arrow or height tone belongs there. Their shape is that of the full texture map. Free ends are where the terrain of the data ends, or where the cliff runs out (1375,1303). Where a cliff shows two edges side by side, mostly one line stands for both. The short line at K-10 is not on the game map, but the texture map shows a cliff there. Labels may have to keep clear of these lines, such as Pso'Xja at I-5 and H-6.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2027-01-01"
+  },
+  {
+   "id": "far-cliffs-not-named",
+   "applies_to": {
+    "box": [
+     672,
+     640,
+     1420,
+     1420
+    ]
+   },
+   "text": "The game map also shows far cliffs that the remark ticket-2026-12-31 does not name, and they are still left out: south of the way to Xarcabard and west of the north-west tower (F-6 to G-7, E-7 to F-9), south of G-10 to H-11, and between the Fei'Yin field and the coast (K-5 to K-7). The full texture map shows their shape, so they can be drawn the same way. Question for the editor: should they be drawn too?",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -306,6 +345,22 @@
    },
    "outputs": {
     "drawing.svg": "b75d452774474e229ab72633400d5b6b0422aed2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "29b1c88eb1f67338aec784f4ee20c7900bdc65e2",
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "e9e0f82765975e3e8dc26f6a93c2df2250b42d3e"
+   },
+   "outputs": {
+    "drawing.svg": "9177ec27f75d27416f6a30467b66227f7d3e4537"
    }
   }
  ]
