@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -168,7 +168,38 @@
    "new_remarks": [
     "cartographer:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "17ae8541bf1fc574cfe66d06b7ae0a9d2ab2aac8",
+      "drawing.svg": "80f20a1d5a7935aa2c7a0e2b789a038ed5ff0bfc",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "e7217137207a4ec56bd996f3501aabdb7918142c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "I-7/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Three more free-standing rock pillars have no outline"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "6fa256272427"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -217,6 +248,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1886; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }

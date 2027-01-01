@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "198/16",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -90,6 +90,53 @@
     "L-10": "passage to 198/14 open and fading"
    },
    "summary": "The walls are drawn again with the real bends of the rock, all joined, and the six clefts at cave edges are pits now. Every spot can be reached and all nine passages are open. Two things are left, neither for a role that draws: the one-way arrow in H-9 is too large for its tunnel (compose), and the editors have to decide on the two clefts in tunnels."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:41Z",
+   "reviewed": {
+    "decor.svg": "17ae8541bf1fc574cfe66d06b7ae0a9d2ab2aac8",
+    "drawing.svg": "80f20a1d5a7935aa2c7a0e2b789a038ed5ff0bfc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e7217137207a4ec56bd996f3501aabdb7918142c"
+   },
+   "coverage": {
+    "H-4": "cave head closed and smooth; pits wall-2 and wall-3 closed, filled, clear of the walls",
+    "H-5": "cave, tunnel south and the loop east all open, walls joined",
+    "I-5": "loop tunnel and its bulge closed on the outside, way open throughout",
+    "G-5": "west head of the cave closed, pits wall-4 and wall-5 filled; the ground at 939,642 called out of reach is the cave floor round the two pits, open to the cave",
+    "G-6": "passage to 198/15 open, sides solid and fading",
+    "H-6": "passage south open and fading; dead end at the bottom closed and rounded",
+    "E-7": "north-west cave closed, tunnel east and south open",
+    "F-7": "pit wall-8 fills the tunnel from wall to wall, as tried in the game (F002); cave walls joined",
+    "E-8": "fork and both tunnels open, walls joined",
+    "F-8": "passage to 198/15 open and fading; the ground at 819,1052 that the data calls out of reach is the rough, bone-strewn back of the bone cave, one floor on the texture and the game map",
+    "G-7": "large cave closed along its edge, open to the tunnel east and to G-8",
+    "H-7": "crossing of four tunnels open; both short ends closed",
+    "G-8": "cave narrows to the tunnel south, open; walls joined",
+    "H-8": "passage to 198/15 open, sides solid and fading to the north-west",
+    "I-7": "wall-10 is right at the listed pillar; its neighbour at 1141,891 has no outline (new finding)",
+    "J-7": "passage to 198/15 open and fading, tunnel walls joined",
+    "I-8": "pillars wall-11 to wall-14 closed, paper inside, at the listed spots; the one at 1202,1013 is missing (new finding)",
+    "J-8": "pit wall-9 fills the tunnel from wall to wall (F002); pillar wall-16 closed",
+    "E-9": "passage to 198/15 open, solid sides fading to the west",
+    "G-9": "tunnel and side cave closed, pit wall-6 closed and filled",
+    "H-9": "ledge-1 spans the tunnel, the half-size arrow points down the drop and is clear of both walls; the tall things in the side cave are stalks 3 to 4 px wide, rightly left out",
+    "K-8": "wall-18 and wall-19 closed, pit wall-7 filled; the pillar at 1358,1038 is missing (new finding)",
+    "J-9": "pillar wall-17 closed; way round it open to the den and north; passage to 198/15 in a4 open and fading",
+    "K-9": "den closed but for its neck at door _5i0, other door ids are chests and crates; crossing in c2 open",
+    "I-9": "pillar wall-15 closed; tunnel south and passage to 198/15 open, walls joined",
+    "I-10": "bend of the tunnel closed outside, open throughout",
+    "J-10": "west end of the south-east cave closed",
+    "K-10": "south-east cave closed, way east open",
+    "L-9": "passage to 198/15 open and fading north, tunnel walls joined",
+    "L-10": "passage to 198/14 open and fading"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "All ten pillars of ticket-2026-12-31 have a closed outline with bare paper inside, and all ways, pits and the drop are right. Three more rock pillars of the same kind and size stand beside them without an outline. Nothing else is wrong."
   }
  ],
  "findings": [
@@ -133,6 +180,13 @@
      "at": "2026-12-28T21:48Z",
      "text": "Settled by the editors' rule of 2026-12-28 (L-06): where its head would be wider than the way, the red arrow is 65 % of its size. Changed by hand here. The light border lies under the lines since the repair of the finishing step, so walls and ledges keep their ink.",
      "status": "fixed"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow is at half size now: its head is clear of both walls, and walls and ledge keep their full ink."
     }
    ]
   },
@@ -173,6 +227,13 @@
      "at": "2026-12-28T20:48Z",
      "text": "Tried in the game on 2026-12-28, with the client's own movement: the way is shut at both clefts. Nobody crosses from either side (0 of 6 at F-7), nobody falls in, and nobody gets out from the bottom. So both are pits from wall to wall now (W-12), wall-8 at F-7 and wall-9 at J-8, drawn by hand. The tunnels are no way through there.",
      "status": "fixed"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-8 and wall-9 are filled pits from wall to wall, as tried in the game."
     }
    ]
   },
@@ -354,6 +415,33 @@
    "title": "The cave walls are smoother than those of 198/15",
    "text": "The rock is the same on both maps, but the walls here run in long, even curves, while those of 198/15 keep small bends and corners (compare its wall-tfe823 round (680, 924) with wall-t70a1e here). The game map draws both maps with the same uneven edge. Side by side they do not look drawn by one hand (Z-01). Right: where the traced walls have a clear bend of 1.5 yalms or more that is rounded off here, let the line follow it, as 198/15 does. Nooks smaller than that stay out.",
    "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "I-7/b2",
+   "box": [
+    1135,
+    885,
+    1148,
+    898
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Three more free-standing rock pillars have no outline",
+   "text": "This answers the handoff pillars-not-listed: yes, draw all three. W-08 wants a closed outline round a free rock from about 10 px across, and the style guide ranks before the ticket, whose list leaves them out. They are no smaller than pillars that are drawn. (1141,891), box 1135 885 1148 898: in 3D its foot is about 11 px wide, wider than that of wall-10 beside it; it ends under the ceiling, but its top is about 6 yalms over the floor and nobody walks over it. (1202,1013) in I-8, box 1196 1008 1208 1018: reaches up to the ceiling, about 9 by 10 px on the height map, like wall-13 and wall-16. (1358,1038) in K-8, box 1353 1033 1363 1043: reaches up to the ceiling, about 9 by 9 px, like wall-13. As it is, a player sees one pillar where two stand side by side. Right: one small closed rm-s-wall round each, about 10 to 13 px wide as in these boxes, the floor taken out, no data-hole and no data-pit, as wall-10 to wall-19 are. Keep those ten as they are. The pillars at (1151,1034), (1147,1093), (1394,1012) and (1220,1026) stay out: they are low or narrow. Also in: I-8, K-8.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
