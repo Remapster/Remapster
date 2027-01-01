@@ -75,10 +75,31 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "991f1b13117b93c70c707639585551aa0fd9930a",
+    "drawing.svg": "aa009aa1cef79968747c3ecdce1db7639adbafb9",
+    "edges.geojson": "75ee5cd62e89fc6438dd4fa5bf486751628e61de",
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "trim.json": "dfae4257bbc007365551614997b16ba1335da567",
+    "walkable.geojson": "1c86b59bdf12f7922bfee179336e2ddca6742ba1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "ponds-drawn",
+   "text": "Three ponds fill the water that the cartographer cut out of the floor, for remark ticket-2026-12-31: pond.north-cavern, pond.bend and pond.south-cavern with the tunnel to 176/4. The game map draws plain ground there; by W-12 the floor data decides. This replaces the older handoff no-water-drawn. The fills run on under the banks on purpose, where the floor hides them, and end on the cave's wall lines. People wade through all three, so no line but the light shore crosses a way. The pond in the tunnel ends straight at y 1152, where this map's data ends. The small puddles, each under 50 square yalms, stay floor, as the remark allows.",
    "applies_to": {
     "box": [
      744,
@@ -87,14 +108,12 @@
      1345
     ]
    },
-   "id": "no-water-drawn",
-   "text": "Left out on purpose: the pools in the west half of both caverns, the southwest tunnel and the bend at H-8, and the puddles. The data has water there, but the game map draws plain ground, and S-01 draws water where the game map shows it. People walk through all of it. If the pools are wanted, the cartographer has to cut them out of floor-1 first, as floor hides water.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -106,7 +125,7 @@
     ]
    },
    "id": "no-labels-no-landmarks",
-   "text": "labels.json is empty on purpose, and decor.svg holds only the two red one-way arrows. Beside the cave's outline the game map has only the title and the compass, which mapgen adds. It prints no place name and shows no landmark, and the brief lists no exit to another zone. The two passages get no label (E-04).",
+   "text": "labels.json is empty on purpose, and decor.svg holds only the three ponds and the two red one-way arrows. Beside the cave's outline the game map has only the title and the compass, which mapgen adds. It prints no place name and shows no landmark, and the brief lists no exit to another zone. The two passages get no label (E-04).",
    "for": [
     "reviewer"
    ],
@@ -124,7 +143,7 @@
     ]
    },
    "id": "one-arrow-for-the-steps",
-   "text": "One red arrow, oneway.tunnel, stands for all four ledges on the way down to the south cavern, as two arrows do not fit in the tunnel. Its tail lies between ledge-3 and ledge-4, it crosses ledge-4, and its head lies on the floor below. It is the stencil in its own size, turned, and it was not changed in this run. The game map does not show it. No stairs: each ledge is a single rock step without treads (F-08).",
+   "text": "One red arrow, oneway.tunnel, stands for all four ledges on the way down to the south cavern, as two arrows do not fit in the tunnel. Its tail lies between ledge-3 and ledge-4, it crosses ledge-4, and its head lies on the floor below. For remark ticket-2026-12-31 it is now 0.65 of the stencil's size (L-06) and turned a little more to the south, so that floor stays free on both sides of its head. The game map does not show it. No stairs: each ledge is a single rock step without treads (F-08).",
    "for": [
     "reviewer"
    ],
@@ -133,8 +152,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "arrow-to-map-4",
-   "text": "The red arrow oneway.to-map-4 at the north mouth of the southwest tunnel is asked for by the remark drop-to-map-4-arrow. Tail (768, 1142) and head (761, 1097) are the remark's points, which gives the stencil 0.9 of its size and about 7 px free on each side of the head. The tip lies about 11 px past the end of the drawn floor (y 1108), where the way has faded out. No ledge is drawn on purpose: the edge lies farther north, on map 4.",
    "applies_to": {
     "box": [
      738,
@@ -143,6 +160,8 @@
      1172
     ]
    },
+   "id": "arrow-to-map-4",
+   "text": "The red arrow oneway.to-map-4 at the north mouth of the southwest tunnel is asked for by the remark drop-to-map-4-arrow. Tail (768, 1142) and head (761, 1097) are the remark's points, which gives the stencil 0.9 of its size and about 7 px free on each side of the head. The tip lies about 11 px past the end of the drawn floor (y 1108), where the way has faded out. No ledge is drawn on purpose: the edge lies farther north, on map 4.",
    "for": [
     "reviewer"
    ],
@@ -219,6 +238,24 @@
    },
    "outputs": {
     "decor.svg": "7601e74c8a2f6ba56af3bb92c185533679ba0e41",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "991f1b13117b93c70c707639585551aa0fd9930a",
+    "drawing.svg": "aa009aa1cef79968747c3ecdce1db7639adbafb9",
+    "edges.geojson": "75ee5cd62e89fc6438dd4fa5bf486751628e61de",
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "trim.json": "dfae4257bbc007365551614997b16ba1335da567",
+    "walkable.geojson": "1c86b59bdf12f7922bfee179336e2ddca6742ba1"
+   },
+   "outputs": {
+    "decor.svg": "fe4cfbc8e472e4e4cce57108eaa6c3c2c5396855",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
