@@ -27,9 +27,19 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1712; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ],
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -98,7 +108,32 @@
    "new_remarks": [
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "26f6e3adfed4dea3f950c160b4650a41e7e954b6",
+      "drawing.svg": "c75ea70acae63cbcd45ff1288e0bdf1040351417",
+      "labels.json": "d9735122b6053b19204d3c759cb8f7b8fc28546b",
+      "map.svg": "e11f8a98624de7e04ef516bea4f7ba319d9183cf"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "G-10/a3",
+       "severity": "low",
+       "category": "missing",
+       "title": "A possible way out at the crystal in the south-west dead end is not in the exits"
+      }
+     ],
+     "remarks": {
+      "decorator:ticket-2026-12-31": "3980479ea8e7"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -107,7 +142,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "decorator:ticket-2026-12-31": "3980479ea8e7"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d0084f12b7eee1e3f1e4e0c02a03cd253d7fb03d",
+      "frame.json": "a34f8aa58f7c31ca93ef978e073f91fa0f645b83",
+      "walkable.geojson": "ba002a483716e7f5a42c0760de6900c17257e4f1"
+     },
+     "cartographer": {
+      "edges.geojson": "55d30eaf90540efad5db13c2c68c877d3245cf25",
+      "features.geojson": "d0084f12b7eee1e3f1e4e0c02a03cd253d7fb03d",
+      "frame.json": "a34f8aa58f7c31ca93ef978e073f91fa0f645b83",
+      "trim.json": "2f3614543c4b62ee3f218a4c2a8f9b9ff0f49538",
+      "walkable.geojson": "ba002a483716e7f5a42c0760de6900c17257e4f1"
+     },
+     "decorator": {
+      "decorator.feedback.json": "42c9e64c78ac0b5ca8666c8ec7a92fc9ada188ee",
+      "drawing.svg": "c75ea70acae63cbcd45ff1288e0bdf1040351417",
+      "edges.geojson": "55d30eaf90540efad5db13c2c68c877d3245cf25",
+      "features.geojson": "d0084f12b7eee1e3f1e4e0c02a03cd253d7fb03d",
+      "frame.json": "a34f8aa58f7c31ca93ef978e073f91fa0f645b83",
+      "trim.json": "2f3614543c4b62ee3f218a4c2a8f9b9ff0f49538",
+      "walkable.geojson": "ba002a483716e7f5a42c0760de6900c17257e4f1"
+     }
+    }
+   }
   }
  ]
 }
