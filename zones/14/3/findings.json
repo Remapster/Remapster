@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "14/3",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -58,6 +58,43 @@
     "I-12": "unchanged; wall closed and joined"
    },
    "summary": "The map is clean: Tahrongi Canyon now stands once, with one leader to the teleport on the south platform. Ways, walls, stairs and heights agree with the data, and nothing is open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T06:58Z",
+   "reviewed": {
+    "decor.svg": "305268d77df9dc2c1e40f8a5077eca7b137f404b",
+    "drawing.svg": "a0669c49aadf5b0aa4a7ce353ef129498318ecc6",
+    "labels.json": "8c12bbcba7a08241a056f5fde37041024a39a662",
+    "map.svg": "110e67d185902792de0b7dad067788a18eaec6e8"
+   },
+   "coverage": {
+    "H-4": "Corridor end open and fading, arrow on its axis; walls and floor are now natural",
+    "H-5": "Both walls natural and uneven, clear of each other, way open; the grille door at y 608 is left open as the handoff corridor-door says",
+    "H-6": "Natural walls, even width, plain floor; the black band in the texture is no step and rightly not drawn",
+    "H-7": "Natural walls, way open, nothing across",
+    "G-8": "West recess closed to the hall by ledge-1, no steps up; walls join",
+    "H-8": "Door _0e2 open at the clear width between its jambs, so narrow is as meant (stage-door); stage sides and ledges meet their walls",
+    "G-9": "Uneven rock wall, closed and joined",
+    "H-9": "Stairs faint and even between the parapets. _0e7 is half a yalm wide on the rock back of the machine, no doorway, so shut is right. Side device: rock back, two arms, round plate",
+    "I-8": "Twin of G-8: recess closed by ledge-2, walls join",
+    "I-9": "_0e8 lies on the rock back of the east machine, no doorway, so the wall through is right; side device mirrors the west one",
+    "H-10": "Floor open; the name keeps clear of pillars and lines, its leader starts under it",
+    "I-10": "East pillar a closed outline with bare paper, wall joined; end of the name lies clear",
+    "G-10": "West wall uneven and closed; pillar outlines clean with paper inside",
+    "H-11": "Steps, platform ledge, disc and columns clear. The two loose ends lint lists are the open foot of the steps. One name, its leader crosses only the ledge",
+    "G-11": "Rock wall closed, its outward bumps kept",
+    "G-12": "Only the corner of the hall wall, joined",
+    "H-12": "South wall closed behind the platform, as the handoff south-platform says",
+    "I-11": "East wall uneven, closed; no leader crosses it any more (F001)",
+    "I-12": "Corner of the hall wall, joined"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: all floors and walls are natural, and 3D shows the same rough stone in hall, stage and corridor. The outline of the side devices fits this map's data; it could not be compared with the drawing of 14/1, see the new finding for data",
+    "decorator:ticket-2026-12-31": "open in one point: the plates are unchanged, as the drawing of 14/1 is in no sandbox. In 3D the west device and its counterpart on 14/1 are the same model; see the new finding for data"
+   },
+   "summary": "Hall, stage and corridor are now natural floor and uneven walls, which fits the rough stone in 3D. Ways, walls, stairs and names are clean. The side devices are the same model as on 14/1, but whether they are drawn alike is unchecked: the drawing of 14/1 is not in the sandbox."
   }
  ],
  "findings": [
@@ -106,6 +143,43 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The finished map has the name once, at about (1052,1300), with one leader to the disc that crosses only ledge-tacde2. Nothing crosses the east wall any more."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "data",
+   "cell": "H-9/a3",
+   "box": [
+    936,
+    1110,
+    1112,
+    1170
+   ],
+   "ids": [
+    "plate-west",
+    "plate-east",
+    "wall-t89c92",
+    "wall-tbe842",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Side devices not yet compared with their drawing on 14/1",
+   "text": "ticket-2026-12-31 wants the two side devices beside the stairs drawn as on 14/1 (Z-01). Nobody in this run could check it: the finished map of 14/1 is in no role's sandbox. In 3D the west device here and its counterpart on 14/1 are the same model: rock back, two arms, round dark plate with the same pattern, same steps in front. Here each is a closed rock back with bare paper, two tapering arms and a plain brown circle of radius 12 px without fill. Please hold this beside 14/1. If that map draws them so, nothing is to do; if not, give the cartographer (back and arms) and the decorator (plates) the shapes of 14/1. No fault is seen on this map itself. Also in: I-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
