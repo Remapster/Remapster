@@ -1,18 +1,28 @@
-# Review r0, map 271/12 (Cirdas Caverns [U])
+# Review r0, map 271/12 (Cirdas Caverns [U]), regeneration ticket
 
-All 20 cells looked at. Two findings: one for the editors (medium), whether the two drops are one-way at all, and one low, the ways past floor-102 and floor-103 that flare out.
+All 20 cells looked at. No new finding. The change the ticket wanted is on the map: both drops have the two-way arrow. F001 (low) and F002 (for the editors) stay open.
 
-## The handoffs, judged
+## The ticket (ticket-2026-12-31, F002)
 
-- ways-past-hook (decorator): the bends past the four northern passages are true, seen from above with `mg view --of zone`. The game map ends before them, but E-02 asks for at least 32 px, and that reaches the bend. I let them stand and raise only the slanted ends of two.
-- two-drops, west-pocket-island: the height map shows both drops of 10 yalms, wall to wall, at ledge-101 and ledge-102, so the lines are right. That there is no way back up is not certain: see below.
-- slopes-not-stairs: the ramps near (1080, 910) and (1143, 1230) have no steps in 3D. The one near (835, 945) I judged by the texture only.
-- inner-doors-open: no wall crosses the tunnel at _pih; what `doors` says of _pio and _pip is no fault.
-- nothing-to-name: the game map shows no name and no landmark.
+- Seen: in 3D the same stump with a long vine stands at both edges, (892, 1024) and (957, 1088), and hangs down the rock face nearly to the lower floor. E-09 names a rock face with a vine as a climb.
+- Seen: each arrow crosses its ledge, has one head on each level and keeps clear of the walls. The ledges and their shadows are still there.
+- **Not checked: the comparison with the five climbs of 270/1**, which the remark makes the condition. `mg view 270/1` refuses here, as the sandbox holds 271/12 only. The decorator could not do it either.
+
+## Routes
+
+- 271/0 (H-6) to the north-west cave, and on to 271/7 (G-7) and 271/11 (F-7): open. The last two flare out past the passage, F001.
+- North-west cave by H-7 to the east cave, 271/8 (I-7) and 271/13 (J-8): open, no line across at _pig.
+- East cave by H-8 to the south cave, 271/11 (H-10) and 271/16 (I-10): open. What `doors` says of _pio and _pip is no fault: both are small things at _pih, and no wall crosses the way.
+- North-west cave south by G-8 over ledge-102 to the south cave: reads as a climb both ways.
+- The same way west over ledge-101 into the pocket (F-8): reads as a climb both ways, so the dead end has a way out.
+
+## Cleared up
+
+- The unseen wall of `stops` at (1164, 934) is a clump of mushrooms about 6 px wide. It needs no line.
+- The game map shows the same caves and ways, and no name or landmark. It draws neither ledge.
+- `reach` still lists the west pocket as an island, and the handoffs two-drops, two-drops-drawn and west-pocket-island still say people can only go down. They are older than this change.
 
 ## Unsure
 
-- **Are the drops one-way?** A stump with a hanging rope or root stands at each edge, at about (892, 1024) and (957, 1088). It looks made for climbing, but nothing in the data says whether or which way it works. Somebody who can try it in the game should say. The red arrows depend on it.
-- Whether the editors want the ways past to end before the bends, as the game map does. They would then be shorter than 32 px.
-- The floors at -10, -20 and -30 yalms have nearly the same tone. That follows H-01 for a map with little height; the two drops read by their line, shadow and red arrow.
-- `drops` lists 29 spots without a line. I checked the tallest and those that stand on open floor in the height map; I did not look at each of the small ones along the walls.
+- Whether people can really climb at the two drops. The data does not say: `stops` finds no way back up from the west pocket, but it is not known to count vines. Somebody can compare with 270/1 or try it in the game.
+- `drops` lists 28 spots without a line: 24 have a drawn line just off them, and 4 have none near. I did not look at each one in 3D.
