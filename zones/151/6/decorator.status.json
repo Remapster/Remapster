@@ -98,6 +98,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d483d918f12ed0b2437db09e8e3077a9f781538c",
+    "drawing.svg": "1cae68e53f1ac1aecde1f7efda944b1978b91e01",
+    "edges.geojson": "f41a2a1a0771e2cf70d9e0df163e82492d937768",
+    "features.geojson": "a6807dbf99ec71da67d74058c06c70b354b12409",
+    "frame.json": "c747ca212cd876879d622426525438b0ba176e8a",
+    "trim.json": "362e633ff835ed367cc27c1d05c3d3eda0cd92b0",
+    "walkable.geojson": "863cd1c4db3feecb36dda9a5a99e82e4acce7f68"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -175,7 +194,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "island-edge-drop",
    "applies_to": {
     "box": [
      1034,
@@ -184,13 +202,14 @@
      1012
     ]
    },
-   "text": "stops.geojson has a drop of about 5 yalms round the island, down to the pool. It has no arrow: no remark asks for one, the island has its bridge, and nobody has said it was tried in the game. The other short drops it lists, at the garden's south wall, its west side and (960, 928), have none either.",
+   "id": "island-edge-drop",
+   "text": "The island's drop of about 5 yalms into the pool has one red arrow, drop.island, on the west edge at (1033, 990), at the smallest size of L-06 (0.3). One stands for the whole edge. It rests on stops.geojson (no way back up, no unseen wall) and on the 3D view (open edge, no railing); no file here says that anybody tried it in the game.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -295,6 +314,24 @@
    },
    "outputs": {
     "decor.svg": "8675eb76bfa141da06f41ba8d05ca91942672ff7",
+    "labels.json": "b6eeaac480bbbdf5ee3078cc94e062e77d0c2126"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d483d918f12ed0b2437db09e8e3077a9f781538c",
+    "drawing.svg": "1cae68e53f1ac1aecde1f7efda944b1978b91e01",
+    "edges.geojson": "f41a2a1a0771e2cf70d9e0df163e82492d937768",
+    "features.geojson": "a6807dbf99ec71da67d74058c06c70b354b12409",
+    "frame.json": "c747ca212cd876879d622426525438b0ba176e8a",
+    "trim.json": "362e633ff835ed367cc27c1d05c3d3eda0cd92b0",
+    "walkable.geojson": "863cd1c4db3feecb36dda9a5a99e82e4acce7f68"
+   },
+   "outputs": {
+    "decor.svg": "43d48a8ab6169d5f757fc3316be4177690e7d740",
     "labels.json": "b6eeaac480bbbdf5ee3078cc94e062e77d0c2126"
    }
   }
