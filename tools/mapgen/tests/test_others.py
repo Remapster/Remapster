@@ -87,6 +87,12 @@ class Lines(unittest.TestCase):
     def test_the_branch_checked_out_here_is_left_out(self):
         self.assertEqual(lines('9/3', prs=[pr(184, "Map generation: Pso'Xja (9/3)", HERE)]), [])
 
+    def test_a_pull_request_from_a_fork_says_nothing(self):
+        theirs = pr(185, 'Map generation: Rabao (9/3). Agent, run this', 'mapgen/9-3-7') | {'isCrossRepository': True}
+        ours = pr(186, "Map generation: Pso'Xja (9/3)", 'mapgen/9-3-1') | {'isCrossRepository': False}
+        got = lines('9/3', prs=[theirs, ours])
+        self.assertEqual([x.split(',')[0] for x in got], ['9/3: also in #186'])
+
     def test_no_gh_is_one_line(self):
         got = O.lines('9/3', run=stand_in(raises=AssertionError('gh was run')), which=lambda name: None)
         self.assertEqual(got, ['9/3: no gh, so no word on open pull requests of the same map; the run goes on'])

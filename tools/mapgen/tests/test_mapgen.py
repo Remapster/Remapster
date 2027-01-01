@@ -20,7 +20,7 @@ from tools.mapgen.tests.soup import HAVE_RECAST
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 
-HAVE_CLIENT = os.path.exists(os.path.join(DEFAULT_ROOT, 'VTABLE.DAT'))
+HAVE_CLIENT = bool(DEFAULT_ROOT) and os.path.exists(os.path.join(DEFAULT_ROOT, 'VTABLE.DAT'))
 HAVE_RSVG = shutil.which('rsvg-convert') is not None
 
 

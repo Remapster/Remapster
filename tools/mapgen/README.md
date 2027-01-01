@@ -35,7 +35,7 @@ What an editor tunes for a PC has its defaults in `mapgen.settings.json`, which 
 | `progressEvery` | 60 | the progress notes (SPEC 29): seconds between two looks at the role's sandbox; `0`: none |
 | `progressModel` | `claude-haiku-5-5` | the model that writes them; `false`: no model calls, notes counted from the diff |
 
-Below, `<run>` is `<work root>/runs/<zone>/<id>/` and `<cache>` is `<work root>/cache/<zone>/<id>/`. The commands take a map as `<zone>/<id>`, `<id>` the number the game gives the map (`9/3`; `9-3` in branch and file names), or only the zone where it has one map (`246` is `246/0`). `151_1`, the way `addons/remapster/img/maps` names its pictures, is the map with Remapster number 1: the commands look up the game's map in `zones/<zone>/zone.json` and say which it is ([SPEC section 32](../../docs/mapgen/SPEC.md#32-map-names-and-zonejson)).
+Below, `<run>` is `<work root>/runs/<zone>/<id>/` and `<cache>` is `<work root>/cache/<zone>/<id>/`. The commands take a map as `<zone>/<id>`, `<id>` the number the game gives the map (`9/3`; `9-3` in branch and file names), or only the zone where it has one map (`246` is `246/0`). `151_1`, the way the first addon named its pictures, is the map with Remapster number 1: the commands look up the game's map in `zones/<zone>/zone.json` and say which it is ([SPEC section 32](../../docs/mapgen/SPEC.md#32-map-names-and-zonejson)).
 
 Three wrappers at the repository root work from any folder: `./mg` (mapgen), `./mgpy` (Python with the packages the tools need) and `./xi` (ximap).
 

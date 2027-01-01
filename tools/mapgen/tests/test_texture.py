@@ -264,7 +264,7 @@ class RenderTests(unittest.TestCase):
 
 def _have_client():
     from tools.gatherers.dat import DEFAULT_ROOT
-    return os.path.exists(os.path.join(DEFAULT_ROOT, 'FFXiMain.dll'))
+    return bool(DEFAULT_ROOT) and os.path.exists(os.path.join(DEFAULT_ROOT, 'FFXiMain.dll'))
 
 
 @functools.lru_cache(None)
