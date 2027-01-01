@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "004648f0d17872e7455f9431ef43c16399be9e4d",
+    "edges.geojson": "6e861413e40a9e49d9c305bf7f625aa30987eee0",
+    "features.geojson": "42ef5784723663570c4c96049bc613f344497aca",
+    "frame.json": "8c782e9237581dcdd910d7f849ec117b0f4489da",
+    "trim.json": "928e4bec32ecbddbf6163b97ce1856e5bfd6e4d0",
+    "walkable.geojson": "bd84194bb6aa631fdaa1fcd397a87863a117f44f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -157,18 +175,19 @@
     "box": [
      913,
      850,
-     973,
+     992,
      880
     ]
    },
    "id": "great-hall-ledge",
-   "text": "The line at the west end of the big hall is a drop of 1.5 to 2 yalm beside the ramp from the west tunnel. A step of about 1.5 yalm at (952,865) to (971,869) has no line: people walk round it on both sides, and alone it read as a stray mark.",
+   "text": "Two ledges in the big hall. ledge-6, at the west end, is a drop beside the ramp from the west tunnel: 1.5 to 3.5 yalm, and about 6 yalm on its short piece south of (918,871). ledge-7 starts on it at (918,871) and follows the step across the hall to (985,872), by the remark hall-step-line: the high side is north, the drop 1.2 to 2.3 yalm. Its east end is open on purpose: from x 987 on the floor is a smooth slope, and people walk up there. The gap between ledge-6 and the north wall is open on purpose too. The game map has neither line. No red arrow is needed: the slope in the same hall leads back up (E-09).",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -254,6 +273,22 @@
    },
    "outputs": {
     "drawing.svg": "d590adcb5aaed967f3f813e27e05722a91176e41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "004648f0d17872e7455f9431ef43c16399be9e4d",
+    "edges.geojson": "6e861413e40a9e49d9c305bf7f625aa30987eee0",
+    "features.geojson": "42ef5784723663570c4c96049bc613f344497aca",
+    "frame.json": "8c782e9237581dcdd910d7f849ec117b0f4489da",
+    "trim.json": "928e4bec32ecbddbf6163b97ce1856e5bfd6e4d0",
+    "walkable.geojson": "bd84194bb6aa631fdaa1fcd397a87863a117f44f"
+   },
+   "outputs": {
+    "drawing.svg": "e150438d9a8ec6f3cb67863a47a457376be2a641"
    }
   }
  ]
