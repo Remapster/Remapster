@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -268,7 +268,35 @@
     "cartographer:ticket-2026-12-31",
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "adf764b692892d011ea8c5fdcedfa1c6f9dc207c",
+      "drawing.svg": "0930536c0500dbf60ccd3dda5e0b1e982181ee07",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "940cac65ffefedbcb8c2c0f6f8d3d75f7374d50e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "H-11/a2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Three rocks in the pond of the hall are drawn as floor"
+      }
+     ],
+     "remarks": {
+      "cartographer:steps-ledges": "db26b595ffcd",
+      "cartographer:ticket-2026-12-31": "82d8717704e2",
+      "decorator:steps-arrow": "f4fab783dd38",
+      "decorator:ticket-2026-12-31": "807926ecc2b7"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -279,7 +307,47 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:steps-ledges",
+     "cartographer:ticket-2026-12-31",
+     "decorator:steps-arrow",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:steps-ledges": "db26b595ffcd",
+     "cartographer:ticket-2026-12-31": "82d8717704e2",
+     "decorator:steps-arrow": "f4fab783dd38",
+     "decorator:ticket-2026-12-31": "807926ecc2b7"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+      "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+      "walkable.geojson": "af4d7755b06ed3f6735c0687129593e85f6984c9"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "8c5cf93e2a81f6d6d40c2e403b2dd035fb57fba8",
+      "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+      "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+      "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+      "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+      "walkable.geojson": "af4d7755b06ed3f6735c0687129593e85f6984c9"
+     },
+     "decorator": {
+      "decorator.feedback.json": "092530ff798abaa90fcf8082fba4ed006c25e49b",
+      "drawing.svg": "0930536c0500dbf60ccd3dda5e0b1e982181ee07",
+      "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+      "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+      "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+      "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+      "walkable.geojson": "af4d7755b06ed3f6735c0687129593e85f6984c9"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -337,6 +405,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #1797; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
