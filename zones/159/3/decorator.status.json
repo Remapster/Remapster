@@ -38,12 +38,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6d4f831ea6bc9a285c062aff183c53f65f5fed78",
+    "edges.geojson": "25fc71607824706fefb5c54ad6ca48dfe26e6ab3",
+    "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+    "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+    "trim.json": "f8181a965a148406980261fad8592a2959ead2f3",
+    "walkable.geojson": "ac7dc57833fb58993d8067127ca88a21edd89d80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "one-way-broken-edge",
-   "text": "The ledge has a one-way arrow, east to west (E-09). The ledge top is at 1.9 yalm. The rubble right beside it is 0.3 high at most, and the higher blocks (1.1 to 1.4) end about 1.6 yalm short of it with low floor between, so no step up is within the 1.0 yalm climb. Taken from the height map, not tried in the game; the walkable data does not split the floor here.",
    "applies_to": {
     "box": [
      1318,
@@ -52,6 +68,8 @@
      917
     ]
    },
+   "id": "one-way-broken-edge",
+   "text": "The ledge has a one-way arrow, east to west (E-09). The ledge top is at 1.9 yalm. The rubble right beside it is 0.3 high at most, and the higher blocks (1.1 to 1.4) end about 1.6 yalm short of it with low floor between, so no step up is within the 1.0 yalm climb. Taken from the height map, not tried in the game; the walkable data does not split the floor here.",
    "for": [
     "reviewer"
    ],
@@ -60,40 +78,40 @@
    "at": "2026-12-27"
   },
   {
-   "id": "garden-pond-drawn",
-   "text": "The pond is drawn from the data (water at -2 yalm); the game map does not show the garden at all. The big roots with flowers, the two columns and the lilies in it are left out on purpose: L-09 gives roots no tree.",
    "applies_to": {
     "box": [
-     1107,
+     1096,
      960,
-     1197,
-     1080
+     1210,
+     1088
     ]
    },
+   "id": "garden-pond-drawn",
+   "text": "The pond is drawn from the data (water at -2 yalm); the game map does not show the garden at all. The big roots with flowers, the two columns and the lilies in it are left out on purpose: L-09 gives roots no tree. The water now reaches the outer wall that garden-pond-wall moved out. On the east side the texture's water ends about 2 px inside that wall; it is filled up to the wall on purpose, so that no strip of paper is left.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "exit-arrows-moved",
-   "text": "Both exit arrows start where the drawn ways end, not at the zone lines, so their anchors were moved: Yhoator Jungle to (640, 941), Den of Rancor to (1409, 1214). The game map prints Yhoator Jungle on two lines nearer the hall, where the bends of the way in now lie; it stands on one line because the grid line y 960 would cut two.",
    "applies_to": {
     "box": [
-     258,
+     370,
      905,
-     650,
+     830,
      960
     ]
    },
+   "id": "exit-arrows-moved",
+   "text": "Both exit arrows start where the drawn ways end, not at the zone lines: the anchor of Yhoator Jungle is now (755, 941), after the first bend (west-exit-way-shorter), that of Den of Rancor (1409, 1214) as before. The game map prints Yhoator Jungle on two lines; it stands on one line here because the grid line y 960 would cut two.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -129,6 +147,23 @@
    "outputs": {
     "decor.svg": "bda463b5cacb90f04cdde5483776295e91759df5",
     "labels.json": "924000f7e2de635c84ce6ec97b2c352ac86c6093"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6d4f831ea6bc9a285c062aff183c53f65f5fed78",
+    "edges.geojson": "25fc71607824706fefb5c54ad6ca48dfe26e6ab3",
+    "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+    "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+    "trim.json": "f8181a965a148406980261fad8592a2959ead2f3",
+    "walkable.geojson": "ac7dc57833fb58993d8067127ca88a21edd89d80"
+   },
+   "outputs": {
+    "decor.svg": "335a410a12470d6edeac5e0c0a1096589c09ba4d",
+    "labels.json": "c06a189df5aca720f6f59629ce6deb82f72b20f7"
    }
   }
  ]
