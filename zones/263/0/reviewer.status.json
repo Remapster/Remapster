@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -141,7 +141,34 @@
     "decorator:ticket-2026-12-31",
     "decorator:teleport-name"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "ff906b19c6db8dfcd8514a76eda2a10bb21b46cb",
+      "drawing.svg": "c3cefa0651ba5968eb3b6544c02505bd8709de05",
+      "labels.json": "f7f152fe02bfbc1d1b298301972c80cbcbee53e3",
+      "map.svg": "f9b02e7055cf027e6a41e1ea519f90b2b5eb8b0c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "E-9/d3",
+       "severity": "low",
+       "category": "missing",
+       "title": "No jump shows the way into the closed arena of Yumcax"
+      }
+     ],
+     "remarks": {
+      "cartographer:arena-closed": "71555ea04884",
+      "decorator:teleport-name": "7fc0f42584c6",
+      "decorator:ticket-2026-12-31": "71987f4f7211"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -150,7 +177,45 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:arena-closed",
+     "decorator:ticket-2026-12-31",
+     "decorator:teleport-name"
+    ],
+    "remarks": {
+     "cartographer:arena-closed": "71555ea04884",
+     "decorator:ticket-2026-12-31": "71987f4f7211",
+     "decorator:teleport-name": "7fc0f42584c6"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b300ba5bc0490e0b2f214dffb233d545f6657b92",
+      "frame.json": "31ee6ad39fb6a3f5cb13590a06023423fb0f1f16",
+      "walkable.geojson": "0e873ab4749055bb67a3509dbb6c303a98a06fdc"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "9124c167ed5fdb483a837f3223f83d2f67214100",
+      "edges.geojson": "de3fed8f3d05c33879ae287c61676c4986e8fa6f",
+      "features.geojson": "b300ba5bc0490e0b2f214dffb233d545f6657b92",
+      "frame.json": "31ee6ad39fb6a3f5cb13590a06023423fb0f1f16",
+      "trim.json": "20d96ede94d657ed3b41d6fe9817a74aa60a10ae",
+      "walkable.geojson": "0e873ab4749055bb67a3509dbb6c303a98a06fdc"
+     },
+     "decorator": {
+      "decorator.feedback.json": "a399cb9828c7bc1c9afac98d3aff2eb9ee6dab09",
+      "drawing.svg": "c3cefa0651ba5968eb3b6544c02505bd8709de05",
+      "edges.geojson": "de3fed8f3d05c33879ae287c61676c4986e8fa6f",
+      "features.geojson": "b300ba5bc0490e0b2f214dffb233d545f6657b92",
+      "frame.json": "31ee6ad39fb6a3f5cb13590a06023423fb0f1f16",
+      "trim.json": "20d96ede94d657ed3b41d6fe9817a74aa60a10ae",
+      "walkable.geojson": "0e873ab4749055bb67a3509dbb6c303a98a06fdc"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -188,6 +253,16 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 3 started: regeneration ticket #1740; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
