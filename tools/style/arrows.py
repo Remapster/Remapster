@@ -7,8 +7,8 @@
 between the two heads. The heads never change. The anchors stay where they were, (44, 21) and (56, 20), so no map's
 decor.svg changes with the tail: a map has the new arrow as soon as it is composed again.
 
-`glow` is the light round the arrow: colour, width_px, softness and strength, as the tokens say. The key and the sack, `rm-key` and
-`rm-sack`, have the same one (Spalose, 2026-12-30): their shapes are drawn by hand in their files, and `relit` puts the glow round them.
+`glow` is the light round the arrow: colour, width_px, softness and strength, as the tokens say. The key, the sack and the flame, `rm-key`,
+`rm-sack` and `rm-flame-spout`, have the same one (Spalose, 2026-12-30): their shapes are drawn by hand in their files, and `relit` puts the glow round them.
 """
 import re
 
@@ -84,7 +84,7 @@ def drawn(paths, glow):
 
 
 SHAPES = {'one-way': one_way, 'two-way': two_way}
-LIT = ('key', 'sack')                    # drawn by hand, with the glow of the arrows
+LIT = ('key', 'sack', 'flame-spout')                    # drawn by hand, with the glow of the arrows
 
 
 def redraw(name, text, red_arrow):
