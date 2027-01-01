@@ -64,6 +64,71 @@
     "K-12": "south-east corner square and closed"
    },
    "summary": "The way can be followed from the conflux terrace at J-5 to the highest terrace at J-11 without a doubt: walls, floors, stairs and the five broken ends agree with the data. The fountain, columns and trees stand where the 3D view has them. Only the eight tall spires at the corners of the four bays are missing, while the smaller ones on the round rims are drawn."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T06:04Z",
+   "reviewed": {
+    "decor.svg": "a484fd83c76d34538e9dcf8e1e0f077958446bf7",
+    "drawing.svg": "617ff9a715f355502511071d8d43cfebe730092e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "678810d289fbe47f13c3e8d41237e26f928db74d"
+   },
+   "coverage": {
+    "F-5": "spire-bay-g6-nw stands at the bay's north-west corner, ends on it; bay wall unbroken, kite spire-g6-n beside it clear",
+    "E-6": "round rim closed, spire-g6-w and spire-g6-nw outside it, clean",
+    "F-6": "round rim joins the bay wall, column at the cell's east edge, floor even, clean",
+    "G-5": "spire-bay-g6-ne stands at the bay's north-east corner, ends on it; bay wall unbroken",
+    "G-6": "bay open to the terrace, column closed with paper inside, tree-g6 on its earth patch, way east open",
+    "H-6": "way to the stairs open between two straight walls, stairs faint, corner joined",
+    "I-5": "broken end closed by wall-9 (broken-ends), four short stair lines, corners joined",
+    "J-5": "conflux terrace open and even, round rim closed, spires outside it",
+    "I-6": "stairs faint across the way, open at both ends, walls straight",
+    "J-6": "round rim runs into the way's south wall, spire-j5-s and spire-j5-se outside, clean",
+    "K-5": "east side of the round rim closed, spire-j5-e and spire-j5-ne outside it",
+    "K-6": "only the outer half of spire-j5-se, clean",
+    "F-7": "rim uneven only along the earth patch floor-8, joined at both ends; spire-g6-s outside",
+    "G-7": "broken edge joins the straight wall, tree and bush on the earth, way east open",
+    "F-8": "only the west bulge of the round rim, closed",
+    "G-8": "round terrace closed on the west, open to the east, floor even",
+    "H-7": "way and stairs open, height tone steps along the flight, walls straight",
+    "I-7": "stairs end before the terrace, wall corner joined, way open",
+    "H-8": "stairs open to the round terrace, corner joined",
+    "I-8": "stairs and way open, both walls unbroken",
+    "J-7": "broken corner natural and joined, trees and bushes on or beside the earth; tree-j7-2 reaches over the line as the handoff trees-over-rim says, edge still reads closed",
+    "K-7": "broken edge meets the straight east wall at its corner, clean",
+    "J-8": "way open from the terrace to west and east, south wall unbroken",
+    "K-8": "broken end closed by wall-1 (broken-ends), corners joined",
+    "E-9": "broken end closed by wall-8, short stair lines across the climb, west wall joined",
+    "F-9": "spire-bay-g10-nw at the bay's north-west corner, ends on it; bay wall unbroken",
+    "E-10": "west wall straight, turns uneven at the broken corner, joined",
+    "F-10": "fountain whole with water, column and braces, floor free all round; the drops listed at two rim corners are the basin's own edge, which has its rim line",
+    "G-9": "spire-bay-g10-ne at the bay's north-east corner, ends on it; round rim of G-8 above runs on closed",
+    "G-10": "east half of the fountain whole, braces over its edge meant, wide free floor beside it",
+    "H-9": "stairs and way open, walls straight",
+    "H-10": "stairs open to the fountain terrace, corner joined",
+    "I-9": "stairs end at the terrace, wall corner joined, way open",
+    "J-9": "column closed with free floor round it, bush-j9-1 on the paving beside the earth, north edge joined",
+    "I-10": "stairs and way open, both walls unbroken",
+    "J-10": "spire-bay-j9-sw at the bay's south-west corner, ends on it; bay open to the terrace, wall unbroken",
+    "K-9": "broken corner closed and joined, column free; the crown of tree-j9-2 covers a few px of the line, edge still reads closed (trees-over-rim)",
+    "L-9": "east end of the terrace closed by wall-3, joined at both ends",
+    "K-10": "spire-bay-j9-se at the bay's south-east corner, ends on it; bay wall runs unbroken into the uneven edge",
+    "F-11": "spire-bay-g10-sw at the bay's south-west corner, ends on it; broken edge joins the straight wall",
+    "G-11": "spire-bay-g10-se at the bay's south-east corner, ends on it; bay open to the terrace, way east open",
+    "H-11": "stairs and way open from the fountain terrace, walls straight",
+    "I-11": "stairs end before the top terrace, corner joined, way open",
+    "I-12": "broken end closed by wall-5 (broken-ends), corners joined",
+    "J-11": "top terrace even and open to the stairs, north wall unbroken",
+    "K-11": "broken end closed by wall-4 (broken-ends), short stair lines, corners joined",
+    "J-12": "south wall straight and closed, way west open to the broken end",
+    "K-12": "south-east corner joined, clean"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The map has the eight bay spires the ticket asked for, each at its true corner, with no bay wall broken and no floor covered. The way from the conflux terrace at J-5 to the highest terrace at J-11 can be followed without a doubt, and the five broken ends are closed. Nothing new to raise."
   }
  ],
  "findings": [
@@ -82,7 +147,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The eight tall spires at the corners of the four bays are not drawn",
@@ -94,6 +159,30 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The texture map and the 3D views show all eight spires. Each is now a square landmark with the paper colour inside, 13 px wide: the outer part of its foot, ending at the corner of the bay, so the floor stays free and the wall unbroken.",
+     "changed": [
+      "spire-bay-g6-nw",
+      "spire-bay-g6-ne",
+      "spire-bay-g10-nw",
+      "spire-bay-g10-ne",
+      "spire-bay-g10-sw",
+      "spire-bay-g10-se",
+      "spire-bay-j9-sw",
+      "spire-bay-j9-se"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eight squares are in map.svg with the paper colour inside, on the outer part of the feet the texture map shows at F-5, G-5, F-9, G-9, F-11, G-11, J-10 and K-10. Each ends at the corner of its bay, so the floor is free and the wall unbroken. 13 px instead of the full 19 px is what the finding asked for."
     }
    ]
   }

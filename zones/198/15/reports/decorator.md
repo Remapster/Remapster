@@ -1,20 +1,23 @@
 # Decorator, map 198/15, round r0 (regeneration ticket)
 
-Nothing in `decor.svg` or `labels.json` changed in this round. What was asked for is already in the files.
+Nothing in `decor.svg` or `labels.json` changed in this round.
 
 ## Remarks and findings
 
-- **g7-shelf-arrow**: kept as it is. The arrow `drop-shelf` crosses the south edge of the shelf at about (904,890), points south and has size 0.35. In the preview its tail is on the shelf and its head on the floor below.
-- **F002** (`drop-middle` starts and ends on the south wall): no longer so. The arrow is now half size. Its tail and tip lie on floor, one on each side of the ledge, about 4 px clear of the walls.
+- **ticket-arrows**: checked, and `drop-middle` left as it is. Its tail (1382,926) and tip (1407,931) lie on floor, on the two sides of the ledge, about 4 px clear of the walls. The remark says to leave it in that case. The other red arrows are untouched.
+- **g7-shelf-arrow**: kept. `drop-shelf` stands at (904,890), points south and has size 0.35.
+- **F004** (the wings of `drop-middle` nearly touch both walls): not changed, answered with a question. The finding is right about the room, about 1 px on each side where E-09 asks for about 2. But it asks for a change that ticket-arrows rules out, and a remark goes before a finding.
 
 ## Checked
 
-- The whole preview, and all four red arrows close up. The checks of labels, leaders and decor are clean.
-- Two more short drops in the data, at (1240,1160) and (787,1065), are lips of rock at the foot of a wall. They get no arrow.
-- The three exit names stand as before. The game map has no water or landmarks here.
+- The whole preview, and `drop-middle` close up on the map, the walkable floor and the height map. The room round all four red arrows is measured against the drawing.
+- The checks of labels, leaders and decor are clean.
+
+## Question for the editors
+
+- May `drop-middle` become size 0.4, like the other two tunnel arrows? It would then have about 2 px free at the north wall, with both ends still on floor.
 
 ## Unsure
 
-- The wings of `drop-middle` have only about 1 px free on each side; the rule asks for about 2. Size 0.4, as on the other two tunnel arrows, would give that. I left it, as the size was changed after the last review and this run keeps such changes.
 - The bone huts and fossils are left out, as on the game map. They could help players find their way, if the editors want them.
 - I do not know whether the five pits move people to map 198/16. They have no label.

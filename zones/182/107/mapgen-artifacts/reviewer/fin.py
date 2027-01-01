@@ -1,13 +1,25 @@
 import json
 p='out/review-delta.json'; d=json.load(open(p))
-d['summary']="The arena is complete and reads well: one closed rim, all terraces, ramps and stairs joined as in the data, the pond and the opening at their true places. No wall crosses a way and nothing is drawn outside the floor. What is left are three blemishes, and the position of the conflux marker for the editors."
-d['new']=[
-{"role":"decorator","cell":"K-9/b1","box":[1365,1076,1395,1100],"ids":["plant.5"],"severity":"low","category":"readability","title":"the bush plant.5 touches the rim",
-"text":"The lower right leaf of plant.5 ends on the rim line wall-t28458 at about (1390, 1098), so bush and edge run together; its top leaf also nearly touches plant.4 at about (1374, 1078). In the texture the bush stands at about (1382, 1090), a few px inside the edge. Right would be plant.5 about 5 px farther to the north-west and plant.4 moved by as much, so that a few px of floor stay free between the two bushes and before the line."},
-{"role":"cartographer","cell":"K-8/b4","box":[1358,1040,1425,1109],"ids":["floor-1"],"severity":"low","category":"design","title":"bare earth has the colour of laid floor",
-"text":"F-01 lets the floor colour follow the ground, and one map can have both. The texture shows bare earth where the paving has broken away, the largest patch at about (1358, 1040) to (1425, 1109), but floor-1 has rm-f-floor_built there. Right would be rm-f-floor_field on the larger patches, with floor-1 cut back to their edge and no line between the two. Your handoff bare-earth says the natural colour looked like missing floor. If that is still so with the finished colours, refuse this with that reason. Also in: G-6, H-9, J-9, K-9."},
-{"role":"cartographer","cell":"I-7/a3","box":[887,699,1297,1365],"ids":["floor-1"],"severity":"low","category":"readability","title":"five terraces at different heights have one tone",
-"text":"The terraces from G-6 (-18 yalm) over I-7 (-24), G-8 and J-8 (-30) and I-9 (-36) to J-10 (-42) all have the plain tone, so nothing shows that the wide ways between them are ramps, or which way they climb. Only K-6 (0) and G-10 (-60) differ. mg tone shows why: its points are -90, -30 and 30 yalm, one step for each 15 yalms. Try closer points with mg tone, such as lowest -60, main -30, highest 0, so that the terraces differ by a shade (H-01, H-02). If the tool does not allow it, say so and leave it. Also in: G-6, H-6, G-8, J-8, I-9, J-10."},
-{"role":"data","cell":"J-8/b3","box":[1250,1022,1270,1042],"ids":["verdical_conflux_6"],"severity":"medium","category":"correctness","title":"the conflux marker lies in the pond",
-"text":"The marker verdical_conflux_6 at (1260, 1032), the only passage of this map, lies in the pond, just west of the statue. The floor data has deep water there and no floor people reach. The position is set by hand and not exact. Please check in the game where the conflux stands; the drawing of the pond agrees with the texture and the data."}]
+d['summary']="The ticket's wish is carried out: the four patches of bare earth on the rim have the natural colour and read as earth, not as holes. The arena is complete, its rim closed and its ways open. Only the position of the conflux marker is left, a question for the editors."
+d['remarks']={"cartographer:ticket-2026-12-31":"followed"}
+d['new']=[]
+d['changes']=[
+{"id":"F001","status":"fixed","why":"Looked at zoom 8: plant.5 has about 4 px of free floor before the rim line, and plant.4 stands about 4 px clear above it."},
+{"id":"F002","status":"fixed","why":"floor-2 to floor-5 have rm-f-floor_field, follow the texture and have no line towards the paving. In the finished map, with its plants, they get darker to the rim and do not read as holes. The three patches left laid, at about (940, 1080), (1092, 1125) and (1152, 1310), are smaller; the remark asks for the larger ones, and the reason given for them is good."},
+{"id":"F003","status":"accepted","why":"mg tone keeps at least 120 yalms from lowest to highest, as its own output says, so five shades for these terraces are not possible. G-6 is now a shade lighter than I-7, with the change on the ramp. The other terraces share the plain tone, and the ways between them can still be read."},
+{"id":"F004","status":"open","why":"Unchanged: the marker at (1260, 1032) lies in the pond. Only a check in the game can settle where the conflux stands."}]
 json.dump(d,open(p,'w'),indent=1)
+r=open('out/report.md').read()
+r=r.replace("""The map is complete and can be read. Four findings: three low ones (decorator 1, cartographer 2) and one for the data.""","""The run for regeneration ticket #1734. The ticket's wish is carried out: the four patches of bare earth on the rim (G-6, H-9 to H-10, J-9, K-8 to K-9) have the natural colour. In the finished map they get darker to the rim and read as earth, not as holes.
+
+No new finding. F001 and F002 are fixed, F003 is accepted (the tool allows no closer steps of tone), F004 stays open for the editors. All 37 cells were looked at.""")
+r=r.replace("The ramps show no change of tone (raised).","The ramp from I-7 to H-6 now gets lighter as it climbs; the one from J-8 to I-7 stays plain (F003, accepted).")
+r=r.replace("the 3D view shows a parapet across its end, so","the 3D view of the last run showed a parapet across its end, so")
+r=r.replace("The 3D view shows only air behind it;","The 3D view of the last run showed only air behind it;")
+r=r.replace("- drops: the 43 beside walked floor are up to 2.1 yalms high. By their places they are plants, lamp bases, the rock spikes at the rim and the broken edges, not ledges across a way. No line is missing.","- drops: six beside walked floor, up to 1.2 yalms high and 1.6 long, all at the corner pillars of the pond. They are no ledges; no line is missing.")
+r=r.replace("(raised for the data)","(F004, for the data)")
+i=r.index("- Whether mg tone"); r=r[:i]+"""- Three small or inner patches of earth, at about (940, 1080), (1092, 1125) and (1152, 1310), keep the laid colour. The cartographer tried the natural one and saw gaps in the floor; I did not see that trial. An editor may want them alike.
+- The sister arenas 182/103 and 182/110 are not in my folder, so I could not compare the earth with theirs.
+- The title says Map #6, the brief calls it Remapster map 7. The number comes from zone.json; I take it as meant.
+"""
+open('out/report.md','w').write(r)

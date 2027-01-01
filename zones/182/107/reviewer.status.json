@@ -85,6 +85,85 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1734",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "629bc5921e70fafb31fb1926b1aca01699419ee5",
+      "drawing.svg": "673a3f8c2591d9080c99c54a57b3fff404cae235",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f69f23d8acd985201e957b9c0745c0ded49241dc"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "data",
+       "cell": "J-8/b3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "the conflux marker lies in the pond"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "bac19923b79a"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "bac19923b79a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "73f391021ea851879991dcc6ddfa5c298fe2bf1c",
+      "frame.json": "4fefa11e28ddc85d79150c375c846e8003c75546",
+      "walkable.geojson": "23623f6366947159216b1e84ddeb2f9b2691b1f1"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "b870506eb1911706f621b46c68de7280f6afc248",
+      "edges.geojson": "49dbaeeef0b63374c9ee625452fb67d2e60e0213",
+      "features.geojson": "73f391021ea851879991dcc6ddfa5c298fe2bf1c",
+      "frame.json": "4fefa11e28ddc85d79150c375c846e8003c75546",
+      "trim.json": "ee28696018fb9c56a6fa42ab760609a5c96596a1",
+      "walkable.geojson": "23623f6366947159216b1e84ddeb2f9b2691b1f1"
+     },
+     "decorator": {
+      "drawing.svg": "673a3f8c2591d9080c99c54a57b3fff404cae235",
+      "edges.geojson": "49dbaeeef0b63374c9ee625452fb67d2e60e0213",
+      "features.geojson": "73f391021ea851879991dcc6ddfa5c298fe2bf1c",
+      "frame.json": "4fefa11e28ddc85d79150c375c846e8003c75546",
+      "trim.json": "ee28696018fb9c56a6fa42ab760609a5c96596a1",
+      "walkable.geojson": "23623f6366947159216b1e84ddeb2f9b2691b1f1"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -102,6 +181,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 2 started: regeneration ticket #1734; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

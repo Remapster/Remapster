@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c2c92b7b58663027a941ef46ffc3669c26ba0671",
+    "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+    "walkable.geojson": "fca696ce506457224f5934130c885d38f4293033"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -67,14 +85,14 @@
     ]
    },
    "id": "hollow-shape",
-   "text": "The hollow follows the banks in the height map, not the game map's line: the two lie up to about 40 px apart in places. The shelf in the south-east (x 1031 to 1086, y 985 to 1054) is wider than on the game map because the data has floor there. Its outer wall stands on nearly flat ground: the game map draws a wall there and the data's floor ends there.",
+   "text": "The inner hill (wall-8) and the south-east wall (wall-7) follow the hedges that stop people, by reachable.geojson and the game map, not a bank: the heights are nearly flat there (F005, F006). The land behind them is bare paper, though walkable.geojson has floor on it. The north and east sides of the inner hill and wall-1 follow the banks in the height map, which lie up to about 15 px from the game map's line.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -86,14 +104,14 @@
     ]
    },
    "id": "low-ledges",
-   "text": "The lines inside the floor are ledges of about 1.1 to 2.5 yalm that the game map does not draw. Their open ends are real gaps where people walk through: at (1053, 907), (983, 1025), (1020, 1033) and (1156, 971). The ledge at the south end of the east basin (y 998 to 1004) has no gap: see east-basin-south-end.",
+   "text": "The lines inside the floor are ledges of about 1.1 to 2.5 yalm that the game map does not draw. Their open ends are real gaps where people walk through: at (1053, 907), (983, 1025), (1020, 1033) and (1156, 971). ledge-3 and ledge-6 have no gap: each runs from the outer wall to the inner hill. ledge-18 is the short south end of the drop of ledge-6, past the hill's corner at (985, 1007); the drop goes on there to y 1013, so it is no stray line. The ledge at the south end of the east basin (y 998 to 1004) has no gap: see east-basin-south-end.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-29"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -227,7 +245,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "east-basin-south-end",
    "applies_to": {
     "box": [
      1120,
@@ -236,6 +253,7 @@
      1028
     ]
    },
+   "id": "east-basin-south-end",
    "text": "The east basin ends in the south at ledge-10, one line from wall-6 to wall-5 without a gap (remark east-basin-south-ledge: nobody gets over it in the game client). The data has floor south of it down to y 1024; it is left out on purpose. The land there is bare paper, with no arrow.",
    "for": [
     "decorator",
@@ -244,6 +262,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-29"
+  },
+  {
+   "id": "north-half-by-drops",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     934,
+     744,
+     1196,
+     1004
+    ]
+   },
+   "text": "The north half of the hollow, with both basins, is joined to the south half by two drops only, and that is meant: people get in down ledge-3, from the shelf to the north, and out down ledge-6, from the north to the south-west. So it is a round trip one way, and the red arrows one-way-1 and one-way-2 are the only sign of it: both must stay. ledge-6 now ends at the inner hill at (976, 969).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "hollow-west-strip",
+   "applies_to": {
+    "box": [
+     936,
+     966,
+     1000,
+     1056
+    ]
+   },
+   "text": "Not changed, as no finding names it: reachable.geojson also ends short of wall-1 in the west, at about x 948 to 953 for y 966 to 1012, and in the south at about y 1040 for x 981 to 998. wall-1 stands up to about 15 px farther out. The game map's line is nearer to reachable.geojson there too. If the same hedge rule is to hold there, wall-1 has to move in.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -291,6 +347,22 @@
    },
    "outputs": {
     "drawing.svg": "307d8a42461bcf064176396260adfd2afa1ec0c5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c2c92b7b58663027a941ef46ffc3669c26ba0671",
+    "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+    "walkable.geojson": "fca696ce506457224f5934130c885d38f4293033"
+   },
+   "outputs": {
+    "drawing.svg": "f3babdb83d9e4d4b41c842ed9fff3a3610b3164c"
    }
   }
  ]

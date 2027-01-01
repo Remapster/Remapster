@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "4460decac343c93e7d225abfc9f9c16925fcb7ba",
+    "edges.geojson": "595783db01fa44e7c503212fee4e14baa931cdf7",
+    "features.geojson": "dc2e6d9a4ae966bcf300b33cf347635501f4a137",
+    "frame.json": "8b75848ef1c35160c862d758cefdfd01e924304f",
+    "trim.json": "ea69cfeb97ca37379f31bb9cf3cb0adf20c93a63",
+    "walkable.geojson": "876697648d9bb61260c69ed04142fc7ef35eb3d4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "one-way-drops",
-   "text": "Three tunnels have a line right across them on purpose: ledges the game map does not show, 6 to 7 yalm high, measured on the height map and seen in 3D. ledge-2 at (1262,737), ledge-3 at (1455,1121), ledge-4 at (1390,927). The west side is high, the east side low, so people get down eastward and not back: each wants a red arrow pointing east (E-09).",
    "applies_to": {
     "box": [
      1250,
@@ -33,6 +49,8 @@
      1135
     ]
    },
+   "id": "one-way-drops",
+   "text": "Three tunnels have a line right across them on purpose: ledges the game map does not show, 6 to 7 yalm high, measured on the height map and seen in 3D. ledge-2 at (1262,737), ledge-3 at (1455,1121), ledge-4 at (1390,927). The west side is high, the east side low, so people get down eastward and not back: each wants a red arrow pointing east (E-09).",
    "for": [
     "decorator",
     "reviewer"
@@ -42,9 +60,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "drop-north",
-   "meant": true,
-   "text": "ledge-2 closes the tunnel on purpose: one-way drop, from 7 yalm in the west to 0 in the east.",
    "applies_to": {
     "box": [
      1254,
@@ -53,6 +68,9 @@
      750
     ]
    },
+   "id": "drop-north",
+   "meant": true,
+   "text": "ledge-2 closes the tunnel on purpose: one-way drop, from 7 yalm in the west to 0 in the east.",
    "for": [
     "decorator",
     "reviewer"
@@ -62,9 +80,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "drop-middle",
-   "meant": true,
-   "text": "ledge-4 closes the tunnel on purpose: one-way drop, from 2 yalm in the west to -5 in the east.",
    "applies_to": {
     "box": [
      1382,
@@ -73,6 +88,9 @@
      940
     ]
    },
+   "id": "drop-middle",
+   "meant": true,
+   "text": "ledge-4 closes the tunnel on purpose: one-way drop, from 2 yalm in the west to -5 in the east.",
    "for": [
     "decorator",
     "reviewer"
@@ -82,9 +100,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "drop-south",
-   "meant": true,
-   "text": "ledge-3 closes the tunnel on purpose: one-way drop, from 7 yalm in the west to 0 in the east.",
    "applies_to": {
     "box": [
      1446,
@@ -93,6 +108,9 @@
      1134
     ]
    },
+   "id": "drop-south",
+   "meant": true,
+   "text": "ledge-3 closes the tunnel on purpose: one-way drop, from 7 yalm in the west to 0 in the east.",
    "for": [
     "decorator",
     "reviewer"
@@ -102,9 +120,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "mound",
-   "meant": true,
-   "text": "Raised ground, about 4 yalm above the cave floor, with a ledge round it. The two gaps in the ledge are earth ramps people walk up: in the west at (846,883), in the north at (905,840). The loose ends there are meant. The game map does not show it. No stairs.",
    "applies_to": {
     "box": [
      840,
@@ -113,6 +128,9 @@
      898
     ]
    },
+   "id": "mound",
+   "meant": true,
+   "text": "Raised ground, about 4 yalm above the cave floor, with a ledge round it. The two gaps in the ledge are earth ramps people walk up: in the west at (846,883), in the north at (905,840). The loose ends there are meant. The game map does not show it. No stairs.",
    "for": [
     "decorator",
     "reviewer"
@@ -122,8 +140,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pits",
-   "text": "Five small pits, about 4.5 yalm deep, drawn as pits (W-12): the zone view shows a closed bottom and no floor of another map below. The game map draws none. Whether the game moves people who step in is not in the data; if it does, they are holes (W-11).",
    "applies_to": {
     "box": [
      750,
@@ -132,6 +148,8 @@
      1130
     ]
    },
+   "id": "pits",
+   "text": "Five small pits, about 4.5 yalm deep, drawn as pits (W-12): the zone view shows a closed bottom and no floor of another map below. The game map draws none. Whether the game moves people who step in is not in the data; if it does, they are holes (W-11).",
    "for": [
     "decorator",
     "reviewer"
@@ -141,8 +159,82 @@
    "at": "2026-12-27"
   },
   {
+   "applies_to": {
+    "box": [
+     276,
+     556,
+     1772,
+     1346
+    ]
+   },
    "id": "exits-cut",
    "text": "At the three exits the floor ends about where the game map ends it, 32 to 40 px past the zone line. The data goes on to (279,1153), (735,558) and (1769,1344); that rest is left out on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1020,
+     680,
+     1060,
+     1080
+    ]
+   },
+   "id": "two-halves",
+   "text": "The west and the east caves do not touch on this map; they join through map 198/16. No island by mistake.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     768,
+     1036,
+     824,
+     1080
+    ]
+   },
+   "id": "bone-huts",
+   "text": "Bone huts, fossils and rock pillars are plain floor in the drawing. The door _nio is the mouth of the bone hut at (806,1064), with cave rock behind it: no room, no opening in the wall.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1166,
+     1030,
+     1200,
+     1050
+    ]
+   },
+   "id": "rift-off-floor",
+   "text": "The voidwatch rift marker at (1176,1040) lies in rock, 17 px from the nearest floor. The data has no floor there, so none is drawn.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tone-range",
+   "text": "The tone heights are set on purpose, for the remark ticket-tone: lowest -80, main 0, highest 40. The remark's example, lowest -20, is not possible: mg tone keeps 120 yalm from lowest to highest and turned it into -40, 0, 80, which left the climbs at F-5 and C-9 plain. Now all three climbs to the exits are lighter. The way down at H-8 (to -20 yalm) and the tunnel at L-7 (-10 yalm) have the plain colour: no allowed range that I tried shows H-8 and the climbs at F-5 and C-9 together.",
    "applies_to": {
     "box": [
      276,
@@ -157,62 +249,7 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "two-halves",
-   "text": "The west and the east caves do not touch on this map; they join through map 198/16. No island by mistake.",
-   "applies_to": {
-    "box": [
-     1020,
-     680,
-     1060,
-     1080
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "bone-huts",
-   "text": "Bone huts, fossils and rock pillars are plain floor in the drawing. The door _nio is the mouth of the bone hut at (806,1064), with cave rock behind it: no room, no opening in the wall.",
-   "applies_to": {
-    "box": [
-     768,
-     1036,
-     824,
-     1080
-    ]
-   },
-   "for": [
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "rift-off-floor",
-   "text": "The voidwatch rift marker at (1176,1040) lies in rock, 17 px from the nearest floor. The data has no floor there, so none is drawn.",
-   "applies_to": {
-    "box": [
-     1166,
-     1030,
-     1200,
-     1050
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -229,6 +266,22 @@
    },
    "outputs": {
     "drawing.svg": "98a9635840015b4512ddf3468f308835b6a6b81d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "4460decac343c93e7d225abfc9f9c16925fcb7ba",
+    "edges.geojson": "595783db01fa44e7c503212fee4e14baa931cdf7",
+    "features.geojson": "dc2e6d9a4ae966bcf300b33cf347635501f4a137",
+    "frame.json": "8b75848ef1c35160c862d758cefdfd01e924304f",
+    "trim.json": "ea69cfeb97ca37379f31bb9cf3cb0adf20c93a63",
+    "walkable.geojson": "876697648d9bb61260c69ed04142fc7ef35eb3d4"
+   },
+   "outputs": {
+    "drawing.svg": "4e23e4531b548e6cffcfc15f7b52e622cf0c4e2a"
    }
   }
  ]

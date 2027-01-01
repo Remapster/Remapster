@@ -62,6 +62,69 @@
     "J-11": "arc whole, free rock ringed, rock.edge meets the wall on both sides so no gap shows; spires outside the wall; tree and bush stand beside the sand (raised); the drops listed here are plants and rock"
    },
    "summary": "A clean, readable map: one winding way of five arenas joined by four long flights of stairs, closed all round, as the data has no exit. Every wall joins, every way is open and the broken stairs are shut at their breaks. Two blemishes are left for the decorator, the rim of the basin and the plants of the conflux arena."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T06:09Z",
+   "reviewed": {
+    "decor.svg": "65deefe20e1cc4dcc2e9f80407c9b10c548869a5",
+    "drawing.svg": "9bb16d102ab74f4564738c898518834a128b1b31",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "91a6fab277e5ffd1c37006820b678f066097e0ba"
+   },
+   "coverage": {
+    "E-5": "broken north stair, closed by wall-t02ebe; corners joined",
+    "E-6": "stairs.fountain-north evenly stepped, walls meet; clean",
+    "F-6": "north bay and its two towers join the wall; floor plain, clean",
+    "H-5": "broken west stair of the top arena, closed by wall-1, joined at both ends",
+    "I-5": "straight north wall, plain floor; clean",
+    "H-6": "long flight stairs.long-1 between its walls, open along the way",
+    "I-6": "wall-te34fc meets both corners; the way into the top arena is open",
+    "J-5": "straight walls, way east open to its stairs; clean",
+    "K-5": "broken east stair closed by wall-te76a9, steps even",
+    "J-6": "curved wall-t414e5 runs without a gap; even floor tone",
+    "K-6": "only the stair's south wall at the top edge, rest is bare paper",
+    "E-7": "long west wall, plain floor beside it; clean",
+    "F-7": "rim of the basin now shows as floor up to wall-2, thin outline kept; water and fountain whole, pillar drawn",
+    "G-6": "straight wall wall-tbf2aa, floor below it; clean",
+    "G-7": "east wall of the fountain arena joins both corridors, both mouths open; pillar whole",
+    "H-7": "long flight stairs.long-2 readable, walls unbroken on both sides",
+    "G-8": "only the south wall along the top edge; the strip outside is the broken rim, rightly left out",
+    "H-8": "south wall of the stairs at the top edge, bare paper below; clean",
+    "I-7": "way from the stairs to the garden arena open, walls straight; clean",
+    "J-7": "broken parapet wall-t513e8 drawn uneven beside the sand, no gap",
+    "I-8": "west side of the garden arena and tower.garden-nw join; clean",
+    "J-8": "both sand patches read as planted ground, tree and bush stand on them",
+    "E-8": "broken south stair closed by an uneven line, steps end at it; clean",
+    "F-8": "south bay and its towers join the wall; clean",
+    "E-9": "north-west curve of the west arena, wall unbroken, sand inside it",
+    "F-9": "dip wall-tef78f in the north wall is the broken parapet, joined on both sides, narrow sand without plants for want of room",
+    "G-9": "north wall straight, way east open; clean",
+    "H-9": "stairs.long-3 between unbroken walls, tone steps along the climb",
+    "G-10": "east wall wall-tbfb48 joins both corridors, mouths open; pillar whole",
+    "H-10": "stairs.long-4 readable, bare paper between the two corridors; clean",
+    "I-9": "south-west corner of the garden arena open to the stairs, tower joins; clean",
+    "J-9": "south end of the sand with its tree, way east open, walls meet",
+    "I-10": "two straight walls with bare paper between; clean",
+    "J-10": "spire.north stands on the wall line, crown of tree.conflux clear of the wall",
+    "K-9": "broken east stair closed by wall-t502ba, corners joined",
+    "K-10": "only the stair's south wall at the top edge, rest is bare paper",
+    "E-10": "curved west wall unbroken, tree and bush on their sand; clean",
+    "F-10": "wide plain floor, one pillar; clean",
+    "E-11": "bare paper, the wall only touches its top right corner",
+    "F-11": "south bay with two towers, walls join; clean",
+    "G-11": "only the south wall along the top edge; the broken rim outside is rightly left out",
+    "H-11": "south wall of the stairs at the top edge, bare paper below; clean",
+    "I-11": "west half of the conflux arena, wall unbroken, spires stand outside it; clean",
+    "J-11": "bush now on its sand, tree with its foot at the sand's west edge, both clear of wall and rock.edge; rock on the wall line leaves no gap; free rock whole",
+    "I-12": "bare paper, only the tip of spire.south",
+    "J-12": "spire.south joins the wall; clean"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "A clean, readable map: one winding way of five arenas joined by four long flights of stairs, closed all round, as the data has no exit. Both changes the ticket asked for are there: the rim of the basin shows as floor, and the plants of the conflux arena stand on their sand. No new finding."
   }
  ],
  "findings": [
@@ -80,7 +143,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rim of the basin looks like land nobody walks on",
@@ -92,6 +155,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Checked: walkable.geojson and reachable.geojson both have the rim as floor on all four sides, up to the water. basin.rim, the fill, is removed, so the floor shows. basin.rim-edge stays as the outline; water, wall-2 and fountain are unchanged. The weight of wall-2 is in the handoff as basin-edge.",
+     "changed": [
+      "basin.rim"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The fill is gone: the rim has the colour of the floor round it up to wall-2, and basin.rim-edge is still its thin outline. Water and fountain are unchanged. wall-2 at full width is fine: W-12 has the edge of such a hollow as a closed wall line, and it shows that nobody walks into the water."
     }
    ]
   },
@@ -111,7 +191,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Tree and bush of the conflux arena stand beside their sand",
@@ -123,6 +203,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Checked against the texture map: both stood on the paving. The bush now lies on the sand, its middle at about (1250, 1371), 6 px west of the place you named, to keep clear of rock.edge; a few tips reach over the sand's south-west edge. The tree has its foot at (1235, 1364), at the west edge of the sand, its crown clear of the wall. Both are at 0.9 of their size.",
+     "changed": [
+      "tree.conflux",
+      "bush.conflux"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "bush.conflux lies on the sand but for a few tips, and tree.conflux has its foot at the west edge of the sand, as the finding allowed. Both are clear of the wall and of rock.edge."
     }
    ]
   }

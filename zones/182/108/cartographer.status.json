@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "0c1bb117d3644a0d7c83465b076bc78bafc5bb10",
+    "edges.geojson": "3cef3f88ebc18f72b5ecc122c397873cf9137f7e",
+    "features.geojson": "ad9813cc87b5a8b4e97cbfe85b90086f21c8d953",
+    "frame.json": "078a78bd4c03598e1b87dfebe268824e3365ef78",
+    "trim.json": "3900ebbb44bae74fac4e280edb7884ca61092647",
+    "walkable.geojson": "654e315b75b6152b78b49c57f2ea86b55cc17fad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "conflux-no-opening",
-   "text": "The way to Walk of Echoes (182/0) is the conflux inside the round hall, about at (1104,1108): people are carried from there. It is no gap in the wall, so the wall is closed all round. svgq reach has no exit to start from and calls the whole floor an island; that is no mistake.",
    "applies_to": {
     "box": [
      510,
@@ -33,7 +49,9 @@
      1400
     ]
    },
+   "id": "conflux-no-opening",
    "meant": true,
+   "text": "The way to Walk of Echoes (182/0) is the conflux inside the round hall, about at (1104,1108): people are carried from there. It is no gap in the wall, so the wall is closed all round. svgq reach has no exit to start from and calls the whole floor an island; that is no mistake.",
    "for": [
     "decorator",
     "reviewer"
@@ -43,16 +61,16 @@
    "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     510,
+     745,
+     1420,
+     1400
+    ]
+   },
    "id": "broken-ends-closed",
    "text": "Four corridors end broken in the air, with no exit or passage in the data: north-east (1134,765), west (514,1021), south-west (632,1239) and south-east (1398,1393). A wall line closes each (E-01). They need no exit label and no arrow.",
-   "applies_to": {
-    "box": [
-     510,
-     745,
-     1420,
-     1400
-    ]
-   },
    "for": [
     "decorator",
     "reviewer"
@@ -62,16 +80,16 @@
    "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     1255,
+     990,
+     1416,
+     1178
+    ]
+   },
    "id": "cracks-are-pits",
    "text": "Two cracks in the east hall: dark rock down to about 12 yalms below, no floor people walk in them, and unseen walls along most of their edges. Drawn as pits (W-12). In the game each opens to the sky at the outer wall, at (1259,1051) and (1413,1117); the wall line runs on across that gap, as nobody gets through. The middle of each crack is drawn 1 to 2 px wider so that the fill shows. The way through the hall leads round the east end of the north crack and the west end of the south one.",
-   "applies_to": {
-    "box": [
-     1255,
-     990,
-     1416,
-     1178
-    ]
-   },
    "for": [
     "decorator",
     "reviewer"
@@ -81,8 +99,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "crack-ask-editor",
-   "text": "The two cracks of the east hall show dark rock when seen from above, so they are filled brown as pits. If one sees the sky in them in the game, they should keep the colour of the land instead (W-12).",
    "applies_to": {
     "box": [
      1255,
@@ -91,6 +107,8 @@
      1178
     ]
    },
+   "id": "crack-ask-editor",
+   "text": "The two cracks of the east hall show dark rock when seen from above, so they are filled brown as pits. If one sees the sky in them in the game, they should keep the colour of the land instead (W-12).",
    "for": [
     "editor"
    ],
@@ -99,8 +117,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pillars",
-   "text": "The three small closed squares are tall free-standing pillars that people walk round, cut off in the pictures. They are no holes and have bare paper inside.",
    "applies_to": {
     "box": [
      690,
@@ -109,6 +125,8 @@
      1218
     ]
    },
+   "id": "pillars",
+   "text": "The three small closed squares are tall free-standing pillars that people walk round, cut off in the pictures. They are no holes and have bare paper inside.",
    "for": [
     "decorator",
     "reviewer"
@@ -118,8 +136,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "planted-beds",
-   "text": "Four beds of bare soil with a tree and bushes lie in the east hall, about at (1376,924), (1268,985), (1351,1086) and (1374,1198). Only the north-east one, at the broken natural edge, has the natural floor colour; the other three are plain floor. People walk over them. The trees are real and grow in the hall, so L-09 allows them.",
    "applies_to": {
     "box": [
      1255,
@@ -128,17 +144,17 @@
      1228
     ]
    },
+   "id": "planted-beds",
+   "text": "Four beds of bare soil with bushes or a tree lie in the east hall, about at (1376,924), (1268,985), (1351,1086) and (1374,1198). All four have the natural floor colour (F-01): floor-2, floor-3, floor-4 and floor-5. No wall line goes round them on purpose, as people walk over them. The trees are real and grow in the hall, so L-09 allows them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "stairs-seen",
-   "text": "Steps seen in the texture, left as plain floor: north corridor x 1088 to 1134, y 751 to 777; corridor north hall to east hall x 1088 to 1200, y 879 to 905; south corridor two flights, x 958 to 1073 and x 1087 to 1200 with a landing between, y 1263 to 1289; corridor west hall to conflux hall x 831 to 946, y 1007 to 1033; west end x 514 to 562, y 1007 to 1033; south-west end x 619 to 645, y 1218 to 1240; south-east end x 1387 to 1413, y 1346 to 1392. The slope between the west and the south hall is smooth, with no steps.",
    "applies_to": {
     "box": [
      510,
@@ -147,6 +163,8 @@
      1400
     ]
    },
+   "id": "stairs-seen",
+   "text": "Steps seen in the texture, left as plain floor: north corridor x 1088 to 1134, y 751 to 777; corridor north hall to east hall x 1088 to 1200, y 879 to 905; south corridor two flights, x 958 to 1073 and x 1087 to 1200 with a landing between, y 1263 to 1289; corridor west hall to conflux hall x 831 to 946, y 1007 to 1033; west end x 514 to 562, y 1007 to 1033; south-west end x 619 to 645, y 1218 to 1240; south-east end x 1387 to 1413, y 1346 to 1392. The slope between the west and the south hall is smooth, with no steps.",
    "for": [
     "decorator"
    ],
@@ -155,8 +173,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "background-halls-left-out",
-   "text": "The game draws more ruins past the broken ends and floating islands round them. Nobody can walk there and the data has no floor on them, so they are left out (F-04). An editor may want them pale as a part nobody can reach (F-03); then the surveyor has to put them back into a trim.",
    "applies_to": {
     "box": [
      280,
@@ -165,6 +181,8 @@
      1568
     ]
    },
+   "id": "background-halls-left-out",
+   "text": "The game draws more ruins past the broken ends and floating islands round them. Nobody can walk there and the data has no floor on them, so they are left out (F-04). An editor may want them pale as a part nobody can reach (F-03); then the surveyor has to put them back into a trim.",
    "for": [
     "editor",
     "reviewer"
@@ -172,6 +190,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "crack-rims",
+   "applies_to": {
+    "box": [
+     1255,
+     985,
+     1416,
+     1182
+    ]
+   },
+   "text": "A rim of the same soil, mostly under 8 px wide, runs along both cracks. It stays laid floor: no remark asks for it, and as narrow strips beside the pit line it would add little.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -188,6 +225,22 @@
    },
    "outputs": {
     "drawing.svg": "24f7ee8ad256ddc104ae70bcaa83c93a9d0065ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "0c1bb117d3644a0d7c83465b076bc78bafc5bb10",
+    "edges.geojson": "3cef3f88ebc18f72b5ecc122c397873cf9137f7e",
+    "features.geojson": "ad9813cc87b5a8b4e97cbfe85b90086f21c8d953",
+    "frame.json": "078a78bd4c03598e1b87dfebe268824e3365ef78",
+    "trim.json": "3900ebbb44bae74fac4e280edb7884ca61092647",
+    "walkable.geojson": "654e315b75b6152b78b49c57f2ea86b55cc17fad"
+   },
+   "outputs": {
+    "drawing.svg": "4d851777e7bd25cbfaceb19df5605ab9bfd59e66"
    }
   }
  ]

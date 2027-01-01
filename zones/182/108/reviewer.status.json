@@ -69,6 +69,85 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1728",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "387a19349c3e64f2cca1071221e0200fc0a67fdf",
+      "drawing.svg": "4d851777e7bd25cbfaceb19df5605ab9bfd59e66",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "57ade6ca88b1848073c27782fe2c62ba21e9aad4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-9/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Paper fill of the spires covers half the wall line"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "26f1e77b515d"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "26f1e77b515d"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ad9813cc87b5a8b4e97cbfe85b90086f21c8d953",
+      "frame.json": "078a78bd4c03598e1b87dfebe268824e3365ef78",
+      "walkable.geojson": "654e315b75b6152b78b49c57f2ea86b55cc17fad"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "0c1bb117d3644a0d7c83465b076bc78bafc5bb10",
+      "edges.geojson": "3cef3f88ebc18f72b5ecc122c397873cf9137f7e",
+      "features.geojson": "ad9813cc87b5a8b4e97cbfe85b90086f21c8d953",
+      "frame.json": "078a78bd4c03598e1b87dfebe268824e3365ef78",
+      "trim.json": "3900ebbb44bae74fac4e280edb7884ca61092647",
+      "walkable.geojson": "654e315b75b6152b78b49c57f2ea86b55cc17fad"
+     },
+     "decorator": {
+      "drawing.svg": "4d851777e7bd25cbfaceb19df5605ab9bfd59e66",
+      "edges.geojson": "3cef3f88ebc18f72b5ecc122c397873cf9137f7e",
+      "features.geojson": "ad9813cc87b5a8b4e97cbfe85b90086f21c8d953",
+      "frame.json": "078a78bd4c03598e1b87dfebe268824e3365ef78",
+      "trim.json": "3900ebbb44bae74fac4e280edb7884ca61092647",
+      "walkable.geojson": "654e315b75b6152b78b49c57f2ea86b55cc17fad"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -86,6 +165,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 2 started: regeneration ticket #1728; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

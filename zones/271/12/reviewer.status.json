@@ -69,6 +69,91 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1746",
+   "new_remarks": [
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "c0ad1fd8c89f05e3edd9f16dd37ba503812ec031",
+      "drawing.svg": "b53a38ae76c49c01e297251f3a7b66316edaecce",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "2d96f6d5ef2ce3ac8d3875b140bdec3594681df4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-7/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "Two ways past flare into a pale patch"
+      },
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "G-8/b3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "A rope hangs down both drops: are they one-way?"
+      }
+     ],
+     "remarks": {
+      "decorator:ticket-2026-12-31": "6eacce08fd64"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "decorator:ticket-2026-12-31": "6eacce08fd64"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e8e2078630ecf43714cf7ea29644a95e7c3931ee",
+      "frame.json": "9ad74b616ba54ee55ab24990cbdee9d6dfa7258b",
+      "walkable.geojson": "a997db73c8e215f4bf60688b6ebc380f79f5731e"
+     },
+     "cartographer": {
+      "edges.geojson": "bb562b74649e1a07f6c066e62d1c0b5d0093142e",
+      "features.geojson": "e8e2078630ecf43714cf7ea29644a95e7c3931ee",
+      "frame.json": "9ad74b616ba54ee55ab24990cbdee9d6dfa7258b",
+      "trim.json": "7f91248560f15b0555889ae61533266075343467",
+      "walkable.geojson": "a997db73c8e215f4bf60688b6ebc380f79f5731e"
+     },
+     "decorator": {
+      "decorator.feedback.json": "59276e3050207e8ea65a1c60407c58a17cc55737",
+      "drawing.svg": "b53a38ae76c49c01e297251f3a7b66316edaecce",
+      "edges.geojson": "bb562b74649e1a07f6c066e62d1c0b5d0093142e",
+      "features.geojson": "e8e2078630ecf43714cf7ea29644a95e7c3931ee",
+      "frame.json": "9ad74b616ba54ee55ab24990cbdee9d6dfa7258b",
+      "trim.json": "7f91248560f15b0555889ae61533266075343467",
+      "walkable.geojson": "a997db73c8e215f4bf60688b6ebc380f79f5731e"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -86,6 +171,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 2 started: regeneration ticket #1746; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

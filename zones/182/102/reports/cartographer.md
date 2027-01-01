@@ -1,18 +1,21 @@
-# Report, map 182/102, round r0
+# Report, map 182/102, round r0 of the regeneration ticket
 
-There were no remarks and no findings.
+**ticket-2026-12-31 and F001: done.** I checked the three places on the texture map, and the remark holds at each: pale bare earth reaches from the paving to the broken edge. Each now has a piece of natural floor, cut out of the laid floor, with no line between the two:
 
-**Drawn:** one connected floor: the north hall, the long stairs, the main hall with two columns, the corridor and the round chamber. Walls are straight along the paving, uneven where the floor has broken away to bare earth.
+- `floor-2`, north hall, north-east (H-5, I-5)
+- `floor-4`, main hall, south-west (F-10, G-10)
+- `floor-3`, round chamber, south-east (I-10, I-11, J-11)
 
-**Moved on purpose:** each parapet has one line, at its inner foot. The chamber's rim is a clean arc of 77 px radius round (1152, 1328).
+Where trees hide the border of the earth, I joined its visible ends with a simple line.
 
-**Left out on purpose:** the traced lines of the east hall, islands, towers and rocks, the parapets' outer edges, and column feet about 1 yalm deep.
+**Left as it was:** all walls, and the earth patches inside the halls, away from the edge, which keep the laid colour as F001 says.
 
-**Stops:** the six unseen walls each lie along a drawn edge. The one drop is on the invisible plane under the halls and has no line.
+**Checks:** `finish` is clear, and the preview shows no line or gap at the new pieces.
 
-**What the checks still list:** `reach` calls the map an island, as it has no exit. The drops beside walked floor are the chamber's obelisks and the outer side of its parapet.
+**Still holds from the last run:** each parapet has one line, at its inner foot. The east hall, islands, towers and rocks are left out as scenery. The map has no exit, so it is one closed piece.
 
 **Unsure of:**
-- Whether the east hall should show as a part nobody can reach (F-03) or stay out as scenery (T-06). I left it out.
-- Whether the earth patches should have the natural floor colour. I kept the laid colour.
+- I could not compare with 182/103 and 182/110, as they are not in my folder.
+- Whether the earth patches inside the halls should get the natural colour too, now that the edges have it.
+- Whether the east hall should show as a part nobody can reach (F-03) or stay out as scenery (T-06). It stays out.
 - There is no game map to compare with.
