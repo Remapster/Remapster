@@ -1,0 +1,8 @@
+import json
+p='out/review-delta.json';d=json.load(open(p))
+d["summary"]="Both ticket changes are on the map: the two lifts have the dark building line, and the shed and the shelter are gone without a trace. Hall, tunnels and the three open passages are sound. One blemish is left: the three rock shelves nobody can climb have floor colour inside instead of bare paper."
+d["remarks"]={"decorator:ticket-2026-12-31":"followed: lift-north and lift-south are rm-s-building on landmarks, as dark as the walls and only a little thinner; shed and shelter are out of decor.svg and of the finished map"}
+d["new"]=[{"role":"cartographer","cell":"H-7/c3","box":[1035,919,1062,931],"ids":["floor-1","ledge-1","ledge-2","ledge-3"],
+"severity":"low","category":"design","title":"the three closed rock shelves have floor colour inside",
+"text":"The shelves behind ledge-1, ledge-2 and ledge-3 are closed all round, and nobody gets onto them: across their faces the height map rises from 1.4 to about 3.8 yalms within 1 to 2 px, and in 3D (mg view from 1050,950, yaw 0) the front is a steep rock face. floor-1 runs on under them, so each reads as a small alcove of the hall. F-05 wants bare paper inside raised ground that nobody can get onto, also where the data has some ground on it, and alike on the whole map; the four rock pillars wall-1 to wall-4 already have it. Right: take floor-1 out between each ledge and the outer wall, so that its edge runs along the ledge; the ledges and the outer wall stay as they are. Also in: H-8 (1045,1053 to 1076,1065), I-8 (1117,970 to 1129,1003)."}]
+json.dump(d,open(p,'w'),indent=1)
