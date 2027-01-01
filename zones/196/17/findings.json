@@ -22,6 +22,29 @@
     "H-9": "Small cavern and the tunnel round to the passage: walls clean, no wall across. The drop listed at (1040, 1084) is clutter. The climb shows in no tone, see the finding."
    },
    "summary": "The map is right and easy to follow: both caverns, the two tunnels and the open passage in the west stand where the data and the game map have them. The only fault is a low one: the south tunnel climbs about 24 yalm and its floor has one tone from end to end."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T04:33Z",
+   "reviewed": {
+    "decor.svg": "3740e4f2c30ccda78c5da6542fbfe5137aedefd6",
+    "drawing.svg": "9d29dd1cbdef2e8ae6ee4e7fb98446a94fa0c1bb",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d021574195300da731b5a69f2a657dd9c1afdd03"
+   },
+   "coverage": {
+    "G-7": "ledge-t7dee0 meets the cave wall at both ends, bare paper in the west shelf; pillar wall-402 closed, rest clean",
+    "H-7": "ledge-tf0f3f and ledge-401 meet the cave wall at both ends, bare paper in the north and east shelves; three pillars and shed-east clean",
+    "G-8": "south-west bend of the large cave closed, shed-west stands free, clean",
+    "H-8": "tunnel between the caverns open at both mouths, walls join, clean",
+    "G-9": "passage to 196/15 open at its west end, its walls and light floor fade out, clean",
+    "H-9": "south tunnel gets lighter towards the passage, its walls join the south cavern, clean"
+   },
+   "remarks": {
+    "cartographer:shelf-outlines-closed": "followed"
+   },
+   "summary": "The three rock shelves of the large cave are now closed against the cave wall, with bare paper inside, as the remark asks. The south tunnel now gets lighter in steps as it climbs to the passage. Nothing new was found."
   }
  ],
  "findings": [
@@ -40,7 +63,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The climb of the south tunnel shows in no tone",
@@ -59,6 +82,13 @@
      "by": "cartographer",
      "reply": "fixed",
      "text": "Set the tone with mg tone: main floor -0.92, highest 29.08 yalm. In the preview the tunnel now gets lighter in steps from the south bend to the passage, and the caverns stay plain. A top of 24.5 is not possible: mapgen needs at least 30 yalm above the main floor, so 29.08 is the lowest it takes. One step is now 7.5 yalm instead of 15. Only the tone heights on the svg element changed, no shape."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "On map.svg the tunnel floor now goes from the plain colour at (1057, 1125) through lighter steps along the south bend to the lightest at the passage (960, 1120); the caverns stay plain. mg tone confirms a step of 7.5 yalm and that 29.08 is the lowest top it takes."
     }
    ]
   }
