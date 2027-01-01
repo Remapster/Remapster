@@ -42,9 +42,14 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1708; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ],
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -169,7 +174,37 @@
    "new_remarks": [
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "c3ca7f901771965c2dc58c95cd26cf39b464e0b9",
+      "drawing.svg": "52e8ba99c9123a88bb140b165612893503b36e25",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6888db56b8891bd4b2858bbbe03c7e5edfab3cdd"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "E-9/c3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The teleport to Morimar Basalt Fields has no name"
+      }
+     ],
+     "remarks": {
+      "decorator:ticket-2026-12-31": "5751065bedc8"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
