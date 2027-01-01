@@ -1,6 +1,6 @@
 alternate 138/2 of 161/2, layout 1
 drawing.svg   from bd4966b72b99892bf9359bbda8fb5674e3e59f11 gives 858311db29ed4e3378839ed049945d1758280e70
-decor.svg     from 76b4b3640717377c9ef3bdda615382815b20a96e gives 7c4cd77679aea05e1c692d5120a29db16e8c1437
+decor.svg     from 76b4b3640717377c9ef3bdda615382815b20a96e gives b8e2328025cd563d58a74c21805f06cfafd439c5
 labels.json   from dc088f01c88232880f88cbd137596db07b297818
 --- 161/2/drawing.svg
 +++ 138/2/drawing.svg
@@ -66,7 +66,44 @@ labels.json   from dc088f01c88232880f88cbd137596db07b297818
  </svg>
 --- 161/2/decor.svg
 +++ 138/2/decor.svg
-@@ -216,8 +216,10 @@ <path id="castle-wall-n" data-layer="landmarks" class="rm-f-ink" d="
+@@ -188,6 +188,18 @@ <path id="stair-mid-s-1" data-layer="stairs" class="rm-s-stair" d="M963,1028 L97
+ <path id="stair-mid-s-1" data-layer="stairs" class="rm-s-stair" d="M963,1028 L971,1028"/>
+ <path id="stair-mid-s-2" data-layer="stairs" class="rm-s-stair" d="M963,1032 L971,1032"/>
+ <path id="stair-mid-s-3" data-layer="stairs" class="rm-s-stair" d="M963,1036 L971,1036"/>
++<path id="gate-3u4" data-layer="decorations" class="rm-f-ink" data-name="Iron Bar Gate _3u4" d="
++M983.5,986
++L985,986
++L985,998
++L983.5,998
++Z
++M991,986
++L992.5,986
++L992.5,998
++L991,998
++Z
++"/>
+ </g>
+ <g id="keep-way" data-name="Way to the Keep">
+ <path id="stair-keep-1" data-layer="stairs" class="rm-s-stair" d="M753,988 L753,996"/>
+@@ -210,14 +222,28 @@ <g id="east-court" data-name="East court walls and side rooms">
+ <g id="east-court" data-name="East court walls and side rooms">
+ </g>
+ <g id="east-ways" data-name="East ways">
++<path id="gate-3u3" data-layer="decorations" class="rm-f-ink" data-name="Iron Bar Gate _3u3" d="
++M1170.5,986
++L1172,986
++L1172,998
++L1170.5,998
++Z
++M1178,986
++L1179.5,986
++L1179.5,998
++L1178,998
++Z
++"/>
+ </g>
+ <g id="ways-past" data-name="Ways past the exits">
+ <path id="castle-wall-n" data-layer="landmarks" class="rm-f-ink" d="
  M1158,682
  L1159.5,712
  L1159.5,948.31
@@ -79,7 +116,7 @@ labels.json   from dc088f01c88232880f88cbd137596db07b297818
  L1156.5,949.69
  L1156.5,712
  Z
-@@ -226,25 +228,13 @@ <path id="castle-wall-s" data-layer="landmarks" class="rm-f-ink" d="
+@@ -226,25 +252,13 @@ <path id="castle-wall-s" data-layer="landmarks" class="rm-f-ink" d="
  M1158,1306
  L1159.5,1276
  L1159.5,1035.69
