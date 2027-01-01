@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -86,7 +86,32 @@
    "new_remarks": [
     "decorator:g7-shelf-arrow"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "0d2397ef5672870f77c31740a4bbc72233bd9676",
+      "drawing.svg": "98a9635840015b4512ddf3468f308835b6a6b81d",
+      "labels.json": "c203abc512f12fe094af63f917b48ef130528354",
+      "map.svg": "df8dd782b2db68b30441d3298b27c39981fb6461"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "K-7/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The wings of drop-middle nearly touch both walls"
+      }
+     ],
+     "remarks": {
+      "decorator:g7-shelf-arrow": "d91e60bb6c34"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -95,7 +120,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:g7-shelf-arrow"
+    ],
+    "remarks": {
+     "decorator:g7-shelf-arrow": "d91e60bb6c34"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ac81ecbea03d8e5003efd0ae1612582b20ec9908",
+      "frame.json": "8b75848ef1c35160c862d758cefdfd01e924304f",
+      "walkable.geojson": "876697648d9bb61260c69ed04142fc7ef35eb3d4"
+     },
+     "cartographer": {
+      "edges.geojson": "595783db01fa44e7c503212fee4e14baa931cdf7",
+      "features.geojson": "ac81ecbea03d8e5003efd0ae1612582b20ec9908",
+      "frame.json": "8b75848ef1c35160c862d758cefdfd01e924304f",
+      "trim.json": "ea69cfeb97ca37379f31bb9cf3cb0adf20c93a63",
+      "walkable.geojson": "876697648d9bb61260c69ed04142fc7ef35eb3d4"
+     },
+     "decorator": {
+      "decorator.feedback.json": "ef67e64d202e2ab200531703fbf4ed420f764a7e",
+      "drawing.svg": "98a9635840015b4512ddf3468f308835b6a6b81d",
+      "edges.geojson": "595783db01fa44e7c503212fee4e14baa931cdf7",
+      "features.geojson": "ac81ecbea03d8e5003efd0ae1612582b20ec9908",
+      "frame.json": "8b75848ef1c35160c862d758cefdfd01e924304f",
+      "trim.json": "ea69cfeb97ca37379f31bb9cf3cb0adf20c93a63",
+      "walkable.geojson": "876697648d9bb61260c69ed04142fc7ef35eb3d4"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -118,6 +176,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #2013; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
