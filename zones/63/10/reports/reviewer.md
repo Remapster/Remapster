@@ -1,11 +1,23 @@
-# Review r0 of map 63/10 (Lebros Cavern), after the zone review
+# Review r0 of map 63/10 (Lebros Cavern), regeneration ticket of 2026-12-31
 
-F001 is fixed. One new low finding: the openings onto the rocks in the five large lava pools are pinched. All 19 cells were looked at again. lint, reach, doors, labels, leaders and decor-check are clean.
+The ticket's change is on the map: the two arms of each of the five large lava pools end 7 px apart (wall-3, wall-4, wall-8, wall-9, wall-11), and lava-1 to lava-5 follow. F002 is fixed. No new finding. All 19 cells were looked at. reach, lint, doors, labels, leaders and decor-check are clean.
+
+## Routes
+
+- Passage (1088,800) to the hall, by I-6, I-7, H-7, H-8: open all the way, pools can be walked round.
+- Passage (800,1088) to the hall, by F-9, F-8, G-8: open; the mouth between the two small wall pools is narrow, as in the data.
+- Passage (1248,1024) to the hall, by J-8, J-9, I-9: open.
+- Hall to the north-west cave and back, by G-8, G-7, H-7: open loop.
+- Hall round the east rock, by I-8, I-9: open loop.
+- Hall to the south-east ring, by I-9, J-9, I-10, J-10, and back to the east way: open, also round the middle rock.
+- Hall to the south-west cave and the dead end in H-10, by G-9, G-10: open; the dead end is closed by rock, as on the game map.
+- Hall round the middle rock, by H-9, I-9: open loop.
+- Hall to the rocks inside the five large pools, H-8 and I-8: now read as open; raised earlier as F002, cleared up.
 
 ## Unsure of
 
-- **Ring in the south-east (I-9, J-9, I-10, J-10) and west chamber (G-9, about 864,1151).** The cartographer's handoff `sunken-floor` calls the dip a slope. Measured, parts of it are a sharp step of about 1.1 yalm, some 6 px from the wall, seen in 3D as a low shelf round the middle rock. That is right at the limit of W-05 (about 1 yalm), and the height map is only exact to about 0.2 yalm. The walkable floor runs on across it, and the game map draws nothing. So I raised no finding; whether players can step up there was not tried in the game.
-- **Two rock bulges at the ring's walls (about 1196,1170 and 1262,1196).** They rise 3 to 3.5 yalm, some 10 px long and 6 px deep. The data counts them as floor and the game map leaves them out, so no line was asked for.
-- **Lava pools.** The game map draws none; they are right by the texture. Whether players can stand in them is not known. 63/2 and 63/4 cannot be seen from this sandbox, so whether the pools now look the same as there is for the zone review to say.
-- **Small pools at the hall's walls.** They are drawn up to the cave wall, though 1 to 3 px of rock lie between in the data. That reads better than a sliver of floor, so I raised nothing. The tunnel mouths between them are about 7 px wide, as in the data, and look narrow with the heavier lines.
-- **Height tone.** The west caves lie about 10 yalm above the hall and the north-east one about 10 below, and the map hardly shows it. That is less than one step of tone (15 yalm) as mapgen sets it. The cartographer could set the heights closer if the editors want it to show.
+- **Pools against the cave wall (H-8, I-8).** reach lists four spots where the ink of a pool and of the cave wall nearly touch, such as (995,979), (1070,994) and (1133,1060). Only a thin rim of rock lies there, and the hall and the pools' openings are reached another way, so I raised nothing.
+- **Low shelf in the south-east ring and the west chamber (864,1150).** The step is about 1 yalm, along the foot of the wall and about 6 px wide, which W-05 leaves without a line. Whether players can step up there was not tried in the game.
+- **Two rock bulges at the ring's walls (about 1205,1173 and 1258,1205).** The drops list has them at 1.7 yalm. They are small and the game map leaves them out, so no line was asked for.
+- **Lava pools.** The game map draws none; they are right by the texture. The simulated walker finds unseen walls round them, which fits their closed lines. The other maps of the zone cannot be seen from here, so whether their pools look the same is for the zone review.
+- **Height tone.** The west caves lie about 10 yalm above the hall and the north-east one about 10 below, and the map hardly shows it. That is less than one step of tone; the editors may want it stronger.

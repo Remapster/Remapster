@@ -68,6 +68,43 @@
     "J-10": "unchanged, the ring is open"
    },
    "summary": "All 19 lava pools now have a closed wall line with the floor cut out and ochre right up to it, so F001 is fixed. Every way and all three passages stay open. One low finding is left: the openings onto the rocks inside the five large pools are drawn too narrow."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T05:27Z",
+   "reviewed": {
+    "decor.svg": "6ec4bec06b0439374bd3e729cdd22267f5d32552",
+    "drawing.svg": "a9b0c2926505bbf8c79266dc96891a255453392c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "cb70679dacef46f7c9a8a57633d7cc8779b5b659"
+   },
+   "coverage": {
+    "H-8": "The four pools here open to the hall with lines 7 px apart, as the height map has it; fills follow the lines. Hall wall and ways clean.",
+    "I-8": "wall-11 opens like the other four, 7 px. East tunnel, its pool and the rock it runs round are clean.",
+    "H-9": "Ring pool with its rock, south tunnel and small cave as in the data; ways open.",
+    "I-9": "Both tunnel mouths beside the small wall pools stay open; walls join.",
+    "H-6": "Only the faded end of the passage to 63/8, open and right.",
+    "I-6": "Passage at (1088,800) open; small cave and its pool clean, room to walk round.",
+    "H-7": "Both north tunnels join the hall, pool in the small cave clean.",
+    "I-7": "Tunnel bend only, both walls run through without a gap.",
+    "G-7": "Wide north-west cave with its two tunnels, closed and true to the game map.",
+    "G-8": "West tunnel enters the hall between two small wall pools, about 7 px wide and open, as in the data; small cave clean.",
+    "F-8": "Small cave with pool and the way south, both walls whole.",
+    "F-9": "Passage at (800,1088) open and fading out.",
+    "G-9": "South-west tunnel opens to the hall between two wall pools; the dip at (864,1150) is at the limit of W-05 and needs no line.",
+    "J-8": "Passage at (1248,1024) open, fades out to the north.",
+    "J-9": "The way south along the east wall is open and joins both side tunnels.",
+    "G-10": "South-west cave and pool clean, tunnel east open.",
+    "H-10": "The small cave ends in rock all round, as the handoff south-dead-end says and the game map shows.",
+    "I-10": "South-west side of the ring, wall closed and smooth; no line missing.",
+    "J-10": "Ring round the middle rock is open all the way; the low shelf at the wall's foot is about 1 yalm high and under 10 px wide, so no line (W-05)."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed",
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The five large lava pools now open to the hall: the tips of their arms are 7 px apart on all five, and the lava follows the new lines. The cave reads at once, every way and the three passages to map 63/8 are open, and nothing else is wrong. No finding is left open."
   }
  ],
  "findings": [
@@ -182,7 +219,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The openings onto the rocks in the large lava pools are pinched",
@@ -209,6 +246,13 @@
       "wall-11",
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Measured between the arm tips: wall-3 (992,986) to (992,993), wall-4 (1055,992) to (1062,992), wall-8 (991,1055) to (991,1062), wall-9 (1050,1055) to (1057,1055), wall-11 (1119,1057) to (1126,1057): 7 px on all five. About 4 px stay free between the inked lines, and the rocks read as open to the hall. lava-1 to lava-5 have the same outlines as the walls."
     }
    ]
   }
