@@ -89,6 +89,7 @@
 .rm-f-mesh_ground{fill:#a48557}
 .rm-f-one_way{fill:#9c2f2a}
 .rm-f-barrier{fill:#94452e}
+.rm-f-gate_locked{fill:#d8971a}
 .rm-f-one_way_light{fill:#fff3cf}
 .rm-c-paper{stroke:#edd08e}
 .rm-c-floor_built{stroke:#f1daa4}
@@ -133,6 +134,7 @@
 .rm-c-mesh_ground{stroke:#a48557}
 .rm-c-one_way{stroke:#9c2f2a}
 .rm-c-barrier{stroke:#94452e}
+.rm-c-gate_locked{stroke:#d8971a}
 .rm-c-one_way_light{stroke:#fff3cf}
 /* Labels in px at 2048: rm-t-NAME */
 .rm-t-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:38px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
@@ -1018,10 +1020,14 @@
 <text x="165" y="2188" class="rm-t-building" style="font-size:26px">barrier</text>
 <text x="165" y="2218" class="rm-t-door" style="font-size:22px;font-style:normal">#94452e</text>
 <text x="165" y="2244" class="rm-f-label_light" style="font-family:'Crimson Pro',serif;font-size:20px">a thin red-brown bar: Akaden, 2026-12-31; the value: by eye, browner than one_way</text>
-<rect x="430" y="2160" width="110" height="90" rx="4" class="rm-f-one_way_light" style="stroke:#00000033;stroke-width:1"/>
-<text x="555" y="2188" class="rm-t-building" style="font-size:26px">one_way_light</text>
-<text x="555" y="2218" class="rm-t-door" style="font-size:22px;font-style:normal">#fff3cf</text>
-<text x="555" y="2244" class="rm-f-label_light" style="font-family:'Crimson Pro',serif;font-size:20px">by eye</text>
+<rect x="430" y="2160" width="110" height="90" rx="4" class="rm-f-gate_locked" style="stroke:#00000033;stroke-width:1"/>
+<text x="555" y="2188" class="rm-t-building" style="font-size:26px">gate_locked</text>
+<text x="555" y="2218" class="rm-t-door" style="font-size:22px;font-style:normal">#d8971a</text>
+<text x="555" y="2244" class="rm-f-label_light" style="font-family:'Crimson Pro',serif;font-size:20px">a warm golden yellow, about #DCA01E as seen on the parchment, after the gates on Spalose's maps: Akaden, 2026-12-31; the value: by eye</text>
+<rect x="820" y="2160" width="110" height="90" rx="4" class="rm-f-one_way_light" style="stroke:#00000033;stroke-width:1"/>
+<text x="945" y="2188" class="rm-t-building" style="font-size:26px">one_way_light</text>
+<text x="945" y="2218" class="rm-t-door" style="font-size:22px;font-style:normal">#fff3cf</text>
+<text x="945" y="2244" class="rm-f-label_light" style="font-family:'Crimson Pro',serif;font-size:20px">by eye</text>
 <text x="40" y="2310" class="rm-t-building" style="font-size:26px">Theme papers:</text>
 <rect x="230" y="2280" width="90" height="44" rx="4" style="fill:#edd08e;stroke:#00000033"/>
 <text x="330" y="2310" class="rm-t-door" style="font-size:22px;font-style:normal">default #edd08e</text>

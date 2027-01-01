@@ -77,6 +77,8 @@ KINDS = {
     'decoration': ('Decoration line', 'decorations', 'rm-s-decoration', False),
     'detail': ('Fine line', 'decorations', 'rm-s-detail', False),
     'dark': ('Small dark shape', 'decorations', 'rm-f-ink_deco', True),
+    'gate': ('Line of a shut gate', 'decorations', 'rm-f-ink', True),
+    'gate_locked': ('Yellow of a locked gate', 'decorations', 'rm-f-gate_locked', True),
     'covered': ('Covered edge, dashed', 'landmarks', 'rm-s-trail', False),
     'barrier': ('Barrier across a way', 'decorations', 'rm-f-barrier rm-s-barrier', True),
     'stair': ('Stair tread', 'stairs', 'rm-s-stair', False),
