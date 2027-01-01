@@ -1,48 +1,73 @@
 {
   "labels": [
     {
-      "id": "lift.west",
-      "type": "door",
       "anchor": {
         "map": [
           960,
           896
         ]
       },
+      "id": "lift.west",
       "label": {
-        "text": "Elevator",
+        "align": "center",
         "offset": [
           -87,
           32
         ],
-        "align": "center",
-        "rotate": -90
+        "rotate": -90,
+        "text": "Elevator"
       },
-      "note": "brief: lift @096; the text is the style guide's (E-10)"
+      "note": "brief: lift @096; the text is the style guide's (E-10)",
+      "type": "door"
     },
     {
-      "id": "lift.east",
-      "type": "door",
       "anchor": {
         "map": [
           1088,
           896
         ]
       },
+      "id": "lift.east",
       "label": {
-        "text": "Elevator",
+        "align": "left",
         "offset": [
           72,
           0
         ],
-        "align": "left"
+        "text": "Elevator"
       },
       "leader": {
         "points": [],
         "shape": "straight",
         "start": "dot"
       },
-      "note": "brief: lift @095; the text is the style guide's (E-10)"
+      "note": "brief: lift @095; the text is the style guide's (E-10)",
+      "type": "door"
+    },
+    {
+      "id": "exit.promyvion-vahzl",
+      "type": "exit",
+      "link": 22,
+      "anchor": {
+        "map": [
+          704,
+          912
+        ]
+      },
+      "arrow": {
+        "angle": -90,
+        "gap": 0,
+        "length": 44
+      },
+      "label": {
+        "text": "Promyvion - Vahzl",
+        "offset": [
+          -28,
+          -20
+        ],
+        "align": "right"
+      },
+      "note": "brief: table of exits, Promyvion - Vahzl (22), listed at (770, 1048), by hand and not exact; people walk out at the corridor's open end (704, 960), so the arrow starts where the way past it has faded out (F004)"
     }
   ],
   "units": "px"

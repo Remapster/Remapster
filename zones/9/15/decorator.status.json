@@ -64,11 +64,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cabe8b8e5294d2771efcc24b1c671b42f91396c3",
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "f4c2003d18cf5dde5390f5667edb5d7a1b87554d",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lifts-labelled",
    "applies_to": {
     "box": [
      858,
@@ -77,6 +94,7 @@
      976
     ]
    },
+   "id": "lifts-labelled",
    "text": "The two round platforms are the lifts to maps 9/12 and 9/13. They are plain, with the label \"Elevator\" each (E-10); the game map draws and names nothing there. The west label is turned on its side because only 57 px lie between the corridor and the hall, and a level one needs 88.",
    "for": [
     "reviewer"
@@ -86,7 +104,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-lift-leader",
    "applies_to": {
     "box": [
      890,
@@ -95,6 +112,7 @@
      902
     ]
    },
+   "id": "west-lift-leader",
    "text": "The leader of the west label is drawn in decor.svg (lift.west.leader and lift.west.dot), not in labels.json. compose ends the leader of a turned label at the box the text would have if it were level, so it stopped short in the pit. It has the look of the east one and crosses only the hall's wall. The labels check therefore says that lift.west has no leader.",
    "for": [
     "reviewer"
@@ -104,7 +122,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "walk-stairs",
    "applies_to": {
     "box": [
      946,
@@ -113,6 +130,7 @@
      1082
     ]
    },
+   "id": "walk-stairs",
    "text": "The flights on the walk along the south wall lie past this map's data, as the walk does. Their place, x 949 to 971 and its mirror, is read from the whole-zone view, to a few px. If the walk is ever left to map 9/14, they go with it.",
    "for": [
     "reviewer"
@@ -122,7 +140,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stair-under-crossing",
    "applies_to": {
     "box": [
      819,
@@ -131,6 +148,7 @@
      1012
     ]
    },
+   "id": "stair-under-crossing",
    "text": "The flight in the stair corridor runs from y 965 to 1011. Its treads stop at the upper corridor, which covers the rest; the 6 px that show south of it have none, as one line alone reads as a stray.",
    "for": [
     "reviewer"
@@ -138,6 +156,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "vahzl-exit",
+   "applies_to": {
+    "box": [
+     350,
+     858,
+     720,
+     962
+    ]
+   },
+   "text": "The exit to Promyvion - Vahzl has its name and arrow at the open end of the stair corridor, not at the brief's spot (770, 1048), which is set by hand and lies behind solid wall. The arrow lies along the vertical grid line at x 704, because that is the middle of the corridor; it reads clearly over it. The game map draws neither the corridor nor the name.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -173,6 +209,23 @@
    "outputs": {
     "decor.svg": "214885cd713de6b18cae94ba10d4f6a04e320eda",
     "labels.json": "8518f865401f85eae02ffc17d1001163c0aee4fb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cabe8b8e5294d2771efcc24b1c671b42f91396c3",
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "f4c2003d18cf5dde5390f5667edb5d7a1b87554d",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   },
+   "outputs": {
+    "decor.svg": "214885cd713de6b18cae94ba10d4f6a04e320eda",
+    "labels.json": "4b9fd4fab4b1990b2454845e40d89bbee7790512"
    }
   }
  ]
