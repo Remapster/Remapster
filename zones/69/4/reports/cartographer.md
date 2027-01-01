@@ -1,6 +1,9 @@
 # Leujaoam Sanctum, map 69/4, round r0
 
-There were no remarks and no findings.
+This run is for a regeneration ticket about one place. The rest of the drawing is as the run of 2026-12-28 left it; the sections from "Drawn" on are from that run.
+
+## Remarks and findings
+- ticket-2026-12-31 and F001: done. The south dead end in G-12 no longer comes to a point. It is blunt and about 10 px wide, by (870,1562), (869,1567), (865,1570), (859,1569), (858,1562), in wall-tdb1c2 and in the edge of floor-1. The texture and the walkable floor show the same end.
 
 ## Drawn
 - One floor, natural ground, with natural walls all round. The walls follow the traced lines, with fewer points. The loop in the south has its island of rock.

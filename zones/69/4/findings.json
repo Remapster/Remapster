@@ -115,6 +115,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "Looked again at zoom 8: wall-tdb1c2 still comes to a point at (865, 1571), while the texture and the walkable floor are still about 10 px wide at y 1566 and end blunt. The cartographer did not run in this round. Low, a blemish only."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The dead end is now blunt and about 10 px wide: wall-tdb1c2 runs (870,1562), (869,1567), (865,1570), (859,1569), (858,1562), and the edge of floor-1 has the same points. The texture and the walkable floor keep that width down to about y 1567.",
+     "changed": [
+      "wall-tdb1c2",
+      "floor-1"
+     ]
     }
    ]
   }
