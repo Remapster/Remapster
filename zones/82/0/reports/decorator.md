@@ -1,15 +1,15 @@
 # Decorator, map 82/0, round r0
 
-For the regeneration ticket. One remark was new and one finding was open, both about tree-40.
+For the regeneration ticket about the seven shut gates (R-03). Two findings were open, no remark was new.
 
-- tree-off-the-gate and F007: done. tree-40 is pine-1, 24 px wide, its foot at (903, 1420), clear of the gate, ledge-324 and the rock wall. No tree has the old stencil conifer any more.
-- palisade-one-way-arrows, gone-logs, stone-crossings-one-way, batallia-line-break: done in the last run, looked at again, unchanged.
+- F008: done. The locked gate at H-7 (_2a3) has two thin lines from block to block, golden yellow between them.
+- F009: done. The other six gates (G-6, K-6, L-5, K-9, G-11, J-12) have two thin lines each, plain between them. All seven stand shut in the 3D views.
+- palisade-one-way-arrows, gone-logs, stone-crossings-one-way, batallia-line-break, tree-off-the-gate: done in earlier runs, unchanged.
 
-Also changed, without a remark:
-- tree-43 (J-10) stood on the new ledge-326, as the cartographer's handoff says. It moved about 35 px north. tree-44 is clear of ledge-327 and stays.
-- Two names had come in from the original and are wrong in this zone. The maw at H-11 leads to Jugner Forest (104), so its name lost the [S] and its link is now 104. The name Abyssea - Vunkerl (J-8) is out: this zone's exits and markers have no such maw.
+Nothing else changed. The check of the decor still names the road at wall-61 (J-8), which is meant.
 
 Unsure of:
-- Abyssea - Vunkerl: this rests on the lists of exits and markers alone. The 3D views show no maws, so they cannot confirm it.
-- Spore Hollow stays out as part of the closed land, though this game map prints it. If the editors read it as the name of the valley of L-6, it can come back there.
+- Which gates need something: only the ticket says that _2a3 asks for the Sliced Pole, and no file here tells about the other six. If one of them needs a key or an item, it wants the yellow too.
+- The yellow at H-7 is duller on the finished map than in the style guide, as compose tones the colours down for a [S] zone. It can still be told from the plain gates.
+- Abyssea - Vunkerl (J-8) and Spore Hollow stay out, as in the last run. Both are judgements: the first rests on the lists of exits and markers, the second on where the closed land lies.
 - J-10: the gap between the two ends of the river is only about 6 px wide, so the red arrow touches the shore lines.
