@@ -53,12 +53,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "671946ad705bfe26e32e0bee6b54507e92bda9f6",
+    "edges.geojson": "fd6d4f6f3cb418d74105401dd9cc2330b91e0a3a",
+    "features.geojson": "50ba0ca431bb5792c7ac1043bb65bd4898d155f9",
+    "frame.json": "a886558d5a65c9a33b49f57c099b635717563185",
+    "trim.json": "343b945ae3598e1c7271c1663eafa4d6ac9d1a62",
+    "walkable.geojson": "bd50e9e2e2253ef978ac19ea1cf42a1e0c501423"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "chasm-pits",
-   "text": "The three long chasms are drawn as pits: lava some 27 yalms below, no floor anywhere under them. The game map draws each as one plain long shape, without the ledges and the rock bridge; both are real floor and the only way over, so they are drawn. The bridges are about 8 px wide and the ledges 5 to 8 px, as in the data.",
    "applies_to": {
     "box": [
      832,
@@ -67,6 +83,8 @@
      1152
     ]
    },
+   "id": "chasm-pits",
+   "text": "The three long chasms are drawn as pits: lava some 27 yalms below, no floor anywhere under them. The game map draws each as one plain long shape, without the ledges and the rock bridge; both are real floor and the only way over, so they are drawn. The bridges are about 8 px wide and the ledges 5 to 8 px, as in the data.",
    "for": [
     "decorator",
     "reviewer"
@@ -76,8 +94,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ledge-ends",
-   "text": "The ledges in the chasms run out to a point where the rock gets too narrow to walk. Beyond that the pit reaches the chasm wall, and one line stands for both. The flat tops above the ledges are crags nobody reaches: left out on purpose.",
    "applies_to": {
     "box": [
      832,
@@ -86,6 +102,8 @@
      1152
     ]
    },
+   "id": "ledge-ends",
+   "text": "The ledges in the chasms run out to a point where the rock gets too narrow to walk. Beyond that the pit reaches the chasm wall, and one line stands for both. The flat tops above the ledges are crags nobody reaches: left out on purpose.",
    "for": [
     "reviewer"
    ],
@@ -105,8 +123,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-lava",
-   "text": "wall-33 is a lava pool, not a pit: no mark, to be filled ochre like the others. It is a C round a rock floor of two lobes, which people reach from the south-west at 860,1250: that rock is floor and stays free of lava. The narrow west arm of the lava ends at y 1243, about 7 px sooner than in the data, to keep the way in clear.",
    "applies_to": {
     "box": [
      850,
@@ -115,6 +131,8 @@
      1260
     ]
    },
+   "id": "south-lava",
+   "text": "wall-33 is a lava pool, not a pit: no mark, to be filled ochre like the others. It is a C round a rock floor of two lobes, which people reach from the south-west at 860,1250: that rock is floor and stays free of lava. The narrow west arm of the lava ends at y 1243, about 7 px sooner than in the data, to keep the way in clear.",
    "for": [
     "decorator",
     "reviewer"
@@ -124,8 +142,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "door-1rp",
-   "text": "svgq.py doors says a wall runs through door _1rp. The door's box is 24 px long and the tunnel there about 17 px wide, so the tunnel's own sides cross the box. The way is open at its true width.",
    "applies_to": {
     "box": [
      886,
@@ -134,6 +150,8 @@
      944
     ]
    },
+   "id": "door-1rp",
+   "text": "svgq.py doors says a wall runs through door _1rp. The door's box is 24 px long and the tunnel there about 17 px wide, so the tunnel's own sides cross the box. The way is open at its true width.",
    "for": [
     "reviewer"
    ],
@@ -154,14 +172,14 @@
   },
   {
    "id": "small-lava",
-   "text": "Seven small lava pools, new by F002: wall-34 to wall-40, floor cut out, no mark, to be filled ochre. Three are rings with a rock in the middle that has no line of its own: about 8 px wide, at 852,1203 in wall-36, at 909,1236 in wall-37 and at 1293,1172 in wall-38. wall-39 and wall-40 stand on the chamber wall at the mouth of the western tunnel, because only 1 to 4 px of rock lie between; the way between them is about 8 px wide and open. Three cracks of lava about 2 px wide, at 885,1201, 911,1268 and 1294,1205, are left out.",
+   "text": "Seven small lava pools, new by F002: wall-34 to wall-40, floor cut out, no mark, to be filled ochre. Three are rings round a rock about 7 px wide, which has a closed outline of its own since ticket-2026-12-31: wall-43 at 852,1203 in wall-36, wall-44 at 909,1236 in wall-37 and wall-45 at 1293,1172 in wall-38. These outlines are rock, no pit or hole: no mark, bare paper inside. The lava fills only the ring, from the pool's line up to the rock's line, with no strip of paper between. wall-39 and wall-40 stand on the chamber wall at the mouth of the western tunnel, because only 1 to 4 px of rock lie between; the way between them is about 8 px wide and open. Three cracks of lava about 2 px wide, at 885,1201, 911,1268 and 1294,1205, are left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -208,6 +226,22 @@
    },
    "outputs": {
     "drawing.svg": "0f064ef86342c6144d0d7b4a861b09a0e53af980"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "671946ad705bfe26e32e0bee6b54507e92bda9f6",
+    "edges.geojson": "fd6d4f6f3cb418d74105401dd9cc2330b91e0a3a",
+    "features.geojson": "50ba0ca431bb5792c7ac1043bb65bd4898d155f9",
+    "frame.json": "a886558d5a65c9a33b49f57c099b635717563185",
+    "trim.json": "343b945ae3598e1c7271c1663eafa4d6ac9d1a62",
+    "walkable.geojson": "bd50e9e2e2253ef978ac19ea1cf42a1e0c501423"
+   },
+   "outputs": {
+    "drawing.svg": "9c49e18778ed102b9e0800a82784c98ef712d0bb"
    }
   }
  ]
