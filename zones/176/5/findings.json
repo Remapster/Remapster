@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "176/5",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -121,6 +121,40 @@
     "decorator:drop-to-map-4-arrow": "followed"
    },
    "summary": "The map is clear and true to the data: both caverns, the door, the four ledges and the two passages read as they are. The new red arrow to map 4 stands where the remark asks for it, and nothing drawn before was lost. I have nothing new to raise."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T04:26Z",
+   "reviewed": {
+    "decor.svg": "fe4cfbc8e472e4e4cce57108eaa6c3c2c5396855",
+    "drawing.svg": "aa009aa1cef79968747c3ecdce1db7639adbafb9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0ed12e7c3a37addc07a5fa5fd2bff69d9634ad86"
+   },
+   "coverage": {
+    "H-5": "north passage open and fading, walls solid; the pond starts at the light shore wall-3 with no wall across the way",
+    "I-5": "only the top of the cavern's wall on the cell's south edge, clean",
+    "H-6": "pond.north-cavern fills the west half up to the cave wall, light shores round the banks, way from the passage open",
+    "I-6": "the pond's east shore wall-5 is a light line, dry half beyond it open; bank at the north wall and small one in the south are floor",
+    "J-6": "the cavern's east end, wall closed and smooth, plain floor inside, clean",
+    "H-7": "pond.bend lies in the bend inside the light shore wall-16, floor runs round it on both sides",
+    "I-7": "door _4w9 reads as an open door between wall-1 and wall-2, tunnel walls clean",
+    "H-8": "lower end of pond.bend, hall below it open, ledge-1 joins the wall at the way down",
+    "I-8": "outer wall of the bend, closed and clean",
+    "F-9": "water to the way's west and south, shelf with its two ledges, red arrow to map 4 with floor on both sides; the pond ends in a straight line at y 1152",
+    "G-9": "north wall of the tunnel, strip of bank below it, clean",
+    "F-10": "outer wall of the bend with a narrow bank along the water, way open",
+    "G-10": "pond.south-cavern runs from the tunnel into the cavern without a line across, walls closed",
+    "H-9": "ledges 2 to 4 join both walls, the smaller red arrow crosses ledge-4 with floor free on both sides of its head",
+    "H-10": "east shore of pond.south-cavern is the light line wall-7, the way from the tunnel to the cavern and the water is open",
+    "I-10": "east end of the south cavern, wall closed, clean"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: the water is cut out of the floor at all three places along the edge in walkable.geojson, its shores are light lines and no wall crosses a way; the six puddles left as floor are each under 50 square yalms, as the remark allows",
+    "decorator:ticket-2026-12-31": "followed: pond.north-cavern, pond.bend and pond.south-cavern have rm-f-pond and fill the cut up to the shores and the cave wall; oneway.tunnel is at 0.65, its head clear of both walls"
+   },
+   "summary": "The map has what the ticket asks for: three ponds with light shore lines, every way through the water open, and a smaller red arrow in the tunnel with floor free on both sides. Walls, ledges and door are as they were and clean. One blemish stays, for compose: the pond in the southwest tunnel ends in a ruler-straight line at the passage to 176/4."
   }
  ],
  "findings": [
@@ -429,6 +463,38 @@
    "title": "The doorway is drawn as bumps in the rock, on the other maps as two short jambs",
    "text": "The door _4w9 stands at (1152, 896). On maps 1 to 3 a door in a tunnel is two short straight lines from the walls, such as wall-2 and wall-3 on 176/2, so a player knows it at once. Here the rock wall itself pinches in with rounded bumps, which reads as a narrow place and not as a door. Run both walls past it and draw the two short lines at y 896, with the same opening as now.",
    "status": "fixed"
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "F-9/c3",
+   "box": [
+    750,
+    1108,
+    786,
+    1156
+   ],
+   "ids": [
+    "wall-12",
+    "pond.south-cavern",
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The pond ends in a straight line at the passage to 176/4",
+   "text": "At y 1152 pond.south-cavern stops in a ruler-straight line from wall-11 to wall-13, closed by the light line wall-12, and plain floor goes on past it under the red arrow. It reads as the edge of a basin, but it is only where this map's data ends: by the handoff pool-at-cut the same pebble bed and its banks run on towards 176/4. Right would be water that runs on with the way past the passage and fades out with it, without a line across (E-02: no seam). The cartographer tried it with floor on the banks only, and compose then drew dark walls along both sides of each bank, and a wall across the way where no line stood at the cut. So it needs compose: let water in a way past a passage go on and fade, with its shores as light lines. The way reads as open as it is.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

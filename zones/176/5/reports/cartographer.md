@@ -1,26 +1,23 @@
-# Report, map 176/5, round r2
+# Report, map 176/5, round r0 (regeneration ticket of 2026-12-31)
 
-## Findings
-- F004, fixed: ledge-1 ends on the wall. ledge-3 had a similar end just short of the wall, so I joined it too.
-- F005, fixed: the two low hollows are gone; the wall runs straight past them.
-- F006, fixed: door _4w9 is two short straight lines from the walls.
-- F001 and F003 were settled in r1.
+## Remarks
+- ticket-2026-12-31, done for the cartographer's part: the three pools are cut out of the floor, about 2560 square yalms in all. They are the west half of the north cavern, the bend at H-7/H-8, and the west half of the south cavern with the tunnel to 176/4. The edges follow walkable.geojson, with the corners softened. Every shore is the lighter line; no wall crosses a way.
+- The pond fill and the smaller red arrow at H-9 are the decorator's.
 
 ## Drawn
-- The whole cave as natural floor with natural walls: both caverns, the tunnel between them and the southwest tunnel.
-- Passages to 176/1 and 176/4 are open; a short way goes on past each.
-- Four ledges in the tunnel at H-9, across the way from wall to wall.
-- Two ledges at the shelf in the bend of the southwest tunnel.
-- Door _4w9: two short straight lines, an opening of 15 px (4.7 yalm).
+- Banks of dry ground along the walls stay floor, each with its shore line.
+- The shelf in the bend of the southwest tunnel keeps its two ledges; they are the water's edge there.
+- Walls, tunnel ledges and door _4w9 are as before. Five walls got a point where a shore meets them, which moves them by less than half a px.
 
 ## Moved or left out on purpose
-- The traced line across the north passage is gone: there is no wall. The west walls, where the traced lines have gaps, follow the texture and height pictures.
-- The narrow holes high in the rock and the two low roped-off hollows are closed off by the wall; the game map has none of them.
-- The narrow banks at the pools have no line. Some are over 1 yalm high along short stretches.
-- The rock spur at (995, 998) is a bump in the wall.
+- Six puddles under 50 square yalms stay floor. The two largest have about 47.
+- Scraps of dry ground inside the pools, the largest about 5 square yalms, and a few thin strips at the walls are drawn as water.
+- The holes high in the rock and the two roped-off hollows stay closed off by the wall.
+
+## Checked
+- I looked at the preview with a test fill of water, since removed. The ways read as open.
+- `svgq finish`: the door is open. It lists the floor pieces between the pools as islands; the handoff says they are meant. It still lists one gap of 6 px, which is the narrow bank at (783, 1152), and five short drops of up to 1.4 yalm, which I left as they are.
 
 ## Unsure
-- Pools: drawn as plain floor, as on the game map. If they should be water, they must be cut out of the floor first.
-- The four ledges: the steps are 1.1 to 2 yalm high, more than the climb of 1 yalm. Whether people can get back up in the game, say on the steep ground beside the east wall at ledge-1, I cannot tell from the data.
-- The south cavern lies about 10 yalm lower but gets no tone of its own: compose needs 15 yalm for one step, and refuses a finer scale.
-- The checks still list some short drops at the banks and rock edges. I left these as they are.
+- The passage to 176/4: the water ends in a straight light line at the map's edge, and the short way beyond is plain floor, though in the 3D view the pool bed goes on. compose has no way I found to let water go on there.
+- The four tunnel ledges at H-9: whether people can get back up. stops.geojson marks a way back for these drops; I did not look into it, as it is not part of this ticket.

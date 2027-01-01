@@ -108,6 +108,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "0960702f8c169e13471cff61351dd537b44e5a86",
+    "drawing.svg": "b9ab1c144ffaca2c1a9f96e9cbdd1faf8ba066d5",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "8105f7e1e718c08f0be549a881ddd607d479836c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -210,16 +229,16 @@
    "at": "2026-12-31"
   },
   {
-   "id": "ponds-filled",
-   "text": "Eight ponds are filled with rm-f-pond, as the cartographer's handoffs pond-h7, ponds-south, pond-g5, pond-f6, pond-l11, pond-m10 and pond-n14 ask, after remark hollows-with-water and W-12. This replaces what F007 and F008 settled about dry pits. The pictures show bare ground there; the floor data has deep water.",
    "applies_to": {
     "box": [
-     738,
+     388,
      632,
      1800,
      1828
     ]
    },
+   "id": "ponds-filled",
+   "text": "Nine ponds are filled with rm-f-pond, as the cartographer's handoffs pond-h7, ponds-south, pond-g5, pond-f6, pond-l11, pond-m10, pond-n14 and plank-chamber-water ask, after remark hollows-with-water, remark ticket-2026-12-31 and W-12. This replaces what F007 and F008 settled about dry pits. The pictures show bare ground there; the floor data has deep water.",
    "for": [
     "reviewer"
    ],
@@ -228,8 +247,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "map2-arrow-smaller",
-   "text": "drop.map2-ledge is now 0.8 of its full size, at the same spot. The new shore ran through the tip of its head. The head now lies in the pond on purpose, as the pond reaches up to the ledge.",
    "applies_to": {
     "box": [
      1620,
@@ -238,6 +255,8 @@
      1330
     ]
    },
+   "id": "map2-arrow-smaller",
+   "text": "drop.map2-ledge is now 0.8 of its full size, at the same spot. The new shore ran through the tip of its head. The head now lies in the pond on purpose, as the pond reaches up to the ledge.",
    "for": [
     "reviewer"
    ],
@@ -246,17 +265,18 @@
    "at": "2026-12-31"
   },
   {
-   "id": "floor-short-of-shore-h7",
-   "text": "Minor: floor-1 runs by (1036,945) and (1036,947), while the shore wall-41 has (1038,947), so up to 2 px between floor and shore had no floor. The pond's fill covers the strip. Moving those two floor points onto the shore would settle it.",
+   "id": "plank-pond-filled",
+   "text": "Remark ticket-2026-12-31: pond.plank-chamber fills the small pool at the south end of the low rock, right up to wall-48 and the cave wall. Its north shore is the cartographer's estimate, and whether the whole low rock is under water is still open. If the shore moves, the fill has to follow it. I cannot see map 176/3 from here, so I have not compared the two pools.",
    "applies_to": {
     "box": [
-     1030,
-     936,
-     1046,
-     962
+     388,
+     762,
+     420,
+     782
     ]
    },
    "for": [
+    "reviewer",
     "cartographer"
    ],
    "units": "px",
@@ -264,14 +284,28 @@
    "at": "2026-12-31"
   },
   {
-   "id": "small-water-left-out",
-   "text": "No water is drawn at (397,775) in the plank chamber, though the brief lists it as a hollow with water, nor on the small patches of M-13 to N-14. They are floor in the drawing, which would hide water, and the cartographer has open questions on both (plank-chamber-water, small-puddles). If they become ponds, I fill them.",
+   "id": "plank-pond-edge-heavy",
+   "text": "Question: wall-48 is a full wall line, 3 px, while S-04 gives a pond inside the floor a thin edge and the other shores (wall-41 to wall-47) are rm-s-water_edge. On so small a pool the thick line stands out. Is it meant, as nobody gets to this ground?",
+   "applies_to": {
+    "feature": "wall-48"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-puddles-left-out",
+   "text": "The small patches of water beside the pond of N-14 are not filled. They are floor in the drawing, which would hide water, and the cartographer's question small-puddles is open. If they become ponds, I fill them.",
    "applies_to": {
     "box": [
-     388,
-     690,
-     446,
-     782
+     1632,
+     1664,
+     1766,
+     1798
     ]
    },
    "for": [
@@ -369,6 +403,24 @@
    },
    "outputs": {
     "decor.svg": "2af895d929e3178855cdaf3f0d2e5ad72262f963",
+    "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "0960702f8c169e13471cff61351dd537b44e5a86",
+    "drawing.svg": "b9ab1c144ffaca2c1a9f96e9cbdd1faf8ba066d5",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "8105f7e1e718c08f0be549a881ddd607d479836c"
+   },
+   "outputs": {
+    "decor.svg": "8c94b056c6624eb887f0b570b912977b5462f05f",
     "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298"
    }
   }

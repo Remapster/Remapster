@@ -427,6 +427,105 @@
      }
     }
    }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1851",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31",
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "8c94b056c6624eb887f0b570b912977b5462f05f",
+      "drawing.svg": "b9ab1c144ffaca2c1a9f96e9cbdd1faf8ba066d5",
+      "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298",
+      "map.svg": "117c922d77f5c934241c6bbb84e108a624387073"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F013",
+       "role": "cartographer",
+       "cell": "C-6/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The edge of the small pond is as heavy as a wall"
+      }
+     ],
+     "remarks": {
+      "cartographer:central-steps-ledges": "794254c53a89",
+      "cartographer:east-steps-ledges": "ff701929343f",
+      "cartographer:hollows-with-water": "fc9ce9606a40",
+      "cartographer:ticket-2026-12-31": "65c166be5cb0",
+      "decorator:central-steps-arrow": "a1ddc2fded9f",
+      "decorator:east-steps-arrow": "d68832175475",
+      "decorator:ticket-2026-12-31": "e354471248e5"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:central-steps-ledges",
+     "cartographer:east-steps-ledges",
+     "cartographer:hollows-with-water",
+     "cartographer:ticket-2026-12-31",
+     "decorator:central-steps-arrow",
+     "decorator:east-steps-arrow",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:central-steps-ledges": "794254c53a89",
+     "cartographer:east-steps-ledges": "ff701929343f",
+     "cartographer:hollows-with-water": "fc9ce9606a40",
+     "cartographer:ticket-2026-12-31": "65c166be5cb0",
+     "decorator:central-steps-arrow": "a1ddc2fded9f",
+     "decorator:east-steps-arrow": "d68832175475",
+     "decorator:ticket-2026-12-31": "e354471248e5"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+      "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+      "walkable.geojson": "8105f7e1e718c08f0be549a881ddd607d479836c"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "8f5c4c5685fa84d95fa8b6cd6e3605a3b472b5cf",
+      "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+      "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+      "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+      "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+      "walkable.geojson": "8105f7e1e718c08f0be549a881ddd607d479836c"
+     },
+     "decorator": {
+      "decorator.feedback.json": "0960702f8c169e13471cff61351dd537b44e5a86",
+      "drawing.svg": "b9ab1c144ffaca2c1a9f96e9cbdd1faf8ba066d5",
+      "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+      "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+      "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+      "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+      "walkable.geojson": "8105f7e1e718c08f0be549a881ddd607d479836c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -499,6 +598,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 4 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 5 started: regeneration ticket #1851; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }

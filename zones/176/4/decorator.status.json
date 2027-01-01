@@ -70,56 +70,75 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "092530ff798abaa90fcf8082fba4ed006c25e49b",
+    "drawing.svg": "0930536c0500dbf60ccd3dda5e0b1e982181ee07",
+    "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+    "walkable.geojson": "af4d7755b06ed3f6735c0687129593e85f6984c9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "ponds-filled",
+   "text": "The remark ticket-2026-12-31 is done: twelve ponds in rm-f-pond, each on the cartographer's outline: the big chamber, the small pond west of it, the way to 176/5, the hall, the foot of the seven crossings, and the south-west pool in its larger shape. The game map and the 3D view show no water at most of them; by W-12 the floor data decides. The puddles of about 23 square yalms and less stay floor. This replaces the older entries wet-ground-not-drawn and south-west-pool-dry-in-3d.",
    "applies_to": {
     "box": [
-     615,
-     1412,
-     695,
-     1498
+     585,
+     895,
+     1560,
+     1500
     ]
    },
-   "id": "south-west-pool-dry-in-3d",
-   "text": "The south-west pool follows the game map's greener shape (F002). The 3D view shows no water surface there, and the data flags water only down to about y 1463; the burrow south of that is filled as part of the same shape, as on the game map.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
+   "id": "one-way-drops",
+   "text": "Eight red arrows, one on each ledge: the seven crossings and the north end of the way to 176/5. All eight are at 0.65 of their size now; the ticket names that size for the same drops on 176/3. Each head lies over the edge of the pond at the foot, where people land. The game map shows neither the ledges nor arrows. The data shows only that nobody walks up; that people can jump down is read from the shape of the slopes. The arrow in the tunnel in I-7 has its own entry (tunnel-steps-arrow).",
    "applies_to": {
     "box": [
-     589,
-     865,
-     1547,
-     1440
-    ]
-   },
-   "id": "wet-ground-not-drawn",
-   "text": "All water patches of the brief outside the south-west pool are left out on purpose: the game map shows no water there and the texture shows dark pebble ground without a surface.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     610,
+     585,
      940,
      1560,
      1345
     ]
    },
-   "id": "one-way-drops",
-   "text": "Eight red arrows, one on each ledge: the seven crossings and the north end of the way to 176/5. The game map shows neither the ledges nor arrows. The data shows only that nobody walks up; that people can jump down is read from the shape of the slopes. The ninth arrow, in the tunnel in I-7, has its own entry (tunnel-steps-arrow).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "mounds-out",
+   "text": "The 13 mound circles are gone on purpose. They are low mounds people can stand on, which have no outline of their own (W-08 on the dungeon page), and the cartographer's shore lines now draw them as islands and spits in the ponds. This settles the older question low-mounds.",
+   "applies_to": {
+    "box": [
+     920,
+     940,
+     1485,
+     1450
+    ]
+   },
    "for": [
     "reviewer"
    ],
@@ -146,7 +165,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tunnel-steps-arrow",
    "applies_to": {
     "box": [
      1126,
@@ -155,25 +173,8 @@
      916
     ]
    },
+   "id": "tunnel-steps-arrow",
    "text": "The remark steps-arrow is done: the four stair lines are gone and one red arrow, drop-steps, crosses the easternmost ledge. It stands for all four ledges on purpose, so the other three have none. Scale 0.88: the visible arrow is about 45 px long, as the remark asks, and about 7 px of floor stay free on each side of its head.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "low-mounds",
-   "applies_to": {
-    "box": [
-     920,
-     940,
-     1485,
-     1440
-    ]
-   },
-   "text": "Please decide: the dungeon page now says that a low mound people can walk over has no outline (2026-12-30). The 13 mound circles (10 in the hall, 3 in the big chamber) are older and I left them, as no remark asks for a change. The floor data has walkable floor on top of every one, but as separate pieces, most of them with a gap to the floor round them. In the big chamber the tops are at -19.45 and the pebble bed at -20.0 to -20.9 yalm, so the rise is about 0.6 to 1.4 yalm, round the 1 yalm people can climb. The mounds in the hall carry jars and chests. If they count as low mounds, all 13 go.",
    "for": [
     "reviewer"
    ],
@@ -232,6 +233,24 @@
    },
    "outputs": {
     "decor.svg": "24b699b2615e78db07dc201999adf16ddf09a08e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "092530ff798abaa90fcf8082fba4ed006c25e49b",
+    "drawing.svg": "0930536c0500dbf60ccd3dda5e0b1e982181ee07",
+    "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+    "walkable.geojson": "af4d7755b06ed3f6735c0687129593e85f6984c9"
+   },
+   "outputs": {
+    "decor.svg": "adf764b692892d011ea8c5fdcedfa1c6f9dc207c",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

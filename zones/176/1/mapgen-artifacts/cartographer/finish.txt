@@ -1,6 +1,6 @@
 finish: NOT OK, 2 of 4 checks to look at
   lint: NOT OK, 1 loose end
-  reach: OK: nothing but 6 places a handoff says are meant
+  reach: OK: nothing but 5 places a handoff says are meant
   doors: OK: all 7 doors open
   drops: NOT OK, 24 beside walked floor with no drawn line, the tallest 1.4 yalm (3 more with a line just off, 0 elsewhere)
 
@@ -9,8 +9,7 @@ loose end: ledge-45: a free end at 1016,1031, no other wall within 26 px and no 
 out/drawing.svg: 1 loose end
 
 == reach ==
-reach: OK: nothing but 6 places a handoff says are meant
-  meant: island 212.6 yalm² at C-6/d1 (meant: plank-edge)
+reach: OK: nothing but 5 places a handoff says are meant
   meant: island 149.7 yalm² at H-8/b3 (meant: central-steps)
   meant: island 71.6 yalm² at K-8/c1 (meant: east-steps)
   meant: island 70.7 yalm² at K-7/d4 (meant: east-steps)
@@ -24,7 +23,6 @@ out/drawing.svg: reach from the exits (openings under 3.2 px count as shut)
   way to 176/3: drawn  at 1088,1439 I-11/a3
   way to 176/4: drawn  at 1151,1760 I-14/b2
   way to 176/5: drawn  at 1280,1760 J-14/c2
-  island 212.6 yalm² at C-6/d1, box 393 692.5 442.5 777.5, cells C-5 C-6; walls round it: ledge-43, wall-15, wall-tf35dd; ledge-43 shuts it (people can only drop into it there, 0.8 yalm, not get back)
   island 149.7 yalm² at H-8/b3, box 969 1008 1033.5 1049, cells H-8; walls round it: ledge-44, ledge-45, ledge-46, wall-1, wall-19; ledge-44 shuts it (people can only drop out of it there, 1.9 yalm, not get in)
   island 71.6 yalm² at K-8/c1, box 1397 953 1444.5 977.5, cells K-7 K-8; walls round it: ledge-50, ledge-51, wall-18, wall-9, wall-t1b8da; ledge-51 shuts it (people can only drop out of it there, 1.6 yalm, not get in)
   island 70.7 yalm² at K-7/d4, box 1417 936 1463.5 966.5, cells K-7 K-8; walls round it: ledge-49, ledge-50, wall-18, wall-9
@@ -32,9 +30,8 @@ out/drawing.svg: reach from the exits (openings under 3.2 px count as shut)
   island 42.5 yalm² at H-8/a4, box 972.5 1045 1004.5 1069, cells H-8; walls round it: ledge-46, ledge-47, wall-1, wall-19; ledge-47 shuts it (people can only drop into it there, 2.7 yalm, not get back)
   exit z4w0 to zone 123: reachable  at 1702.8,423 M-3/d4
   exit z4w2 to zone 252: reachable  at 766.2,174.2 F-1/b4
-  ink: judged by the width each line gets (no finished map here yet; ./mg compose <map> --preview makes one)
-  the ink also closes gaps under 4 px wide and floor of under 400 px², often a strip between two lines, now and then part of a way: F-6/b3 (742,770)
-  2 exits, 0 not reachable; 6 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
+  ink: judged by ../preview/map.svg
+  2 exits, 0 not reachable; 5 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
 
 == doors ==
 doors: OK: all 7 doors open

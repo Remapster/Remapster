@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "176/4",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -181,6 +181,65 @@
     "decorator:steps-arrow": "followed: no stair line is left; drop-steps crosses the easternmost ledge from about (1183,888) to (1227,894), with floor free on both sides"
    },
    "summary": "The four rock steps in I-7 are now four ledges from wall to wall with one red arrow, as both remarks ask, and the thin stair lines are gone. The ways, passages, crossings, door and pool are right as before. Nothing new is raised."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T04:34Z",
+   "reviewed": {
+    "decor.svg": "adf764b692892d011ea8c5fdcedfa1c6f9dc207c",
+    "drawing.svg": "0930536c0500dbf60ccd3dda5e0b1e982181ee07",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "940cac65ffefedbcb8c2c0f6f8d3d75f7374d50e"
+   },
+   "coverage": {
+    "M-4": "way to 176/1 open, solid sides fade out past the cut, no line across",
+    "K-5": "north-west wall of the big chamber whole, floor clean",
+    "J-6": "tunnel open, both walls whole",
+    "K-6": "tunnel opens into the big chamber with no line across, walls whole",
+    "L-5": "way from 176/1 opens into the big chamber, walls whole",
+    "M-5": "tunnel open, both walls whole",
+    "L-6": "east wall of the big chamber whole, floor clean",
+    "D-8": "tunnel bends south, both walls whole, lower tone right",
+    "E-8": "tunnel open, both walls whole",
+    "F-7": "tunnel loop open, walls whole",
+    "G-7": "tunnel loop open, walls whole; the tone steps once along the slope, as a long ramp may (H-02)",
+    "F-8": "pond-nw lies at the foot of ledge-105 inside a light shore line, floor left round it; ledge joins both walls, arrow small and points down",
+    "G-8": "pond-n lies at the foot of ledge-107 inside a light shore line, floor left round it; ledge joins both walls, arrow small and points down",
+    "H-7": "cave open, walls whole",
+    "I-7": "ledge-123 to ledge-126 still cross the whole tunnel, end on both walls, with one red arrow at the easternmost and no stair lines",
+    "H-8": "pond-ne lies at the foot of ledge-109 inside a light shore line, floor left round it; ledge joins both walls, arrow small and points down",
+    "I-8": "tunnel open, both walls whole",
+    "J-7": "way from the four ledges open to the big chamber, head of the arrow on clear floor, walls whole",
+    "K-7": "pond-chamber-west and the west shore of pond-chamber have light shore lines, floor runs between them; chamber wall whole",
+    "J-8": "tunnel opens into the big chamber, walls whole",
+    "K-8": "pond-chamber reaches the south wall, mounds are floor islands inside it, bank behind wall-139 kept; no wall across the water",
+    "L-7": "pond-chamber reaches the east wall, mound and spit are floor, light shore lines only; chamber wall whole",
+    "L-8": "pond-chamber and pond-passage filled and parted by ledge-112 with its small red arrow; banks on both sides kept, no wall across the way to 176/5",
+    "D-9": "cave open north to south, walls whole",
+    "E-9": "tunnel open, both walls whole",
+    "D-10": "cave opens east to the seventh drop, walls whole",
+    "E-10": "pond-west lies at the foot of ledge-111 with a light shore line, as the same water at the six drops; ledge joins both walls, arrow small and points down",
+    "F-9": "pond-sw lies at the foot of ledge-106 inside a light shore line, floor left round it; ledge joins both walls, arrow small and points down",
+    "G-9": "pond-s lies at the foot of ledge-108 inside a light shore line, floor left round it; ledge joins both walls, arrow small and points down",
+    "F-10": "cave open on all three sides, walls whole",
+    "G-10": "tunnel open, both walls whole",
+    "H-9": "pond-se lies at the foot of ledge-110 inside a light shore line, floor left round it; ledge joins both walls, arrow small and points down",
+    "I-9": "tunnel open, both walls whole",
+    "H-10": "tunnel bend open, both walls whole",
+    "I-10": "round cave is a true dead end, closed all round",
+    "L-9": "way to 176/5 open at the cut; water, shore lines, banks and solid walls fade out together, no line across",
+    "E-11": "south-west-pool now takes in the pebble ground up to the light shore line wall-137; ledge-122 is its west edge, cave walls its other sides; chamber walls whole",
+    "F-11": "tunnel open towards door _4w8, walls whole",
+    "E-12": "burrow end of south-west-pool filled up to its wall, closed",
+    "G-11": "door _4w8 open; pond-hall, its spit and islands have light shore lines; cave wall whole; the hall as floor with natural walls is fine, by the reason in hall-floor",
+    "H-11": "pond-hall fills the hall as the floor data has it, cave wall whole; wall-152, wall-153 and wall-154 are rocks drawn as floor islands, raised"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: the floor is cut out at all nine places along the water's edge, with light shore lines (data-landing) and no wall across a way; the foot of the seventh drop, the south-west chamber and the pond at (1410,941) follow by the same rule, puddles of about 23 square yalms and less stay floor",
+    "decorator:ticket-2026-12-31": "followed: all twelve ponds are filled with rm-f-pond up to the shore lines and walls, and the red arrows at the drops stay, at 0.65 of their size"
+   },
+   "summary": "The deep water of the ticket is now drawn as ponds at every place it names, and at three more by the same rule, with light shore lines and no wall across a way. The ways, passages, ledges, arrows and the door read well. One low finding is raised: three rocks in the pond of the hall are drawn as plain floor."
   }
  ],
  "findings": [
@@ -380,6 +439,38 @@
    "title": "The passage to map 1 has dashed sides, all other passages solid ones",
    "text": "The way out to map 1 at (1663, 576) fades out with dashed sides. Its other side on 176/1, at (1151, 1760), is solid, and so is every other passage of the zone, all of them cave tunnels under the same rock. Dashes mean that something lies over the way (L-05), so this one reads as a different kind of passage. Set data-covered=\"no\" on floor-2, as 176/1 does on its floor-10.",
    "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "H-11/a2",
+   "box": [
+    959,
+    1386,
+    1007,
+    1423
+   ],
+   "ids": [
+    "wall-152",
+    "wall-153",
+    "wall-154"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "Three rocks in the pond of the hall are drawn as floor",
+   "text": "The islands wall-152 (968,1394), wall-153 (975,1418) and wall-154 (1001,1396) are floor inside a light shore line, and the handoffs hall-floor and mounds-out call them low mounds people can stand on. The height map has their rims at about -46.8 and their middles at about -45.9 yalm; the water at their foot is at -48.5 to -47.9 by the brief. So they rise about 1.1 to 1.7 yalm at the rim, over the 1 yalm people can step up, and the 3D view (mg view at 945,1408, height -46.3, yaw 80) shows upright sides all round. People wade round them, so W-08 on the dungeon page asks for a closed outline with bare paper inside; each is over 10 px across. Right would be: these three as closed natural wall lines (rm-s-wall, no data-landing) in the same place, with no floor inside; the hole in pond-hall stays as it is. Against this speaks only that reachable.geojson counts their tops as reached; it counts the two fenced burrows of the big chamber too. Not meant: wall-151 and wall-155, whose rims are only about 0.3 to 1.1 yalm over the water, the spits at the walls, and the three low mounds of the big chamber. These stay as they are.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

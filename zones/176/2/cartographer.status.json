@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "12f2a3c7ce84fcac5f8ef13acb46468e28b8b535",
+    "edges.geojson": "2e37474cf81e0f40f48e99279dc683b2b78db1d8",
+    "features.geojson": "559e4a1c9f92f44d168c5d7e32bf30721a1235cf",
+    "frame.json": "8ccedb748db36533e821e653aaa4a3289a71846f",
+    "trim.json": "b32bb9093e1a65fac31055244e940df051719de8",
+    "walkable.geojson": "822f45a19f0548b88e638561794649af680887fb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -77,15 +95,106 @@
    "at": "2026-12-27"
   },
   {
-   "id": "dark-beds-are-floor",
-   "text": "The brief lists water in the northern chamber and at the feet of the three rock faces, near (880,618), (1045,1006) and (1130,1425). I drew floor there: the bed lies level with the ground beside it, people walk through it, the 3D view shows no water surface, and the game map shows plain ground at the three rock faces (it does not draw the northern chamber). Water drawn there would lie hidden under the floor. If the reviewer wants it, the floor has to be cut first.",
+   "id": "ponds-cut-out",
+   "text": "By the remark ticket-2026-12-31 four ponds are cut out of the floor, for the decorator to fill with rm-f-pond: the northern chamber (H-3), and the foot of the drops at G-5, H-8 and I-11. Until they are filled the preview shows bare paper there. Their shores are already drawn, as lighter lines (rm-s-water_edge with data-landing), so they need no second edge from the decorator. The fill has to follow these points. This replaces the older handoff dark-beds-are-floor.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-north",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     984,
+     320,
+     1086,
+     492
+    ]
+   },
+   "text": "Shore of the pond. wall-31: 1013,362 1015,358 1017,356 1020,353 1023,352 1028,350 1032,350 1035,350 1040,350 1045,352 1049,353 1052,356 1054,358 1057,360; wall-32: 1060,376 1057,381 1058,385 1062,388 1064,392 1065,398 1066,403 1067,408 1070,414 1072,418 1073,423 1072,426 1070,430 1066,436 1067,440 1070,444 1072,449 1071,454 1072,458 1073,463; wall-33: 1038,491 1034,490 1032,489 1031,486 1030,483 1029,479 1028,476 1026,475 1022,474 1018,473 1012,471 1006,468 1002,464 1000,459 999,453 998,445 998,438 996,433 994,428 990,421. Between these three lines the water reaches the chamber's wall, wall-t73c4f. svgq reach counts the shore as a wall and calls the floor behind it an island. It is none: people wade through, or it is the rock face under the ledge.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-g5",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     845,
+     580,
+     922,
+     668
+    ]
+   },
+   "text": "Shore of the pond. wall-34: 914,597 910,593 907,591 904,590 902,588 900,584 898,583 896,582 894,582 892,583 890,584 889,585 887,588 885,593 880,598 874,605 868,611 866,617 860,624 851,630 846,636 846,638 846,641 846,643 848,644 850,646 854,646 861,648 865,650 867,652 868,655 866,659; wall-35: 866,659 872,657 876,654 878,652 881,648 882,644 882,640 882,636 880,632 879,627 881,625 886,626 891,624 894,622 898,618 902,614 906,610 909,606 912,602 914,597; wall-36: 888,603 890,602 893,601 895,600 896,600 898,602 897,604 896,608 894,611 891,612 889,613 888,612 886,611 886,609 885,607 886,605 Z. wall-34 and wall-35 together close the ring; wall-36 is an islet of floor. svgq reach counts the shore as a wall and calls the floor behind it an island. It is none: people wade through, or it is the rock face under the ledge.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-h8",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1003,
+     972,
+     1083,
+     1043
+    ]
+   },
+   "text": "Shore of the pond. wall-37: 1066,1042 1069,1039 1071,1036 1074,1033 1076,1030 1080,1029 1081,1027 1082,1024 1082,1022 1081,1020 1080,1018 1079,1017 1076,1015 1071,1013 1066,1008 1059,1002 1053,996 1046,994 1042,991 1041,990 1038,986 1032,978 1028,974 1026,974 1023,974 1021,974 1020,976 1018,979 1018,983 1016,988 1014,992 1010,995 1007,996 1004,998; wall-38: 1004,998 1008,1002 1011,1004 1013,1007 1016,1009 1019,1010 1023,1011 1028,1010 1032,1009 1034,1007 1037,1006 1039,1006 1040,1008 1039,1014 1040,1018 1042,1021 1045,1024 1049,1028 1052,1031 1055,1035 1058,1038 1066,1042; wall-39: 1053,1014 1055,1013 1057,1013 1059,1014 1061,1016 1063,1021 1064,1024 1062,1025 1060,1025 1056,1024 1053,1022 1052,1018 1051,1016 1052,1015 Z. wall-37 and wall-38 together close the ring; wall-39 is an islet of floor. svgq reach counts the shore as a wall and calls the floor behind it an island. It is none: people wade through, or it is the rock face under the ledge.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-i11",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1093,
+     1389,
+     1173,
+     1460
+    ]
+   },
+   "text": "Shore of the pond. wall-40: 1112,1390 1108,1392 1106,1394 1102,1399 1100,1402 1096,1403 1095,1405 1094,1408 1094,1410 1096,1412 1099,1415 1104,1418 1110,1424 1117,1430 1122,1435 1128,1438 1132,1440 1135,1440 1139,1445 1144,1453 1148,1458 1150,1458 1153,1458 1156,1457 1158,1454 1159,1449 1160,1445 1160,1440 1161,1437 1163,1435 1166,1434 1172,1433; wall-41: 1172,1433 1168,1430 1165,1428 1163,1425 1160,1423 1157,1422 1153,1422 1149,1422 1145,1424 1141,1425 1139,1424 1138,1422 1138,1418 1136,1415 1134,1411 1132,1408 1128,1404 1123,1401 1120,1398 1116,1394 1114,1392 1112,1390; wall-42: 1112,1408 1114,1406 1116,1407 1120,1409 1123,1411 1124,1413 1124,1415 1124,1417 1122,1418 1120,1419 1118,1418 1117,1418 1115,1415 1113,1410 Z; wall-43: 1156,1435 1154,1437 1153,1438 1151,1440 1149,1440 1147,1438 1146,1437 1144,1435 1144,1433 1146,1431 1147,1430 1149,1428 1151,1428 1153,1430 1154,1431 1156,1433 Z. wall-40 and wall-41 together close the ring; wall-42 and wall-43 are islets of floor. wall-43 is a round mound, about half a yalm high, at (1150,1434), radius 6. svgq reach counts the shore as a wall and calls the floor behind it an island. It is none: people wade through, or it is the rock face under the ledge.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-face-strip",
+   "text": "Between each of the three ledges and its pond a strip of floor colour stays, about 8 to 15 px wide: the steep rock face seen from above. The water begins at its foot, as in the data. The red arrows stay; by the remark 0.65 of their size.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   },
   {
    "id": "rock-faces",
@@ -145,17 +254,16 @@
     ]
    },
    "id": "pedestals",
-   "text": "The mounds of rock in the northern chamber, about 1.6 yalm high and more, with crates and jars on them, have no outline in my drawing since r1 (F003): plain floor lies there, for the decorator's circles. Centres and radii in px, from the texture: (1007,378) 6, (1019,377) 6, (1009,407) 6, (1010,435) 6, (1037,443) 8, (1055,422) 8, (1034,405) 7, (1031,415) 7, (1058,399) 7, (1068,398) 6, (1054,470) 6, (1054,479) 6. They are no holes. The missing ledge lines round them are meant.",
+   "text": "The mounds of rock in the northern chamber, about 1.6 yalm high and more, with crates and jars on them, have no outline in my drawing since r1 (F003): the decorator's circles stand for them. They now stand in the pond, which has no islets of floor under them: their paper fill has to lie over the water. Only (1068,398) is on the bank, and (1058,399) is at the shore. Centres and radii in px, from the texture: (1007,378) 6, (1019,377) 6, (1009,407) 6, (1010,435) 6, (1037,443) 8, (1055,422) 8, (1034,405) 7, (1031,415) 7, (1058,399) 7, (1068,398) 6, (1054,470) 6, (1054,479) 6. They are no holes. The missing ledge lines round them are meant.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "way-to-map-1",
    "applies_to": {
     "box": [
      716,
@@ -164,6 +272,7 @@
      950
     ]
    },
+   "id": "way-to-map-1",
    "text": "By the remark drop-to-map-1-ledge. The passages to 176/1 at (768,833) and (831,896) lead onto one high floor, about -10, which now is ordinary floor (floor-20) and ends at the ledge ledge-11: 746,870 752,874 758,883 765,899 773,909 779,917 791,931. South-west of it lies the low ground of 176/1, about -20: a strip 32 px deep (floor-22) that fades out. People only get down here, not back up. The red one-way arrow is the decorator's: across the ledge near (768,903), head to the south-west. This map's data stops at x 832 and y 832, so the pictures show nothing here; mg view --of zone does, from below the roof (at 765,892, height 2, pitch -90).",
    "for": [
     "decorator",
@@ -174,8 +283,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "low-strip-is-cut-off",
-   "meant": true,
    "applies_to": {
     "box": [
      716,
@@ -184,6 +291,8 @@
      950
     ]
    },
+   "id": "low-strip-is-cut-off",
+   "meant": true,
    "text": "svgq reach calls the strip south-west of ledge-11 an island. It is meant: it is the ground of 176/1 below a one-way drop. Reach also calls the two sides about level, because this map's height data does not cover the place.",
    "for": [
     "reviewer"
@@ -249,6 +358,22 @@
    },
    "outputs": {
     "drawing.svg": "df54627a1c5ddf68fec485e3babd49b583d34b02"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "12f2a3c7ce84fcac5f8ef13acb46468e28b8b535",
+    "edges.geojson": "2e37474cf81e0f40f48e99279dc683b2b78db1d8",
+    "features.geojson": "559e4a1c9f92f44d168c5d7e32bf30721a1235cf",
+    "frame.json": "8ccedb748db36533e821e653aaa4a3289a71846f",
+    "trim.json": "b32bb9093e1a65fac31055244e940df051719de8",
+    "walkable.geojson": "822f45a19f0548b88e638561794649af680887fb"
+   },
+   "outputs": {
+    "drawing.svg": "b885bf8376fcd54f13af4f112cc7c1fcf8580638"
    }
   }
  ]

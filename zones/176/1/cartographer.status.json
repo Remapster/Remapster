@@ -107,6 +107,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "8f5c4c5685fa84d95fa8b6cd6e3605a3b472b5cf",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "8105f7e1e718c08f0be549a881ddd607d479836c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -158,14 +176,14 @@
     ]
    },
    "id": "plank-chamber",
-   "text": "The game map leaves this chamber out. The planks are laid floor with straight walls, the lower rock east of them is natural ground, with a ledge between the two (see plank-edge). The holes in the planks are broken boards, not pits. Plank steps lead down from the south, about (365,768) to (391,792): stairs for the decorator, open at both ends.",
+   "text": "The game map leaves this chamber out. The planks are laid floor with straight walls, the lower rock east of them is natural ground, with no line between the two (see plank-edge). The holes in the planks are broken boards, not pits. Plank steps lead down from the south, about (365,768) to (391,792): stairs for the decorator, open at both ends.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -233,15 +251,14 @@
     ]
    },
    "id": "plank-edge",
-   "meant": true,
-   "text": "The ledge along the planks' east edge closes off the rock beside them, and that is meant. It is drawn as on map 176/3 (F005). The visible drop is 1.1 to 1.5 yalm and a rope fence runs along it, but the floor people stand on drops only 0.87 yalm, the same on both maps, so by that measure they can step back up. No red arrow belongs here.",
+   "text": "Remark ticket-2026-12-31: the planks' east edge has no line any more, and that is meant (W-05). The planks lie about 0.8 yalm above the rock beside them, and the game map draws nothing here. Only the floor colour changes there. This takes back F005 and the older note that the edge is drawn as on map 176/3. A rope fence stands along the edge, and the data has an unseen wall along (407,749), (389,749), (389,766); no line is drawn for it. No red arrow belongs here.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -303,8 +320,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pond-h7",
-   "text": "Remark hollows-with-water: this hollow is a pond and no pit. Fill it with rm-f-pond (S-03), right up to its edge: the thin shore wall-41 in the west and north, where people wade in, and the wall ledge-t68c4f in the east and south. The short dark piece of that wall from (1043,959) to (1054,969) is meant. The gravel shelf in the west is under the water now and no floor. The shore starts at (1060,893) and not at (1068,897), as the first two points of the remark lie on the wall line there. The older notes about a dry pit no longer hold.",
    "applies_to": {
     "box": [
      1022,
@@ -313,6 +328,8 @@
      972
     ]
    },
+   "id": "pond-h7",
+   "text": "Remark hollows-with-water: this hollow is a pond and no pit. Fill it with rm-f-pond (S-03), right up to its edge: the thin shore wall-41 in the west and north, where people wade in, and the wall ledge-t68c4f in the east and south. The short dark piece of that wall from (1043,959) to (1054,969) is meant. The gravel shelf in the west is under the water now and no floor. The shore starts at (1060,893) and not at (1068,897), as the first two points of the remark lie on the wall line there. The older notes about a dry pit no longer hold. F012: the floor now follows the shore by (1032,938), (1038,947), (1043,959). Decorator: the edge of the fill pond.central has to go by the same three points, not by (1036,945) and (1036,947).",
    "for": [
     "decorator",
     "reviewer"
@@ -322,8 +339,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "ponds-south",
-   "text": "Remark hollows-with-water: the two hollows beside the raised walkway are ponds and no pits. Fill ledge-t25a07 and ledge-t295ee with rm-f-pond (S-03), right up to their lines. Each is one closed line without a mark, in its old place and size, so the walkway's edge along the water is part of it. The older notes about dry pits no longer hold.",
    "applies_to": {
     "box": [
      1226,
@@ -332,6 +347,8 @@
      1620
     ]
    },
+   "id": "ponds-south",
+   "text": "Remark hollows-with-water: the two hollows beside the raised walkway are ponds and no pits. Fill ledge-t25a07 and ledge-t295ee with rm-f-pond (S-03), right up to their lines. Each is one closed line without a mark, in its old place and size, so the walkway's edge along the water is part of it. The older notes about dry pits no longer hold.",
    "for": [
     "decorator",
     "reviewer"
@@ -341,8 +358,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pond-g5",
-   "text": "W-12 and the brief's table of hollows with water: this ground, plain floor until now, is a pond. The floor is cut out of it: fill it with rm-f-pond (S-03). Its edge is the thin shore wall-42, where people can walk in, and else the cave wall; the narrow rock shelf at the foot of the wall is left out (W-05).",
    "applies_to": {
     "box": [
      862,
@@ -351,6 +366,8 @@
      708
     ]
    },
+   "id": "pond-g5",
+   "text": "W-12 and the brief's table of hollows with water: this ground, plain floor until now, is a pond. The floor is cut out of it: fill it with rm-f-pond (S-03). Its edge is the thin shore wall-42, where people can walk in, and else the cave wall; the narrow rock shelf at the foot of the wall is left out (W-05).",
    "for": [
     "decorator",
     "reviewer"
@@ -360,8 +377,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pond-f6",
-   "text": "W-12 and the brief's table of hollows with water: this ground, plain floor until now, is a pond. The floor is cut out of it: fill it with rm-f-pond (S-03). Its edge is the thin shore wall-43, where people can walk in, and else the cave wall; the narrow rock shelf at the foot of the wall is left out (W-05).",
    "applies_to": {
     "box": [
      736,
@@ -370,6 +385,8 @@
      842
     ]
    },
+   "id": "pond-f6",
+   "text": "W-12 and the brief's table of hollows with water: this ground, plain floor until now, is a pond. The floor is cut out of it: fill it with rm-f-pond (S-03). Its edge is the thin shore wall-43, where people can walk in, and else the cave wall; the narrow rock shelf at the foot of the wall is left out (W-05).",
    "for": [
     "decorator",
     "reviewer"
@@ -379,8 +396,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pond-l11",
-   "text": "W-12 and the brief's table of hollows with water: this ground, plain floor until now, is a pond. The floor is cut out of it: fill it with rm-f-pond (S-03). Its edge is the thin shore wall-44, where people can walk in, and else the cave wall; the narrow rock shelf at the foot of the wall is left out (W-05).",
    "applies_to": {
     "box": [
      1500,
@@ -389,6 +404,8 @@
      1470
     ]
    },
+   "id": "pond-l11",
+   "text": "W-12 and the brief's table of hollows with water: this ground, plain floor until now, is a pond. The floor is cut out of it: fill it with rm-f-pond (S-03). Its edge is the thin shore wall-44, where people can walk in, and else the cave wall; the narrow rock shelf at the foot of the wall is left out (W-05).",
    "for": [
     "decorator",
     "reviewer"
@@ -398,8 +415,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pond-m10",
-   "text": "W-12 and the brief's table of hollows with water: this ground, plain floor until now, is a pond. The floor is cut out of it: fill it with rm-f-pond (S-03). Its edge is the thin shore wall-45, where people can walk in, and else the cave wall; the narrow rock shelf at the foot of the wall is left out (W-05). In the east it reaches to ledge-t1027a, the top of the drop, so the red arrow over that ledge ends in the water, and the rock face between is not shown. Dry floor stays between the water and the rock in the middle of the ring.",
    "applies_to": {
     "box": [
      1610,
@@ -408,6 +423,8 @@
      1372
     ]
    },
+   "id": "pond-m10",
+   "text": "W-12 and the brief's table of hollows with water: this ground, plain floor until now, is a pond. The floor is cut out of it: fill it with rm-f-pond (S-03). Its edge is the thin shore wall-45, where people can walk in, and else the cave wall; the narrow rock shelf at the foot of the wall is left out (W-05). In the east it reaches to ledge-t1027a, the top of the drop, so the red arrow over that ledge ends in the water, and the rock face between is not shown. Dry floor stays between the water and the rock in the middle of the ring.",
    "for": [
     "decorator",
     "reviewer"
@@ -417,8 +434,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pond-n14",
-   "text": "W-12 and the brief's table of hollows with water: this ground, plain floor until now, is a pond. The floor is cut out of it: fill it with rm-f-pond (S-03). Its edge is the thin shore wall-46 and wall-47, where people can walk in, and else the cave wall; the narrow rock shelf at the foot of the wall is left out (W-05). The way from the chamber to door _4w5 leads through this water, so the floor has a gap there on purpose: no wall closes it. The map keeps the small discs of growth in the water out.",
    "applies_to": {
     "box": [
      1666,
@@ -427,6 +442,8 @@
      1830
     ]
    },
+   "id": "pond-n14",
+   "text": "W-12 and the brief's table of hollows with water: this ground, plain floor until now, is a pond. The floor is cut out of it: fill it with rm-f-pond (S-03). Its edge is the thin shore wall-46 and wall-47, where people can walk in, and else the cave wall; the narrow rock shelf at the foot of the wall is left out (W-05). The way from the chamber to door _4w5 leads through this water, so the floor has a gap there on purpose: no wall closes it. The map keeps the small discs of growth in the water out.",
    "for": [
     "decorator",
     "reviewer"
@@ -436,8 +453,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "small-puddles",
-   "text": "Question: five or six small patches of the same dark gravel lie beside the pond of N-14, near (1709,1700), (1757,1680), (1741,1702), (1671,1742), (1670,1773) and (1650,1788). The data has water on them too, but they are not in the brief's table of hollows, so they stay plain floor. Should they be ponds as well?",
    "applies_to": {
     "box": [
      1632,
@@ -446,6 +461,8 @@
      1798
     ]
    },
+   "id": "small-puddles",
+   "text": "Question: five or six small patches of the same dark gravel lie beside the pond of N-14, near (1709,1700), (1757,1680), (1741,1702), (1671,1742), (1670,1773) and (1650,1788). The data has water on them too, but they are not in the brief's table of hollows, so they stay plain floor. Should they be ponds as well?",
    "for": [
     "decorator",
     "reviewer",
@@ -456,16 +473,16 @@
    "at": "2026-12-31"
   },
   {
-   "id": "plank-chamber-water",
-   "text": "Question: the brief's table lists water at (397,775), a strip of about 24 by 12 px at the south end of the low rock beside the planks. It ends at y 768 in a straight line where the data is cut, and the same dark ground goes on north of it without the mark. A pond with that straight edge would be wrong, so the low rock is still floor. Is all of it water in the game, as seen from the planks? Map 176/3 has the same chamber.",
    "applies_to": {
     "box": [
      388,
-     690,
-     446,
+     764,
+     420,
      782
     ]
    },
+   "id": "plank-chamber-water",
+   "text": "Remark ticket-2026-12-31 and F011: small pond at the south end of the low rock. The floor is cut out of it: decorator, fill it with rm-f-pond (S-03), right up to its edge: wall-48 by (397,779), (391,770), (396,767), (404,766), (412,767), (417,769), then the cave wall by (410,774) back to (397,779). The rock north of it stays floor. Question for the editor: does the water in the game end there? The data's water stops at about y 768, where the height map ends too, so the north shore is my estimate. If the whole low rock is under water, the pond grows up to the planks, on map 176/3 as well.",
    "for": [
     "decorator",
     "reviewer",
@@ -568,6 +585,22 @@
    },
    "outputs": {
     "drawing.svg": "6f1a1ac9c67706710d22646688c9dfca9d0a4abf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "8f5c4c5685fa84d95fa8b6cd6e3605a3b472b5cf",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "8105f7e1e718c08f0be549a881ddd607d479836c"
+   },
+   "outputs": {
+    "drawing.svg": "b9ab1c144ffaca2c1a9f96e9cbdd1faf8ba066d5"
    }
   }
  ]

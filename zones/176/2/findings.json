@@ -126,6 +126,51 @@
     "decorator:drop-to-map-1-arrow": "followed"
    },
    "summary": "The map is complete and reads well: every way is open, the walls join, and all four drops have their line and red arrow. Both new remarks at the drop to map 1 in F-7 are followed. Only a blemish for compose is left: that ledge has no shadow at its foot."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T04:26Z",
+   "reviewed": {
+    "decor.svg": "c4830db4c512f2da59c826f41fd9ab5f3dd2b2cc",
+    "drawing.svg": "b885bf8376fcd54f13af4f112cc7c1fcf8580638",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4ada351bf89669667f1017a78245515647141fcd"
+   },
+   "coverage": {
+    "H-3": "water.pond-north fills the chamber inside wall-31, wall-32, wall-33 and the chamber's wall; the shore is the lighter line, the twelve mounds stand on top with paper inside. mound-3 covers a little of wall-32, as it stands on the bank: fine",
+    "H-4": "the pond's south shore wall-33 leaves the way in from the south open to wade; the walls join. The slight step of tone near (1010,502) is the ramp going down a shade",
+    "G-4": "north end of the low tunnel, closed and clean",
+    "F-5": "west loop, both walls whole, a soft step of tone on the ramp; clean",
+    "E-6": "west tunnel ends closed; clean",
+    "F-6": "the west tunnel and the loop share the wall at (784,768) and stay apart; clean",
+    "G-5": "water.pond-drop-north lies at the foot of ledge-1 with a light shore and one islet; floor stays free at its west side. drop-north is small, tail on the high floor, head on the water",
+    "H-5": "way from the crossing to the door, door gap open; clean",
+    "G-6": "crossing right: upper way solid, wall of the lower one dashed; clean",
+    "H-6": "both walls whole; clean",
+    "F-7": "ledge-11 joins both walls, drop-to-map-1 and the fading strip say down only; F005 looked at again, still no shadow at the foot",
+    "G-7": "pool with its thin edge, rounded shore, chamber open all round it; clean",
+    "G-8": "bend with both walls whole; clean",
+    "H-7": "wide way south, both walls whole; clean",
+    "H-8": "water.pond-drop-middle at the foot of ledge-8 with light shore and one islet; the way north past it stays open. drop-middle is small, head on the shore, clear of the islet",
+    "I-8": "dead end, closed; clean",
+    "H-9": "bend to the east, walls whole; clean",
+    "I-9": "way into the southern hall open; clean",
+    "I-10": "hall with its opening to the east arm; clean",
+    "J-10": "east arm, walls whole; clean",
+    "K-10": "dead end, closed; clean",
+    "G-11": "passage to 176/1 open and fading out, sides solid; clean",
+    "H-11": "way in from the passage, walls whole; clean",
+    "I-11": "water.pond-drop-south at the foot of ledge-9 with light shore and two islets; people wade past it to the loop, no wall across. drop-south is small, its head on the shore between the islets",
+    "J-11": "upper side of the loop open to the hall; clean",
+    "I-12": "foot of the loop, walls whole; clean",
+    "J-12": "loop, walls whole; clean"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed",
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The water the ticket asks for is on the map: the northern chamber and the foot of the three drops are ponds with a light shore, their edges follow the data, and no wall crosses a way. The three red arrows are still there, at 0.65 of their size. Every way is open and nothing new is wrong; only the missing shadow at ledge-11 (F005, for compose) is left."
   }
  ],
  "findings": [
@@ -413,6 +458,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked at again: the mask rm-drops in map.svg is still 0 at all five points read on the low side of ledge-11, and about 50 to 110 along most of the other three ledges. It is for compose, and the line and red arrow still tell the drop."
     }
    ]
   }

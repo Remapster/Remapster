@@ -1,17 +1,19 @@
-# Report, map 176/2, round r0 of the regeneration
+# Report, map 176/2, round r0 of the regeneration for the ponds
 
 ## This round
-- drop-to-map-1-ledge: done. A natural ledge line runs across the way to the south-west at F-7, on the seven points of the remark. The two walls end on it, at (746,870) and (791,931). The floor north-east of it is ordinary floor up to the line. South-west of it lies a strip of low ground 32 px deep, which fades out.
-- I checked the place in the 3D view of the whole zone. The high floor breaks off there from north-west to south-east. The remark's line lies in the rock face, up to about 12 px from its top edge as I read it by eye in the north and a few px in the south. I kept the remark's points.
-- Nothing else in the drawing changed.
+- ticket-2026-12-31: my part is done. Four ponds are cut out of the floor, along the water's edge in the floor data: the northern chamber (H-3), and the foot of the drops at G-5, H-8 and I-11. Their shores are lighter lines, as people wade in. No wall crosses a way.
+- The three ponds at the drops are about 190, 190 and 175 square yalms, as in the brief. The one in the northern chamber is about 860, where the brief has 667: the mounds stand in it without islets of their own, and bank strips up to about 8 px wide along its west and south-east wall are left out.
+- Small dry patches of about 10 square yalms in the three ponds at the drops stay as islets, as the data has floor there.
+- The handoff dark-beds-are-floor is taken out. New ones give the decorator the points of each shore.
+- drop-to-map-1-ledge: done in the last run, unchanged.
 
 ## As before
-- All walls as natural rock, floor as natural ground. Three ledges at the rock faces, the crossing of the two tunnels on two levels, the opening of door _4w6 at its true width.
+- All walls as natural rock, floor as natural ground. The ledges, the crossing of the two tunnels and the opening of door _4w6 are unchanged.
 - The parts the game map leaves out are drawn: northern chamber, northern hall, lower way, west tunnel.
-- wall-t03735 (under water in the pool) and wall-tff68e (a jag in a rock face) are left out on purpose. The mounds of the northern chamber have no outline (F003).
-- The six drops the check still lists are 1.0 to 1.3 yalm high and at most 2.3 yalm long, at the mounds and round the pool. They have no line on purpose.
+- wall-t03735 and wall-tff68e are left out on purpose. The mounds of the northern chamber have no outline (F003).
+- The six drops the check lists are 1.0 to 1.3 yalm high and at most 2.3 yalm long, at the mounds and round the pool. They have no line on purpose.
 
 ## Unsure
-- The new ledge shows no clear shadow on its low side in the preview. This map's height data stops before the place, which is the likely reason. I added none by hand.
-- Water: the brief lists it in five places. Only the pool near (920,892) is cut out; the other four are floor (handoff `dark-beds-are-floor`).
-- The walls between the edge of the data and the ledge are shaped after the game map, not measured.
+- Between each ledge and its pond a strip of floor colour shows the rock face. I kept it because the data's water begins at the foot. I cannot see how 176/3 draws this; if its pond reaches the ledge, the two maps differ.
+- The islets are small. If they read as clutter once the ponds are filled, they can go.
+- The pool at G-7 keeps its shape; its edge is the decorator's, as before.

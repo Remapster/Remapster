@@ -2,20 +2,23 @@
 
 ## Remarks
 
-- **drop-to-map-4-arrow** (Bev): done. The new arrow `oneway.to-map-4` stands at the north mouth of the southwest tunnel, tail at (768, 1142), head at (761, 1097), pointing north and a little west. It has 0.9 of the stencil's size, which the two points give, and leaves about 7 px free on each side of its head. No ledge is drawn there. The 3D view shows the ground falling away to the north, beyond the mouth. I did not measure the fall or test the way back.
+- **ticket-2026-12-31** (Bev): done, for the decorator's part.
+  - **Water**: three ponds in `rm-f-pond` fill the water the cartographer cut out: `pond.north-cavern` (west half of the north cavern), `pond.bend` (the bend at H-7 and H-8) and `pond.south-cavern` (west half of the south cavern and the tunnel to 176/4). I compared the fills with the drawing: they cover all of the cut-out water and do not go past the cave's walls. The shore lines are the cartographer's.
+  - **Puddles**: six small ones, each under 50 square yalms, stay floor, as the remark allows.
+  - **Arrow at H-9**: `oneway.tunnel` is now 0.65 of the stencil's size, moved about 4 px west and turned from 108 to 100 degrees. Floor is free on both sides of its head, and it still crosses `ledge-4`.
+- **drop-to-map-4-arrow** (Bev): done in the last run. `oneway.to-map-4` is unchanged.
 
-Nothing else in the decor changed. No findings were open.
+No findings were open.
 
 ## What is there
 
-- **One-way arrows**: `oneway.to-map-4`, and `oneway.tunnel` for the four steps on the way down to the south cavern (F002, settled earlier). The old handoff described `oneway.tunnel` as mirrored and crossing two ledges. It is drawn unmirrored and crosses `ledge-4` only. I corrected the text, not the arrow.
 - **Names and landmarks**: none. The game map shows only the cave's outline, the title and the compass. mapgen adds the last two.
 - **Exits**: the brief lists none to another zone. The two passages get no label (E-04).
-- **Water**: the data has pools and puddles, the game map plain ground. By S-01 they are left out.
 - **Stairs**: none. The four ledges are single rock steps without treads.
 
 ## Unsure
 
-- The tip of the new arrow lies about 11 px past the end of the drawn floor, where the way has faded out. The remark's points put it there. At 0.65 of its size it would lie wholly on the way, but then it would not reach both points.
-- `stops.geojson` marks a way back (`way_back`) for the drops in the tunnel to the south cavern. By E-09 a drop in a tunnel keeps its arrow all the same.
-- Whether the editors want the pools after all. The cartographer would have to cut them out of the floor first.
+- The water in the tunnel to 176/4 ends in a straight line at y 1152, where this map's data ends, and plain floor follows for the short way past it. The cartographer chose this (handoff pool-at-cut). In the game the water bed seems to run on, so the line could be read as a real shore.
+- I could not compare the ponds with those on maps 176/1 and 176/3, as they are not in this folder. Colour and class are those the remark names.
+- The two red arrows now differ in size: 0.9 at the way to 176/4, where the remark gives both end points, and 0.65 in the tunnel.
+- The tip of `oneway.to-map-4` still lies about 11 px past the end of the drawn floor, where the remark puts it.
