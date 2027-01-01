@@ -355,6 +355,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "Not done yet; this is what the ticket asks for. Both arrows are still at 0.45 (width 50.4), so their heads are about 9.5 px wide. one-way-south: its wings touch the west wall at (1179,882) and the east wall at (1188,884), with 9 to 10 px of floor between them. one-way-north: its right wing touches the east wall at (1250,864). Right: both at size 0.3 (L-06: width 33.6, height 12, x = X - 13.2, y = Y - 6.3), a head of about 6.3 px. Keep the anchors on the ledges: one-way-south at about (1184,877), pointing straight down the tunnel so that the head stays in its middle; one-way-north at about (1245,869), with the head clear of the east wall. That leaves close to 2 px on both sides (E-09)."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both arrows now have size 0.3 (L-06) and cross their ledges. one-way-south stands at (1183.8,877) and points straight down the tunnel, its head in the middle with about 1.5 px of floor on each side; the floor between the lines is only about 9.5 px wide, so 2 px do not fit. one-way-north stands at (1244.8,867.3), its head about 1.7 px clear of the hall's east wall and about 2 px clear of the corner to the west.",
+     "changed": [
+      "one-way-south",
+      "one-way-north"
+     ]
     }
    ]
   },
@@ -386,6 +397,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The brown arrow and the name at z440 are gone. The new one-way-west, size 0.3, stands at (1330,928), a little east of the exit where the tunnel is wider, and points west into the map, with about 1.3 px of floor on each side of its head. Beadeaux with one brown arrow now stands straight below the south tunnel, at the end of the road of z442. Its entry keeps the id exit.zone_line:z440: exits.json has one label for both exits under that id, and compose puts it back at z440 when the id is missing. The extra entry exit.zone_line:z442 with the empty text is gone.",
+     "changed": [
+      "one-way-west",
+      "exit.zone_line:z440",
+      "exit.zone_line:z442"
+     ]
     }
    ]
   }

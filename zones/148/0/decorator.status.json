@@ -43,12 +43,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "63f82f390fe94da112685b97e4d0b872f53d57b2",
+    "edges.geojson": "e320528e86d9e63ebca25db97e69bf303dfc4448",
+    "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+    "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+    "trim.json": "bdaac73009e66de6f1d01f559fd8e348300e328b",
+    "walkable.geojson": "f897456c7a7985c8916af6f1c94fe146dd314b11"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "bone-on-walls",
-   "meant": true,
    "applies_to": {
     "box": [
      744,
@@ -57,6 +73,8 @@
      1068
     ]
    },
+   "id": "bone-on-walls",
+   "meant": true,
    "text": "The two halves of the bone are paper-filled landmarks laid on wall-5 and wall-6. Their outer ends stick 6 px out past the hall's wall, as in the texture. decor-check lists their fill on four walls: that is meant. Please keep these walls where they are, or tell the decorator.",
    "for": [
     "cartographer",
@@ -67,25 +85,6 @@
    "at": "2026-12-26"
   },
   {
-   "id": "shared-exit-name",
-   "applies_to": {
-    "box": [
-     1176,
-     890,
-     1420,
-     1060
-    ]
-   },
-   "text": "Exits z440 and z442 both lead to Beadeaux and lie 133 px apart, so they share one name (E-05). A label holds one arrow only, so exit.zone_line:z442 is an entry with an empty text that draws the second arrow. `svgq.py labels` says the two overlap: that is the empty text's box. The anchors of both stand at the ends of the drawn roads.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-26"
-  },
-  {
-   "id": "dark-ground-left-out",
    "applies_to": {
     "box": [
      768,
@@ -94,6 +93,7 @@
      1108
     ]
    },
+   "id": "dark-ground-left-out",
    "text": "The black patch on the floor of the west hall is not drawn: it is walkable, no water, and the game map does not show it. The crystal at (782, 1102) marks the hole in the walkable data there.",
    "for": [
     "reviewer"
@@ -103,7 +103,6 @@
    "at": "2026-12-26"
   },
   {
-   "id": "no-place-names",
    "applies_to": {
     "box": [
      600,
@@ -112,6 +111,7 @@
      1140
     ]
    },
+   "id": "no-place-names",
    "text": "The game map prints no name but its title, so the exits are the only labels. It does not show the pond, bone or idol either: they come from the texture and the 3D view.",
    "for": [
     "reviewer"
@@ -121,22 +121,42 @@
    "at": "2026-12-26"
   },
   {
-   "id": "small-one-way-arrows",
+   "id": "beadeaux-label-at-z442",
+   "meant": true,
    "applies_to": {
     "box": [
-     1176,
-     838,
-     1254,
-     906
+     1090,
+     950,
+     1280,
+     1080
     ]
    },
-   "text": "The two rm-one-way arrows are drawn at 40 % of the stencil's size, against L-06. At full size (112 px long, head 21 px wide) they covered the walls, the ledges and the pond's edge, in tunnels 12 px wide. E-09 asks for room around the head. If a stencil may not be this small, the editors need to say what goes in so narrow a way. That nobody can climb the ledges at their sides is not proven (handoff ledges-one-way).",
+   "text": "The name Beadeaux at the south tunnel belongs to exit z442, though its id is exit.zone_line:z440. exits.json has one label for z440 and z442 together, under that id, and compose puts it back at z440 when the id is missing from labels.json. So the entry keeps the id and its anchor is the end of the road of z442. At z440 people only arrive: it has the red arrow one-way-west and no name (E-09, F007).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-26"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-one-way-arrows",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1176,
+     852,
+     1346,
+     936
+    ]
+   },
+   "text": "The three rm-one-way arrows have size 0.3, the smallest L-06 allows. The head is 6.3 px wide and the floor between the wall lines only 9 to 9.5 px in the south and east tunnels, so about 1.5 px stay free on each side there, not quite the 2 px of E-09. That nobody can climb the two ledges at their sides is not proven (handoff ledges-one-way).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -189,6 +209,23 @@
    "outputs": {
     "decor.svg": "f4b8288e06af087165adb5f685d405381482994f",
     "labels.json": "a211e27260e880ed8dcd8fc2021abdcbf8b1cbe5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "63f82f390fe94da112685b97e4d0b872f53d57b2",
+    "edges.geojson": "e320528e86d9e63ebca25db97e69bf303dfc4448",
+    "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+    "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+    "trim.json": "bdaac73009e66de6f1d01f559fd8e348300e328b",
+    "walkable.geojson": "f897456c7a7985c8916af6f1c94fe146dd314b11"
+   },
+   "outputs": {
+    "decor.svg": "fd2080f8049dc7970e24dbdfdda38571c55261bf",
+    "labels.json": "0de3ca0be47aeba1eb044f36a25c3c0dd21c9547"
    }
   }
  ]
