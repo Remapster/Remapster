@@ -19,13 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "7c504366736418d8202ad44b272f2a278125baf0",
+    "edges.geojson": "5b4ec1a7af68b684239bd60b2a96d43b696a45b8",
+    "features.geojson": "b32af19c6cf4485be101a9036425a055401d827c",
+    "frame.json": "bb5234e1f06ce811a44c0058b5d007c03817553d",
+    "trim.json": "e1b1b20348d35c6b63d5e77e2794dc9bdc44a988",
+    "walkable.geojson": "e9f6d38575cb39083c2f828116baec3274f53950"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "closed-map",
-   "meant": true,
-   "text": "The whole map is one closed piece. The only exit in the brief, at (968, 632), is no zone line and lies on the same spot as the Veridical Conflux marker in the middle of the north hall, so the wall has no opening and nothing is in context.",
    "applies_to": {
     "box": [
      736,
@@ -34,6 +49,9 @@
      1424
     ]
    },
+   "id": "closed-map",
+   "meant": true,
+   "text": "The whole map is one closed piece. The only exit in the brief, at (968, 632), is no zone line and lies on the same spot as the Veridical Conflux marker in the middle of the north hall, so the wall has no opening and nothing is in context.",
    "for": [
     "decorator",
     "reviewer"
@@ -43,8 +61,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "scenery-left-out",
-   "text": "The east hall with its fountain, about 39 yalm below, the islands, towers and loose rocks are left out on purpose: the floor data has nothing there, there is no game map, and T-06 says to invent nothing round an arena. If the reviewer reads F-03 the other way, the east hall is the one part that could be added with paler lines.",
    "applies_to": {
     "box": [
      1020,
@@ -53,6 +69,8 @@
      1165
     ]
    },
+   "id": "scenery-left-out",
+   "text": "The east hall with its fountain, about 39 yalm below, the islands, towers and loose rocks are left out on purpose: the floor data has nothing there, there is no game map, and T-06 says to invent nothing round an arena. If the reviewer reads F-03 the other way, the east hall is the one part that could be added with paler lines.",
    "for": [
     "decorator",
     "reviewer"
@@ -83,8 +101,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pillars",
-   "text": "The two squares in the main hall are tall columns people walk round, not holes: no fill.",
    "applies_to": {
     "box": [
      888,
@@ -93,6 +109,8 @@
      1208
     ]
    },
+   "id": "pillars",
+   "text": "The two squares in the main hall are tall columns people walk round, not holes: no fill.",
    "for": [
     "decorator",
     "reviewer"
@@ -102,8 +120,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "obelisks",
-   "text": "Six tall pointed stones stand on the rim of the round chamber, outside the wall line: at about (1152, 1238), (1214, 1266), (1240, 1328), (1152, 1418), (1090, 1390) and (1064, 1328). They could be landmarks; I left them out of the walls.",
    "applies_to": {
     "box": [
      1048,
@@ -112,6 +128,8 @@
      1432
     ]
    },
+   "id": "obelisks",
+   "text": "Six tall pointed stones stand on the rim of the round chamber, outside the wall line: at about (1152, 1238), (1214, 1266), (1240, 1328), (1152, 1418), (1090, 1390) and (1064, 1328). They could be landmarks; I left them out of the walls.",
    "for": [
     "decorator"
    ],
@@ -121,14 +139,14 @@
   },
   {
    "id": "earth-patches",
-   "text": "The three uneven stretches of the edge, at the north hall's north-east, the main hall's south-west and the chamber's south-east, are where the paving has broken away to bare earth, so they have the natural line. The patches of earth in the halls keep the laid floor's colour, as they are small and would read as stains. Trees and bushes really grow on them.",
+   "text": "The three uneven stretches of the edge, at the north hall's north-east, the main hall's south-west and the chamber's south-east, are where the paving has broken away to bare earth. They have the natural line, and the earth there is natural floor (floor-2, floor-4, floor-3) with no line towards the paving, on purpose. The patches of earth inside the halls, away from the edge, keep the laid floor's colour (F001). Trees and bushes really grow on both.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
    "id": "parapet-line",
@@ -155,6 +173,22 @@
    },
    "outputs": {
     "drawing.svg": "44409115a20b380c88c254b41ff31111a10bcc39"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "7c504366736418d8202ad44b272f2a278125baf0",
+    "edges.geojson": "5b4ec1a7af68b684239bd60b2a96d43b696a45b8",
+    "features.geojson": "b32af19c6cf4485be101a9036425a055401d827c",
+    "frame.json": "bb5234e1f06ce811a44c0058b5d007c03817553d",
+    "trim.json": "e1b1b20348d35c6b63d5e77e2794dc9bdc44a988",
+    "walkable.geojson": "e9f6d38575cb39083c2f828116baec3274f53950"
+   },
+   "outputs": {
+    "drawing.svg": "b058c5b8a556d439e828a2d382609cfadf624e1d"
    }
   }
  ]
