@@ -20,12 +20,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4d851777e7bd25cbfaceb19df5605ab9bfd59e66",
+    "edges.geojson": "3cef3f88ebc18f72b5ecc122c397873cf9137f7e",
+    "features.geojson": "ad9813cc87b5a8b4e97cbfe85b90086f21c8d953",
+    "frame.json": "078a78bd4c03598e1b87dfebe268824e3365ef78",
+    "trim.json": "3900ebbb44bae74fac4e280edb7884ca61092647",
+    "walkable.geojson": "654e315b75b6152b78b49c57f2ea86b55cc17fad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-labels",
-   "text": "The map has no labels on purpose. There is no game map, and no file here names a hall; the group names in the drawing are working names. The conflux leads to another map of the same zone, so it gets no name (N-02, E-04).",
    "applies_to": {
     "box": [
      510,
@@ -34,6 +50,8 @@
      1400
     ]
    },
+   "id": "no-labels",
+   "text": "The map has no labels on purpose. There is no game map, and no file here names a hall; the group names in the drawing are working names. The conflux leads to another map of the same zone, so it gets no name (N-02, E-04).",
    "for": [
     "reviewer"
    ],
@@ -42,8 +60,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "rim-spires",
-   "text": "The seven kites round the conflux hall are tall rock spires on its rim, seen in the texture map and in 3D. They stand outside the wall line and nobody walks there. There is none in the north-west, where the corridor comes in.",
    "applies_to": {
     "box": [
      976,
@@ -52,6 +68,8 @@
      1189
     ]
    },
+   "id": "rim-spires",
+   "text": "The seven kites round the conflux hall are tall rock spires on its rim, seen in the texture map and in 3D. They stand outside the wall line and nobody walks there. There is none in the north-west, where the corridor comes in.",
    "for": [
     "reviewer",
     "cartographer"
@@ -61,8 +79,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "trees-moved",
-   "text": "Five broadleaf trees stand in the four beds of the east hall, two of them in the south-east bed. Each symbol is moved up to about 20 px from its trunk to keep it clear of walls, cracks, the pillar and the other tree. The low bushes and flowers are left out.",
    "applies_to": {
     "box": [
      1259,
@@ -71,16 +87,16 @@
      1234
     ]
    },
+   "id": "trees-moved",
+   "text": "Five broadleaf trees stand in the four beds of the east hall, two of them in the south-east bed. Each symbol is moved up to about 20 px from its trunk to keep it clear of walls, cracks, the pillar and the other tree. The foot of each stands on the soil of its bed; only the west one stands on the edge, as its crown would cross the wall farther in. The low bushes and flowers are left out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "no-drop-arrows",
-   "text": "No red arrows: the short drops in stops.geojson are the edges of the two cracks, which are pits (E-09), and the long ones lie at unseen planes under the halls that nobody reaches.",
    "applies_to": {
     "box": [
      510,
@@ -89,6 +105,8 @@
      1400
     ]
    },
+   "id": "no-drop-arrows",
+   "text": "No red arrows: the short drops in stops.geojson are the edges of the two cracks, which are pits (E-09), and the long ones lie at unseen planes under the halls that nobody reaches.",
    "for": [
     "reviewer"
    ],
@@ -112,6 +130,23 @@
    },
    "outputs": {
     "decor.svg": "93a2e0a043edbbf3d35a337bd4e378ab1406504f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4d851777e7bd25cbfaceb19df5605ab9bfd59e66",
+    "edges.geojson": "3cef3f88ebc18f72b5ecc122c397873cf9137f7e",
+    "features.geojson": "ad9813cc87b5a8b4e97cbfe85b90086f21c8d953",
+    "frame.json": "078a78bd4c03598e1b87dfebe268824e3365ef78",
+    "trim.json": "3900ebbb44bae74fac4e280edb7884ca61092647",
+    "walkable.geojson": "654e315b75b6152b78b49c57f2ea86b55cc17fad"
+   },
+   "outputs": {
+    "decor.svg": "387a19349c3e64f2cca1071221e0200fc0a67fdf",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
