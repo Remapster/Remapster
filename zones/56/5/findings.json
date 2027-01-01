@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/5",
- "next_id": 7,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -77,6 +77,36 @@
     "I-9": "unchanged: decks with their flights and the way to 56/7 are right"
    },
    "summary": "Both banks of the arena have their one-way arrow now, and nothing else changed. All ways are open. What is left is low and all at the four rocks in the round caves: the shape of two, the floor colour inside them, and the missing shadow at the foot of their ledges."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:40Z",
+   "reviewed": {
+    "decor.svg": "4266f7976b956b730e05c623081cb463c3ae817f",
+    "drawing.svg": "af0c538a6a046e498d3b9e9c7afa054b94be5478",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f0cd44dd9878ea711d82ddfedf899035ed42d37b"
+   },
+   "coverage": {
+    "G-6": "the passage to 56/2 (door _1kd) is open, runs on and fades; its sides are dashed under the gate",
+    "G-7": "both decks have their flight of steps, free ends of ledge-9 to ledge-11 are the sides of the steps; the six pillars are closed with paper inside; tunnels open",
+    "H-7": "ledge-7 parts high and low half and ends in the closed rock, now bare paper inside without a mark; the way round it is open; north shore of the arena clean; a short rock ledge at 983-1003,936-939 and one at 1044-1048,919-939 have no line (raised)",
+    "I-7": "ledge-12 has its notch at the north-west now, over the low ground, and the whole rock is inside on bare paper; way round it open; the deck is closed all round, as the heights have it; pillars closed",
+    "J-7": "the passage to 56/3 is open and fades, its sides solid while the other three passages are dashed; the dead end at wall-26 is closed as on the game map (raised)",
+    "G-8": "the north-west cave without exits and the long tunnel are whole and match the data; no line across either",
+    "F-9": "the passage to 56/6 (door _1ki) is open, runs on and fades with dashed sides",
+    "G-9": "ledge-20 has its notch at the south-east now, over the low ground, with the rock inside on bare paper; west deck has its steps (free ends of ledge-21 and ledge-22 are their sides), the east one is closed as the heights have it",
+    "H-8": "banks, bridge and four pits as in the data; no arrow at ledge-3 or ledge-2 and the ledges have no gap, as no-drop-banks asks; boulder wall-7 on bare paper; the rock ledges bowed round 1049,985 and 999,1065 have no line (raised)",
+    "I-8": "tunnels, pillar cave and the dead-end cave closed and whole",
+    "H-9": "ledge-15 ends in the closed rock, now bare paper inside, way round it open; heap wall-8 and the south pit clean; the short rock ledges at 1000-1003,1109-1128 and 1045-1065,1108-1112 have no line (raised)",
+    "I-9": "both decks with their steps, free ends are the sides of the steps; passage to 56/7 (door _1kj) open, fading, sides dashed"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: the notch of ledge-12 and ledge-20 is on the low side, and the inside of all four rocks is cut out of floor-1, bare paper without a mark",
+    "decorator:no-drop-banks": "followed: no arrow on either bank, and ledge-3 and ledge-2 run on without a gap"
+   },
+   "summary": "The ticket is carried out: all four cave rocks follow the heights, with bare paper inside, and the arena banks have no arrow and no gap. All ways are open and the map matches the game map. What is missing is the line at six short rock ledges on the slopes of the arena, which I overlooked in the earlier reviews; one passage also has solid sides where the other three are dashed."
   }
  ],
  "findings": [
@@ -206,7 +236,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The rock in two round caves has its notch on the wrong side",
@@ -236,6 +266,13 @@
       "ledge-12",
       "ledge-20"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-12 and ledge-20 follow the heights: the low ground at 1113-1118,926-932 (10 to 12 yalm) and its like in G-9 lies outside the outline, and all the rock of 16 to 19 yalm inside. ledge-7 and ledge-15 match theirs."
     }
    ]
   },
@@ -254,7 +291,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The rocks in the round caves are filled with floor",
@@ -283,6 +320,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The inside of all four rocks is #edd08e, the same bare paper as at wall-7 and wall-8, with no hole or pit mark."
     }
    ]
   },
@@ -323,6 +367,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still so: the ground at the foot of ledge-7 is #e5c17d, as in the last review, and no darker at the other three ledges."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so: the ground at the foot of ledge-7 (991,878) is #e5c17d as before, where the first drawing had #ddb774, and the other three ledges show no more than the height tone. At the foot of ledge-3 the shadow is there, #dbb472."
     }
    ]
   },
@@ -381,6 +432,66 @@
    "title": "The one-way drops of the halls have no arrow",
    "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 8 to 11. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Two banks: west at 985,981 and east at 1062,1042. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
    "status": "withdrawn"
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "H-8/c1",
+   "box": [
+    1046,
+    970,
+    1070,
+    1000
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Six rock ledges on the slopes of the arena have no line",
+   "text": "I missed this in the earlier reviews. On the slopes of the arena stand six short rock ledges, which measure.py line on trim L0 shows as sharp steps of 1.5 to 3 yalm, and mg view as upright rock. People cannot walk up there, so each needs a ledge line (W-05); the map shows plain floor. The largest is bowed: at y 985 the ground goes from 5.1 to 6.8 yalm within 2 px, at 1054,976 from 5.4 to 8.2. Its line, to about 1 px: 1061,973, 1056,973, 1049,981, 1049,987, 1054,993, 1061,997, 1068,998. Its like in the west: 987,1075, 992,1074, 999,1067, 998,1062, 993,1055, 987,1051, 980,1050 (4.9 to 6.9 yalm at y 1062). Also in: H-7, 1044,919, 1046,925, 1045,931, 1047,939 (5.1 to 6.8 at y 926), and 983,939, 987,937, 992,939, 997,937, 1003,936 (6.7 to 4.8 at x 992); H-9, 1000,1109, 1002,1118, 1002,1122, 1003,1128 (6.6 to 4.7 at y 1118), and 1045,1112, 1052,1111, 1056,1108, 1061,1110, 1065,1108 (4.8 to 6.6 at x 1055). The points are read off the step picture: check them against the height map, and end each line where the drop falls under half a yalm. Both ends of each stay open, as the ground slopes round them, so they need no arrow. The game map does not draw them.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "J-7/a1",
+   "box": [
+    1211,
+    855,
+    1245,
+    873
+   ],
+   "ids": [
+    "floor-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The passage to 56/3 has solid sides, the other three are dashed",
+   "text": "The sides of the way past floor-6 are solid, those past floor-3 (G-6), floor-8 (I-9) and floor-11 (F-9) are dashed. All four are the same thing: the brief names a door at each (_1ke here), and the 3D view of the whole zone shows the same rock across the way here as in the north. _1ke is missing in the brief's list of doors, which is probably why compose takes this one for an open cave way. Right: dashed like the others (Z-01, E-02); data-covered=\"yes\" on floor-6 does it.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

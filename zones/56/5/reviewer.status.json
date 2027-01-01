@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -215,7 +215,55 @@
     "cartographer:ticket-2026-12-31",
     "decorator:no-drop-banks"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4266f7976b956b730e05c623081cb463c3ae817f",
+      "drawing.svg": "af0c538a6a046e498d3b9e9c7afa054b94be5478",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f0cd44dd9878ea711d82ddfedf899035ed42d37b"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "H-7/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "No shadow at the foot of the ledges in the round caves"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "H-8/c1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Six rock ledges on the slopes of the arena have no line"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "J-7/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The passage to 56/3 has solid sides, the other three are dashed"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "7e8713a9ad27",
+      "decorator:no-drop-banks": "30353c0f30fd"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -269,6 +317,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1822; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   }
  ]
 }
