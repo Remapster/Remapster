@@ -17,7 +17,7 @@ from lxml import etree
 from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
-from shapely.geometry import LineString, Polygon
+from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import substring
 
 from . import draw as D
@@ -68,16 +68,21 @@ def floor_picture(root, edge):
 
 
 def two_sides(way, ground):
-    """The outline of a way beside the seam as its two sides, parted halfway round; None for a way that has not one seam."""
+    """The outline of a way beside the seam as its two sides, without its far edge, taken to lie halfway round and to be as wide as the seam:
+    as part of them it bent the shade away from the wall (242/102). None for a way that has not one seam."""
     rest = way.boundary.difference(ground)
     rest = shapely.line_merge(rest) if rest.geom_type == 'MultiLineString' else rest
     if rest.geom_type != 'LineString' or rest.is_closed or rest.length < 1:
         return None
-    return substring(rest, 0, rest.length / 2), substring(rest, rest.length / 2, rest.length)
+    side = (rest.length - Point(rest.coords[0]).distance(Point(rest.coords[-1]))) / 2
+    if side < rest.length / 8:                     # hardly any sides: a wide, short one
+        side = rest.length / 2
+    return substring(rest, 0, side), substring(rest, rest.length - side, rest.length)
 
 
-def colours(way, floor, near, pictures, strength):
-    """(window, colours (h, w, 3), the pixels that have one) of a way: the floor's at the seam, carried on.
+def colours(way, floor, near, pictures, strength, walls=None):
+    """(window, colours (h, w, 3), the pixels that have one) of a way: the floor's at the seam, carried on, but not that of
+    the floor past one of the drawn `walls`: a hall 26 yalm below the stairs lent the way at their cut its tone (242/0).
     `pictures`: without and with the darker edge; `strength` of that edge, (GRID, GRID), which runs on over the way itself."""
     k = GRID / 512
     x0, y0, x1, y1 = way.buffer(2).bounds
@@ -90,8 +95,16 @@ def colours(way, floor, near, pictures, strength):
     from_ = shapely.contains(band, pts)
     if not from_.any():
         return None
+    if walls is not None and not walls.is_empty:
+        r, c = np.nonzero(from_)
+        core = way.buffer(-2 * NEAR)                   # its edge may lie a little past the wall
+        free = ~shapely.intersects(walls, shapely.shortest_line(way if core.is_empty else core, pts[r, c]))
+        if free.any():
+            from_[r[~free], c[~free]] = False
+            seen = shapely.multipoints(pts[from_])
+            band = shapely.union_all([p for p in shapely.get_parts(band.difference(walls)) if p.intersects(seen)])
     to = shapely.dwithin(way, pts, 1.5 / k)
-    sides = two_sides(way, floor.buffer(near))
+    sides = two_sides(way, band.buffer(near))
     share = None
     if sides:
         a, b = (shapely.distance(s, pts) for s in sides)
@@ -131,10 +144,10 @@ def strength_of(edge):
     return whole
 
 
-def carry_on(root, ways, floor, near, edge=None):
+def carry_on(root, ways, floor, near, edge=None, walls=()):
     """Lays the floor's shade at each seam over the way past it, in `steps.gen.ways`: over the floor's own shades, which are
     in it already. Under them they darkened the strip of floor it overlaps once more, a band across the way. `edge`: the strength of the darker
-    edge as relief.py worked it out, (window, PNG, ...), or None. {id of each picture: its colours, (h, w, 3)}."""
+    edge as relief.py worked it out, (window, PNG, ...), or None; `walls`: the lines of the drawn walls. {id of each picture: its colours, (h, w, 3)}."""
     ways = [w for w, els in ways if not any('rm-f-paper' in cls_of(el) for el in els)]
     context, steps = (next((g for g in root.iter(f'{SVG}g') if g.get('id') == i), None) for i in ('terrain.gen.context', 'steps.gen'))
     if not ways or context is None or steps is None:
@@ -147,8 +160,10 @@ def carry_on(root, ways, floor, near, edge=None):
     strength = strength_of(edge) if edge else np.zeros((GRID, GRID))
     pictures = [floor_picture(root, e) for e in ([False, True] if edge else [False])]
     defs = root.find(f'{SVG}defs')
+    walls = shapely.union_all(list(walls)).buffer(NEAR)            # a way is drawn up to its wall, or a little short of it
+    shapely.prepare(walls)
     for way in ways:
-        got = colours(way, floor, near, pictures, strength)
+        got = colours(way, floor, near, pictures, strength, walls)
         if got is None:
             continue
         (r0, c0), rgb, on = got
