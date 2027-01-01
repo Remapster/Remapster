@@ -17,7 +17,33 @@
     "date": "2026-12-31",
     "orphans": []
   },
-  "generated": [],
+  "generated": [
+    {
+      "id": "agent:teleport.morimar",
+      "type": "door",
+      "anchor": {
+        "map": [
+          168,
+          288.25
+        ]
+      },
+      "label": {
+        "text": "Morimar Basalt Fields",
+        "offset": [
+          -23.75,
+          -0.65
+        ],
+        "align": "center",
+        "wrap": 42.25
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "teleport.morimar",
+        "confidence": "medium"
+      }
+    }
+  ],
   "manual": [],
   "overrides": {}
 }
