@@ -216,6 +216,96 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1782",
+   "new_remarks": [
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ff509af62929e6e69e8ae8b054751726fa9f2df2",
+      "drawing.svg": "670df343f0db83a425bed245557a6791eaa54168",
+      "labels.json": "cf93a9e237ba1d9c784be0607a85a2fe8d491328",
+      "map.svg": "9b2c3b0da8b42571d7385e0fe84ad572f0528d8a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "G-10/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "the head of tower-nashrons-fist lies over the island's water edge"
+      }
+     ],
+     "remarks": {
+      "cartographer:memjar-north-ledge": "07503a2ed3c5",
+      "cartographer:stream-ends": "b3dd8a60216b",
+      "cartographer:west-gate-ledge": "85ec4a7008f6",
+      "decorator:memjar-drop-arrow": "67da7153f369",
+      "decorator:ticket-2026-12-31": "6c3db423826c"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:west-gate-ledge",
+     "cartographer:memjar-north-ledge",
+     "cartographer:stream-ends",
+     "decorator:memjar-drop-arrow",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:west-gate-ledge": "85ec4a7008f6",
+     "cartographer:memjar-north-ledge": "07503a2ed3c5",
+     "cartographer:stream-ends": "b3dd8a60216b",
+     "decorator:memjar-drop-arrow": "67da7153f369",
+     "decorator:ticket-2026-12-31": "6c3db423826c"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+      "frame.json": "a98c13b2a427a824512d6047e11ad3cdccc2bef8",
+      "walkable.geojson": "d275d4042b6aba7113a34b8334bfd03e6c7e635b"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "c622a0e066c568ac8e83e31eab71086d73f42b55",
+      "edges.geojson": "dc0f19eaf2a5f8cd8b09cf8649dac7db11600afa",
+      "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+      "frame.json": "a98c13b2a427a824512d6047e11ad3cdccc2bef8",
+      "trim.json": "696b69a780286cef54c1599f43845232c4afca09",
+      "walkable.geojson": "d275d4042b6aba7113a34b8334bfd03e6c7e635b"
+     },
+     "decorator": {
+      "decorator.feedback.json": "42195f58afde24d35967494b5c7ac0ad1e4d0169",
+      "drawing.svg": "670df343f0db83a425bed245557a6791eaa54168",
+      "edges.geojson": "dc0f19eaf2a5f8cd8b09cf8649dac7db11600afa",
+      "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+      "frame.json": "a98c13b2a427a824512d6047e11ad3cdccc2bef8",
+      "trim.json": "696b69a780286cef54c1599f43845232c4afca09",
+      "walkable.geojson": "d275d4042b6aba7113a34b8334bfd03e6c7e635b"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -253,6 +343,21 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1782; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
