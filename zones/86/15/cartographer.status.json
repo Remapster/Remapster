@@ -53,12 +53,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "3d2bb6acc7a3b13063c9c095316c40ea4ea8c0ab",
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "b5231bd1f68dfc958dc1c706e3c6aef754affbb2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ponds",
-   "text": "The three side caves are ponds (F001). floor-1 ends at the shore in each mouth, and no wall runs along it on purpose: the thin edge comes with the water. The shores have new points this round (F003), between the same ends, up to 2 px off the old ones. Decorator: move the shore side of the ponds and their edges onto these points, so that no gap or overlap stays. pond-northeast: (1220,870) (1219,876) (1221,882) (1224,887) (1228,891) (1233,893) (1238,892) (1242,889). pond-south: (1050,1093) (1045,1092) (1040,1092) (1035,1094) (1031,1098) (1028,1102) (1028,1107) (1030,1112). pond-northwest: (934,948) (937,950) (941,950) (946,949) (950,945) (952,941) (952,936) (950,932). The rock walls wall-1 and wall-2 round the two large ponds are pale on purpose (F004, data-unreached), as nobody can walk in there; wall-3 round the small pond keeps its full strength. The rock pillars in the two large ponds are not drawn.",
    "applies_to": {
     "box": [
      926,
@@ -67,17 +83,17 @@
      1152
     ]
    },
+   "id": "ponds",
+   "text": "The three side caves are ponds (F001). floor-1 ends at the shore in each mouth, and no wall runs along it on purpose: the thin edge comes with the water. Their shores are unchanged this round and have these points (F003); the ponds and their edges follow them. pond-northeast: (1220,870) (1219,876) (1221,882) (1224,887) (1228,891) (1233,893) (1238,892) (1242,889). pond-south: (1050,1093) (1045,1092) (1040,1092) (1035,1094) (1031,1098) (1028,1102) (1028,1107) (1030,1112). pond-northwest: (934,948) (937,950) (941,950) (946,949) (950,945) (952,941) (952,936) (950,932). The rock walls wall-1 and wall-2 round the two large ponds are pale on purpose (F004, data-unreached), as nobody can walk in there; wall-3 round the small pond keeps its full strength. The rock pillars in the two large ponds are not drawn.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "boulder",
-   "text": "The three short ledges are the steep sides of a boulder people walk up. They are open on purpose where sandy ramps lead up, so their free ends are meant. The game map does not draw it. Its top is not a separate floor-L1 piece, as there is no way under it.",
    "applies_to": {
     "box": [
      1014,
@@ -86,6 +102,8 @@
      1063
     ]
    },
+   "id": "boulder",
+   "text": "The three short ledges are the steep sides of a boulder people walk up. They are open on purpose where sandy ramps lead up, so their free ends are meant. The game map does not draw it. Its top is not a separate floor-L1 piece, as there is no way under it.",
    "for": [
     "decorator",
     "reviewer"
@@ -95,27 +113,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "damp-hollows",
-   "text": "The hollows of darker sand away from the three side caves are plain floor, about 1 yalm deep. The data flags them as water, but the game map shows plain floor there. Only the hollows in the mouths of the three side caves belong to the ponds.",
-   "applies_to": {
-    "box": [
-     925,
-     848,
-     1328,
-     1140
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "burrows",
-   "text": "The narrow burrows in the rock are left out, as on the game map. The wall runs straight past their mouths, so traced lines that run into them were cut.",
    "applies_to": {
     "box": [
      896,
@@ -124,6 +121,8 @@
      1152
     ]
    },
+   "id": "burrows",
+   "text": "The narrow burrows in the rock are left out, as on the game map. The wall runs straight past their mouths, so traced lines that run into them were cut.",
    "for": [
     "reviewer"
    ],
@@ -132,8 +131,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "passages",
-   "text": "The game map closes the cave with a round end at all four passages. They are open here, as the data has a passage to another map at each: 86/9 and 86/11 in the north, 86/11 in the east, 86/14 in the west.",
    "applies_to": {
     "box": [
      862,
@@ -142,6 +139,8 @@
      1201
     ]
    },
+   "id": "passages",
+   "text": "The game map closes the cave with a round end at all four passages. They are open here, as the data has a passage to another map at each: 86/9 and 86/11 in the north, 86/11 in the east, 86/14 in the west.",
    "for": [
     "decorator",
     "reviewer"
@@ -151,8 +150,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "southwest-tunnel",
-   "text": "The south-west part is cave floor with walls, not a room behind door _kec: the game map draws it as one with the rest and it leads on to 86/14.",
    "applies_to": {
     "box": [
      896,
@@ -161,6 +158,8 @@
      1272
     ]
    },
+   "id": "southwest-tunnel",
+   "text": "The south-west part is cave floor with walls, not a room behind door _kec: the game map draws it as one with the rest and it leads on to 86/14.",
    "for": [
     "decorator",
     "reviewer"
@@ -168,6 +167,140 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "pond-cavern-north",
+   "applies_to": {
+    "box": [
+     978,
+     961,
+     1011,
+     989
+    ]
+   },
+   "text": "New pond (ticket-2026-12-31, W-12), in the big cavern, people walk round it; the notch in its south side is a rock. The floor is cut out here on purpose. Decorator: fill it with rm-f-pond, on these points, closed: (982,967) (985,965) (990,964) (995,963) (1000,963) (1004,965) (1007,968) (1009,972) (1009,976) (1007,980) (1004,984) (1001,986) (998,987) (996,985) (995,982) (995,979) (994,977) (992,975) (990,975) (988,977) (987,980) (985,980) (982,978) (981,975) (980,972) (980,969). Give the shore a thin, light edge as on the three side caves, and no dark line: the way over the water is open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "pond-cavern-south",
+   "applies_to": {
+    "box": [
+     1002,
+     992,
+     1023,
+     1012
+    ]
+   },
+   "text": "New pond (ticket-2026-12-31, W-12), in the big cavern, people walk round it. The floor is cut out here on purpose. Decorator: fill it with rm-f-pond, on these points, closed: (1006,995) (1009,994) (1013,994) (1017,995) (1020,998) (1021,1002) (1020,1006) (1017,1009) (1013,1010) (1010,1008) (1007,1004) (1005,1001) (1004,998). Give the shore a thin, light edge as on the three side caves, and no dark line: the way over the water is open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "pond-north-tunnel",
+   "applies_to": {
+    "box": [
+     994,
+     846,
+     1010,
+     866
+    ]
+   },
+   "text": "New pond (ticket-2026-12-31, W-12), across the tunnel to 86/9. The floor is cut out here on purpose. Decorator: fill it with rm-f-pond, on these points, closed: (996,859) (998,854) (1001,850) (1005,848) (1008,852) (1007,857) (1005,861) (1004,864) (998,862). Give the shore a thin, light edge as on the three side caves, and no dark line: the way over the water is open. Its two long sides lie on the tunnel walls, which run on beside it; only the two shores across the tunnel need an edge.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "pond-southwest-tunnel",
+   "applies_to": {
+    "box": [
+     929,
+     1114,
+     952,
+     1144
+    ]
+   },
+   "text": "New pond (ticket-2026-12-31, W-12), across the tunnel to the south-west part. The floor is cut out here on purpose. Decorator: fill it with rm-f-pond, on these points, closed: (937,1116) (941,1118) (944,1119) (947,1121) (949,1126) (950,1132) (949,1138) (938,1142) (937,1136) (934,1131) (931,1127) (932,1125). Give the shore a thin, light edge as on the three side caves, and no dark line: the way over the water is open. Its two long sides lie on the tunnel walls, which run on beside it; only the two shores across the tunnel need an edge.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "pond-east-tunnel",
+   "applies_to": {
+    "box": [
+     1288,
+     921,
+     1311,
+     952
+    ]
+   },
+   "text": "New pond (ticket-2026-12-31, W-12), across the tunnel to 86/11 in the east. The floor is cut out here on purpose. Decorator: fill it with rm-f-pond, on these points, closed: (1290,947) (1291,940) (1291,934) (1292,930) (1294,927) (1297,925) (1301,923) (1303,925) (1309,934) (1306,939) (1303,944) (1302,950). Give the shore a thin, light edge as on the three side caves, and no dark line: the way over the water is open. Its two long sides lie on the tunnel walls, which run on beside it; only the two shores across the tunnel need an edge.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "pond-far-east-tunnel",
+   "applies_to": {
+    "box": [
+     1310,
+     971,
+     1331,
+     989
+    ]
+   },
+   "text": "New pond (ticket-2026-12-31, W-12), across the same tunnel, nearer the passage. The floor is cut out here on purpose. Decorator: fill it with rm-f-pond, on these points, closed: (1312,981) (1317,978) (1322,976) (1326,973) (1329,979) (1327,983) (1323,986) (1319,987). Give the shore a thin, light edge as on the three side caves, and no dark line: the way over the water is open. Its two long sides lie on the tunnel walls, which run on beside it; only the two shores across the tunnel need an edge.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "tunnel-between-ponds",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1288,
+     920,
+     1332,
+     990
+    ]
+   },
+   "text": "floor-7 is the stretch of the east tunnel between two ponds, so the floor pieces do not touch. It is no island: people go on through the water on both sides. floor-6, floor-8 and floor-9 are cut off from floor-1 by a pond in the same way.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -214,6 +347,22 @@
    },
    "outputs": {
     "drawing.svg": "1ad564da1f629b72a7b1a9b49d525d2c5cc76f39"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "3d2bb6acc7a3b13063c9c095316c40ea4ea8c0ab",
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "b5231bd1f68dfc958dc1c706e3c6aef754affbb2"
+   },
+   "outputs": {
+    "drawing.svg": "7d7bdfb81a9d10b06c4419396fa0515ba2e910be"
    }
   }
  ]
