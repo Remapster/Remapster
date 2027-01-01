@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -366,7 +366,49 @@
    "new_remarks": [
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "97fcb11d78c7b070c37adea8e643cd3bc18b6fb8",
+      "drawing.svg": "e33713f6f2942872a51327d2c89e21140b3c17f1",
+      "labels.json": "6b6fe18402add198a126c5730ad5dba2e43a4ea8",
+      "map.svg": "ea641397f2731fcf79588eceb79529c1f013f2ba"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-4/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Dark knot where the two coast lines meet"
+      },
+      {
+       "id": "F009",
+       "role": "cartographer",
+       "cell": "J-7/a1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Three hollows with water are drawn as dry pits"
+      }
+     ],
+     "remarks": {
+      "cartographer:north-east-terrace-no-floor": "02f3a1061aa3",
+      "cartographer:tower-rings-out": "68ad18a14453",
+      "decorator:glacier-tower-stencil": "d5ecb63ab6a1",
+      "decorator:ticket-2026-12-31": "2c198c2878bd"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -438,6 +480,11 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 4 started: regeneration ticket #1869; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
