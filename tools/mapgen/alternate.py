@@ -286,12 +286,24 @@ def _left_over(bundle, last):
 
 # ---- a new alternate -----------------------------------------------------------------------------------------------------
 
+def not_its_sheet(bundle, of):
+    return SystemExit(f'{bundle.map}: its sheet does not lie as that of {of.map}, so it cannot take its drawing: take `{MARK}` '
+                      'out of zone.json')
+
+
 def same_sheet(bundle, of):
-    """SystemExit unless the two maps show the same piece of the world at the same scale: the drawing is taken as it is."""
+    """SystemExit unless the two maps have the same scale: the drawing is taken as it is. Whether they show the same place on the same
+    px is for `differs.compare` to say: the place may lie elsewhere in the alternate's world (`shift`)."""
     a, b = bundle.frame(), of.frame()
-    if any(a['record'][k] != b['record'][k] for k in ('scale', 'off_x', 'off_y')) or a['s'] != b['s']:
-        raise SystemExit(f'{bundle.map}: its sheet does not lie as that of {of.map}, so it cannot take its drawing: take `{MARK}` '
-                         'out of zone.json')
+    if a['record']['scale'] != b['record']['scale'] or a['s'] != b['s']:
+        raise not_its_sheet(bundle, of)
+
+
+def shift(bundle, of):
+    """(x, north) in yalms from a place in the original's world to the one that lies on the same px of the alternate. (0, 0) for most;
+    zone 44 has the isle of 4/2 twice, and 44/1 is the copy that lies elsewhere."""
+    a, b = bundle.frame(), of.frame()
+    return tuple(way * (a['record'][k] - b['record'][k]) / a['s'] for k, way in (('off_x', 1), ('off_y', -1)))
 
 
 def setup(bundle, client):

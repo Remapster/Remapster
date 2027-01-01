@@ -47,6 +47,7 @@ SQUARE = 4                   # px: the squares places are made of
 FEW, SMALL = 4, 3            # points in a square that make it count, squares that make a place
 AREA = 45                    # square yalms: on a map of a small scale fewer squares make a place, if they cover as much
 EXIT = 24                    # px: two exits this near are the same one
+ALIKE = 0.5                  # the share of the original's floor that an alternate elsewhere in its world must have, to be the same place
 HUGE = 600                   # yalms: the sky and the sea around are no things
 BESIDE = 24                  # px beside a place or an exit where a change still belongs to it
 STILL = 0.75                 # px: a line that moved less did not change
@@ -62,9 +63,9 @@ def _thin(tri, step=1.0):
     return p[i], t[i]
 
 
-def _side(bundle, client, whole=False):
+def _side(bundle, client, whole=False, move=(0, 0)):
     """What is compared of a map: {solid, floor, things, names, plants}, points in the world. `whole`: of its whole zone, not only of
-    what the zone's cut gives the map."""
+    what the zone's cut gives the map. `move`: put the points this far east and north, the original's to where the alternate has them."""
     placed, _ = zonecut.scene(bundle, client, 'zone' if whole else None)
     solid = zonecut.collision(bundle, client)
     mine = slice(None) if whole else own(solid, bundle.frame())
@@ -80,6 +81,8 @@ def _side(bundle, client, whole=False):
             of = np.repeat(np.arange(len(some)), [len(q.tri) for q in some])[t]
         if kind == 'things':
             out['names'] = np.array([q.mesh for q in some] or [''])[of]
+    if any(move):
+        out.update({k: out[k] + (*move, 0) for k in ('solid', 'floor', 'things', 'plants')})
     return out
 
 
@@ -120,10 +123,11 @@ def compare(bundle, of, client=None):
     from .compose import Drawing, room_area
     from .criteria import grid_ref
     frame, n = bundle.frame(), SIZE // SQUARE
-    sides = {'new': _side(bundle, client), 'gone': _side(of, client)}
+    move = alternate.shift(bundle, of)
+    sides = {'new': _side(bundle, client), 'gone': _side(of, client, move=move)}
     # what a map lacks may stand in its zone all the same, on the floor of another map: only the whole zone tells
-    zones = {k: sides[k] if (b.frame().get('cut') or {'whole': True})['whole'] else _side(b, client, True)
-             for k, b in (('new', bundle), ('gone', of))}
+    zones = {k: sides[k] if (b.frame().get('cut') or {'whole': True})['whole'] else _side(b, client, True, m)
+             for k, b, m in (('new', bundle, (0, 0)), ('gone', of, move))}
     drawn = Drawing(os.path.join(of.zone, 'drawing.svg'), of.repo)
     walked = {'new': _ground(bundle, *WALKED), 'gone': _ground(of, *WALKED)}
     ground = {k: walked[k] | _ground(b, 'unreached') for k, b in (('new', bundle), ('gone', of))}
@@ -143,6 +147,10 @@ def compare(bundle, of, client=None):
         at, ok = squares(s['floor'])
         ok[ok] = on[tuple(at[ok].T)]
         floors.append(s['floor'][ok])
+    if any(move):                                 # another place of the world: only its ground tells whether it is the same one
+        met = cKDTree(sides['new']['solid']).query(floors[1], distance_upper_bound=SAME, workers=4)[0] <= SAME
+        if met.sum() < ALIKE * max(len(met), 1) or not len(met):
+            raise alternate.not_its_sheet(bundle, of)
     floors = np.concatenate(floors)
     if not len(floors):
         raise SystemExit(f'{bundle.map}: neither it nor {of.map} has floor to compare')

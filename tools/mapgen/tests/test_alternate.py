@@ -204,7 +204,7 @@ class Files(Alternate):
 
     def test_another_sheet_is_refused(self):
         frame = self.of.frame()
-        frame['record'] = {**frame['record'], 'off_x': frame['record']['off_x'] + 1}
+        frame['record'] = {**frame['record'], 'scale': frame['record']['scale'] + 1}
         self.write(self.of, 'frame.json', json.dumps(frame))
         with self.assertRaisesRegex(SystemExit, 'its sheet does not lie as that of 901/0'):
             self.start()
@@ -890,7 +890,28 @@ class Changes(Alternate):
                     places = D.compare(self.b, self.of)['places']
                 self.assertEqual([p['ground'] for p in places], [[said]] if said else [])
 
-    def compared(self, mine, other, whole=(None, None), walked=None, shown=None, scale=.4, cut=(False, False)):
+    def test_the_same_place_elsewhere_in_the_world(self):
+        """As the isle of 4/2 on 44/1: the original's points and boxes go where the alternate has the place, and other ground is refused."""
+        floor = self.grid(0, 240)
+        rock = np.array([(u, v, h) for u in np.arange(100, 110, .5) for v in np.arange(100, 110, .5) for h in range(1, 6)])
+        away = (100., -50., 0.)                   # 40 and 20 map units at .4 to the yalm
+        walked = self.part(0, 480), self.part(0, 480) & ~self.part(200, 220, 200, 220)
+        places, _ = self.compared((floor,), (floor + away, rock + away), walked=walked, off=((0, 0), (40, 20)))
+        here, _ = self.compared((floor,), (floor, rock), walked=walked)
+        self.assertEqual([p['ground'] for p in places], [['new']])
+        self.assertEqual(places, here)
+        with self.assertRaisesRegex(SystemExit, 'its sheet does not lie as that of 901/0'):
+            self.compared((floor[floor[:, 0] < 100],), (floor + away,), off=((0, 0), (40, 20)))
+
+        frame = self.of.frame()
+        frame['record'] = {**frame['record'], 'off_x': frame['record']['off_x'] + 40 * frame['s'], 'off_y': frame['record']['off_y'] + 20 * frame['s']}
+        self.write(self.of, 'frame.json', json.dumps(frame))
+        with mock.patch('tools.mapgen.reach.rid_boxes', side_effect=lambda c, z: [reach.Box('z', 'z', 100, 100, 0, (1, 1, 1))] if z == 901 else []):
+            box, = reach.zone_boxes(self.b, None)[1]
+        self.assertAlmostEqual(box.x, 60)
+        self.assertAlmostEqual(box.n, 120)
+
+    def compared(self, mine, other, whole=(None, None), walked=None, shown=None, scale=.4, cut=(False, False), off=((0, 0), (0, 0))):
         """The places of two sides, each given as the points of (its solids that are floor, those that stand on it); `whole` the same of their
         zones. 2 px a yalm. `walked`: the walked floor of both; `shown`: what the original's drawing shows."""
         def side(floor, *solid):
@@ -898,13 +919,13 @@ class Changes(Alternate):
         everywhere = np.zeros((2048, 2048), bool)
         everywhere[:480, :480] = True
         walked = walked or (everywhere, everywhere)
-        frames = [{'s': scale, 'cut': {'whole': not c}} for c in cut]
+        frames = [{'s': scale, 'cut': {'whole': not c}, 'record': {'off_x': x, 'off_y': y}} for c, (x, y) in zip(cut, off)]
         sides = {(k, w): side(*x) for w, row in ((False, (mine, other)), (True, whole)) for k, x in enumerate(row) if x}
         asked = []
 
-        def get(b, client, whole=False):
+        def get(b, client, whole=False, move=(0, 0)):
             asked.append((b.map, whole))
-            return sides[int(b is not self.b), whole]
+            return {k: v if k == 'names' else v + (*move, 0) for k, v in sides[int(b is not self.b), whole].items()}
         with mock.patch('tools.mapgen.differs.project', side_effect=lambda f, u, v: (.5 * u, .5 * v)), \
                 mock.patch.object(self.b, 'frame', return_value=frames[0]), mock.patch.object(self.of, 'frame', return_value=frames[1]), \
                 mock.patch('tools.mapgen.compose.Drawing', return_value=shown or mock.MagicMock()), \

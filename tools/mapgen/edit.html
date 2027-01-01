@@ -79,6 +79,7 @@ svg.i { width: 18px; height: 18px; display: block; fill: none; stroke: currentCo
 #stage.moves { will-change: transform; }
 #stage > * { position: absolute; left: 0; top: 0; width: 2048px; height: 2048px; display: block; pointer-events: none; }
 #stage > svg { overflow: visible; }
+#stage > .grid > img { width: 100%; height: 100%; display: block; }
 svg text { text-rendering: geometricPrecision; }        /* as wide at every zoom */
 #over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #typing { position: absolute; left: 0; top: 0; transform-origin: 0 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: rgba(255, 246, 220, .3); outline: 1.5px solid #2f6fc4; outline-offset: 4px;
@@ -842,11 +843,13 @@ function picture(url, blend) {
 // A stage holds the layers of EDITOR.md, from below, for the pictures `pics`. `hold` has them while they are not on the page. It is shown once
 // `ready`: until its pictures have come, the tab shows the stage that it had, so that nobody sees a map without its land.
 function buildStage(t) {
-  const p = t.doc.pics, s = { pics: p, ready: false, hold: h('div'), own: false, below: picture(p.below), under: layer('svg', 'under', `<defs></defs><g></g><g></g><g></g>`), glow: layer('svg', 'glow', '<g></g>'), tints: layer('svg', 'tints', '<g></g>'), banners: pxLayer('items'), over: layer('svg', 'texts', '<g></g><g></g><g></g>'), grid: picture(p.grid, 'multiply'), nodes: new Map(), order: '' };
+  const p = t.doc.pics, s = { pics: p, ready: false, hold: h('div'), own: false, below: picture(p.below), under: layer('svg', 'under', `<defs></defs><g></g><g></g><g></g>`), glow: layer('svg', 'glow', '<g></g>'), tints: layer('svg', 'tints', '<g></g>'), banners: pxLayer('items'), over: layer('svg', 'texts', '<g></g><g></g><g></g>'), grid: picture(p.grid), nodes: new Map(), order: '' };
   s.glow.style.mixBlendMode = 'screen';
   s.groups = { paper: s.under.children[1], lines: s.under.children[2], tinted: s.under.children[3], glow: s.glow.children[0], own: s.tints.children[0], text: s.over.children[0], signs: s.over.children[1], ones: s.over.children[2] };
   s.marks = layer('svg', 'marks');                         // the names lie over them
-  s.hold.append(s.below, s.marks, s.under, s.glow, s.tints, s.over, s.banners, s.grid);
+  const lines = layer('div', 'grid');                      // blends, and the picture in it has the clip: Chromium on OpenGL draws nothing of an element with both
+  lines.style.mixBlendMode = 'multiply'; lines.append(s.grid);
+  s.hold.append(s.below, s.marks, s.under, s.glow, s.tints, s.over, s.banners, lines);
   if (p.paper) s.hold.append(picture(p.paper.dark, 'multiply'), picture(p.paper.light, 'color-dodge'));
   if (p.edge) s.hold.append(picture(p.edge));
   if (ownShapes(t)) shapeLayers(t, s);

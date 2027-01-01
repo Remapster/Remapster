@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "side-cave-closed",
+   "by": "Akaden",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "K-8, the small side cave north of the corridor: it is closed. Draw a wall line across its mouth, in px from (1370, 1012) to (1384, 1021), joined to the corridor's north wall on both sides. Draw nothing behind it: no floor, no wall, no paler line, no name. The same cave stays open on the original, 197/15.",
+   "why": "Akaden, 2026-12-31: an alternate leaves out what lies behind a closing (E-11). The collision data of this zone has a fixed wall across the whole mouth, which nobody sees in the game: a fence and a loaded platform stand there. The original has no wall there.",
+   "applies_to": {
+    "box": [
+     341.5,
+     247.5,
+     349.5,
+     255.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
