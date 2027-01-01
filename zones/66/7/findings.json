@@ -112,6 +112,33 @@
     "I-10": "ledge-137 follows the drop in the chamber and ends where it becomes a slope; the passage to 66/8 is open; the pool's corner belongs to F007"
    },
    "summary": "The three courts, their caves and the ways between them are right and easy to follow. Both faults of the regeneration ticket are still on the map, as no role has run yet: hut-west is only the front slice of the hut's deck, and the pool in the south court has a shore of straight pieces with hard corners."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T04:42Z",
+   "reviewed": {
+    "decor.svg": "999aa79f2afeccdaa6956022a18dfc71ea5db811",
+    "drawing.svg": "593914a3e8531b39b28e4e178c0197e0021f66ec",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6006d4e7ce98a06a94c1170ec10bc79f1a237ca7"
+   },
+   "coverage": {
+    "G-6": "unchanged and clean: corner wall, ledges and footbridges join",
+    "H-6": "unchanged and clean: north bay closed, ramp between ledge-4 and ledge-10",
+    "G-7": "hut-west is now the whole eight-sided deck with hut-west-top on it; wall-2 ends on it above and below, and the ledge in front stays free",
+    "H-7": "unchanged and clean: mound, walkways and the short ledges",
+    "G-8": "unchanged and clean: the way south is open at door _1ul",
+    "G-9": "unchanged and clean: south ramp, tree-4 and the way to the jar's cave",
+    "H-9": "the pool's shore runs in soft bends, the water fills the hole with no gap, and the strip of ground to the ledges stays free",
+    "H-8": "unchanged and clean: west ledge with its ramp, closed caves",
+    "I-8": "unchanged and clean: passage to 66/8 fades out, the way south is open",
+    "I-9": "the pool's east shore is rounded and follows the floor with no gap; the ramp between ledge-114 and ledge-116 is free",
+    "G-10": "unchanged and clean: closed cave with the barred jar",
+    "H-10": "the pool's south shore is rounded with no gap, and the ramp between ledge-130 and ledge-132 is free",
+    "I-10": "the pool's corner is rounded; ledge-137, the chamber and the passage to 66/8 are unchanged and clean"
+   },
+   "summary": "Both faults of the regeneration ticket are put right: the pool in the south court has a shore of soft bends that the water follows with no gap, and the hut on the west wall is a whole eight-sided deck with its six-sided top. The three courts, their caves and the ways between them are right and easy to follow."
   }
  ],
  "findings": [
@@ -432,7 +459,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The pool's outline is a sharp-cornered polygon",
@@ -461,6 +488,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The hole in floor-1 and pool-south share one outline of soft bends, with no hard corner and no gap at zoom 8; the pool keeps its shape and place, and its edge is thin and even all round."
     }
    ]
   },
@@ -479,7 +513,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "hut-west is only the front slice of the deck, without its hut",
@@ -502,6 +536,13 @@
       "hut-west",
       "hut-west-top"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "hut-west is the whole eight-sided deck, y 915 to 941 and front at x 855 as in 3D, with hut-west-top in its middle; it reads as a building and hides wall-2 and wall-15 behind it. The top is 11 by 8 px where its rim measures about 8 by 5: that is fine, as it stays open inside its line. Whether the hut on 66/3 has the same size is for the zone review."
     }
    ]
   }
