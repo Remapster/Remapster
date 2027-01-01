@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -56,12 +56,24 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the feedback of 2026-12-27 from the tries in the game is carried out by hand, at the request of Akaden"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "92af47a372f9d7d91d4615c9a0e8b4b10b3e860a",
+    "drawing.svg": "af0c538a6a046e498d3b9e9c7afa054b94be5478",
+    "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+    "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+    "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+    "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+    "walkable.geojson": "cf1c52319b66fe2f92d6d54e2003a1140ffcc7c7"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "pits-water-colour",
-   "text": "The four pits have the pond colour, as small standing pools inside the floor. The game map shows them as closed, slightly darker shapes without water; the data has water at -1 to 0 yalm in all four. The rim is the cartographer's wall line, so they have no thin edge of their own.",
    "applies_to": {
     "box": [
      1000,
@@ -70,6 +82,8 @@
      1110
     ]
    },
+   "id": "pits-water-colour",
+   "text": "The four pits have the pond colour, as small standing pools inside the floor. The game map shows them as closed, slightly darker shapes without water; the data has water at -1 to 0 yalm in all four. The rim is the cartographer's wall line, so they have no thin edge of their own.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +92,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-labels",
-   "text": "There are no labels: the game map prints only the title, the brief names no exit, and nothing in the data names a place here.",
    "applies_to": {
     "box": [
      800,
@@ -88,12 +100,42 @@
      1250
     ]
    },
+   "id": "no-labels",
+   "text": "There are no labels: the game map prints only the title, the brief names no exit, and nothing in the data names a place here.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "no-bank-arrows",
+   "applies_to": {
+    "box": [
+     968,
+     960,
+     1082,
+     1088
+    ]
+   },
+   "text": "The two high banks of the arena have no one-way arrow on purpose, though the height map drops there from about 15 to 8 yalm: no-drop-banks says that an unseen wall stops people at the edge. The ledge lines stay, without a gap. The withdrawn F006 had asked for the arrows.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-cave-arrows",
+   "text": "The ledges in the four round caves (H-7, I-7, G-9, H-9) have no one-way arrow: the cartographer measured a slope round each rock that people should be able to walk both ways (cave-ledges).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
