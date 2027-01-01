@@ -102,6 +102,13 @@ def ours(x):
     return x.get('author_association') in MEMBERS or (x.get('user') or {}).get('login') == WORKFLOW
 
 
+def from_here(pr):
+    """Whether a pull request's branch is one of this repository, which only those who may write to it can make. A fork's branch has
+    whatever name its owner likes. GitHub gives no repository for a fork that is gone."""
+    home = lambda side: ((pr.get(side) or {}).get('repo') or {}).get('id')
+    return home('head') is not None and home('head') == home('base')
+
+
 class GitHub:
     """What the queue asks of GitHub. With `dry` every write is only noted in `wrote`."""
     def __init__(self, dry=False, run=subprocess.run, sleep=time.sleep):
@@ -274,7 +281,7 @@ def plan(repo, gh, before, after, labelled=()):
         remade |= pictures
         # `q compose` may change what no picture shows (the addon's shapes). Anywhere else a new map.svg alone may be a hand's work.
         # GitHub keeps the branch's name in a merged pull request, also once the branch is deleted
-        if pr and COMPOSED_BY.fullmatch((pr.get('head') or {}).get('ref') or ''):
+        if pr and from_here(pr) and COMPOSED_BY.fullmatch(pr['head']['ref']):
             remade |= RD.remade(repo, parent, c, 'map.svg')
         for m, why in found.items():
             reasons.setdefault(m, set()).update(why)

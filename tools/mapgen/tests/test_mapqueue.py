@@ -117,13 +117,16 @@ class Pushes(Queue):
 
     def test_a_new_map_svg_alone_counts_only_from_q_compose(self):
         """A map changed by hand in map.svg, or composed without its picture, keeps its ticket: else the next compose draws over it."""
-        for n, (what, branch, got) in enumerate((('by hand', 'work', 'opened'), ('no picture', 'mapgen/900-1-1', 'opened'),
-                                                 ('not the command', 'mapgen/compose-by-hand', 'opened'), ('q compose', 'mapgen/compose-1', None))):
+        here, fork = {'id': 1}, {'id': 2}
+        for n, (what, branch, repo, got) in enumerate((
+                ('by hand', 'work', here, 'opened'), ('no picture', 'mapgen/900-1-1', here, 'opened'), ('not the command', 'mapgen/compose-by-hand', here, 'opened'),
+                ("a fork's branch", 'mapgen/compose-1', fork, 'opened'), ('of a fork that is gone', 'mapgen/compose-1', None, 'opened'),
+                ('q compose', 'mapgen/compose-1', here, None))):
             with self.subTest(what):
                 self.gh.issues.clear()
                 a = self.git('rev-parse', 'HEAD')
                 c = self.commit(what, {'zones/900/1/map.svg': MAP + ' ' * (n + 1)})
-                self.gh.pr(20 + n, c, ['mapgen-pr'], branch=branch)
+                self.gh.pr(20 + n, c, ['mapgen-pr'], branch=branch, repo=repo)
                 self.assertEqual(self.push(a, c).get('900/1'), got)
 
     def test_a_run_whose_picture_came_out_the_same(self):

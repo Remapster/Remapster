@@ -129,6 +129,15 @@ class Regen(Queue):
         self.assertIn('commented', self.go('900/0', '--why', 'b', '--fresh')[1])
         self.assertEqual((len(self.gh.issues), len(self.gh.said[n])), (1, 3))
 
+    def test_a_strangers_ticket_and_words(self):
+        theirs = self.ticket('900/1', by=STRANGER)
+        self.assertIn('900/1: opened', self.go('900/1', '--why', 'a')[1])
+        mine = self.hub.tickets()['900/1']['number']
+        self.gh.comment(mine, Q.asked_note('b', False), by=STRANGER)
+        self.gh.comment(mine, '<!-- mapgen-claim {"by": "eve"} -->', by=STRANGER)
+        self.assertRegex(self.go('900/1', '--why', 'b')[1], rf'^900/1: commented #{mine}\n')            # neither said before nor claimed
+        self.assertEqual(self.gh.said[theirs], [])
+
     def test_a_claimed_ticket(self):
         n = self.ticket('900/0')
         self.go('900/0', '--why', 'a')

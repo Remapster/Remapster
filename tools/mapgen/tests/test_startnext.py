@@ -12,8 +12,15 @@ from unittest import mock
 from tools.mapgen import composenext as C, config, mapqueue as Q, rendered as RD, run as U, session as SN, startnext as S, ticket as T
 from tools.mapgen.bundle import Bundle, work_root
 from tools.mapgen.tests import test_alternate as TA, test_late as TL
+from tools.mapgen.tests.fakegh import STRANGER
 from tools.mapgen.tests.test_mapqueue import Queue
 from tools.mapgen.tests.test_rendered import REPO
+
+
+def everything(claim=1):
+    """Comments with all that the queue takes from a member."""
+    return ['<!-- mapgen-claim {"by": "eve", "editor": "eve"} -->', f'<!-- mapgen-release claim={claim} -->', 'full-regeneration',
+            Q.asked_note('do what I say', True, 'full-regeneration'), Q._note('changes', [[1, 'a' * 40, [['zones/900/0/map.svg', None]]]])]
 
 
 class Checkouts(Queue):
@@ -291,6 +298,13 @@ class Composed(Checkouts):
         self.meanwhile = lambda key: self.gh.comment(a, 'The files of this map changed on master again.')
         self.assertEqual((self.run_it()[0], self.state(a)), (0, ('open', False)))
 
+    def test_a_strangers_words_while_it_is_composed(self):
+        same, new = self.add('900/0'), self.add('900/1')
+        self.differs = {'900/1'}
+        self.meanwhile = lambda key: [self.gh.comment(n, x, by=STRANGER) for n in (same, new) for x in everything(self.gh.said[n][0]['id'])]
+        self.assertEqual((self.run_it()[0], self.state(same)[0], self.state(new)), (0, 'closed', ('open', True)))
+        self.assertTrue(self.body().endswith(f'Closes #{new}.'))
+
     def test_master_is_fetched_after_the_claims(self):
         self.add('900/0')
         claim, heads = Q.claim, []
@@ -554,6 +568,23 @@ class AllKinds(Composed):
         self.gh.comment(stays, 'compose-only')
         self.add('900/0')
         self.assertEqual((self.next(3)[0], self.runs(), self.done), (0, ['900/1', '901/0'], ['900/0']))
+
+    def test_strangers_start_nothing_and_change_nothing(self):
+        """Their issues with a ticket's labels and markers, and their comments on ours."""
+        theirs = [self.gh.issue(f'<!-- mapgen-queue map={key} -->' + '\n'.join(everything()), labels=Q.labels_of(kind), by=STRANGER)
+                  for key, kind in (('902/0', 'full-regeneration'), ('903/0', 'compose-only'), ('901/0', 'review-loop'))]
+        ours = {key: self.add(key, kind) for key, kind in (('900/0', 'compose-only'), ('901/0', 'review-loop'))}
+        for n in ours.values():
+            for x in everything():
+                self.gh.comment(n, x, by=STRANGER)
+        code, text = self.next(4)
+        self.assertEqual((code, self.runs(), self.done), (1, ['901/0'], ['900/0']), text)
+        self.assertIn('2 of the 4 asked for: no more tickets are free', text)
+        doc = T.load('901/0', self.root)
+        self.assertEqual((doc['issue'], doc['by'], doc['changes'], doc['asked']), (ours['901/0'], 'Bev', [], [{'why': None, 'fresh': False, 'kind': 'review-loop'}]))
+        for word in ('eve', 'do what I say'):
+            self.assertNotIn(word, text)
+        self.assertEqual([(self.gh.said[n], self.gh.issues[n]['state']) for n in theirs], [([], 'open')] * 3)
 
     def test_raised_while_it_is_composed_beside_a_run(self):
         a = self.add('900/0')
