@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -170,6 +170,39 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4be1c815ed30a9e39ec07af9c405be13e9f95f42",
+      "drawing.svg": "4c0c87e6d2170d7b23cf88dbb9de0c24795c647a",
+      "labels.json": "8e5b82a11ae59ec7f82a15ec4be685bf071b091c",
+      "map.svg": "4d8b088427bec1e994bb44c4f838ac7d539c5b34"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "B-8/d4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "In the halls the shadow of a drop lies on the walk, not at the drop's foot"
+      },
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "F-6/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The free end of the second terrace line is cut off square"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "b90db69b7f84",
+      "decorator:ticket-2026-12-31": "b90db69b7f84"
+     }
     }
    ],
    "ticket": true,
@@ -182,7 +215,43 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "b90db69b7f84",
+     "decorator:ticket-2026-12-31": "b90db69b7f84"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+      "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+      "walkable.geojson": "54ed657dc3e9a929692ef9af14e5ae20278fb025"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "65e80da923e409b3eaaa3df077d61f4ab7ece4fe",
+      "edges.geojson": "2bf5597b532ae969f6acadd486023540257cef06",
+      "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+      "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+      "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961",
+      "walkable.geojson": "54ed657dc3e9a929692ef9af14e5ae20278fb025"
+     },
+     "decorator": {
+      "decorator.feedback.json": "78f9525106a48d49bf2c1f934379391587926fb7",
+      "drawing.svg": "4c0c87e6d2170d7b23cf88dbb9de0c24795c647a",
+      "edges.geojson": "2bf5597b532ae969f6acadd486023540257cef06",
+      "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+      "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+      "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961",
+      "walkable.geojson": "54ed657dc3e9a929692ef9af14e5ae20278fb025"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -210,6 +279,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 2 r0: open for the roles: 1 high, 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }
