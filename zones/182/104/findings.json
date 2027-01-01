@@ -92,6 +92,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Checked: walkable.geojson and reachable.geojson both have the rim as floor on all four sides, up to the water. basin.rim, the fill, is removed, so the floor shows. basin.rim-edge stays as the outline; water, wall-2 and fountain are unchanged. The weight of wall-2 is in the handoff as basin-edge.",
+     "changed": [
+      "basin.rim"
+     ]
     }
    ]
   },
@@ -123,6 +133,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Checked against the texture map: both stood on the paving. The bush now lies on the sand, its middle at about (1250, 1371), 6 px west of the place you named, to keep clear of rock.edge; a few tips reach over the sand's south-west edge. The tree has its foot at (1235, 1364), at the west edge of the sand, its crown clear of the wall. Both are at 0.9 of their size.",
+     "changed": [
+      "tree.conflux",
+      "bush.conflux"
+     ]
     }
    ]
   }
