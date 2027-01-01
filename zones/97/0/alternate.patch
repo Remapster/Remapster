@@ -1,6 +1,6 @@
 alternate 97/0 of 119/0, layout 1
 drawing.svg   from 09abf65c168f23393faa9df5995c29d0865b0209 gives 4730005ddfc8d43bb3bedc888f38c39525a9ab84
-decor.svg     from 93175f786a9967501ce8139f2e3bf36f1692ff23 gives d4be7b7c73ada69d630d2da0dc77f195ac0a3769
+decor.svg     from 93175f786a9967501ce8139f2e3bf36f1692ff23 gives 5ff9bf90bc4f77c48f92cb522231511ed4d81471
 labels.json   from 3b4736ee3a59b50c91915d61cc29f2d205b7f6d2
 --- 119/0/drawing.svg
 +++ 97/0/drawing.svg
@@ -821,7 +821,56 @@ labels.json   from 3b4736ee3a59b50c91915d61cc29f2d205b7f6d2
  </svg>
 --- 119/0/decor.svg
 +++ 97/0/decor.svg
-@@ -426,13 +426,16 @@ <path id="spine.chain" data-layer="decorations" class="rm-s-detail" data-chain="
+@@ -408,6 +408,48 @@ <path id="chain.west" data-layer="decorations" class="rm-s-detail" data-chain="c
+ L532,771
+ L560,809
+ "/>
++<path id="gate.c7.1" data-layer="decorations" class="rm-f-ink" data-name="Shut gate" d="
++M394.25,860.5
++L395.75,860.5
++L395.75,867.5
++L394.25,867.5
++Z
++"/>
++<path id="gate.c7.2" data-layer="decorations" class="rm-f-ink" data-name="Shut gate" d="
++M398.25,860.5
++L399.75,860.5
++L399.75,867.5
++L398.25,867.5
++Z
++"/>
++<path id="gate.c8.1" data-layer="decorations" class="rm-f-ink" data-name="Shut gate" d="
++M395.25,956.5
++L396.75,956.5
++L396.75,963.5
++L395.25,963.5
++Z
++"/>
++<path id="gate.c8.2" data-layer="decorations" class="rm-f-ink" data-name="Shut gate" d="
++M399.25,956.5
++L400.75,956.5
++L400.75,963.5
++L399.25,963.5
++Z
++"/>
++<path id="gate.c10.1" data-layer="decorations" class="rm-f-ink" data-name="Shut gate" d="
++M426.25,1340.5
++L427.75,1340.5
++L427.75,1347.5
++L426.25,1347.5
++Z
++"/>
++<path id="gate.c10.2" data-layer="decorations" class="rm-f-ink" data-name="Shut gate" d="
++M430.25,1340.5
++L431.75,1340.5
++L431.75,1347.5
++L430.25,1347.5
++Z
++"/>
+ </g>
+ <g id="galesmouth" data-name="Galesmouth">
+ </g>
+@@ -426,17 +468,34 @@ <path id="spine.chain" data-layer="decorations" class="rm-s-detail" data-chain="
  "/>
  </g>
  <g id="outpost" data-name="Outpost">
@@ -830,6 +879,8 @@ labels.json   from 3b4736ee3a59b50c91915d61cc29f2d205b7f6d2
 -L675,683
 -L667,691
 -L658,682
+-Z
+-"/>
 +<path id="outpost.tower" data-layer="landmarks" class="rm-f-paper" data-name="Yagudo tower" d="
 +M658,674
 +L662,672
@@ -837,13 +888,31 @@ labels.json   from 3b4736ee3a59b50c91915d61cc29f2d205b7f6d2
 +L672,682
 +L662,688
 +L658,686
- Z
- "/>
++Z
++"/>
 +<circle id="outpost.tower.top" data-layer="landmarks" class="rm-s-detail" cx="664" cy="680" r="3"/>
  </g>
  <g id="road-banks" data-name="Road banks">
  </g>
-@@ -444,4 +447,34 @@ <g id="zitah" data-name="The Sanctuary of Zi'Tah">
+ <g id="sauromugue-champaign" data-name="Sauromugue Champaign">
++<path id="gate.d4.1" data-layer="decorations" class="rm-f-ink" data-name="Shut gate" d="
++M540.5,544.25
++L547.5,544.25
++L547.5,545.75
++L540.5,545.75
++Z
++"/>
++<path id="gate.d4.2" data-layer="decorations" class="rm-f-ink" data-name="Shut gate" d="
++M540.5,548.25
++L547.5,548.25
++L547.5,549.75
++L540.5,549.75
++Z
++"/>
+ </g>
+ <g id="tahrongi-canyon" data-name="Tahrongi Canyon">
+ </g>
+@@ -444,4 +503,34 @@ <g id="zitah" data-name="The Sanctuary of Zi'Tah">
  </g>
  <g id="castle-oztroja" data-name="Castle Oztroja">
  </g>
