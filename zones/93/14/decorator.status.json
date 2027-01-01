@@ -38,30 +38,52 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "df36953fb99fcc2849f9047c60fdeec400f338f9",
+    "drawing.svg": "9d1b8845eeb7e769834cd24aa09994e48e7b56ce",
+    "edges.geojson": "d042355cae3d4cd6fbb71ca4da65d9dc099046e6",
+    "features.geojson": "9ab259296a01bcd1399082b745a90e7ae177041b",
+    "frame.json": "899fcf58d9b4221a4d74d6885544b953549e9a3c",
+    "trim.json": "6ba7e26e94604c118084e6fb90ef8666a1f8c5ed",
+    "walkable.geojson": "61c6fcf6223a1a2f1d0446f7a332acabc07f4591"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "scenery-not-on-game-map",
-   "text": "The game map draws only the cave outline. The two lift platforms, the shed and the shelter come from the texture map and the 3D view. They are the largest things in the hall and help people find their way, so they are drawn in the thin brown decoration line. Boulders, carts, broken timber, lamp posts and tunnel props are left out as too small.",
    "applies_to": {
     "box": [
-     1024,
-     935,
+     1062,
+     949,
      1111,
-     1046
+     1027
     ]
    },
+   "id": "scenery-not-on-game-map",
+   "text": "The game map draws only the cave outline. The two lift platforms come from the texture map and the 3D view, and are drawn as landmarks in the building line, as ticket-2026-12-31 asks, to match the same lifts on the zone's other maps. They have no paper fill, because their decks are floor. The closed shed at (1083, 941) and the open shelter at (1032, 1041) are left out on purpose, as the same ticket asks. Boulders, carts, broken timber, lamp posts and tunnel props are left out as too small.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "southeast-tunnel-ramp",
-   "text": "The south-east tunnel climbs about 24 yalms. Its texture has no lines across the climb, so it is a ramp without stairs (F-08).",
    "applies_to": {
     "box": [
      1112,
@@ -70,6 +92,8 @@
      1154
     ]
    },
+   "id": "southeast-tunnel-ramp",
+   "text": "The south-east tunnel climbs about 24 yalms. Its texture has no lines across the climb, so it is a ramp without stairs (F-08).",
    "for": [
     "reviewer"
    ],
@@ -78,8 +102,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "southeast-tunnel-tone-seam",
-   "text": "In the preview the floor tone changes in a hard upright edge across the south-east tunnel at about x 1162. No shape in decor.svg or drawing.svg has an edge there; it seems to come from the shading by height in compose.",
    "applies_to": {
     "box": [
      1152,
@@ -88,6 +110,8 @@
      1130
     ]
    },
+   "id": "southeast-tunnel-tone-seam",
+   "text": "In the preview the floor tone changes in a hard upright edge across the south-east tunnel at about x 1162. No shape in decor.svg or drawing.svg has an edge there; it seems to come from the shading by height in compose.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +120,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "only-lift-labels",
-   "text": "The two Elevator labels are the only ones: the game map prints no name but the title, the brief lists no exits to other zones, and passages get no label (E-04). svgq.py leaders counts two lines crossed by each leader: the platform's own outline and the hall's wall, as N-11 allows.",
    "applies_to": {
     "box": [
      1062,
@@ -106,6 +128,8 @@
      1042
     ]
    },
+   "id": "only-lift-labels",
+   "text": "The two Elevator labels are the only ones: the game map prints no name but the title, the brief lists no exits to other zones, and passages get no label (E-04). svgq.py leaders counts two lines crossed by each leader: the platform's own outline and the hall's wall, as N-11 allows.",
    "for": [
     "reviewer"
    ],
@@ -147,6 +171,42 @@
    "outputs": {
     "decor.svg": "20bbc937c1782246aed0ae11f684fec73954ec23",
     "labels.json": "92dc1c7887291630dd27ff8a6af6ce01549291a7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "df36953fb99fcc2849f9047c60fdeec400f338f9",
+    "drawing.svg": "9d1b8845eeb7e769834cd24aa09994e48e7b56ce",
+    "edges.geojson": "d042355cae3d4cd6fbb71ca4da65d9dc099046e6",
+    "features.geojson": "9ab259296a01bcd1399082b745a90e7ae177041b",
+    "frame.json": "899fcf58d9b4221a4d74d6885544b953549e9a3c",
+    "trim.json": "6ba7e26e94604c118084e6fb90ef8666a1f8c5ed",
+    "walkable.geojson": "61c6fcf6223a1a2f1d0446f7a332acabc07f4591"
+   },
+   "outputs": {
+    "decor.svg": "20bbc937c1782246aed0ae11f684fec73954ec23",
+    "labels.json": "de796f90f5bf77650ca20a4c196f717339512936"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "df36953fb99fcc2849f9047c60fdeec400f338f9",
+    "drawing.svg": "9d1b8845eeb7e769834cd24aa09994e48e7b56ce",
+    "edges.geojson": "d042355cae3d4cd6fbb71ca4da65d9dc099046e6",
+    "features.geojson": "9ab259296a01bcd1399082b745a90e7ae177041b",
+    "frame.json": "899fcf58d9b4221a4d74d6885544b953549e9a3c",
+    "trim.json": "6ba7e26e94604c118084e6fb90ef8666a1f8c5ed",
+    "walkable.geojson": "61c6fcf6223a1a2f1d0446f7a332acabc07f4591"
+   },
+   "outputs": {
+    "decor.svg": "f4071f5f3933e7e609931578e5ee60b66d568739",
+    "labels.json": "a5fc534e15bac1b05523b81ac5dd7eb91a77ccef"
    }
   }
  ]

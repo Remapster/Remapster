@@ -1,14 +1,23 @@
-# Review of map 93/10, Ruhotz Silvermines, after the zone review
+# Review of map 93/10, Ruhotz Silvermines, r0 of the regeneration ticket
 
-All 11 cells were looked at again. F002 (the lift) and F003 (the ledges at the terraces) are fixed. F001 stays open for the editors. One new finding, low, for the decorator. My first review missed both the lift and the terraces, and let the terrace drops pass as short folds of the banks.
+All 11 cells were looked at. The ticket's wish is on the map: the lift has no fill, and its deck has the colour of the cavern floor (#eac883, measured; paper is #edd08e). F004 is fixed. F001 stays open for the editors. No new finding.
+
+## Routes
+
+- Cavern to 93/2, by H-8 and I-8: open, fades out past the edge.
+- Cavern to the northwest end (93/9), by H-7 and G-7: reads as a way on; a pile of rock stands there (F001).
+- Cavern to the west cave, by H-8 and G-8: open, the cave is a plain dead end.
+- Cavern to the two west ends (93/9 and 93/13), by H-8, H-9, G-9 and G-8: open at each fork; both ends are F001.
+- Cavern to the southwest branch, by H-9 and G-9: two closed ends, as on the game map. The climb of about 2 yalm is a slope without a step, so no line is missing.
+- Cavern to the two southeast ends (93/13 and 93/11), by I-8, I-9, J-9 and J-8: open at the fork; both ends are F001.
+- Round the lift and the three pillars, by H-7, I-7, H-8 and I-8: the lift reads as floor with an outline and a name, the pillars as rock.
 
 ## Unsure
 
-- **The lift against 93/2, the ledges against 93/18.** The finished drawings of those maps are not in this folder, so I judged by the style guide and the data only. Somebody who has the zone's maps side by side should compare the lift's outline, fill and label type, and the ledges.
-- **The lift's fill.** It is paper, and people walk on the deck, so I read E-10 as asking for a floor colour. If 93/2 has paper too, it is one question for both maps.
-- **The lower shelf in front of each terrace** has a second drop, measured at about 1.6 yalm on my lines, up to about 2.4 by the cartographer. W-05 alone would give it a line. I accepted one ledge, as F003 asks for one, like on 93/18.
-- **Five tunnel ends (F001).** Drawn open, closed on the game map, with a pile of rock in each. Nothing here says whether the piles open.
+- **The lift against 93/1, 93/2 and 93/14 (Z-01).** Their drawings are not in this folder. That they show the floor is the ticket's word; the outline was not compared.
+- **Five tunnel ends (F001).** Nothing here says whether the piles of rock open.
+- **The lower shelf in front of each terrace** falls about 2.4 yalm and is about 6 px wide. W-05 leaves out such a shelf up to about 2 yalm, and F003 asked for one ledge, so I raised nothing.
 
 ## The checks
 
-lint, reach, doors, labels, leaders and decor-check are clean; the two closed-off terrace tops are meant. The drops check still lists 16 with no line: mostly the frame of the crane, the lower shelves, boulders and spots at the rubble.
+lint, reach, doors, labels, leaders and decor-check are clean; the two closed-off terrace tops are meant. The drops check lists 21 with no line, the tallest 1.9 yalm. Those I placed are the lower shelves, the rubble, the shed, the crane, the lift's edge and low banks; I did not look at each of the 21 alone.

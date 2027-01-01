@@ -52,6 +52,34 @@
     "J-9": "Unchanged: the bend up to (1248, 1088) is whole and open."
    },
    "summary": "The hall now has its lift with a name and a ledge at both terraces, all at the right place and clear of each other. The rest of the map is as it was, and every way is open. Left are the lift's fill, which is a blemish, and the question to the editors about the five tunnel ends."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T05:52Z",
+   "reviewed": {
+    "decor.svg": "e58827d21d0c909e1197924cd40f6324a1b8a969",
+    "drawing.svg": "8723ac50c42a9230e418a28835307bac03cbda43",
+    "labels.json": "1a15421e4b8b874e37ce4aed45fd6b39b32cbeda",
+    "map.svg": "9cf7308d2f7670c35774ba23ab90467c7508ba57"
+   },
+   "coverage": {
+    "G-7": "Only the faded end of the northwest tunnel, open and without a seam; the pile of rock in it is F001.",
+    "H-7": "Tunnel mouth open, ledge-1 joins the wall at both ends, wall-2 is a closed pillar with paper inside. The lift's deck now shows the cavern floor.",
+    "G-8": "West cave closed and joined to the cavern by an open tunnel; the end at (928, 1088) fades out open (F001).",
+    "H-8": "Cavern walls joined, both tunnel mouths open, pillars wall-3 and wall-4 closed, ledge-2 meets the wall at both ends.",
+    "I-7": "Cavern corner closed and smooth; the east end of the lift shows the cavern floor, its outline closed and clear of the wall.",
+    "I-8": "Passage to 93/2 open and fading, walls joined; the end of Elevator keeps about 9 px from the wall.",
+    "G-9": "Fork and both tunnels joined with even width; the two southwest ends are closed by rock, as on the game map.",
+    "H-9": "Junction below the cavern open on all sides; the end at (1024, 1120) fades out open (F001).",
+    "J-8": "Upper end of the southeast tunnel, open and fading at (1248, 1088) (F001); sides even.",
+    "I-9": "Southeast tunnel and its fork joined, no line across; the end at (1184, 1152) fades out open (F001).",
+    "J-9": "Bend of the southeast tunnel, both walls whole and the floor without a gap."
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The lift's deck and ramps now show the cavern floor, as the ticket asks, so the lift no longer reads as a block to walk round. Walls, ledges and openings are right, and every way can be followed. Only the question to the editors about the five tunnel ends (F001) is left."
   }
  ],
  "findings": [
@@ -93,6 +121,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Nothing changed at the five ends and no editor has answered: they are still drawn open, with a pile of rock in each. The question stays with the editors."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The five ends are still drawn open, and the game map closes all five. E-01 says to leave a way open and ask the editor where the data has a door, and the brief names a door at each passage. The drawing is right until an editor answers."
     }
    ]
   },
@@ -214,7 +249,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The lift's deck has the paper colour and reads as a hole in the floor",
@@ -226,6 +261,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Agreed. I took the paper fill out, so the deck and both ramps show the cavern floor; shape and outline are the same. In the preview the deck measures #eac883, the colour of the open floor round it. I chose no fill over rm-f-floor_built because the ticket (ticket-2026-12-31) allows both and says 93/1, 93/2 and 93/14 show the floor (Z-01), and because the floor here is natural ground: laid floor (#f1daa4) is lighter than paper (#edd08e) and would still stand out as a block.",
+     "changed": [
+      "lift"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "lift has no fill any more. On the finished map its deck measures #eac883, the same as the open cavern floor, while the pillars and the rock outside are #edd08e. Shape, outline and label are whole. The ticket allows taking the fill out, so laid floor is not needed."
     }
    ]
   }

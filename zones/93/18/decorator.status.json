@@ -38,11 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a7cc27d9776afce8e59143000c9ddb955bdd7858",
+    "drawing.svg": "1bdcfd34ebd9dccb42f946f7d06b2787935bb681",
+    "edges.geojson": "1398bc7ee08c52c277958f5ab794501072e46af9",
+    "features.geojson": "b4dc893b56b30f62b79a86e1718da4f736d68d01",
+    "frame.json": "908dc5b57ba7f382c2e9356042470de68a1d8da8",
+    "trim.json": "1368291c393ea7fdf3fa80e8f4dffd6e61916cb5",
+    "walkable.geojson": "cd6b8004962c9633e85c44f40cc8649ba0b5e986"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lift-only",
    "applies_to": {
     "box": [
      940,
@@ -51,29 +69,29 @@
      1034
     ]
    },
-   "text": "The lift in the north of the hall is the only shape in decor.svg, with the only label (F002). The game map draws no water, landmark or name here. In r0 I called both platforms winches: the north one is a roofed lift tower, the one at 1012-1044, 1017-1033 an open crane. The crane, the spoil heap, the shed and the lean-to stay out (T-06). There are no exits, and passages have no label (E-04).",
+   "id": "lift-only",
+   "text": "The lift in the north of the hall, its deck and two ramps, is all there is in decor.svg, with the only label (F002). The game map draws no water, landmark or name here. The platform at 1012-1044, 1017-1033 carries an open crane and is no lift. The crane, the spoil heap, the shed and the lean-to stay out (T-06). There are no exits, and passages have no label (E-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "lift-same-drawing",
    "applies_to": {
     "feature": "elevator"
    },
-   "text": "The lift is one plain rectangle over its deck, 978-1008 by 956-970, without the low ramps at its two ends and without the shaft inside. Its top edge is 1 px south of the true one, to keep clear of the pillar. This sandbox does not show 93/1 or 93/2, so please compare shape and label type with them (Z-01).",
+   "id": "lift-same-drawing",
+   "text": "For ticket-2026-12-31: the lift has no fill now, so the floor shows through, and a ramp at each end. The remark goes before the paper colour of L-01. Deck: 978-1008 by 956-970, its top edge 1 px south of the true one to keep clear of the pillar. Ramps: elevator-ramp-west, 973-978 by 958-967, and elevator-ramp-east, 1008-1013 by 958-967, in the thinner brown line; each is drawn up to 1 px longer than in the texture so that some floor shows inside. The shaft in the middle is left out. This sandbox does not show 93/2 or 93/10, so please compare the line of the ramps and the label type with them (Z-01).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "lift-label-box",
    "applies_to": {
     "box": [
      941,
@@ -82,6 +100,7 @@
      1001
     ]
    },
+   "id": "lift-label-box",
    "text": "svgq.py labels reports the Elevator label as under 3 px from pillars wall-3 and wall-4. That is its text box, which has room for letters that reach below the line; this word has none. In the preview the letters keep about 5 px from the pillars. The clear places are all outside the hall and need a leader through its wall.",
    "for": [
     "reviewer"
@@ -91,7 +110,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "shelves-no-arrow",
    "applies_to": {
     "box": [
      916,
@@ -100,17 +118,17 @@
      1068
     ]
    },
-   "text": "The ledges of the four rock shelves have no one-way arrow (E-09): nobody gets onto a shelf, so nobody drops from it. I sampled 14 lines down from each shelf on the height map: each has a stretch of 53 to 73 degrees, over the 50 degree limit of the floor data. walkable.geojson joins the shelves to the hall all the same, and this was not tried in the game. If people can get up, the ledges need another look.",
+   "id": "shelves-no-arrow",
+   "text": "The ledges of the four rock shelves, ledge-1 to ledge-4, have no one-way arrow (E-09): nobody gets onto a shelf, so nobody drops from it. In an earlier run I sampled 14 lines down from each shelf on the height map: each has a stretch of 53 to 73 degrees, over the 50 degree limit of the floor data. walkable.geojson joins the shelves to the hall all the same, and this was not tried in the game. The new ledges of the terraces below, ledge-5 to ledge-8, have none either: by the cartographer's handoff lower-terraces a slope in the same hall leads back up. If people can get onto the shelves, ledge-1 to ledge-4 need another look.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "southeast-tunnel-ramp",
    "applies_to": {
     "box": [
      985,
@@ -119,6 +137,7 @@
      1254
     ]
    },
+   "id": "southeast-tunnel-ramp",
    "text": "The south-east tunnel climbs about 24 yalms to the passage to 93/7. The texture has no lines across the climb, so it is a ramp and has no stairs (F-08).",
    "for": [
     "reviewer"
@@ -161,6 +180,24 @@
    "outputs": {
     "decor.svg": "1710672bb978b342557d82eae56931d98ea9c36c",
     "labels.json": "cf88d2a494912552cfb6378dd96725088ae91290"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a7cc27d9776afce8e59143000c9ddb955bdd7858",
+    "drawing.svg": "1bdcfd34ebd9dccb42f946f7d06b2787935bb681",
+    "edges.geojson": "1398bc7ee08c52c277958f5ab794501072e46af9",
+    "features.geojson": "b4dc893b56b30f62b79a86e1718da4f736d68d01",
+    "frame.json": "908dc5b57ba7f382c2e9356042470de68a1d8da8",
+    "trim.json": "1368291c393ea7fdf3fa80e8f4dffd6e61916cb5",
+    "walkable.geojson": "cd6b8004962c9633e85c44f40cc8649ba0b5e986"
+   },
+   "outputs": {
+    "decor.svg": "0654012a91f1b33700c7717c804da9554f669097",
+    "labels.json": "86a8a275b25ad969c9c25ec4b503d9f2f34cdcc4"
    }
   }
  ]

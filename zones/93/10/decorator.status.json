@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2885828268bf94e90386ad63b092e06e61cac127",
+    "drawing.svg": "8723ac50c42a9230e418a28835307bac03cbda43",
+    "edges.geojson": "0d2abb1a82ac79d99cddb7e81418e9f292d1dee9",
+    "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+    "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+    "trim.json": "586aad2732d062fbe4dd797bcc9637cad7a211f3",
+    "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "only-the-lift",
-   "text": "The lift near (1081, 953) and its label are the only decor on this map (F002, E-10). The game map shows only the outline of the cavern, the west cave and the tunnels, with no water, landmark or name inside, and the brief lists no exits (T-06, M-03, N-01).",
    "applies_to": {
     "box": [
      896,
@@ -52,6 +69,8 @@
      1216
     ]
    },
+   "id": "only-the-lift",
+   "text": "The lift near (1081, 953) and its label are the only decor on this map (F002, E-10). The game map shows only the outline of the cavern, the west cave and the tunnels, with no water, landmark or name inside, and the brief lists no exits (T-06, M-03, N-01).",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "lift-as-on-93-2",
-   "text": "The lift on 93/2 cannot be seen from this folder. Please compare outline, fill and label type with it (Z-01). Here: paper with the building outline, ramps included, label of type door.",
    "applies_to": {
     "box": [
      1024,
@@ -70,16 +87,16 @@
      990
     ]
    },
+   "id": "lift-as-on-93-2",
+   "text": "The lift has the building outline and no fill, so the cavern floor shows on its deck and ramps (ticket-2026-12-31, F004, E-10). This is on purpose: L-01 would put paper in it, but people walk on it. By the ticket, 93/1, 93/2 and 93/14 show the floor there too; their drawings cannot be seen from this folder, so please compare the outline with them (Z-01). The ticket says the label is right.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "cavern-things-left-out",
-   "text": "The open crane on its platform near (1052, 1024) and the heap of rubble near (1016, 988) are left out: the game map does not draw them, and F002 says the crane stays out.",
    "applies_to": {
     "box": [
      1000,
@@ -88,6 +105,8 @@
      1036
     ]
    },
+   "id": "cavern-things-left-out",
+   "text": "The open crane on its platform near (1052, 1024) and the heap of rubble near (1016, 988) are left out: the game map does not draw them, and F002 says the crane stays out.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +115,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "dark-patches-in-tunnels",
-   "text": "The small dark patches where the tunnels fork, near (992, 1108), (940, 1122) and (1183, 1132), may be shallow puddles. The folder has no water picture for this map, the brief lists no water and the game map shows none, so no water is drawn.",
    "applies_to": {
     "box": [
      928,
@@ -106,6 +123,8 @@
      1150
     ]
    },
+   "id": "dark-patches-in-tunnels",
+   "text": "The small dark patches where the tunnels fork, near (992, 1108), (940, 1122) and (1183, 1132), may be shallow puddles. The folder has no water picture for this map, the brief lists no water and the game map shows none, so no water is drawn.",
    "for": [
     "reviewer"
    ],
@@ -114,8 +133,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "southwest-slope",
-   "text": "The southwest branch climbs about 2.5 yalm between y 1156 and 1183. The texture and the 3D view show bare rock with no lines across it: a ramp, so no stairs are drawn (F-08).",
    "applies_to": {
     "box": [
      920,
@@ -124,6 +141,8 @@
      1214
     ]
    },
+   "id": "southwest-slope",
+   "text": "The southwest branch climbs about 2.5 yalm between y 1156 and 1183. The texture and the 3D view show bare rock with no lines across it: a ramp, so no stairs are drawn (F-08).",
    "for": [
     "reviewer"
    ],
@@ -132,8 +151,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-arrows-at-terraces",
-   "text": "The two terrace ledges get no one-way arrow (E-09): nobody can get up to the terraces in the drawn floor, so no way leads down from them.",
    "applies_to": {
     "box": [
      1032,
@@ -142,6 +159,8 @@
      1067
     ]
    },
+   "id": "no-arrows-at-terraces",
+   "text": "The two terrace ledges get no one-way arrow (E-09): nobody can get up to the terraces in the drawn floor, so no way leads down from them.",
    "for": [
     "reviewer"
    ],
@@ -183,6 +202,24 @@
    "outputs": {
     "decor.svg": "cb474539dda2964625132b3e9feb6e4ad02c08d6",
     "labels.json": "103ded1e9031899bd9623496c49269f5f82dd922"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2885828268bf94e90386ad63b092e06e61cac127",
+    "drawing.svg": "8723ac50c42a9230e418a28835307bac03cbda43",
+    "edges.geojson": "0d2abb1a82ac79d99cddb7e81418e9f292d1dee9",
+    "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+    "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+    "trim.json": "586aad2732d062fbe4dd797bcc9637cad7a211f3",
+    "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+   },
+   "outputs": {
+    "decor.svg": "e58827d21d0c909e1197924cd40f6324a1b8a969",
+    "labels.json": "1a15421e4b8b874e37ce4aed45fd6b39b32cbeda"
    }
   }
  ]

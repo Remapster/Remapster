@@ -1,18 +1,20 @@
-# Decorator, map 93/18, round r1
+# Decorator, map 93/18, regeneration run, round r0
 
-## Findings
+## Remarks
 
-- **F002, the lift is not drawn: fixed.** The platform in the north of the hall carries a roofed lift tower. In r0 I took it for a winch and left it out. It is now a plain platform with the label "Elevator". The open crane in the south-east of the hall stays out.
+- **ticket-2026-12-31, the lift (Z-01): done.** The fill of the paper colour is gone, so the floor shows through the platform. It has a ramp at each end now, at the place the texture and height maps show, in a thinner brown line. The label "Elevator" stays where it was.
+- **ticket-2026-12-31, the terrace noses (W-05, F001): not mine, nothing changed.** The cartographer's drawing has these lines already, ledge-5 to ledge-8. They show in the preview, clear of the lift and the label. They get no red arrow: by the cartographer's handoff a slope in the same hall leads back up (E-09).
 
-## The rest, as in r0
+There are no open findings for me, so there is no `replies.json`.
 
-- **Water, exits:** none.
+## As before
+
+- **Water, exits, stairs:** none. The south-east tunnel climbs about 24 yalms as a ramp.
 - **Other objects in the hall:** the crane, spoil heap, shed and lean-to are not on the game map and are left out (T-06).
-- **Stairs:** none. The south-east tunnel climbs about 24 yalms as a ramp.
-- **One-way arrows:** none. By the height map nobody gets onto the four rock shelves.
 
 ## Unsure
 
-- Whether the lift looks the same as on 93/1 and 93/2, which I cannot see. I left out its low end ramps and used the smallest label type, the only one that fits in the hall.
-- `svgq.py labels` reports the label as too close to two pillars. That is the empty lower part of its text box; the letters keep about 5 px.
-- Whether the shelves are truly out of reach. The slopes I sampled are 53 to 73 degrees, over the 50 degree limit, yet `walkable.geojson` joins the shelves to the hall.
+- Whether the ramps look the same as on 93/2 and 93/10. This sandbox does not show those maps.
+- I drew the ramps up to 1 px longer than they are. At true size hardly any floor shows inside their lines.
+- `svgq.py labels` still reports the label as too close to two pillars (0.4 and 1.4 px). That is the empty lower part of its text box; in the preview the letters keep about 5 px.
+- Whether the four shelves are truly out of reach. The slopes sampled in an earlier run are too steep, yet `walkable.geojson` joins the shelves to the hall.

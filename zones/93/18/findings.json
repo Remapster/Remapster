@@ -44,6 +44,32 @@
     "H-9": "unchanged: chamber and tunnel fit the data, the ramp goes from shade to shade; clean"
    },
    "summary": "The lift in the north of the hall now stands at its true place as a plain platform, with the label Elevator clear beside it. Walls, floor and passages are as they were: true to the data, with every way open. Only the short terrace drops of F001 are still without a line."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T06:03Z",
+   "reviewed": {
+    "decor.svg": "0654012a91f1b33700c7717c804da9554f669097",
+    "drawing.svg": "1bdcfd34ebd9dccb42f946f7d06b2787935bb681",
+    "labels.json": "86a8a275b25ad969c9c25ec4b503d9f2f34cdcc4",
+    "map.svg": "c3cd61c92ed1061da04105a79e75c78cea941ec2"
+   },
+   "coverage": {
+    "G-7": "The tunnel to 93/15 bends north-west, is open and fades at its end; both walls run on into the hall without a gap.",
+    "H-7": "Shelf ledge-1 and the new terrace line ledge-5 join the wall; the lift has a ramp at each end; the way to 93/17 is open. The free end of ledge-5 at (978,935) is right: west of it the ground is a slope people walk up. The drop the tool lists at (998,934) is a small boulder.",
+    "G-8": "ledge-4 and ledge-8 repeat the north side's shape; pillar wall-3 is closed; the way south is open.",
+    "H-8": "ledge-2, ledge-3, ledge-6 and ledge-7 are as in the north; pillars are closed with bare paper inside; the Elevator label reads well between them. The label tool measures the text box; the letters keep clear of wall-3 and wall-4. The drops the tool lists here are boulders, the spoil heap, the crane's deck and the lean-to, which need no line.",
+    "G-9": "The south chamber's west half: one closed natural line, open to the hall in the north and to H-9; clean.",
+    "H-9": "The south chamber's east half and the tunnel south-east: both walls run through, the way is open; clean.",
+    "H-10": "The tunnel climbs and its floor gets lighter step by step; walls whole; a ramp, so no stairs.",
+    "I-10": "The way to 93/7 is open, runs on about 32 px and fades with solid sides, as E-02 has it in a cave."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed",
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The hall, its south chamber and the three tunnels are true to the data and close to the game map, and every way is open. The lift now has a ramp at each end and no paper fill, and the terrace below each of the four shelves has its line. Nothing is left open."
   }
  ],
  "findings": [
@@ -62,7 +88,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No line at the steep nose of the terrace below each shelf",
@@ -81,6 +107,26 @@
      "by": "reviewer",
      "status": "open",
      "text": "The cartographer has not run since; ledge-1 to ledge-4 are as before and the terrace noses still have no line. It stays low: a short line, or a refusal because it would be clutter, settles it."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each terrace nose has a natural line now, one shape turned by quarter turns about (992,992), so the four sides are alike. It differs from the finding in one point: only one end is open. West of (978,935) the ground is a smooth slope, and the line ends there. The east flank is no smooth slope: the height map has a drop of 1.0 to 1.1 yalm within 1 to 3 px all along it, and the 3D view from (1003,945) shows a rock face up to the foot of ledge-1. So the line runs on and joins ledge-1 at (996,925) (W-05). I composed the short line with two open ends as well: it read as four loose flecks. If you judge the flank walkable, ending the line at (992,934) gives that version.",
+     "changed": [
+      "ledge-5",
+      "ledge-6",
+      "ledge-7",
+      "ledge-8"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-5 to ledge-8 run along the steep nose of each terrace, alike on all four sides. The height grid has the drop there on each side (1.4 to -1.0 in the north), and the 3D view from (985,950) shows the east flank as a rock face too, so joining the line to the shelf's ledge is right. The other end stops where the ground becomes a slope of under 50 degrees."
     }
    ]
   },

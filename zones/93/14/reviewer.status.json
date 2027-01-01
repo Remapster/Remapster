@@ -124,6 +124,83 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1803",
+   "new_remarks": [
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "f4071f5f3933e7e609931578e5ee60b66d568739",
+      "drawing.svg": "9d1b8845eeb7e769834cd24aa09994e48e7b56ce",
+      "labels.json": "a5fc534e15bac1b05523b81ac5dd7eb91a77ccef",
+      "map.svg": "1e2d40f4b708dd78753dd987dfe0d0dab2f61c96"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "the three closed rock shelves have floor colour inside"
+      }
+     ],
+     "remarks": {
+      "decorator:ticket-2026-12-31": "cf17d20574e9"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "decorator:ticket-2026-12-31": "cf17d20574e9"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9ab259296a01bcd1399082b745a90e7ae177041b",
+      "frame.json": "899fcf58d9b4221a4d74d6885544b953549e9a3c",
+      "walkable.geojson": "61c6fcf6223a1a2f1d0446f7a332acabc07f4591"
+     },
+     "cartographer": {
+      "edges.geojson": "d042355cae3d4cd6fbb71ca4da65d9dc099046e6",
+      "features.geojson": "9ab259296a01bcd1399082b745a90e7ae177041b",
+      "frame.json": "899fcf58d9b4221a4d74d6885544b953549e9a3c",
+      "trim.json": "6ba7e26e94604c118084e6fb90ef8666a1f8c5ed",
+      "walkable.geojson": "61c6fcf6223a1a2f1d0446f7a332acabc07f4591"
+     },
+     "decorator": {
+      "decorator.feedback.json": "df36953fb99fcc2849f9047c60fdeec400f338f9",
+      "drawing.svg": "9d1b8845eeb7e769834cd24aa09994e48e7b56ce",
+      "edges.geojson": "d042355cae3d4cd6fbb71ca4da65d9dc099046e6",
+      "features.geojson": "9ab259296a01bcd1399082b745a90e7ae177041b",
+      "frame.json": "899fcf58d9b4221a4d74d6885544b953549e9a3c",
+      "trim.json": "6ba7e26e94604c118084e6fb90ef8666a1f8c5ed",
+      "walkable.geojson": "61c6fcf6223a1a2f1d0446f7a332acabc07f4591"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -156,6 +233,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1803; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
