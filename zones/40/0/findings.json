@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "40/0",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -250,6 +250,26 @@
     "cartographer:k6-cave-shut": "followed"
    },
    "summary": "The map reads well and follows its original. The tunnel at F-6 and the cave at K-6 are now gone, as the remarks ask, and the cliff runs on unbroken across both mouths. The closings at D-7, F-10 and I-9 stand. No new finding."
+  },
+  {
+   "loop": 6,
+   "round": 0,
+   "at": "2027-01-01T07:24Z",
+   "reviewed": {
+    "decor.svg": "6f59b97a5930070888c34d04b7a28be5982a25d3",
+    "drawing.svg": "ed0247434f258549eb94ccde4b0bdc00afacbcf1",
+    "labels.json": "7eff3c157ba27b5f402816278973ea3e59b98d51",
+    "map.svg": "aec6f26238c3c04343eaef74bf213da792cc36ae"
+   },
+   "coverage": {
+    "S1": "The F-6 tunnel is gone; wall-2 runs on across its mouth and meets wall-tb8434 without a gap. The loose rock wall-62 stands free in front, as the remark asks. Nothing behind.",
+    "S2": "The K-6 cave is gone; wall-t040ba.1 runs round the small corner of beach to the coast line and joins it, as the remark asks. Nothing behind.",
+    "S3": "The D-7 way ends at the new rocks, about (559,853), where wall-tccfd0 and wall-td1b43 meet. Nothing behind. The name Abyssea - Attohwa at the picture's edge is raised at F-7.",
+    "S4": "The F-10 cave, its name and arrow are gone; wall-tb4765 runs down to the shore and joins wall-te314c. The pale wall-t47443 is as in the original.",
+    "S5": "wall-tb7e8e closes I-9 along the fence and meets wall-te83aa; 3D shows the fence from rock to rock. But the label dynamis-buburimu, new from the original, has its dot here and its leader over that wall: raised.",
+    "whole": "Coast, islets, roads, hills, landmarks and ground are as on the original, and the five closed ways have no exit name or arrow. Two names new from the original do not hold in this zone: Dynamis - Buburimu (I-9) and Abyssea - Attohwa (F-7), both raised. The other five names are right. The covered way at G-10 is as in the original."
+   },
+   "summary": "The drawing is right: all five ways that are gone here are closed, and the rest follows the original. Two names that came over from the original are wrong in this zone: Dynamis - Buburimu names a way into the map itself, and Abyssea - Attohwa a maw that this zone's data does not have."
   }
  ],
  "findings": [
@@ -402,6 +422,66 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-tb7e8e runs along the fence at y 1104 to (1162,1105) and meets wall-te83aa there; floor and walls south of it are gone, with nothing paler left."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "I-9/b1",
+   "box": [
+    1146,
+    1093,
+    1304,
+    1215
+   ],
+   "ids": [
+    "dynamis-buburimu"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 6,
+   "raised": 0,
+   "title": "The map names a way into itself at I-9",
+   "text": "The label dynamis-buburimu, \"Dynamis - Buburimu\" with its leader and dot at (1150,1097), came over from the original, where it names the way from Buburimu Peninsula into Dynamis (N-02). This map is Dynamis - Buburimu itself: its link goes to zone 40, its own zone. A player reads it as a way on to another place, and the leader runs over the wall that closes I-9 onto the empty land behind. The game differs here: the brief's table of exits has no way into zone 40, only Buburimu Peninsula (118) at the marker (1142,1110). Right: the label and its leader are gone from labels.json, with nothing in their place; your handoff i9-closed-at-fence says too that no name belongs there. The wall and the road stay as they are.",
+   "history": [
+    {
+     "loop": 6,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "F-7/b3",
+   "box": [
+    572,
+    769,
+    753,
+    923
+   ],
+   "ids": [
+    "teleport.maw_abyssea_right:215"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 6,
+   "raised": 0,
+   "title": "The map names a maw to Abyssea that its data does not have",
+   "text": "The label teleport.maw_abyssea_right:215, \"Abyssea - Attohwa\" with its leader and dot at (749,919), came over from the original, where it names the Cavernous Maw of Buburimu Peninsula (N-02). This zone's data has no such teleport: the brief's tables of exits and markers, exits.json and features.geojson list none, only the dynamis_threshold at I-9, and the game map, the texture and the 3D view show nothing at the spot but ground and rock. So the name promises a way out that is not here (T-04: an event is drawn as it is in the event). Right: the label and its leader are gone from labels.json, with nothing in their place.",
+   "history": [
+    {
+     "loop": 6,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
