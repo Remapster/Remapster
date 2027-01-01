@@ -1,6 +1,10 @@
 # Review r0, Fort Ghelsba (141/0), regeneration ticket
 
-All 24 cells were looked at. One finding, low, for the decorator: the word Elevator has the type `building`; E-10 asks for `door`. F001 (height tones) is accepted. The remark south-exit-arrow-off-terrace is followed.
+All 24 cells were looked at again, and the routes walked on the new map.
+
+**The ticket is done.** Elevator has the type `door` now: small, slanted and pale (E-10). F002 is fixed. The decorator looked for a place nearer the lift and found none; `labelspot` agrees. The word and its leader stay where they were.
+
+Nothing new was found, and no finding is open. F001 (height tones) stays accepted; the remark south-exit-arrow-off-terrace is still followed.
 
 ## Routes
 
@@ -14,9 +18,9 @@ All 24 cells were looked at. One finding, low, for the decorator: the word Eleva
 
 ## Unsure
 
-- **Drops (H-6, H-7, I-6, J-6).** `stops.geojson` has drops from the terraces to the yards below. At the three spots I looked at in 3D a palisade stands along the edge, and the data has walls along most of the rest. So I asked for no red arrow. Nobody has tried it in the game; I did not look at every metre of the edge.
+- **Drops (H-6, H-7, I-6, J-6).** `stops.geojson` has drops from the terraces to the yards below. At the three spots looked at in 3D in the run of 2026-12-30 (not again in this review) a palisade stands along the edge, and the data has walls along most of the rest. So I asked for no red arrow. Nobody has tried it in the game; I did not look at every metre of the edge.
 - **South exit (H-10).** The arrow ends at y 1255, not at about 1275 as the remark says, because Map #1 now stands under the name. I count that as followed.
-- **Leader of Elevator (H-6, H-7).** It crosses four lines, where N-11 allows its own building and one more. No nearer free place was found, also not for the smaller type.
+- **Leader of Elevator (H-6, H-7).** It still crosses four lines, where N-11 allows its own building and one more. I accept it, as every nearer box crosses a wall or a grid line, or would only be about 13 px closer with the same four lines crossed. An editor may see it otherwise.
 - **Height tones.** The upper terrace (60 yalm) and the top one (84) are nearly the same colour.
 - **Watchtowers.** 13 of 14 are drawn; the one at 992,1208 is left out over the tunnel's dashes. The game map draws none.
 
