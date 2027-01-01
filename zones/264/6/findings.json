@@ -32,6 +32,40 @@
     "I-11": "loop path open down to the south way, mound joined to the island, trees clear of the lines"
    },
    "summary": "A clear map of forest paths: all five ways to the other maps are open, every part can be reached, and the banks follow the height map. The hollow tree and the wood read well. One blemish: the east side of the fallen log stands too far east."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:20Z",
+   "reviewed": {
+    "decor.svg": "407ff8cef5ddc191af8ee56deff6e4063126dffa",
+    "drawing.svg": "f89b93c7c39ca4acc1f2d9303121ddfe9561994d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "97547474260236136949a16040b2449a258e5563"
+   },
+   "coverage": {
+    "G-6": "wood stands clear of the bank; the bay at c4 to d4 is closed, no way north is lost",
+    "F-7": "only wood at the edge; the west way fades out at d1 as it should",
+    "G-7": "the west way to 264/4 is open between two clean walls, the wood keeps off the floor",
+    "H-6": "the north way to 264/4 is open and fades out; the top of the hollow tree is whole",
+    "H-7": "the ways from west, north and the hollow tree meet in open floor; the tree's outline joins the bank on both sides",
+    "I-7": "the east side of the hollow tree and the bank are closed, the wood stands clear of them",
+    "G-8": "the dead-end bay and the narrow way south are clear; _pe2's box only reaches into the banks, the way is open; the log's west side joins the bank",
+    "H-8": "wall-3 and the log's east half moved west onto the wood and join the bank; the way between the sides is open; _7b5 stands free in the clearing",
+    "G-9": "the west way to 264/0 is open and fades out, the bank south of it joins on",
+    "H-9": "the large clearing is closed but for its ways, the way south past _pe3 is open",
+    "I-9": "wood, with the closed east bank of the way south just inside the west edge; no opening is missing",
+    "H-10": "the lower clearing, the fork round the island and the way past _pe4 are open; _pe4's box only reaches into the banks",
+    "G-11": "only wood and the faded end of the west way to 264/9",
+    "H-11": "the west way to 264/9 and the south way to 264/9 are open and fade out, the banks join",
+    "I-10": "the loop round the island is open all the way, its outer bank closed; the island has no floor",
+    "I-11": "the loop comes back to the south way clear of trees, the outer bank is closed"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed",
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The ticket's change is on the map: the east side of the fallen log moved about 4 px west, and its outer line and fill moved with it. All five ways to the other maps are open, every part can be reached, and nothing else needs a change."
   }
  ],
  "findings": [
@@ -50,7 +84,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The east side of the fallen log stands about 6 px too far east",
@@ -72,6 +106,13 @@
      "changed": [
       "wall-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-3 now runs at x 962, 964, 966.4 and 968.8 on y 1036, 1040, 1044 and 1048, along the inner foot of the wood in the texture map, and still joins the bank at its north end. In the height map the high part of the wood begins at x 963.5 on y 1036. The 4 px are the small end of what was asked, and the texture map bears them out. log-east and log-east-fill moved with it, and the way between the two sides reads as open."
     }
    ]
   }
