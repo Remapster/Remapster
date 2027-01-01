@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d22819cad7d3a7156e0c7a55ab794ede544844e1",
+    "drawing.svg": "c4cb6cbe2cfe8770afe3f2cd756ded7c3f9a9529",
+    "edges.geojson": "dec73961c241dcd9778e66d38e5516c48543b8a4",
+    "features.geojson": "eb749cc91214c2c4b085635fc219905c0a31dac6",
+    "frame.json": "893175703b1992c6723e91c826934cb22a0d7b3c",
+    "trim.json": "20040f555a45cbbe293d1fba15deb96de2b70357",
+    "walkable.geojson": "6dfb14967b139b2fe7551e4cb23e87264aa8d0e6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-stables-name",
-   "text": "The game map prints Chocobo Stables and draws them in gold in the south court. This era's data has no such building (cartographer: no-stables), so neither shape nor name is drawn.",
    "applies_to": {
     "box": [
      1050,
@@ -34,6 +51,8 @@
      1500
     ]
    },
+   "id": "no-stables-name",
+   "text": "The game map prints Chocobo Stables and draws them in gold in the south court. This era's data has no such building (cartographer: no-stables), so neither shape nor name is drawn.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +61,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "house-outlines-drawn",
-   "text": "The pale houses the game map draws behind the street walls are drawn as outlines, traced from the game map, as they are no floor. The shop leaders end in them. They are lines that end on the street wall, with the paper of the land inside.",
    "applies_to": {
     "box": [
      160,
@@ -52,6 +69,8 @@
      1135
     ]
    },
+   "id": "house-outlines-drawn",
+   "text": "The pale houses the game map draws behind the street walls are drawn as outlines, traced from the game map, as they are no floor. The shop leaders end in them. They are lines that end on the street wall, with the paper of the land inside.",
    "for": [
     "reviewer",
     "cartographer"
@@ -61,8 +80,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tents-for-stalls",
-   "text": "The game map draws six gold stalls. This era has four tents instead; they are drawn in gold in their own shape and place.",
    "applies_to": {
     "box": [
      900,
@@ -71,6 +88,8 @@
      1110
     ]
    },
+   "id": "tents-for-stalls",
+   "text": "The game map draws six gold stalls. This era has four tents instead; they are drawn in gold in their own shape and place.",
    "for": [
     "reviewer"
    ],
@@ -79,8 +98,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "leaders-over-the-street",
-   "text": "Raimbroy's Grocery and the South Auction House lie on land with street all round, so each leader has to cross both edges of a street. The leader of Raimbroy's Grocery goes round by the north; on the game map it crosses many more lines.",
    "applies_to": {
     "box": [
      560,
@@ -89,6 +106,8 @@
      1400
     ]
    },
+   "id": "leaders-over-the-street",
+   "text": "Raimbroy's Grocery and the South Auction House lie on land with street all round, so each leader has to cross both edges of a street. The leader of Raimbroy's Grocery goes round by the north; on the game map it crosses many more lines.",
    "for": [
     "reviewer"
    ],
@@ -97,8 +116,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "fountain-water",
-   "text": "The data has water in the basin of the fountain, and the floor is not cut out there. The basin is therefore coloured on the landmarks layer, over the floor. The 3D view shows no clear water surface.",
    "applies_to": {
     "box": [
      1518,
@@ -107,17 +124,17 @@
      824
     ]
    },
+   "id": "fountain-dry",
+   "text": "The data has a water flag in the basin of the fountain, but the 3D view shows bare stone and the game map has no water colour there. The basin has the paper colour (F001).",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "court-names-small",
-   "text": "Westgate and Eastgate are one type smaller and turned along their courts, on the lawn: in full size, or level, they cross a wall or a grid line.",
    "applies_to": {
     "box": [
      736,
@@ -126,12 +143,32 @@
      1326
     ]
    },
+   "id": "court-names-small",
+   "text": "Westgate and Eastgate are one type smaller and turned along their courts, on the lawn: in full size, or level, they cross a wall or a grid line.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "shut-gates-no-gate-lines",
+   "applies_to": {
+    "box": [
+     1136,
+     920,
+     1168,
+     945
+    ]
+   },
+   "text": "The gates _282, _283 and _288 stand shut in the 3D view. The data I have does not say whether examining one opens it, so the cartographer's wall line stays (E-01) and I add no lines of R-03, no name and no arrow (ticket-2026-12-31). The same holds at (1152, 1424) and (803, 1258).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -150,6 +187,24 @@
    "outputs": {
     "decor.svg": "9f7cc69ab666e435b8870e65acfc07610910cb34",
     "labels.json": "812c6190fe88b95a113a438dd01f4e208ab61bbc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d22819cad7d3a7156e0c7a55ab794ede544844e1",
+    "drawing.svg": "c4cb6cbe2cfe8770afe3f2cd756ded7c3f9a9529",
+    "edges.geojson": "dec73961c241dcd9778e66d38e5516c48543b8a4",
+    "features.geojson": "eb749cc91214c2c4b085635fc219905c0a31dac6",
+    "frame.json": "893175703b1992c6723e91c826934cb22a0d7b3c",
+    "trim.json": "20040f555a45cbbe293d1fba15deb96de2b70357",
+    "walkable.geojson": "6dfb14967b139b2fe7551e4cb23e87264aa8d0e6"
+   },
+   "outputs": {
+    "decor.svg": "75091223277302d85a664dc4d6d036f5e172e9c7",
+    "labels.json": "3ff013d2dea44154b596acbf2973c950c4651cd8"
    }
   }
  ]
