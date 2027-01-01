@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -134,7 +134,39 @@
     "decorator:ticket-2026-12-31",
     "decorator:stream-drops"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "b2ca197965726c8b8db06239f94bd05c2374c1a1",
+      "drawing.svg": "5a52ff16903080478c3dd0a4ff07724faaf4c134",
+      "labels.json": "6aedf3d11b92484f301e45d2cf8c592bbe861366",
+      "map.svg": "8003f221778dd37573b8f34ac4cc7b92b97431e1"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "C-8/b3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The neck west of Skyrend looks open, but boulders close it"
+      }
+     ],
+     "remarks": {
+      "decorator:stream-drops": "83bcdcad27b6",
+      "decorator:ticket-2026-12-31": "6e89b910024e"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -171,6 +203,11 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 2 started: regeneration ticket #1868; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
