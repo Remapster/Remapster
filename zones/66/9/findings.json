@@ -102,6 +102,37 @@
     "G-11": "way to 66/8 open, dashed under its door and fading"
    },
    "summary": "The caves, both yards, the bridges, the pool and all five passages are right and open where people walk. Nothing the ticket asks for is done yet: the sides of the hut's deck still cross the terrace way (F001), and trees 1, 2 and 6 still stand over ledges and a plank corner, as does tree 3. Each tree has a clear spot within 25 px."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T04:48Z",
+   "reviewed": {
+    "decor.svg": "3008143dab0d04a9b1bde416a385ee32d077aafc",
+    "drawing.svg": "f9e7111e1def1ac51a27413571b96b4c192182b4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8963c625c7504aefacfd8808bb932ba161ffb3ed"
+   },
+   "coverage": {
+    "F-7": "unchanged beside G-7; west room and its ways open and whole",
+    "G-7": "tree-1 stands clear, the end of ledge-137 and the ramp gap show; the trunk outline went along",
+    "H-6": "unchanged side way and dead end, whole",
+    "I-6": "unchanged; way and widening open to I-7",
+    "H-7": "tree-4 now clear of ledge-140, bridges and planks join",
+    "I-7": "raised corner, ledge-145 and the mound ledge all show; tree-2 and tree-3 stand close one above the other but do not touch",
+    "F-8": "unchanged; way to 66/8 and the cave way open",
+    "G-8": "unchanged; cave ways, room and planks join",
+    "F-9": "unchanged; way to 66/8 open and fading",
+    "G-9": "tree-6 clear: ledge-166, ledge-86, the outer wall and the planks all show",
+    "H-8": "tree-4 clear with its foot on its outline; of the deck only a faint west side is left",
+    "I-8": "terrace way reads open from the ramp to the planks, the east side of the deck is gone; way to 66/10 open",
+    "H-9": "ledge-166 free of the crown from end to end; winding way unchanged and open",
+    "G-10": "the trunk outline of tree-6 stands close to ledge-114 but apart from it; corner and way south whole",
+    "H-10": "yard mouth, way south and dead end unchanged and open",
+    "G-11": "unchanged; way to 66/8 open and fading",
+    "I-10": "unchanged; way to 66/6 open, dashed under its door"
+   },
+   "summary": "The map has what the ticket asks for. All trees stand clear of every line, their trunk outlines went along, and the terrace way past the hut's deck reads open. The caves, yards, bridges, pool and all five passages are as they were. No new findings."
   }
  ],
  "findings": [
@@ -120,7 +151,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The sides of the hut's deck look like bars across the terrace",
@@ -149,6 +180,13 @@
      "changed": [
       "hut-deck"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The east side and the front of hut-deck are gone; the west side at x 1079 is a faint line, no stronger than the plank edges. The terrace reads open from the ramp to the planks, and the reach check no longer counts the strip as closed."
     }
    ]
   },
@@ -171,7 +209,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Four trees hide ledges, a wall and a plank corner",
@@ -197,6 +235,13 @@
       "tree-4",
       "tree-6"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "tree-1, tree-2, tree-3, tree-4 and tree-6 are moved. Measured against drawing.svg, each crown is 2.2 px or more from every line but its own trunk outline. The ledge ends, the raised corners and the planks all show."
     }
    ]
   },
@@ -218,7 +263,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Trunk outlines must go along with the trees that move",
@@ -244,6 +289,13 @@
       "wall-14",
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-9, wall-10, wall-11 and wall-14 and their openings in floor-1 moved with the trees; each tree has its foot in its outline, and no outline is left alone."
     }
    ]
   }
