@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "fe1b536b48582740be4415cb3781f5d623242c5e",
+    "edges.geojson": "ec98ba407bd838732d3d4295d8217bb320640ebf",
+    "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+    "frame.json": "08bd74793e9d8a450433e2d899776c584e344b6e",
+    "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+    "walkable.geojson": "1412050fbc3a7f9ab1eb1f16814f0eedd1fd586c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -315,21 +333,21 @@
   {
    "applies_to": {
     "box": [
-     930,
-     580,
-     1215,
-     1155
+     586,
+     540,
+     1560,
+     1692
     ]
    },
-   "id": "low-drops",
-   "text": "Five low drops of 1.6 yalm in the open fields are drawn as short ledges. The shorter ones of the same kind, under 12 px, are left out: they read as specks.",
+   "id": "field-steps",
+   "text": "The 24 short open ledges in the fields (ledge-20 to ledge-43) are curved rock steps of 2.5 to 3.7 yalm with a sheer face (F005). People walk round each, so none closes a way and none needs a red arrow. Left out on purpose: the lower steps of about 2 yalm and less, a few higher ones under 12 px, and the free-standing stone walls about 1.6 yalm high (F006, W-08).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -377,6 +395,22 @@
    },
    "outputs": {
     "drawing.svg": "559230c0844723f5d5e08f1b22e3b680868f49a2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "fe1b536b48582740be4415cb3781f5d623242c5e",
+    "edges.geojson": "ec98ba407bd838732d3d4295d8217bb320640ebf",
+    "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+    "frame.json": "08bd74793e9d8a450433e2d899776c584e344b6e",
+    "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+    "walkable.geojson": "1412050fbc3a7f9ab1eb1f16814f0eedd1fd586c"
+   },
+   "outputs": {
+    "drawing.svg": "86aead762afe88c76373a9f3d5dad1920b958720"
    }
   }
  ]
