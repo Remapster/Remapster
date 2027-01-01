@@ -1,17 +1,16 @@
-# Cirdas Caverns, 270/2, round r0
+# Cirdas Caverns, 270/2, round r0 (regeneration ticket)
 
-Nothing is added to the floorplan: `decor.svg` has no shapes and `labels.json` no labels.
+One name is added. `decor.svg` is unchanged and still has no shapes.
 
-- **Game map**: looked over whole. It draws the cave's outline and its rock islands, and prints only the title, which mapgen adds.
-- **Water**: none in the data. The dark patches on the tunnel floors are grey rock; I looked at the largest group in 3D (H-7, I-7).
-- **Stairs**: none. The floor rises and dips gently, with no lines across it in the texture.
-- **Landmarks and decorations**: none on the game map. Roots on the walls, hanging plants and small mushrooms are left out, as L-09 asks for roots.
-- **Exits**: the brief lists none, so there are no exit labels.
-- **Remarks and findings**: none this round.
+- **ticket-2026-12-31**: done. "Ra'Kaznar Inner Court" stands beside the teleport in H-6, type door, in two lines, just right of the small north chamber. It is 8 px clear of the wall, lies between two grid lines and needs no leader.
+- **Findings**: none this round.
+- **The rest of the map**: left as it was. The earlier session found no water, stairs or landmarks to draw.
 
-The preview was compared with the game map over the whole cave (F-5 to J-10).
+## Unsure: please check
 
-## Unsure
+**Does this teleport lead to Ra'Kaznar Inner Court, or do people only arrive at it?** N-02 gives a teleport to another zone its name, and a place of arrival none. The sources here disagree:
 
-- The two warps are small crystals in the north and south-west chambers, the only ways in or out. The guide has no sign for warps yet (P-01), so I left them out. If the editors want them, the `crystal` stencil would fit.
-- One marker, `zone_from_2` at (721, 1423), lies outside the cave. I took it as a marker only and drew nothing for it.
+- The brief's table of exits marks (989, 764) as "people only arrive here", and the teleport at (922, 1210) in G-9 as "people only leave here", to Yorcia Weald.
+- `features.geojson` has the marker `zone_to` for Ra'Kaznar Inner Court at (989, 764), and `zone_from_2` for Yorcia Weald at (721, 1423), outside the cave.
+
+Both were set by hand, and nothing here settles it. I followed the ticket. If the brief is right, the name in H-6 should go and "Yorcia Weald" should stand beside (922, 1210) instead. I did not add that one, as the ticket says nothing else is to change. It is in `handoff.json` as `teleport-direction`.
