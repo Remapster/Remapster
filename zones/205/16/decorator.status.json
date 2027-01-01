@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -76,6 +76,25 @@
     "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
     "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "bc6d633448820bc2adbf5ca2d324c31bd662540b",
+    "drawing.svg": "1ef843d25077a623d64db241326d401d52dacaae",
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -116,7 +135,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "crater-arrow",
    "applies_to": {
     "box": [
      950,
@@ -125,7 +143,8 @@
      935
     ]
    },
-   "text": "Remark no-drop-ring: the ring ledge has no arrows on purpose, as nobody can drop there. The one arrow in the crater, drop.tunnel-mouth, stays: people drop from the mouth of the lower tunnel (-40) to the crater floor. It runs to the southwest, so that its tail lies on the small terrace and its head clear of the lava. The game map does not have it (E-09).",
+   "id": "crater-arrow",
+   "text": "Remark no-drop-ring: the ring ledge has no arrows at the southwest and southeast on purpose, as nobody can drop there. Its one exception is drop.ring-terrace (see ring-arrow-h7). drop.tunnel-mouth stays as it was: people drop from the mouth of the lower tunnel (-40) to the crater floor. It runs to the southwest, so that its tail lies on the small terrace and its head clear of the lava. The game map does not have it (E-09).",
    "for": [
     "reviewer"
    ],
@@ -134,7 +153,24 @@
    "at": "2026-12-31"
   },
   {
-   "id": "tunnel-arrow-i4",
+   "id": "ring-arrow-h7",
+   "applies_to": {
+    "box": [
+     1000,
+     848,
+     1052,
+     912
+    ]
+   },
+   "text": "Remark ring-to-terrace-h7: drop.ring-terrace is a small red one-way arrow (size 0.4) across the closed rim line, in the gap of the unseen wall between x 1019 and 1030. People drop there from the ring (-21) to the terrace of the lower tunnel (-41). Both arrows fit, so drop.tunnel-mouth did not move. The game map does not have it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      1136,
@@ -143,6 +179,7 @@
      534
     ]
    },
+   "id": "tunnel-arrow-i4",
    "text": "Remark tunnel-drop-i4: drop.tunnel-i4 crosses ledge-910 and points east, at the place and size the remark gives, though the ground further east is higher.",
    "for": [
     "reviewer"
@@ -152,7 +189,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "tunnel-arrow-i11",
    "applies_to": {
     "box": [
      1156,
@@ -161,6 +197,7 @@
      1448
     ]
    },
+   "id": "tunnel-arrow-i11",
    "text": "Remark tunnel-drop-i11: drop.tunnel-i11 crosses ledge-911 and points east, at the place and size the remark gives. The ledge bends to the southeast there, so the lower barb of the head touches its line, which fades under the arrow.",
    "for": [
     "reviewer"
@@ -170,7 +207,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "no-arrow-j11",
    "applies_to": {
     "box": [
      1270,
@@ -179,6 +215,7 @@
      1432
     ]
    },
+   "id": "no-arrow-j11",
    "text": "The bank at J-11 (ledge-916) has no red arrow on purpose: its west end is open, and people find a way back up there.",
    "for": [
     "reviewer"
@@ -256,6 +293,24 @@
    },
    "outputs": {
     "decor.svg": "5fd3fd40f662b397fd20aab9bf48e7d3dc195c04",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "bc6d633448820bc2adbf5ca2d324c31bd662540b",
+    "drawing.svg": "1ef843d25077a623d64db241326d401d52dacaae",
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   },
+   "outputs": {
+    "decor.svg": "d6c54c0d146f27c177c1d9c556784c0843828fb6",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
