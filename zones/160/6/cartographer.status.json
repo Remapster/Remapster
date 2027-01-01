@@ -19,50 +19,125 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "12464aaaed38752f94aced80c9a5c37202750906",
+    "edges.geojson": "813728fdf0e05a2f94972305d60e2b97c2d2920e",
+    "features.geojson": "d735801510d9503400319dd0136fedd315a445ed",
+    "frame.json": "32fb54387845f96be423d2c63c2ed9c8d0d5c201",
+    "trim.json": "406539ffd157d1a106e5b1e903090a56fea98290",
+    "walkable.geojson": "220fb1e2d648e4751a7ca3c2b29cf03d9d0082d1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "stream-bed",
-   "text": "The dark pebbled bed in the north-east of the cave and along the east tunnel is drawn as plain low floor. The way to the exit runs along it, and neither the model nor the game map shows water there. The six small dark hollows west and south of it are plain floor too.",
+   "id": "water",
+   "applies_to": {
+    "box": [
+     964,
+     860,
+     1228,
+     1084
+    ]
+   },
+   "text": "The water in the north-east of the cave, along the east tunnel and on past the exit is cut out of the floor and waits for its rm-f-pond fill (ticket-2026-12-31, W-12). Without the fill it looks like bare paper. Its edges are wall-2 (the shore people wade from, data-landing), wall-3, wall-4 and wall-5 (the banks); between them, at (967,965) to (995,960), (1064,957) to (1086,961) and (1088,1052) to (1082,1082), it reaches the rock wall. Past the exit it runs between wall-4 and wall-5 up to y 862 to 867; tried with a trial fill, compose fades it there with the walls. The entries stream-bed and banks-left-out of the last run no longer hold.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ponds",
    "applies_to": {
     "box": [
      928,
-     942,
-     1152,
-     1120
+     986,
+     1062,
+     1122
     ]
    },
+   "text": "Four hollows are ponds and need the same fill: wall-6, wall-7, wall-8 and wall-9, closed outlines with the floor cut out. Their floor is nearly level with the ground round them, so they have the light shore line (data-landing) and no full wall line. Two more of about 9 square yalms each, at (966,1011) and (1037,1082), are left as plain floor: in the preview they were only specks.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "banks-left-out",
-   "text": "Left out on purpose: the edge of the narrow banks along the stream bed. The banks are mostly about 2 yalms wide and drop 1.1 to 1.4 yalm, just over the climb. Tried in the preview, their line stood 5 to 8 px inside the rock wall and read as a second wall. The game map draws none. svgq finish still lists these drops.",
+   "id": "exit-in-water",
    "applies_to": {
     "box": [
-     996,
-     942,
-     1152,
-     1056
+     1136,
+     940,
+     1168,
+     980
     ]
    },
+   "text": "The exit to Cloister of Tides (1152,960) and the spot where people arrive (1141,961) lie in the water, so the drawn floor does not hold these points. That is right: people wade along the tunnel. No line crosses it. The home point (1097,963) stands on the north bank and is on floor.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "niches",
-   "text": "The two small bays at (985, 950) and (1098, 1062) are blind holes in the rock wall, raised above the stream bed. Nobody walks in them. They are drawn as bays because the game map draws them so. They are neither exits nor passages and need no label.",
+   "id": "north-bank",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     990,
+     954,
+     1068,
+     988
+    ]
+   },
+   "text": "The small bank at the north wall is cut off from the other floor by water. People wade past it, so it is no mistake.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bank-edges",
+   "applies_to": {
+    "box": [
+     994,
+     862,
+     1228,
+     1054
+    ]
+   },
+   "text": "The banks are 5 to 11 px wide and stand 1 to 3 yalms over the water. Their edge is the shore of the water, drawn with the thin rm-s-water_edge without data-landing, as people do not simply wade up there. It is no second wall.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "niches-gone",
    "applies_to": {
     "box": [
      974,
@@ -71,32 +146,33 @@
      1074
     ]
    },
+   "text": "The two small bays at (985,950) and (1098,1062) are left out now, though the game map draws them: they are blind burrows in the rock that nobody can enter (W-05, W-07, 2026-12-30). The wall runs straight past them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "east-exit-way",
-   "text": "The exit is at (1152, 960), inside the tunnel. The way past it is in context, round the bend to the north as on the game map, and marked as not covered: it is the same open tunnel. Its end is slanted so that both sides fade out together. The model goes on further, to a cut at (1152, 832), which is left out. The generated exit arrow points east from about (1244, 960), outside the tunnel, while the way itself turns north there: please check the arrow and the label.",
    "applies_to": {
     "box": [
      1152,
-     866,
+     856,
      1330,
      980
     ]
    },
+   "text": "The way past the exit is in context, round the bend to the north as on the game map. Both sides now fade over the same stretch, from about y 925 to y 870. The floor ends at y 868 on the west and y 860 on the east on purpose: with level ends compose faded the east side earlier. The middle of the way at its end is about x 1216. The preview's exit arrow points east from about (1244,960), outside the tunnel: F002 is the decorator's.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -113,6 +189,22 @@
    },
    "outputs": {
     "drawing.svg": "2b6db4dec0c5b51f7ac59d10f10f217daa2db28d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "12464aaaed38752f94aced80c9a5c37202750906",
+    "edges.geojson": "813728fdf0e05a2f94972305d60e2b97c2d2920e",
+    "features.geojson": "d735801510d9503400319dd0136fedd315a445ed",
+    "frame.json": "32fb54387845f96be423d2c63c2ed9c8d0d5c201",
+    "trim.json": "406539ffd157d1a106e5b1e903090a56fea98290",
+    "walkable.geojson": "220fb1e2d648e4751a7ca3c2b29cf03d9d0082d1"
+   },
+   "outputs": {
+    "drawing.svg": "159982504a75120b0ee9a0a2cffec808705d7240"
    }
   }
  ]
