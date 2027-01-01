@@ -1,16 +1,9 @@
-# Ghoyu's Reverie, 129/10, round r0
+# Ghoyu's Reverie, 129/10, round r0 of the run for the ticket of 2026-12-31
 
-There was no feedback and no finding.
+- **ticket-2026-12-31, F001**: done. The ledge on the west side of the raised floor (ledge-t0e3f5, G-8) ends at (903, 1073), where its drop ends. Its last piece across the foot of the south slope is gone. The opening there is now 10 px wide between the lines, before 7 px.
+- Nothing else in the drawing changed. In the handoff only the place of this opening is new.
 
-- Walls: from the traced lines, all natural, as the ground is rock throughout. The gaps the surveyor named are closed by hand.
-- Floor: one piece on level 0. The three small pieces of level 1 are tops of stones and are not drawn.
-- Passages: all ten are open, each with 32 px of floor beyond.
-- Tunnel south of the middle chamber: a ledge across it, about 6 yalms high.
-- Raised floor in the west chamber: ledges, with openings at the two slopes, east and south. This differs from the surveyor's note, which has the slope on the north-east; heights and 3D view show a sheer face there.
-- Clefts: three pits in their true outline. The game map has thin cracks.
-- Left out on purpose: the balanced pillars, single stones, the wedged stones in the clefts, the wall shelves.
-
-## Unsure
+## Still unsure, from the run of 2026-12-28
 
 - The clefts as filled pits are bolder than the cracks of the game map.
 - The two small hollows at the south lip of the middle cleft are part of the pit; the walkable floor data counts them as floor.
