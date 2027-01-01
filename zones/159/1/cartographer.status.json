@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "58d216df5dd9ce420e7b0022b872012f21dec1c7",
+    "edges.geojson": "fd867b4702d6db13b17c8004cd76e662bea9a2fa",
+    "features.geojson": "35f6314a91cac7a3190b5c22b38c37dd28811983",
+    "frame.json": "ea919796ddaf3e31ac984e886008ad2a36af0443",
+    "trim.json": "144d376e5c5add52d052809522fdbbcea4eb6f6f",
+    "walkable.geojson": "5ffe3937beaf54c9aa44b3fd858fa6a43aca1133"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "west-drop",
-   "text": "The line across the west passage is a real drop of 1.9 yalm: the floor broke away, high on the west side (2), low on the east (0). By its height people get down going east and not back up, so it wants a one-way arrow pointing east (E-09). The game map ends the way here with a rounded end; the data goes on to map 159/2.",
    "applies_to": {
     "box": [
      640,
@@ -50,6 +66,8 @@
      1426
     ]
    },
+   "id": "west-drop",
+   "text": "The line across the west passage is a real drop of 1.9 yalm: the floor broke away, high on the west side (2), low on the east (0). By its height people get down going east and not back up, so it wants a one-way arrow pointing east (E-09). The game map ends the way here with a rounded end; the data goes on to map 159/2.",
    "for": [
     "decorator",
     "reviewer"
@@ -59,14 +77,33 @@
    "at": "2026-12-27"
   },
   {
-   "id": "garden-pond",
-   "text": "The bare paper between the garden's outer wall and the thin line is the pond: fill it with water. The thin line (rm-s-water_edge) is the shore of the raised way, the bridge and the round island, already drawn, so no second pond edge is needed. Not on the game map. Drops reported in it are roots and plants.",
    "applies_to": {
     "box": [
      708,
      1116,
      828,
-     1306
+     1312
+    ]
+   },
+   "id": "garden-pond",
+   "text": "The bare paper between the garden's outer wall and the thin line is the pond: fill it with water. The thin line (wall-28, rm-s-water_edge) is the shore of the raised way, the bridge and the round island, already drawn, so no second pond edge is needed. At the south it now ends on the two ledges, at (742,1304) and (794,1304). From there the pond's edge follows the ledges: (742,1304), (741,1303), (736,1299), (723,1299), and mirrored (794,1304), (795,1303), (800,1299), (813,1299). The old points at (742,1305) and (794,1305) are gone. Not on the game map. Drops reported in it are roots and plants.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "garden-bank-ledges",
+   "text": "New, by the remark garden-bank-ledge: ledge-29 (west) and ledge-30 (east) stand on the bank's edge, bank about 0, walkway about -1.5. Both end free at y 1312 on purpose: south of it the ground slopes smoothly and people walk up and down there, so lint's two loose ends are meant. No arrow is needed, as the slope leads back up in the same hall (E-09).",
+   "applies_to": {
+    "box": [
+     716,
+     1290,
+     820,
+     1322
     ]
    },
    "for": [
@@ -75,11 +112,9 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "stairs",
-   "text": "Stairs, left as plain floor: G-6 from (896,816) up round the corner at (896,768) to (846,768); I-7 from (1203,896) up round the corner at (1152,896) to about (1152,846); K-3 from (1408,435) up round the corner at (1408,384) to (1357,384); west passage, x 595 to 618, climbing east. The garden's floor also slopes down from y 1325 to 1312.",
    "applies_to": {
     "box": [
      576,
@@ -88,6 +123,8 @@
      1421
     ]
    },
+   "id": "stairs",
+   "text": "Stairs, left as plain floor: G-6 from (896,816) up round the corner at (896,768) to (846,768); I-7 from (1203,896) up round the corner at (1152,896) to about (1152,846); K-3 from (1408,435) up round the corner at (1408,384) to (1357,384); west passage, x 595 to 618, climbing east. The garden's floor also slopes down from y 1325 to 1312.",
    "for": [
     "decorator"
    ],
@@ -96,8 +133,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exits-end-at-zone-lines",
-   "text": "The three ways to Yhoator Jungle stop at their zone lines (y 690, y 817, x 1331), with a short way past. The data has more floor beyond: stairs in F-5 and I-6, and the winding upper corridor in I-3/J-3. The zone line fills the corridor's whole width, so nobody walks there in this zone. The game map ends both of its exits at the same spots.",
    "applies_to": {
     "box": [
      640,
@@ -106,6 +141,8 @@
      830
     ]
    },
+   "id": "exits-end-at-zone-lines",
+   "text": "The three ways to Yhoator Jungle stop at their zone lines (y 690, y 817, x 1331), with a short way past. The data has more floor beyond: stairs in F-5 and I-6, and the winding upper corridor in I-3/J-3. The zone line fills the corridor's whole width, so nobody walks there in this zone. The game map ends both of its exits at the same spots.",
    "for": [
     "decorator",
     "reviewer"
@@ -115,8 +152,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "doors-narrow",
-   "text": "The doorways at (768,923), (768,1350) and (1280,861) have the true width of their doors, narrower than the corridor. The game map draws the first as wide as the corridor and leaves out what lies behind the other two (R-06).",
    "applies_to": {
     "box": [
      755,
@@ -125,6 +160,8 @@
      1351
     ]
    },
+   "id": "doors-narrow",
+   "text": "The doorways at (768,923), (768,1350) and (1280,861) have the true width of their doors, narrower than the corridor. The game map draws the first as wide as the corridor and leaves out what lies behind the other two (R-06).",
    "for": [
     "reviewer"
    ],
@@ -162,6 +199,22 @@
    },
    "outputs": {
     "drawing.svg": "460aef2f21f8aacad8e5085ff070f2f5d96c0774"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "58d216df5dd9ce420e7b0022b872012f21dec1c7",
+    "edges.geojson": "fd867b4702d6db13b17c8004cd76e662bea9a2fa",
+    "features.geojson": "35f6314a91cac7a3190b5c22b38c37dd28811983",
+    "frame.json": "ea919796ddaf3e31ac984e886008ad2a36af0443",
+    "trim.json": "144d376e5c5add52d052809522fdbbcea4eb6f6f",
+    "walkable.geojson": "5ffe3937beaf54c9aa44b3fd858fa6a43aca1133"
+   },
+   "outputs": {
+    "drawing.svg": "9dd1e979be68d8cc628db2cdf8398a48a226b25c"
    }
   }
  ]
