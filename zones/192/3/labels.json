@@ -29,6 +29,37 @@
       "note": "gamemap: printed at (1537, 993); exits.json: the exit label compose generates (rid:z5ca>z37f). On one line, as printed; the arrow starts past the end of the drawn way",
       "style": "label.exit",
       "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1048,
+          1110
+        ]
+      },
+      "id": "place.three-mage-gate",
+      "label": {
+        "align": "right",
+        "offset": [
+          -98,
+          -76
+        ],
+        "text": "Three Mage Gate",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "right",
+        "points": [
+          [
+            -76,
+            -76
+          ]
+        ],
+        "shape": "straight",
+        "start": "none"
+      },
+      "note": "feedback: three-mage-gate. The game map prints no name here. The leader ends at the side of the gate, without a dot: the gate is 9 px wide, and a dot or a line on it would hide its yellow",
+      "type": "place"
     }
   ],
   "units": "px"

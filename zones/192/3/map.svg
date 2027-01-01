@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster" width="2048" height="2048" viewBox="0 0 512 512">
-<metadata><rm:mapgen map="192/3" zone="192" map_id="3" file_id="5463" off_x="-368" off_y="-272" scale="2" vectors="1" tool="tools/mapgen compose" drawing="bc2171d25f6b701e" tokens="7bd3bd0e937d16cc" level="none" edge="torn"/></metadata>
+<metadata><rm:mapgen map="192/3" zone="192" map_id="3" file_id="5463" off_x="-368" off_y="-272" scale="2" vectors="1" tool="tools/mapgen compose" drawing="bc2171d25f6b701e" tokens="e6f5816bccc4ee1c" level="none" edge="torn"/></metadata>
 <defs><style id="rm-tokens">/* Generated from assets/style/tokens.json by tools/style/build.py. Change the tokens, not this block. */
 /* Strokes in px at 2048, for stencils and the preview: rm-s-NAME */
 .rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -15,6 +15,7 @@
 .rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
 .rm-s-jump{fill:none;stroke:#9c2f2a;stroke-width:6;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:12.6 6.9}
+.rm-s-barrier{fill:none;stroke:#432206;stroke-width:1.25;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
 .rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
@@ -35,6 +36,7 @@
 .rm-m-slope{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-m-wood{fill:none;stroke:#7e522e;stroke-width:0.375;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
 .rm-m-jump{fill:none;stroke:#9c2f2a;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:3.15 1.725}
+.rm-m-barrier{fill:none;stroke:#432206;stroke-width:0.3125;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-room_below{fill:none;stroke:#432206;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:1.25 0.75}
 .rm-m-grid{fill:none;stroke:#d9d0bb;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-ruler{fill:none;stroke:#b0888a;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
@@ -82,7 +84,11 @@
 .rm-f-wave_green{fill:#86c06c}
 .rm-f-wave_blue{fill:#4672bc}
 .rm-f-wave_purple{fill:#9a6fa8}
+.rm-f-mesh{fill:#dfc796}
+.rm-f-mesh_ground{fill:#a48557}
 .rm-f-one_way{fill:#9c2f2a}
+.rm-f-barrier{fill:#94452e}
+.rm-f-gate_locked{fill:#d8971a}
 .rm-f-one_way_light{fill:#fff3cf}
 .rm-c-paper{stroke:#edd08e}
 .rm-c-floor_built{stroke:#f1daa4}
@@ -123,7 +129,11 @@
 .rm-c-wave_green{stroke:#86c06c}
 .rm-c-wave_blue{stroke:#4672bc}
 .rm-c-wave_purple{stroke:#9a6fa8}
+.rm-c-mesh{stroke:#dfc796}
+.rm-c-mesh_ground{stroke:#a48557}
 .rm-c-one_way{stroke:#9c2f2a}
+.rm-c-barrier{stroke:#94452e}
+.rm-c-gate_locked{stroke:#d8971a}
 .rm-c-one_way_light{stroke:#fff3cf}
 /* Labels in px at 2048: rm-t-NAME */
 .rm-t-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:38px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
@@ -254,13 +264,26 @@
 </g>
 <g id="decorations" inkscape:groupmode="layer" inkscape:label="decorations" clip-path="url(#rm-clip-torn)"><g id="decorations.gen">
 <g id="decorations.gen.stencils"/>
-<g id="decorations.gen.decor"><use id="drop-arrow" href="#rm-one-way" x="278.6" y="261.65" width="12.6" height="4.5" transform="rotate(180 283.55 264.0125)" data-area="east-stairs"/>
+<g id="decorations.gen.decor"><path id="gate-5c8.fill" class="rm-f-gate_locked" d="M262.875,276.8125 L265.125,276.8125 L265.125,278.3125 L262.875,278.3125 Z" data-area="great-hall"/>
+<path id="gate-5c8" class="rm-f-ink" data-name="Three Mage Gate _5c8" d="M262.5,276.4375 L265.5,276.4375 L265.5,276.8125 L262.5,276.8125 Z M262.5,278.3125 L265.5,278.3125 L265.5,278.6875 L262.5,278.6875 Z" data-area="great-hall"/>
+<path id="seal-ring" class="rm-f-ink_deco" d="M261.65,282.4 A2.35,2.35,0,1,1,266.35,282.4 A2.35,2.35,0,1,1,261.65,282.4 Z M261.875,282.4 A2.125,2.125,0,1,0,266.125,282.4 A2.125,2.125,0,1,0,261.875,282.4 Z" data-area="great-hall"/>
+<path id="seal-bows" class="rm-f-ink_deco" d="M262.875,280.475 Q264,281.375,265.125,280.475 L265.25,280.6 Q264,281.65,262.75,280.6 Z M266.23,282.3875 Q264.8875,282.9125,265.105,284.3375 L264.935,284.3825 Q264.65,282.775,266.185,282.2175 Z M262.895,284.3375 Q263.1125,282.9125,261.77,282.3875 L261.815,282.2175 Q263.35,282.775,263.065,284.3825 Z" data-area="great-hall"/>
+<path id="seal-middle" class="rm-f-ink_deco" d="M263.675,282.4 A0.325,0.325,0,1,1,264.325,282.4 A0.325,0.325,0,1,1,263.675,282.4 Z M263.9,281 L264.1,281 L264.1,282.125 L263.9,282.125 Z M265.2625,283.0125 L265.1625,283.1875 L264.1875,282.625 L264.2875,282.45 Z M262.8375,283.1875 L262.7375,283.0125 L263.7125,282.45 L263.8125,282.625 Z" data-area="great-hall"/>
+<path id="seal-white-edge" class="rm-f-ink_deco" d="M261.85,281.675 A0.875,0.875,0,1,1,263.6,281.675 A0.875,0.875,0,1,1,261.85,281.675 Z" data-area="great-hall"/>
+<path id="seal-white" class="rm-f-snow" d="M262,281.675 A0.725,0.725,0,1,1,263.45,281.675 A0.725,0.725,0,1,1,262,281.675 Z" data-area="great-hall"/>
+<path id="seal-white-petals" class="rm-f-ink_deco" d="M262.8125,281.5225 Q263.055,281.4025,263.0375,281.1325 Q262.795,281.2525,262.8125,281.5225 Z M262.8775,281.7625 Q262.9975,282.005,263.2675,281.9875 Q263.1475,281.745,262.8775,281.7625 Z M262.6375,281.8275 Q262.395,281.9475,262.4125,282.2175 Q262.655,282.0975,262.6375,281.8275 Z M262.5725,281.5875 Q262.4525,281.345,262.1825,281.3625 Q262.3025,281.605,262.5725,281.5875 Z" data-area="great-hall"/>
+<path id="seal-black" class="rm-f-ink" d="M264.4,281.675 A0.875,0.875,0,1,1,266.15,281.675 A0.875,0.875,0,1,1,264.4,281.675 Z" data-area="great-hall"/>
+<path id="seal-black-spots" class="rm-f-ink_deco" d="M265.075,281.675 A0.2,0.2,0,1,1,265.475,281.675 A0.2,0.2,0,1,1,265.075,281.675 Z M265.1375,281.15 A0.1375,0.1375,0,1,1,265.4125,281.15 A0.1375,0.1375,0,1,1,265.1375,281.15 Z M265.5925,281.4125 A0.1375,0.1375,0,1,1,265.8675,281.4125 A0.1375,0.1375,0,1,1,265.5925,281.4125 Z M265.5925,281.9375 A0.1375,0.1375,0,1,1,265.8675,281.9375 A0.1375,0.1375,0,1,1,265.5925,281.9375 Z M265.1375,282.2 A0.1375,0.1375,0,1,1,265.4125,282.2 A0.1375,0.1375,0,1,1,265.1375,282.2 Z M264.6825,281.9375 A0.1375,0.1375,0,1,1,264.9575,281.9375 A0.1375,0.1375,0,1,1,264.6825,281.9375 Z M264.6825,281.4125 A0.1375,0.1375,0,1,1,264.9575,281.4125 A0.1375,0.1375,0,1,1,264.6825,281.4125 Z" data-area="great-hall"/>
+<path id="seal-red-edge" class="rm-f-ink" d="M263.125,283.875 A0.875,0.875,0,1,1,264.875,283.875 A0.875,0.875,0,1,1,263.125,283.875 Z" data-area="great-hall"/>
+<path id="seal-red" class="rm-f-one_way" d="M263.275,283.875 A0.725,0.725,0,1,1,264.725,283.875 A0.725,0.725,0,1,1,263.275,283.875 Z" data-area="great-hall"/>
+<path id="seal-red-cross" class="rm-f-snow" d="M264,283.8 Q264.15,283.525,264,283.25 Q263.85,283.525,264,283.8 Z M264.075,283.875 Q264.35,284.025,264.625,283.875 Q264.35,283.725,264.075,283.875 Z M264,283.95 Q263.85,284.225,264,284.5 Q264.15,284.225,264,283.95 Z M263.925,283.875 Q263.65,283.725,263.375,283.875 Q263.65,284.025,263.925,283.875 Z" data-area="great-hall"/>
+<use id="drop-arrow" href="#rm-one-way" x="278.6" y="261.65" width="12.6" height="4.5" transform="rotate(180 283.55 264.0125)" data-area="east-stairs"/>
 </g>
 </g>
 <g id="decorations.art" inkscape:groupmode="layer" inkscape:label="decorations.art"/>
 </g>
 <g id="labels" inkscape:groupmode="layer" inkscape:label="labels"><g id="labels.gen">
-<g id="exit.zone_line:z5ca.arrow" clip-path="url(#rm-clip-torn)"><path class="rm-m-leader" d="M300.80,248.01 L319.05,248.01"/><path class="rm-f-label" d="M323.80,248.01 L316.80,250.51 L318.80,248.01 L316.80,245.51 Z"/></g><use id="labels.glow" xlink:href="#labels.text" href="#labels.text" filter="url(#rm-label-glow)" opacity="0.52" style="mix-blend-mode:screen" clip-path="url(#rm-clip-torn)"/><g id="labels.text" clip-path="url(#rm-clip-torn)"><text id="exit.zone_line:z5ca" class="rm-mt-exit" text-anchor="start"><tspan x="330.30" y="251.69">West Sarutabaruta</tspan></text></g></g>
+<g id="exit.zone_line:z5ca.arrow" clip-path="url(#rm-clip-torn)"><path class="rm-m-leader" d="M300.80,248.01 L319.05,248.01"/><path class="rm-f-label" d="M323.80,248.01 L316.80,250.51 L318.80,248.01 L316.80,245.51 Z"/></g><g id="agent:place.three-mage-gate.leader" clip-path="url(#rm-clip-torn)"><path class="rm-m-leader" d="M262.00,277.50 L243.00,258.50 L239.30,258.50"/></g><use id="labels.glow" xlink:href="#labels.text" href="#labels.text" filter="url(#rm-label-glow)" opacity="0.52" style="mix-blend-mode:screen" clip-path="url(#rm-clip-torn)"/><g id="labels.text" clip-path="url(#rm-clip-torn)"><text id="exit.zone_line:z5ca" class="rm-mt-exit" text-anchor="start"><tspan x="330.30" y="251.69">West Sarutabaruta</tspan></text><text id="agent:place.three-mage-gate" class="rm-mt-area" text-anchor="end"><tspan x="237.50" y="261.65">Three Mage Gate</tspan></text></g></g>
 <g id="labels.art" inkscape:groupmode="layer" inkscape:label="labels.art" clip-path="url(#rm-clip-torn)"/>
 </g>
 <g id="ornaments" inkscape:groupmode="layer" inkscape:label="ornaments" clip-path="url(#rm-clip-torn)"><g id="ornaments.gen">
