@@ -1,8 +1,19 @@
 import json
-json.dump([{"id":"F004","reply":"fixed","text":"One red arrow, one-way-1, now crosses ledge-3 at (1058, 984) and points north to the lower floor. stops.geojson has the drop there as 2.2 yalm down to the north. It is 0.4 of the full size, so floor stays free on both sides. The ledge is unchanged.","changed":["one-way-1"]}],open('out/replies.json','w'),indent=2)
 p='out/report.md'; r=open(p).read()
-r=r.replace("# Decorator, map 79/4, round r0\n","# Decorator, map 79/4, round r1\n\n**F004: fixed.** A small red arrow, one-way-1, crosses ledge-3 at (1058, 984) and points north, down to the lower floor. Nothing else changed in r1; what follows is from r0.\n",1)
-a="- The inner ledges (1.1 to 2.5 yalm) have no one-way arrows: no data here says that people drop down them."
-assert a in r
-r=r.replace(a,"- Of the inner ledges only ledge-3 has a one-way arrow. ledge-6 is a drop in the data too, but has none: people walk round its open end close by (F004).")
+i=r.index("No open findings."); 
+r='''# Decorator, map 79/4, round r1
+
+The floorplan changed in the hollow: the inner hill (wall-8) and the south-east wall (wall-7) follow the hedges now, ledge-3 and ledge-6 each run from the outer wall to the inner hill, and ledge-18 is new. No finding or new remark for the decorator. decor.svg and labels.json are unchanged.
+
+- Both arrows still stand right: one-way-2 crosses ledge-6 at (962, 968), one-way-1 crosses ledge-3 at (1058, 984), each with floor free on both sides. They are now the only sign of the round trip through the north half.
+- The bushes still keep clear of walls and floor. The land freed on the inner hill and in the south-east stays bare: no bush was added.
+
+What follows is from r0.
+
+'''+r[i:]
 open(p,'w').write(r)
+p='out/handoff.json'; h=json.load(open(p))
+for e in h:
+    if e['id']=='ledge-6-arrow':
+        e['text']+=" Since r1 ledge-6 ends at the inner hill, so nobody walks round its end any more."
+json.dump(h,open(p,'w'),indent=2,ensure_ascii=False)
