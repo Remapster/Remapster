@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "8139dee435e10dc19bd0eb260ac5e501e0f17130",
+    "drawing.svg": "a6dbcd5b33d98fb1b8bc07d2426389d773a05e35",
+    "edges.geojson": "9149f5f8743aaa6b0c8c5eae2d90760b2773c963",
+    "features.geojson": "e442773799fde887c7a6cae30f7a000ab8c5966b",
+    "frame.json": "4fb1244c1a64e09cbcc206cccffc4f005b79a974",
+    "trim.json": "b91f78aff8eef8bff2a77b3f326e46e0c3dcbe67",
+    "walkable.geojson": "d43c1296905da2a92f0f103d854d101046b38414"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "boulder-on-ledge",
-   "text": "The ore boulder leans on the rock face, so its fill covers about 43 px of ledge-te31d4 on purpose. Its outline takes the place of the line there.",
    "applies_to": {
     "box": [
      1056,
@@ -34,6 +51,8 @@
      728
     ]
    },
+   "id": "boulder-on-ledge",
+   "text": "The ore boulder leans on the rock face, so its fill covers about 43 px of ledge-te31d4 on purpose. Its outline takes the place of the line there and meets it on both sides. Its inner lines are facets, no ledges (F002).",
    "for": [
     "reviewer",
     "cartographer"
@@ -53,8 +72,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "coast-without-data",
-   "text": "The two pale coast lines coast.west and coast.east follow the south foot of the forest scenery, at about y 866. Between that forest and the garden's rock (x 440 to 460 and 1314 to 1372) the data has no ground, so there the line is a guess. It leaves the north-west end of the cove on land, in case a way goes on there.",
    "applies_to": {
     "box": [
      0,
@@ -63,6 +80,8 @@
      1090
     ]
    },
+   "id": "coast-without-data",
+   "text": "The two pale coast lines coast.west and coast.east follow the south foot of the forest scenery, at about y 866. Between that forest and the garden's rock (x 440 to 460 and 1314 to 1372) the data has no ground, so there the line is a guess. It leaves the north-west end of the cove on land, in case a way goes on there.",
    "for": [
     "reviewer",
     "cartographer"
@@ -72,8 +91,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "stream-dry",
-   "text": "The stream bed north of the pond has no water fill, as neither the water data nor the brief has water there. It has only its stones. The 3D view shows it running to a notch over the pond, so the game may show a waterfall there: a question for the editors.",
    "applies_to": {
     "box": [
      838,
@@ -82,6 +99,8 @@
      688
     ]
    },
+   "id": "stream-dry",
+   "text": "The stream bed north of the pond has no water fill, as neither the water data nor the brief has water there. It has only its stones. The 3D view shows it running to a notch over the pond, so the game may show a waterfall there: a question for the editors.",
    "for": [
     "reviewer"
    ],
@@ -90,8 +109,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "grove-access",
-   "text": "No red arrow stands at the ledge at 1019,675. The pictures show no way up to the grove, and whether players get there is still open (see grove-raised). If they do, it needs floor, an opening and perhaps an arrow.",
    "applies_to": {
     "box": [
      960,
@@ -100,6 +117,8 @@
      730
     ]
    },
+   "id": "grove-access",
+   "text": "No red arrow stands at the ledge at 1019,675. The pictures show no way up to the grove, and whether players get there is still open (see grove-raised). If they do, it needs floor, an opening and perhaps an arrow.",
    "for": [
     "reviewer",
     "cartographer"
@@ -109,8 +128,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "rock-gate-no-mark",
-   "text": "The rock that opens and shuts at 792,979 has no mark of its own: no rule or stencil covers it, and the data does not say when it opens.",
    "applies_to": {
     "box": [
      760,
@@ -119,6 +136,8 @@
      1030
     ]
    },
+   "id": "rock-gate-no-mark",
+   "text": "The rock that opens and shuts at 792,979 has no mark of its own: no rule or stencil covers it, and the data does not say when it opens.",
    "for": [
     "reviewer"
    ],
@@ -127,8 +146,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "sea-rocks",
-   "text": "The two rocks off the beach have pale outlines and no fill. Their tops are at about -1.9 yalm, just under the shore line's height, so they may be awash.",
    "applies_to": {
     "box": [
      840,
@@ -137,6 +154,8 @@
      1316
     ]
    },
+   "id": "sea-rocks",
+   "text": "The two rocks off the beach have pale outlines and no fill. Their tops are at about -1.9 yalm, just under the shore line's height, so they may be awash.",
    "for": [
     "reviewer"
    ],
@@ -160,6 +179,24 @@
    },
    "outputs": {
     "decor.svg": "b174b701205dd1562c2b001f7690dadf3e146d3c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "8139dee435e10dc19bd0eb260ac5e501e0f17130",
+    "drawing.svg": "a6dbcd5b33d98fb1b8bc07d2426389d773a05e35",
+    "edges.geojson": "9149f5f8743aaa6b0c8c5eae2d90760b2773c963",
+    "features.geojson": "e442773799fde887c7a6cae30f7a000ab8c5966b",
+    "frame.json": "4fb1244c1a64e09cbcc206cccffc4f005b79a974",
+    "trim.json": "b91f78aff8eef8bff2a77b3f326e46e0c3dcbe67",
+    "walkable.geojson": "d43c1296905da2a92f0f103d854d101046b38414"
+   },
+   "outputs": {
+    "decor.svg": "cda420b0c42a39f1366de836d850413ae3f735a2",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
