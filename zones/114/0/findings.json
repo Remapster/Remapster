@@ -238,6 +238,44 @@
     "decorator:ticket-2026-12-31": "partly followed: the north arrow now starts outside the cliff and crosses nothing; the leader of the middle Quicksand Caves still ends at 991,998, because labels.json cannot hold an end under the Q, and that is now raised for compose"
    },
    "summary": "The north arrow now stands clear of the cliff, as the ticket asks. The leader of the middle Quicksand Caves is unchanged, because compose cannot end it under the Q. New, from the unseen walls and drops of the data: the middle court looks open at its east end though people can only drop out there, and the five sand pits are filled as holes though nobody can fall in."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T07:40Z",
+   "reviewed": {
+    "decor.svg": "8ad15c942acb2732896ef694a7b6b73ded6d299d",
+    "drawing.svg": "171b3ad5b433b45d92c249dbcc77b76e32898e87",
+    "labels.json": "0579edbca36e4440add7d05a0a5057b81ee40c09",
+    "map.svg": "cd081e1d777dede49657dc3be823f5bc107e9e6c"
+   },
+   "coverage": {
+    "G-8": "Sand pit ledge-3 is now brown up to its line; the name Cloister of Tremors did not move, its leader ends inside the court beside the gate. Clean.",
+    "H-8": "The middle court is closed by ledge-8 round the platform, its red arrow points to the desert and stops about 2 px short of the dashed tunnel. ledge-9 and ledge-10 stand in the gates, each with a small arrow into the court. The leader of the middle Quicksand Caves still ends left of the Q (F011); the flagged label box is only its empty corner.",
+    "G-9": "Name of the oasis, palm and court clear. Clean.",
+    "H-9": "The Cloister tunnel is dashed up to its mouth, the arrow's tail lies in it. Clean.",
+    "G-5": "Unchanged: cliff closed, wall-19 tapers. Clean.",
+    "H-5": "Unchanged: the bay is closed by wall-2. Clean.",
+    "G-6": "Unchanged: cliff, boulder.1 and the court's open east end. Clean.",
+    "H-6": "Sand pit ledge-1 is brown up to its line, with no dark edge round it. Clean.",
+    "I-5": "The north arrow still stands clear of the cliff, as the ticket asks. Clean.",
+    "I-6": "Unchanged: the north tunnel's mouth is open, its sides dashed. Clean.",
+    "E-7": "Unchanged: cliffs join, wall-29 tapers. Clean.",
+    "F-7": "Unchanged: cliff wall-17 closed. Clean.",
+    "E-8": "Unchanged: cliff closed, wall-28 and wall-34 taper. Clean.",
+    "F-8": "Sand pit ledge-5 is brown up to its line; the ground is softly darker round it, as along every natural wall now that the floor has a hole there (F-01). Clean.",
+    "G-7": "Unchanged: the north-west court's west end is open. Clean.",
+    "H-7": "Sand pit ledge-2 is brown up to its line; the dune arch is unchanged. Clean.",
+    "I-7": "Unchanged: cliff closed. Clean.",
+    "J-7": "Unchanged: court, gate and dashed tunnel. Clean.",
+    "I-8": "Sand pit ledge-4 is brown up to its line; name and number did not move and stand clear of it. Clean.",
+    "J-8": "Unchanged: the way to the north-east and the east tunnel's mouth are open. Clean.",
+    "E-9": "Unchanged: the west tunnel's mouth is open. Clean.",
+    "F-9": "Unchanged: pond, palms and tunnel. Clean.",
+    "I-9": "Unchanged: the dune arch ledge-7 thins out, open floor. Clean.",
+    "J-9": "Unchanged: cliff wall-8 closed, wall-32 and wall-33 run on outside. Clean."
+   },
+   "summary": "The middle court now reads as what the data says: people come out of its two tunnels, drop in, and leave by a drop to the desert. The five sand pits are brown. The north arrow stands clear of the cliff. Only one low finding is left, for compose: the leader of the middle Quicksand Caves cannot end under the Q."
   }
  ],
  "findings": [
@@ -552,7 +590,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The middle court looks open to the desert at its east end",
@@ -574,6 +612,13 @@
      "changed": [
       "ledge-8"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-8 joins wall-41 and wall-40 round the stone platform, with no gap. The court no longer looks like a way in from the desert."
     }
    ]
   },
@@ -593,7 +638,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The drops below the two gates of the middle court have no line",
@@ -616,6 +661,13 @@
       "ledge-9",
       "ledge-10"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-9 and ledge-10 stand across the two gates, each with a small red arrow into the court. The cartographer measured the lowest upper step 1.4 yalms over the sand. Lines at the mouths and not at the landings' edges are right at this size (W-05)."
     }
    ]
   },
@@ -631,7 +683,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The one-way drop out of the middle court has no red arrow",
@@ -657,6 +709,13 @@
       "exit.zone_line:z36a",
       "exit.zone_line:z36c"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop.court-east crosses ledge-8, its tail on the platform and its head on the desert, about 2 px clear of the dashed tunnel. This is no duplicate of F005: that one was about brown exit arrows on the sand over the tunnels, which are still gone; this one was about a missing red arrow at a one-way drop."
     }
    ]
   },
@@ -679,7 +738,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The five sand pits are marked as holes, but nobody can drop in",
@@ -706,6 +765,13 @@
       "ledge-5",
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 to ledge-5 have data-pit and are brown up to their lines, with the floor cut out under them. Looked at all five."
     }
    ]
   },
@@ -736,6 +802,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The leader now starts at 1008,1038 and still ends at 990.6,998, left of the Q on open sand. compose did not change, so this stays for the editors."
     }
    ]
   }
