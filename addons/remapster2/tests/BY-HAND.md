@@ -14,7 +14,7 @@ GitHub builds the DLL and never loads it, so everything in `crates/game` that ne
 |---|---|
 | Unpack the zip. | Neither Windows nor the virus scanner complains. If one does, note its exact words. |
 | Load the map in a town. | The minimap appears within a few seconds, sharp, and the arrow is where you stand. |
-| Walk from Southern San d'Oria through Northern San d'Oria to Port San d'Oria. In Castle Oztroja, or another place with several maps, go up or down. | The map changes with you. A few places have no map: there the minimap stays away, and that is right. |
+| Walk from Southern San d'Oria through Northern San d'Oria to Port San d'Oria. In Castle Oztroja, or another place with several maps, go up or down. | The map changes with you. Every zone has one. |
 | Talk to somebody, and open a shop. | The map is away during a talk and comes back at its end. |
 | Alt+M, drag, wheel, a click on an exit, a right click, Escape. | The full map opens, moves, zooms, shows the map behind the exit, opens a menu, and closes the menu first and then the map. The camera does not turn meanwhile and works right afterwards. |
 | Turn "hardware mouse" off in the settings of the launcher, `0021 = 0` on Ashita. Move the mouse over the minimap, the full map, its menus, the settings and the edit mode. Hold the right button and turn the camera. Then the same with it on. | The cursor is over all of it, once and as always in the game, and away while the camera turns. |

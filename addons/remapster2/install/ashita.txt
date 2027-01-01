@@ -13,8 +13,8 @@ INSTALL
    is a file plugins\remapster.dll in it, and a folder resources\remapster.
 3. Start the game with Ashita and log in.
 4. Type into the chat:  /load remapster
-   The minimap appears at the top right. If it does not, go to a city such as Port Bastok: a few
-   small places have no map.
+   The minimap appears at the top right. If it does not, type  /rmap version
+   and read "WHEN SOMETHING GOES WRONG" below.
 
 To load it at each start, open scripts\default.txt in your Ashita folder with a text editor and add
 this line at the end:  /load remapster
@@ -77,11 +77,10 @@ REMOVE
 KNOWN LIMITS
 - We tested it mostly on a private server, with the game under Wine on Linux, and by hand on Windows
   with the retail server.
-- A few places have no map yet, most of them arenas. There the minimap stays away, and the full map says
-  "No map yet".
 - After an update of the game some parts may be missing until we have a new version, such as the dots.
   The chat says so.
-- The circle of a Wide Scan is a guess below level 20.
+- The circle of a Wide Scan is not exact. All jobs get 150 yalms, and Ranger and Beastmaster more from
+  higher levels. It grows if the scan finds somebody farther away.
 - /rmap alone was the game's command for the region map. While the map is loaded, it lists our commands.
 - The name of a pin can have the letters of western and central European languages, no Japanese ones.
 
