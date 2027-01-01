@@ -23,6 +23,32 @@
       "note": "exits: Spire of Holla. The game map prints no name. By spire-no-exit-arrow it names the tower: right of it, on one line, no arrow and no leader",
       "style": "label.exit",
       "type": "exit"
+    },
+    {
+      "id": "teleport.hall_of_transference",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1277,
+          928
+        ]
+      },
+      "label": {
+        "text": "Hall of\nTransference",
+        "offset": [
+          -37,
+          94
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "brief: table of exits, Hall of Transference (14) at (1277, 922); the dot is on the device there. By N-02 and ticket-2026-12-31 the name of the zone this teleport leads to, as a door. The game map prints no name. Two lines and a leader: beside the device on the floor it crosses the island's west wall and reads as the island's name",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot",
+        "attach": "top"
+      }
     }
   ],
   "units": "px"
