@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -251,7 +251,43 @@
     "cartographer:lava-lakes",
     "decorator:drops-to-map-1"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "7b52339ce367b2ef35c65859f687ce49c67911f2",
+      "drawing.svg": "1321f5953d3a725c290abab28b38f509b2b9c7de",
+      "labels.json": "0633afa58b3f3ca28572acf51af2ecdfe9704dad",
+      "map.svg": "ae634f53aac78ab39a3e044cf1869a7b23488777"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "E-7/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "A thin seam crosses the road at exit z1qk"
+      },
+      {
+       "id": "F011",
+       "role": "compose",
+       "cell": "G-7/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The road past exit z1qi ends with a ragged dark edge in the south"
+      }
+     ],
+     "remarks": {
+      "cartographer:lava-lakes": "e3ca84aaadc6",
+      "cartographer:tunnel-steps": "7b083b6ed48e",
+      "decorator:drops-to-map-1": "2b645c320f7d",
+      "decorator:tunnel-step-arrows": "41b4bfec6465"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -262,7 +298,47 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:tunnel-steps",
+     "cartographer:lava-lakes",
+     "decorator:tunnel-step-arrows",
+     "decorator:drops-to-map-1"
+    ],
+    "remarks": {
+     "cartographer:tunnel-steps": "7b083b6ed48e",
+     "cartographer:lava-lakes": "e3ca84aaadc6",
+     "decorator:tunnel-step-arrows": "41b4bfec6465",
+     "decorator:drops-to-map-1": "2b645c320f7d"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+      "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+      "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "e22970ed1cf983720b697a72294aa6029cac0b67",
+      "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+      "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+      "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+      "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+      "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+     },
+     "decorator": {
+      "decorator.feedback.json": "2d58d61a484dde5b24e13dfee08d07cc59c51456",
+      "drawing.svg": "1321f5953d3a725c290abab28b38f509b2b9c7de",
+      "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+      "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+      "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+      "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+      "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -305,6 +381,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1706; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
