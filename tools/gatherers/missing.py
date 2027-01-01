@@ -14,9 +14,8 @@ from tools import zonedata
 from .dat import Client
 
 # What everybody always sees and what stands in one place, as (its name in the game, our markers for it, things per marker).
-# Left out: chests, gathering points, ??? and lost articles (they move), what reives and battles bring, conquest guards (only
-# those of one nation are there), and Ethereal Junction, Planar Rift, Geomagnetic Fount and Geomantic Reservoir (we do not know
-# whether everybody sees them).
+# Left out: chests, gathering points, ??? and lost articles (they move), what reives and battles bring, and conquest guards (only
+# those of one nation are there).
 KINDS = [(re.compile(name), re.compile(marker), times) for name, marker, times in (
     *((f'Home Point #{n}', f'homepoint_{n}', 1) for n in range(1, 6)),
     ('Survival Guide', 'survival_guide', 1),
@@ -27,6 +26,10 @@ KINDS = [(re.compile(name), re.compile(marker), times) for name, marker, times i
     ('Undulating Confluence', 'undulating_confluence', 1),
     ('Swirling Vortex', 'swirling_vortex', 1),
     ('Scalable Area', 'climbing', 2),                         # one at each end
+    ('Ethereal Junction', 'unity_junction', 1),
+    ('Planar Rift', 'voidwatch_rift', 1),
+    ('Geomagnetic Fount', 'geomagnetic_fount', 1),
+    ('Geomantic Reservoir', 'geom(antic|agnetic)_reservoir', 1),
     ('Pincerstone', 'pincerstone', 1),
     *((f'(Eschan Portal|Ethereal Ingress) #{n}', f'eschan_portal_{n}', 1) for n in range(1, 16)),
     ('Ethereal Ingress', 'eschan_portal', 1),
