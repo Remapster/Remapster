@@ -1,13 +1,12 @@
-# Decorator, map 66/8, round r1
+# Decorator, map 66/8, round r0
 
-- **F001, fixed:** the west one-way arrow stands clear of the walls.
-- **F005, fixed:** the barred jar has the thinner line of the other maps.
-- **F006, fixed:** the clay oven is taken out.
-- **F007, partly:** three conifers are drawn, one each in the west, east and south halls. The one in the south hall stands 8 px south-east of its trunk, to keep the tunnel mouth open. Four other big trees are not drawn: the stencil would cover walls, steps or the mound, and the nearest clear spots are 11 to 16 yalm from the trunks.
+- **Ticket 1, F008, fixed:** the tree in the south hall is left out. It stood before the tunnel mouth, and no clear spot is near its trunk.
+- **Ticket 2, the log bridges:** the lines are the cartographer's. They are in the drawing now: in the preview each bridge is closed towards the hall. Nothing of the decor touches them.
+- **Ticket 3, F010, fixed:** both one-way arrows are smaller, 45 % in place of 65 %, and turned square to their ledge. Heads and tails are clear of walls and ledges.
 
-As before: no water and no stairs, as the map has none, and no labels, as the game map prints only the title and there are no exits to other zones.
+The rest of the decor is as it was: two conifers, the barred jar, no water, no stairs and no labels.
 
 ## Unsure
 
-- Whether the four other trees should be drawn away from their true places, to look more like 66/9. The spots are in the reply to F007.
-- The drawing now has log bridges and new ledges. Nothing of the decor touches them.
+- The south hall has no tree now, while the west and east halls have one each, though a trunk stands in all three.
+- The arrows point about 20 degrees off north, across the ledge, and not straight along the way north.
