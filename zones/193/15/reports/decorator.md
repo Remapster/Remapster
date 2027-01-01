@@ -1,12 +1,13 @@
 # Decorator, map 193/15, r0
 
-Run for ticket-2026-12-31. No remarks for the decorator and no findings to answer.
+Run for a regeneration ticket: the feedback files changed on master. No findings to answer. `decor.svg` and `labels.json` are unchanged.
 
-- **Rock columns:** the cartographer outlined the four that the ticket names. They need nothing from the decor: no symbol, as with the 15 others. The two near the ledge, at (800, 1367) and (1119, 1367), stand clear of the red arrows.
-- **Decor and label:** looked at again on the new floorplan and left as they were. That is nine stair flights at the tunnel bends (F-08), one red arrow north down the ledge in each big hall (E-09), and the exit label La Theine Plateau.
-- **Water, landmarks, rooms:** none, as before. The game map shows none.
-- **Handoff:** the entry on the mouth of the west tunnel is taken out. F001 settled it: people can walk through there, and both ways stay open.
+- **strange-apparatus:** already drawn as the remark asks, so kept. The stencil is on landmarks, upright, in its own size, its anchor at (607, 1513). The name "Strange Apparatus", type door, stands left of the chamber on the same height, without a leader. No key, sack or gate.
+- **Ten new rock columns (ten-free-columns, the cartographer's):** they need nothing from the decor. The red arrows stay where they are, as that remark asks, and touch none of the columns.
+- **Stairs:** the flights in the west and east tunnels, unsure in the earlier reports, were looked at in 3D. They show real steps, so all nine flights stay.
+- **Water, rooms, other landmarks:** none; the game map shows none.
+- **Checks:** decor, labels, leaders and reach all come out clean.
 
 ## Unsure
 
-- In the run of 2026-12-27 the steps were looked at in 3D in the northwest tunnel only. The other flights rest on the same ridges in the texture and on the height map. This was not looked at again.
+- The head of the east arrow is only about 1 px from the line of the column at (1101, 1355); E-09 asks for about 2 px. It was left, because ten-free-columns says the arrows stay. About 4 px west would clear it, if an editor wants that.
