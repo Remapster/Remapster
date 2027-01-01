@@ -62,6 +62,25 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4b9f81e1c25bdfaf95ff64f744f24c4a84b2d4f4",
+    "drawing.svg": "adbbb0305e5d35c55bdb1dfadb1baff12a83afe2",
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "6e783e84c0fbccf4986157f1f47a1beaa8b36da9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -157,8 +176,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "labels-as-sketched",
-   "text": "Meant, after feedback:labels-after-sketch: Drawbridge lies on grid line x 1216, Parade Ground lies over kerbs and stair lines, and the leader of Carpenters' Landing crosses the stairs and the water. The dots of rooms 350, 351 and 353 stand in the middle of the drawn room, a few px off the reached floor (behind a counter), as the same remark gives them.",
    "applies_to": {
     "box": [
      790,
@@ -167,12 +184,32 @@
      1200
     ]
    },
+   "id": "labels-as-sketched",
+   "text": "Meant, after feedback:labels-after-sketch: Drawbridge lies on grid line x 1216, Parade Ground lies over kerbs and stair lines, and the leader of Carpenters' Landing crosses the stairs and the water. The dots of rooms 350, 351 and 353 stand in the middle of the drawn room, a few px off the reached floor (behind a counter), as the same remark gives them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "moat-at-bridge",
+   "text": "Meant, after feedback:residential-bridge: the moat's water still ends at its line at 1510,1187, and the notches on both sides of the bridge to the Residential Area have no water. The decor and the labels there are unchanged.",
+   "applies_to": {
+    "box": [
+     1470,
+     1172,
+     1546,
+     1246
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -244,6 +281,24 @@
    "outputs": {
     "decor.svg": "b53a052c8d62e12e82775f0c57a917652d137795",
     "labels.json": "79ca2eb1b39427b57b1d3b4ad5db3401866b68be"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4b9f81e1c25bdfaf95ff64f744f24c4a84b2d4f4",
+    "drawing.svg": "adbbb0305e5d35c55bdb1dfadb1baff12a83afe2",
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "6e783e84c0fbccf4986157f1f47a1beaa8b36da9"
+   },
+   "outputs": {
+    "decor.svg": "b53a052c8d62e12e82775f0c57a917652d137795",
+    "labels.json": "6093d5d5ec6da8935c41de65b2a0d86dd81fd794"
    }
   }
  ]
