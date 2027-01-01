@@ -1,20 +1,17 @@
 # Decorator report, 40/0 Dynamis - Buburimu, r0
 
-No feedback and no findings for me. Since the last run the drawing changed at F-6 and K-6, by the remarks f6-tunnel-shut and k6-cave-shut. I kept those changes. `decor.svg` and `labels.json` are the original's as it is now, unchanged.
+Two names that came over from the original, 118/0, are taken out. There was no feedback for me. `decor.svg` is the original's as it is now, unchanged.
 
-| place | result |
+| finding | result |
 |---|---|
-| 1, 7 (F-10) | The cave is gone. No decor stood there; the sea ends under the shore line. |
-| 2, 9 (K-6) | The cave is closed. No decor or label stood in it, and no water shows in the small corner of beach. |
-| 3, 6 (F-6) | The tunnel is closed. Nothing of mine stood in it. The loose rock `rock.15` stays in front of the line, as the remark asks. |
-| 4, 5 (D-7) | Closed at the rocks. Nothing of mine behind them. |
-| 8 (I-9) | Closed at the plank fence. The road ends north of it, as in the texture. |
+| F004 (I-9) | Fixed. "Dynamis - Buburimu" named a way into this map itself. The label and its leader are gone. |
+| F005 (F-7) | Fixed. "Abyssea - Attohwa" named a maw that this zone's data does not have. The label and its leader are gone. |
 
-I looked at the whole preview beside the game map, and at these five spots close up. I did not use the 3D view this round.
-`svgq.py labels` finds all five labels clear. `decor-check` and `leaders` report only what the approved original has too, so I left it.
+Nothing stands in their place. The other five labels are as they were, and `svgq.py labels` finds them all clear. `decor-check` and `leaders` report only what the approved original has too, so I left it.
 
-The last report was unsure how far people get at F-6 and K-6. The two remarks settle that: both were tried in the game.
+I looked at the whole preview beside the game map, close up at both spots, and at F-7 in 3D. The closings at D-7, F-6, F-10, I-9 and K-6 need nothing from me: no decor and no name lies behind them.
 
 ## Unsure
 
 - This zone's game map prints no place names. The five names are kept from the original (T-03), and their notes cite a printed position that this game map does not have.
+- Both labels may come back if the original's labels are copied over again. The handoff `two-names-out` says so.

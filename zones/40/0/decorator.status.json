@@ -100,18 +100,46 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ed0247434f258549eb94ccde4b0bdc00afacbcf1",
+    "edges.geojson": "aef1922c8470ec3310430111bc5393414a71fd0f",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "41c7ef2f930f252bd87c091545cb223c41c0b1a7",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "5c7074db02823308195e9a9466eb416b09783b53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "decor-kept",
-   "text": "decor.svg and labels.json are the original's as it is now, unchanged. None of the nine places in the table of differences needs other water, landmarks, decorations or labels: places 1 to 4 are changes of floor and rock, which are the drawing's; places 5 to 9 are gone exits, and labels.json has no exit label. No decor and no label lies behind the closings at D-7, F-6, I-9 and K-6.",
+   "text": "decor.svg is the original's as it is now, unchanged. None of the nine places in the table of differences needs other water, landmarks or decorations: places 1 to 4 are changes of floor and rock, which are the drawing's; places 5 to 9 are gone exits. labels.json differs from the original's by two labels, see two-names-out. No decor and no label lies behind the closings at D-7, F-6, I-9 and K-6.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
+  },
+  {
+   "id": "two-names-out",
+   "text": "F004, F005: the original names its way into Dynamis at I-9 (dynamis-buburimu) and its maw at F-7 (teleport.maw_abyssea_right:215). Neither way is here, so both labels and their leaders are out of labels.json, with nothing in their place. This difference from the original is meant; if the original's labels are copied over again, both have to come out again.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   },
   {
    "id": "names-from-original",
@@ -133,13 +161,13 @@
     ]
    },
    "id": "i9-closed-at-fence",
-   "text": "Place 8, F003: the way at I-9 now ends at the plank fence, at y 1104. In 3D the fence stands across the whole way under the gate, so I agree with the closing. Nothing of mine lay behind it, so nothing was taken out. The road ends at about (1137,1077), north of the fence, where the texture ends it too. The fence and gate are not drawn as a decoration: the wall line stands for them. The game map still draws the way to about y 1155; that difference is meant. This replaces the entry i9-fence, which was wrong.",
+   "text": "Place 8, F003: the way at I-9 now ends at the plank fence, at y 1104. In 3D the fence stands across the whole way under the gate, so I agree with the closing. The label dynamis-buburimu, which came over from the original with its text and most of its leader behind the closing, is taken out (F004). The road ends at about (1137,1077), north of the fence, where the texture ends it too. The fence and gate are not drawn as a decoration: the wall line stands for them. The game map still draws the way to about y 1155; that difference is meant. This replaces the entry i9-fence, which was wrong.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -160,7 +188,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "f6-shut-decor",
    "applies_to": {
     "box": [
      700,
@@ -169,6 +196,7 @@
      752
     ]
    },
+   "id": "f6-shut-decor",
    "text": "Places 3 and 6, remark f6-tunnel-shut: the tunnel is gone from the drawing and the cliff runs on across its mouth. Nothing of mine stood in it, so nothing was taken out. rock.15, the fill of the loose rock wall-62, stays in front of the line, as the remark asks; about 3 px lie between the rock and the line. This replaces f6-new-rocks-decor and f6-tunnel-not-walkable.",
    "for": [
     "reviewer"
@@ -178,7 +206,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "k6-shut-decor",
    "applies_to": {
     "box": [
      1364,
@@ -187,6 +214,7 @@
      828
     ]
    },
+   "id": "k6-shut-decor",
    "text": "Places 2 and 9, remark k6-cave-shut: the cave is gone from the drawing and the cliff runs on to the coast line. No decor or label stood there. The sea begins under the land and shows only east of the coast line, so no water shows in the small corner of beach. This replaces k6-cave-not-walkable.",
    "for": [
     "reviewer"
@@ -263,6 +291,23 @@
    "outputs": {
     "decor.svg": "6f59b97a5930070888c34d04b7a28be5982a25d3",
     "labels.json": "7eff3c157ba27b5f402816278973ea3e59b98d51"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ed0247434f258549eb94ccde4b0bdc00afacbcf1",
+    "edges.geojson": "aef1922c8470ec3310430111bc5393414a71fd0f",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "41c7ef2f930f252bd87c091545cb223c41c0b1a7",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "5c7074db02823308195e9a9466eb416b09783b53"
+   },
+   "outputs": {
+    "decor.svg": "6f59b97a5930070888c34d04b7a28be5982a25d3",
+    "labels.json": "3c706d83c0a7f04a505c271e721ee9d12d3b3af7"
    }
   }
  ]
