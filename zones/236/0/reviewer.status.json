@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 3,
@@ -298,7 +298,27 @@
    "new_remarks": [
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "405c8f31f920f34d0da2b87c97257fd878b6f756",
+      "drawing.svg": "f05da23513dccdf66b57f3c2a926856a096f3d29",
+      "labels.json": "122e0bd3235c8ec815de3323a870d1d1742d195d",
+      "map.svg": "37383d6cf3a575cf67c9e64d28f599d7f8562bd4"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:harbor-way-edge-over-tunnel": "299732e1e921",
+      "decorator:gold-buildings": "be233dc9764e",
+      "decorator:labels-west-side": "9b16a2022b71",
+      "decorator:ships": "e0a7b42559a6",
+      "decorator:ticket-2026-12-31": "2a253f0e95d2"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -307,7 +327,49 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:harbor-way-edge-over-tunnel",
+     "decorator:gold-buildings",
+     "decorator:labels-west-side",
+     "decorator:ships",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:harbor-way-edge-over-tunnel": "299732e1e921",
+     "decorator:gold-buildings": "be233dc9764e",
+     "decorator:labels-west-side": "9b16a2022b71",
+     "decorator:ships": "e0a7b42559a6",
+     "decorator:ticket-2026-12-31": "2a253f0e95d2"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+      "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+      "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "3547efc8365c08ac162407ea51b7b4ca03f6c179",
+      "edges.geojson": "41c85aee838268795ae721077ab3b38e5cfdda91",
+      "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+      "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+      "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824",
+      "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+     },
+     "decorator": {
+      "decorator.feedback.json": "f2de8b227ee7382f9f276d43957e57260b9254ef",
+      "drawing.svg": "f05da23513dccdf66b57f3c2a926856a096f3d29",
+      "edges.geojson": "41c85aee838268795ae721077ab3b38e5cfdda91",
+      "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+      "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+      "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824",
+      "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -375,6 +437,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 7 started: regeneration ticket #1715; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 7 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 7 completed: r0: no open medium+"
   }
  ]
 }
