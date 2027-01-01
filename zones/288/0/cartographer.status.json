@@ -37,6 +37,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "4da678fc64acf7b195a5b8178f548819fa5b46b4",
+    "edges.geojson": "d747884a7d9268645c30d8675ae106b3741a4a16",
+    "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+    "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+    "trim.json": "9a968bc1642e9c714aa59ff89a6bd26ced7fb731",
+    "walkable.geojson": "c5423ccee3f639dc042c8c614e1aa39719e86073"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -126,7 +144,7 @@
     ]
    },
    "id": "small-ponds",
-   "text": "Three small ponds, new in this run: wall-40 at (715, 974) in F-8, wall-41 at (881, 1163) in G-9, wall-42 at (1006, 1355) in H-11. The remark does not name them; the brief lists them under Hollows with water (deep), so by W-12 they are ponds too. Decorator: fill each with rm-f-pond (S-03). They lie in narrow ways and leave only a thin strip of floor beside them: the way goes on there, on the east side in F-8 and on the south side in G-9 and H-11. Put nothing on those strips. Editor: whether people walk round this water or wade through it in the game is not known.",
+   "text": "Three small ponds, wall-40 at (715, 974) in F-8, wall-41 at (881, 1163) in G-9, wall-42 at (1006, 1355) in H-11. The remark does not name them; the brief lists them under Hollows with water (deep), so by W-12 they are ponds too. Decorator: fill each with rm-f-pond (S-03). They lie in narrow ways. The floor beside them is drawn about 4 px wide or more on each side, wider than in the data in places, so that the way reads open. Put nothing on it. Editor: whether people walk round this water or wade through it in the game is not known.",
    "for": [
     "decorator",
     "reviewer",
@@ -134,7 +152,7 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -146,14 +164,14 @@
     ]
    },
    "id": "trunks",
-   "text": "The round bites in the edge, about 18 px wide, and the three closed rings at (1011, 1044), (851, 1324) and (884, 1363) are giant tree trunks. They need trees to make sense: the game map draws one at many of them.",
+   "text": "The round bites in the edge, up to about 18 px wide and shallower since the edge moved in, and the three closed rings at (1011, 1044), (851, 1324) and (884, 1363) are giant tree trunks. They need trees to make sense: the game map draws one at many of them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -183,14 +201,15 @@
      1640
     ]
    },
-   "id": "wall-on-bank",
-   "text": "The ground rises from about 0 at the middle of the ways over a walkable slope to about 2.5 yalm, then steeply to about 6. The wall line stands on that second rise, where the walkable floor ends. The first slope has no line, as people walk up it; most of what svgq.py finish lists as drops are this slope, roots, crystals and arches over the gullies.",
+   "id": "edge-moved-in",
+   "text": "Remark ticket-2026-12-31: the whole edge, floor and wall lines, moved in by mostly 5 to 10 px this run, to the foot of the bank. The height map has a steep rise of about 2 yalm there, and behind it the ground mostly runs on without a wall, so the old line stood on ground nobody gets onto (W-05, F-05). This takes back the older note that the wall stands on a second rise. The line keeps its ids. The game map's floor colour reaches to about the old line: a known difference. Narrow ways are drawn a few px wider than the data, about 8 px or more from line to line. Decorator: trees and crystals keep their places; look whether each still stands well beside the new edge.",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -227,6 +246,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "markers-on-bank",
+   "applies_to": {
+    "box": [
+     706,
+     1194,
+     724,
+     1214
+    ]
+   },
+   "text": "eschan_portal_1 at (715, 1204) stands about 6 px past the foot of the bank, at 2.9 yalm, where nobody gets by the data. So do the geas_fete_pop at (1295, 1600), about 4 px past it, and at (1418, 1475), right at it. The floor has a small bay at each, so that it holds them. Editor: these places are set by hand; are they exact?",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "leader-qufim",
+   "applies_to": {
+    "box": [
+     665,
+     1230,
+     740,
+     1295
+    ]
+   },
+   "text": "Remark ticket-2026-12-31: the leader for Qufim Island is yours. The tunnel, floor-3 and wall-31, has not moved: its west side is at x 715 from y 1254 to 1266. A line from (672, 1290) to (717, 1235) still passes west of it and crosses only wall-2, which now stands farther in.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -259,6 +316,22 @@
    },
    "outputs": {
     "drawing.svg": "006a0b30f3c339e655f6f9527b313399bdf90f91"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "4da678fc64acf7b195a5b8178f548819fa5b46b4",
+    "edges.geojson": "d747884a7d9268645c30d8675ae106b3741a4a16",
+    "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+    "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+    "trim.json": "9a968bc1642e9c714aa59ff89a6bd26ced7fb731",
+    "walkable.geojson": "c5423ccee3f639dc042c8c614e1aa39719e86073"
+   },
+   "outputs": {
+    "drawing.svg": "169e8269310f7039cec358c257b072b8e6c326cb"
    }
   }
  ]
