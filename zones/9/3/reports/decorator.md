@@ -1,14 +1,13 @@
-# Map 9/3, round 0 of the regeneration of 2026-12-31
+# Map 9/3, round 0 of the regeneration for the red arrow in the round hall
 
-No remarks and no open findings for the decorator. The change on master is the remark elevator-rooms-one-door: the second doorway of each of the four lift rooms is now a wall line.
+No feedback for the decorator. One open finding, F003, which is also the reason of the ticket.
 
-- decor.svg and labels.json are unchanged. The closed doorways touch no stair, label or arrow.
-- Looked at the whole preview beside the game map, and the rooms beside texture and heights. The checks of labels, leaders and decor pass.
-- Closed necks: nothing added there, no arrow and no bar, as the cartographer's handoff asks.
-- As before: four labels "Elevator" beside plain platforms (E-10), two flights of stairs in the entrance corridor (F-08), the exit to Beaucedine Glacier. The brief lists no water. The holes are compose's to fill (W-11).
+- F003, fixed: the round drop in the hall has one small red one-way arrow (hall-drop-arrow) across the inner edge of the ledge at (1045,985), pointing to the middle. W-11 asks for exactly one at a round drop with ledges inside. The ticket gave (1056,991) as an example; the arrow stands a little to the north-west, in front of the north passage, where its tail has more room.
+- The three square holes have no arrow.
+- Nothing else in decor.svg changed, and labels.json is as it was. The checks of labels, leaders and decor pass.
+- Handoff: hall-arrow is new. neck-shade is gone, since the reviewer found that shade fixed (F002).
 
 ## Unsure
 
-- compose lays a soft shade, as below a ledge, on the floor at the four closed necks, though the floor there is level. It is not in my files; see neck-shade in handoff.json.
-- Hole or pit: the cartographer asks whether an unseen plate keeps people from dropping into the round shaft. If it does, the fill changes (W-12). Nothing of mine depends on it.
+- The data has an unseen plate at -0.8 yalm over the shaft. If a try in the game shows that it keeps people from dropping in, the shaft is a pit (W-12) and the arrow has to go.
 - 9/4, 9/13 and 9/15 may still say "Lift". Their drawings are not in this folder, so this was not checked.
