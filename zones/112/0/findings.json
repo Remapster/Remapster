@@ -338,6 +338,29 @@
     "cartographer:ticket-2026-12-31": "followed"
    },
    "summary": "Both rings of ticket-2026-12-31 are pale in the finished map, in their old shape and place, and the walls, ways, pits and far cliffs hold up as in the last run. One name is missing: the entrance to Dynamis - Xarcabard on the Beaucedine road, which the rule N-02 of 2026-12-30 asks for. One blemish for compose: past the Beaucedine exit the floor's edge does not follow the wall line."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2027-01-01T05:28Z",
+   "reviewed": {
+    "decor.svg": "17920a09607c89e51200d79021be421085f862df",
+    "drawing.svg": "6112ec85fa2247289f5651cd3fc7e2c1b8d9a04b",
+    "labels.json": "15b5054febd73c6b3c779224c670f76813e71014",
+    "map.svg": "2e9854882621af1db9866abc6e37fd05734588e6"
+   },
+   "coverage": {
+    "I-8": "unchanged: the mesa's inner line dark, the pale wall-32 behind the field's edge; clean",
+    "J-8": "unchanged: the covered dead end under the pale wall-33; clean",
+    "I-9": "unchanged: the south way's mouth is open, the Outpost name clear; clean",
+    "J-9": "the name Dynamis - Xarcabard stands north of the road, its leader crosses only wall-tf57b5 and the dot lies on the road's floor; F012 fixed",
+    "K-8": "unchanged: the tip of wall-33, else empty paper; clean",
+    "K-9": "the new name stands clear of the road and of the Beaucedine arrow; the floor's edge still strays from the wall near (1351, 1180), F013 stays open",
+    "I-10": "unchanged: the covered dead end with the pale wall-35 over it; clean",
+    "J-10": "unchanged: the pale wall-35 and wall-36; clean",
+    "K-10": "unchanged: the pale east end of wall-36; clean"
+   },
+   "summary": "The entrance to Dynamis - Xarcabard has its name now, clear of walls, grid lines and the Beaucedine label, and nothing else changed. Both rings of ticket-2026-12-31 are still pale. One low blemish is left for compose: past the Beaucedine exit the floor's edge does not follow the wall line."
   }
  ],
  "findings": [
@@ -985,7 +1008,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The entrance to Dynamis - Xarcabard has no name",
@@ -1007,6 +1030,13 @@
      "changed": [
       "exit-name.dynamis-xarcabard"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "\"Dynamis - Xarcabard\" stands small and pale on one line north of the road, without an arrow; its leader crosses only wall-tf57b5. The dot at (1311, 1183) is 12 px from the marker but on the same piece of road and clear of both walls, which N-11 asks for, and the marker's place is not exact"
     }
    ]
   },
@@ -1037,6 +1067,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose has not changed it: bare paper still shows between floor-12 and the south wall at (1348, 1175) to (1354, 1185), and a corner of the floor outside the north wall near (1348, 1164)"
     }
    ]
   }
