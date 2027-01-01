@@ -39,6 +39,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c79599a87c73f483f54acfce7cc5aa3c7b0b9189",
+    "drawing.svg": "cc526ba50e150f3107d412ff1e0d77d24b7cb795",
+    "edges.geojson": "cc41d747f100042a3a574585ac838d9c87663404",
+    "features.geojson": "2b33b7cd0d0262a8428fd052d2ca4235d93d6e1b",
+    "frame.json": "7f5506260aaddb5c6c0cef74d58ffde405d5992c",
+    "trim.json": "83041c9a7d0a06af29fad81d7c88f352480e631f",
+    "walkable.geojson": "b902d151e9ea91931a649a485368e44363de9ad0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -98,8 +117,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "rubble-arrows-size",
-   "text": "rubble-arrows: the three red arrows at the rubble are 18 px long, not quite the 20 px of the remark, so that nearly 2 px of floor stay free on both sides of the head. Those in H-7 and H-6 cross at (979, 864) and (1043, 736), where the ledge lines are drawn. No stones are drawn, as the remark for the cartographer asks.",
    "applies_to": {
     "box": [
      660,
@@ -108,6 +125,8 @@
      1095
     ]
    },
+   "id": "rubble-arrows-size",
+   "text": "rubble-arrows: the three red arrows at the rubble are 18 px long, not quite the 20 px of the remark, so that nearly 2 px of floor stay free on both sides of the head. Those in H-7 and H-6 cross at (979, 864) and (1043, 736), where the ledge lines are drawn. No stones are drawn, as the remark for the cartographer asks.",
    "for": [
     "reviewer"
    ],
@@ -116,8 +135,7 @@
    "at": "2026-12-31"
   },
   {
-   "id": "broken-stairs-no-arrow",
-   "text": "The two broken stairs in the eastern stair rooms, at (1350, 832) and (1350, 1152), have stair lines and no red arrow. stops.geojson has a drop to the west there with no way back, but this is the cartographer's open question to the editors (broken-stairs). An arrow without a ledge would settle it unasked.",
+   "id": "broken-stairs-arrows-size",
    "applies_to": {
     "box": [
      1334,
@@ -126,6 +144,7 @@
      1160
     ]
    },
+   "text": "broken-stairs-arrows: the two red arrows cross ledge-49 and ledge-50 at (1350, 832) and (1350, 1152), pointing west. They are 18 px long, the same size as those at the rubble. The stair is only 12 px wide from line to line, so less than 1 px of floor stays free on each side of the head, not the 2 px of E-09; the length in the remark went first. All five stair lines of each flight are there, moved by up to 3 px so that none lies under the ledge line, and three of them have a gap where the arrow runs.",
    "for": [
     "reviewer"
    ],
@@ -167,6 +186,24 @@
    },
    "outputs": {
     "decor.svg": "9d1d4a7bd1343dcd858156f125253e08dc163008",
+    "labels.json": "0a4b40b43dff3aa6cae2a4e15d30f0c043e040c4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c79599a87c73f483f54acfce7cc5aa3c7b0b9189",
+    "drawing.svg": "cc526ba50e150f3107d412ff1e0d77d24b7cb795",
+    "edges.geojson": "cc41d747f100042a3a574585ac838d9c87663404",
+    "features.geojson": "2b33b7cd0d0262a8428fd052d2ca4235d93d6e1b",
+    "frame.json": "7f5506260aaddb5c6c0cef74d58ffde405d5992c",
+    "trim.json": "83041c9a7d0a06af29fad81d7c88f352480e631f",
+    "walkable.geojson": "b902d151e9ea91931a649a485368e44363de9ad0"
+   },
+   "outputs": {
+    "decor.svg": "76139d362d289df46b1cc37a5972683486a40374",
     "labels.json": "0a4b40b43dff3aa6cae2a4e15d30f0c043e040c4"
    }
   }
