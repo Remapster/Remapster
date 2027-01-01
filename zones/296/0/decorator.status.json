@@ -38,20 +38,43 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fbf8b5dcd9985b30b248ce707caa45f376d957b1",
+    "edges.geojson": "43db01af884dc6327569695c2e29e30fa6ee8a5d",
+    "features.geojson": "3be62fa4a1980616cad3216b189014b4cb34b4d1",
+    "frame.json": "e4f68c0253ee240cf6282f0baed8d436ccbe1f83",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "f36cccfe9882ed134b21a8cfe66358281558cf34"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "applies_to": {
+    "box": [
+     600,
+     330,
+     1480,
+     960
+    ]
+   },
    "id": "names-of-shut-buildings",
    "text": "Seven names of the original are left out on purpose (N-15): House of the Hero, Yoran-Oran's Manor, Koru-Moru's Manor, Zonpa-Zippa's Manor, Shantotto's Manor, Consulate of Jeuno and Heavens Tower. The data has no floor at the middle of the five manors and the Consulate here. The style guide names Heavens Tower in Dynamis - Windurst itself. The gold shapes stay.",
-   "applies_to": {
-    "box": [
-     600,
-     330,
-     1480,
-     960
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -60,16 +83,16 @@
    "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     600,
+     330,
+     1480,
+     960
+    ]
+   },
    "id": "manor-places",
    "text": "Places 1 to 6 of the table of differences are walls, steps and floor inside the manors and the Consulate. The map draws nothing inside them, and in the 3D views of the House of the Hero, Yoran-Oran's Manor and the Consulate their outside stands with a shut door, so only their names go.",
-   "applies_to": {
-    "box": [
-     600,
-     330,
-     1480,
-     960
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -78,8 +101,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "auction-house-name",
-   "text": "North Auction House keeps its name. The original has no door or room there: people use the windows from the street, so N-15 as I read it does not take it out. In the 3D view here its windows are shuttered. If the name is to go too, only the label north-auction-house has to be removed.",
    "applies_to": {
     "box": [
      1100,
@@ -88,6 +109,8 @@
      1485
     ]
    },
+   "id": "auction-house-name",
+   "text": "North Auction House keeps its name. The original has no door or room there: people use the windows from the street, so N-15 as I read it does not take it out. In the 3D view here its windows are shuttered. If the name is to go too, only the label north-auction-house has to be removed.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +119,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "residential-mounds",
-   "text": "The two round mounds beside the shut archway stay whole, also west of the wall at x 283: they are the domes of the facade and stand in the 3D view. The eight stair lines inside the arch are gone; the three of the front steps, x 303 to 311, stay.",
    "applies_to": {
     "box": [
      245,
@@ -106,6 +127,8 @@
      1735
     ]
    },
+   "id": "residential-mounds",
+   "text": "The two round mounds beside the shut archway stay whole, also west of the wall at x 283: they are the domes of the facade and stand in the 3D view. The eight stair lines inside the arch are gone; the three of the front steps, x 303 to 311, stay.",
    "for": [
     "reviewer"
    ],
@@ -114,8 +137,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "reach-without-exits",
-   "text": "This map has no exit for the simulated walker to start from, so reachable.geojson calls nearly all of the map out of reach. It is no evidence here, and I took nothing out because of it.",
    "applies_to": {
     "box": [
      250,
@@ -124,6 +145,8 @@
      1780
     ]
    },
+   "id": "reach-without-exits",
+   "text": "This map has no exit for the simulated walker to start from, so reachable.geojson calls nearly all of the map out of reach. It is no evidence here, and I took nothing out because of it.",
    "for": [
     "reviewer"
    ],
@@ -132,8 +155,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "exit-windurst-walls",
-   "text": "The label exit.windurst-walls has an id of my own, as the brief's table of exits gives none, and exits.json is still empty. Compose draws it in the preview; whether the finished map's button to zone 239 needs the data's own id I cannot tell from here. The name stands on water on purpose: the land by the archway has no room, so svgq.py labels reports it as over water.",
    "applies_to": {
     "box": [
      1000,
@@ -142,12 +163,32 @@
      1065
     ]
    },
+   "id": "exit-windurst-walls",
+   "text": "The label exit.windurst-walls has an id of my own, as the brief's table of exits gives none, and exits.json is still empty. Compose draws it in the preview; whether the finished map's button to zone 239 needs the data's own id I cannot tell from here. The name stands on water on purpose: the land by the archway has no room, so svgq.py labels reports it as over water.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "dynamis-names",
+   "text": "The original names the two ways into Dynamis, Dynamis - Windurst and Dynamis - Windurst [D]. Both names are left out here on purpose (F002): this map lies inside Dynamis - Windurst [D], and neither way exists here. If a later change of the original brings them along again, they go again.",
+   "applies_to": {
+    "box": [
+     330,
+     890,
+     1215,
+     1560
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -183,6 +224,40 @@
    "outputs": {
     "decor.svg": "dad653d774fcafe5d1755b3a0ae2c0bc9e941555",
     "labels.json": "4d2c4bc511cf43a2c182655aacd61bc8409af74c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fbf8b5dcd9985b30b248ce707caa45f376d957b1",
+    "edges.geojson": "43db01af884dc6327569695c2e29e30fa6ee8a5d",
+    "features.geojson": "3be62fa4a1980616cad3216b189014b4cb34b4d1",
+    "frame.json": "e4f68c0253ee240cf6282f0baed8d436ccbe1f83",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "f36cccfe9882ed134b21a8cfe66358281558cf34"
+   },
+   "outputs": {
+    "decor.svg": "dad653d774fcafe5d1755b3a0ae2c0bc9e941555",
+    "labels.json": "c64a753b006c4e1ee733890c641a0b1438e92bab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fbf8b5dcd9985b30b248ce707caa45f376d957b1",
+    "edges.geojson": "43db01af884dc6327569695c2e29e30fa6ee8a5d",
+    "features.geojson": "3be62fa4a1980616cad3216b189014b4cb34b4d1",
+    "frame.json": "e4f68c0253ee240cf6282f0baed8d436ccbe1f83",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "f36cccfe9882ed134b21a8cfe66358281558cf34"
+   },
+   "outputs": {
+    "decor.svg": "dad653d774fcafe5d1755b3a0ae2c0bc9e941555",
+    "labels.json": "723d3480b0a0b1aa8b59013eb13f3be0c55914f9"
    }
   }
  ]

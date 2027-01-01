@@ -1,49 +1,35 @@
 import json
 d={"format":"remapster-review-delta/1",
-"summary":"The four gone exits are closed at the right places with nothing left behind them, and the seven names of shut buildings are gone while their gold shapes stay. All else matches the original. One thing is missing: the only way out of this zone, to Windurst Walls at the foot of the tower, has no name.",
+"summary":"The four gone exits are closed at the right places and the shut buildings have lost their names, as before. The new original brought two names of ways into Dynamis along, Dynamis - Windurst and Dynamis - Windurst [D]. This map lies inside Dynamis - Windurst [D] and has neither way, so both mislead here.",
 "remarks":{},
 "coverage":{
-"S1":"wall-24 closes the mouth of the canal way where the 3D view shows a shut stone gate; covered way, stairs, name and arrow are gone, and the hill's ledges join up. The House of the Hero keeps its shape without its name; the lost walls are inside it.",
-"S2":"Yoran-Oran's Manor: only inner walls and floor are gone, the outside stands in height and texture; gold stays, name and leader gone. Right.",
-"S3":"Heavens Tower keeps its gold and loses its name, as N-15 says. The way in under the gold stays hidden (R-06). The exit at its door has no name: see the finding.",
-"S4":"Zonpa-Zippa's Manor: inner walls and a step gone, outside unchanged; gold stays, name gone. Right.",
-"S5":"Consulate of Jeuno and Shantotto's Manor: only inner parts gone, outlines and porch stand; names and leaders gone. Right.",
-"S6":"wall-22 closes the road on the unseen wall at (400,813) to (411,843) and meets both sides; nothing drawn behind it.",
-"S7":"Koru-Moru's Manor: inner walls and floor gone, terraces and outside stand; gold stays, name gone. Right.",
-"S8":"wall-tbc5ee closes the arch on the unseen wall at x 284; stairs inside, name and arrow gone, the front steps and both mounds stay. Right.",
-"S9":"wall-23 closes the road on the unseen wall at (1329,1775) to (1353,1766) and joins wall-15 and wall-te2de4; nothing drawn behind it.",
-"whole":"Compared with the original and with this zone's floor and texture: isles, bridges, water and ledges are the same, and no other change was found. No exit has a name or arrow, though the brief lists one to Windurst Walls: see the finding. The new reach line at E-5 (5 px beside the manor) is the same drawing as the original's."},
-"new":[{"role":"decorator","cell":"H-7/b1","box":[1002,840,1060,880],"ids":[],"severity":"medium","category":"missing",
-"title":"The exit to Windurst Walls has no name",
-"text":"The brief's table of exits has one exit here, to Windurst Walls (239) at (1031, 854), set by hand and without an id, so it was not in labels.json from the start. It lies at the archway of the tower, on floor of the data, and the 3D view shows a glowing door at the end of that archway. E-04 asks for a label at an exit through a door that only the list of exits has. With the other four exits closed, the map now shows no way out at all. Right would be: an exit label 'Windurst Walls' of type exit in the look of an exit to a City (E-06), with an arrow or a leader of its own that ends at the archway, so that it does not read as the name of the tower. The tower itself stays without a name (N-15). If the format cannot hold an exit without an id, say so in a handoff for the editor."}],
+"S1":"wall-24 closes the mouth of the canal way and meets ledge-1 and ledge-tcea0b; covered way, name and arrow are gone. The House of the Hero keeps its shape without its name; what the game lost is inside it.",
+"S2":"Yoran-Oran's Manor: only inner walls and floor are gone in the game; the gold stays, name and leader are gone. Right.",
+"S3":"Heavens Tower keeps its gold and has no name, as N-15 says. Right.",
+"S4":"Zonpa-Zippa's Manor: inner walls and a step gone in the game; the gold stays, the name is gone. Right.",
+"S5":"Consulate of Jeuno and Shantotto's Manor: only inner parts gone; outlines and porch stay, names and leaders are gone. Right.",
+"S6":"wall-22 closes the road and meets wall-t118cc and wall-t8a6d4; nothing is drawn behind it.",
+"S7":"Koru-Moru's Manor: inner walls and floor gone in the game; the gold stays, the name is gone. Right.",
+"S8":"wall-tbc5ee closes the arch on the unseen wall at x 284; way, stairs inside, blue name and arrow are gone, the front steps and mounds stay. The name Dynamis - Windurst north-east of it is raised.",
+"S9":"wall-23 closes the road on the unseen wall at (1329,1775) to (1353,1766) and joins wall-15 and wall-te2de4; nothing is drawn behind it.",
+"whole":"Isles, bridges, water and ledges are those of the original, and the floor and texture show no other change. The Windurst Walls arrow points into the archway; the nearest name to its tip is the wrong one, Dynamis - Windurst [D]: raised with Dynamis - Windurst at C-12. The label tool's 'over water' for Windurst Walls is fine, the land there has no room. The new reach line at E-5 is 5 px beside the manor, drawn as in the original."},
+"new":[{"role":"decorator","cell":"H-7/d3","box":[1068,900,1209,955],"ids":["dynamis-windurst-d","dynamis-windurst"],"severity":"medium","category":"wrong",
+"title":"Two names of ways into Dynamis stand on the map of Dynamis itself",
+"text":"The labels dynamis-windurst-d (Dynamis - Windurst [D], H-7, box 1068,900 to 1209,955) and dynamis-windurst (Dynamis - Windurst, box 336,1528 to 547,1556) came over from the original. Also in: C-12, D-12. There they name the ways from Windurst Walls into the two Dynamis zones (N-02). This map is Dynamis - Windurst [D], zone 296: the first is its own title, and the second names a zone that no way leads to from here. The brief's table of exits has one exit only, Windurst Walls (239) at (1031,854), and no marker for either name. The first also stands closer to the arrow in the archway than Windurst Walls does, so a player can take it for where that exit leads. Right: take both labels out of labels.json. The exit label exit.windurst-walls with its leader stays as it is, and so does North Auction House. The names came with the change of the original, but the game differs here, so this is not a change to keep."}],
 "changes":[]}
 json.dump(d,open('out/review-delta.json','w'),indent=1)
-open('out/report.md','w').write("""# Review r0 of 296/0, Dynamis - Windurst [D]
+s=open('out/report.md').read()
+i=s.index('## Routes')
+s="""# Review r0 of 296/0, Dynamis - Windurst [D], regeneration ticket
 
-An alternate of 239/0. Looked at: S1 to S9, the whole map beside its original, 3D views of the canal gate, the tower's door, the west and south roads, the Residential Area arch and North Auction House. One finding, for the decorator: the exit to Windurst Walls has no name.
+An alternate of 239/0. Looked at: S1 to S9, the whole map beside its original, and the finished map at zoom 2. One new finding, for the decorator: the names Dynamis - Windurst [D] (H-7) and Dynamis - Windurst (C-12) came over from the original, where they name the ways into Dynamis. Here they are wrong, as this map is Dynamis - Windurst [D] itself. F001 stays fixed: Windurst Walls has its name and arrow.
 
-## Routes
+"""+s[i:]
+s=s.replace("now named, with an arrow into the archway.","now named, with an arrow into the archway. The name Dynamis - Windurst [D] beside it misleads: raised.")
+s=s.replace("ends at the facade, reads as closed.","ends at the facade, reads as closed. The name Dynamis - Windurst above it (C-12) promises a way that is not there: raised.")
+s=s.replace("- labels: one line, Windurst Walls over water. Meant: the land by the archway has no room.","- labels: Windurst Walls over water is meant, as the land by the archway has no room. Dynamis - Windurst [D] is over water too, and is raised.")
+s=s.replace("## Unsure of\n","""## Unsure of
 
-- Tower ring (H-7) to the west isle (F-7), by the bridge at G-7: open. The exit at the tower's door has no name: raised.
-- West isle to the closed west road (C-6), by the bridge at D-6: ends at a wall, reads as closed.
-- West isle to the House of the Hero (G-3), by F-5 and the bridge at G-4: open.
-- House of the Hero to the canal gate (H-3), by H-4 and I-4: the way ends at wall-24. The 3D view shows a shut stone gate there: cleared up.
-- House of the Hero to the east isle (K-5, K-6, K-7), by the bridge at I-4 and J-5: open.
-- East isle to North Auction House (J-11), by J-8, J-9 and I-10: open.
-- West isle to H-10, by the bridges at F-9 and G-10: open.
-- North Auction House to the closed south road (J-14), by J-12 and J-13: ends at a wall, reads as closed.
-- H-11 to the closed arch of the Residential Area (B-13), by G-12, F-13 and D-13: ends at the facade, reads as closed.
-
-## Checks
-
-- lint, doors, labels, leaders and decor-check: nothing but what the approved original has too.
-- reach: one new line, 5 px beside Yoran-Oran's Manor (E-5). The drawing there is the original's; no finding.
-- drops: the long list is mostly the manors' terrace walls, which the original leaves without a line too.
-
-## Unsure of
-
-- The canal gate is shut in the 3D view, but the data has floor behind it and no door. Not tried in the game.
-- The unseen wall in the tower's archway at y 838 lies behind the exit point and under the gold, so it changes nothing people see. The exit's position is set by hand and not exact.
-- North Auction House keeps its name. Its door and windows are shuttered here, but the original draws no room there either, so I read N-15 as not taking it out. An editor may see it otherwise.
-- This map has no game map, so nothing could be compared with one.
-""")
+- The 3D views named in this report are from the run of 2026-12-31; none was made again, as the closings are drawn as they were then.
+- The two Dynamis names carry the note "feedback: dynamis-name", a remark on the original. That remark is not in this folder. I read it as meant for the cities only, as N-02 does.""",1)
+open('out/report.md','w').write(s)
