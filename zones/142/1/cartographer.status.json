@@ -58,6 +58,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "aa1f3cc92b0d0b02d05de28a6ad3b26a8bcd1711",
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "a35f4707c6bf08967a55e29f855ae4c641f1d4f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -71,33 +89,33 @@
     ]
    },
    "id": "pool-west-open",
-   "text": "The floor is cut out where the west pool lies, because the game map shows a darker patch there. Without water it shows as a bare paper patch: the decorator fills it with a pond and draws its edge. Its bank is under 1 yalm, so it has no ledge.",
+   "text": "The floor is cut out where the west pool lies. Without water it shows as a bare paper patch: the decorator fills it with a pond and draws its edge. It has no ledge and no wall line.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
     "box": [
-     1256,
-     900,
-     1302,
-     926
+     1258,
+     902,
+     1299,
+     925
     ]
    },
-   "id": "pool-east-floor",
-   "text": "The second, smaller pool is drawn as plain floor on purpose: the game map shows plain ground there, and the geomagnetic fount stands in it. If it should be water after all, the floor needs a hole here first, which is the cartographer's work.",
+   "id": "pool-east-open",
+   "text": "ticket-2026-12-31: the smaller east pool is now cut out of the floor, as the west pool is. This replaces pool-east-floor and pool-east-left-out of 2026-12-23. The brief has deep water there, 1.2 yalms under the floor beside it; nobody walks there, and its dark bed looks like the west pool's. The game map shows plain ground, but W-12 lets the floor data decide. Decorator: fill it with the same pond and the same edge as the west pool (L-01); the hole's own outline in floor-5 is the shore. Until then it is a bare paper patch. The geomagnetic fount stands in it, as in the data. Reviewer: it has no wall line on purpose, like the west pool: S-04 leaves the edges of ponds inside the floor to the decorator, and F002 settled that it gets no ledge. The how-to of W-12 asks the cartographer for a closed wall line round a hollow with water; if that is meant here, both pools need one.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -149,18 +167,16 @@
   },
   {
    "id": "rock-ledges",
-   "text": "Twenty closed ledges stand in the floor of the caves: rocks people cannot walk up. The game map leaves them out. ledge-12 to ledge-19 are new in this run: rocks of 15 to 20 square yalms, which W-05 and W-08 ask for (over 9 square yalms). F002 had said they may stay out. Decorator: the new ones have no rock fill yet; give them the fill the other twelve have (F003). None is a hole or pit.",
+   "text": "Twenty closed ledges stand in the floor of the caves: rocks people cannot walk up. The game map leaves them out. ledge-12 to ledge-19 came in the run of 2026-12-27: rocks of 15 to 20 square yalms, which W-05 and W-08 ask for (over 9 square yalms). F002 had said they may stay out. Decorator: those eight take the same fill as the other twelve (F003), if they have none yet. None is a hole or pit.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "rock-tops-great-cave",
-   "meant": true,
    "applies_to": {
     "box": [
      1137,
@@ -169,6 +185,8 @@
      1011
     ]
    },
+   "id": "rock-tops-great-cave",
+   "meant": true,
    "text": "The insides of ledge-t0e864, ledge-1 to ledge-5 and ledge-12 to ledge-16 are islands on purpose: the tops of rocks (see rock-ledges).",
    "for": [
     "reviewer"
@@ -178,8 +196,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rock-tops-north-east-cave",
-   "meant": true,
    "applies_to": {
     "box": [
      1480,
@@ -188,6 +204,8 @@
      815
     ]
    },
+   "id": "rock-tops-north-east-cave",
+   "meant": true,
    "text": "The insides of ledge-6, ledge-7, ledge-17 and ledge-18 are islands on purpose: the tops of rocks (see rock-ledges).",
    "for": [
     "reviewer"
@@ -197,8 +215,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rock-tops-middle-cave",
-   "meant": true,
    "applies_to": {
     "box": [
      937,
@@ -207,6 +223,8 @@
      1171
     ]
    },
+   "id": "rock-tops-middle-cave",
+   "meant": true,
    "text": "The insides of ledge-9, ledge-10, ledge-11 and ledge-19 are islands on purpose: the tops of rocks (see rock-ledges).",
    "for": [
     "reviewer"
@@ -216,8 +234,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rock-tops-small-cave",
-   "meant": true,
    "applies_to": {
     "box": [
      1030,
@@ -226,6 +242,8 @@
      1071
     ]
    },
+   "id": "rock-tops-small-cave",
+   "meant": true,
    "text": "The insides of ledge-8 are islands on purpose: the tops of rocks (see rock-ledges).",
    "for": [
     "reviewer"
@@ -294,6 +312,22 @@
    },
    "outputs": {
     "drawing.svg": "c5f9b1833b34ad7d7ccdc4434f417b6ba81ea1ed"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "aa1f3cc92b0d0b02d05de28a6ad3b26a8bcd1711",
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "a35f4707c6bf08967a55e29f855ae4c641f1d4f8"
+   },
+   "outputs": {
+    "drawing.svg": "2361b7c3824d3fbd968bcb0b3d35707dad9ab64d"
    }
   }
  ]
