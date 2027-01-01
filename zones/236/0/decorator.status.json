@@ -82,6 +82,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f2de8b227ee7382f9f276d43957e57260b9254ef",
+    "drawing.svg": "f05da23513dccdf66b57f3c2a926856a096f3d29",
+    "edges.geojson": "41c85aee838268795ae721077ab3b38e5cfdda91",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+    "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824",
+    "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -210,6 +229,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "door-type-kept",
+   "text": "ticket-2026-12-31: North Gate and Drawbridge keep the type door, as region does not fit at either. North Gate in region is about 77 by 67 px; between the passage, the land edge and the line at y 831 no place for it keeps 3 px from every line. The nearest free place is on the high ground south of that line, which F010 rules out. Drawbridge in region is 33.6 by 152 px; the deck is 38 px wide between the middles of its walls and 131 px long between its two cross lines.",
+   "applies_to": {
+    "box": [
+     1254,
+     750,
+     1700,
+     1346
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -300,6 +337,24 @@
    "outputs": {
     "decor.svg": "405c8f31f920f34d0da2b87c97257fd878b6f756",
     "labels.json": "2eec054d7e8214c9c3d8bde3709cbe19bc8511e6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f2de8b227ee7382f9f276d43957e57260b9254ef",
+    "drawing.svg": "f05da23513dccdf66b57f3c2a926856a096f3d29",
+    "edges.geojson": "41c85aee838268795ae721077ab3b38e5cfdda91",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+    "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824",
+    "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+   },
+   "outputs": {
+    "decor.svg": "405c8f31f920f34d0da2b87c97257fd878b6f756",
+    "labels.json": "122e0bd3235c8ec815de3323a870d1d1742d195d"
    }
   }
  ]
