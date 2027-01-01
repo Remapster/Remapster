@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "0cb03f46b773707d6f5e532636ddce33d523f9e1",
+    "edges.geojson": "6c04367aed47a827857cc030372a9c3ddb49ac6b",
+    "features.geojson": "3585de0d3ae277014e0c9fe1e7234ae11f496952",
+    "frame.json": "1589c052ef9a14fcdb4b3f8bbfd7546fe2ffeaab",
+    "trim.json": "7418f8aea8565d2fcb2ad5fef15e76ce02671999",
+    "walkable.geojson": "69dd84cef3c0a343536b019b383411301c47822f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "protocrystal-place",
-   "text": "The protocrystal marker, set by hand at 1048,1072, lies on the rock outside the rim, about 15 px from the floor. The rim is not bent round it. The floor data has a square hole of about 2 yalm at 1016,1393 to 1055,1432, and the passage to 202/101 is set at 1036,1414, in its middle, so the crystal probably stands there. That is a guess: the 3D view shows only bare ground at that spot. Please settle the place before the icon is set.",
    "applies_to": {
     "box": [
      1010,
@@ -33,6 +49,8 @@
      1440
     ]
    },
+   "id": "protocrystal-place",
+   "text": "The protocrystal marker, set by hand at 1048,1072, lies on the rock outside the rim, about 15 px from the floor. The rim is not bent round it. The floor data has a square hole of about 2 yalm at 1016,1393 to 1055,1432, and the passage to 202/101 is set at 1036,1414, in its middle, so the crystal probably stands there. That is a guess: the 3D view shows only bare ground at that spot. Please settle the place before the icon is set.",
    "for": [
     "decorator",
     "reviewer",
@@ -43,8 +61,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "passage-in-arena",
-   "text": "The passage to 202/101 lies inside the arena, so the rim has no opening for it. The floor is drawn through the square hole in the floor data.",
    "applies_to": {
     "box": [
      1008,
@@ -53,6 +69,8 @@
      1440
     ]
    },
+   "id": "passage-in-arena",
+   "text": "The passage to 202/101 lies inside the arena, so the rim has no opening for it. The floor is drawn through the square hole in the floor data.",
    "for": [
     "decorator",
     "reviewer"
@@ -62,8 +80,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "south-shelf",
-   "text": "The rock shelf south of the arena, 17 to 19 yalm high over floor at 13.5 to 14.6, is left out though the data counts it as reached floor. Every face up to it measured steeper than 45 degrees in the height map. The rim runs along the foot of the face. The shelf has no outline of its own, as it lies in the rock wall and the land outside is bare paper too.",
    "applies_to": {
     "box": [
      975,
@@ -72,6 +88,8 @@
      1625
     ]
    },
+   "id": "south-shelf",
+   "text": "The rock shelf south of the arena, 17 to 19 yalm high over floor at 13.5 to 14.6, is left out though the data counts it as reached floor. Every face up to it measured steeper than 45 degrees in the height map. The rim runs along the foot of the face. The shelf has no outline of its own, as it lies in the rock wall and the land outside is bare paper too.",
    "for": [
     "decorator",
     "reviewer"
@@ -81,8 +99,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "floor-past-the-data",
-   "text": "The floor goes on past the walkable data to the foot of the rock in the east bay and along the west side of the way south. The ground there is level with the way in the height map. The brief lists the west strip as floor nobody walks.",
    "applies_to": {
     "box": [
      1045,
@@ -91,6 +107,8 @@
      870
     ]
    },
+   "id": "floor-past-the-data",
+   "text": "The floor goes on past the walkable data to the foot of the rock in the east bay and along the west side of the way south. The ground there is level with the way in the height map. The brief lists the west strip as floor nobody walks.",
    "for": [
     "decorator",
     "reviewer"
@@ -100,8 +118,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "way-past-exit",
-   "text": "Past the exit to The Boyahda Tree only a piece of about 120 px is drawn, along its real sides, as there is no game map. The cave really goes on west and then north to about 330,72.",
    "applies_to": {
     "box": [
      470,
@@ -110,8 +126,28 @@
      600
     ]
    },
+   "id": "way-past-exit",
+   "text": "Past the exit to The Boyahda Tree only a piece of about 120 px is drawn, along its real sides, as there is no game map. The cave really goes on west and then north to about 330,72.",
    "for": [
     "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-wall-bulge",
+   "text": "The bulge in the north wall follows the foot of the rock in the height map (F001, ticket-2026-12-31). The walkable data stays clear of a larger wedge, down to about 778,428, but the ground there is a gentle slope, so it is drawn as floor.",
+   "applies_to": {
+    "box": [
+     750,
+     385,
+     820,
+     430
+    ]
+   },
+   "for": [
     "reviewer"
    ],
    "units": "px",
@@ -133,6 +169,22 @@
    },
    "outputs": {
     "drawing.svg": "139fdf34ae254d841f7ed30aa9fc904f329014f6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "0cb03f46b773707d6f5e532636ddce33d523f9e1",
+    "edges.geojson": "6c04367aed47a827857cc030372a9c3ddb49ac6b",
+    "features.geojson": "3585de0d3ae277014e0c9fe1e7234ae11f496952",
+    "frame.json": "1589c052ef9a14fcdb4b3f8bbfd7546fe2ffeaab",
+    "trim.json": "7418f8aea8565d2fcb2ad5fef15e76ce02671999",
+    "walkable.geojson": "69dd84cef3c0a343536b019b383411301c47822f"
+   },
+   "outputs": {
+    "drawing.svg": "2048e30f2cb008744ea84aa23d44e1fbeeb283ad"
    }
   }
  ]
