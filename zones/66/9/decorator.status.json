@@ -39,29 +39,48 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "944687f3d6eebffd52cfc1da0b048a0edd13d7a9",
+    "drawing.svg": "f9e7111e1def1ac51a27413571b96b4c192182b4",
+    "edges.geojson": "3bdbadbf0a41e2eb1e4763a6c904dcfc0ef2c1c9",
+    "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+    "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+    "trim.json": "9a023e42bcfe30154c414ecc9802d626ba5f3c9b",
+    "walkable.geojson": "604cc7b8edaba07120a1015baafaf52cd01855d7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "applies_to": {
     "box": [
-     903,
-     846,
+     892,
+     866,
      1168,
-     1222
+     1239
     ]
    },
    "id": "trees-on-trunks",
-   "text": "Six conifer stencils stand on the six trunks of the floorplan, base on the trunk. The trees are real, very large evergreens in the yards; the game map does not draw them. All are 10 % smaller than the stencil, the least L-07 allows, to keep clear of the bridges. Those at 918,895; 1153,897; 1139,963 and 955,1217 still pass over a piece of ledge behind them. If that hides too much, take out these four stencils and leave the trunks.",
+   "text": "Six conifer stencils stand on the six trunks of the floorplan. The trees are real, very large evergreens in the yards; the game map does not draw them. All have 90 % of the stencil's size. For F002 tree-1, tree-2, tree-3 and tree-6 stand on the moved trunk outlines wall-9, wall-10, wall-11 and wall-14, so up to about 23 px beside their true place, on purpose. tree-4 went 4 px down and its foot is still inside wall-12, which need not move. tree-5 has not moved. Each tree is now at least 2 px clear of every line but its own trunk outline. No outline has to follow any further.",
    "for": [
-    "reviewer"
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "hut-drawn",
    "applies_to": {
     "box": [
      1017,
@@ -70,7 +89,8 @@
      1092
     ]
    },
-   "text": "The hut is drawn for remark hut-on-deck-h8: long front, round tower with its chimney, and the wooden deck at its east end. The remark wants it as on 66/3 and 66/7, but those drawings are not in this sandbox, so the shape comes from this map's texture and 3D view only and was NOT compared with them. Please compare; if they differ, send me the shapes of the hut from one of them. The hut lies over the cliff wall wall-4 on purpose (decor-check names it): it stands on stilts in front of the cliff and hides that piece. The terrace way runs on under the deck, so the deck has no fill; its two short sides are no walls. The small stall below the hut is still not drawn: no remark asks for it.",
+   "id": "hut-drawn",
+   "text": "The hut is drawn for remark hut-on-deck-h8: long front, round tower with its chimney, and the wooden deck at its east end. The remark wants it as on 66/3 and 66/7, but those drawings are not in this sandbox, so the shape comes from this map's texture and 3D view only and was NOT compared with them. Please compare; if they differ, send me the shapes of the hut from one of them. The hut lies over the cliff wall wall-4 on purpose (decor-check names it): it stands on stilts in front of the cliff and hides that piece. The terrace way runs on under the deck. For F001 only the deck's west side is left, at x 1079, as a faint line (rm-s-slope, 40 %), no stronger than the edges of the corner planks: it is no wall. The deck's front is ledge-150, and its east end is the plank edge at x 1100. The small stall below the hut is still not drawn: no remark asks for it.",
    "for": [
     "reviewer"
    ],
@@ -166,6 +186,24 @@
    },
    "outputs": {
     "decor.svg": "a2dee5660b7dc557e6f3b9eea43be972311fab2c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "944687f3d6eebffd52cfc1da0b048a0edd13d7a9",
+    "drawing.svg": "f9e7111e1def1ac51a27413571b96b4c192182b4",
+    "edges.geojson": "3bdbadbf0a41e2eb1e4763a6c904dcfc0ef2c1c9",
+    "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+    "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+    "trim.json": "9a023e42bcfe30154c414ecc9802d626ba5f3c9b",
+    "walkable.geojson": "604cc7b8edaba07120a1015baafaf52cd01855d7"
+   },
+   "outputs": {
+    "decor.svg": "3008143dab0d04a9b1bde416a385ee32d077aafc",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

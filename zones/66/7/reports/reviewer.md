@@ -1,15 +1,24 @@
-# Review of map 66/7 after the zone review
+# Review of map 66/7 for the regeneration ticket, r1
 
-F004 and F005 are fixed: the south court has its pool, and the pit mark is gone. F006 is accepted: five of the seven conifers are drawn. One new finding of low severity: the pool's outline has hard corners. Nothing of medium severity or worse is open.
+Both faults of the ticket are put right, and nothing is open.
 
-In my earlier reviews I passed the pool as a dry pit, on the word of the handoffs. That was wrong: mg view from 1055,1184 shows water with leaves on it.
+- The pool (F007, fixed): floor-1 and pool-south share one outline of soft bends, with no gap.
+- hut-west (F008, fixed): the whole eight-sided deck with the six-sided top, at its place in 3D.
+
+## Routes
+
+- Passage to 66/8 at 1184,958 to the north court, by I-8, I-7, H-7, G-7: open all the way. The mound, its rock and the walkways read well; hut-west now reads as a building.
+- North court to the southwest court, by G-7, G-8, G-9: open at door _1ul; ramps lead up to the ledges. The court ends there, with one closed cave at H-8.
+- North court to the south court, by I-7, I-8, I-9: open at door _1um; the ramps at I-9 and H-10 join court and ledge.
+- South court to the cave of the barred jar, by H-9, G-9, G-10: open, a dead end with the jar.
+- South court to the passage to 66/8 at 1184,1218, by I-10: open. ledge-137 looked like a stray stroke; the heights show a drop there that becomes a slope.
+- Dead-end caves at I-7, H-8 (two) and I-10: closed, as on the game map.
 
 ## Unsure
 
-- I cannot see 66/5 or 66/9 from here. Whether the pool and the trees match those maps is for the zone review to judge.
-- tree-5 stands 18 px south of its trunk and tree-4 6 px, to keep clear of the ledges. The conifers at 1026,828 and 1051,898 are left out, as they would stand 25 px or more from their trunks.
-- A narrow terrace at the foot of ledge-64 (about 1114 to 1120, 1000 to 1016) drops about 1.7 yalms. It is about 5 px wide, too little for a second line beside the ledge, so I raised nothing.
-- barred-jar is drawn while the other jar, on legs, is left out. I let it stand, because it explains door _juo.
+- I cannot see 66/3 or 66/5 from here. The zone review should compare two things: the size of the six-sided hut on 66/3 (here 11 by 8 px, its rim measures about 8 by 5), and the pool's edge on 66/5 (here about 1 px of the 2 px line shows, as the floor covers the outer half).
+- The west end of the deck, x 828, is the mirror of its front: trees hide it in 3D, and beams reach to about x 824.
+- tree-5 stands 18 px south of its trunk and tree-4 6 px, and two conifers are left out: accepted in F006.
 
 ## Lines of the checks that are no finding
 
@@ -17,4 +26,4 @@ In my earlier reviews I passed the pool as a dry pit, on the word of the handoff
 - reach: hut-west is a hut nobody enters; the two pieces of the mound's terrace are too narrow at their way down to show it.
 - doors: _juo belongs to the jar, not to a wall.
 - drops: the many along wall-te0bf1 are the bank under the pool's edge, which pool-south draws. The others are the cart, tree trunks, the jar and the tops of the rock walls.
-- decor-check: hut-west lies on the lines of wall-2 and wall-15 on purpose.
+- decor-check: hut-west and hut-west-top lie over wall-2 and wall-15 on purpose, and hide them.

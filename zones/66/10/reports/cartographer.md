@@ -1,9 +1,8 @@
-# Report, map 66/10, round r1
+# Report, map 66/10, regeneration run, round r0
 
 ## This round
-- F001, fixed: the 37 log bridges at the hall corners are drawn. The ledge line opens at each gully, and the gully's sides run under the log to the wall.
-- F002, fixed: the three ways past the passages are marked as covered, so their sides are dashed.
-- The rest is as in r0, but floors and hand-drawn lines have new numbers, and some ledges are now in several pieces with other traced ids. The outline has a few added points where gully sides meet it.
+- F005, fixed: the ledge line runs solid along the inner edge of all 37 log bridges, and the 56 short stubs between the bridges and the walls are gone. 33 ledges were drawn on by one bridge gap of 7 px each, some at both ends. No other line or floor changed.
+- The one-way arrow at J-9 (the ticket's second fault) is the decorator's. I left the cave and its bank there as they are.
 
 ## Drawn
 - The outline follows the walkable floor, simplified. All ground is natural.
@@ -16,7 +15,7 @@
 - The rocky slopes along the walls of the side caves (steps of about 1.3 yalms), and a low mound at the north bank of the southwest hall. They rise gradually, and a line would crowd the wall.
 
 ## Unsure
-- The logs have no edge lines, as F001 describes them. I could not compare with 66/4 itself.
+- The bridges have a line on the hall's side only, as F005 asks. I could not compare with 66/4 itself, as its files are not in my folder.
 - The game map sits up to about 12 px south and east of the data in places. Positions here are the data's.
 - The terrace rims in the east halls are only 1 to 2 yalms high, near the limit of what people can climb.
 - In the cave at (984, 732) the bank is drawn on its south half only; north of it the floor rises gently, so I take the way as open.

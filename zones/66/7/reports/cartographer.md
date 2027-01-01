@@ -1,8 +1,12 @@
-# Mamool Ja Training Grounds, 66/7, round r2
-
-There were no remarks.
+# Mamool Ja Training Grounds, 66/7, round r0 of the second run
 
 ## This round
+The ticket names two faults. There were no remarks.
+- The pool (F007): the hole in floor-1 has soft bends in place of some 40 straight pieces. Its outline moves at most 1.9 px and its area stays the same. The decorator lays pool-south on the new outline, which is in the handoff.
+- The hut in the west (F008, the decorator's): I checked its place in 3D, and the measures of F008 fit. wall-15, its front, moved in by about 1 px, so that the whole deck covers it and no second line shows at the front.
+- Nothing else changed.
+
+## The run of 2026-12-28, its last round
 - F004: the dark shape in the south court is a pool, not a pit. Its wall line and pit mark are gone; the floor keeps a hole in its shape, and the decorator draws the water and its edge. Until then the hole shows as bare paper.
 - Nothing else changed.
 
@@ -28,6 +32,8 @@ All lines are redrawn by hand along the heights, so none keeps its traced id.
 - Small steps in the caves, the cart, jars, crates and tree trunks have no line.
 
 ## Unsure
+- How far the hut's deck reaches west: trees hide that end in 3D, and x 828 is the mirror of its front.
+- I cannot see 66/3 or 66/5 from here, so the likeness to them is for the decorator and the reviewer to check.
 - Whether the footbridges are too much detail at this scale; the game map does not have them.
 - Whether people can walk up the narrow strip at the south-west end of the mound's terrace. It is drawn closed.
 - The floor behind the hut's front: kept as floor because the game map has the bulge.

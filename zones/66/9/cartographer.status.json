@@ -42,6 +42,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "b7cc4dd923f91a1baa9dfd829e5b8bd13b7c0758",
+    "edges.geojson": "3bdbadbf0a41e2eb1e4763a6c904dcfc0ef2c1c9",
+    "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+    "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+    "trim.json": "9a023e42bcfe30154c414ecc9802d626ba5f3c9b",
+    "walkable.geojson": "604cc7b8edaba07120a1015baafaf52cd01855d7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -87,21 +105,21 @@
   {
    "applies_to": {
     "box": [
+     903,
      911,
-     888,
-     1160,
-     1224
+     1157,
+     1238
     ]
    },
    "id": "tree-trunks",
-   "text": "The six small closed outlines stand for the trunks of very large trees, each about 4 to 5 yalms across, at 918,895; 1153,897; 1139,963; 1023,974; 1086,1020 and 955,1217. They really grow in the yards. They are no pits. The game map does not draw them.",
+   "text": "The six small closed outlines stand for the trunks of very large trees, each about 4 to 5 yalms across. They are no pits. The game map does not draw them. For F002 and F003 four of them now stand beside their true place, so that the trees clear the ledges: wall-9 (tree-1) is at 907,915, was 918,895; wall-10 (tree-2) at 1153,915, was 1153,897; wall-11 (tree-3) at 1148,967, was 1139,963; wall-14 (tree-6) at 955,1234, was 955,1217. wall-12 at 1023,974 and wall-13 at 1086,1020 have not moved. Decorator: put the foot of each tree on its outline. If a tree ends up elsewhere or is left out, say so in your handoff, for the cartographer, with the spot: the outline and the opening in floor-1 must then follow.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -178,7 +196,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "winding-way-ledges",
    "applies_to": {
     "box": [
      980,
@@ -187,6 +204,7 @@
      1142
     ]
    },
+   "id": "winding-way-ledges",
    "text": "Remark winding-way-ledges-h9: two short ledges, ledge-172 and ledge-173, in the bends of the cave way. The ground falls about 2 to 4 yalms there, to the north at the first and to the south at the second. Each starts at the wall and ends free on purpose, where the drop goes over into the slope people walk; the way round it is open. People can walk back up by that slope, so no red arrow seems needed (E-09).",
    "for": [
     "decorator",
@@ -243,6 +261,22 @@
    },
    "outputs": {
     "drawing.svg": "e02a08621d4599f4dded8e851748d258b4b1ef85"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "b7cc4dd923f91a1baa9dfd829e5b8bd13b7c0758",
+    "edges.geojson": "3bdbadbf0a41e2eb1e4763a6c904dcfc0ef2c1c9",
+    "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+    "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+    "trim.json": "9a023e42bcfe30154c414ecc9802d626ba5f3c9b",
+    "walkable.geojson": "604cc7b8edaba07120a1015baafaf52cd01855d7"
+   },
+   "outputs": {
+    "drawing.svg": "f9e7111e1def1ac51a27413571b96b4c192182b4"
    }
   }
  ]

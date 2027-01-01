@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,12 +38,77 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7453adce66884dafa24449bb9938d083980b45de",
+    "edges.geojson": "30181dbbf413a6443d3cfe22735b1ecc64bf12ab",
+    "features.geojson": "2b3816fb0489587ea1144c4591023cf76809a65f",
+    "frame.json": "ad5a52e37382e5c083de0f13a7b96b1614cc4d65",
+    "trim.json": "b4eb8c29a99651bcccf30b06cc2c6ed620743a6c",
+    "walkable.geojson": "85912cceee0bc06f84f4fbee1f847c42e25ae405"
+   }
   }
  ],
  "handoff": [
   {
+   "applies_to": {
+    "box": [
+     740,
+     640,
+     1310,
+     1290
+    ]
+   },
    "id": "trees-only",
    "text": "The only decor is the five conifers, and labels.json is empty on purpose. The game map draws only the outline of the halls and tunnels: no water, landmark, gold building or wood, and no name except the title, which mapgen adds. The brief lists no exit, so there is no exit label; passages to other maps get no name (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     782,
+     843,
+     1204,
+     1146
+    ]
+   },
+   "id": "trees-moved",
+   "text": "The conifers tree-1 to tree-5 mark real trunks at (905, 1090), (1004, 895), (1091, 1014), (1169, 972) and (1152, 1038) px. Four of them stand 14 to 30 px from their trunk on purpose, tree-3 the farthest, as at the trunk they would cover walls, ledges or the mouth of the north tunnel. The size is 90 %. The thin young trees in the halls are left out. Measured against the floorplan with the 26 new bridge edges, they keep about 2.5 to 7 px from every line.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     782,
+     843,
+     1204,
+     1146
+    ]
+   },
+   "id": "no-one-way-arrows",
+   "text": "The terrace ledges have no red arrows on purpose (E-09): a ledge in a hall has none where a ramp in the same hall leads back up, and each of the three halls has one. All drops in stops.geojson lie inside the halls and have way_back true; it lists none in the tunnels or their chambers.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      740,
@@ -52,60 +117,8 @@
      1290
     ]
    },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "trees-moved",
-   "text": "The conifers tree-1 to tree-5 mark real trunks at (905, 1090), (1004, 895), (1091, 1014), (1169, 972) and (1152, 1038) px. Four of them stand 14 to 30 px from their trunk on purpose, tree-3 the farthest, as at the trunk they would cover walls, ledges or the mouth of the north tunnel. The size is 90 %. The thin young trees in the halls are left out.",
-   "applies_to": {
-    "box": [
-     782,
-     843,
-     1204,
-     1146
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "no-one-way-arrows",
-   "text": "The terrace ledges have no red arrows. The drops run round every hall, and each hall has a ramp between its floor and terrace. The arrow, 73 px long even in its small size, does not fit the narrow terraces and the corner shelves of about 26 px. Whether the game lets people step off these edges cannot be told from the data here.",
-   "applies_to": {
-    "box": [
-     782,
-     843,
-     1204,
-     1146
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
    "id": "no-stairs",
    "text": "No stairs: the texture shows no treads on the three hall ramps or in the sloping tunnels, which are plain earth slopes.",
-   "applies_to": {
-    "box": [
-     740,
-     640,
-     1310,
-     1290
-    ]
-   },
    "for": [
     "reviewer"
    ],

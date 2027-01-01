@@ -1,25 +1,19 @@
-# Mamool Ja Training Grounds, map 66/8: cartographer, round r1
+# Mamool Ja Training Grounds, map 66/8: cartographer, round r0 of the run for the ticket
 
 ## This round
-- F003: the 32 log bridges at the hall corners are drawn, with the gully running on faintly under each. The ledges are cut there.
-- F002: ledge-37 ends at (1277, 1155), away from the clay jar.
-- F004: the ways past all six passages have dashed sides.
+- Ticket, fault 2, and F009: each of the 32 log bridges has a solid, straight line along its edge towards the hall, which joins the two ledges beside it. The ways along the bridges stay open.
+- F011: the mound in the middle hall has no floor inside its outline any more.
+- F004: the ways to 66/3 and to 66/9 (north and south-east) have dashed sides again, like the other three. This finding was open, though the message for this round did not list it.
+- Ticket, faults 1 and 3 (the tree and the arrows), are the decorator's. No line near them moved.
+- Nothing else in the drawing changed.
 
-## Drawn
-- Four stepped halls and the tunnels round them, all natural ground with natural walls, on one floor.
-- In each hall the wall, the ledge of the raised way and the ledges of the four corner steps. The mound in the middle hall has its step and its top.
-- The west, east and south halls share one drawing, mirrored and turned, as in the data.
-- Banks in the tunnels, found in the heights and checked in 3D: right across the crossings at (896, 896) and (1152, 896), about 3.6 yalm, and with a ramp beside them in the north chamber and the middle crossing. Four small chambers have a short one.
-- All six passages are open, with a short way past each. No room is drawn: the brief lists none.
-
-## Left out or moved on purpose
+## Left out on purpose, as before
 - High ledges in the bays of the hall walls, about 7.5 yalm over the terrace, which nobody reaches: the wall runs along their foot.
-- The narrow ledges over the tunnel mouths, and the jar and the jar-shaped cell, which are objects.
-- The narrow shelves at the foot of some chamber walls, about 3 to 5 px wide, such as at (1140, 1228): too small for a line of their own.
-- The traced lines were redrawn with fewer points and ids of their own; most of their length still has a line within 3 px.
+- The narrow ledges over the tunnel mouths, and the jar-shaped cell and the clay oven, which are objects.
+- The narrow shelves at the foot of some chamber walls, about 3 to 5 px wide, such as at (1140, 1228).
 
 ## Unsure
-- Whether the high ledges in the bays should show. They count as walkable in the data, but no way up was found.
-- Whether people can get up on the terraces of the middle hall. The heights show no ramp there.
+- Whether the bridge lines match 66/4 in every detail: that map is not in this folder. They follow the words of the ticket and of F009.
+- Whether people can get up on the terraces of the middle hall. The heights show no ramp there. They keep their floor, as they are the same terraces that people walk in the other halls; by F-05 taken strictly, they would be bare paper like the mound.
 - Whether the banks across the two side crossings are one-way in play. The heights show no way up beside them.
-- Whether the bridges match 66/4 in every detail: that map is not in this folder. They follow the words of F003.
+- What set the three ways past the passages back to solid after the last run. If a program did it, it may do so again.

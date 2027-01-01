@@ -53,32 +53,52 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4fd44e27b9ea2dcb28d79ae858d6a1b5ddc3c90b",
+    "features.geojson": "58f907b00cdf2ba95b5c01203a5e5db900b04680",
+    "frame.json": "81056885446e7c4b48992f86a6bf6e0aa36bc72f",
+    "trim.json": "39ab4b4b5c3f315a5dd455a8ad26e670d8a98020",
+    "walkable.geojson": "2128edfbad1f4034428c5703e455560a39e69ea3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "hut-west",
-   "text": "The curved built line is the front of the beastmen hut that stands against the west wall. People cannot go in; the floor behind the line is the hut's own ground, kept because the game map draws the bulge. The spot needs a landmark for the hut to make sense.",
    "applies_to": {
     "box": [
-     840,
+     828,
      914,
      857,
      943
     ]
    },
+   "id": "hut-west",
    "meant": true,
+   "text": "The beastmen hut against the west wall (F008, the decorator's). Measured in mg view from straight above: the deck runs from y 915 to 941 and its front stands at x 855, as F008 says; its long sides are straight west of x 847. The roof on it covers about 834 to 850 by 920 to 935, and the small six-sided cap on that about 838 to 846 by 925 to 931, its middle at 842,928. Trees hide the west end, so x 828 is only the mirror of the front. wall-15, the hut's front, now lies about 1 px inside the eight-sided deck of F008, so the deck's fill and line cover it whole; the deck also covers wall-2 between 846,916 and 846,941. Both walls stay on purpose: people cannot go in, and the floor behind wall-15 is the hut's own ground.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "mound-terrace",
-   "text": "A lower terrace on the north side of the mound, about 7 yalms high, between the grass (3) and the mound's top (11). At its south-west end a strip 1 to 2 px wide slopes down to the grass; it is too narrow to show as a way, so the line is closed.",
    "applies_to": {
     "box": [
      964,
@@ -87,7 +107,9 @@
      864
     ]
    },
+   "id": "mound-terrace",
    "meant": true,
+   "text": "A lower terrace on the north side of the mound, about 7 yalms high, between the grass (3) and the mound's top (11). At its south-west end a strip 1 to 2 px wide slopes down to the grass; it is too narrow to show as a way, so the line is closed.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +118,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "footbridges",
-   "text": "The 34 short log footbridges join the ledges beside the corners of the courts. They stand 1 to 4 px from the outer wall, too little to show, so each is drawn from its inner edge out to the wall, with one line. The faint lines under them are the ledges. The game map does not draw them; people walk over them to get round a court on its ledge.",
    "applies_to": {
     "box": [
      846,
@@ -106,6 +126,8 @@
      1264
     ]
    },
+   "id": "footbridges",
+   "text": "The 34 short log footbridges join the ledges beside the corners of the courts. They stand 1 to 4 px from the outer wall, too little to show, so each is drawn from its inner edge out to the wall, with one line. The faint lines under them are the ledges. The game map does not draw them; people walk over them to get round a court on its ledge.",
    "for": [
     "decorator",
     "reviewer"
@@ -115,8 +137,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "wooden-walkways",
-   "text": "Three wooden walkways start at the mound and at the ledge west of the east court, about 8 yalms over the grass. Two end in a platform in the open. The game map does not draw them.",
    "applies_to": {
     "box": [
      980,
@@ -125,6 +145,8 @@
      942
     ]
    },
+   "id": "wooden-walkways",
+   "text": "Three wooden walkways start at the mound and at the ledge west of the east court, about 8 yalms over the grass. Two end in a platform in the open. The game map does not draw them.",
    "for": [
     "decorator",
     "reviewer"
@@ -134,8 +156,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "south-court-wall",
-   "text": "The outer wall of the south court stands at the foot of the rock, on the ledge. Past it the walkable floor has strips at about 15 to 16 yalms, up to 8 px wide: the tops of the rock wall, 7 yalms over the ledge, where nobody gets. So the court is narrower here than in walkable.geojson and on the game map.",
    "applies_to": {
     "box": [
      976,
@@ -144,6 +164,8 @@
      1278
     ]
    },
+   "id": "south-court-wall",
+   "text": "The outer wall of the south court stands at the foot of the rock, on the ledge. Past it the walkable floor has strips at about 15 to 16 yalms, up to 8 px wide: the tops of the rock wall, 7 yalms over the ledge, where nobody gets. So the court is narrower here than in walkable.geojson and on the game map.",
    "for": [
     "reviewer"
    ],
@@ -152,8 +174,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "south-court-pool",
-   "text": "The dark shape in the south court is a pool: dark water with leaves on it, like the pools of 66/5 (F004). It is no pit, whatever the older notes in the brief say. The floor has a hole of exactly its shape and no wall line round it: the decorator draws the water and its edge as an inner pond, along that hole (the second inner ring of the path floor-1).",
    "applies_to": {
     "box": [
      996,
@@ -162,17 +182,17 @@
      1244
     ]
    },
+   "id": "south-court-pool",
+   "text": "The dark shape in the south court is a pool, no pit, whatever the older notes in the brief say (F004). Its hole in floor-1 now has soft bends (F007). There is no wall line round it: the decorator draws the water and its edge, and pool-south must take over exactly this outline, curves included, or a gap shows: M998,1216 Q998,1203 1004,1203 Q1010,1203 1010,1196 Q1011,1190 1024,1190 Q1036,1189 1042,1192 Q1047,1196 1052,1200 Q1057,1205 1061,1200 Q1065,1195 1071,1190 Q1077,1184 1076,1178 Q1074,1173 1068,1166 Q1061,1158 1061,1149 Q1061,1140 1068,1140 Q1075,1140 1076,1133 Q1076,1126 1088,1126 Q1100,1126 1100,1132 Q1101,1139 1108,1140 Q1114,1140 1114,1148 Q1114,1157 1106,1166 Q1099,1174 1098,1178 Q1097,1183 1098,1188 Q1100,1194 1107,1202 Q1114,1211 1114,1220 Q1114,1229 1108,1230 Q1101,1230 1100,1236 Q1100,1242 1091,1242 Q1082,1242 1075,1235 Q1068,1228 1062,1226 Q1056,1223 1050,1227 Q1044,1231 1036,1236 Q1029,1242 1020,1242 Q1011,1242 1010,1236 Q1010,1229 1004,1229 Q998,1229 998,1216 Z",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "open-ledges",
-   "text": "Where two ledge lines end in points facing each other, a ramp leads up from the court to the ledge: on the north, west and east side of the north court, twice in the southwest court and twice in the south court. They are slopes, not stairs.",
    "applies_to": {
     "box": [
      846,
@@ -181,6 +201,8 @@
      1264
     ]
    },
+   "id": "open-ledges",
+   "text": "Where two ledge lines end in points facing each other, a ramp leads up from the court to the ledge: on the north, west and east side of the north court, twice in the southwest court and twice in the south court. They are slopes, not stairs.",
    "for": [
     "decorator",
     "reviewer"
@@ -190,8 +212,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "small-objects",
-   "text": "Left out as objects: the cart at 874,954, the jar with a barred door at 941,1252 (door _juo; the data has no room for it), the crates and the big jar on legs in the northeast cave, and the tree trunks in the courts.",
    "applies_to": {
     "box": [
      840,
@@ -200,6 +220,8 @@
      1270
     ]
    },
+   "id": "small-objects",
+   "text": "Left out as objects: the cart at 874,954, the jar with a barred door at 941,1252 (door _juo; the data has no room for it), the crates and the big jar on legs in the northeast cave, and the tree trunks in the courts.",
    "for": [
     "decorator",
     "reviewer"
@@ -253,6 +275,36 @@
    },
    "outputs": {
     "drawing.svg": "8f46cba44e31b24a203b1211eccda6ecbd2a995f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4fd44e27b9ea2dcb28d79ae858d6a1b5ddc3c90b",
+    "features.geojson": "58f907b00cdf2ba95b5c01203a5e5db900b04680",
+    "frame.json": "81056885446e7c4b48992f86a6bf6e0aa36bc72f",
+    "trim.json": "39ab4b4b5c3f315a5dd455a8ad26e670d8a98020",
+    "walkable.geojson": "2128edfbad1f4034428c5703e455560a39e69ea3"
+   },
+   "outputs": {
+    "drawing.svg": "6b244918217f238b6ee5817d472b6e583aaf292d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4fd44e27b9ea2dcb28d79ae858d6a1b5ddc3c90b",
+    "features.geojson": "58f907b00cdf2ba95b5c01203a5e5db900b04680",
+    "frame.json": "81056885446e7c4b48992f86a6bf6e0aa36bc72f",
+    "trim.json": "39ab4b4b5c3f315a5dd455a8ad26e670d8a98020",
+    "walkable.geojson": "2128edfbad1f4034428c5703e455560a39e69ea3"
+   },
+   "outputs": {
+    "drawing.svg": "593914a3e8531b39b28e4e178c0197e0021f66ec"
    }
   }
  ]

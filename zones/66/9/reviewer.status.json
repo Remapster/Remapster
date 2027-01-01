@@ -136,6 +136,125 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1843",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "a2dee5660b7dc557e6f3b9eea43be972311fab2c",
+      "drawing.svg": "e02a08621d4599f4dded8e851748d258b4b1ef85",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "06aca15d38bf097d5518bfc874800bf1c6064828"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-8/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The sides of the hut's deck look like bars across the terrace"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "G-7/c2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Four trees hide ledges, a wall and a plank corner"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-7/c2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Trunk outlines must go along with the trees that move"
+      }
+     ],
+     "remarks": {
+      "cartographer:winding-way-ledges-h9": "07abb4945632",
+      "decorator:hut-on-deck-h8": "f5f15fb57ab8"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "3008143dab0d04a9b1bde416a385ee32d077aafc",
+      "drawing.svg": "f9e7111e1def1ac51a27413571b96b4c192182b4",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8963c625c7504aefacfd8808bb932ba161ffb3ed"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:winding-way-ledges-h9": "07abb4945632",
+      "decorator:hut-on-deck-h8": "f5f15fb57ab8"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:winding-way-ledges-h9",
+     "decorator:hut-on-deck-h8"
+    ],
+    "remarks": {
+     "cartographer:winding-way-ledges-h9": "07abb4945632",
+     "decorator:hut-on-deck-h8": "f5f15fb57ab8"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+      "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+      "walkable.geojson": "604cc7b8edaba07120a1015baafaf52cd01855d7"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "b7cc4dd923f91a1baa9dfd829e5b8bd13b7c0758",
+      "edges.geojson": "3bdbadbf0a41e2eb1e4763a6c904dcfc0ef2c1c9",
+      "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+      "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+      "trim.json": "9a023e42bcfe30154c414ecc9802d626ba5f3c9b",
+      "walkable.geojson": "604cc7b8edaba07120a1015baafaf52cd01855d7"
+     },
+     "decorator": {
+      "decorator.feedback.json": "944687f3d6eebffd52cfc1da0b048a0edd13d7a9",
+      "drawing.svg": "f9e7111e1def1ac51a27413571b96b4c192182b4",
+      "edges.geojson": "3bdbadbf0a41e2eb1e4763a6c904dcfc0ef2c1c9",
+      "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+      "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+      "trim.json": "9a023e42bcfe30154c414ecc9802d626ba5f3c9b",
+      "walkable.geojson": "604cc7b8edaba07120a1015baafaf52cd01855d7"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -168,6 +287,26 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1843; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

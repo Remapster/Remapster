@@ -36,12 +36,27 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5365c5bf57ad8c8abd4dcd61b24d391e49703647",
+    "features.geojson": "53ac06e9ee37ea22e9ce06151ff8985da3f8b469",
+    "frame.json": "373fe899cfe90a9def37b05b484ae639d6f209cb",
+    "trim.json": "6963bae844efa6a5f474ad46a903b3de0008bd4a",
+    "walkable.geojson": "f7f266da13ed0919b09095b56f746c7ab0d165e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "banks-northwest",
-   "meant": true,
    "applies_to": {
     "box": [
      835,
@@ -50,18 +65,18 @@
      946
     ]
    },
-   "text": "The northwest hall has a low floor and a ledge walk about 8 yalms higher, with a step halfway at the corners. Every bank between them is a drop of 2 to 8 yalms. The corner steps run on under the log bridges into small gullies at the wall, and nobody can climb out of them. The game map draws none of these lines.",
+   "id": "banks-northwest",
+   "meant": true,
+   "text": "The northwest hall has a low floor and a ledge walk about 8 yalms higher, with a step halfway at the corners. Every bank between them is a drop of 2 to 8 yalms. The corner steps run on under the log bridges into small gullies at the wall; the ledge line closes them at the bridge (F005), and nobody can climb out of them. The game map draws none of these lines.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "banks-northeast",
-   "meant": true,
    "applies_to": {
     "box": [
      974,
@@ -70,18 +85,18 @@
      946
     ]
    },
-   "text": "The northeast hall has a low floor and a ledge walk about 8 yalms higher, with a step halfway at the corners. Every bank between them is a drop of 2 to 8 yalms. The corner steps run on under the log bridges into small gullies at the wall, and nobody can climb out of them. The game map draws none of these lines.",
+   "id": "banks-northeast",
+   "meant": true,
+   "text": "The northeast hall has a low floor and a ledge walk about 8 yalms higher, with a step halfway at the corners. Every bank between them is a drop of 2 to 8 yalms. The corner steps run on under the log bridges into small gullies at the wall; the ledge line closes them at the bridge (F005), and nobody can climb out of them. The game map draws none of these lines.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "banks-southwest",
-   "meant": true,
    "applies_to": {
     "box": [
      780,
@@ -90,18 +105,18 @@
      1082
     ]
    },
-   "text": "The southwest hall has a low floor and a ledge walk about 8 yalms higher, with a step halfway at the corners. Every bank between them is a drop of 2 to 8 yalms. The corner steps run on under the log bridges into small gullies at the wall, and nobody can climb out of them. The game map draws none of these lines.",
+   "id": "banks-southwest",
+   "meant": true,
+   "text": "The southwest hall has a low floor and a ledge walk about 8 yalms higher, with a step halfway at the corners. Every bank between them is a drop of 2 to 8 yalms. The corner steps run on under the log bridges into small gullies at the wall; the ledge line closes them at the bridge (F005), and nobody can climb out of them. The game map draws none of these lines.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "banks-southeast",
-   "meant": true,
    "applies_to": {
     "box": [
      974,
@@ -110,18 +125,18 @@
      1140
     ]
    },
-   "text": "The southeast hall has a low floor and a ledge walk about 8 yalms higher, with a step halfway at the corners. Every bank between them is a drop of 2 to 8 yalms. The corner steps run on under the log bridges into small gullies at the wall, and nobody can climb out of them. The game map draws none of these lines.",
+   "id": "banks-southeast",
+   "meant": true,
+   "text": "The southeast hall has a low floor and a ledge walk about 8 yalms higher, with a step halfway at the corners. Every bank between them is a drop of 2 to 8 yalms. The corner steps run on under the log bridges into small gullies at the wall; the ledge line closes them at the bridge (F005), and nobody can climb out of them. The game map draws none of these lines.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "ramp-northwest",
-   "text": "Way between ledge walk and low floor: the bank is open here on purpose, a ramp runs down to the southeast between the two line ends. It is a slope, not stairs.",
    "applies_to": {
     "box": [
      862,
@@ -130,6 +145,8 @@
      872
     ]
    },
+   "id": "ramp-northwest",
+   "text": "Way between ledge walk and low floor: the bank is open here on purpose, a ramp runs down to the southeast between the two line ends. It is a slope, not stairs.",
    "for": [
     "decorator",
     "reviewer"
@@ -139,8 +156,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ramp-southwest",
-   "text": "Way between ledge walk and low floor: the bank is open here on purpose, a ramp runs down to the northeast between the two line ends. It is a slope, not stairs.",
    "applies_to": {
     "box": [
      838,
@@ -149,6 +164,8 @@
      1058
     ]
    },
+   "id": "ramp-southwest",
+   "text": "Way between ledge walk and low floor: the bank is open here on purpose, a ramp runs down to the northeast between the two line ends. It is a slope, not stairs.",
    "for": [
     "decorator",
     "reviewer"
@@ -158,8 +175,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gap-without-log",
-   "text": "The only corner gap with no log: the ledge walk is cut here, and the step reaches the wall. Seen in the height map and in 3D.",
    "applies_to": {
     "box": [
      1064,
@@ -168,6 +183,8 @@
      1134
     ]
    },
+   "id": "gap-without-log",
+   "text": "The only corner gap with no log: the ledge walk is cut here, and the step reaches the wall. Seen in the height map and in 3D.",
    "for": [
     "decorator",
     "reviewer"
@@ -177,8 +194,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ledge-walk-cut-off",
-   "text": "The ledge walk in the southwest corner of the northeast hall lies between two tunnel mouths and joins no tunnel. I found no way up to it; the lines keep full strength, as its outer wall is the hall's wall.",
    "applies_to": {
     "box": [
      977,
@@ -187,6 +202,8 @@
      938
     ]
    },
+   "id": "ledge-walk-cut-off",
+   "text": "The ledge walk in the southwest corner of the northeast hall lies between two tunnel mouths and joins no tunnel. I found no way up to it; the lines keep full strength, as its outer wall is the hall's wall.",
    "for": [
     "decorator",
     "reviewer"
@@ -196,8 +213,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "terrace-rims",
-   "text": "Curved lines with a free end: the rims of low terraces, 1 to 2 yalms high, at the inner corners of the two east halls. Where a line ends, the rim flattens into a slope.",
    "applies_to": {
     "box": [
      1036,
@@ -206,6 +221,8 @@
      1088
     ]
    },
+   "id": "terrace-rims",
+   "text": "Curved lines with a free end: the rims of low terraces, 1 to 2 yalms high, at the inner corners of the two east halls. Where a line ends, the rim flattens into a slope.",
    "for": [
     "decorator",
     "reviewer"
@@ -215,8 +232,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cave-bank",
-   "text": "A bank of about 4 yalms across the cave. The north and west side is the low one (-18), the south and east side the high one (-14).",
    "applies_to": {
     "box": [
      1232,
@@ -225,6 +240,8 @@
      1192
     ]
    },
+   "id": "cave-bank",
+   "text": "A bank of about 4 yalms across the cave. The north and west side is the low one (-18), the south and east side the high one (-14).",
    "for": [
     "decorator",
     "reviewer"
@@ -234,8 +251,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "tunnels-not-on-game-map",
-   "text": "Two short tunnels join the halls and are walkable in the data; the game map leaves them out.",
    "applies_to": {
     "box": [
      930,
@@ -244,6 +259,8 @@
      990
     ]
    },
+   "id": "tunnels-not-on-game-map",
+   "text": "Two short tunnels join the halls and are walkable in the data; the game map leaves them out.",
    "for": [
     "decorator",
     "reviewer"
@@ -253,8 +270,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "passages",
-   "text": "Three doors lead to maps 66/6 (two) and 66/9 (one). The game map draws no way past them. The short ways past them are marked as covered, so their sides are dashed (F002).",
    "applies_to": {
     "box": [
      726,
@@ -263,6 +278,8 @@
      1320
     ]
    },
+   "id": "passages",
+   "text": "Three doors lead to maps 66/6 (two) and 66/9 (one). The game map draws no way past them. The short ways past them are marked as covered, so their sides are dashed (F002).",
    "for": [
     "decorator",
     "reviewer"
@@ -272,8 +289,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "log-bridges",
-   "text": "37 short log bridges carry the ledge walk over the gullies at the hall corners (F001). They are built floor on floor-L1 with no edge lines of their own: at 5 px wide two solid edges would fill them. The very short lines between a log and the wall are the gully's sides and are meant. Where a gully ends right at the wall, that line is missing on purpose.",
    "applies_to": {
     "box": [
      780,
@@ -282,13 +297,15 @@
      1140
     ]
    },
+   "id": "log-bridges",
+   "text": "37 short log bridges carry the ledge walk over the gullies at the hall corners (F001). They are built floor on floor-L1. The ledge line of the hall runs solid along each bridge's inner edge (F005). The side towards the wall has no line on purpose, so that the ledge walk stays open, and the last 3 to 4 px of each gully between bridge and wall are left out. The two short faint lines across each bridge are the gully's sides under it (F-07).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -320,6 +337,21 @@
    },
    "outputs": {
     "drawing.svg": "1592ff8fba658436621940680276966a78d45d42"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5365c5bf57ad8c8abd4dcd61b24d391e49703647",
+    "features.geojson": "53ac06e9ee37ea22e9ce06151ff8985da3f8b469",
+    "frame.json": "373fe899cfe90a9def37b05b484ae639d6f209cb",
+    "trim.json": "6963bae844efa6a5f474ad46a903b3de0008bd4a",
+    "walkable.geojson": "f7f266da13ed0919b09095b56f746c7ab0d165e1"
+   },
+   "outputs": {
+    "drawing.svg": "ac17640b44fc26a4a526675951d09b3fdaa80bde"
    }
   }
  ]

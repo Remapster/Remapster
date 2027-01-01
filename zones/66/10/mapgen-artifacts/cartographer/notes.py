@@ -1,15 +1,28 @@
 import json
-H={'northwest':[835,780,946,946],'northeast':[974,780,1140,946],'southwest':[780,973,948,1082],'southeast':[974,973,1204,1140]}
-o=[{"id":f"banks-{n}","for":["decorator","reviewer"],"meant":True,"applies_to":{"box":b},
- "text":f"The {n} hall has a low floor and a ledge walk about 8 yalms higher, with a step halfway at the corners. Every bank between them is a drop of 2 to 8 yalms, so the corner steps are closed all round on purpose. The game map draws none of these lines."} for n,b in H.items()]
-def a(i,t,b,f=("decorator","reviewer"),**k): o.append({"id":i,"for":list(f),"text":t,"applies_to":{"box":b},**k})
-a("ramp-northwest","Way between ledge walk and low floor: the bank is open here on purpose, a ramp runs down to the southeast between the two line ends. It is a slope, not stairs.",[862,844,886,872])
-a("ramp-southwest","Way between ledge walk and low floor: the bank is open here on purpose, a ramp runs down to the northeast between the two line ends. It is a slope, not stairs.",[838,1034,872,1058])
-a("log-bridges","At the hall corners the ledge walk crosses side gaps on short logs, about 5 by 2.5 yalms. The walk is drawn as running through, and the small pockets behind the logs are left out as too small.",[780,780,1204,1140])
-a("gap-without-log","The only corner gap with no log: the ledge walk is cut here, and the step reaches the wall. Seen in the height map and in 3D.",[1064,1104,1084,1134])
-a("ledge-walk-cut-off","The ledge walk in the southwest corner of the northeast hall lies between two tunnel mouths and joins no tunnel. I found no way up to it; the lines keep full strength, as its outer wall is the hall's wall.",[977,874,1048,938])
-a("terrace-rims","Curved lines with a free end: the rims of low terraces, 1 to 2 yalms high, at the inner corners of the two east halls. Where a line ends, the rim flattens into a slope.",[1036,834,1136,1088])
-a("cave-bank","A bank of about 4 yalms across the cave. The north and west side is the low one (-18), the south and east side the high one (-14).",[1232,1170,1262,1192])
-a("tunnels-not-on-game-map","Two short tunnels join the halls and are walkable in the data; the game map leaves them out.",[930,850,1070,990])
-a("passages","Three doors lead to maps 66/6 (two) and 66/9 (one). The game map draws no way past them. The short ways past them are marked as not covered so that all three look alike.",[726,854,1062,1320])
-json.dump(o,open('out/handoff.json','w'),indent=1)
+h=json.load(open('out/handoff.json'))
+old=" The corner steps run on under the log bridges into small gullies at the wall, and nobody can climb out of them."
+n=0
+for e in h:
+    if old in e['text']:
+        n+=1; e['text']=e['text'].replace(old," The corner steps run on under the log bridges into small gullies at the wall; the ledge line closes them at the bridge (F005), and nobody can climb out of them.")
+    if e['id']=='log-bridges':
+        e['text']="37 short log bridges carry the ledge walk over the gullies at the hall corners (F001). They are built floor on floor-L1. The ledge line of the hall runs solid along each bridge's inner edge (F005). The side towards the wall has no line on purpose, so that the ledge walk stays open, and the last 3 to 4 px of each gully between bridge and wall are left out. The two short faint lines across each bridge are the gully's sides under it (F-07)."
+print(n)
+json.dump(h,open('out/handoff.json','w'),indent=2)
+c=json.load(open('scratch/changed.json'))
+f=json.load(open('findings.json')); f=f if isinstance(f,list) else f['findings']
+ids=next(x for x in f if x['id']=='F005')['ids']
+json.dump([{"id":"F005","reply":"fixed","text":"The ledge line now runs solid along the inner edge of all 37 log bridges: at each one I drew one of the two ledges on to the end of the other, such as ledge-t3a2ac from (876,796) to (883,796). The 56 stubs between bridge and wall are gone, so the ledge walk is open along the wall. No other ledge or wall changed; the faint lines under the bridges and the gap without a log at (1074,1118) are as they were. I looked at all 37 in the preview.","changed":c+ids}],open('out/replies.json','w'),indent=1)
+r=open('out/report.md').read()
+a=r.index('# Report'); b=r.index('## Drawn')
+r="""# Report, map 66/10, regeneration run, round r0
+
+## This round
+- F005, fixed: the ledge line runs solid along the inner edge of all 37 log bridges, and the 56 short stubs between the bridges and the walls are gone. 33 ledges were drawn on by one bridge gap of 7 px each, some at both ends. No other line or floor changed.
+- The one-way arrow at J-9 (the ticket's second fault) is the decorator's. I left the cave and its bank there as they are.
+
+"""+r[b:]
+o="- The logs have no edge lines, as F001 describes them. I could not compare with 66/4 itself.\n"
+assert o in r
+r=r.replace(o,"- The bridges have a line on the hall's side only, as F005 asks. I could not compare with 66/4 itself, as its files are not in my folder.\n")
+open('out/report.md','w').write(r)
