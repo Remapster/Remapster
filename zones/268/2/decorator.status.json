@@ -20,12 +20,49 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "204e8a863a738daec698d8494eaa4f238ce2e747",
+    "drawing.svg": "e6c3bd627ac273425e22f1c2a8ec13534e54594f",
+    "edges.geojson": "b6fc7f43db89d4e19e87f9fdbc038d04545a67e8",
+    "features.geojson": "570fbcd7cb6de059fa273734a28d56297bc9e28d",
+    "frame.json": "6ff238b34942d8e2e1d328d8fbf19541f462c7b9",
+    "trim.json": "2e2678be97c85b8b5bcfb09556215046f7e795d6",
+    "walkable.geojson": "a0ec380fdc753dd07d40ba8a39d52b96c835daa9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose: the game map prints no name but the title, and the brief lists no exits or passages.",
+   "id": "teleport-name-differs-from-ticket",
+   "applies_to": {
+    "box": [
+     805,
+     864,
+     1072,
+     1000
+    ]
+   },
+   "text": "decorator:ticket-2026-12-31 asks for \"Ra'Kaznar Inner Court\" at (1040, 910). It is not set: the brief marks that point (zone_to, 1040, 907) \"people only arrive here; Teleport from\", and N-02 gives places of arrival no name. The point people leave from is the other dead end (zone_from_2, 973, 965), \"Teleport to\" Ceizak Battlegrounds (261), and the picture of N-02 in the style guide shows this very dead end with the name Ceizak Battlegrounds. So that name stands there, type door. N-02's text says H-7; the marker is at H-8, 5 px below the line to H-7. Both markers were set by hand and the marker names read the other way round from the brief, so an editor should confirm the direction. If Ra'Kaznar Inner Court is a way out after all, its name is still missing at (1040, 907).",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "only-one-name",
    "applies_to": {
     "box": [
      690,
@@ -34,34 +71,16 @@
      1360
     ]
    },
+   "text": "The teleport's name is the only label on purpose: the game map prints no name but the title, and the brief lists no exit with a zone line.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "ramps-no-stairs",
-   "text": "The height changes in the tunnels near (905, 1050), (1155, 1150), (975, 895) and (1030, 980) are ramps: the texture shows bare rock with no lines across the climb, so no stairs are drawn (F-08).",
-   "applies_to": {
-    "box": [
-     880,
-     850,
-     1190,
-     1180
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "crystals-at-dead-ends",
-   "text": "In 3D a small violet crystal stands in each of the two dead ends, about (1036, 910) and (972, 970), within 6 px of the zone_to and zone_from_2 markers. The game map draws neither, so they are left out. If the editors want them, the crystal stencil fits there, but the markers would lie over it.",
+   "id": "floor-tones-f001",
    "applies_to": {
     "box": [
      944,
@@ -70,6 +89,43 @@
      1000
     ]
    },
+   "text": "The second part of decorator:ticket-2026-12-31 (F001, closer points for lowest and highest, H-01 and H-02) is about the floor's tone, which is not in the decorator's files. Nothing was done about it here.",
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     880,
+     850,
+     1190,
+     1180
+    ]
+   },
+   "id": "ramps-no-stairs",
+   "text": "The height changes in the tunnels near (905, 1050), (1155, 1150), (975, 895) and (1030, 980) are ramps: the texture shows bare rock with no lines across the climb, so no stairs are drawn (F-08).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     944,
+     864,
+     1072,
+     1000
+    ]
+   },
+   "id": "crystals-at-dead-ends",
+   "text": "In 3D a small violet crystal stands in each of the two dead ends, about (1036, 910) and (972, 970), within 6 px of the zone_to and zone_from_2 markers. The game map draws neither, so they are left out. If the editors want them, the crystal stencil fits there, but the markers would lie over it.",
    "for": [
     "reviewer"
    ],
@@ -94,6 +150,24 @@
    "outputs": {
     "decor.svg": "3ef46003daa1a71993f160ded120e2582e7ff2ae",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "204e8a863a738daec698d8494eaa4f238ce2e747",
+    "drawing.svg": "e6c3bd627ac273425e22f1c2a8ec13534e54594f",
+    "edges.geojson": "b6fc7f43db89d4e19e87f9fdbc038d04545a67e8",
+    "features.geojson": "570fbcd7cb6de059fa273734a28d56297bc9e28d",
+    "frame.json": "6ff238b34942d8e2e1d328d8fbf19541f462c7b9",
+    "trim.json": "2e2678be97c85b8b5bcfb09556215046f7e795d6",
+    "walkable.geojson": "a0ec380fdc753dd07d40ba8a39d52b96c835daa9"
+   },
+   "outputs": {
+    "decor.svg": "3ef46003daa1a71993f160ded120e2582e7ff2ae",
+    "labels.json": "4462190bc916b097c9ec1f84aa84318083e45d16"
    }
   }
  ]
