@@ -57,6 +57,20 @@
     "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced",
     "walkable.geojson": "91edc66c281ad3d16852b1b6faeeea1774cf3ee4"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "5f46440f047699934dd1b0e17bf2fddc5023402f",
+    "drawing.svg": "e920672a2baac5b1f5081bdcfb093466d6348d0c",
+    "edges.geojson": "79302c1ae61ee1f9259c558cb3fca2d9c7580526",
+    "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+    "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+    "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced",
+    "walkable.geojson": "91edc66c281ad3d16852b1b6faeeea1774cf3ee4"
+   }
   }
  ],
  "handoff": [
@@ -136,13 +150,13 @@
    "id": "hall-steps",
    "applies_to": {
     "box": [
-     786,
-     974,
-     1062,
-     1054
+     783,
+     911,
+     1244,
+     1052
     ]
    },
-   "text": "stops.geojson has three drops of under 2 yalm on the hall floors, from the outer wall towards a standing rock: at (802, 1047), (990, 1001) and (1050, 982). They get no arrow: by the height map each ends short of the basin, and the floor beside it climbs evenly from the low to the high side. The file says way_back false; this was measured, not tried in the game. The drawing has no line at them, and the ticket asks for no other change.",
+   "text": "The four rock steps on the hall floors, ledge-41 to ledge-44 (F008), get no red arrow on purpose: by the height map the floor climbs evenly past the inner end of ledge-41, ledge-42 and ledge-44, and round the east side of the rock at ledge-43, so people walk round. stops.geojson says way_back false for three of them; this was measured, not tried in the game.",
    "for": [
     "reviewer"
    ],
