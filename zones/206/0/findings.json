@@ -70,6 +70,39 @@
     "M-9": "rim goes on without a gap; clean"
    },
    "summary": "The map now shows the corridor where people arrive and the round chamber it leads to, with the way out to Fei'Yin in the west. Walls join, the shapes follow the heights, and nothing is left for a role to fix. Open is only F004, the reach data, which is for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T06:08Z",
+   "reviewed": {
+    "decor.svg": "c74a8e2684a1c1fbf861c93c56f1a8a2f5553822",
+    "drawing.svg": "f257ca74d09bfaa93737d08dc62ab3adb614410a",
+    "labels.json": "6ce51aebfac8ecd7329ef00ddbd9d16a01a90ee5",
+    "map.svg": "c2946dbf18ae1225ac07564f8b50490e26a24d5e"
+   },
+   "coverage": {
+    "F-8": "way past the exit fades out before the gate, arrow clear of it",
+    "G-8": "straight built walls, laid floor, open",
+    "H-8": "built walls straight and whole; low ribs left out, W-07",
+    "I-8": "as H-8, open way, no line across",
+    "J-7": "rim straight, meets corridor and pillar",
+    "K-7": "north-west pillar joined to the rim, its rounded tip as in the data",
+    "J-8": "corridor opens into the chamber; two low steps faint",
+    "K-8": "platform ring and hexagons as in the texture, all floor",
+    "L-7": "rim long and straight, corners closed",
+    "M-7": "rim crosses the corner of the cell, clean",
+    "L-8": "east pillar's tip beside the low platform, which people walk over",
+    "M-8": "east pillar and rim share their corners",
+    "J-9": "rim mirrors the north side, joins the pillar",
+    "K-9": "south-west pillar closed against the rim, clear of walked floor",
+    "L-9": "rim straight, platform edge faint, floor even",
+    "M-9": "rim crosses the corner of the cell, clean"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "Corridor and chamber now have built walls and laid floor, as the ticket asks, and their shapes did not move. The way from the arrival to the chamber and out to Fei'Yin reads at once. Nothing is left for a role to fix; only the reach data, F004, stays open for the editors."
   }
  ],
  "findings": [
@@ -278,6 +311,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Not changed: walkable.geojson and reachable.geojson still hold only the hall west of the gate, so the 13 drops svgq.py finish lists all lie in the hall or at the gate, where nothing is drawn. For the editors; no role can fix it."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: walkable.geojson and reachable.geojson still hold only the hall west of the gate, x 387 to 725 px. For the editors; no role can fix it."
     }
    ]
   }
