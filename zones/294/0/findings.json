@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "294/0",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -65,6 +65,36 @@
     "decorator:ticket-2026-12-31": "followed"
    },
    "summary": "The way out to Southern San d'Oria in Eastgate now has its name, small and pale, with a leader to the spot. Walls, floors and decor are the same files as in the last run, and the map still matches its original but for what this zone lacks. No new findings."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T06:43Z",
+   "reviewed": {
+    "decor.svg": "2e750a10de4e9de942f119adb18ba34486f47f90",
+    "drawing.svg": "85232083acba001edea711f96d9a8da8a008b877",
+    "labels.json": "20be7eab73aeedff303e33485e2bc7651d2c24db",
+    "map.svg": "466a6c6bf3c564e834fe7331a930b998b7e4b41d"
+   },
+   "coverage": {
+    "S1": "The manor's room and name are gone; wall-17 closes the path at the shut door. Its two free ends meet the lawn edges. Clean.",
+    "S2": "The house is gone and wall-t75d5f runs on straight across its door. The raised ledge is as on the original. Clean.",
+    "S3": "All three houses are gone; the outer wall runs on unbroken from F-6 to G-7. Balcony ledges as on the original. Clean.",
+    "S4": "The tavern's room and name are gone; wall-45 closes the back of its balcony and meets both ends. Clean.",
+    "S5": "The Residential gate is closed by one straight wall; no floor, name or arrow behind it. Clean.",
+    "S6": "The house is gone and the street wall runs on across its door. Balcony as on the original. Clean.",
+    "S7": "Tanners' Guild and the sundries shop are gone with their names. The landing, its two flights and the gold strips stay, and the landing's wall is closed. Clean.",
+    "S8": "Grocery and the house at F-9 are gone; wall-t23f58 and wall-t6e882 run on closed. Clean.",
+    "S9": "wall-48 closes the Chateau gate from side to side. Nothing behind the wall. Clean.",
+    "S10": "Both shops are gone with their names; the wall behind the balconies is one closed line. Clean.",
+    "S11": "The house is gone; wall-5 closes its side and joins at both ends. Clean.",
+    "S12": "Both houses are gone; wall-tba93c runs on closed behind the balcony. Clean.",
+    "S13": "The West Ronfaure gate is closed between its piers. Nothing behind the wall. Clean.",
+    "S14": "The East Ronfaure gate is closed between its piers. Nothing behind the wall. The name Southern San d'Oria stands clear of walls and of Eastgate; its leader crosses only the street's edge and its dot is on open floor.",
+    "S15": "The stables keep their gold shape and outline and have no name. The data's new floor lies inside the shut house, out of reach, so it is rightly left out; the two small objects at H-11 are too small to draw.",
+    "whole": "Same ways, walls, lawns, stairs and landmarks as the original but for what is gone here; the texture shows no new road, building or barrier, and the data's floor past the four gates is rightly left out. Two names were carried over that do not hold here: door.dynamis (L-6) and door.dynamis-d (K-10), raised. No exit arrows on this map. Grid lines through street names, and South Auction House's leader, are as on the original. I did not go through the 187 listed drops; drawing.svg is the same file as in the last two reviews."
+   },
+   "summary": "Walls, floors and decor match the approved original but for what this zone lacks, and the gates and house doors are closed. Two names new on the original were carried over and are wrong here: they mark ways into Dynamis that do not exist inside Dynamis."
   }
  ],
  "findings": [
@@ -99,6 +129,37 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The name stands at (1496, 1284) to (1609, 1339), type door, with a leader to (1458, 1271). It is clear of the word Eastgate and of every wall."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "K-10/a2",
+   "box": [
+    1278,
+    1238,
+    1432,
+    1402
+   ],
+   "ids": [
+    "door.dynamis-d",
+    "door.dynamis"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Two names of ways into Dynamis that this zone does not have",
+   "text": "door.dynamis-d (\"Dynamis - San d'Oria [D]\", dot at (1355, 1242) in Eastgate) and door.dynamis (\"Dynamis - San d'Oria\", dot at (1606, 716) by Lion Square) came over from the original, where they name the ways from Southern San d'Oria into Dynamis (N-02). This map is Dynamis - San d'Oria [D] itself: the first name points from the map to the map, and the second promises a way to zone 185. The table of exits in brief.md has one way out here, to Southern San d'Oria at (1458, 1271), and no way to either zone. A player would look for an exit at both dots. Right: take these two labels out with their leaders; teleport.southern-sandoria stays as it is. Also in: L-6, M-6, N-6 (door.dynamis), K-11 (the words of door.dynamis-d).",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
