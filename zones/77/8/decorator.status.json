@@ -20,6 +20,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d83e64c5e2d3660922b64555898e9eba4efbd7a8",
+    "drawing.svg": "d6a19524091af625454ae1529c26106d45bcec5d",
+    "edges.geojson": "0c98cd6037ade44dbbe33d2d11aa29f143fac1b2",
+    "features.geojson": "938be1da31c7485e552f41e6c25f003e02f33674",
+    "frame.json": "98c4048c877bdb2ad54c98fb8c29cf19ab0429f1",
+    "trim.json": "a540b4e5b9fefbe141c750c85d20d8fc4dc27905",
+    "walkable.geojson": "cdfc803c93b0885c2fc72c8abe125348e4389fe0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -35,7 +54,7 @@
   },
   {
    "id": "disc-platforms",
-   "text": "The five blue discs are drawn as landmarks, not water: the data has no water there. The discs have the paper colour (L-01). The plate round each keeps the floor colour, as the data has reachable floor on it. Three have large posts and a ramp, two have small posts and no ramp, as in the textures. The stencil teleporter-aht-urhgan is not used: its text names zones 72 to 76 only, and it is 24 px where these are about 80 px.",
+   "text": "The five blue discs are drawn as landmarks, not water: the data has no water there. They keep the paper colour (L-01) in this run, see disc-look-question. The plate round each keeps the floor colour, as the data has reachable floor on it. Three have large posts and a ramp, two have small posts and no ramp, as in the textures. The stencil teleporter-aht-urhgan is not used: its text names zones 72 to 76 only, and it is 24 px where these are about 80 px.",
    "for": [
     "reviewer"
    ],
@@ -44,8 +63,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "lower-hall-no-arrow",
-   "text": "No one-way arrow at the edge of the lower hall: stops.geojson has an unseen wall there that stops people both ways, and no drop. The two columns down there are pale like its walls. If people can get down in the game, the arrow, the columns and the walls all change.",
    "applies_to": {
     "box": [
      460,
@@ -54,6 +71,8 @@
      1290
     ]
    },
+   "id": "lower-hall-no-arrow",
+   "text": "No one-way arrow at the edge of the lower hall: stops.geojson has an unseen wall there that stops people both ways, and no drop. The two columns down there are pale like its walls. If people can get down in the game, the arrow, the columns and the walls all change.",
    "for": [
     "reviewer",
     "cartographer"
@@ -63,8 +82,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "corridor-stairs-drawn",
-   "text": "The ribbed slope in the middle corridor, 4 yalms down to 0 from west to east, is drawn as stairs, between the side borders and not from wall to wall, as in the texture.",
    "applies_to": {
     "box": [
      1160,
@@ -73,7 +90,20 @@
      1052
     ]
    },
+   "id": "corridor-stairs-drawn",
+   "text": "The ribbed slope in the middle corridor, 4 yalms down to 0 from west to east, is drawn as stairs, between the side borders and not from wall to wall, as in the texture.",
    "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "disc-look-question",
+   "text": "ticket-2026-12-31, Z-01: are the five round platforms teleporters? Nothing in this map's data says so. Their form is that of the stencil teleporter-aht-urhgan: a square with stepped corners, a pillar at each and a round disc. If they are, the disc could have that stencil's pale blue, rm-f-crystal, here and on 77/7, in place of paper here and pond green there. If they are not, paper fits both, as there is no water in the data here. The discs here are disc-ne-disc, disc-sw-disc, disc-north-disc, disc-south-disc and disc-east-disc. 77/7 was not in reach of this session.",
+   "for": [
+    "editor",
     "reviewer"
    ],
    "units": "px",
@@ -96,6 +126,24 @@
    },
    "outputs": {
     "decor.svg": "3d772d33e258c24709dcce9083086d04de3628dd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d83e64c5e2d3660922b64555898e9eba4efbd7a8",
+    "drawing.svg": "d6a19524091af625454ae1529c26106d45bcec5d",
+    "edges.geojson": "0c98cd6037ade44dbbe33d2d11aa29f143fac1b2",
+    "features.geojson": "938be1da31c7485e552f41e6c25f003e02f33674",
+    "frame.json": "98c4048c877bdb2ad54c98fb8c29cf19ab0429f1",
+    "trim.json": "a540b4e5b9fefbe141c750c85d20d8fc4dc27905",
+    "walkable.geojson": "cdfc803c93b0885c2fc72c8abe125348e4389fe0"
+   },
+   "outputs": {
+    "decor.svg": "62dea2713236cd890949e15b7c7b0d7dd465f2f0",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
