@@ -1,5 +1,0 @@
-p='scratch/build.py';s=open(p).read()
-s=s.replace("#DAIS","""W('great-hall','1530,980 1530,999 1524,1005 1524,1044 1530,1050 1530,1069','ledge-1')
-W('great-hall','1530,948 1530,960','ledge-2')
-W('great-hall','1530,1088 1530,1100','ledge-3')""")
-open(p,'w').write(s)
