@@ -166,12 +166,14 @@ def draft(folders, test):
         raise Stop(f'there are {len(drafts)} drafts {tag}. Delete all but one at https://github.com/{REPO}/releases')
     with tempfile.TemporaryDirectory() as folder:
         before = []
-        # Without the list an upload broke off before. What is there then counts for nothing, and the check at the end finds what is too much.
-        if drafts and any(a['name'] == packsjson.NAME for a in drafts[0]['assets']):
+        has = {a['name'] for r in drafts for a in r['assets']}
+        if packsjson.NAME in has:
             run('gh', 'release', 'download', tag, '-R', REPO, '-p', packsjson.NAME, '-D', folder)
             before = packsjson.read(folder)
             if other := {p['commit'] for p in before} - {commit}:
                 raise Stop(f'the draft {tag} is of commit {other.pop()}, and this is {commit}. To begin anew: gh release delete {tag} -R {REPO}')
+        elif strange := {n for n in has if n.endswith('.zip')} - set(packs):      # ours alone are of an upload that broke off
+            raise Stop(f'the draft {tag} has no {packsjson.NAME}, so this script did not make it, but it has {", ".join(sorted(strange))}')
         kinds = {p['kind'] for p in packs.values()}
         new = [{k: v for k, v in p.items() if k != 'path'} for p in packs.values()]
         kept = [p for p in before if p['kind'] not in kinds]
@@ -183,8 +185,14 @@ def draft(folders, test):
         said = os.path.join(folder, 'notes.md')
         with open(said, 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(notes(every))
-        about = ['-R', REPO, '--title', title, '--notes-file', said, '--target', commit, '--draft', '--prerelease']
+        about = ['-R', REPO, '--title', title, '--notes-file', said, '--draft', '--prerelease']
         run('gh', 'release', 'edit' if drafts else 'create', tag, *about)
+        try:
+            run('gh', 'release', 'edit', tag, '-R', REPO, '--target', commit)
+        except Stop as e:       # the token of a workflow may not name a commit that has other workflows than the branches have now
+            if 'HTTP 403' not in str(e):
+                raise
+            print('The draft does not know its commit. The command for publishing says it.')
         for name in gone:
             run('gh', 'release', 'delete-asset', tag, name, '-R', REPO, '--yes')
         # The lists come last, so that a draft whose upload broke off does not say that it is whole.
@@ -199,7 +207,7 @@ def draft(folders, test):
         print(f'Still without: {", ".join(missing)}')
     print(f'To delete it:   gh release delete {tag} -R {REPO} --yes')
     if not test:
-        print(f'To publish it:  gh release edit {tag} -R {REPO} --draft=false')
+        print(f'To publish it:  gh release edit {tag} -R {REPO} --target {commit} --draft=false')
 
 
 def main(argv=None):

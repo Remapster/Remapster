@@ -22,7 +22,7 @@ On a public repository everybody who is signed in to GitHub can take the zips fr
    ```
    It stops when the commit, the version or a checksum does not fit, or when a number is released already. `check` in place of `draft` only looks. It writes the notes into the draft again, so a change of them belongs into the file.
 4. **Look.** On a Linux PC with Ashita's SDK run `addons/remapster/tools/build.sh standin`: GitHub does not have the stand-in game. Then load both zips of the addon in the game.
-5. **Publish.** Type the command that the script printed: `gh release edit v0.7.1.2 -R Remapster/Remapster --draft=false`. GitHub then makes the tag on the commit of the release.
+5. **Publish.** Type the command that the script printed: `gh release edit v0.7.1.2 -R Remapster/Remapster --target COMMIT --draft=false`. GitHub then makes the tag on that commit. The button on the page can put the tag on another one, as a draft made by the workflow does not always know its commit.
 
 To try it all: `gh workflow run release-draft.yml -f maps="230/0 61/0"` builds packs of these maps only, and the draft is called TEST. Delete it afterwards with the command that the run prints.
 

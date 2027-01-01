@@ -16,7 +16,7 @@ COMMIT, OTHER = 'a' * 40, 'b' * 40
 class GitHub:
     """What `release.run` asks for."""
     def __init__(self):
-        self.releases, self.tags, self.versions = [], [], {COMMIT: ('0.7.1', '2'), OTHER: ('0.7.1', '2')}
+        self.refuses, self.releases, self.tags, self.versions = False, [], [], {COMMIT: ('0.7.1', '2'), OTHER: ('0.7.1', '2')}
 
     def asset(self, path):
         with open(path, 'rb') as fh:
@@ -35,9 +35,14 @@ class GitHub:
             if what == 'create':
                 r = {'tag_name': tag, 'draft': True, 'assets': [], 'html_url': 'there'}
                 self.releases.append(r)
+            if '--target' in c:
+                if self.refuses:
+                    raise release.Stop('gh release edit: HTTP 403: Resource not accessible by integration')
+                r['commit'] = c[c.index('--target') + 1]
+                return ''
             assert '--draft' in c
             with open(c[c.index('--notes-file') + 1], encoding='utf-8') as fh:
-                r |= {'title': c[c.index('--title') + 1], 'commit': c[c.index('--target') + 1], 'notes': fh.read()}
+                r |= {'title': c[c.index('--title') + 1], 'notes': fh.read()}
         elif what == 'upload':
             for path in c[4:c.index('-R')]:
                 r['assets'] = [a for a in r['assets'] if a['name'] != os.path.basename(path)] + [self.asset(path)]
@@ -53,7 +58,8 @@ class GitHub:
 class Release(unittest.TestCase):
     def setUp(self):
         self.hub, self.said = GitHub(), io.StringIO()
-        text = io.open(release.NOTES, encoding='utf-8').read()
+        with open(release.NOTES, encoding='utf-8') as fh:
+            text = fh.read()
         box = tempfile.TemporaryDirectory()
         self.addCleanup(box.cleanup)
         self.box = box.name
@@ -157,6 +163,19 @@ class Release(unittest.TestCase):
         draft['assets'] = [a for a in draft['assets'] if a['name'].endswith('-ashita.zip')]
         release.draft([folder], False)
         self.assertEqual(len(draft['assets']), 4)
+
+    def test_a_draft_made_by_hand_stays_as_it_is(self):
+        by_hand = {'tag_name': 'v0.7.1.2', 'draft': True, 'assets': [{'name': 'remapster-maps-svg-2.zip', 'digest': 'x'}], 'html_url': 'there', 'notes': 'x'}
+        self.hub.releases = [dict(by_hand)]
+        with self.assertRaisesRegex(release.Stop, 'this script did not make it'):
+            release.draft([self.folder('windower')], False)
+        self.assertEqual(self.hub.releases, [by_hand])
+
+    def test_a_token_that_may_not_name_the_commit(self):
+        self.hub.refuses = True
+        release.draft([self.folder('windower')], False)
+        self.assertEqual(len(self.hub.releases[0]['assets']), 3)
+        self.assertIn(f'--target {COMMIT} --draft=false', self.said.getvalue())
 
     def test_notes_that_nobody_wrote(self):
         with open(self.notes, 'a', encoding='utf-8') as fh:
