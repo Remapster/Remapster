@@ -1,24 +1,44 @@
 {
   "labels": [
     {
-      "id": "floor.ninth",
-      "type": "place",
       "anchor": {
         "map": [
           1024,
           417
         ]
       },
+      "id": "floor.ninth",
       "label": {
-        "text": "Ninth Floor",
+        "align": "center",
         "offset": [
           0,
           0
         ],
-        "align": "center",
+        "text": "Ninth Floor",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (1024, 417) as ~Ninth Floor~, under the title"
+      "note": "gamemap: printed at (1024, 417) as ~Ninth Floor~, under the title",
+      "type": "place"
+    },
+    {
+      "id": "teleport.upper-delkfutt",
+      "type": "door",
+      "anchor": {
+        "map": [
+          811,
+          811
+        ]
+      },
+      "label": {
+        "text": "Upper\nDelkfutt's Tower",
+        "offset": [
+          -39,
+          -22
+        ],
+        "align": "right",
+        "valign": "middle"
+      },
+      "note": "brief: table of exits, Upper Delkfutt's Tower (158) at (810, 811); the game map prints no name there"
     }
   ],
   "units": "px"

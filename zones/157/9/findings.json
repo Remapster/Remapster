@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "157/9",
- "next_id": 7,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -114,6 +114,82 @@
     "J-10": "unchanged, southeast chamber closed and round"
    },
    "summary": "All four findings of the zone review are fixed: the floor has its name, the pillar has its bowed sides, the tower's outline is centred on the hall, and the ring on the warp pad is gone. Every way is open and the walls join. Nothing new to raise."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:04Z",
+   "reviewed": {
+    "decor.svg": "e5ff4ca19ccee7abdea8c8f26b1008e3f730b034",
+    "drawing.svg": "570b1dba74d78fd24bfb49f9286db57ec3a75cfe",
+    "labels.json": "23bc77f547a265eabe9dbfaa418d318c704b7e47",
+    "map.svg": "76a60a70cff0488a8b588dce663fac1aa408d8b4"
+   },
+   "coverage": {
+    "F-6": "the warp pad to Upper Delkfutt's Tower has no name; its ledge, treads and rails are right",
+    "G-6": "corridor opens into the northwest chamber, walls join",
+    "F-7": "chamber wall round and closed, clean",
+    "G-7": "chamber and hall walls clean, empty paper between",
+    "H-6": "north chamber, both ways open, walls join",
+    "I-6": "northeast stairs: treads and ledge right; no dashes past the ledge, middle plain instead of pit brown",
+    "H-7": "way from the north chamber opens into the hall, clean",
+    "I-7": "treads clean; middle of the stairs plain instead of pit brown",
+    "J-6": "chamber half clean; middle of the stairs plain instead of pit brown",
+    "J-7": "corridor opens into the northeast chamber, walls join",
+    "I-8": "hall's east side and the east chamber's wall clean, no way between them, as on the game map",
+    "J-8": "east chamber open north and south, walls join",
+    "F-8": "west chamber open east and south, walls join",
+    "G-8": "way from the west chamber opens into the hall, clean",
+    "F-9": "corridor opens into the southwest chamber; middle of the stairs plain instead of pit brown",
+    "G-9": "way from the hall to the southwest chamber open; middle of the stairs as in F-9",
+    "H-8": "central pillar closed, no floor inside, floor clean",
+    "H-9": "south side of the hall clean",
+    "I-9": "pool has the lake colour, not the pond's; middle of the southeast stairs plain instead of pit brown",
+    "F-10": "southwest treads and ledge right; no dashes past the ledge",
+    "G-10": "southwest treads clean; middle of the stairs plain instead of pit brown",
+    "J-9": "corridor opens into the southeast chamber, walls join",
+    "I-10": "southeast treads clean; middle of the stairs plain instead of pit brown",
+    "J-10": "southeast chamber closed and round; middle of the stairs as in I-10"
+   },
+   "summary": "The hall, chambers, corridors and stairs follow the data and read like the game map; every way is open and the walls join. The warp pad in the northwest chamber still has no name, though it leads to Upper Delkfutt's Tower. Style rules made since the last run also ask for brown pits in the middles of the three spiral stairs, the pond colour in the pool, and dashes where the stairs go on."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T04:09Z",
+   "reviewed": {
+    "decor.svg": "5696da0f6edfd82655f39e39b01c74f658addfd0",
+    "drawing.svg": "e7a4670d559db664b9791e8254151c58c8a738a3",
+    "labels.json": "c7a0437dabeb4f68ed5517b15561d381ed598b2a",
+    "map.svg": "960e3fd44bdd58b1d05289234a538478e09cac71"
+   },
+   "coverage": {
+    "F-6": "the pad has its name west of the chamber, small and pale; pad, treads and rails as before",
+    "G-6": "unchanged, corridor opens into the chamber",
+    "F-7": "unchanged, clean",
+    "G-7": "unchanged, clean",
+    "H-6": "unchanged, clean",
+    "I-6": "northeast stairs: pit brown up to the ring, treads and ledge as before",
+    "H-7": "unchanged, clean",
+    "I-7": "pit filled up to the ring, treads clean",
+    "J-6": "dashes go on from the ledge beside the ring, clear of both lines",
+    "J-7": "pit filled, corridor open",
+    "I-8": "unchanged, clean",
+    "J-8": "unchanged, clean",
+    "F-8": "unchanged, clean",
+    "G-8": "unchanged, clean",
+    "F-9": "pit filled up to the ring, dashes clear beside it",
+    "G-9": "pit filled, way from the hall open",
+    "H-8": "unchanged, clean",
+    "H-9": "unchanged, clean",
+    "I-9": "pool has the pond colour up to its walls; treads and pit right",
+    "F-10": "treads, ledge and the start of the dashes right",
+    "G-10": "treads and pit right",
+    "J-9": "dashes go on from the ledge beside the ring; corridor open",
+    "I-10": "treads and pit right",
+    "J-10": "chamber closed and round, pit right"
+   },
+   "summary": "The warp pad now has the name Upper Delkfutt's Tower, which the ticket asked for. The spiral stairs have brown pits and dashes, and the pool has the pond colour. Every way is open and the walls join; nothing new to raise."
   }
  ],
  "findings": [
@@ -422,6 +498,204 @@
    "title": "The ring on the northwest platform is on this map only",
    "text": "The same small platforms on 157/4, 157/6 and 157/7 have no inner ring, and the game map shows none (Z-01). Right: leave out the circle warp-pad.ring; the platform's own outline stays.",
    "status": "fixed"
+  },
+  {
+   "id": "F007",
+   "role": "decorator",
+   "cell": "F-6/d4",
+   "box": [
+    793,
+    793,
+    838,
+    838
+   ],
+   "ids": [
+    "ledge-2"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "The warp pad has no name of the zone it leads to",
+   "text": "The round platform at (811, 811) leads to another zone: the brief's table of exits has Upper Delkfutt's Tower (158) at (810, 811). labels.json has only Ninth Floor, so a player sees a platform with steps and cannot know that it is the way up. A teleport to another zone has that zone's name beside it, small and pale (N-02). The handoff one-label, which says that the map has no exits, is wrong here. Right: the label \"Upper Delkfutt's Tower\", type door, with no arrow, beside the northwest chamber on the side of the platform. The paper west and northwest of the chamber is free; in two lines, such as Upper / Delkfutt's Tower, it fits there left of x 775 between the grid lines at y 704 and 832. It is not to cross the chamber's wall (wall-9) or the grid lines. If it ends up more than about 40 px from the platform and it is no longer clear what it names, give it a leader (N-10). Correct the handoff one-label too.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Added Upper / Delkfutt's Tower, type door, no arrow, west of the northwest chamber, between the grid lines at y 704 and 832. It ends at x 774, about 21 px from the platform, so it has no leader. The handoff one-label is corrected.",
+     "changed": [
+      "teleport.upper-delkfutt"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Upper / Delkfutt's Tower stands west of the northwest chamber, type door, small and pale, with no arrow. It ends about 21 px from the platform, between the grid lines at y 704 and 832, and crosses no line. It is the only name near, so it needs no leader. No duplicate: F005 was about the place of the tower's outline, F006 about a ring on the platform."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "J-7/a1",
+   "box": [
+    1196,
+    812,
+    1236,
+    852
+   ],
+   "ids": [
+    "wall-16",
+    "wall-20",
+    "wall-14"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "The middles of the three spiral stairs are plain floor, not pits",
+   "text": "Each ring is an open shaft: the height map has no floor in it, and mg view --of zone from above shows the turns of the stairs going on down inside it. A rim keeps people out: at 129.2 beside chamber floor at 127.6 to 128.0, and at 125.2 beside the flight at 124.0, so 1.2 to 1.6 yalm, over the climb of 1 yalm. Since 2026-12-30 W-12 says that a shaft over floor of a lower map is a pit where a rim keeps people out, and its picture shows just such a spiral stair with a brown middle. This replaces what F001 asked for (no data-pit, because floor lies below); F001 was right only in that it is no hole. Right: put data-pit=\"1\" on wall-16, wall-20 and wall-14 and take the floor inside them out of floor-1 and floor-2; compose fills them. Leave the lines as they are. The handoffs well-ne, well-se and well-sw need the new reason. Also in: I-6, J-6, I-7 (northeast), I-9, J-9, I-10, J-10 (southeast), F-9, G-9, F-10, G-10 (southwest).",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The three rings have data-pit=\"1\", and the floor inside them is taken out of floor-1 and floor-2, right along the ring. The lines are as they were. well-ne, well-se and well-sw give the new reason.",
+     "changed": [
+      "wall-16",
+      "wall-20",
+      "wall-14",
+      "floor-1",
+      "floor-2"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All three rings have the brown fill right up to their lines, and the lines are as before. No duplicate: F001 was about the mark of a hole; this is about the pit that W-12 asks for since 2026-12-30."
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "decorator",
+   "cell": "I-9/b2",
+   "box": [
+    1111,
+    1111,
+    1175,
+    1175
+   ],
+   "ids": [
+    "water.basin"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "The pool has the colour of lakes, not that of ponds",
+   "text": "water.basin is rm-f-water. The brief lists this basin under Hollows with water (177 square yalms, deep), and for those W-12 asks for a pond with the fill rm-f-pond (2026-12-31, with S-03). The handoff basin-colour chose the grey-green after the game map, before that rule was made. Right: the class rm-f-pond on water.basin, its shape as it is. Correct the handoff basin-colour too.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "water.basin has the class rm-f-pond, its shape as it was. The handoff basin-colour is corrected.",
+     "changed": [
+      "water.basin"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The pool has the greener colour of ponds, up to its walls, in the same shape. No duplicate: F005 was about the place of the tower's outline."
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "decorator",
+   "cell": "I-6/d3",
+   "box": [
+    1198,
+    777,
+    1250,
+    832
+   ],
+   "ids": [
+    "ledge-4",
+    "ledge-5",
+    "ledge-3"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "No dashes show where the three spiral stairs go on",
+   "text": "The flights go down clockwise and pass under the chamber floor at ledge-4, ledge-5 and ledge-3; there the treads just stop at a full line. E-03 (Spiral stairs, 2026-12-28) asks for dashes that show which way the steps go on: rm-s-trail on landmarks, an arc of about 60 degrees on from the last step, along the inner rim. Right: one such arc at each of the three stairs, starting at the ledge and going on clockwise over the chamber floor, a few px outside the ring so that the ring's line does not hide it. None along the outer rim, as a wall stands there. The ledges stay: they are the edge of the floor above the flight. Also in: J-6 (northeast), I-9, J-9 (southeast), F-9, F-10 (southwest).",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Added a dashed arc of about 60 degrees at each of the three stairs, rm-s-trail on landmarks, from the ledge on clockwise, 6 px outside the middle of the ring's line. None at the outer rim. The ledges are as they were.",
+     "changed": [
+      "trail.ne",
+      "trail.se",
+      "trail.sw"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each of the three stairs has a dashed arc of about 60 degrees from the ledge on, clockwise, clear of the ring. The ledges stay. No duplicate: F005 was about the place of the tower's outline."
+    }
+   ]
   }
  ]
 }
