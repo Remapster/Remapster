@@ -115,6 +115,65 @@
     "decorator:g7-shelf-arrow": "followed"
    },
    "summary": "The map shows both halves of the cave with all three exits, all eight passages and the three exit names, and no wall closes a way that is open in the game. The shelf arrow the editors asked for in G-7 is there as asked, and the three red arrows in the tunnels are now small enough to leave the walls clear. One blemish is left: drop-middle in K-7 is a little too large for its tunnel."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T06:09Z",
+   "reviewed": {
+    "decor.svg": "0d2397ef5672870f77c31740a4bbc72233bd9676",
+    "drawing.svg": "4e23e4531b548e6cffcfc15f7b52e622cf0c4e2a",
+    "labels.json": "c203abc512f12fe094af63f917b48ef130528354",
+    "map.svg": "0f093d080f96ba28ade574937d15330aefdd4b46"
+   },
+   "coverage": {
+    "F-5": "Exit to Attohwa Chasm open, sides fade; the climb is now clearly lighter than the chambers; clean",
+    "E-6": "Only the top of the chamber's north bay, closed wall; clean",
+    "F-6": "Tunnel open both ways; tone goes from light to plain in one soft step at c1; bay wall clean",
+    "G-5": "Closed round end chamber as on the game map, light like the climb it lies on; clean",
+    "H-5": "Passage to 198/16 open, sides fade; clean",
+    "G-6": "Both tunnels join above the chamber, passage at d2 open and fading; clean",
+    "H-6": "Passage runs into the east chamber, west wall closed; clean",
+    "I-6": "North part of the east chamber, open to the tunnel in J-6; clean",
+    "J-6": "ledge-2 runs wall to wall, drop-north points east across it and clears both walls; clean",
+    "I-7": "Chamber narrows south, tunnel branches off at b4 and is open; clean",
+    "J-7": "Passage at b1 open and fading, pit wall-4 closed and brown; clean",
+    "K-6": "East wall of the north-east chamber, closed; clean",
+    "K-7": "ledge-4 and drop-middle right; the arrow's wings are still close to both walls (F004); pit wall-5 closed and brown",
+    "L-7": "Tunnel bends south, open; its floor at -10 yalm keeps the plain tone, as the handoff tone-range says; clean",
+    "E-7": "West chamber opens into the tunnel south at b4, walls join; clean",
+    "F-7": "Middle of the west chamber, open east and south; clean",
+    "E-8": "Tunnel from the chamber widens into the small south-west chamber, open; clean",
+    "F-8": "Passage at b4 open and fading, pit wall-1 closed and brown; door _nio is the mouth of a bone hut, so the closed wall there is right; clean",
+    "G-7": "drop-shelf stands at (904,890) across the south edge, pointing south, as the remark g7-shelf-arrow asks; ramps west and north are open, the loose ends beside them are meant; clean",
+    "H-7": "Chamber narrows into the tunnel south, open; clean",
+    "G-8": "Small chamber with the way in and both arms of the loop open; clean",
+    "H-8": "Passage at d4 open and fading; the way down has the plain tone, which the handoff tone-range explains; clean",
+    "M-7": "North-east corner of the last chamber, closed; clean",
+    "M-8": "East side of the last chamber, tunnel towards Buburimu Peninsula open at a4; clean",
+    "D-8": "North-west wall of the small chamber, closed; clean",
+    "C-9": "Exit to Tahrongi Canyon open and fading; the climb is now lighter, from d3 on, with a soft change; clean",
+    "D-9": "Tunnel opens into the small chamber, both walls join; clean",
+    "I-8": "Loop open all round; pit wall-3 lies against the west wall and leaves a way past it on the east into the dead end; clean",
+    "J-8": "East chamber runs on to the south-east, walls join; clean",
+    "I-9": "Passage at d4 open and fading; clean",
+    "J-9": "Way round the rock pillar open on all sides and on to the passage; clean",
+    "K-8": "Small bay of the east chamber, closed; clean",
+    "L-8": "Tunnel from the north-east chamber enters the last chamber, way south open; clean",
+    "K-9": "ledge-3 runs wall to wall, drop-south points east and clears both walls; clean",
+    "L-9": "Tunnels meet, passage at d3 open and fading; clean",
+    "E-9": "Passage at d1 open and fading, both walls join; clean",
+    "F-9": "Small end chamber closed; pit wall-2 at its mouth leaves a way past on the south side; clean",
+    "G-9": "South side of the loop, open to both arms and west to the end chamber; clean",
+    "M-9": "Climb to the exit gets lighter from b2 on with a soft change, way open; clean",
+    "M-10": "Light tunnel, lighter again than M-9 as it climbs to about 30 yalm, open; clean",
+    "N-10": "Exit to Buburimu Peninsula open and fading, its arrow starts at the end of the way; clean"
+   },
+   "remarks": {
+    "cartographer:ticket-tone": "followed",
+    "decorator:ticket-arrows": "followed"
+   },
+   "summary": "The map shows both halves of the cave with all three exits, all eight passages and the three exit names, and no wall closes a way that is open in the game. The three climbs to the exits are now lighter than the chambers, and the shelf arrow in G-7 stands as the editors asked. Nothing is left to fix; the size of the arrow in K-7 is a question for the editors."
   }
  ],
  "findings": [
@@ -254,7 +313,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "accepted",
    "loop": 2,
    "raised": 0,
    "title": "The wings of drop-middle nearly touch both walls",
@@ -266,6 +325,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "question",
+     "text": "Not changed. The measurement is right: the wings have about 1 px free on each side. But the remark ticket-arrows says to move or turn drop-middle only if its tail or tip still lie on the south wall, and otherwise to leave it. Both lie on floor, about 4 px clear of the walls: the tail at (1382,926) west of ledge-4, the tip at (1407,931) east of it. A remark goes before a finding. Size 0.4 on the same spot would work, with about 2 px free at the north wall and both ends on floor. May it be made smaller in spite of the remark? The question is in the handoff for the editors too, as drop-middle-wings."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "Seen again at zoom 8: the wings still have only about 1 px free on each side, but the arrow reads well, covers no wall, and its tail and tip lie on floor on the two sides of ledge-4. The remark ticket-arrows says to leave the arrow when both ends lie on floor, and a remark goes before the style guide, so the decorator was right not to change it. Whether it may become size 0.4 is the question in the handoff drop-middle-wings, for the editors."
     }
    ]
   }

@@ -39,11 +39,24 @@
     "trim.json": "ea69cfeb97ca37379f31bb9cf3cb0adf20c93a63",
     "walkable.geojson": "876697648d9bb61260c69ed04142fc7ef35eb3d4"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "df3ebd596f0673fc643c53dfad97dd3c6de0db3f",
+    "drawing.svg": "4e23e4531b548e6cffcfc15f7b52e622cf0c4e2a",
+    "edges.geojson": "595783db01fa44e7c503212fee4e14baa931cdf7",
+    "features.geojson": "dc2e6d9a4ae966bcf300b33cf347635501f4a137",
+    "frame.json": "8b75848ef1c35160c862d758cefdfd01e924304f",
+    "trim.json": "ea69cfeb97ca37379f31bb9cf3cb0adf20c93a63",
+    "walkable.geojson": "876697648d9bb61260c69ed04142fc7ef35eb3d4"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "drop-middle-wings",
    "applies_to": {
     "box": [
      1380,
@@ -52,16 +65,17 @@
      938
     ]
    },
-   "text": "The red arrows were made smaller since the last review, not by this session: drop-north and drop-south have size 0.4, drop-middle 0.5. All three now fit in their tunnels, with tail and tip on floor. The wings of drop-middle have about 0.7 px free in the north and 1 px in the south, where E-09 asks for about 2; those of the other two have 2 px or more. I left the size, as this run keeps the files as they are. Size 0.4 on the same anchor would give about 2 px, if you want it.",
+   "id": "drop-middle-wings",
+   "text": "drop-middle stays at size 0.5 because of the remark ticket-arrows: move or turn it only if tail or tip still lie on the south wall, otherwise leave it. Both lie on floor, about 4 px clear of the walls. F004 is right that the wings have only about 1 px free on each side, where E-09 asks for about 2. Question for the editors: may drop-middle become size 0.4, like drop-north and drop-south? On the same spot with the same turn that gives about 2 px at the north wall, and both ends stay on floor: width 44.8, height 16, x 1372.78, y 918.45.",
    "for": [
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "shelf-arrow",
    "applies_to": {
     "box": [
      880,
@@ -70,6 +84,7 @@
      918
     ]
    },
+   "id": "shelf-arrow",
    "text": "The arrow drop-shelf is asked for by the remark g7-shelf-arrow and stays as it is, although a ramp at the west end of the shelf leads back up. The east edge of the shelf, at about (928,870), is a drop too; the remark asks for one arrow only, at the south edge, so none is added there.",
    "for": [
     "reviewer"
@@ -79,7 +94,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "small-lips",
    "applies_to": {
     "box": [
      780,
@@ -88,6 +102,7 @@
      1165
     ]
    },
+   "id": "small-lips",
    "text": "stops.geojson has two more short drops, of 1.6 yalm at (1240,1160) and 2.1 yalm at (787,1065). Both are lips of rock at the foot of a wall, about 4 yalm long, and lie across no way. They get no arrow.",
    "for": [
     "reviewer"
