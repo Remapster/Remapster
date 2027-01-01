@@ -92,6 +92,24 @@
     "decorator:ticket-2026-12-31": "not followed, and rightly: the brief marks the point at 1120,768 \"people only arrive here\", and N-02 (Akaden and Spalose, 2026-12-30) ends \"Teleports inside the zone and places of arrival have none\". The editors' rule ranks above this remark by Bev, which leaves that sentence out. No finding for I-6."
    },
    "summary": "The cave is drawn whole: walls join, all ways are open, and the three lava pits are closed and filled. Ra'Kaznar Inner Court is not named in I-6, and rightly: people only arrive there, and N-02 gives places of arrival no name. The teleport that people do leave by, to Morimar Basalt Fields in E-9, has no name and needs one."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T05:14Z",
+   "reviewed": {
+    "decor.svg": "c3ca7f901771965c2dc58c95cd26cf39b464e0b9",
+    "drawing.svg": "52e8ba99c9123a88bb140b165612893503b36e25",
+    "labels.json": "562297a1b5491cd745e5c66f1cbe270182f3c4e3",
+    "map.svg": "b522a0a11b4138a662343825e638039b2facc736"
+   },
+   "coverage": {
+    "E-8": "unchanged; west hall and the way down to the end chamber open, no lettering near it",
+    "F-8": "unchanged; ring rock and both tunnels clean",
+    "E-9": "Morimar Basalt Fields stands west of the end chamber, clear of its wall and between two horizontal grid lines; the chamber stays closed, with no arrow",
+    "F-9": "unchanged; the bend is open and clean"
+   },
+   "summary": "The teleport to Morimar Basalt Fields now has its name, small and pale, on bare paper beside its chamber. Nothing else on the map changed. No findings are open. Ra'Kaznar Inner Court stays without a name in I-6, as people only arrive there (N-02)."
   }
  ],
  "findings": [
@@ -227,7 +245,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The teleport to Morimar Basalt Fields has no name",
@@ -249,6 +267,13 @@
      "changed": [
       "teleport.morimar"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "teleport.morimar is on the map, type door, in two lines on bare paper about 8 px west of the chamber's wall. It reads as that chamber's name without a leader (N-10), and no line touches it. The only line through it is a vertical grid line, which N-05 allows for level text."
     }
    ]
   }

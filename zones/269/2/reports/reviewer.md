@@ -1,12 +1,12 @@
-# Review r0 for the regeneration ticket, map 269/2, Moh Gates
+# Review r1 for the regeneration ticket, map 269/2, Moh Gates
 
-One new finding, medium, for the decorator: the teleport to Morimar Basalt Fields in E-9 has no name (N-02).
+F003 is fixed: the teleport to Morimar Basalt Fields in E-9 has its name beside the chamber (N-02). No new findings, and none open.
 
 The name the ticket asks for, Ra'Kaznar Inner Court in I-6, is not on the map. I did not raise that. The brief marks the point as a place where people only arrive, and N-02 gives those no name. The editors' rule ranks above the remark, which is by Bev.
 
 ## Routes
 
-- South-west end chamber (E-9) to the west hall (E-8) and round the ring by F-8 and F-9: open all the way. The chamber looks like a dead end, though a teleport leaves from it: raised.
+- South-west end chamber (E-9) to the west hall (E-8) and round the ring by F-8 and F-9: open all the way. The name beside the chamber now says where its teleport leads (F003, walked again in r1).
 - West hall by F-7, G-8 and H-7 to the north end chamber (H-7): open. The chamber is a dead end on the game map too, and no marker lies there.
 - H-7 by H-8 and I-7 to the east hall (J-6) and the end chamber in I-6: open. That chamber is where people arrive from Ra'Kaznar Inner Court, and it has no name, as N-02 has it.
 - East hall by I-7 and I-8, with the loop round the rock in J-8, to the south-east bend (I-9): open. The way passes the south pit on both sides.
