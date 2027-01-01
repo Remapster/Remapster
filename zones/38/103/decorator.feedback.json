@@ -9,6 +9,40 @@
    "kind": "draw",
    "text": "If a wood stands round the open ground of this map and stops people there, draw it all round the rim, although the game has no map that shows it. If the data shows no such wood, there is nothing to do.",
    "why": "Akaden, 2026-12-31, on Reisenjima Henge: in a zone without a game map, a wood that stands round an arena is drawn, on all of its maps. This goes before T-06 here."
+  },
+  {
+   "id": "mesh-marks-at-edges",
+   "by": "Remy",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "Put 24 marks of net, the stencils mesh-edge-1 to mesh-edge-4, along the outer edge of the islands, in their own size. Each stands outside the floor with its foot on the edge and points away from the floor, turned clockwise about its foot, so that it fits the shore. An entry gives the cell, the middle of the foot in px, the number of the stencil and the degrees it is turned; an m means mirrored. south-east-ground: I-8 (1161, 1004) 2, 266; I-9 (1214, 1184) 2, 295; J-9 (1300, 1138) 2, 158; J-8 (1343, 1043) 1, 101 m; J-7 (1269, 954) 3, 48. west-ground: F-7 (776, 874) 2, 34 m; F-7 (763, 908) 1, 238; G-8 (834, 1040) 1, 258; F-9 (826, 1191) 2, 302 m; G-8 (950, 1061) 3, 136 m. south-ground: H-11 (960, 1357) 2, 242; H-12 (1021, 1541) 1, 270; H-12 (1078, 1575) 3, 137; H-11 (1016, 1403) 3, 41 m; H-10 (966, 1320) 2, 35. north-east-ground: I-4 (1146, 460) 1, 237 m; J-5 (1247, 687) 1, 166; J-5 (1340, 697) 2, 219; J-4 (1336, 561) 2, 89; I-3 (1164, 428) 2, 31 m. north-west-ground: F-5 (777, 635) 3, 317 m; E-5 (699, 654) 1, 240; G-6 (880, 755) 2, 206 m; G-5 (948, 693) 2, 209 m. If the edge line has moved a little, move the foot with it and turn the mark to the new shore. No mark lies on floor or touches a name or another mark. Put none anywhere else.",
+   "why": "Akaden asked for it on 2026-12-31: Apollyon gets marks along the edges of its islands, as Promyvion has its grid signs, but in the look they have on the hand-drawn maps of Apollyon. Remy chose the places. The marks are decoration and stand for nothing in the data. This goes before T-06 here.",
+   "applies_to": {
+    "box": [
+     157.25,
+     89.5,
+     353.25,
+     411.25
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "names-of-the-planes",
+   "by": "Remy",
+   "at": "2026-12-31",
+   "kind": "label",
+   "text": "Name each island in the type place, without a leader, on the empty paper beside it. An entry gives the name, the island by its group in the drawing, and the cell and px of the middle of the name. First Plane: south-ground, G-11 (863, 1442); Second Plane: west-ground, F-9 (718, 1114); Third Plane: north-west-ground, F-4 (745, 480); Fourth Plane: north-east-ground, K-4 (1438, 486); Fifth Plane: south-east-ground, K-7 (1425, 930). Each name lies between two grid lines and keeps clear of the outlines and of the edge marks. If an island or a mark has moved, move its name as little as possible.",
+   "why": "Akaden asked for the names on 2026-12-31, in the order of the hand-drawn maps. Remy chose the places. The vortex menu of the game numbers the islands in another order; Akaden has been asked about it, and until the answer this order stays. This goes before the rule that only the game map or the data names an area.",
+   "applies_to": {
+    "box": [
+     155.75,
+     113.75,
+     383.25,
+     366.75
+    ]
+   },
+   "units": "map"
   }
  ]
 }
