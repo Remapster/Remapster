@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster" width="2048" height="2048" viewBox="0 0 512 512">
-<metadata><rm:mapgen map="89/0" zone="89" map_id="0" file_id="53453" off_x="-224" off_y="-288" scale="1" theme="shadowreign" vectors="1" tool="tools/mapgen compose" drawing="b8a7358ef224746f" tokens="86f60a35a8155a27" level="none" edge="torn"/></metadata>
+<metadata><rm:mapgen map="89/0" zone="89" map_id="0" file_id="53453" off_x="-224" off_y="-288" scale="1" theme="shadowreign" vectors="1" tool="tools/mapgen compose" drawing="b8a7358ef224746f" tokens="e6f5816bccc4ee1c" level="none" edge="torn"/></metadata>
 <defs><style id="rm-tokens">/* Generated from assets/style/tokens.json by tools/style/build.py. Change the tokens, not this block. */
 /* Strokes in px at 2048, for stencils and the preview: rm-s-NAME */
 .rm-s-wall{fill:none;stroke:#372312;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -307,8 +307,14 @@
 <g id="decorations" inkscape:groupmode="layer" inkscape:label="decorations" clip-path="url(#rm-clip-torn)"><g id="decorations.gen">
 <g id="decorations.gen.stencils"/>
 <g id="decorations.gen.decor"><use id="drop.north-stream" href="#rm-one-way" x="231.35" y="194.0875" width="18.2" height="6.5" transform="rotate(-42 238.5 197.5)" data-area="north-field"/>
+<path id="gate.north-west-n" class="rm-f-ink" d="M327,113.3125 L328.5,113.3125 L328.5,113.6875 L327,113.6875 Z" data-area="north-field"/>
+<path id="gate.north-west-s" class="rm-f-ink" d="M327,114.3125 L328.5,114.3125 L328.5,114.6875 L327,114.6875 Z" data-area="north-field"/>
+<path id="gate.north-east-n" class="rm-f-ink" d="M383,134.3125 L384.5,134.3125 L384.5,134.6875 L383,134.6875 Z" data-area="north-field"/>
+<path id="gate.north-east-s" class="rm-f-ink" d="M383,135.3125 L384.5,135.3125 L384.5,135.6875 L383,135.6875 Z" data-area="north-field"/>
 <use id="drop.west-stream-north" href="#rm-one-way" x="182.75" y="326.375" width="14" height="5" transform="rotate(55 188.25 329)" data-area="west-field"/>
 <use id="drop.west-stream-south" href="#rm-one-way" x="177.25" y="362.375" width="14" height="5" transform="rotate(145 182.75 365)" data-area="west-field"/>
+<path id="gate.south-west-n" class="rm-f-ink" d="M95.25,453.8125 L96.75,453.8125 L96.75,454.1875 L95.25,454.1875 Z" data-area="south-field"/>
+<path id="gate.south-west-s" class="rm-f-ink" d="M95.25,454.8125 L96.75,454.8125 L96.75,455.1875 L95.25,455.1875 Z" data-area="south-field"/>
 </g>
 <g id="decorations.gen.stencils.standing"><use id="mountain-14" href="#rm-mountain" x="255.95" y="122.875" width="32.1" height="21.4" data-area="north-field"/>
 <use id="mountain-13" href="#rm-mountain" x="229.5" y="141.475" width="28.5" height="19" data-area="north-field"/>
