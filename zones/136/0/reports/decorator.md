@@ -1,31 +1,26 @@
-# Decorator, map 136/0, r0 of the regeneration for the tower stencil
+# Decorator, map 136/0, r0 of the regeneration for the shut gates
 
 There were no findings. One remark was new.
 
-## The remark glacier-tower-stencil: done
+## The remark ticket-2026-12-31: it holds at both gates, done
 
-- Each of the six towers is now the stencil `tower-beaucedine`, 33 by 38 px, upright, not turned and not mirrored, with the middle of its foot exactly at the place the remark gives.
-- The thirty feet round the old rooms (tower-1-foot-1 to tower-6-foot-5) are gone.
-- No tower had to be moved. The free space between the ink of a tower and the nearest wall or ledge, measured on the shapes:
-
-| tower | foot at (px) | free space (px) |
+| gate | what the 3D view shows | drawn |
 |---|---|---|
-| northwest (F-7) | (752, 930) | 5.2 |
-| north (I-7) | (1106, 931) | 4.2 |
-| middle (H-8) | (1008, 1087) | 6.4 |
-| east (J-8) | (1232, 1055) | 7.8 |
-| southwest (G-9) | (880, 1219) | 3.5 |
-| south (H-10) | (1072, 1309) | 7.5 |
+| _3s0, I-11 (1104, 1344), the way to Batallia Downs [S] | an iron leaf fills the gap between the two black posts | two thin lines, plain |
+| _3s1, G-7 (911, 832), the way to Xarcabard [S] | the same | two thin lines, plain |
 
-- No name, arrow or other symbol stands near the sides where people walk in. The nearest symbol to any tower is a gate post, 30 px from the south tower.
-- The drawing has no areas tower-1 to tower-6 any more, so their groups are gone from `decor.svg` and the towers stand in the group snowfields.
-- The other black structures, the gates, the black fort, the sea and all labels are unchanged. The pits and shafts are the cartographer's and were not touched.
+- The lines are 1.5 px thick and 2.5 px apart, as the way is narrower than 12 px.
+- They run from post to post. The posts stand on the walls and the leaf hangs between them, so nothing is left open beside it. The posts stay as they were.
+- Walls and floor go on through both gates.
+- The black fort at (1327, 1253) has a shut door too, but it is only a front with no way through. It has no mark.
 
-## On the map
+## The remark glacier-tower-stencil: done in the last run, unchanged
 
-- **Water**: the Sea of Shu'Meyo, along the drawn coast and out to the edge of the map.
-- **Landmarks**: six stone towers, four round and five squat black structures, two gates, the front of the black fort.
-- **Labels**: Xarcabard [S], Batallia Downs [S], Sea of Shu'Meyo. The game map prints no other names.
+The six towers were not touched.
+
+## Everything else
+
+Comparing the finished map before and after shows four added shapes, the lines of the two gates, and no other change. The labels are as they were.
 
 ## What the checks still list
 
@@ -34,7 +29,6 @@ There were no findings. One remark was new.
 
 ## Unsure
 
-- The door in the stencil looks south. At the southwest, east and south towers people enter from another side. The remark asks for no turning or mirroring, so it stays so.
-- From earlier runs, not looked at again: the nine deep cliff drops have no arrow, as an unseen wall runs along each rim (handoff cliff-drops). Only a try in the game would settle it. That people can fall through the three holes is likely, not proved.
-- The black structures are not on the game map. The remark keeps them.
-- North and south of the drawn coast nothing shows where the shore runs. The edge of the water there is a guess.
+- How the two gates open. No file here tells it, so they are plain, as the remark has it for a gate that is opened by examining it. If one needs a key or an item, the space between its lines has to be golden yellow.
+- The three hollows at (1042, 1103), (946, 1327) and (1234, 847). The brief now says they hold deep water and are ponds; the drawing has them as pits, and the remark glacier-tower-stencil says the pits stay. Left as they are, and handed on (pits-or-ponds).
+- From earlier runs, not looked at again: the nine deep cliff drops have no arrow (handoff cliff-drops); that people can fall through the three holes is likely, not proved; the edge of the sea north and south of the drawn coast is a guess.
