@@ -15,14 +15,14 @@ named! {
     CentreHere "centre-here", Copy "copy", Open "open", Details "details", HideTravel "hide-travel", HideShops "hide-shops",
     Watch "watch", Unwatch "unwatch", RotateNorth "rotate-north", Rotate "rotate", RotateCamera "rotate-camera", Lock "lock",
     Turning "turning", NorthUp "north-up", WithYou "with-you", WithCamera "with-camera",
-    Cone "cone", ConeFrom "cone-from", TheCamera "the-camera", You "you",
+    Cone "cone", ConeFrom "cone-from", TheCamera "the-camera", You "you", WindowReset "window-reset",
     Settings "settings", Theme "theme", Minimap "minimap", Mixed "mixed", Shape "shape", Circle "circle", Square "square", Size "size", Over "over",
     Fade "fade", Paper "paper", ZoomIn "zoom-in", ZoomOut "zoom-out", Layers "layers", Full "full", DoLock "do-lock", DoUnlock "do-unlock", North "north",
     Position "position", Clock "clock", Day "day", Weather "weather", Edit "edit", Share "share", Reset "reset",
     EditHelp "edit-help", Done "done", Undo "undo",
     Clear "clear", Sunny "sunny", Clouds "clouds", Fog "fog", Heat "heat", Rain "rain", Dust "dust", Gust "gust", Snow "snow",
     Thunder "thunder", Aurora "aurora", Gloom "gloom", OnMinimap "on-minimap",
-    General "general", OnScreen "on-screen", InterfaceSize "interface-size", Compass "compass", Width "width", Height "height", ByHeight "by-height", ByDistance "by-distance",
+    General "general", InterfaceSize "interface-size", Compass "compass", Width "width", Height "height", ByHeight "by-height", ByDistance "by-distance",
     HideCompass "hide-compass", NotAvailable "not-available",
     // What the compass has around it, clockwise from north.
     N "n", NE "ne", E "e", SE "se", S "s", SW "sw", W "w", NW "nw",
@@ -65,8 +65,8 @@ impl Words {
             for ((name, _), word) in Word::ALL.into_iter().zip(&mut self.0) {
                 s.text(name, 80, word);
             }
-            // Nothing shows it any more, but files of players have it.
-            s.old("number", |_| ());
+            // Nothing shows them any more, but files of players have them.
+            ["number", "on-screen"].into_iter().for_each(|word| s.old(word, |_| ()));
         });
         r.end()
     }
@@ -97,7 +97,7 @@ mod tests {
         assert_eq!(words.read(OURS), (vec![], vec![]));
         assert_eq!(words, Words::ours());
         let mistakes = words.read("shops = \"L\u{e4}den\"\nshopz = \"x\"\n").0;
-        assert_eq!(words.read("number = \"Nr.\"").0, vec![], "a word that is not in ours any more");
+        assert_eq!(words.read("number = \"Nr.\"\non-screen = \"An\"").0, vec![], "a word that is not in ours any more");
         assert_eq!([Word::Shops, Word::Npcs].map(|w| words.get(w)), ["L\u{e4}den", "NPCs"]);
         assert!(mistakes.len() == 1 && mistakes[0].says.contains("Did you mean \"shops\"?"), "{mistakes:?}");
     }

@@ -429,8 +429,21 @@ impl Key {
 pub enum Tab {
     #[default]
     General,
+    Full,
     Minimap,
     Compass,
+}
+
+impl Tab {
+    /// The one that it is for. While it is open that shows and the others do not, whatever the player has.
+    pub fn widget(self) -> Option<Widget> {
+        match self {
+            Self::General => None,
+            Self::Full => Some(Widget::Fullmap),
+            Self::Minimap => Some(Widget::Minimap),
+            Self::Compass => Some(Widget::Compass),
+        }
+    }
 }
 
 /// What a list under the title of the full map has to choose from.

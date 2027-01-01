@@ -39,7 +39,7 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --at MINUTE      the game's time of day; the day is Lightsday and the moon nearly full
   --weather N      by the game's numbers, 0 to 19
   --settings       opens the panel of the settings
-  --tab NAME       and shows this part of it: general, minimap or compass
+  --tab NAME       and shows this part of it: general, full, minimap or compass
   --edit           begins the edit mode
   --do ACTION      cone, cone-from-you, shape, fade, paper, larger, smaller, themes, compass, minimap, by-height, by-distance, wider, narrower,
                    higher, lower, or the name of a part to switch
@@ -123,6 +123,7 @@ fn run() -> Result<(), String> {
             "--settings" => last.push(Action::Settings),
             "--tab" => last.push(Action::Tab(match all.next().ok_or(USAGE)?.as_str() {
                 "general" => Tab::General,
+                "full" => Tab::Full,
                 "minimap" => Tab::Minimap,
                 "compass" => Tab::Compass,
                 _ => return Err(USAGE.into()),

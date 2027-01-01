@@ -147,6 +147,31 @@ mod tests {
         }
     }
 
+    /// As 0.3.0 wrote it, before the settings had a page for each widget. Buttons that somebody moved stay where they are, the others
+    /// go where the theme has them now.
+    #[test]
+    fn a_file_from_before_the_tabs_keeps_all() {
+        let text = "interface-size = 90\n[minimap]\non = false\nsize = 300\nlocked = false\n[compass]\non = true\nwidth = 640\n\
+                    [fullmap]\nmaximized = false\n[layers]\nfull = [\"travel\"]\n[shows]\nsettings = false\n\
+                    clock = true\n[buttons.\"paper/paper\"]\nzoom-in = 315\nzoom-out = 45\n";
+        let (s, mistakes) = read(text);
+        assert_eq!(mistakes, vec![], "{:?}", s.write());
+        assert_eq!((s.on[Widget::Minimap], s.on[Widget::Compass]), (Some(false), Some(true)));
+        assert_eq!((s.interface, s.locked, s.maximized), (Some(90.0), Some(false), Some(false)));
+        assert_eq!([Part::Settings, Part::Clock].map(|p| s.shows[p as usize]), [Some(false), Some(true)]);
+        let mut theme = crate::theme::Theme::ours(Widget::Minimap);
+        s.arrange(Widget::Minimap, Choice::default(), &mut theme);
+        let at = |part| theme.spot(part).map(|spot| (spot.at, spot.shift));
+        let rim = |angle| Some((Place::Rim(angle), [0.0; 2]));
+        assert_eq!(
+            [Part::ZoomIn, Part::ZoomOut].map(at),
+            [rim(315.0), rim(45.0)],
+            "without what the theme shifts its own by"
+        );
+        assert_eq!([Part::Full, Part::Settings].map(at), [rim(315.0), None]);
+        assert_eq!(read(&s.write().unwrap()), (s, vec![]));
+    }
+
     #[test]
     fn our_package_had_another_name() {
         assert!(Choice::read("remapster/paper").unwrap().is_ours());
