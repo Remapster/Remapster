@@ -1,0 +1,8 @@
+import json
+p='out/review-delta.json';d=json.load(open(p))
+d['summary']="The ticket's name, Ra'Kaznar Inner Court, stands beside the north teleport as asked, small, pale and clear of the walls. The cave is drawn true to its rock edge, with every way open. One question for the editors: the data contradicts itself on which way the two teleports work, and by N-02 that decides which of them has a name."
+d['remarks']={"decorator:ticket-2026-12-31":"followed"}
+d['new']=[{"role":"data","cell":"H-6/a2","box":[968,738,1139,794],"ids":["door.rakaznar-inner-court"],"severity":"medium","category":"correctness",
+"title":"The data contradicts itself on the direction of the two teleports",
+"text":"N-02 names a teleport to another zone, but no place of arrival, and takes the places from the brief's table of exits. That table marks the teleport at (989, 764), Ra'Kaznar Inner Court (276), as 'people only arrive here', and the one at (922, 1210) in G-9, Yorcia Weald (263), as 'people only leave here'. The markers in features.geojson seem to say the reverse: zone_to for zone 276 at (989, 764), and zone_from_2 for zone 263, which lies at (721, 1423), outside the cave. Both sources are set by hand, and neither the game map nor the 3D view shows a direction. ticket-2026-12-31 takes the north one as a teleport to Ra'Kaznar Inner Court, and the decorator followed it. An editor has to say which is right. If the markers are right, the map is right as it is and the table needs correcting. If the table is right, N-02 wants the opposite: no name in H-6, and Yorcia Weald in door type beside (922, 1210). Also in: G-9."}]
+json.dump(d,open(p,'w'),indent=1)
