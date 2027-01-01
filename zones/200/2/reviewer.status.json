@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -70,7 +70,32 @@
    "new_remarks": [
     "cartographer:corner-chambers-one-wall"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "6a26499290314cb6ed817aa9f66be87cf9eb5cfb",
+      "drawing.svg": "432c80943205f3c37bcd68efbeb67daf88a54de7",
+      "labels.json": "7f7d94f380473fde6eca8e563bc5d044c12129ee",
+      "map.svg": "f3dd72e9fbb1ab7eac617ac18f93e73296b9e6a3"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-8/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "Two wall ends beside holes are not square at their doorways"
+      }
+     ],
+     "remarks": {
+      "cartographer:corner-chambers-one-wall": "587d905619c3"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -81,7 +106,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:corner-chambers-one-wall"
+    ],
+    "remarks": {
+     "cartographer:corner-chambers-one-wall": "587d905619c3"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "c9a3aea40a2e85e968a1bc4cbcd6c00abb51f00a",
+      "frame.json": "9f8c7fbd072de6ff7062c8225f4e98ebb9fc68e7",
+      "walkable.geojson": "9b98fd4c4c22b6b90ffc6ee7125fd09348e0ca6a"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "1c1abab79a21eccf9b7f21f320f95153b3bd350e",
+      "edges.geojson": "43e5cb31bcd8580b9c9daa58ee8192a29f839169",
+      "features.geojson": "c9a3aea40a2e85e968a1bc4cbcd6c00abb51f00a",
+      "frame.json": "9f8c7fbd072de6ff7062c8225f4e98ebb9fc68e7",
+      "trim.json": "c88ae35138e9ab554a1ac8d7fcb8840365136f10",
+      "walkable.geojson": "9b98fd4c4c22b6b90ffc6ee7125fd09348e0ca6a"
+     },
+     "decorator": {
+      "drawing.svg": "432c80943205f3c37bcd68efbeb67daf88a54de7",
+      "edges.geojson": "43e5cb31bcd8580b9c9daa58ee8192a29f839169",
+      "features.geojson": "c9a3aea40a2e85e968a1bc4cbcd6c00abb51f00a",
+      "frame.json": "9f8c7fbd072de6ff7062c8225f4e98ebb9fc68e7",
+      "trim.json": "c88ae35138e9ab554a1ac8d7fcb8840365136f10",
+      "walkable.geojson": "9b98fd4c4c22b6b90ffc6ee7125fd09348e0ca6a"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -104,6 +162,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1691; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
