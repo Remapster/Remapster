@@ -19,13 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "b870506eb1911706f621b46c68de7280f6afc248",
+    "edges.geojson": "49dbaeeef0b63374c9ee625452fb67d2e60e0213",
+    "features.geojson": "73f391021ea851879991dcc6ddfa5c298fe2bf1c",
+    "frame.json": "4fefa11e28ddc85d79150c375c846e8003c75546",
+    "trim.json": "ee28696018fb9c56a6fa42ab760609a5c96596a1",
+    "walkable.geojson": "23623f6366947159216b1e84ddeb2f9b2691b1f1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "closed-arena",
-   "meant": true,
-   "text": "The rim is closed all round on purpose. The arena floats in the air, and its one passage, to 182/0, is the conflux at (1260, 1032), not a way through the rim. It therefore counts as an island in the reach report.",
    "applies_to": {
     "box": [
      755,
@@ -34,6 +49,9 @@
      1450
     ]
    },
+   "id": "closed-arena",
+   "meant": true,
+   "text": "The rim is closed all round on purpose. The arena floats in the air, and its one passage, to 182/0, is the conflux at (1260, 1032), not a way through the rim. It therefore counts as an island in the reach report.",
    "for": [
     "decorator",
     "reviewer"
@@ -43,8 +61,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "conflux-in-pond",
-   "text": "The marker verdical_conflux_6 is at (1260, 1032), which is inside the pond and set by hand, not exact. The brief wants markers on drawn floor, but the data has deep water here, so the floor stays out of the pond. The marker's position needs a check.",
    "applies_to": {
     "box": [
      1240,
@@ -53,6 +69,8 @@
      1052
     ]
    },
+   "id": "conflux-in-pond",
+   "text": "The marker verdical_conflux_6 is at (1260, 1032), which is inside the pond and set by hand, not exact. The brief wants markers on drawn floor, but the data has deep water here, so the floor stays out of the pond. The marker's position needs a check.",
    "for": [
     "decorator",
     "reviewer"
@@ -62,8 +80,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "sky-hole",
-   "text": "The eight-sided opening at H-8 to I-8 has a parapet round it and only air below in the 3D view, with no floor of this map under it. It has an outline and no fill (W-12). Question for the editor: does one see sky or black there in the game? If black, it becomes a pit.",
    "applies_to": {
     "box": [
      1038,
@@ -72,6 +88,8 @@
      1086
     ]
    },
+   "id": "sky-hole",
+   "text": "The eight-sided opening at H-8 to I-8 has a parapet round it and only air below in the 3D view, with no floor of this map under it. It has an outline and no fill (W-12). Question for the editor: does one see sky or black there in the game? If black, it becomes a pit.",
    "for": [
     "decorator",
     "reviewer",
@@ -82,8 +100,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pond",
-   "text": "wall-1 is the edge of the pond at J-8, and the floor is left out inside it: fill it with the pond colour. The statue (about 1284, 1032) and the four corner pillars are left for the decorator. The corner braces that reach a little into the water are left out of the edge.",
    "applies_to": {
     "box": [
      1236,
@@ -92,6 +108,8 @@
      1080
     ]
    },
+   "id": "pond",
+   "text": "wall-1 is the edge of the pond at J-8, and the floor is left out inside it: fill it with the pond colour. The statue (about 1284, 1032) and the four corner pillars are left for the decorator. The corner braces that reach a little into the water are left out of the edge.",
    "for": [
     "decorator",
     "reviewer"
@@ -111,8 +129,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "broken-ends",
-   "text": "The walkways at F-9 and F-11 break off in the air. A jagged wall line closes each end on purpose; no exit is there, so no arrow and no label.",
    "applies_to": {
     "box": [
      755,
@@ -121,6 +137,8 @@
      1448
     ]
    },
+   "id": "broken-ends",
+   "text": "The walkways at F-9 and F-11 break off in the air. A jagged wall line closes each end on purpose; no exit is there, so no arrow and no label.",
    "for": [
     "decorator",
     "reviewer"
@@ -131,14 +149,14 @@
   },
   {
    "id": "bare-earth",
-   "text": "At four places the paving and parapet have broken away to bare earth: about (910, 740), (1400, 1085), (1280, 1105) and (1045, 1205). The rim is a natural line there. The earth itself is drawn as laid floor on purpose: in the natural colour it looked like the land outside, as if the floor were missing. More small patches lie inside at about (940, 1080), (1092, 1125) and (1152, 1310). Real trees and bushes grow on most of them.",
+   "text": "At four places on the rim the paving and parapet have broken away to bare earth: about (915, 740), (1390, 1075), (1280, 1101) and (1055, 1190). They are floor-2 to floor-5, in the natural floor colour, with a natural rim line and no line towards the paving. People walk on them: they are no holes. Three smaller or inner patches, about (940, 1080), (1092, 1125) and (1152, 1310), keep the laid colour on purpose: with no rim beside them, the natural colour there is flat and the same as the land and the opening at H-8, so they looked like gaps in the floor. Real trees and bushes grow on most of the patches.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
    "id": "no-line-posts",
@@ -150,6 +168,17 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "height-tone",
+   "text": "The heights of the floor colours are set by hand: lowest -120, main floor -30, highest 0 yalm. The tool keeps at least 120 yalms from lowest to highest, so closer points are not possible. So G-6 is a shade lighter than I-7, and K-6 lighter still; I-7, G-8, J-8, I-9 and J-10 share the plain tone, and G-10 is darker.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -166,6 +195,22 @@
    },
    "outputs": {
     "drawing.svg": "64f02dcde11b96910a7056a50e58c0b7d88eda4c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "b870506eb1911706f621b46c68de7280f6afc248",
+    "edges.geojson": "49dbaeeef0b63374c9ee625452fb67d2e60e0213",
+    "features.geojson": "73f391021ea851879991dcc6ddfa5c298fe2bf1c",
+    "frame.json": "4fefa11e28ddc85d79150c375c846e8003c75546",
+    "trim.json": "ee28696018fb9c56a6fa42ab760609a5c96596a1",
+    "walkable.geojson": "23623f6366947159216b1e84ddeb2f9b2691b1f1"
+   },
+   "outputs": {
+    "drawing.svg": "673a3f8c2591d9080c99c54a57b3fff404cae235"
    }
   }
  ]
