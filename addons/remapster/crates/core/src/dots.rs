@@ -3,7 +3,7 @@
 //! The rule of this file: a watched name changes the look of a dot that shows without it, and nothing else. It never makes a
 //! dot, moves one, keeps one, or puts anything on the rim. The same holds for the one that was tracked.
 use crate::{
-    draw::WHITE,
+    draw::{WHITE, length},
     minimap::Layout,
     pack,
     settings::WATCHED,
@@ -116,7 +116,7 @@ impl Dots {
             let before = old.map(|d| between(d.from, d.to, t));
             // Written so that nan jumps too.
             let near = |b: &World| {
-                (b.east - s.at.east).hypot(b.north - s.at.north) < JUMP && (b.height - s.at.height).abs() < JUMP
+                length(b.east - s.at.east, b.north - s.at.north) < JUMP && (b.height - s.at.height).abs() < JUMP
             };
             let walked = before.filter(near);
             // The game also says 0 when no floor is within reach, as during a jump. Without a map 0 it says nothing new.
@@ -257,7 +257,7 @@ impl Dots {
     /// place on the screen, and whether it lies over the pins.
     pub fn at(&self, s: &Scene, [x, y]: [f32; 2], within: f32) -> Option<(Name, bool, [f32; 2], bool)> {
         let all = self.shown(s).filter(|(d, ..)| !d.name.is_empty());
-        let far = all.map(|(d, at, _)| ((at[0] - x).hypot(at[1] - y), d, at)).filter(|(far, ..)| *far <= within);
+        let far = all.map(|(d, at, _)| (length(at[0] - x, at[1] - y), d, at)).filter(|(far, ..)| *far <= within);
         let ours = |d: &Dot| s.target == Some(d.index) || matches!(d.look, Icon::Ally | Icon::Pet | Icon::Member);
         far.min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, d, at)| (d.name, d.watched, at, ours(d)))
     }

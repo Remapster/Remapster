@@ -1,6 +1,7 @@
 //! Where the game's camera is, where it looks and what it sees, from the matrices of Direct3D. Nothing here asks the game, so its
 //! tests run everywhere, as those of `people`.
 
+use rm_core::draw::length;
 use rm_core::state::{Eye, World};
 
 /// How far off a rotation may be: the game's numbers have rounding in them.
@@ -20,7 +21,7 @@ pub fn direction(view: &Matrix) -> Option<f32> {
     let plain = [view[0][3], view[1][3], view[2][3]].iter().all(|v| is(*v, 0.0)) && is(view[3][3], 1.0);
     // Never upside down, which also leaves out the view that changes nothing.
     let upright = up[1] < 0.0;
-    let level = behind[0].hypot(behind[2]) > 0.02;
+    let level = length(behind[0], behind[2]) > 0.02;
     (turned && square && plain && upright && level).then(|| (-behind[0]).atan2(-behind[2]))
 }
 
@@ -44,7 +45,7 @@ pub fn eye(view: &Matrix, projection: &Matrix) -> Option<Eye> {
         return None;
     }
     // Seen from above, a camera that looks down has what is in front of it nearer, and what is beside it as far away as before.
-    let level = axes[2][0].hypot(axes[2][2]);
+    let level = length(axes[2][0], axes[2][2]);
     Some(Eye { at: World { east: at[0], north: at[2], height: -at[1] }, half: (side / level).atan() })
 }
 

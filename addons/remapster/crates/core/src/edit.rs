@@ -3,7 +3,7 @@
 //! It only works out new settings; the core applies them, so all that a file can say and all that the mouse can do is the same.
 use crate::{
     compass::Strip,
-    draw::{Rect, WHITE},
+    draw::{Rect, WHITE, length},
     input::{Area, Button, Hits},
     minimap::{Layout, even},
     panel::around,
@@ -329,7 +329,7 @@ fn nearest(layout: &Layout, size: [f32; 2], to: [f32; 2]) -> Place {
     let rim = (0..360).step_by(STEP).map(|angle| Place::Rim(angle as f32));
     let far = |place: &Place| {
         let [x, y] = layout.spot(*place, size);
-        (x - to[0]).hypot(y - to[1])
+        length(x - to[0], y - to[1])
     };
     edges.chain(rim).min_by(|a, b| far(a).total_cmp(&far(b))).unwrap_or(Place::Rim(0.0))
 }

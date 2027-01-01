@@ -1,7 +1,7 @@
 //! Finds the zoom from which on each name shows, and how far from its place it is, so that no two ever touch.
 use super::{Free, Item, Labels, NEARBY, Reach, faded};
 use crate::{
-    draw::{Rect, WHITE},
+    draw::{Rect, WHITE, length},
     state::Layers,
 };
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
@@ -141,13 +141,13 @@ impl Item {
         }
         // Always as far from the tip, and never nearer than where it is clear of it.
         let far = self.clear * farther.clamp(1.0, 6.0);
-        Reach { to: [0.0; 2], near: far / self.away[0].hypot(self.away[1]).max(f32::MIN_POSITIVE) }
+        Reach { to: [0.0; 2], near: far / length(self.away[0], self.away[1]).max(f32::MIN_POSITIVE) }
     }
 
     /// How far it has to be from the tip of its arrow, the way it is on the composed map, so that what it covers does not touch the
     /// arrow: at least as far as when the map opens.
     pub(super) fn clear_of(&self, [start, tip]: [[f32; 2]; 2], opening: f32, gap: f32) -> f32 {
-        let far = self.away[0].hypot(self.away[1]);
+        let far = length(self.away[0], self.away[1]);
         let c = self.covers;
         // The arrow gets larger with the map, so all behind the tip counts, as wide as its head.
         let back = (start[1] - tip[1]).atan2(start[0] - tip[0]);
@@ -195,7 +195,7 @@ impl Item {
 
     /// From its place to the corner of this box that is the farthest away.
     fn farthest(&self, over: Rect) -> f32 {
-        over.corners().map(|[x, y]| (x - self.of[0]).hypot(y - self.of[1])).into_iter().fold(0.0, f32::max)
+        over.corners().map(|[x, y]| length(x - self.of[0], y - self.of[1])).into_iter().fold(0.0, f32::max)
     }
 
     /// The zoom from which on the two do not touch any more, 0 when they never do, infinity when they always will.
@@ -248,7 +248,7 @@ impl Reach {
 
     /// For a name that is `away` from its place, on a map that opens at this zoom. In the end there are `pixels` between them.
     fn new(away: [f32; 2], opening: f32, pixels: f32) -> Self {
-        let near = pixels / away[0].hypot(away[1]);
+        let near = pixels / length(away[0], away[1]);
         if !near.is_finite() {
             Self::ALL
         } else if near >= opening {
@@ -281,9 +281,9 @@ impl Reach {
 fn nearest(lines: &[Vec<[f32; 2]>], of: [f32; 2], most: f32) -> Vec<(f32, [[f32; 2]; 2])> {
     let far = |[a, b]: [[f32; 2]; 2]| {
         let (along, to) = ([b[0] - a[0], b[1] - a[1]], [of[0] - a[0], of[1] - a[1]]);
-        let length = along[0].powi(2) + along[1].powi(2);
-        let t = ((along[0] * to[0] + along[1] * to[1]) / length.max(f32::MIN_POSITIVE)).clamp(0.0, 1.0);
-        (to[0] - along[0] * t).hypot(to[1] - along[1] * t)
+        let square = along[0].powi(2) + along[1].powi(2);
+        let t = ((along[0] * to[0] + along[1] * to[1]) / square.max(f32::MIN_POSITIVE)).clamp(0.0, 1.0);
+        length(to[0] - along[0] * t, to[1] - along[1] * t)
     };
     let pieces = lines.iter().flat_map(|line| line.windows(2)).map(|s| [s[0], s[1]]);
     // Most of a map is farther away, so the exact distance is only for what a box around the place touches.
@@ -344,7 +344,7 @@ fn boxes_touch(a: &Item, b: &Item, gap: f32, within: [f32; 2]) -> f32 {
 fn line_touches(of: &Item, line: [[f32; 2]; 2], name: &Item, gap: f32, within: [f32; 2]) -> f32 {
     let [a, b] = line;
     let (x, y) = (a[1] - b[1], b[0] - a[0]);
-    let length = x.hypot(y).max(f32::MIN_POSITIVE);
+    let length = length(x, y).max(f32::MIN_POSITIVE);
     let at = name.moves(name.away, within[0]);
     last(
         within,

@@ -1,6 +1,6 @@
 //! Which tiles a view needs, which are there, and what stands in for one that is missing.
 use crate::{
-    draw::{Pixels, Rect, Tex, Upload},
+    draw::{Pixels, Rect, Tex, Upload, length},
     pack::UNITS,
     work::{LEVELS, MapId, TILE, TILE_MAP, TileKey},
 };
@@ -293,7 +293,7 @@ fn cells_near(cells: &mut Vec<Cell>, level: u8, look: Viewed, reach: Reach) {
     let away = |a: f32, n: i32| (n as f32 - a).max(a - (n + 1) as f32).max(0.0);
     for y in range(ay, high) {
         for x in range(ax, wide) {
-            let far = away(ax, x).hypot(away(ay, y));
+            let far = length(away(ax, x), away(ay, y));
             if far < round {
                 cells.push(Cell { x: x as u8, y: y as u8, far });
             }

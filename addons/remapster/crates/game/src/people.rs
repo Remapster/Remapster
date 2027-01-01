@@ -1,5 +1,6 @@
 //! Whom the map may show as a dot, and the list of them for the core. Nothing here reads memory or asks Windows, so its tests run
 //! everywhere: `cargo test -p rm-game`, through `tests/pure.rs`. `crowd` has the reading.
+use rm_core::draw::length;
 use rm_core::state::{Crowd, Group, Kind, Name, Snapshot, Someone, World};
 
 /// How many places the game's table of characters has.
@@ -300,7 +301,7 @@ impl Watcher {
 }
 
 fn is_apart(a: World, b: World, far: f32, high: f32) -> bool {
-    (a.east - b.east).hypot(a.north - b.north) > far || (a.height - b.height).abs() > high
+    length(a.east - b.east, a.north - b.north) > far || (a.height - b.height).abs() > high
 }
 
 /// What the game calls somebody, whether they show or not; `None` without a name.
@@ -333,7 +334,7 @@ pub fn report(
     let target = now.target.map_or("none".into(), |t| t.to_string());
     let head = format!("Dots {} to {last} of {count}, zone {}, target {target}:", from.min(last), crowd.zone);
     let rows = crowd.who.iter().filter(here).skip(skip).take(ROWS).map(move |s| {
-        let far = (s.at.east - now.at.east).hypot(s.at.north - now.at.north);
+        let far = length(s.at.east - now.at.east, s.at.north - now.at.north);
         let map = home.map_or("-".into(), |m| m.to_string());
         let kind = match s.kind {
             Kind::Player => "player",

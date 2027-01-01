@@ -7,7 +7,7 @@
 //! What anybody sends comes back as `Packet::Sent`, so a scan and tracking that began in the game's own menu are the same here.
 use crate::{
     dots::{Dots, Scene, between},
-    draw::{Argb, Rect, WHITE},
+    draw::{Argb, Rect, WHITE, length},
     input::{Area, Button},
     minimap::Layout,
     packets::{Found, Order, Packet},
@@ -253,7 +253,7 @@ impl Scan {
             Packet::Found(one) => {
                 if let Some(last) = self.last.as_mut().filter(|l| l.listing) {
                     // It has reached at least that far, whatever the table says. In Norg one was found at 153.5 yalms.
-                    last.range = last.range.max(one.away[0].hypot(one.away[1]));
+                    last.range = last.range.max(length(one.away[0], one.away[1]));
                     self.found.retain(|f| f.index != one.index);
                     self.found.push(one);
                     self.nameless = true;
@@ -266,7 +266,7 @@ impl Scan {
                 }
                 if let Some(track) = self.track.as_mut().filter(|t| t.index == index) {
                     let now = track.at(clock);
-                    let walked = track.exact && (now.east - at.east).hypot(now.north - at.north) < JUMP;
+                    let walked = track.exact && length(now.east - at.east, now.north - at.north) < JUMP;
                     track.from = if walked { now } else { at };
                     (track.to, track.exact) = (at, true);
                     track.glide = (clock - track.since).clamp(GLIDE[0], GLIDE[1]);
@@ -475,7 +475,7 @@ impl Sight<'_> {
     /// Takes the one that is nearer to the mouse.
     fn point(&self, mouse: Option<[f32; 2]>, new: Tip, tip: &mut Option<Tip>) {
         let Some([x, y]) = mouse else { return };
-        let far = |tip: &Tip| (tip.at[0] - x).hypot(tip.at[1] - y);
+        let far = |tip: &Tip| length(tip.at[0] - x, tip.at[1] - y);
         if far(&new) < 1.5 * self.half && tip.as_ref().is_none_or(|old| far(&new) <= far(old)) {
             *tip = Some(new);
         }

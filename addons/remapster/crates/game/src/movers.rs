@@ -1,6 +1,7 @@
 //! What moves in the zone, and of which things the game knows now how they stand. Nothing here reads memory or asks Windows, so its
 //! tests run everywhere, as those of `people`. `crowd` has the reading.
 use crate::people::PLACES;
+use rm_core::draw::length;
 use rm_core::state::{Door, Lift, Moving, Ship, World};
 use std::f32::consts::{FRAC_PI_2, TAU};
 
@@ -139,7 +140,7 @@ impl Movers {
 /// number on, counted from 1.
 pub fn report(game: &impl Things, me: World, from: usize) -> Vec<String> {
     const ROWS: usize = 10;
-    let far = |at: World| (at.east - me.east).hypot(at.north - me.north);
+    let far = |at: World| length(at.east - me.east, at.north - me.north);
     let kind = |made: u8| KINDS.get(usize::from(made.checked_sub(DOOR)?));
     let there = |i| game.thing(i).and_then(|t| Some((far(t.at), i, *kind(t.made)?, t)));
     let mut all: Vec<_> = (0..PLACES as u16).filter_map(there).collect();
