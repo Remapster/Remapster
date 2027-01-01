@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "66/9",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -70,6 +70,38 @@
     "decorator:hut-on-deck-h8": "followed"
    },
    "summary": "The caves, both yards, the bridges, the pool and all five passages are drawn in their true shape and are open where people walk. The two ledges of the winding cave way and the hut are added, and the changed way in F-9 is kept. One blemish: the sides of the hut's deck look like bars across the terrace."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:30Z",
+   "reviewed": {
+    "decor.svg": "a2dee5660b7dc557e6f3b9eea43be972311fab2c",
+    "drawing.svg": "e02a08621d4599f4dded8e851748d258b4b1ef85",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "06aca15d38bf097d5518bfc874800bf1c6064828"
+   },
+   "coverage": {
+    "I-5": "pool room whole: shore line, pond fill and walls meet; way south open",
+    "H-6": "side way to the west and its rounded dead end, walls whole",
+    "I-6": "way from the pool room, side way and widening join without gaps; open to I-7",
+    "F-7": "west room, its way east and the way north to the yard: walls whole, all open",
+    "G-7": "terrace, corner planks, ramp gap and bridge start are right; the crown of tree-1 hides the end of ledge-137 beside the ramp, raised",
+    "F-8": "way to 66/8 open and fading under its door; the cave way to G-8 clear",
+    "G-8": "both cave ways, the room and the corner planks join and are open; no gaps",
+    "H-7": "bridge with its platform, terraces and planks join; tree-4 only touches ledge-140 with its tip",
+    "I-7": "planks and the way north clear; tree-2 hides the raised corner with ledge-145, tree-3 the east side of the mound's ledge, raised",
+    "H-8": "planks, ramp gap and bridge platform right; the sides of hut-deck shut the terrace way, F001",
+    "I-8": "bridge landing, planks and way to 66/10 clear; the east side of hut-deck crosses the terrace, F001",
+    "F-9": "way to 66/8 open at its end and fading, both sides whole",
+    "G-9": "cave bend clear; in the south yard the crown of tree-6 hides ledge-166 and the edge of the planks, raised",
+    "G-10": "terrace corner and planks right, the way to the south opens into G-11",
+    "H-9": "winding way open past ledge-172 and ledge-173, planks right; ledge-166 runs in from the crown of tree-6, raised with G-9",
+    "H-10": "yard, way south and its short dead end whole; the mouth between ledge-170 and ledge-169 is open",
+    "I-10": "way to 66/6 open, dashed under its door and fading",
+    "G-11": "way to 66/8 open, dashed under its door and fading"
+   },
+   "summary": "The caves, both yards, the bridges, the pool and all five passages are right and open where people walk. Nothing the ticket asks for is done yet: the sides of the hut's deck still cross the terrace way (F001), and trees 1, 2 and 6 still stand over ledges and a plank corner, as does tree 3. Each tree has a clear spot within 25 px."
   }
  ],
  "findings": [
@@ -96,6 +128,80 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: hut-deck still has both short sides, at x 1079 and x 1097, in solid brown from the terrace ledge to the hut, darker than the plank edges beside them. The reach check counts the strip at (1079,1062) as closed by ink. The 3D view, looked at again, shows open ground between the posts. The ticket asks for it too: make the two sides no stronger than the plank edges, or leave them out where they cross the terrace (W-04). hut-body, hut-dome and hut-chimney stay as they are."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "G-7/c2",
+   "box": [
+    905,
+    848,
+    931,
+    896
+   ],
+   "ids": [
+    "tree-1",
+    "tree-2",
+    "tree-3",
+    "tree-4",
+    "tree-6"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Four trees hide ledges, a wall and a plank corner",
+   "text": "The crowns lie over lines that people need to read the terraces. tree-1 covers the end of ledge-137 beside the ramp down to the yard (G-7). tree-2 covers ledge-145, the start of ledge-58 and the outer wall wall-5 at the raised corner (I-7). tree-6 covers ledge-166, ledge-86 and the outer wall wall-2 right beside the planks of that corner (G-9, H-9). tree-3 covers the east side of ledge-41 round the mound (I-7); the ticket does not name it, but it is the same fault. The lines show through only faintly, so one cannot see where a ledge ends and the ramp opens. The ticket says that on the zone's other maps each tree stands clear of all lines (Z-01). Right: each crown and trunk is at least 2 px clear of every line but its own trunk outline. Measured against drawing.svg at the present size, the nearest such spots for the foot of the trunk are: tree-1 from (918,895) to about (907,915), tree-2 from (1153,897) to about (1153,915), tree-3 from (1139,963) to about (1148,967), tree-6 from (955,1217) to about (955,1234). All are within 25 px, so none needs to go. tree-4 only touches ledge-140 with its tip: 4 px further down clears it, still on its trunk outline. tree-5 is clear and stays. Also in: I-7, G-9, H-9, H-7.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "G-7/c2",
+   "box": [
+    914,
+    891,
+    922,
+    899
+   ],
+   "ids": [
+    "wall-9",
+    "wall-10",
+    "wall-11",
+    "wall-14"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Trunk outlines must go along with the trees that move",
+   "text": "wall-9, wall-10, wall-11 and wall-14 are the small trunk outlines under tree-1, tree-2, tree-3 and tree-6. Those trees have to move off the ledges (see the decorator's finding on them). An outline left behind would be a small ring on open floor that nothing explains (L-03), and could be taken for a pit. Right: move each outline, and the opening in the floor under it if there is one, by the same step as its tree: wall-9 by (-11,+20), wall-10 by (0,+18), wall-11 by (+9,+4), wall-14 by (0,+17). wall-12 and wall-13 stay. If the decorator has to leave a tree out, its outline goes too. Also in: I-7, I-8, G-9, G-10.",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",
