@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -69,6 +69,25 @@
     "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c",
     "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "305503ccd70f284d4a2f14745e0aa22926fd8f58",
+    "drawing.svg": "879e5b0f7ef4a1259ed32ed859df170754578051",
+    "edges.geojson": "504ee41a5f39a8c7165e8453d03116fabe44696e",
+    "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+    "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+    "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c",
+    "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -103,32 +122,14 @@
   {
    "applies_to": {
     "box": [
-     885,
-     1110,
-     1030,
-     1220
-    ]
-   },
-   "id": "small-range-h9",
-   "text": "The game map shows a small range at about (955,1160) that this map does not draw. The decor taken over from the original has none there either, so it is left as it is.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "gully-mouth-g6",
-   "text": "ledge-tb337d runs round the east end of the gully at (877,716) to (879,723) and so closes the west mouth of the tunnel from G-6 to H-6 (E-08: both mouths are open). The floor of the tunnel goes on there without a step: along y=720 it is 163.6 yalm at x=875 and 165.7 at x=884 to 896. With the line there, svgq.py reach finds the fields of F-6 to H-8 cut off from the rest of the map. The two sides of the gully should end at the tunnel's sides, with nothing across.",
-   "applies_to": {
-    "box": [
      872,
      710,
      892,
      730
     ]
    },
+   "id": "gully-mouth-g6",
+   "text": "ledge-tb337d runs round the east end of the gully at (877,716) to (879,723) and so closes the west mouth of the tunnel from G-6 to H-6 (E-08: both mouths are open). The floor of the tunnel goes on there without a step: along y=720 it is 163.6 yalm at x=875 and 165.7 at x=884 to 896. With the line there, svgq.py reach finds the fields of F-6 to H-8 cut off from the rest of the map. The two sides of the gully should end at the tunnel's sides, with nothing across.",
    "for": [
     "cartographer"
    ],
@@ -137,18 +138,18 @@
    "at": "2026-12-31"
   },
   {
-   "id": "tunnel-mouth-k9",
-   "text": "wall-4 and wall-5 end 5 px apart at x=1466, so on the finished map their lines leave only 1 to 2 px of light at the tunnel's mouth and svgq.py reach counts the way as closed by ink. The game's floor runs through at y=1136 to 1138. A px or two more between the two ends would let the way read as open.",
    "applies_to": {
     "box": [
-     1456,
-     1128,
-     1474,
-     1144
+     912,
+     1127,
+     1020,
+     1199
     ]
    },
+   "id": "small-range-h9",
+   "text": "mountain-centre-2 is the game map's small range in H-9 (F007, ticket-2026-12-31). Its middle is at (966,1163), 11 px east of the spot the finding names, so that its west slope keeps clear of the closed tunnel end at (914,1168). It is the mountain stencil at 0.9, mirrored, so that it differs from mountain-centre-1 below it.",
    "for": [
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -204,6 +205,24 @@
    },
    "outputs": {
     "decor.svg": "41b1b8207efa4b494e854a5e2d713b03c065bf86",
+    "labels.json": "3dbc3293e4bb356dd9dd3c61f884b172a73b3860"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "305503ccd70f284d4a2f14745e0aa22926fd8f58",
+    "drawing.svg": "879e5b0f7ef4a1259ed32ed859df170754578051",
+    "edges.geojson": "504ee41a5f39a8c7165e8453d03116fabe44696e",
+    "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+    "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+    "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c",
+    "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+   },
+   "outputs": {
+    "decor.svg": "81248b54fad93e61499736c51a6fa47670b86b7e",
     "labels.json": "3dbc3293e4bb356dd9dd3c61f884b172a73b3860"
    }
   }
