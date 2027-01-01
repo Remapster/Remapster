@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "36a565da02ab3f970b3a0b29bce6c3aa20d7103d",
+    "edges.geojson": "3e0c5aa96d27900bfd61946aad43593b786bff99",
+    "features.geojson": "8b249dedb74f83878075625f4bd212095f055e52",
+    "frame.json": "f36e1e2e46f7c4d56e89b3e380da67fd6624b7bd",
+    "trim.json": "dafbc236397178053df1c298202184b02485ac15",
+    "walkable.geojson": "f545c21f7d905f078e53e97138ffcbfc3dbb59c8"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-decor-on-purpose",
-   "text": "decor.svg has no shapes on purpose. The map has no game map, no water, no stairs (the slopes have no lines across them in the texture) and no landmark. Nothing is invented (T-06).",
    "applies_to": {
     "box": [
      552,
@@ -34,6 +45,8 @@
      1514
     ]
    },
+   "id": "no-decor-on-purpose",
+   "text": "decor.svg has no shapes on purpose. The map has no game map, no water, no stairs (the slopes have no lines across them in the texture) and no landmark. Nothing is invented (T-06).",
    "for": [
     "reviewer"
    ],
@@ -42,8 +55,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "ice-plants-left-out",
-   "text": "Small clumps of pale blue ice plants stand at the foot of the tunnel walls, for example near (1066,1002), (1128,1130), (1063,1182), (1128,1288), (1097,1472) and (1221,1502). They are thin stalks with buds, not crystals, and nobody finds their way by them, so no crystal stencil stands there (L-06, L-09).",
    "applies_to": {
     "box": [
      1050,
@@ -52,6 +63,8 @@
      1510
     ]
    },
+   "id": "ice-plants-left-out",
+   "text": "Small clumps of pale blue ice plants stand at the foot of the tunnel walls, for example near (1066,1002), (1128,1130), (1063,1182), (1128,1288), (1097,1472) and (1221,1502). They are thin stalks with buds, not crystals, and nobody finds their way by them, so no crystal stencil stands there (L-06, L-09).",
    "for": [
     "reviewer"
    ],
@@ -60,8 +73,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "exit-label-off-grid-line",
-   "text": "The exit label and its arrow lie 14 px north of the middle of zone line z060 (anchor y 1450 in place of 1464). At 1464 the grid line y=1472 runs through the two-line name and touches the arrowhead (N-05, E-05). The arrow still starts within the width of the way.",
    "applies_to": {
     "box": [
      1362,
@@ -70,6 +81,8 @@
      1475
     ]
    },
+   "id": "exit-label-off-grid-line",
+   "text": "The exit label and its arrow lie 14 px north of the middle of zone line z060 (anchor y 1450 in place of 1464). At 1464 the grid line y=1472 runs through the two-line name and touches the arrowhead (N-05, E-05). The arrow still starts within the width of the way.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +91,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "no-name-for-cave-and-crevasse",
-   "text": "The cave and the crevasse have no label: no file here names them (N-01).",
    "applies_to": {
     "box": [
      552,
@@ -88,6 +99,26 @@
      710
     ]
    },
+   "id": "no-name-for-cave-and-crevasse",
+   "text": "The cave and the crevasse have no label: no file here names them (N-01).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     970,
+     550,
+     1170,
+     1430
+    ]
+   },
+   "id": "no-arrow-at-the-ledges",
+   "text": "ledge-1 in the cave and the new ledge-2 at the bend have no red arrow on purpose: both ends of each are open, and the ground beside them slopes back up in the same cave or tunnel (E-09). stops.geojson has no drop at either.",
    "for": [
     "reviewer"
    ],
