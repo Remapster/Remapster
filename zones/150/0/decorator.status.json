@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4036518b905fb3332a8398cef9952ff2e0772ba0",
+    "drawing.svg": "9660192062d43aa99781bdc0013bf122eb2a569f",
+    "edges.geojson": "9ca3021a47bec131e32a31ac5f9600459292a264",
+    "features.geojson": "94bfcdab4b5797a014f06e5a3f9c3d82551fd0ab",
+    "frame.json": "96dd86104d2a382809a16471ac829899728fb500",
+    "trim.json": "8f1512d68220795c0e30539be8f2db4205fe615b",
+    "walkable.geojson": "b30f838a153d5b9feecedb381c17e3d273825fd5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "one-way-small",
-   "text": "The one-way arrow at the ledge is 0.45 of the stencil's size, against L-06. In its own size it covers the whole chamber and its walls, so that ledge and way are lost, and its head has no room on the low side (E-09). I put the room round the head first.",
    "applies_to": {
     "box": [
      1238,
@@ -34,16 +51,16 @@
      834
     ]
    },
+   "id": "one-way-small",
+   "text": "The one-way arrow at the ledge is 0.5 of the stencil's size, within L-06 for narrow places. In its own size it covers the whole chamber and its walls. At 0.5, turned 10 degrees clockwise, the head has about 2.8 px free to the ledge and the wall on both sides; a larger one has less. The tail is short, so that it stays clear of the tunnel's walls.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "tube-halves",
-   "text": "The northeast half of the broken tube has the paper colour, as nobody can get in. The southwest half stays floor, as people can walk in. The brown curve across each half is the hoop round the tube, no barrier. The game map leaves this chamber blank; the shape is from the texture.",
    "applies_to": {
     "box": [
      664,
@@ -52,6 +69,8 @@
      838
     ]
    },
+   "id": "tube-halves",
+   "text": "The northeast half of the broken tube has the paper colour, as nobody can get in. The southwest half stays floor, as people can walk in. The brown curve across each half is the hoop round the tube, no barrier. The game map leaves this chamber blank; the shape is from the texture.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "black-ground-plain",
-   "text": "The black patch round the crystals is walkable ground, no water and no hole, so nothing marks it. Only the large clump of crystals is drawn, as a stencil at 0.9 size.",
    "applies_to": {
     "box": [
      688,
@@ -70,6 +87,8 @@
      828
     ]
    },
+   "id": "black-ground-plain",
+   "text": "The black patch round the crystals is walkable ground, no water and no hole, so nothing marks it. Only the large clump of crystals is drawn, as a stencil at 0.9 size.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-markers",
-   "text": "The placed zone icons of z460, z464 and z466 lie on the exit arrows, as the arrows start where the drawn way ends (E-05). The icons are not part of the drawing.",
    "applies_to": {
     "box": [
      920,
@@ -88,12 +105,50 @@
      1345
     ]
    },
+   "id": "exit-markers",
+   "text": "The placed zone icons of z460, z464 and z466 lie on the exit arrows, as the arrows start where the drawn way ends (E-05). The icons are not part of the drawing.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "altar-shorter",
+   "text": "The altar's northwest edge, with its north and west corners, is in its true place. Its southeast end is drawn about 3 px short on purpose: at full length the outline touches the chamber's south wall line.",
+   "applies_to": {
+    "box": [
+     1122,
+     988,
+     1142,
+     1008
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tube-fill-to-line",
+   "text": "svgq.py decor-check reports tube-northeast on wall-tc3eb6. That is meant: the fill now ends on the inner edge of the wall lines and laps over it by about 0.3 px, so that no strip of floor shows (F004). Its points are on half px for the same reason.",
+   "applies_to": {
+    "box": [
+     710,
+     768,
+     746,
+     804
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -112,6 +167,24 @@
    "outputs": {
     "decor.svg": "145d3bd37848c96ee189d7ae7c6a65a11496ab68",
     "labels.json": "e1953d21360a5ed4585e59a123d1c26cdd0dccd2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4036518b905fb3332a8398cef9952ff2e0772ba0",
+    "drawing.svg": "9660192062d43aa99781bdc0013bf122eb2a569f",
+    "edges.geojson": "9ca3021a47bec131e32a31ac5f9600459292a264",
+    "features.geojson": "94bfcdab4b5797a014f06e5a3f9c3d82551fd0ab",
+    "frame.json": "96dd86104d2a382809a16471ac829899728fb500",
+    "trim.json": "8f1512d68220795c0e30539be8f2db4205fe615b",
+    "walkable.geojson": "b30f838a153d5b9feecedb381c17e3d273825fd5"
+   },
+   "outputs": {
+    "decor.svg": "98a76706f876ba8d9c47a3d48b2da6d6389f4d75",
+    "labels.json": "84b65599fc64c41786b8caabb89aba17588ccf68"
    }
   }
  ]

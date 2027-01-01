@@ -85,6 +85,90 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1860",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31",
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "98a76706f876ba8d9c47a3d48b2da6d6389f4d75",
+      "drawing.svg": "9660192062d43aa99781bdc0013bf122eb2a569f",
+      "labels.json": "84b65599fc64c41786b8caabb89aba17588ccf68",
+      "map.svg": "eea992587d3f39757daa7b4dc3ef138a53681a59"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "E-6/d4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The southwest half of the tube looks open, but nobody gets in"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "afbd73494901",
+      "decorator:ticket-2026-12-31": "1a169faf3cfe"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "afbd73494901",
+     "decorator:ticket-2026-12-31": "1a169faf3cfe"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "94bfcdab4b5797a014f06e5a3f9c3d82551fd0ab",
+      "frame.json": "96dd86104d2a382809a16471ac829899728fb500",
+      "walkable.geojson": "b30f838a153d5b9feecedb381c17e3d273825fd5"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "e3850ea1e18a2ad611ecb5e1bc66b85cbb712e77",
+      "edges.geojson": "9ca3021a47bec131e32a31ac5f9600459292a264",
+      "features.geojson": "94bfcdab4b5797a014f06e5a3f9c3d82551fd0ab",
+      "frame.json": "96dd86104d2a382809a16471ac829899728fb500",
+      "trim.json": "8f1512d68220795c0e30539be8f2db4205fe615b",
+      "walkable.geojson": "b30f838a153d5b9feecedb381c17e3d273825fd5"
+     },
+     "decorator": {
+      "decorator.feedback.json": "4036518b905fb3332a8398cef9952ff2e0772ba0",
+      "drawing.svg": "9660192062d43aa99781bdc0013bf122eb2a569f",
+      "edges.geojson": "9ca3021a47bec131e32a31ac5f9600459292a264",
+      "features.geojson": "94bfcdab4b5797a014f06e5a3f9c3d82551fd0ab",
+      "frame.json": "96dd86104d2a382809a16471ac829899728fb500",
+      "trim.json": "8f1512d68220795c0e30539be8f2db4205fe615b",
+      "walkable.geojson": "b30f838a153d5b9feecedb381c17e3d273825fd5"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -102,6 +186,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #1860; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
