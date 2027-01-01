@@ -1,0 +1,44 @@
+name: A map is wrong
+description: A wall, a way, an exit, a name or a marker is not as it is in the game.
+title: "Map: "
+labels: [player-report]
+body:
+  - type: input
+    id: zone
+    attributes:
+      label: Which zone, and which map of it?
+      description: The title at the top of the full map, with the number of the map if it has one.
+      placeholder: Castle Oztroja, Map 4
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where on the map?
+      description: The letter and number at the edges of the map, or what is near.
+      placeholder: H-8, the door in the north
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is on the map, and what is there in the game?
+      description: A screenshot of both helps. You can paste pictures here. Cover the names of other players if you want to.
+    validations:
+      required: true
+  - type: dropdown
+    id: use
+    attributes:
+      label: Where did you see the map?
+      options:
+        - The addon on Windower 4
+        - The addon on Ashita v4
+        - The maps in the game's own map window (DAT pack)
+        - BG-Wiki
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Which version?
+      description: The addon says it after //rmap version, on Ashita /rmap version. The DAT pack has it in the first line of its README.

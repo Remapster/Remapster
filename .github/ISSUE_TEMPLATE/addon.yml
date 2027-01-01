@@ -1,0 +1,38 @@
+name: The addon does not work
+description: A crash, an error, or something that does not do what it should.
+title: "Addon: "
+labels: [player-report]
+body:
+  - type: dropdown
+    id: launcher
+    attributes:
+      label: Which launcher?
+      options:
+        - Windower 4
+        - Ashita v4
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: What does the chat say after //rmap version (on Ashita /rmap version)?
+      description: Write "nothing" if the map does not load.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: A screenshot helps. You can paste pictures here.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: The file error.log, if there is one
+      description: "Windower: addons\\remapster\\settings\\error.log. Ashita: config\\remapster\\error.log. It has no names of characters and no chat in it."
+      render: text
+  - type: input
+    id: system
+    attributes:
+      label: Windows 10, Windows 11, or Wine on Linux?

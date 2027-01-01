@@ -2,11 +2,11 @@
 
 ## Something is wrong
 
-Report it at [Remapster/downloads](https://github.com/Remapster/downloads/issues), whether it is a wrong map or the addon. For a map, say which zone, which map of it and where on it, such as H-8, and what is there in the game. A screenshot helps.
+[Open an issue](https://github.com/Remapster/Remapster/issues). There is a form for a wrong map and one for the addon. The issues called "Regeneration ticket" are not reports: mapgen opens them by itself for maps that have to be drawn again.
 
 ## A change of yours
 
-The project takes changes only as pull requests, for the code and the art alike. Make a fork, and open the pull request from it against `master`. For anything large, and for how a map should look, ask first, in [an issue at Remapster/downloads](https://github.com/Remapster/downloads/issues): Akaden and Spalose decide that.
+The project takes changes only as pull requests, for the code and the art alike. Make a fork, and open the pull request from it against `master`. For anything large, and for how a map should look, ask first, in [an issue](https://github.com/Remapster/Remapster/issues): Akaden and Spalose decide that.
 
 - **The addon:** `cargo fmt --all`, `cargo clippy --locked --workspace --all-targets` and `cargo test --locked --workspace` in `addons/remapster`.
 - **mapgen:** `./mg install`, then `./mgpy -m unittest discover -s tools/mapgen/tests -t .` ([INSTALL](docs/mapgen/INSTALL.md)). Tests that need the game skip without it.
