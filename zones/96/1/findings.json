@@ -184,6 +184,67 @@
     "decorator:west-valley-open": "followed"
    },
    "summary": "Both changes of this run are on the map: the western covered way opens where the tunnel really is, and the western valley is open under its three towers. Every way, exit sign, gate and covered way reads right. What is wrong is inside the open fields: about 20 rock steps of 2.5 to 3 yalm have no line, while five low stone walls are drawn as if they were the drops."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T04:07Z",
+   "reviewed": {
+    "decor.svg": "666cdcef18d3918a08afa9ce274ea1dd70d2d795",
+    "drawing.svg": "86aead762afe88c76373a9f3d5dad1920b958720",
+    "labels.json": "dbcf41d7e907b6a156a047ca5934ca0558b52a72",
+    "map.svg": "5cac3d62e2ee682885f86221a1a9106ae3a740a7"
+   },
+   "coverage": {
+    "G-4": "ledge-20 stands on the rock step by (944,562), ends open. The field's wall is whole.",
+    "F-5": "Unchanged: bay with shore and ledge-2, the way east is open.",
+    "G-5": "ledge-21 and ledge-22 stand on their rock steps, the stone wall ledge-t34cad is out. The ways round them stay wide.",
+    "H-4": "Unchanged: the way to z2o8 is open to its end.",
+    "I-4": "Unchanged: sign of z2o8 at the end of its way.",
+    "H-5": "ledge-37 runs along the rock step by (978,590), the stone wall ledge-t2961a is out. The ways past it are open.",
+    "I-5": "Unchanged: the way to z2o6 joins its way past.",
+    "F-6": "Unchanged: hills north of wall-9, clear of it.",
+    "G-6": "ledge-38 stands on the rock step by (943,719), the stone wall ledge-t4d6fa is out; the way to the gate is open.",
+    "F-7": "Unchanged: both ways round the rock are open.",
+    "G-7": "ledge-23 stands on the rock step by (851,944); the wide canyon stays open round it.",
+    "H-6": "Unchanged: the field narrows into the open way to z2o4.",
+    "I-6": "Unchanged: sign of z2o6 and hills.",
+    "H-7": "Unchanged: the way to z2o4 and the canyon's bend are open.",
+    "I-7": "Unchanged: sign of z2o4 at the end of its way.",
+    "F-8": "Unchanged: the covered way's mouth is open in wall-9.",
+    "G-8": "Unchanged: the yard, its ledge with the red arrow and the covered way.",
+    "F-9": "The western covered way keeps its mouth at (712,1155) to (705,1163), open, as west-tunnel-mouth asks.",
+    "G-9": "Unchanged: only ends of the ways past to 96/2.",
+    "H-8": "ledge-24 stands on the rock step by (1072,1049), with room to walk on both sides. The red arrow is as before.",
+    "I-8": "Unchanged: the neck into the eastern yard is open.",
+    "H-9": "Unchanged: both covered ways and the way to the gate are open.",
+    "I-9": "Five ledges, 25, 39, 40, 41 and 42, stand on their rock steps, and the two stone walls are out. The short ones still read as steps, and the yard is open round all of them.",
+    "J-8": "Unchanged: the gatehouse in wall-20 is meant (gatehouse-east-canyon).",
+    "K-8": "Unchanged: the winding canyon is open.",
+    "J-9": "Unchanged: the covered way has both mouths open.",
+    "K-9": "ledge-34 and ledge-35 stand on their rock steps; people walk past on both sides and between them.",
+    "L-8": "Unchanged: the valley's north side is whole.",
+    "M-8": "Unchanged: the tunnel to z2o2 with open mouth and sign.",
+    "L-9": "ledge-36 stands on the rock step by (1554,1134), well clear of the red arrow; the valley is open round it.",
+    "M-9": "Unchanged: the valley's east side is whole.",
+    "E-9": "The valley stays open under its towers, no wall walks, as west-valley-open asks.",
+    "F-10": "ledge-29 and ledge-30 stand on their rock steps, the second well south of the open tunnel mouth.",
+    "G-10": "Unchanged: ledge-6 with its red arrow and the covered way.",
+    "F-11": "ledge-31 stands on the rock step by (777,1363); the field is open round it down to the covered way.",
+    "G-11": "Unchanged: the way east is open.",
+    "H-10": "Unchanged: both arms round the rock are open.",
+    "I-10": "ledge-26, 27, 28 and 43 stand on their rock steps with open ends; the slope stays a clear way south.",
+    "H-11": "Unchanged: the southern loop is open.",
+    "I-11": "Unchanged: wall-4 closes the field's corner.",
+    "D-11": "Unchanged: the arched way is open.",
+    "E-11": "Unchanged: the southern gate and the covered way read right.",
+    "D-12": "Unchanged: shore and ledge-4 side by side, meant (bay-southwest).",
+    "E-12": "ledge-32 stands on the rock step by (594,1490); the way south is open on both sides of it.",
+    "D-13": "Unchanged: the bend south-west is open.",
+    "E-13": "ledge-33 stands on the rock step by (657,1683); the ring round the rock and the ground beside the ledge stay open.",
+    "D-14": "Unchanged: the way to West Sarutabaruta [S] and its arrow."
+   },
+   "summary": "The rock steps in the open fields now have their ledges: 24 short lines, each within 1 px of its rock face in the height map, with open ends. The five stone walls are out. They close no way, and the rest of the map is as it was in r0."
   }
  ],
  "findings": [
@@ -417,7 +478,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Rock steps of 2.5 to 3 yalm in the open fields have no line",
@@ -462,6 +523,13 @@
       "ledge-42",
       "ledge-43"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 18 steps of the finding are drawn as ledge-20 to ledge-37, and six more of 2.5 to 3.7 yalm as ledge-38 to ledge-43. Measured against the height map, no point is more than 1 px off the face. All have open ends with floor on both sides, and no way is closed. Leaving out the lower and shorter steps is fine."
     }
    ]
   },
@@ -484,7 +552,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Five ledges in the fields are low stone walls, not drops",
@@ -510,6 +578,13 @@
       "ledge-tebc27",
       "ledge-t57dc2"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The five ids are gone from the map, and the rock steps beside them have ledges of their own, such as ledge-37 and ledge-25."
     }
    ]
   }
