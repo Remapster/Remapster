@@ -113,6 +113,24 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "5bcb99946ca89def94f43c17138ef974c0f540b4",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "f60c3cf6ac7690dd6c4dcab57559d4e2d21d613e",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "6fac40a2c29f3a69c47d98ab4f36ecc9aa436bf8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -126,14 +144,14 @@
     ]
    },
    "id": "caves-trail",
-   "text": "Two caves (8 to 14 yalms down) run under the clearings and are not on the game map. They are drawn as covered ways: paper floor, dashed sides. The clearing above them is on floor-L0 as one piece, not split into floor-L1. Each has an open trench as its mouth, at (1200, 1072) and (1328, 1360). The south-eastern cave runs on past the clearing's wall. Each ends in a pond and has another at its west side (cave-ponds, side-pond-east, side-pond-south-east).",
+   "text": "Two caves (8 to 14 yalms down) run under the clearings and are not on the game map. They are drawn as covered ways: paper floor, dashed sides. The clearing above them is on floor-L0 as one piece, not split into floor-L1. Each has an open trench as its mouth, at (1200, 1072) and (1328, 1360). A ledge crosses each mouth (cave-step-east, cave-step-south-east). The south-eastern cave runs on past the clearing's wall. Each ends in a pond and has another at its west side (cave-ponds, side-pond-east, side-pond-south-east).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -435,7 +453,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pond-76",
    "applies_to": {
     "box": [
      749,
@@ -444,6 +461,7 @@
      1013
     ]
    },
+   "id": "pond-76",
    "text": "Pond at the end of the tunnel in F-8, outline wall-76 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. This takes back the older entry dead-ends, which called it a dry pit: the data has deep water about 8 yalms down, which the 3D view does not show.",
    "for": [
     "decorator",
@@ -454,7 +472,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pond-77",
    "applies_to": {
     "box": [
      618,
@@ -463,6 +480,7 @@
      1149
     ]
    },
+   "id": "pond-77",
    "text": "Pond at the end of the tunnel in E-9, outline wall-77 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. This takes back the older entry dead-ends, which called it a dry pit: the data has deep water about 8 yalms down, which the 3D view does not show.",
    "for": [
     "decorator",
@@ -473,7 +491,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pond-78",
    "applies_to": {
     "box": [
      967,
@@ -482,6 +499,7 @@
      1171
     ]
    },
+   "id": "pond-78",
    "text": "Pond at the end of the tunnel in H-9, outline wall-78 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. This takes back the older entry dead-ends, which called it a dry pit: the data has deep water about 8 yalms down, which the 3D view does not show.",
    "for": [
     "decorator",
@@ -492,7 +510,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pond-79",
    "applies_to": {
     "box": [
      1101,
@@ -501,6 +518,7 @@
      1461
     ]
    },
+   "id": "pond-79",
    "text": "Pond at the end of the tunnel in I-11, outline wall-79 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. This takes back the older entry dead-ends, which called it a dry pit: the data has deep water about 8 yalms down, which the 3D view does not show.",
    "for": [
     "decorator",
@@ -511,7 +529,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pond-80",
    "applies_to": {
     "box": [
      1348,
@@ -520,6 +537,7 @@
      1306
     ]
    },
+   "id": "pond-80",
    "text": "Pond at the end of the tunnel in K-10, outline wall-80 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. This takes back the older entry dead-ends, which called it a dry pit: the data has deep water about 8 yalms down, which the 3D view does not show.",
    "for": [
     "decorator",
@@ -530,7 +548,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pond-81",
    "applies_to": {
     "box": [
      1450,
@@ -539,6 +556,7 @@
      1277
     ]
    },
+   "id": "pond-81",
    "text": "Pond at the end of the tunnel in K-10, outline wall-81 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. This takes back the older entry dead-ends, which called it a dry pit: the data has deep water about 8 yalms down, which the 3D view does not show.",
    "for": [
     "decorator",
@@ -549,7 +567,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "cave-ponds",
    "applies_to": {
     "box": [
      1130,
@@ -558,6 +575,7 @@
      1087
     ]
    },
+   "id": "cave-ponds",
    "text": "Pond at the end of the eastern cave in I-8, outline wall-242 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. This takes back the older entry cave-pits, which called it a dry pit. The clearing's floor is cut out inside the line, though the ground above the cave goes on there. The south-eastern cave has the same: see cave-pond-south-east.",
    "for": [
     "decorator",
@@ -568,7 +586,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "cave-pond-south-east",
    "applies_to": {
     "box": [
      1383,
@@ -577,6 +594,7 @@
      1395
     ]
    },
+   "id": "cave-pond-south-east",
    "text": "Pond at the end of the south-eastern cave in K-11, outline wall-240 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. This takes back the older entry cave-pit-south-east. The solid line just west of it is the clearing's wall, above the cave; the cave runs on under it to the pond.",
    "for": [
     "decorator",
@@ -587,7 +605,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "side-pond-east",
    "applies_to": {
     "box": [
      1151,
@@ -596,6 +613,7 @@
      1110
     ]
    },
+   "id": "side-pond-east",
    "text": "New pond at the west side of the eastern cave in I-9, outline wall-245 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. The clearing's floor is cut out inside it. The two small round outlines beside it (wall-65, wall-66) are holes, not ponds: leave them.",
    "for": [
     "decorator",
@@ -606,7 +624,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "side-pond-south-east",
    "applies_to": {
     "box": [
      1311,
@@ -615,6 +632,7 @@
      1398
     ]
    },
+   "id": "side-pond-south-east",
    "text": "New pond at the west side of the south-eastern cave in J-11, outline wall-246 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. The clearing's floor is cut out inside it. The two small round outlines beside it (wall-67, wall-68) are holes, not ponds: leave them.",
    "for": [
     "decorator",
@@ -623,6 +641,46 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "cave-step-east",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1138,
+     1060,
+     1208,
+     1122
+    ]
+   },
+   "text": "I-8, ledge-239 at y 1078.5, x 1198.6 to 1204: the ledge across the mouth of the cave is meant (cave-step-ledges). A step of about 0.8 yalm stands there, so people only come out of the cave, going north. Keep the red one-way arrow across it. That reach calls the cave behind it cut off is no mistake.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "cave-step-south-east",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1312,
+     1350,
+     1336,
+     1408
+    ]
+   },
+   "text": "J-11, ledge-240 at y 1366.5, x 1326.6 to 1332: the ledge across the mouth of the cave is meant (cave-step-ledges). A step of about 0.8 yalm stands there, so people only come out of the cave, going north. Keep the red one-way arrow across it. That reach calls the cave behind it cut off is no mistake.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -734,6 +792,22 @@
    },
    "outputs": {
     "drawing.svg": "d82344cecaa740aa4f850fb102f2f3128cd1d2db"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "5bcb99946ca89def94f43c17138ef974c0f540b4",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "f60c3cf6ac7690dd6c4dcab57559d4e2d21d613e",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "6fac40a2c29f3a69c47d98ab4f36ecc9aa436bf8"
+   },
+   "outputs": {
+    "drawing.svg": "f9fbfd1bd472f2ecbe9dac6750c81f9ae7027bd6"
    }
   }
  ]
