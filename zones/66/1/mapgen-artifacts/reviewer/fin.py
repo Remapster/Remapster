@@ -1,0 +1,8 @@
+import json
+p='out/review-delta.json'; d=json.load(open(p))
+d["summary"]="The map has what the ticket asks for: the seven trunk rings are out, the floor runs on under the seven trees, and nothing else was lost. Every way is open and every ledge, footbridge and tree is in place. One low finding is left: the way to 66/4 is dashed while the way to 66/3, past the same kind of gate, is solid."
+d["remarks"]={"cartographer:ticket-2026-12-31":"followed"}
+d["changes"]=[
+ {"id":"F005","status":"fixed","why":"wall-101 to wall-107 are in neither drawing.svg nor map.svg, and floor-1 has no hole left but the two blocks of rock inside the tunnel loops. All seven crowns, tree-1 to tree-7, are clean and the trees are still there."},
+ {"id":"F003","status":"open","why":"The two ways still differ, but the one to change is now floor-4, not floor-3. This replaces what the finding asked for. E-02 (2026-12-30), later than this finding, wants solid sides past a passage in a cave, dashed only under the gate itself. Both ways go on from rock tunnels with solid walls and start at the same wooden gate; the gate's box is 2.5 yalms deep, about 4 px, but floor-4 is dashed over its whole 36 px. In 3D (--of zone) rock lies over floor-4 up to about px 1300, and then there are only trees and sky, which call for solid sides too. So floor-3 (data-covered=\"no\", solid, 928,878) is right and stays, whoever set it. Set data-covered=\"no\" on floor-4 (1299,864, J-7/c2) as well, so that the two look alike (Z-01). An editor's word for dashes on this zone would go before this."}]
+json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
