@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "b66d249c0294c0e5381733e0849e9e0a0205e1f8",
+    "edges.geojson": "ce5aafe85d70db3883306af86d5d4754af58951c",
+    "features.geojson": "c79332712d5b6cf0e3495bb2ba1c993a8ca8b92b",
+    "frame.json": "49a5515da7f6437295c530d9adaa78313e040e74",
+    "trim.json": "aeb3daa1f7c5dc4f7c4209f1057ff40753df8431",
+    "walkable.geojson": "7a648e7a6c1b22607460f7f8a2d3c8acf864d562"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "passages-open",
-   "text": "The four passages (north to 86/2, east to 86/3, west to 86/6, south-west to 86/9) are open on purpose, though the game map closes them with a wall. The 34 px of floor past each is only the short way on, not measured floor.",
    "applies_to": {
     "box": [
      862,
@@ -33,6 +49,8 @@
      1186
     ]
    },
+   "id": "passages-open",
+   "text": "The four passages (north to 86/2, east to 86/3, west to 86/6, south-west to 86/9) are open on purpose, though the game map closes them with a wall. The 34 px of floor past each is only the short way on, not measured floor.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +60,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "middle-door-open",
-   "text": "Door _2ee stands in the middle of the cave. The way runs through it, so no line crosses it.",
    "applies_to": {
     "box": [
      1012,
@@ -52,6 +68,8 @@
      1132
     ]
    },
+   "id": "middle-door-open",
+   "text": "Door _2ee stands in the middle of the cave. The way runs through it, so no line crosses it.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "dark-sand-floor",
-   "text": "The dark sand north-east of the pillar is drawn as plain floor, though the data flags it as water and walkable.geojson leaves it out. The game map shows open way there. No water is wanted.",
    "applies_to": {
     "box": [
      1096,
@@ -71,17 +87,17 @@
      1080
     ]
    },
+   "id": "pond-i8",
+   "text": "The hollow north-east of the pillar is a pond now (ticket-2026-12-31, W-12): the brief lists deep water at its bottom, though the 3D view and the game map show bare ground. Its floor is left out, so it shows bare paper until the decorator fills it with rm-f-pond, under the walls: 1112,1053 1106,1053 1101,1056 1099,1060 1099,1066 1100,1074 1107,1076 1111,1072 1115,1066 1117,1059. Its two shores, wall-1 and wall-2, are light landing lines on purpose: the way round the pillar leads through the pond, with no wall across. This replaces the surveyor's note dark-sand-is-floor.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "holes-closed",
-   "text": "The small dark holes in the rock are closed off by the wall on purpose: one north-east of the dark sand, one in the pillar, two at the head of the north-west bay. The small floor piece in the pillar is left out.",
    "applies_to": {
     "box": [
      980,
@@ -90,17 +106,17 @@
      1090
     ]
    },
+   "id": "holes-closed",
+   "text": "The small dark holes in the rock are closed off by the wall on purpose: one north-east of the pond, one in the pillar, two at the head of the north-west bay. The small floor piece in the pillar is left out. The brief's hollow with water at (1120, 1049) lies in the north-east cleft: an unseen wall closes its mouth, so the cleft is left out (W-07) and has no pond; the water on the cave's side of the wall is drawn.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "banks-no-line",
-   "text": "The low rock banks and the boulders at the walls have no ledge. svgq.py finish lists 16 short drops there of at most 1.4 yalm; the floor on both sides is connected and the game map draws none.",
    "applies_to": {
     "box": [
      914,
@@ -109,12 +125,14 @@
      1150
     ]
    },
+   "id": "banks-no-line",
+   "text": "The low rock banks and the boulders at the walls have no ledge. svgq.py finish lists 5 short drops there of at most 1.2 yalm; the floor on both sides is connected and the game map draws none.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -131,6 +149,22 @@
    },
    "outputs": {
     "drawing.svg": "5d4987d7af11231f84e800a400cba436ce32ad15"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "b66d249c0294c0e5381733e0849e9e0a0205e1f8",
+    "edges.geojson": "ce5aafe85d70db3883306af86d5d4754af58951c",
+    "features.geojson": "c79332712d5b6cf0e3495bb2ba1c993a8ca8b92b",
+    "frame.json": "49a5515da7f6437295c530d9adaa78313e040e74",
+    "trim.json": "aeb3daa1f7c5dc4f7c4209f1057ff40753df8431",
+    "walkable.geojson": "7a648e7a6c1b22607460f7f8a2d3c8acf864d562"
+   },
+   "outputs": {
+    "drawing.svg": "d70275f5069091ca6b97161bd55291b9b2b9abcb"
    }
   }
  ]
