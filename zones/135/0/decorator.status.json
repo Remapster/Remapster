@@ -66,6 +66,24 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3f4da2f195a3549dfb30b0b2dbc320f7c397a3e1",
+    "edges.geojson": "5638ffde0c6bc93817467863f68feeb962c944d0",
+    "features.geojson": "92238541b743dbfa6d473390de9ce497488f67fe",
+    "frame.json": "3f1c9568b87e95f52e27660f4c16d3e44265ea62",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "1dcf9c815c88b938e9bf57959105cec212a839a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -107,16 +125,15 @@
   },
   {
    "id": "no-names-no-water",
-   "text": "decor.svg has no shapes and labels.json is empty on purpose. The game map prints no name but the title, and the zone has no exits. The original's one name, Outpost, is left out: this zone's markers have no outpost (N-02, T-03, finding F002). The brief lists no water. The trees, ruins and castle towers of the texture map are not on the game map, the original does not draw them, and the table lists no change to them, so they stay out.",
+   "text": "decor.svg has no shapes on purpose, and labels.json has one name only: Xarcabard at J-9, the way out at the marker dynamis_threshold (brief, table of exits; N-02, finding F003). The game map prints no name but the title. The original's name Outpost is left out: this zone's markers have no outpost (N-02, T-03, finding F002). The brief lists no water. The trees, ruins and castle towers of the texture map are not on the game map, the original does not draw them, and the table lists no change to them, so they stay out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2027-01-01"
   },
   {
-   "id": "ruin-near-outpost-spot",
    "applies_to": {
     "box": [
      1036,
@@ -125,6 +142,7 @@
      1108
     ]
    },
+   "id": "ruin-near-outpost-spot",
    "text": "The texture map and 3D views show a dark, spired wall between rocks here, about 40 px north-east of where the name Outpost had its dot. It is one of the ruins that no-names-no-water leaves out, no outpost: this zone has no such marker, and the game map draws nothing here. A second wall like it stands farther off.",
    "for": [
     "reviewer"
@@ -218,6 +236,23 @@
    "outputs": {
     "decor.svg": "4ce350886cb135a662bcd342cbfea451e5b340f7",
     "labels.json": "98da2ab35a6920e9b73928c9858145d75fb56a47"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3f4da2f195a3549dfb30b0b2dbc320f7c397a3e1",
+    "edges.geojson": "5638ffde0c6bc93817467863f68feeb962c944d0",
+    "features.geojson": "92238541b743dbfa6d473390de9ce497488f67fe",
+    "frame.json": "3f1c9568b87e95f52e27660f4c16d3e44265ea62",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "1dcf9c815c88b938e9bf57959105cec212a839a5"
+   },
+   "outputs": {
+    "decor.svg": "4ce350886cb135a662bcd342cbfea451e5b340f7",
+    "labels.json": "1b1467b345f1aafd54851a5979be002df6c7f912"
    }
   }
  ]
