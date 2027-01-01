@@ -7,8 +7,8 @@
 between the two heads. The heads never change. The anchors stay where they were, (44, 21) and (56, 20), so no map's
 decor.svg changes with the tail: a map has the new arrow as soon as it is composed again.
 
-`glow` is the light round the arrow: colour, width_px, softness and strength, as the tokens say. The key, `rm-key`, has the same one
-(Spalose, 2026-12-30): its shape is drawn by hand in its file, and `relit` puts the glow round it.
+`glow` is the light round the arrow: colour, width_px, softness and strength, as the tokens say. The key and the sack, `rm-key` and
+`rm-sack`, have the same one (Spalose, 2026-12-30): their shapes are drawn by hand in their files, and `relit` puts the glow round them.
 """
 import re
 
@@ -84,7 +84,7 @@ def drawn(paths, glow):
 
 
 SHAPES = {'one-way': one_way, 'two-way': two_way}
-LIT = ('key',)                    # drawn by hand, with the glow of the arrows
+LIT = ('key', 'sack')                    # drawn by hand, with the glow of the arrows
 
 
 def redraw(name, text, red_arrow):
@@ -98,10 +98,12 @@ def redraw(name, text, red_arrow):
 
 
 def relit(name, text, red_arrow):
-    """The text of assets/stencils/<name>.svg with the glow of the red arrows round what its symbol has of red. The red stays."""
+    """The text of assets/stencils/<name>.svg with the glow of the red arrows round what its symbol has of red. Its shapes stay, also a light
+    one, such as the cord of the sack."""
     m = re.search(rf'(<symbol id="rm-{name}".*?</title>\n)(.*?)(</symbol>)', text, re.S)
-    red = re.findall(r'    <path class="rm-f-one_way"[^>]*/>', m[2]) if m else []
+    shapes = re.findall(r'    <path class="rm-f-one_way(?:_light)?"[^>]*/>', m[2]) if m else []
+    red = [p for p in shapes if 'class="rm-f-one_way"' in p]
     if not red:
         raise ValueError(f'{name}.svg has no symbol rm-{name} with a title and a red shape')
     light = drawn([re.search(r' d="([^"]*)"', p)[1] for p in red], red_arrow['glow']).partition('    </g>\n')
-    return text[:m.end(1)] + light[0] + light[1] + '\n'.join(red) + '\n  ' + text[m.start(3):]
+    return text[:m.end(1)] + light[0] + light[1] + '\n'.join(shapes) + '\n  ' + text[m.start(3):]
