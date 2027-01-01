@@ -88,6 +88,63 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "db3c5c501e2682bc63fd83c974c441c03c72e0d4",
+    "drawing.svg": "e33713f6f2942872a51327d2c89e21140b3c17f1",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "8c65fe94b8760992c703792c7ad684bd771d3c78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "db3c5c501e2682bc63fd83c974c441c03c72e0d4",
+    "drawing.svg": "00f06b9d441163b3d3e684480e6b99c3673012d0",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "8c65fe94b8760992c703792c7ad684bd771d3c78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "91931e2e4ceb72b76495109039849f15a291384d",
+    "drawing.svg": "8ff1c8e4b00a8f65d3ace5156ec45ec1c30f4606",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "8c65fe94b8760992c703792c7ad684bd771d3c78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -138,13 +195,13 @@
     ]
    },
    "id": "black-structures",
-   "text": "Nine black beastmen structures (four round spired ones, five squat ones; the ninth is at (938, 1027)), the two gates and the front of the black fort are not on the game map. They come from the texture and stand on the floor as landmarks. The gate posts lie on the walls on purpose and leave the way open.",
+   "text": "Nine black beastmen structures (four round spired ones, five squat ones; the ninth is at (938, 1027)), the two gates and the front of the black fort are not on the game map. They come from the texture and stand on the floor as landmarks. The gate posts lie on the walls on purpose. The gates between them are shut: see gates-shut.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -199,6 +256,43 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     898,
+     824,
+     1118,
+     1350
+    ]
+   },
+   "id": "gates-shut",
+   "text": "Remark ticket-2026-12-31, R-03: both gates stand shut. In the 3D view an iron leaf fills the gap between the two black posts, at _3s0 (1104, 1344) and at _3s1 (911, 832). Each has the two thin lines, 2.5 px apart, as the way is narrower than 12 px. The cartographer's handoff has them from cliff line to cliff line. Mine run from post to post, because the posts stand on the walls and the leaf hangs between them. Walls and floor go on through, so the way to each exit is not closed. They are plain, as the remark says for a gate that a player opens by examining it; no file here tells how these two open. If one needs a key or an item, the space between its lines has to be golden yellow. The black fort at (1327, 1253) has a shut door too, but it is a front with no way through, so it has no mark.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
+  },
+  {
+   "applies_to": {
+    "box": [
+     930,
+     835,
+     1246,
+     1342
+    ]
+   },
+   "id": "hollows-are-pits",
+   "text": "Remark dry-hollows-no-water: the three hollows wall-1 (1232, 848), wall-2 (944, 1328) and wall-3 (1040, 1104) are dry pits, on purpose, though the brief's table of hollows with water lists them. The three pond shapes of the last run are out and nothing stands in their place. The cartographer's lines have the pit mark again, and the preview shows all three filled brown. This goes before F009 and the later sentence of W-12. The three small holes stay holes.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -268,6 +362,60 @@
    },
    "outputs": {
     "decor.svg": "375730515ad7446875e4e7e87d4cd57def1d7c73",
+    "labels.json": "6b6fe18402add198a126c5730ad5dba2e43a4ea8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "db3c5c501e2682bc63fd83c974c441c03c72e0d4",
+    "drawing.svg": "e33713f6f2942872a51327d2c89e21140b3c17f1",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "8c65fe94b8760992c703792c7ad684bd771d3c78"
+   },
+   "outputs": {
+    "decor.svg": "97fcb11d78c7b070c37adea8e643cd3bc18b6fb8",
+    "labels.json": "6b6fe18402add198a126c5730ad5dba2e43a4ea8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "db3c5c501e2682bc63fd83c974c441c03c72e0d4",
+    "drawing.svg": "00f06b9d441163b3d3e684480e6b99c3673012d0",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "8c65fe94b8760992c703792c7ad684bd771d3c78"
+   },
+   "outputs": {
+    "decor.svg": "0c6051350619565ed7426254674a5d3896d0e372",
+    "labels.json": "6b6fe18402add198a126c5730ad5dba2e43a4ea8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "91931e2e4ceb72b76495109039849f15a291384d",
+    "drawing.svg": "8ff1c8e4b00a8f65d3ace5156ec45ec1c30f4606",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "8c65fe94b8760992c703792c7ad684bd771d3c78"
+   },
+   "outputs": {
+    "decor.svg": "97fcb11d78c7b070c37adea8e643cd3bc18b6fb8",
     "labels.json": "6b6fe18402add198a126c5730ad5dba2e43a4ea8"
    }
   }

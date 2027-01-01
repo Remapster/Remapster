@@ -357,6 +357,233 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1869",
+   "new_remarks": [
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "97fcb11d78c7b070c37adea8e643cd3bc18b6fb8",
+      "drawing.svg": "e33713f6f2942872a51327d2c89e21140b3c17f1",
+      "labels.json": "6b6fe18402add198a126c5730ad5dba2e43a4ea8",
+      "map.svg": "ea641397f2731fcf79588eceb79529c1f013f2ba"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-4/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Dark knot where the two coast lines meet"
+      },
+      {
+       "id": "F009",
+       "role": "cartographer",
+       "cell": "J-7/a1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Three hollows with water are drawn as dry pits"
+      }
+     ],
+     "remarks": {
+      "cartographer:north-east-terrace-no-floor": "02f3a1061aa3",
+      "cartographer:tower-rings-out": "68ad18a14453",
+      "decorator:glacier-tower-stencil": "d5ecb63ab6a1",
+      "decorator:ticket-2026-12-31": "2c198c2878bd"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "0c6051350619565ed7426254674a5d3896d0e372",
+      "drawing.svg": "00f06b9d441163b3d3e684480e6b99c3673012d0",
+      "labels.json": "6b6fe18402add198a126c5730ad5dba2e43a4ea8",
+      "map.svg": "da223e7050b6ec62bbec3793693739243c9feb3b"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-4/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Dark knot where the two coast lines meet"
+      }
+     ],
+     "remarks": {
+      "cartographer:north-east-terrace-no-floor": "02f3a1061aa3",
+      "cartographer:tower-rings-out": "68ad18a14453",
+      "decorator:glacier-tower-stencil": "d5ecb63ab6a1",
+      "decorator:ticket-2026-12-31": "2c198c2878bd"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:north-east-terrace-no-floor",
+     "cartographer:tower-rings-out",
+     "decorator:glacier-tower-stencil",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:north-east-terrace-no-floor": "02f3a1061aa3",
+     "cartographer:tower-rings-out": "68ad18a14453",
+     "decorator:glacier-tower-stencil": "d5ecb63ab6a1",
+     "decorator:ticket-2026-12-31": "2c198c2878bd"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+      "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+      "walkable.geojson": "8c65fe94b8760992c703792c7ad684bd771d3c78"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "8b81fca1e1b9ca865795478cfbe103318bdd0e5d",
+      "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+      "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+      "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+      "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+      "walkable.geojson": "8c65fe94b8760992c703792c7ad684bd771d3c78"
+     },
+     "decorator": {
+      "decorator.feedback.json": "db3c5c501e2682bc63fd83c974c441c03c72e0d4",
+      "drawing.svg": "00f06b9d441163b3d3e684480e6b99c3673012d0",
+      "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+      "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+      "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+      "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+      "walkable.geojson": "8c65fe94b8760992c703792c7ad684bd771d3c78"
+     }
+    }
+   }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "feedback changed since the last loop",
+   "new_remarks": [
+    "cartographer:dry-hollows-pits",
+    "decorator:dry-hollows-no-water"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "97fcb11d78c7b070c37adea8e643cd3bc18b6fb8",
+      "drawing.svg": "8ff1c8e4b00a8f65d3ace5156ec45ec1c30f4606",
+      "labels.json": "6b6fe18402add198a126c5730ad5dba2e43a4ea8",
+      "map.svg": "4dedf6c25fbf898f3ec6be2a1b9969aabafad3cc"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-4/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Dark knot where the two coast lines meet"
+      }
+     ],
+     "remarks": {
+      "cartographer:dry-hollows-pits": "a70dac48a80f",
+      "cartographer:north-east-terrace-no-floor": "02f3a1061aa3",
+      "cartographer:tower-rings-out": "68ad18a14453",
+      "decorator:dry-hollows-no-water": "f9c5854bfd2b",
+      "decorator:glacier-tower-stencil": "d5ecb63ab6a1",
+      "decorator:ticket-2026-12-31": "2c198c2878bd"
+     }
+    }
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:north-east-terrace-no-floor",
+     "cartographer:tower-rings-out",
+     "cartographer:dry-hollows-pits",
+     "decorator:glacier-tower-stencil",
+     "decorator:ticket-2026-12-31",
+     "decorator:dry-hollows-no-water"
+    ],
+    "remarks": {
+     "cartographer:north-east-terrace-no-floor": "02f3a1061aa3",
+     "cartographer:tower-rings-out": "68ad18a14453",
+     "cartographer:dry-hollows-pits": "a70dac48a80f",
+     "decorator:glacier-tower-stencil": "d5ecb63ab6a1",
+     "decorator:ticket-2026-12-31": "2c198c2878bd",
+     "decorator:dry-hollows-no-water": "f9c5854bfd2b"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+      "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+      "walkable.geojson": "8c65fe94b8760992c703792c7ad684bd771d3c78"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "e0f347329047bd6553eab8823884c88c5ff08d9b",
+      "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+      "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+      "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+      "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+      "walkable.geojson": "8c65fe94b8760992c703792c7ad684bd771d3c78"
+     },
+     "decorator": {
+      "decorator.feedback.json": "91931e2e4ceb72b76495109039849f15a291384d",
+      "drawing.svg": "8ff1c8e4b00a8f65d3ace5156ec45ec1c30f4606",
+      "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+      "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+      "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+      "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+      "walkable.geojson": "8c65fe94b8760992c703792c7ad684bd771d3c78"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -414,6 +641,41 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 4 started: regeneration ticket #1869; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 5 started: feedback changed since the last loop; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }
