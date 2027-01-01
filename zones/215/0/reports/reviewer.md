@@ -1,14 +1,14 @@
-# Review r0, map 215/0 (regeneration ticket of 2026-12-31)
+# Review r1, map 215/0 (regeneration ticket of 2026-12-31)
 
 Both places the ticket names are right now and match the original 7/0: the rock at E-8 (638,1025) stands on its own, and the hill at F-8 (765,971) meets the plain's edge in one point. The dark ground reaches the new lines. F004 and F005 are fixed.
 
-One new finding, medium, for the decorator: in F-8 near (756,1031) the dark ground covers a ledge line, ledge-5, so a step of about 2 yalm looks like an open way. The decorator's handoff says the original hides it as well; the original shows it. A script over all walls and ledges found no other line that the dark ground hides.
+F006, raised in r0, is fixed too: in F-8 near (756,1031) the dark ground no longer covers the ledge line ledge-5, so the step of about 2 yalm there shows as a line. Only that spot changed since r0. There is no new finding and none is open.
 
 Nothing was walked in the game.
 
 ## Routes
 
-- West plain, F-8, between the rocks wall-639 and wall-636: looks open, but there is a ledge. Raised.
+- West plain, F-8, between the rocks wall-639 and wall-636: closed by the ledge line ledge-5, which shows again (F006).
 - West plain at E-8, past the rock wall-682: open on both sides of the rock. Nothing raised.
 - West plain to the chasm, F-6 to G-6, and from F-7 by the mended hill to G-7: the tunnels are open at both mouths and lead to the bridges. Nothing raised.
 - G-6, the short tunnel east of the chasm: ends closed near (880, 822). Its exit is gone here.

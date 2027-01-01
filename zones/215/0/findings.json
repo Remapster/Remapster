@@ -209,6 +209,29 @@
     "decorator:ticket-2026-12-31": "followed: ways-west reaches the new lines at both places, with no pale patch and no wall covered there"
    },
    "summary": "Both mended places of the west plain are on the map and match the original. One line is hidden: the dark ground ways-west lies over ledge-5 in F-8, where the original leaves it visible. The rest of the map is as it was approved."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2027-01-01T05:56Z",
+   "reviewed": {
+    "decor.svg": "56bbe16f6d2069324c08e3cb25f8400e9900c8da",
+    "drawing.svg": "c40491f9b82e26a72d8973e3cdbbb2d8f179d695",
+    "labels.json": "b883fb4752f563df3614f45756aceb3f88f2f5de",
+    "map.svg": "cc70e737686d36dc7fe9e0e960b9e79e0e5cd697"
+   },
+   "coverage": {
+    "E-7": "unchanged; hills closed, the dark ways reach the walls",
+    "F-7": "unchanged; wall-627 and the plain's edge still meet cleanly",
+    "G-7": "unchanged; chasm, bridge and tunnel mouths as on the original",
+    "E-8": "unchanged; wall-682 stands free with dark ground all round",
+    "F-8": "ledge-5 shows from wall-639 to wall-636, with the dark ground up to it on both sides and no pale strip",
+    "G-8": "unchanged; chasm and hills, no floor here but the plain's corner",
+    "E-9": "unchanged; outline and hills clean, the leader is the original's",
+    "F-9": "unchanged; hills closed, gas marks across their gaps",
+    "G-9": "unchanged; the plain's east edge and the tunnel mouth are clean"
+   },
+   "summary": "ledge-5 in F-8 shows again at full strength, from rock to rock, as on the original. Only the dark ground ways-west changed since r0, and only there. Nothing is open."
   }
  ],
  "findings": [
@@ -494,7 +517,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "ways-west hides the ledge line ledge-5",
@@ -516,6 +539,13 @@
      "changed": [
       "ways-west"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen at zoom 12 beside the original: ledge-5 runs unbroken from wall-639 to wall-636 at full strength, and ways-west reaches it from both sides. The script that found it no longer lists it and lists no new line."
     }
    ]
   }

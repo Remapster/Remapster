@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -700,6 +700,63 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "56bbe16f6d2069324c08e3cb25f8400e9900c8da",
+      "drawing.svg": "c40491f9b82e26a72d8973e3cdbbb2d8f179d695",
+      "labels.json": "b883fb4752f563df3614f45756aceb3f88f2f5de",
+      "map.svg": "cc70e737686d36dc7fe9e0e960b9e79e0e5cd697"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:boulders": "f518df120528",
+      "cartographer:gas-blocked": "0e6624378a4d",
+      "cartographer:hill-maze": "cbf116de9d63",
+      "cartographer:miasmas": "83ac8b0e4793",
+      "cartographer:pages-not-to-open": "8906525f9ceb",
+      "cartographer:ticket-2026-12-31": "5c9492598c0d",
+      "cartographer:tor-cliff-lines": "1d6a185739ab",
+      "cartographer:tor-fine-lines": "c32ad3c419aa",
+      "cartographer:tor-ledges": "af372e5a54a8",
+      "cartographer:tor-lowest-ledge": "f11a33f4f46d",
+      "cartographer:tor-no-route": "39c5e32b1100",
+      "cartographer:tor-small-steps": "eac4801e09e8",
+      "cartographer:ways-darker": "715e1b055c3e",
+      "cartographer:whole-zone": "cc6359ac1be2",
+      "decorator:gas-blocked": "7d447fca0636",
+      "decorator:miasmas": "83ac8b0e4793",
+      "decorator:pages-not-to-open": "8906525f9ceb",
+      "decorator:ticket-2026-12-31": "db89ad5f40a0",
+      "decorator:tor-cliff-lines": "1064007f6572",
+      "decorator:tor-cliff-tone": "bc5a651f65fd",
+      "decorator:tor-fine-lines": "fa8753dff260",
+      "decorator:tor-ledges-apart": "aef4b221ef7f",
+      "decorator:tor-lowest-ledge": "16bb7912e5da",
+      "decorator:tor-no-arrows": "ffb05f81029f",
+      "decorator:tor-no-route": "39c5e32b1100",
+      "decorator:ways-darker": "90ee2d73c4d3",
+      "decorator:whole-zone": "fdd1a629de10",
+      "reviewer:boulders": "5eb1ae38c85c",
+      "reviewer:gas-blocked": "28aa12c4522b",
+      "reviewer:hill-maze": "a19ea600493f",
+      "reviewer:miasmas": "4992b610e2ec",
+      "reviewer:pages-not-to-open": "8906525f9ceb",
+      "reviewer:tor-cliff-lines": "05ac27e40cf4",
+      "reviewer:tor-cliff-tone": "8440e709e9d5",
+      "reviewer:tor-fine-lines": "ba2b44f3d702",
+      "reviewer:tor-ledges": "f155a4afdd40",
+      "reviewer:tor-ledges-apart": "7d0efdb0e614",
+      "reviewer:tor-lowest-ledge": "b103907c0c0d",
+      "reviewer:tor-no-arrows": "04481c208e01",
+      "reviewer:tor-no-route": "39c5e32b1100",
+      "reviewer:tor-small-steps": "0c108f939f5c",
+      "reviewer:ways-darker": "9cd75b2a8b80",
+      "reviewer:whole-zone": "302e19a4275c"
+     }
     }
    ],
    "ticket": true,
@@ -712,7 +769,125 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:hill-maze",
+     "cartographer:tor-ledges",
+     "cartographer:tor-cliff-lines",
+     "cartographer:tor-no-route",
+     "cartographer:miasmas",
+     "cartographer:gas-blocked",
+     "cartographer:tor-lowest-ledge",
+     "cartographer:tor-small-steps",
+     "cartographer:boulders",
+     "cartographer:ways-darker",
+     "cartographer:whole-zone",
+     "cartographer:pages-not-to-open",
+     "cartographer:tor-fine-lines",
+     "cartographer:ticket-2026-12-31",
+     "decorator:tor-cliff-lines",
+     "decorator:tor-no-route",
+     "decorator:tor-no-arrows",
+     "decorator:miasmas",
+     "decorator:gas-blocked",
+     "decorator:tor-lowest-ledge",
+     "decorator:ways-darker",
+     "decorator:tor-ledges-apart",
+     "decorator:tor-cliff-tone",
+     "decorator:whole-zone",
+     "decorator:pages-not-to-open",
+     "decorator:tor-fine-lines",
+     "decorator:ticket-2026-12-31",
+     "reviewer:hill-maze",
+     "reviewer:tor-ledges",
+     "reviewer:tor-cliff-lines",
+     "reviewer:tor-no-route",
+     "reviewer:tor-no-arrows",
+     "reviewer:miasmas",
+     "reviewer:gas-blocked",
+     "reviewer:tor-lowest-ledge",
+     "reviewer:tor-small-steps",
+     "reviewer:boulders",
+     "reviewer:ways-darker",
+     "reviewer:tor-ledges-apart",
+     "reviewer:tor-cliff-tone",
+     "reviewer:whole-zone",
+     "reviewer:pages-not-to-open",
+     "reviewer:tor-fine-lines"
+    ],
+    "remarks": {
+     "cartographer:hill-maze": "cbf116de9d63",
+     "cartographer:tor-ledges": "af372e5a54a8",
+     "cartographer:tor-cliff-lines": "1d6a185739ab",
+     "cartographer:tor-no-route": "39c5e32b1100",
+     "cartographer:miasmas": "83ac8b0e4793",
+     "cartographer:gas-blocked": "0e6624378a4d",
+     "cartographer:tor-lowest-ledge": "f11a33f4f46d",
+     "cartographer:tor-small-steps": "eac4801e09e8",
+     "cartographer:boulders": "f518df120528",
+     "cartographer:ways-darker": "715e1b055c3e",
+     "cartographer:whole-zone": "cc6359ac1be2",
+     "cartographer:pages-not-to-open": "8906525f9ceb",
+     "cartographer:tor-fine-lines": "c32ad3c419aa",
+     "cartographer:ticket-2026-12-31": "5c9492598c0d",
+     "decorator:tor-cliff-lines": "1064007f6572",
+     "decorator:tor-no-route": "39c5e32b1100",
+     "decorator:tor-no-arrows": "ffb05f81029f",
+     "decorator:miasmas": "83ac8b0e4793",
+     "decorator:gas-blocked": "7d447fca0636",
+     "decorator:tor-lowest-ledge": "16bb7912e5da",
+     "decorator:ways-darker": "90ee2d73c4d3",
+     "decorator:tor-ledges-apart": "aef4b221ef7f",
+     "decorator:tor-cliff-tone": "bc5a651f65fd",
+     "decorator:whole-zone": "fdd1a629de10",
+     "decorator:pages-not-to-open": "8906525f9ceb",
+     "decorator:tor-fine-lines": "fa8753dff260",
+     "decorator:ticket-2026-12-31": "db89ad5f40a0",
+     "reviewer:hill-maze": "a19ea600493f",
+     "reviewer:tor-ledges": "f155a4afdd40",
+     "reviewer:tor-cliff-lines": "05ac27e40cf4",
+     "reviewer:tor-no-route": "39c5e32b1100",
+     "reviewer:tor-no-arrows": "04481c208e01",
+     "reviewer:miasmas": "4992b610e2ec",
+     "reviewer:gas-blocked": "28aa12c4522b",
+     "reviewer:tor-lowest-ledge": "b103907c0c0d",
+     "reviewer:tor-small-steps": "0c108f939f5c",
+     "reviewer:boulders": "5eb1ae38c85c",
+     "reviewer:ways-darker": "9cd75b2a8b80",
+     "reviewer:tor-ledges-apart": "7d0efdb0e614",
+     "reviewer:tor-cliff-tone": "8440e709e9d5",
+     "reviewer:whole-zone": "302e19a4275c",
+     "reviewer:pages-not-to-open": "8906525f9ceb",
+     "reviewer:tor-fine-lines": "ba2b44f3d702"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+      "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+      "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "ce7f5656c63e531d0e50cb0aae85d65e8e0897bb",
+      "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+      "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+      "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+      "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+      "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+     },
+     "decorator": {
+      "decorator.feedback.json": "6b0229756408713814f1b70cee8e1c38d386020f",
+      "drawing.svg": "c40491f9b82e26a72d8973e3cdbbb2d8f179d695",
+      "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+      "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+      "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+      "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+      "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -780,6 +955,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 4 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }
