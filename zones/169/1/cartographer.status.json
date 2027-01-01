@@ -71,6 +71,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "69afe32d4702f257efe2d90b9c91c4476b639be3",
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "619fa05ae396c1a2c69e77b949d40bc8ed95a672"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -255,8 +273,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-ways-apart",
-   "text": "As the editors' remark exit-ways-apart asks, the two ways past the exits no longer cross. The way past z4p0 runs straight south, x 730 to 742, and fades out at y 712: the name Inner Horutoto Ruins and its arrow belong under it. The way past z4p6 is only the landing, x 750 to 779, y 666 to 678, fading to the west: the name Full Moon Fountain belongs to it and must not stand at the south end of the other way. The stairs west of the landing and the lower way under the corridor are left out on purpose. The southward way is map floor as far as y 680 and context only after that, as the fade of the landing otherwise wipes out its east wall.",
    "applies_to": {
     "box": [
      688,
@@ -265,6 +281,8 @@
      736
     ]
    },
+   "id": "exit-ways-apart",
+   "text": "As the editors' remark exit-ways-apart asks, the two ways past the exits no longer cross. The way past z4p0 runs straight south, x 730 to 742, and fades out at y 712: the name Inner Horutoto Ruins and its arrow belong under it. The way past z4p6 is only the landing, x 750 to 779, y 666 to 678, fading to the west: the name Full Moon Fountain belongs to it and must not stand at the south end of the other way. The stairs west of the landing and the lower way under the corridor are left out on purpose. The southward way is map floor as far as y 680 and context only after that, as the fade of the landing otherwise wipes out its east wall.",
    "for": [
     "decorator",
     "reviewer"
@@ -274,16 +292,8 @@
    "at": "2026-12-31"
   },
   {
-   "id": "bridge-water",
-   "text": "New: the data has deep water in the canal bed under the three small bridges, and W-12 (2026-12-31) makes that a pond though the 3D view shows bare stone. The floor is open there. To fill as ponds: 987,787 to 997,813; 1115,915 to 1125,941; 1179,1043 to 1189,1069, each running on under its bridge. The light lines across the bed at both ends are shores people wade through: the data's walker gets to the bed north of the first bridge on foot, so nothing is shut there.",
-   "applies_to": {
-    "box": [
-     987,
-     787,
-     997,
-     813
-    ]
-   },
+   "id": "canal-is-dry",
+   "text": "As the editors' remark canal-is-dry asks, there is no water on this map: fill no pond, draw no shore. The canal bed is plain floor and runs on under the three small bridges at (992,800), (1120,928) and (1184,1056). The brief's tables Water and Hollows with water do not hold here, the 20 small hollows in the hall included; the remark goes before W-12.",
    "for": [
     "decorator",
     "reviewer"
@@ -293,8 +303,8 @@
    "at": "2026-12-31"
   },
   {
-   "id": "sump-west",
-   "text": "Changed: the sunk west end of this canal before a barred arch is water in the data (shallow), so by W-12 it is a pond now, no longer floor. Closed line 919,731 to 925,741, no floor in it; to fill as a pond. An unseen wall at x 925 keeps people out.",
+   "id": "dry-end-west",
+   "meant": true,
    "applies_to": {
     "box": [
      917,
@@ -303,7 +313,7 @@
      743
     ]
    },
-   "meant": true,
+   "text": "The sunk west end of this canal, 919,731 to 925,741, is plain dry floor behind a line at x 925, where an unseen wall stops people. Nobody gets in; it is no pond and no pit.",
    "for": [
     "decorator",
     "reviewer"
@@ -313,8 +323,8 @@
    "at": "2026-12-31"
   },
   {
-   "id": "sump-south",
-   "text": "Changed: as at the north-west canal, a pond now. Closed line 1111,1115 to 1117,1125, to fill as a pond. An unseen wall at x 1117 keeps people out.",
+   "id": "dry-end-south",
+   "meant": true,
    "applies_to": {
     "box": [
      1109,
@@ -323,45 +333,7 @@
      1127
     ]
    },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "north-bed",
-   "text": "The bed north of the bridge at (992,800) is no island: people wade to it through the water under the bridge.",
-   "applies_to": {
-    "box": [
-     925,
-     730,
-     998,
-     788
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "hall-small-water",
-   "text": "The brief's 20 small hollows with water in the hall (3 to 7 square yalms) are not drawn: those measured are slits about 1 px wide beside the channel and the low walls, or lie in the dark shafts outside the slanted walls. No pond fits there between the lines.",
-   "applies_to": {
-    "box": [
-     726,
-     1046,
-     810,
-     1194
-    ]
-   },
+   "text": "The sunk west end of this canal, 1111,1115 to 1117,1125, is plain dry floor behind a line at x 1117, where an unseen wall stops people. Nobody gets in; it is no pond and no pit.",
    "for": [
     "decorator",
     "reviewer"
@@ -431,6 +403,22 @@
    },
    "outputs": {
     "drawing.svg": "60d4119cf3477660bea21826217c3089eb401fa7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "69afe32d4702f257efe2d90b9c91c4476b639be3",
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "619fa05ae396c1a2c69e77b949d40bc8ed95a672"
+   },
+   "outputs": {
+    "drawing.svg": "f703c71bf7e8d8a0bd909b108165228b645b6f3b"
    }
   }
  ]

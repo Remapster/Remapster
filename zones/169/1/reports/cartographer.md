@@ -1,23 +1,22 @@
-# Cartographer's report, 169/1 Toraimarai Canal, r0 of the run of 2026-12-31
+# Cartographer's report, 169/1 Toraimarai Canal, r0 of the regeneration run of 2026-12-31
 
-## Remark exit-ways-apart, done
+## Remark canal-is-dry, done
 
-- The way past z4p0 goes straight on south between x 730 and 742 and fades out at y 712. Nothing joins or crosses it.
-- The way past z4p6 is only the landing west of the drop at x 779. It fades out to the west and ends at x 750, 2 px short of the 748 in the remark, so that its fade keeps clear of the other way's wall.
-- The lower way under the corridor, its hidden walls and the piece that led west are taken out. The handoff exit-ways-cross is replaced.
+- The canal bed is plain floor again under the three small bridges, at (992,800), (1120,928) and (1184,1056). The six shore lines are gone.
+- The two sunk canal ends, at (922,736) and (1114,1120), are floor again, each behind its one line at x 925 and x 1117, as before the ponds were drawn.
+- The handoffs bridge-water, sump-west, sump-south and north-bed are taken out, and hall-small-water with them. New: canal-is-dry, dry-end-west and dry-end-south.
 
-## Water, new since the last run
+## Remark exit-ways-apart, kept as the last run drew it
 
-- W-12 (2026-12-31) says that water in the data is water, also where the 3D view shows bare ground. The brief lists 28 such hollows.
-- Opened in the floor for the decorator to fill: the canal bed under the three small bridges (six of the 28), with light shore lines across it, as people wade through; and the two sunk canal ends before barred arches, now closed ponds and no longer floor.
-- Left out: the 20 small ones in the hall. Those measured are slits about 1 px wide, or lie in the shafts outside the walls.
+- Looked at again beside the game map: the way past z4p0 runs straight south and fades out at y 712, and nothing joins or crosses it.
+- The landing past z4p6 fades out to the west. Its floor ends at x 750, 2 px short of the 748 in the remark, so that the fade keeps clear of the other way's wall.
 
 ## The rest
 
-- All else is as in the last run, and its handoffs still hold.
+- Nothing else in the drawing is changed.
 
 ## Unsure
 
-- The water under the bridges: the game map and the 3D view show none, only the data does. No remark for this map asks for it. That people wade through is judged from the simulated walker, not tried in the game.
+- The two sunk ends: the lines at x 925 and x 1117 follow unseen walls in the data. That nobody gets past them is not tried in the game.
 - z4p6: that people only drop down there is judged from the shapes.
-- From before: the narrow canals have plain walls and not the dashed sides of E-08; the low walls in the hall's middle basin are left out, though W-05 could ask for them; compose bends the wall slightly where the way past z4p4 turns; the way to 169/2 at (1088,1184) stays nearly plain in tone.
+- From before: the narrow canals have plain walls and not the dashed sides of E-08; the low walls in the hall's middle basin, a step of 1.1 yalm, are left out, though W-05 could ask for them; compose bends the wall slightly where the way past z4p4 turns; the way to 169/2 at (1088,1184) stays nearly plain in tone.
