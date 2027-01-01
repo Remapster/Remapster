@@ -1,16 +1,16 @@
-# Qu'Bia Arena, map 206/0, round r1
+# Qu'Bia Arena, map 206/0, round r0 of the regeneration ticket
 
-## Findings
+No findings and no feedback for me. `decor.svg` and `labels.json` are unchanged.
 
-- **F002, fixed**: the arrow to Fei'Yin points west again, from the end of the short way past the exit, with the name left of its tip. In r0 I turned it east because a handoff said so, and did not check that against the place where people arrive. `gate-step` is gone with the hall.
+## The ticket
 
-## New, for the new floorplan
-
-- **Platform in the chamber**: its edge and its two steps are faint stair lines, from the height map.
-- **Pattern on the platform**: a ring and four groups of three hexagons, from the texture map. It is the chamber's one feature.
+- **ticket-2026-12-31** is about walls and floor, which are the cartographer's. The floorplan now has built walls and laid floor.
+- I checked the decor against the new floorplan, the texture map and the height map. The platform's edge and two steps, the ring and the four groups of three hexagons still lie where the pictures show them.
+- The arrow to Fei'Yin points west, out of the map, and its name is clear of all lines.
 - No water and no other names: the data has none, and there is no game map.
 
 ## Unsure
 
-- No finding asked for the pattern. If it is too much for a floor people walk on, take out `platform-hexagons` first, then `platform-ring`.
+- **The same chamber on 206/101**: arenas of one shape in a zone have the same drawing (T-07). I cannot see 206/101 from here, so I have not compared them. The handoff `same-chamber` asks the reviewer to.
+- No remark asked for the pattern on the platform. If it is too much for a floor people walk on, take out `platform-hexagons` first, then `platform-ring`.
 - The platform's edge runs about 3 px from the two western pillars and 4 px from the eastern one. That is its true place.
