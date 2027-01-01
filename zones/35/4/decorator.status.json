@@ -38,6 +38,25 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "995cf9a3a192f4119c200646698c7774c3d39f3e",
+    "drawing.svg": "beb1cad7866efdf07b00815dc5a19045491311bf",
+    "edges.geojson": "82040e45988d9f9c104c6155cd321148f7f84f39",
+    "features.geojson": "f139621830078b4ad1f7032ec8f6572c27bf26e1",
+    "frame.json": "c096d20f7681b0b842b1a6a81541a60266e8812a",
+    "trim.json": "bbbb9403248b7347e833d6de5f087c9ab1eec7e0",
+    "walkable.geojson": "851cdf34ed423db50d92067be5221c8d49fe7a2c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -63,13 +82,13 @@
   },
   {
    "id": "arm-rings",
-   "text": "The machine in the six-sided room at the end of each arm is not on the game map. It is drawn after F001: a ring open towards the arm, with three legs, from the data of this map. The legs end about 4 px short of the wall in decor.svg and compose runs them on to it; in 3D they reach the wall too. Not compared with the drawing of 35/2, which is not in the sandbox: please compare them (Z-01).",
+   "text": "The machine in the six-sided room at the end of each arm is not on the game map. It is a ring open towards the arm, on three legs (ticket-2026-12-31, F001, F002). In 3D the legs reach the wall; here they stop short on purpose, so that the room reads as one. Not compared with 35/2 and 35/3, whose drawings are not in the sandbox: please compare them (Z-01). The measures, from the ring's middle, with the arm to the east: class rm-f-paper rm-s-building, d = M5 -3.5 A6 6 0 1 0 5 3.5 M-6 0 L-10 0 M3 -5 L5 -8 M3 5 L5 8. The legs end 7 px (back) and 6.7 px (sides) from the wall line. compose trims the two ring ends back to the side legs, so the opening is about 10 px wide on the finished map, not 7.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "no-stairs",
@@ -114,6 +133,24 @@
    },
    "outputs": {
     "decor.svg": "db8fe83c9a7ea91534e4513cc64cf18323de6542",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "995cf9a3a192f4119c200646698c7774c3d39f3e",
+    "drawing.svg": "beb1cad7866efdf07b00815dc5a19045491311bf",
+    "edges.geojson": "82040e45988d9f9c104c6155cd321148f7f84f39",
+    "features.geojson": "f139621830078b4ad1f7032ec8f6572c27bf26e1",
+    "frame.json": "c096d20f7681b0b842b1a6a81541a60266e8812a",
+    "trim.json": "bbbb9403248b7347e833d6de5f087c9ab1eec7e0",
+    "walkable.geojson": "851cdf34ed423db50d92067be5221c8d49fe7a2c"
+   },
+   "outputs": {
+    "decor.svg": "31d93b3050b1606abdab3d05b3000365b75e33ec",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

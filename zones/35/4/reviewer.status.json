@@ -132,6 +132,83 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1754",
+   "new_remarks": [
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "31d93b3050b1606abdab3d05b3000365b75e33ec",
+      "drawing.svg": "beb1cad7866efdf07b00815dc5a19045491311bf",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "9e765fadf95424b3b0db0fd2a8101bb32a5c9dd7"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "D-9",
+       "severity": "low",
+       "category": "design",
+       "title": "The lift machines are drawn otherwise than on 35/2"
+      }
+     ],
+     "remarks": {
+      "decorator:ticket-2026-12-31": "7d675382d705"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "decorator:ticket-2026-12-31": "7d675382d705"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f139621830078b4ad1f7032ec8f6572c27bf26e1",
+      "frame.json": "c096d20f7681b0b842b1a6a81541a60266e8812a",
+      "walkable.geojson": "851cdf34ed423db50d92067be5221c8d49fe7a2c"
+     },
+     "cartographer": {
+      "edges.geojson": "82040e45988d9f9c104c6155cd321148f7f84f39",
+      "features.geojson": "f139621830078b4ad1f7032ec8f6572c27bf26e1",
+      "frame.json": "c096d20f7681b0b842b1a6a81541a60266e8812a",
+      "trim.json": "bbbb9403248b7347e833d6de5f087c9ab1eec7e0",
+      "walkable.geojson": "851cdf34ed423db50d92067be5221c8d49fe7a2c"
+     },
+     "decorator": {
+      "decorator.feedback.json": "995cf9a3a192f4119c200646698c7774c3d39f3e",
+      "drawing.svg": "beb1cad7866efdf07b00815dc5a19045491311bf",
+      "edges.geojson": "82040e45988d9f9c104c6155cd321148f7f84f39",
+      "features.geojson": "f139621830078b4ad1f7032ec8f6572c27bf26e1",
+      "frame.json": "c096d20f7681b0b842b1a6a81541a60266e8812a",
+      "trim.json": "bbbb9403248b7347e833d6de5f087c9ab1eec7e0",
+      "walkable.geojson": "851cdf34ed423db50d92067be5221c8d49fe7a2c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -164,6 +241,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1754; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

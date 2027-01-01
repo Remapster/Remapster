@@ -259,6 +259,98 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1757",
+   "new_remarks": [
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ac08851a06f6af6b3c01039353d35d03398b0701",
+      "drawing.svg": "1b167a223e98b42323153d356328078d55f68d77",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "86c10c729d001065855562f826a5a5cd841657ac"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-4/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "A pointed spur where the slanted wall of a small room meets the corridor wall"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-4/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "The sides of the ramps end square in the open"
+      }
+     ],
+     "remarks": {
+      "cartographer:light-shafts-not-brown": "9ac9915c4dbf",
+      "decorator:no-drop-balconies": "6bf428fea86e",
+      "decorator:ticket-2026-12-31": "346cb999d3ca"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:light-shafts-not-brown",
+     "decorator:no-drop-balconies",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:light-shafts-not-brown": "9ac9915c4dbf",
+     "decorator:no-drop-balconies": "6bf428fea86e",
+     "decorator:ticket-2026-12-31": "346cb999d3ca"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+      "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+      "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "b9adea4415425a139ac656cd2373db18f5c83f8b",
+      "edges.geojson": "a3b1da6fb7ecd1820d65f7fb4db46284f906a6b5",
+      "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+      "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+      "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
+      "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+     },
+     "decorator": {
+      "decorator.feedback.json": "460e05d82053818f4e455c4c4a2e4e2574d0ca80",
+      "drawing.svg": "1b167a223e98b42323153d356328078d55f68d77",
+      "edges.geojson": "a3b1da6fb7ecd1820d65f7fb4db46284f906a6b5",
+      "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+      "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+      "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
+      "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -306,6 +398,21 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #1757; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
