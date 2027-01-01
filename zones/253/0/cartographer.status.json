@@ -64,6 +64,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "d513008ccbd9c875e4bf3ea2a73e1e0b4e7c0bd1",
+    "edges.geojson": "504ee41a5f39a8c7165e8453d03116fabe44696e",
+    "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+    "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+    "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c",
+    "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -265,13 +283,13 @@
     ]
    },
    "id": "k9-mouth",
-   "text": "svgq reach says the ink closes the mouth of this tunnel. It is narrow but open, and its lines are the approved original's, unchanged.",
+   "text": "The mouth of this tunnel is drawn about 7 px wide from line to line, 2 px wider than on the approved original, so that it reads as open (F006, ticket-2026-12-31). The true floor at its neck is narrower. This difference from the original is on purpose.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -293,8 +311,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "small-hollows-west",
-   "text": "Left out on purpose, as the remark small-hollows-out asks: the small hollows in the snow here have no line and no hole in the floor, though the ground still dips. Draw no pond, fill or other mark for them.",
    "applies_to": {
     "box": [
      568,
@@ -303,6 +319,8 @@
      1110
     ]
    },
+   "id": "small-hollows-west",
+   "text": "Left out on purpose, as the remark small-hollows-out asks: the small hollows in the snow here have no line and no hole in the floor, though the ground still dips. Draw no pond, fill or other mark for them.",
    "for": [
     "decorator",
     "reviewer"
@@ -312,8 +330,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "small-hollows-south",
-   "text": "Left out on purpose, as the remark small-hollows-out asks: the small hollows in the snow here have no line and no hole in the floor, though the ground still dips. Draw no pond, fill or other mark for them.",
    "applies_to": {
     "box": [
      792,
@@ -322,6 +338,8 @@
      1366
     ]
    },
+   "id": "small-hollows-south",
+   "text": "Left out on purpose, as the remark small-hollows-out asks: the small hollows in the snow here have no line and no hole in the floor, though the ground still dips. Draw no pond, fill or other mark for them.",
    "for": [
     "decorator",
     "reviewer"
@@ -331,8 +349,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "f9-end",
-   "text": "The lowest ridge tunnel that comes up from the south ends closed at 816,1193 here, on purpose: this zone has an end piece there (row 8 of the brief's table) and solid rock up to the tunnel at y 1172. On the original it runs through.",
    "applies_to": {
     "box": [
      806,
@@ -341,6 +357,8 @@
      1240
     ]
    },
+   "id": "f9-end",
+   "text": "The lowest ridge tunnel that comes up from the south ends closed at 816,1193 here, on purpose: this zone has an end piece there (row 8 of the brief's table) and solid rock up to the tunnel at y 1172. On the original it runs through.",
    "for": [
     "decorator",
     "reviewer"
@@ -426,6 +444,22 @@
    },
    "outputs": {
     "drawing.svg": "ec8a0ed59399ffcd49a401f433ce70b855f160f0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "d513008ccbd9c875e4bf3ea2a73e1e0b4e7c0bd1",
+    "edges.geojson": "504ee41a5f39a8c7165e8453d03116fabe44696e",
+    "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+    "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+    "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c",
+    "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+   },
+   "outputs": {
+    "drawing.svg": "879e5b0f7ef4a1259ed32ed859df170754578051"
    }
   }
  ]

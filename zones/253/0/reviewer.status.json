@@ -316,6 +316,93 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1719",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31",
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "81248b54fad93e61499736c51a6fa47670b86b7e",
+      "drawing.svg": "879e5b0f7ef4a1259ed32ed859df170754578051",
+      "labels.json": "3dbc3293e4bb356dd9dd3c61f884b172a73b3860",
+      "map.svg": "c1204074cf2b08e4a7dc328e58d24da25c39f9b7"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "F-9/d1",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "Hard tone seams on the flat top of Thousandfall Ridge"
+      }
+     ],
+     "remarks": {
+      "cartographer:small-hollows-out": "26bfc5e5a2e7",
+      "cartographer:ticket-2026-12-31": "010044b54fdc",
+      "decorator:ticket-2026-12-31": "0e92a0ae9f85"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:small-hollows-out",
+     "cartographer:ticket-2026-12-31",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:small-hollows-out": "26bfc5e5a2e7",
+     "cartographer:ticket-2026-12-31": "010044b54fdc",
+     "decorator:ticket-2026-12-31": "0e92a0ae9f85"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+      "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+      "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "d513008ccbd9c875e4bf3ea2a73e1e0b4e7c0bd1",
+      "edges.geojson": "504ee41a5f39a8c7165e8453d03116fabe44696e",
+      "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+      "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+      "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c",
+      "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+     },
+     "decorator": {
+      "decorator.feedback.json": "305503ccd70f284d4a2f14745e0aa22926fd8f58",
+      "drawing.svg": "879e5b0f7ef4a1259ed32ed859df170754578051",
+      "edges.geojson": "504ee41a5f39a8c7165e8453d03116fabe44696e",
+      "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+      "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+      "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c",
+      "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -373,6 +460,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #1719; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
