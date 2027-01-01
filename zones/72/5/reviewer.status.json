@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -251,7 +251,38 @@
     "decorator:camp-gates",
     "decorator:nyzul-isle-at-the-stair"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "3a642a261c6b4d5fe880d624c20e82bb8324091f",
+      "drawing.svg": "844b1f8faa56ce825dc519f9ea93b555af974e4f",
+      "labels.json": "70841e98a072e1cf5a2b609254308799a2ab2bca",
+      "map.svg": "c39b36a207f1b2b42dff43e71b5db07e709240ad"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "data",
+       "cell": "K-9/a1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Are the portals to Aht Urhgan Whitegate the platform the name points to?"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "90ed6d6eceb9",
+      "cartographer:upper-floor-columns": "819c998ebc0a",
+      "decorator:camp-gates": "bf32dd279b2e",
+      "decorator:no-drop-halls": "141c9491078a",
+      "decorator:nyzul-isle-at-the-stair": "eac227cee547",
+      "decorator:platform-stencil": "87b94e2128be",
+      "decorator:staging-point-name": "2488c7856767"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -262,7 +293,53 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:upper-floor-columns",
+     "cartographer:ticket-2026-12-31",
+     "decorator:no-drop-halls",
+     "decorator:platform-stencil",
+     "decorator:staging-point-name",
+     "decorator:camp-gates",
+     "decorator:nyzul-isle-at-the-stair"
+    ],
+    "remarks": {
+     "cartographer:upper-floor-columns": "819c998ebc0a",
+     "cartographer:ticket-2026-12-31": "90ed6d6eceb9",
+     "decorator:no-drop-halls": "141c9491078a",
+     "decorator:platform-stencil": "87b94e2128be",
+     "decorator:staging-point-name": "2488c7856767",
+     "decorator:camp-gates": "bf32dd279b2e",
+     "decorator:nyzul-isle-at-the-stair": "eac227cee547"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "200f6928a557ef2dc8988f5f04175f079d5b4c26",
+      "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+      "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "10737f9d317fb6b5792c49893f4a4f6a18ccea40",
+      "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+      "features.geojson": "200f6928a557ef2dc8988f5f04175f079d5b4c26",
+      "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+      "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+      "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+     },
+     "decorator": {
+      "decorator.feedback.json": "ddb88c8f628f402c0cd59065e67d55967115f686",
+      "drawing.svg": "844b1f8faa56ce825dc519f9ea93b555af974e4f",
+      "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+      "features.geojson": "200f6928a557ef2dc8988f5f04175f079d5b4c26",
+      "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+      "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+      "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -315,6 +392,16 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 4 started: regeneration ticket #1861; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
