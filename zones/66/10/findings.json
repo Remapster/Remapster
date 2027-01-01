@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "66/10",
- "next_id": 5,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -64,6 +64,37 @@
     "J-10": "cave corner and door _1uk open, clean"
    },
    "summary": "The four points of the zone review are done: 37 log bridges over the corner gullies, dashed sides on the three ways past the passages, the barred jar and seven conifers. The new shapes are clear of the lines, the ways are as open as before, and nothing else moved. No new finding."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:21Z",
+   "reviewed": {
+    "decor.svg": "01735f96ef80ef3521c95267d81c2e2b11d94e12",
+    "drawing.svg": "1592ff8fba658436621940680276966a78d45d42",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6bada340ed5189d5d0b2e0414156edfe67d8694a"
+   },
+   "coverage": {
+    "G-6": "The four log bridges of the hall lie between open line ends, with solid stubs to the wall: ticket fault 1 is still there. Banks and cave walls follow the height map.",
+    "H-6": "Four log bridges with the same open line ends and stubs. The cave bank ledge-258 ends free where the slope goes round it; the dead end is closed.",
+    "F-7": "Passage to 66/9 is open and fades out with dashed sides (F002, settled); the cave bend and its walls are clean. No bridge here.",
+    "G-7": "Five log bridges, along the west, south and east walls, lie between open line ends with stubs (ticket fault 1). The ramp at 872,858 is open on purpose; the tunnel east is open.",
+    "F-8": "Five log bridges with open line ends and stubs (ticket fault 1). Passage to 66/6 is open and dashed (F002, settled).",
+    "G-8": "Log bridges at the corners with open line ends and stubs (ticket fault 1). The ramp at 855,1046 is open; tree-4 stands just clear of its line.",
+    "H-7": "Three log bridges in the southwest corner with open line ends and stubs (ticket fault 1). Both straight tunnels are open; the cut-off ledge walk is a place people drop from, full lines kept.",
+    "I-7": "Six log bridges with open line ends and stubs (ticket fault 1). The way out to the east bend is open and clean.",
+    "H-8": "Six log bridges with open line ends and stubs (ticket fault 1). Tunnel north and way south are open; the terrace rims end free where they flatten.",
+    "I-8": "Log bridges at the north and southeast corners with open line ends and stubs (ticket fault 1). The way east is open, the terrace rim ends on a slope.",
+    "G-9": "The bend of the south tunnel is open from hall to hall, its walls are clean.",
+    "H-9": "The log bridge at 1049,1104 has the same open line ends and stubs (ticket fault 1). The gap with no log at 1074,1118 is right. Tunnel bend clean.",
+    "H-10": "The passage to 66/6 is open and fades with dashed sides (F002, settled); the tunnel is clean.",
+    "I-9": "Log bridges at 1188,1101 and 1168,1127 have open line ends and stubs (ticket fault 1). Door _1uj stands in an open tunnel.",
+    "J-9": "one-way-cave keeps about 2.5 px to the walls, but its right barb lies over the ledge and its glow fades about half of it (ticket fault 2). The jar is a mark of its own, _juq needs no opening.",
+    "I-10": "The tunnel and its dead end to the south are closed and clean.",
+    "J-10": "Door _1uk stands in an open tunnel; the bend is clean."
+   },
+   "summary": "The ways, banks and passages are right and the map reads well. Both faults of the ticket are still there, as no role has run: all 37 log bridges lie between open line ends, and the red arrow in the east cave reaches over its ledge. New: the two east halls have no ramp, yet no red arrow says that their banks lead down only."
   }
  ],
  "findings": [
@@ -385,6 +416,152 @@
    "title": "The big trees of the halls are drawn on 66/9 only",
    "text": "66/9 has a conifer at each of the big trunks that stand on the floor of its yards (tree-1 to tree-6). The same trees stand here and are not drawn, so the two maps look like different places. Trees that grow in the dungeon itself are drawn (L-09, Z-01). The height map shows trunks as small rings at about (859, 1014), (1026, 859), (1048, 1032), (1086, 894), (1093, 1077), (1154, 1095). Check each in 3D and draw it as on 66/9, clear of the lines round it.",
    "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "G-6/b3",
+   "box": [
+    781,
+    781,
+    1203,
+    1139
+   ],
+   "ids": [
+    "ledge-19",
+    "ledge-20",
+    "ledge-21",
+    "ledge-22",
+    "ledge-23",
+    "ledge-24",
+    "ledge-25",
+    "ledge-26",
+    "ledge-27",
+    "ledge-28",
+    "ledge-29",
+    "ledge-30",
+    "ledge-78",
+    "ledge-79",
+    "ledge-80",
+    "ledge-81",
+    "ledge-82",
+    "ledge-83",
+    "ledge-84",
+    "ledge-85",
+    "ledge-86",
+    "ledge-87",
+    "ledge-88",
+    "ledge-89",
+    "ledge-90",
+    "ledge-91",
+    "ledge-92",
+    "ledge-141",
+    "ledge-142",
+    "ledge-143",
+    "ledge-144",
+    "ledge-145",
+    "ledge-146",
+    "ledge-147",
+    "ledge-148",
+    "ledge-149",
+    "ledge-150",
+    "ledge-151",
+    "ledge-152",
+    "ledge-205",
+    "ledge-206",
+    "ledge-207",
+    "ledge-208",
+    "ledge-209",
+    "ledge-210",
+    "ledge-211",
+    "ledge-212",
+    "ledge-213",
+    "ledge-214",
+    "ledge-215",
+    "ledge-216",
+    "ledge-217",
+    "ledge-218",
+    "ledge-219",
+    "ledge-220",
+    "ledge-221"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The 37 log bridges lie between open line ends and have solid stubs to the wall",
+   "text": "The regeneration ticket asks for this. At each log bridge the ledge line stops on both sides, so the light floor lies between two open ends, and short solid stubs of the gully run from the bridge to the hall's wall. Example, floor-47 in G-6: ledge-t3a2ac ends at (876,796) and ledge-12 at (883,796), with nothing between them along the bridge's inner edge; ledge-19 and ledge-20 are the stubs at (876,789) and (883,789). The other maps of the zone close the bridge towards the hall, as 66/4 at (944,861) (F-07, Z-01). Right is: one solid ledge line along the inner edge of each bridge, the long side that faces the hall, which joins the two line ends there, such as (876,796) to (883,796); and the stubs between bridge and wall gone, so that the ledge walk runs on open along the wall. The stubs are the 56 short ledges in the ids, each 3 to 4 px long; no other ledge or wall goes. The short faint lines under the bridges on walls-hidden may stay (F-07). The bridges are floor-47 to floor-54, floor-113 to floor-122, floor-169 to floor-176 and floor-244 to floor-254. The gap without a log at (1074,1118) stays as it is. Also in: H-6, F-8, G-7, G-8, H-7, H-8, H-9, I-7, I-8, I-9.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "J-9/b4",
+   "box": [
+    1234,
+    1160,
+    1262,
+    1200
+   ],
+   "ids": [
+    "one-way-cave"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The red arrow in the east cave is too large for its place: its head reaches over the ledge",
+   "text": "The regeneration ticket asks to check it. Measured on the finished map, the arrow (72.8 by 26, K 0.65) keeps about 2.5 px or more to the walls, so that part of E-09 holds. But the head does not lie wholly on the lower level: its right barb ends at about (1255,1182), on the upper side of ledge-t46d28, which runs there at about (1255,1179). The glow fades about half of that short ledge, so the edge is hard to see. E-09 wants the head on the level people get to, with room around it, and the tail on the level they come from. Right is: a smaller arrow, K about 0.45 (50.4 by 18), turned a little to the northwest so that it crosses the ledge more squarely, with the whole head north of the line, the tail south of it and about 2 px free on both sides. The direction, from the south and east (-14) down to the north (-17.6), is right.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "decorator",
+   "cell": "I-7/a3",
+   "box": [
+    1100,
+    880,
+    1130,
+    910
+   ],
+   "ids": [
+    "ledge-ta1efb",
+    "ledge-t131d6"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The two east halls have no ramp, and no red arrow shows that their banks lead down only",
+   "text": "E-09 leaves the arrow out in a hall only where stairs or a ramp in the same hall lead back up. The two west halls have such a ramp, at (872,858) and (855,1046), and need none. In the northeast hall (ledge walk about -1, low floor about -9) and the southeast hall (about -7 and -15) the height map shows a sharp bank all the way round and no slope up to the ledge walk; the rims inside them are only low terraces at the foot. stops.geojson has these banks as drops, which answers the doubt in hall-banks-no-arrows. One small arrow in each of the two halls is enough, so nothing gets crowded. Places with room: across ledge-ta1efb at about (1120,895), and across ledge-t131d6 at about (1187,1087) in I-8, both from the ledge walk in the east down to the west, K about 0.4, clear of the trees. Also in: I-8.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

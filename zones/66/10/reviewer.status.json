@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -124,7 +124,52 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #1826",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "01735f96ef80ef3521c95267d81c2e2b11d94e12",
+      "drawing.svg": "1592ff8fba658436621940680276966a78d45d42",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6bada340ed5189d5d0b2e0414156edfe67d8694a"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "G-6/b3",
+       "severity": "medium",
+       "category": "design",
+       "title": "The 37 log bridges lie between open line ends and have solid stubs to the wall"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "J-9/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The red arrow in the east cave is too large for its place: its head reaches over the ledge"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "I-7/a3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The two east halls have no ramp, and no red arrow shows that their banks lead down only"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -169,6 +214,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1826; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
   }
  ]
 }
