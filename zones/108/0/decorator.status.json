@@ -39,6 +39,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "fcbeab003120f1169b2fe918d344f8fba7c09feb",
+    "drawing.svg": "7449af929e2d8a498ff458165312d20bcae65c7d",
+    "edges.geojson": "bbabc59b795e5b9e59d3241dbce605b55d49d829",
+    "features.geojson": "39e469d5ba22b7242047fef0b740c7defa1cceb3",
+    "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+    "trim.json": "b9f5c87745a44cb36ca52f97a60b64db7e2ba08d",
+    "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -88,17 +107,15 @@
     ]
    },
    "id": "windmills-and-crystal-ridge",
-   "text": "The 14 windmills and the crystal chains are not on the game map. They stand in the data and people walk round them; the remark crystal-ridges-as-chains asks for the chains. Rock stencils stand over the small rock outlines of the floorplan so that these do not read as holes.",
+   "text": "The 14 windmills and the crystal chains are not on the game map. They stand in the data and people walk round them; the remark crystal-ridges-as-chains asks for the chains. Rock stencils stand over the small rock outlines of the floorplan so that these do not read as holes. mill-8, mill-9 and mill-11 stand 8, 6 and 5 px south of their place in the data, so that their sails leave the road free (F003, remark ticket-2026-12-31).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2027-01-01"
   },
   {
-   "id": "crag-chain-to-the-crag",
-   "text": "The remarks crystal-ridges-as-chains and crystal-chain-walls begin the chain in J-7 at 1280, 882. The Crag in its new shape ends at about x 1257 there, so an opening of some 23 px was left, which looked like a way through. In the data and the 3D view the ridge is solid there. I added one point, 1258, 880, before the two given ones, so that the chain begins at the Crag. For the cartographer: wall-922 still begins at 1280; the same point at its start would put a wall under the whole chain.",
    "applies_to": {
     "box": [
      1252,
@@ -107,6 +124,8 @@
      892
     ]
    },
+   "id": "crag-chain-to-the-crag",
+   "text": "The remarks crystal-ridges-as-chains and crystal-chain-walls begin the chain in J-7 at 1280, 882. The Crag in its new shape ends at about x 1257 there, so an opening of some 23 px was left, which looked like a way through. In the data and the 3D view the ridge is solid there. I added one point, 1258, 880, before the two given ones, so that the chain begins at the Crag. For the cartographer: wall-922 still begins at 1280; the same point at its start would put a wall under the whole chain.",
    "for": [
     "cartographer",
     "reviewer"
@@ -150,6 +169,24 @@
    "outputs": {
     "decor.svg": "db9b51a0c178f5595182f10e970ade7ccc8ecb12",
     "labels.json": "a31f32ca9ded2dcd0dd1208f27863e13036195b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "fcbeab003120f1169b2fe918d344f8fba7c09feb",
+    "drawing.svg": "7449af929e2d8a498ff458165312d20bcae65c7d",
+    "edges.geojson": "bbabc59b795e5b9e59d3241dbce605b55d49d829",
+    "features.geojson": "39e469d5ba22b7242047fef0b740c7defa1cceb3",
+    "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+    "trim.json": "b9f5c87745a44cb36ca52f97a60b64db7e2ba08d",
+    "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+   },
+   "outputs": {
+    "decor.svg": "72fd488d61b4ca42262e5baf8ae52157e211041f",
+    "labels.json": "c7775c62582e597c7bdafc02ff89a89111b04d64"
    }
   }
  ]
