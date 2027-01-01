@@ -63,6 +63,70 @@
     "J-11": "South-east corner joined. Clean."
    },
    "summary": "The map is clean and easy to read: every hall, corridor and doorway is there, all corners join, and each way people walk is open. The lower hall is pale and closed off by its edge line, and the dais reads as a raised ring round a pit. Only two blemishes are left: two corner columns of the great hall are missing, and the foot of the dais ring has no shadow."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:39Z",
+   "reviewed": {
+    "decor.svg": "62dea2713236cd890949e15b7c7b0d7dd465f2f0",
+    "drawing.svg": "d6a19524091af625454ae1529c26106d45bcec5d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a400b470ce8c45791a2b8e0b4ad870374424b691"
+   },
+   "coverage": {
+    "H-6": "the shut double door bay, three sides closed, joins the hall wall",
+    "I-6": "disc with four large posts on its stepped plate, paper inside; west bay closed, corners join",
+    "I-5": "north hall's north wall, straight and closed, corner joins",
+    "J-5": "north-east corner of the north hall joins, nothing else",
+    "J-6": "disc plate with its ramp east; doorway to the east corridor open, 26 px",
+    "D-6": "north tip of the lower hall, pale, the two lines join in a point",
+    "E-6": "pale wall of the lower hall, straight, meets the great hall's wall",
+    "D-7": "pale arc, smooth; piers left out as handed on",
+    "E-7": "ring's top arc closed; column-lower-1 pale; shadow along the hall's edge but none at the ring (F002)",
+    "F-6": "north-west corner of the great hall joins; column-hall-1 clear of the wall",
+    "G-6": "column-hall-7 now stands in the corner, same size as column-hall-2, clear of both walls",
+    "F-7": "square plate with disc and four small posts, paper inside; hall edge whole",
+    "G-7": "east wall straight, column-hall-2 clear of it",
+    "K-6": "bend of the north-east corridor, doorway west open, three columns",
+    "L-6": "outer corner joins, column-north-4 clear of the wall",
+    "K-7": "west side of the doorway into the east hall, open",
+    "L-7": "east side of the same doorway, walls join, hall corner joins",
+    "G-8": "hall opens into the west corridor, no line across; column-hall-3 and -4 flank the way",
+    "H-8": "west corridor, four columns; door _k5w: way open 26 px, the tool's box only reaches into the frame; _k5x lies in the floor and needs no line",
+    "I-7": "south wall of the north hall, straight and closed, corner joins",
+    "J-7": "south-east corner of the north hall joins",
+    "I-8": "middle corridor: west doorway open, two columns, stairs begin, thin and pale",
+    "J-8": "stairs end, two columns, doorway _k5v to the east hall open",
+    "D-8": "pale arc and the ring's west side, full outline, two feet with columns; no shadow at the ring (F002)",
+    "E-8": "pit filled to its line, deck floor ends over it, upright piece clear of the deck, deck joins the hall",
+    "D-9": "pale arc goes on, smooth",
+    "E-9": "ring's south arc closed, column-lower-2 pale; shadow only along the hall's edge (F002)",
+    "F-8": "opening from the hall to the deck free of lines, both jambs join",
+    "F-9": "stepped plate with ramp north, disc and four large posts, paper inside; clear of the hall edge",
+    "G-9": "east wall straight, column-hall-5 clear of it",
+    "K-8": "west doorway open; square plate with paper disc and small posts, two columns",
+    "L-8": "east wall closed and straight, two columns clear of the plate",
+    "K-9": "south doorway's west side joins, way open",
+    "L-9": "south doorway's east side joins, hall corner joins",
+    "D-10": "south tip of the lower hall, pale, lines join",
+    "E-10": "pale south wall of the lower hall, straight, closed",
+    "F-10": "south-west corner joins; plate's foot and column-hall-6 clear of each other and the wall",
+    "G-10": "column-hall-8 now stands in the corner, same size as column-hall-5, clear of both walls",
+    "H-10": "bay of the south hall's shut door, closed on three sides",
+    "I-9": "north wall of the south hall, closed, corner joins",
+    "J-9": "north-east corner of the south hall joins",
+    "I-10": "disc like the one in I-6, paper inside, four large posts; west bay closed",
+    "J-10": "ramp east, doorway to the south-east corridor open",
+    "K-10": "bend of the south-east corridor, doorway west open, three columns, mirrors K-6",
+    "L-10": "outer corner joins, column-south-4 clear of the wall",
+    "I-11": "south wall of the south hall, straight, corner joins",
+    "J-11": "south-east corner of the south hall joins"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed: both corner columns are drawn like the other six. The second part is only a perhaps: this map's data does not say whether the five round platforms are teleporters, so they keep the paper colour, and the decorator asks the editors about one look with 77/7"
+   },
+   "summary": "The map is clean and easy to read: every hall, corridor and doorway is there, all corners join, and each way people walk is open. The two missing corner columns of the great hall are now drawn, so all eight stand along its walls. One blemish is left, for compose: the foot of the dais ring has no shadow."
   }
  ],
  "findings": [
@@ -82,7 +146,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two corner columns of the great hall are missing",
@@ -105,6 +169,13 @@
       "column-hall-7",
       "column-hall-8"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "column-hall-7 at (923, 797) and column-hall-8 at (923, 1251) have the size and line of the other six, lie on the round shafts of the texture and the posts of the height map, and are clear of the walls"
     }
    ]
   },
@@ -135,6 +206,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "still so: the height map has the ring at about 6 yalms over a floor near 0, and the map has no shadow along wall-te1dda, while the edge of the great hall beside it has one. It is for compose, or for an editor to accept"
     }
    ]
   }
