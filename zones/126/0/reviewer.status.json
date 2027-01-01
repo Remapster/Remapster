@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 2,
@@ -339,7 +339,29 @@
     "decorator:tower-hand-trace",
     "decorator:dynamis-name"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "1a6bae632a1c94f1b91f65cec702169c755bfc30",
+      "drawing.svg": "42050b670bb58c679c9e8785099793f1b99926ac",
+      "labels.json": "84383b60ea1792ab5c9be6ed5f6137f092183223",
+      "map.svg": "b04cd2273c42e159eaeaed7fd5a89ea2a1a06a49"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "94566b802609",
+      "cartographer:north-west-cave-covered": "2f6bbf4ab3bf",
+      "cartographer:south-cave-tunnel-covered": "aa56ccfad81e",
+      "decorator:crystal-ridges-as-chains": "9cadc9ea8085",
+      "decorator:dynamis-name": "695a7ff80103",
+      "decorator:tower-front-view": "679acbf5ca53",
+      "decorator:tower-hand-trace": "55c985d9619f"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -348,7 +370,53 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:north-west-cave-covered",
+     "cartographer:south-cave-tunnel-covered",
+     "cartographer:crystal-chain-walls",
+     "decorator:tower-front-view",
+     "decorator:tower-hand-trace",
+     "decorator:crystal-ridges-as-chains",
+     "decorator:dynamis-name"
+    ],
+    "remarks": {
+     "cartographer:north-west-cave-covered": "2f6bbf4ab3bf",
+     "cartographer:south-cave-tunnel-covered": "aa56ccfad81e",
+     "cartographer:crystal-chain-walls": "94566b802609",
+     "decorator:tower-front-view": "679acbf5ca53",
+     "decorator:tower-hand-trace": "55c985d9619f",
+     "decorator:crystal-ridges-as-chains": "9cadc9ea8085",
+     "decorator:dynamis-name": "695a7ff80103"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+      "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+      "walkable.geojson": "b47f6db00ab7f89d779f685e41a7fcf58a6829da"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "af9facb5d82017d9abd6f37a2d5bf4ccd6ba9cf6",
+      "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+      "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+      "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+      "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+      "walkable.geojson": "b47f6db00ab7f89d779f685e41a7fcf58a6829da"
+     },
+     "decorator": {
+      "decorator.feedback.json": "b2eb203f74a2d8b2edcdd77fc4d3ceb6fd35b928",
+      "drawing.svg": "42050b670bb58c679c9e8785099793f1b99926ac",
+      "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+      "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+      "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+      "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+      "walkable.geojson": "b47f6db00ab7f89d779f685e41a7fcf58a6829da"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -411,6 +479,16 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 5 started: regeneration ticket #2067; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }
