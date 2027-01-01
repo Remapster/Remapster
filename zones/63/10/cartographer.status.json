@@ -36,12 +36,47 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c8b11bcf0fc7d739717315a05894a94a117c855d",
+    "edges.geojson": "a6973c6e717e666dda7d9f2a985125e12ca35970",
+    "features.geojson": "818d2b7fe3268c9b520c1969b8ec237321abe721",
+    "frame.json": "3f090f8d04f2b34d83498a86308dc6969c9627b0",
+    "trim.json": "6cb16ff69923d379d75325fbc68a70ba6ffeb403",
+    "walkable.geojson": "4288120eb0f952e7a8986830ae309778b316813f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lava-pools",
-   "text": "F001: the 19 lava pools now have closed wall lines, wall-1 to wall-19, and the floor is cut out inside them. Decorator: take out the thin edges of lava-1 to lava-19, keep the ochre fill (rm-f-canopy) and fit it to these lines, as they differ a little from the texture. The rock inside wall-13 stays floor, without fill. The pools have no data-hole or data-pit mark on purpose: that would fill them brown. The five large pools are one shape, turned and moved, and so are the seven in the small caves. The arms of the large ones are drawn a little wider than they are, so that lava shows between the lines. The six small pools at the hall's walls are drawn up to the cave wall; in the data 1 to 3 px of rock lie between. The game map draws no pools.",
+   "id": "pool-openings",
+   "applies_to": {
+    "box": [
+     960,
+     974,
+     1138,
+     1088
+    ]
+   },
+   "text": "F002, ticket-2026-12-31: the two arms of the five large lava pools (wall-3, wall-4, wall-8, wall-9, wall-11) end earlier, so that the rocks inside open to the hall. The lines are 7 px apart there, at wall-3 from (992,986) to (992,993). The tip of the lower arm also stands back from the neck between the two rocks, now about 5 px wide. Decorator: fit the fills of lava-1 to lava-5 to the new lines; nothing else of the pools changed. Reviewer: one arm ends about 3 px before the lava does in the texture, on purpose, and drops lists that spot on some of the pools.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      768,
@@ -50,6 +85,8 @@
      1280
     ]
    },
+   "id": "lava-pools",
+   "text": "F001: the 19 lava pools now have closed wall lines, wall-1 to wall-19, and the floor is cut out inside them. Decorator: take out the thin edges of lava-1 to lava-19, keep the ochre fill (rm-f-canopy) and fit it to these lines, as they differ a little from the texture. The rock inside wall-13 stays floor, without fill. The pools have no data-hole or data-pit mark on purpose: that would fill them brown. The five large pools are one shape, turned and moved, and so are the seven in the small caves. The arms of the large ones are drawn a little wider than they are, so that lava shows between the lines. The six small pools at the hall's walls are drawn up to the cave wall; in the data 1 to 3 px of rock lie between. The game map draws no pools.",
    "for": [
     "decorator",
     "reviewer"
@@ -59,8 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lava-seams",
-   "text": "The straight traced lines across the tunnels and halls, on multiples of 64 px or 32 px, are edges of the lava sheets under the rock. They are left out on purpose; the ways are open there.",
    "applies_to": {
     "box": [
      768,
@@ -69,6 +104,8 @@
      1280
     ]
    },
+   "id": "lava-seams",
+   "text": "The straight traced lines across the tunnels and halls, on multiples of 64 px or 32 px, are edges of the lava sheets under the rock. They are left out on purpose; the ways are open there.",
    "for": [
     "reviewer"
    ],
@@ -88,8 +125,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-dead-end",
-   "text": "The small cave here ends in rock on all sides, seen in 3D: a dead end, no passage.",
    "applies_to": {
     "box": [
      972,
@@ -98,6 +133,8 @@
      1270
     ]
    },
+   "id": "south-dead-end",
+   "text": "The small cave here ends in rock on all sides, seen in 3D: a dead end, no passage.",
    "for": [
     "reviewer"
    ],
@@ -106,8 +143,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "sunken-floor",
-   "text": "The floor of the south-east ring and of the small west chamber at (864,1150) dips 2 to 3 yalm in slopes. The walkable floor goes on across them, so they have no ledge.",
    "applies_to": {
     "box": [
      1168,
@@ -116,6 +151,8 @@
      1258
     ]
    },
+   "id": "sunken-floor",
+   "text": "The floor of the south-east ring and of the small west chamber at (864,1150) dips 2 to 3 yalm in slopes. The walkable floor goes on across them, so they have no ledge.",
    "for": [
     "reviewer"
    ],
@@ -153,6 +190,22 @@
    },
    "outputs": {
     "drawing.svg": "50eb5f68f4527efd98aa523dd924ece8c4d827de"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c8b11bcf0fc7d739717315a05894a94a117c855d",
+    "edges.geojson": "a6973c6e717e666dda7d9f2a985125e12ca35970",
+    "features.geojson": "818d2b7fe3268c9b520c1969b8ec237321abe721",
+    "frame.json": "3f090f8d04f2b34d83498a86308dc6969c9627b0",
+    "trim.json": "6cb16ff69923d379d75325fbc68a70ba6ffeb403",
+    "walkable.geojson": "4288120eb0f952e7a8986830ae309778b316813f"
+   },
+   "outputs": {
+    "drawing.svg": "a9b0c2926505bbf8c79266dc96891a255453392c"
    }
   }
  ]

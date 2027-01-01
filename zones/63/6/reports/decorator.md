@@ -1,11 +1,12 @@
-# Decorator, map 63/6, round r2
+# Decorator, map 63/6, regeneration ticket, round r0
 
 The decor is the lava in the 16 pools. There are no labels.
 
-## Findings
+## Changed
 
-- F003, fixed: the seven small pools have the ochre lava. The rocks in the three rings stay free.
-- F005, fixed: the nine larger pools have it too. The gorge has nothing from me.
+- ticket-2026-12-31: the cartographer has drawn an outline round the rock in each of the three ring pools (wall-43, wall-44, wall-45). The inner edge of the lava there (lava-pit-10, lava-pit-11, lava-pit-14) was up to 2 px off these lines; it now has the same points. The rocks stay bare.
+
+Nothing else is changed. There are no open findings and no remarks for the decorator.
 
 ## The rest, as before
 
@@ -13,12 +14,10 @@ The decor is the lava in the 16 pools. There are no labels.
 - Water: none.
 - Landmarks: the lava pools and the rock pillar at 1024,960 are the only ones on the game map.
 - Stairs: none. The slopes at the chasms have no lines across them in the texture, so they are ramps.
-- One-way arrows: none. The drops found are the gorge and the pools.
-
-No remarks to answer.
+- One-way arrows: none. The drops found in the earlier run are the gorge and the pools.
 
 ## Unsure
 
-- I followed the text of the findings for the look of 63/2 and 63/4; those maps are not in this folder, so I could not compare.
-- The rocks in the three rings are about 8 px wide and have no line, so they are faint at full-map size.
+- The rocks are about 7 px wide. With the 3 px line only a small light spot, about 4 px wide, stays inside. It reads as a rock in the preview at double size; at full-map size it is small.
+- The outlines on 63/2 are not in this folder, so I could not compare the look.
 - The two smaller rocks in each of the eight pools beside the causeways are left out, as on the game map.
