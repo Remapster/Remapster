@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -119,7 +119,41 @@
    "new_remarks": [
     "decorator:mesh-marks-at-edges"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "78fe6fe6f4f5bd97559b2c93daf1e71816e120dc",
+      "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "85c70530aefc1acbce19b04b4aef0a18eacbbcf7"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "J-5/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Some net marks cover part of the shore line and thin it to a hairline"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "J-5/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "Six free ends of fences and ruined walls are cut off square"
+      }
+     ],
+     "remarks": {
+      "decorator:mesh-marks-at-edges": "f461306dd4b9",
+      "decorator:wood-round-the-arena": "e98bf21fb6e0"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -128,7 +162,42 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:wood-round-the-arena",
+     "decorator:mesh-marks-at-edges"
+    ],
+    "remarks": {
+     "decorator:wood-round-the-arena": "e98bf21fb6e0",
+     "decorator:mesh-marks-at-edges": "f461306dd4b9"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "13d909f38288c79f3752000bb251451af8be856f",
+      "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+      "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+     },
+     "cartographer": {
+      "edges.geojson": "8efd2d4c86de50529e9e62309f19228d3ec1dcba",
+      "features.geojson": "13d909f38288c79f3752000bb251451af8be856f",
+      "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+      "trim.json": "3c399da7d5d0146a8e50e57614ad14bfa4beff34",
+      "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+     },
+     "decorator": {
+      "decorator.feedback.json": "b0a2b3965e17407a4f0937e23c70cba63f29bbed",
+      "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287",
+      "edges.geojson": "8efd2d4c86de50529e9e62309f19228d3ec1dcba",
+      "features.geojson": "13d909f38288c79f3752000bb251451af8be856f",
+      "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+      "trim.json": "3c399da7d5d0146a8e50e57614ad14bfa4beff34",
+      "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -156,6 +225,16 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 2 started: regeneration ticket #1938; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

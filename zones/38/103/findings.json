@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "38/103",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -109,6 +109,64 @@
     "I-12": "unchanged: arcade, brick corner and rim are right; the column at 1123,1517 is missing (new finding at I-11)"
    },
    "summary": "The five floating grounds are true in shape and closed all round. The small ruins now read as open, and the south-east ground shows its columns. Only a few columns on the south ground are still missing."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T07:41Z",
+   "reviewed": {
+    "decor.svg": "78fe6fe6f4f5bd97559b2c93daf1e71816e120dc",
+    "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "85c70530aefc1acbce19b04b4aef0a18eacbbcf7"
+   },
+   "coverage": {
+    "I-3": "mesh-20 sits on the north shore, cut clean at the wall line, points outward; clean",
+    "J-3": "two bare trees on the floor, edge line whole; no mark here, as asked; clean",
+    "I-4": "mesh-16 lies along the west shore outside the floor; small ruin open on all four sides; clean",
+    "F-4": "two bare trees at the north rim, edge closed; clean",
+    "E-5": "mesh-22 follows the south-west shore of the tip, outside the floor; clean",
+    "F-5": "mesh-21 fills the notch north of the small ruin, a sliver of paper stays in its corner at (792,636), which is fine; small ruin open",
+    "G-4": "north bay with its neck open, edge whole, trees free of each other; clean",
+    "G-5": "the opening keeps the land's colour and a closed edge; mesh-24 hangs on the south shore outside the floor; clean",
+    "J-4": "trees in a loose group, graves and the two columns readable, mesh-19 starts at the east shore; clean",
+    "I-5": "west spur closed all round and open to the ground; clean",
+    "H-5": "east shore and tail closed, drawn whole; clean",
+    "G-6": "mesh-23 sits in the bay of the south tail, outside the floor; tree and edge clean",
+    "H-6": "tip of the south-east tail closed; mesh-24 ends just west of it without covering the line; clean",
+    "J-5": "fences leave ways on both sides; mesh-17 and mesh-18 hang on the south shore, apart from each other; the shore line thins under mesh-17 (see findings)",
+    "K-5": "mesh-19 stands on the east shore, outside the floor; tail closed; clean",
+    "K-6": "tip of the tail closed, mesh-18 ends just beside it; clean",
+    "F-7": "mesh-06 in the north bay and mesh-07 on the west shore, both outside the floor; the shore line thins under mesh-07 (see findings); small ruin open",
+    "G-7": "north rim and bay closed, trees clear of each other; clean",
+    "F-8": "mesh-08 stands along the west shore outside the floor; line thins beside it (see findings)",
+    "G-8": "trees in a loose group on the floor; mesh-10 begins in the bay at the east; clean",
+    "H-8": "east lobe closed, two trees on it; mesh-10 fills the notch under it, outside the floor; clean",
+    "I-7": "north tip and west side closed, no mark here, as asked; clean",
+    "J-7": "small ruin open; mesh-05 fills the notch east of it, the shore line thins under its foot (see findings)",
+    "I-8": "mesh-01 sits on the west shore outside the floor; four columns on the floor; clean",
+    "J-8": "the large opening keeps the land's colour and a closed edge, columns and wall-9 leave the ways free; clean",
+    "K-8": "mesh-04 stands along the east shore outside the floor, mirrored as asked; clean",
+    "F-9": "mesh-09 sits on the west side of the south tail, mirrored as asked, outside the floor; clean",
+    "G-9": "east shore closed, two trees on the floor, ways free; clean",
+    "F-10": "tail of the west ground closed; clean",
+    "G-10": "north-west tip of the south ground closed; mesh-11 and mesh-15 begin on either side of it; clean",
+    "I-9": "mesh-02 in the bay west of the south spur, outside the floor; clean",
+    "J-9": "mesh-03 under the south-east shore, outside the floor; five columns leave the ways free; clean",
+    "I-10": "end of the south spur closed; clean",
+    "J-10": "corner of the south spur closed; clean",
+    "H-10": "mesh-15 on the north shore outside the floor, 8 px clear of the next mark; clean",
+    "G-11": "mesh-11 on the west shore outside the floor; clean",
+    "H-11": "small ruin open; mesh-14 fills the notch east of it, outside the floor; the brick walls read as a ruin; clean",
+    "I-11": "east lobe closed; pillar-26 and pillar-27 stand in the row with pillar-8, as F003 asked; clean",
+    "H-12": "mesh-12 along the west shore outside the floor; pillar-29 and pillar-31 on the floor, ways free; clean",
+    "I-12": "arcade columns leave the ways open, pillar-28 and pillar-32 added; wall-14 ends cut off square (see findings)",
+    "H-13": "south lobe closed, pillar-30 on its floor; the shore line beside mesh-13 thins (see findings)"
+   },
+   "remarks": {
+    "decorator:mesh-marks-at-edges": "followed"
+   },
+   "summary": "The five floating grounds are true in shape, closed all round and easy to read. All 24 net marks stand on the shores as the remark asks, outside the floor and clear of each other, and the missing columns of the south ground are drawn. Only two blemishes in the line work are left, both for compose."
   }
  ],
  "findings": [
@@ -247,7 +305,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Five tall columns of the south ground are missing",
@@ -275,6 +333,82 @@
       "pillar-31",
       "pillar-32"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five columns stand at the named places as pillar-26 to pillar-30, in the same small square as pillar-8. The two extra ones, pillar-31 and pillar-32, sit on column marks or columns seen in 3D, and leave the ways free."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "J-5/d4",
+   "box": [
+    1305,
+    672,
+    1352,
+    714
+   ],
+   "ids": [
+    "mesh-18",
+    "mesh-17",
+    "mesh-05",
+    "mesh-08",
+    "mesh-13",
+    "mesh-06"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Some net marks cover part of the shore line and thin it to a hairline",
+   "text": "The marks lie on top of the wall line, so where the foot of a mark reaches over the line it hides most of its width. The shore is 3 px wide beside the mark and under 1 px at (1329,692) by mesh-18. The same shows at (1236,692) by mesh-17, (1300,948) by mesh-05, (830,1025) by mesh-08, (1084,1605) by mesh-13 and (780,876) by mesh-06. The places and turns of the marks are those of the remark and stay. Right would be the wall line on top of the marks at its full width, as W-04 has it where a lighter line meets a wall. Also in: F-7, F-8, J-7, H-13.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "J-5/c3",
+   "box": [
+    1278,
+    600,
+    1318,
+    671
+   ],
+   "ids": [
+    "wall-3",
+    "wall-5",
+    "wall-6",
+    "wall-9",
+    "wall-14"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Six free ends of fences and ruined walls are cut off square",
+   "text": "These ends stand free and keep their full width up to a square cut: the south end of wall-3 (1281,644), the south end of wall-5 (1289,668), the east end of wall-6 (1314,655), the south end of wall-9 (1309,1001), and both ends of wall-14 (1124,1531) and (1115,1555). Their other free ends, and those of wall-11 to wall-13, narrow as W-10 asks. The plain lines in the drawing are right. Right would be the same narrowing to half the width at these six ends; the line or column beside each does not join it. Also in: J-8, I-12.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
