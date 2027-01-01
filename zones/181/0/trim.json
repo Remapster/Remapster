@@ -1,0 +1,40 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "hall",
+   "why": "the one storey of the map: entrance hall, corridor, pillared chamber and the corridor behind it, all under one ceiling",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "h": [
+      4,
+      8
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "ceiling, vaults and upper walls over the whole way (they begin 4 to 5 yalm over the floor)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      228,
+      212.5,
+      234.5,
+      232
+     ],
+     "h": [
+      8,
+      17
+     ],
+     "why": "tops of the three wall ornaments (r_mark03, r_mark02) beside and over the first gate, 3 to 10 yalm over the floor with no way up"
+    }
+   ]
+  }
+ ]
+}

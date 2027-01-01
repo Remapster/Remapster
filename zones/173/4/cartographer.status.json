@@ -41,30 +41,47 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "867ece5919120b092621485b00b28c0b1788c33b",
+    "edges.geojson": "139144c75710a3cb68498aaaeca4cc9d88bdc49c",
+    "features.geojson": "e3539ea33dbdfeb315740fd5d6633922c4904c29",
+    "frame.json": "c2d99a757f55db9e6323cf39f6b0ec6ed3afda38",
+    "trim.json": "848a553b252bf3d9f246edd44315183e821ae30b",
+    "walkable.geojson": "d6f31130637402b5af9a6b463b6d74e4c5dd1305"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "chasm-pits",
+   "id": "chasm-ponds",
    "applies_to": {
     "box": [
      1000,
-     910,
-     1046,
-     1008
+     896,
+     1050,
+     1026
     ]
    },
-   "text": "wall-1 and wall-2 are the two pits across the big chamber, about 7 yalm deep, with no floor people walk at the bottom. They now carry data-pit (W-12), so compose fills them up to the line. For F001: take out the decor fills chasm-north and chasm-south, and add no other fill. The ground between the pits is the rock bridge people walk over. The cleft running on under the rock to the north and south is not drawn.",
+   "text": "wall-1 at (1022,935) and wall-2 at (1026,986) are the edges of two ponds, not pits (hollows-with-water, W-12): the floor data has deep water at the bottom of both. Decorator: fill each with the pond colour, rm-f-pond (S-03), right up to its line. The outlines are wall-1: 1018,917 1029,917 1035,929 1034,942 1037,948 1032,952 1015,952 1006,937 1009,923; wall-2: 1018,968 1030,968 1041,979 1041,987 1039,998 1032,1002 1019,1003 1013,995 1014,980 1011,972. compose no longer fills them. This takes back the older handoffs chasm-pits (cartographer) and chasm (surveyor), which call them dry pits or holes and ask for no fill. On purpose (pit-meets-wall) the chamber walls end on the rims, at (1009,923), (1029,917), (1019,1003) and (1039,998): behind the ponds is a steep bank and no floor, though the walkable data has some there. The only way past is the ground between the two ponds. The cleft running on under the rock to the north and south is not drawn; the brief's hollows at (1032,901) and (1016,1020) are that cleft.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "south-pools",
    "applies_to": {
     "box": [
      840,
@@ -73,6 +90,7 @@
      1208
     ]
    },
+   "id": "south-pools",
    "text": "F002: wall-10, wall-12 and wall-14 are now open shore lines that end on the chamber wall; the wall is the rest of each pool's edge, and the floor is cut along the shore. The water fills need these closed outlines. water-pool-10: 852,1155 857,1149 863,1150 866,1164 863,1171 857,1174 850,1172 844,1166. water-pool-12: 877,1187 880,1180 879,1169 887,1171 895,1178 910,1178 914,1183 920,1188 918,1196 913,1201 908,1197 897,1196 889,1201 877,1199. water-pool-14: 937,1177 931,1178 926,1175 926,1165 931,1158 941,1156 945,1161 945,1166. On purpose the water covers the rock bank between it and the wall, up to 9 px at pool 10 and 4 px at pool 14, and the coral shelf in pool 12.",
    "for": [
     "decorator",
@@ -83,7 +101,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pools",
    "applies_to": {
     "box": [
      660,
@@ -92,6 +109,7 @@
      1200
     ]
    },
+   "id": "pools",
    "text": "The 23 thin lines of class rm-s-water_edge are the edges of the shallow dark pools, cut out of the floor on purpose. Fill each with water, and draw no second edge. S-04 gives pond edges to the decorator; they stay in the drawing because F002 asks for them here. Where a coral shelf hangs over a pool the outline is simplified. Four at the east end, each beside a shelf (near (1379,920), (1402,906), (1396,1019) and (1316,1019)), follow the dark patch in the texture and are larger than the water in the data. The game map shows only the pool at the south end.",
    "for": [
     "decorator",
@@ -102,7 +120,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "open-ends",
    "applies_to": {
     "box": [
      620,
@@ -111,6 +128,7 @@
      962
     ]
    },
+   "id": "open-ends",
    "text": "Both passages, to 173/2 at (640,960) and to 173/1 at (1152,832), are open. The floor beyond, up to y 910 and y 800, is context and ends where the game map ends it. The tunnels do run on behind the cut in the geometry of the zone; the note of the last run that nothing stands there was wrong.",
    "for": [
     "decorator",
@@ -176,6 +194,22 @@
    },
    "outputs": {
     "drawing.svg": "6c5a29aa4fbda71a40e20dbd26d9b4a3f005679f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "867ece5919120b092621485b00b28c0b1788c33b",
+    "edges.geojson": "139144c75710a3cb68498aaaeca4cc9d88bdc49c",
+    "features.geojson": "e3539ea33dbdfeb315740fd5d6633922c4904c29",
+    "frame.json": "c2d99a757f55db9e6323cf39f6b0ec6ed3afda38",
+    "trim.json": "848a553b252bf3d9f246edd44315183e821ae30b",
+    "walkable.geojson": "d6f31130637402b5af9a6b463b6d74e4c5dd1305"
+   },
+   "outputs": {
+    "drawing.svg": "35e48028762e3ecc1d3a20fc6cffb1a41b4f5afe"
    }
   }
  ]

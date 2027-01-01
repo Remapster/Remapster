@@ -1,27 +1,23 @@
-# Report, 167/16 Bostaunieux Oubliette, r0
+# Report, 167/16 Bostaunieux Oubliette, r0 of the run of 2026-12-31
 
-No remarks and no findings were open.
+One remark was new, no findings were open. The rest of the drawing is unchanged.
 
-## Done
-- Drew the whole map as laid floor with built walls, in ten areas. The walls are ruled along the floor edges, and the broken traced lines of the corridors are joined into long ones. Lines that follow a traced line carry its id.
-- Added the walls beside both stairways, which the tracer lacks. The ways to West Ronfaure and to 167/17 are open and run on a little.
-- Drew the door frames at the slanting chamber mouths, at their true width.
-- Drew the four basins, the three pits of the crossing room and six small pits in the wide halls as pits (W-12).
-- Main floor height 0: this report said in r0 that it was set, but my last rebuild of the drawing had wiped it. It is set now, in r1.
+## Remarks
+- hollows-with-water, done: `data-pit` is off all 13 closed lines it names (three in the crossing room, six in the two wide halls, four in the chambers). Their place and size are as before and there is no floor inside. compose fills none of them brown now. The handoff tells the decorator to fill each with `rm-f-pond`, and the old entry about dry pits is taken back.
 
-## r1
-- F002, fixed: 26 cross walls with their doorways added in the halls and corridors. I had missed them in r0.
-- F001, refused: no setting of mg tone gives the stairways a tone of their own. compose lays one tone over the whole connected floor. Eight settings were tried.
+## Handoff
+- `dry-pits` is now `basins-are-ponds`; the entries on the crossing room and the halls say ponds.
+- `flat-tone` is corrected: compose has two tones since F003.
+- `gutters-left-out` now asks the editor about the gutters with shallow water, see below.
 
-## Moved or left out on purpose
+## Left out on purpose, as before
 - Corner nooks of the square rooms (about 2 yalm), pilasters, drain outlets and grates.
-- The gutters in the corridors and square rooms, though some are 2 yalm deep: too narrow for two lines.
-- The crossing room's pits reach the walls, and the walkways between them are about 2 px wider than in the data.
+- The gutters in the corridors and square rooms: too narrow for two lines.
 
 ## Unsure
-- Basins as pits: the data flags water there. The round chamber's basin looks dry in 3D; the other three were judged by the same depth and texture.
-- The six hall pits are not on the game map and are small; the smallest are almost only line. They can go if they distract.
-- The 2 yalm gutters in the two square rooms are drops by W-05, left out for legibility.
+- The brief's table of hollows with water also lists the gutters of the square rooms at (1056, 1056) and (1184, 1056), with shallow water 2 yalm down. W-12 asks for a pond at each hollow of that table, but the remark names only the 13 deep basins. The gutters are 3 px wide, so an edge on both sides would cover them. Left undrawn; the editor should say.
+- The smaller pond of each pair in the halls is 6 by 4 px, so almost no pond colour will show in it.
+- Until the decorator has filled the ponds, they show as bare paper in the preview.
 
 ## Checks
-- reach: OK. lint: 33 loose ends, the 12 door frames of the chambers and 21 ends at the new doorways, and 6 stubs, the short sides of the hall walls; all are meant. doors: 25 without a line, all trap doors, lids or lifts in the floor. drops: what is left is gutters, sunken room floors and steps at the mouths.
+- reach: OK. lint: 33 loose ends and 6 stubs, as in the last run: door frames and doorway ends, all meant. doors: 25 without a line, all trap doors, lids or lifts in the floor. drops: 28 (21 in the last run), at the same kinds of place, now listed in shorter pieces: gutters, sunken room floors and steps at the mouths.

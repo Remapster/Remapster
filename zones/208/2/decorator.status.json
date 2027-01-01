@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,22 +33,29 @@
     "trim.json": "5a909047e6bd49f98b8bb88257cf93d21ce7cb04",
     "walkable.geojson": "672890b8ecd9d6cbc069b4afe5b2e80bd1c2da31"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d1842e1ca4ce3d38070026e8ea3e4c7cfcd1c95a",
+    "edges.geojson": "b7f190796b55000cc190bd9abd80dc0ab6faaf1d",
+    "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+    "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+    "trim.json": "5a909047e6bd49f98b8bb88257cf93d21ce7cb04",
+    "walkable.geojson": "123936eccfabd40ed5e180b25a72703f1efb640e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "decor-empty",
-   "text": "decor.svg has no shapes on purpose. The game map shows no landmark, water or stairs on this map. The climbs, such as the corridor corner at J-9, have no lines across them in the texture, so they are ramps and stay plain floor (F-08).",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "basin-dry",
-   "text": "The data flags water in the basin at G-14. The 3D view shows a dry earth floor, and the game map draws nothing there. No water is drawn; it stays the cartographer's pit.",
+   "id": "pond-g14-filled",
    "applies_to": {
     "box": [
      856,
@@ -57,22 +64,33 @@
      1828
     ]
    },
+   "text": "The basin at G-14 is filled with the pond colour, rm-f-pond, up to the cartographer's line wall-t305da (remark hollows-with-water, W-12, S-03). That line is its edge, so the decor adds none. The 3D view shows bare ground there and the game map draws nothing: both are known and say nothing against the water. This takes back the older handoff basin-dry. The pond has no label, as no file here names it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "decor-only-pond",
+   "text": "The pond at G-14 is the only shape in decor.svg, on purpose. The game map shows no landmark, water or stairs on this map. The climbs, such as the corridor corner at J-9, have no lines across them in the texture, so they are ramps and stay plain floor (F-08).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   },
   {
    "id": "pit-rims-no-arrow",
-   "text": "The rims of the two sand bowls at E-11 and M-9 have no red arrow: each is drawn open where the slope is gentler, so the ledge is not the only way in or out, and the trap floor inside gets none (E-09, R-07).",
+   "text": "The rims of the two sand bowls at E-11 and M-9 have no red arrow, as a pit gets none (E-09) and a trap floor is plain floor (R-07). At M-9 the walker of stops.geojson finds a way back up. At E-11 it finds none, and the height map is about as steep in the gap of the rim as people can climb, so whether they get out there is open.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -91,6 +109,23 @@
    "outputs": {
     "decor.svg": "e9760217eef8e381f35791da9e8f1d1ac94de459",
     "labels.json": "efb141e941aa99676e1303d1e4fafbe212d6e769"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d1842e1ca4ce3d38070026e8ea3e4c7cfcd1c95a",
+    "edges.geojson": "b7f190796b55000cc190bd9abd80dc0ab6faaf1d",
+    "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+    "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+    "trim.json": "5a909047e6bd49f98b8bb88257cf93d21ce7cb04",
+    "walkable.geojson": "123936eccfabd40ed5e180b25a72703f1efb640e"
+   },
+   "outputs": {
+    "decor.svg": "bd6188ac7174b631c6bf87a6ad360d04ece1eead",
+    "labels.json": "1079a9d9ff7287b94023e3d92315a6b1fdc51e2d"
    }
   }
  ]

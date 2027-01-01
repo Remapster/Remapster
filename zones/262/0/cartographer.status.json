@@ -59,6 +59,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c4ae501f4d7afea5af8eda462dae991fa862f8b9",
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "bc7d75d0d26ded6f46dc29c20c24f11fc146d480"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -168,14 +186,52 @@
     ]
    },
    "id": "sand-clearing-added",
-   "text": "The sand clearing and its path are real floor that the game map leaves out (it has trees there). Keep trees off it. The shaft at its south end (828,1486) drops to about -7 yalms and leads to no known floor: it is marked as a pit.",
+   "text": "The sand clearing and its path are real floor that the game map leaves out (it has trees there). Keep trees off it. The hollow at its south end (828,1486) is a pond, see pond-sand-clearing.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     818,
+     1475,
+     838,
+     1495
+    ]
+   },
+   "id": "pond-sand-clearing",
+   "text": "The hollow at (828,1485) holds deep water in the floor data, so it is a pond and no pit (remark hollows-with-water, W-12). Decorator: fill it with the pond colour, rm-f-pond (S-03), up to its closed line wall-101: M822,1484 L824,1480 L828,1479 L832,1480 L834,1484 L833,1491 L823,1491 Z. The line has no mark any more and there is no floor inside. This takes back what older handoffs say of a dry shaft or pit there; the 3D view and the texture do not show the water.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     586,
+     706,
+     1340,
+     1380
+    ]
+   },
+   "id": "puddles-are-floor",
+   "text": "The small hollows in the brief's table (2 to 18 square yalms, such as (1100,1290), (1031,1294), (799,793)) lie inside the drawn paths and stay plain floor, without an edge or a gap. In the pictures I looked at they are puddles at the side or end of a path, 3 to 10 px long, and their water lies about level with the path; walls round each would clutter the narrow ways. Water drawn there would be hidden under the floor. All larger hollows of the table lie clear of the floor, in the rivers, but for the pond at (828,1485).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -215,7 +271,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "palm-bridges",
    "applies_to": {
     "box": [
      568,
@@ -224,6 +279,7 @@
      1320
     ]
    },
+   "id": "palm-bridges",
    "text": "Ten felled palms lie over the river as narrow bridges, two at each of the five crossings (H-7, G-6, G-9/G-10, I-10, E-8), drawn as the remark palm-bridges asks: floor-17 to floor-26, 6 px wide, with a thin line (rm-s-detail, wall-102 to wall-121) along each side, 4 px of free floor between them. Their ends are open on purpose. The river runs on under them, so let the water pass through; keep stencils, labels and arrows off them.",
    "for": [
     "decorator",
@@ -234,11 +290,11 @@
    "at": "2026-12-31"
   },
   {
-   "id": "lands-north",
-   "meant": true,
    "applies_to": {
     "feature": "z7a0"
    },
+   "id": "lands-north",
+   "meant": true,
    "text": "The palm bridges at G-6 and H-7 join the three lands in the north and north-east, with the exit z7a0. The rivers part them from the lands with the other three exits, and no palm lies between the two groups: people go by boat. No mistake.",
    "for": [
     "decorator",
@@ -249,7 +305,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "lands-south",
    "applies_to": {
     "box": [
      550,
@@ -258,6 +313,7 @@
      1427
     ]
    },
+   "id": "lands-south",
    "text": "The palm bridges at E-8, G-9/G-10 and I-10 join the four lands in the west, south-west, south and south-east, with the exits z7a2, z7a4 and z7a6.",
    "for": [
     "decorator",
@@ -328,6 +384,22 @@
    },
    "outputs": {
     "drawing.svg": "41c25d7d1fa707d63298d6f2cdb5310be907a5cc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c4ae501f4d7afea5af8eda462dae991fa862f8b9",
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "bc7d75d0d26ded6f46dc29c20c24f11fc146d480"
+   },
+   "outputs": {
+    "drawing.svg": "1d5f6158d568f1c39bcd5c8e3382378642f56c58"
    }
   }
  ]

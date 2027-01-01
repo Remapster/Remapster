@@ -327,6 +327,106 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1403",
+   "new_remarks": [
+    "cartographer:hollows-with-water"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2af895d929e3178855cdaf3f0d2e5ad72262f963",
+      "drawing.svg": "6f1a1ac9c67706710d22646688c9dfca9d0a4abf",
+      "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298",
+      "map.svg": "9a70f3d98a5c5dede9f461c57811444e7303278a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F011",
+       "role": "cartographer",
+       "cell": "C-6/c3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The water beside the planks is drawn as floor"
+      },
+      {
+       "id": "F012",
+       "role": "cartographer",
+       "cell": "H-7/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The pond runs up to 2 px past its shore"
+      }
+     ],
+     "remarks": {
+      "cartographer:central-steps-ledges": "794254c53a89",
+      "cartographer:east-steps-ledges": "ff701929343f",
+      "cartographer:hollows-with-water": "fc9ce9606a40",
+      "decorator:central-steps-arrow": "a1ddc2fded9f",
+      "decorator:east-steps-arrow": "d68832175475"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:central-steps-ledges",
+     "cartographer:east-steps-ledges",
+     "cartographer:hollows-with-water",
+     "decorator:central-steps-arrow",
+     "decorator:east-steps-arrow"
+    ],
+    "remarks": {
+     "cartographer:central-steps-ledges": "794254c53a89",
+     "cartographer:east-steps-ledges": "ff701929343f",
+     "cartographer:hollows-with-water": "fc9ce9606a40",
+     "decorator:central-steps-arrow": "a1ddc2fded9f",
+     "decorator:east-steps-arrow": "d68832175475"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+      "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+      "walkable.geojson": "8105f7e1e718c08f0be549a881ddd607d479836c"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "22d8749be14b8437ef291f4f89946755c13ec291",
+      "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+      "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+      "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+      "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+      "walkable.geojson": "8105f7e1e718c08f0be549a881ddd607d479836c"
+     },
+     "decorator": {
+      "decorator.feedback.json": "4081c0a71a5aad2afb9f05be3f63621c572dd79b",
+      "drawing.svg": "6f1a1ac9c67706710d22646688c9dfca9d0a4abf",
+      "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+      "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+      "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+      "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+      "walkable.geojson": "8105f7e1e718c08f0be549a881ddd607d479836c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -384,6 +484,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 3 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #1403; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

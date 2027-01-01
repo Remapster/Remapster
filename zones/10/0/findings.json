@@ -1,0 +1,121 @@
+{
+ "format": "remapster-findings/2",
+ "map": "10/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T20:57Z",
+   "reviewed": {
+    "decor.svg": "5c26d5dd11dd04e619de929f4e92514e534db738",
+    "drawing.svg": "32daa77c45009fd99d2537ea6d8eac597813f365",
+    "labels.json": "fbbabfffeb3e18305450dd75ffb7501f569a02c4",
+    "map.svg": "da28b9f05339618747b01837eb75e3ca41c07c3c"
+   },
+   "coverage": {
+    "H-3": "north wall of the arm and the first stair lines; the way ends open at x 1052, see the finding",
+    "I-3": "north wall straight, stair lines even and clear of the wall",
+    "H-4": "south wall of the arm; the way ends open at x 1052 with nothing across it, see the finding",
+    "I-4": "inner corner at 1206,486 joins, both flights stop at the landing",
+    "J-3": "rounded outer corner in few points, floor follows it, nothing pokes out",
+    "J-4": "stairs to the hall across the full width, clear of both walls",
+    "I-5": "corridor opens into the hall, corners at 1206,659 and 1167,659 join",
+    "J-5": "stairs end before the hall, east corners join; the half pillar at 1282,659 is rightly left out (W-07)",
+    "I-6": "west and south walls of the hall straight and joined; corridor wall meets the south wall",
+    "J-6": "doorway 28 px wide to the south corridor drawn open at its true width; whether it works one way only is a question for an editor",
+    "I-7": "west wall of the corridor straight; half pillar left out (W-07)",
+    "J-7": "level corridor, east wall straight, floor even",
+    "I-8": "west wall straight; two half pillars left out (W-07)",
+    "J-8": "level corridor, east wall straight, clean",
+    "I-9": "west wall straight; half pillar left out (W-07)",
+    "J-9": "level corridor, clean",
+    "I-10": "west wall straight past the stairs, lines stop clear of it",
+    "J-10": "upper flight begins at y 1243, even lines over the full width",
+    "F-11": "wall line across the large shut double door at y 1412: right by E-01, as the data has no door or exit there; handed to an editor by the cartographer",
+    "F-12": "west arm, walls straight, inner corner at 802,1562 joins; low floor in one darker tone",
+    "G-12": "north wall of the lower corridor straight; half pillars left out (W-07)",
+    "I-11": "west wall straight on past both flights; the traced lines into the way are rightly left out",
+    "J-11": "arrow head lies on the plain landing, clear of the stair lines and walls; the way is open over its full width",
+    "I-12": "inner corner at 1206,1562 joins, south flight's lines clear of the wall",
+    "J-12": "exit arrow starts at the zone line and points north as the data says; Pso'Xja stands beside it, about 20 px clear of the wall. The line spans the way, so an editor should say whether people ever get north of it (F-03)",
+    "F-13": "outer corner at 726,1638 square and joined, floor even",
+    "G-13": "south wall of the lower corridor straight; half pillars left out (W-07)",
+    "H-12": "north wall straight; the tone changes at x 1084 on the stairs, one shade by height (H-02), no fault",
+    "H-13": "south wall straight, first lines of the flight at the right place",
+    "I-13": "south flight even and clear of the walls, south wall straight",
+    "J-13": "rounded outer corner in few points, floor follows it; the square corner behind is rightly left out"
+   },
+   "summary": "A plain, clean map: walls join, the stairs read as stairs, and the exit to Pso'Xja is clear. One fault: the north arm ends open though there is no exit. Three questions wait for an editor: the doorway with the veil, the shut double door, and whether people ever get north of the exit line."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T20:59Z",
+   "reviewed": {
+    "decor.svg": "5c26d5dd11dd04e619de929f4e92514e534db738",
+    "drawing.svg": "ed3e7d5822260acd475f5aad63fc37d19d319e38",
+    "labels.json": "fbbabfffeb3e18305450dd75ffb7501f569a02c4",
+    "map.svg": "c8c7b2340f3229ccbe2db4be67da60ae63e2e7be"
+   },
+   "coverage": {
+    "H-3": "the new end wall meets the north wall at 1052,410 in a clean corner, clear of the first stair line",
+    "I-3": "unchanged: north wall straight, stair lines even",
+    "H-4": "the arm is closed at x 1052, corner at 1052,486 joined, nothing pokes out",
+    "I-4": "unchanged: inner corner at 1206,486 joins, both flights stop at the landing",
+    "I-5": "unchanged: corridor opens into the hall, corners join"
+   },
+   "summary": "The north arm is closed at its end now, and nothing else changed. The map is clean: walls join, the stairs read as stairs, and the exit to Pso'Xja is clear. The questions for an editor stay: the doorway with the veil, the shut double door, and whether people ever get north of the exit line."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-4/d1",
+   "box": [
+    1048,
+    406,
+    1062,
+    490
+   ],
+   "ids": [
+    "wall-tb6f68",
+    "wall-tc6c9d"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The north arm ends open, though no exit is there",
+   "text": "The way west at the top of the north stairs is open at x 1052, from y 410 to 486, so it looks as if it went on or led out. The brief has no exit and no passage there, and the 3D view (of the whole zone too) shows an arch with nothing behind it: the ground itself ends. E-01 asks for a wall line at the end of the floor in that case (sheet: 'The ground ends, no exit: closed'). Right: one built wall line across the end of floor-1 at x 1052, joining the ends of wall-tb6f68 at 1052,410 and wall-tc6c9d at 1052,486. Nothing else there changes. Also in: H-3.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The north arm is closed at x 1052, from 1052,410 to 1052,486. The line is part of wall-tc6c9d, which now starts at the end of wall-tb6f68. The floor is unchanged, and the handoff says closed.",
+     "changed": [
+      "wall-tc6c9d"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "a built wall line runs across the end of the floor at x 1052 and joins both walls; the floor did not change"
+    }
+   ]
+  }
+ ]
+}

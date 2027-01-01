@@ -19,19 +19,69 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "d57a9e7ccf0fda88d25183ecc7fc632f34fdccf9",
+    "edges.geojson": "7ba7848a74b0a0867eff3d79d6ab4f07c2bfa19e",
+    "features.geojson": "fa48ec50fec4babbb423ac1dda18d946ac544288",
+    "frame.json": "bcaf8cb7853949c14cd94405006f150ce248bedb",
+    "trim.json": "d00c86bd46c14da7d1bdae8bdf3a2ff8f6db2e0d",
+    "walkable.geojson": "494aecddd44f3fc188852d13f8c1431d4fc8ffbb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "corner-pits",
-   "text": "The 14 dark corners of the caves are pits (W-12, data-pit): a rim and a black shaft that slopes down under the cave wall. They are no water: draw none there, and give them no red arrow. The game map draws a small ring at each. Seen in 3D at 1016,776; six of them were checked against the whole zone and no floor was found below. Whether a player can climb into one is not known.",
+   "id": "corner-ponds",
+   "text": "The 14 corners of the caves are ponds, no pits (remark hollows-with-water, W-12, S-03). Each is a closed wall line without a mark, wall-1 to wall-14, with no floor inside. Decorator: fill each, right up to its line, with the pond colour rm-f-pond; no brown fill and no red arrow. Points inside them: (696, 1207), (584, 1096), (695, 1095), (711, 841), (825, 887), (824, 968), (904, 712), (1016, 776), (952, 1080), (1032, 1032), (1336, 776), (1209, 888), (1464, 903), (1401, 1080). This takes back the older handoffs corner-pits (cartographer) and corner-pits-no-water (surveyor), which called them dry: the floor data has deep water at the bottom of all 14, which the 3D view does not show.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "boulders",
+   "text": "New in this run: 14 boulders that stand free in the caves have a closed outline with bare paper inside (W-08, the rule of 2026-12-30), wall-15 to wall-28. Each is 12 to 15 px long and about 3 to 4 yalm high, with steep sides. The game map leaves them out. They are rock, not water: leave them unfilled. The floor data runs over them, so whether a player can climb one is not tried in the game.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rocks-on-floor",
+   "text": "The other grey patches in the caves and tunnels are low mounds, or round rocks of about 5 px. They have no line; the game map draws none either.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-shelves",
+   "text": "Along both walls of the steep tunnels, as at G-7 and H-7 (948,930 and 972,927), run narrow shelves of rock, up to about 10 px wide, which the brief lists as out of reach. They have no line of their own on purpose (W-05, a steep bank at the foot of a wall); the game map draws none. svgq finish still lists their drops.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   },
   {
    "id": "wall-spikes-cut",
@@ -44,19 +94,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rocks-on-floor",
-   "text": "The grey patches in the caves and tunnels are low rock mounds on the floor. They have no line; the game map draws none either.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "passage-212-1",
-   "text": "The tunnel south goes on into map 212/1. The floor of this map ends at y 1312; the piece past it is in context and fades out, a little further than the game map draws it, so that the marker map_a at 1028,1349 lies on it.",
    "applies_to": {
     "box": [
      1010,
@@ -65,6 +102,8 @@
      1355
     ]
    },
+   "id": "passage-212-1",
+   "text": "The tunnel south goes on into map 212/1. The floor of this map ends at y 1312; the piece past it is in context and fades out, a little further than the game map draws it, so that the marker map_a at 1028,1349 lies on it.",
    "for": [
     "decorator",
     "reviewer"
@@ -98,6 +137,22 @@
    },
    "outputs": {
     "drawing.svg": "cd63657a27b84266e5b227939ea5bea73899608d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "d57a9e7ccf0fda88d25183ecc7fc632f34fdccf9",
+    "edges.geojson": "7ba7848a74b0a0867eff3d79d6ab4f07c2bfa19e",
+    "features.geojson": "fa48ec50fec4babbb423ac1dda18d946ac544288",
+    "frame.json": "bcaf8cb7853949c14cd94405006f150ce248bedb",
+    "trim.json": "d00c86bd46c14da7d1bdae8bdf3a2ff8f6db2e0d",
+    "walkable.geojson": "494aecddd44f3fc188852d13f8c1431d4fc8ffbb"
+   },
+   "outputs": {
+    "drawing.svg": "7d00886cb6d967c42f65775541da511e8a17038e"
    }
   }
  ]

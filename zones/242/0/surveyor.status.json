@@ -1,0 +1,201 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (basement 0.993; all floor 0.983); marked not floor, in none of these shares: 1774.7 m.u.² of reached floor: basement.ops[4] 352.6 (the cornice 8.5 yalms over the terrace); basement.ops[5] 568.3 (ledges on the ceiling and upper wall); basement.ops[6] 268.2 (the great forked root and the six brick mounds); basement.ops[7] 110.1 (the top of the parapet on the inner side of the stairs, south-east); basement.ops[8] 106.2 (the top of the same parapet, east); basement.ops[9] 61.4 (the top of the same parapet, south-west); basement.ops[10] 257.9 (ledges on the overhang that is dropped); basement.ops[11] 19.2 (the moulding on the outer wall of the stairs, 4 yalms over the steps, south); basement.ops[12] 19.8 (the same moulding, south-east); basement.ops[13] 18.6 (the same moulding, east); basement.ops[14] 18.6 (the same moulding, south-west); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "062e7290a8de8a7c6413860b99d1ff7bbf4a7a0b",
+    "frame.json": "df54a0b5c46690dd75e55e506d5cfee01fba2def",
+    "walkable.geojson": "52829d0ec2ee8b2260b437e3f7efe5c1882ed5e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, basement, shows the whole map: the dark hall floor (-32), the raised terrace in the north (-30) with the paved way to the south, and the stairs that wind up outside the hall from the north-west (-30), by the south, to the east (-4). No floor people walk on lies over other floor. The 19 pieces of level 1 are cornices, mouldings, parapet tops and mounds, no walkways: draw no floor-L1 from them.",
+   "applies_to": {
+    "box": [
+     140,
+     178,
+     385,
+     424
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-parapet",
+   "text": "White ring between hall and stairs: the parapet on the inner side of the stairs, cut away. The way between hall and stairs is only at the terrace in the north-west. The hall is up to 27 yalms below, and the preview has only the hall's wall there; the inner edge of the stairs in the south and east has no line of its own.",
+   "applies_to": {
+    "box": [
+     166,
+     234,
+     348,
+     398
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "terrace-edges",
+   "text": "The preview has no line along the east side of the round step of the terrace and along both sides of the paved way. The way lies under 1 yalm over the hall floor. The terrace is 1.5 to 2 yalms over it, with a parapet; the round step in the middle is 1.2 over it, without one.",
+   "applies_to": {
+    "box": [
+     208,
+     218,
+     364,
+     394
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "root",
+   "text": "The two rings of six or seven sides are the feet of one great forked root that rises through the hall to the ceiling. The trim cuts it at 3 yalms; its fork hangs over the floor between them. Three cut stones lie at the west foot. A landmark, not a room.",
+   "applies_to": {
+    "box": [
+     294,
+     278,
+     364,
+     316
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-pond",
+   "text": "The brief lists a hollow with water at K-9. That spot is the inside of the root's east foot. The 3D view shows no pond there and mg extract water shows none. I advise no pond; I could not see why the data says water.",
+   "applies_to": {
+    "box": [
+     340,
+     282,
+     362,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "mounds",
+   "text": "Six brick mounds stand at the walls: four in the hall (west, south-west, south, south-east) and two on the terrace (north, north-east). Solid, nobody walks on them. The trim shows them as rings, cut open.",
+   "applies_to": {
+    "box": [
+     166,
+     179,
+     351,
+     397
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "passages",
+   "text": "At K-10 the stairs run on to the Ground Floor: leave them open to the north at y 307. The straight wall south of the terrace at the same spot is real, about 26 yalms lower. The other passage in the brief, door m6q4, is as wide as the stairs and lies in the middle of them; the 3D view of the whole zone shows open steps and no door there. Draw no wall and no gap in the outer wall for it.",
+   "applies_to": {
+    "box": [
+     325,
+     305,
+     385,
+     378
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-things",
+   "text": "Nine trees with trunks cut at 3 yalms, planters, crates and jars stand on the floor. Floor goes on under them. The trees hide a few yalms of it in the pictures.",
+   "applies_to": {
+    "box": [
+     190,
+     180,
+     382,
+     368
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "Removed: the domed ceiling with its round light, the ceiling of the stairs, the upper root, the treetops, and the overhang of the outer wall over the terrace. None has floor people walk on. There is no game map to compare with.",
+   "applies_to": {
+    "box": [
+     140,
+     178,
+     385,
+     424
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "062e7290a8de8a7c6413860b99d1ff7bbf4a7a0b",
+    "frame.json": "df54a0b5c46690dd75e55e506d5cfee01fba2def",
+    "walkable.geojson": "52829d0ec2ee8b2260b437e3f7efe5c1882ed5e9"
+   },
+   "outputs": {
+    "trim.json": "5aa5f0ea26b8333aec855565861c3ff6688f20a7"
+   }
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "c77556a6031a2d3575e8969662ca487cf6571cc5",
+    "edges.geojson": "29871387d25f218a0926c87d16822097372d1c43",
+    "features.geojson": "9353aa8d3eefadfbfba5eeb59903bbebf55d1609",
+    "frame.json": "8868df1ba3d5c3a964185912c70c4a827be7f399",
+    "trim.json": "9d1f95683badd50514c1b0b3b7e2320306ec61cf",
+    "walkable.geojson": "fbbdd91bd19fbbaa8a81ad56ceb0109eb896f4df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wood-here",
+   "text": "Remark wood-round-the-arena: no wood stands round this island. The 3D views along the rim show open air, and the height map has nothing standing above the ground there. The ragged, bush-like fringe in the texture map is the flat edge of the ground. So no wood is drawn.",
+   "applies_to": {
+    "box": [
+     400,
+     470,
+     1650,
+     1584
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars-drawn",
+   "text": "The 32 ruined pillars are drawn as small squares with the paper colour inside, 10 px wide, the width of their foot. 25 have a dark shadow picture in the texture map, 7 have none. The height map shows 29; (888,768), (888,1088) and (1176,1184) are hard to see there, but the 3D view shows them standing.",
+   "applies_to": {
+    "box": [
+     688,
+     760,
+     1376,
+     1480
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "surroundings-left-out",
+   "text": "Left out on purpose: the beams 7 and 12 yalms up, the round tower north of the island, and the other islands with their blue patches. Nobody gets to them from here, and T-06 has nothing invented round an arena. The map has no water, stairs, drops, exits or names in its data, so labels.json is empty.",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "c77556a6031a2d3575e8969662ca487cf6571cc5",
+    "edges.geojson": "29871387d25f218a0926c87d16822097372d1c43",
+    "features.geojson": "9353aa8d3eefadfbfba5eeb59903bbebf55d1609",
+    "frame.json": "8868df1ba3d5c3a964185912c70c4a827be7f399",
+    "trim.json": "9d1f95683badd50514c1b0b3b7e2320306ec61cf",
+    "walkable.geojson": "fbbdd91bd19fbbaa8a81ad56ceb0109eb896f4df"
+   },
+   "outputs": {
+    "decor.svg": "ae8f23e7696a177bc84bb8cef4acce8564509cec",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

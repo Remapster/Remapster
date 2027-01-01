@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d015e5c67a87ff1900d82d74e706a16603a70589",
+      "drawing.svg": "e0bbe21adbd0ddff5a82205f8c22c3757ff2205b",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "08cbbb492b01c36098ff6a00f18a9c958faf4f63"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Two light patches on the flat north shelf"
+      },
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "H-7/b4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Check the subtitle 'Map #3 - North Entrance'"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "13c6e9808e8756f548b2e30c66953e7f150f777b",
+      "walkable.geojson": "d68e79cf73489f967e1fba64344cf5c0d2e77fd5"
+     },
+     "cartographer": {
+      "edges.geojson": "f9da352c72c2a88f4cfda228fd13295bc2396101",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "13c6e9808e8756f548b2e30c66953e7f150f777b",
+      "trim.json": "d01ddac6d43be5941599e4eb16253aabf91884f3",
+      "walkable.geojson": "d68e79cf73489f967e1fba64344cf5c0d2e77fd5"
+     },
+     "decorator": {
+      "drawing.svg": "e0bbe21adbd0ddff5a82205f8c22c3757ff2205b",
+      "edges.geojson": "f9da352c72c2a88f4cfda228fd13295bc2396101",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "13c6e9808e8756f548b2e30c66953e7f150f777b",
+      "trim.json": "d01ddac6d43be5941599e4eb16253aabf91884f3",
+      "walkable.geojson": "d68e79cf73489f967e1fba64344cf5c0d2e77fd5"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

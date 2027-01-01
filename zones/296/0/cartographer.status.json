@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "43db01af884dc6327569695c2e29e30fa6ee8a5d",
+    "features.geojson": "bdef6e14f439f9c25a908b7956ef38120cbe0c70",
+    "frame.json": "e4f68c0253ee240cf6282f0baed8d436ccbe1f83",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "f36cccfe9882ed134b21a8cfe66358281558cf34"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-road-closed",
+   "text": "The exit to Windurst Waters is gone. An unseen wall stops people both ways at about (400,813) to (411,843), and the road ends there with a wall. No floor, name or arrow belongs behind it.",
+   "applies_to": {
+    "box": [
+     260,
+     780,
+     470,
+     860
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-road-closed",
+   "text": "The exit to Windurst Woods is gone. An unseen wall stops people both ways at (1329,1775) to (1353,1766), and the road ends there with a wall. No floor, name or arrow belongs behind it.",
+   "applies_to": {
+    "box": [
+     1260,
+     1680,
+     1370,
+     1890
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "residential-closed",
+   "text": "The exit to the Residential Area is gone. An unseen wall fills the archway at x 284, so the facade is one closed wall at x 283. Only the steps in front of the arch, about x 304 to 314, y 1652 to 1676, are still in use; the stairs inside the arch, the blue name and its arrow go.",
+   "applies_to": {
+    "box": [
+     180,
+     1580,
+     320,
+     1770
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "canal-gate-shut",
+   "text": "The exit to Toraimarai Canal is gone. A shut stone gate fills the mouth of the way under the hill in the 3D view, so the wall runs across the mouth and the covered way behind it is left out, with the stairs inside, the name and the arrow. The data has no door there and still has floor behind the gate. Not tried in the game: if the gate opens in Dynamis, the covered way comes back.",
+   "applies_to": {
+    "box": [
+     945,
+     380,
+     1050,
+     500
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "manor-rooms",
+   "text": "Places 1 to 6 of the table of differences are walls, steps and floor inside the five manors. The original draws no rooms there, only the plain floor for the building, and the terraces and outer walls still stand in the 3D view. Nothing to change in the drawing.",
+   "applies_to": {
+    "box": [
+     610,
+     350,
+     1470,
+     950
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tower-door",
+   "text": "Left as in the original: the way into Heavens Tower is open to y 808. The data has an unseen wall across it at y 838, inside the arch, but the table of differences does not name it, and I cannot tell from these files whether the original has it too. The exit to Windurst Walls, set by hand at (1031,854), lies in front of it. Should the floor end at y 838?",
+   "applies_to": {
+    "box": [
+     1000,
+     800,
+     1050,
+     880
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "manor-drops",
+   "text": "measure.py drops lists many drops with no line. The tallest beside walked floor, up to 5.4 yalm, are nearly all the terrace walls of the manors, which the original leaves without a line as well. They stay as they were approved.",
+   "applies_to": {
+    "box": [
+     610,
+     330,
+     1470,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "43db01af884dc6327569695c2e29e30fa6ee8a5d",
+    "features.geojson": "bdef6e14f439f9c25a908b7956ef38120cbe0c70",
+    "frame.json": "e4f68c0253ee240cf6282f0baed8d436ccbe1f83",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "f36cccfe9882ed134b21a8cfe66358281558cf34"
+   },
+   "outputs": {
+    "drawing.svg": "fbf8b5dcd9985b30b248ce707caa45f376d957b1"
+   }
+  }
+ ]
+}

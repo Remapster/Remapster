@@ -1,0 +1,50 @@
+{
+ "format": "remapster-run-record/1",
+ "map": "170/0",
+ "run": "2026-12-31T15:12:49",
+ "ended": "2026-12-31T15:25:58",
+ "outcome": "ended",
+ "end": "r0: no open medium+",
+ "mapgen": "5ee7d343",
+ "launcher": "claude-p",
+ "sessions": [
+  {"role": "surveyor", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-31T15:13:24", "s": 178.9, "api_s": 106.0, "turns": 48, "tokens": {"input": 40, "cache_write": 100267, "cache_read": 1203140, "output": 11912, "thinking": 2519}, "cost_usd": 1.2812, "refused": false, "crashed": []},
+  {"role": "cartographer", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-31T15:16:43", "s": 123.2, "api_s": 98.5, "turns": 38, "tokens": {"input": 36, "cache_write": 112272, "cache_read": 1068556, "output": 10647, "thinking": 2954}, "cost_usd": 1.325, "refused": false, "crashed": []},
+  {"role": "decorator", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-31T15:18:49", "s": 102.9, "api_s": 55.8, "turns": 29, "tokens": {"input": 24, "cache_write": 87909, "cache_read": 511662, "output": 6597, "thinking": 1298}, "cost_usd": 0.9376, "refused": false, "crashed": []},
+  {"role": "reviewer", "round": 0, "part": 1, "why": "review", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-31T15:21:44", "s": 180.0, "api_s": 165.2, "turns": 72, "tokens": {"input": 40, "cache_write": 183955, "cache_read": 2066988, "output": 19253, "thinking": 5479}, "cost_usd": 2.2703, "refused": false, "crashed": []}
+ ],
+ "steps": [
+  {"step": "lock wait", "start": "2026-12-31T15:12:49", "s": 25.4},
+  {"step": "setup", "start": "2026-12-31T15:13:15", "s": 8.4, "ok": true, "parts": {"brief": 0.1, "floor": 2.8, "geometry": 3.3, "texture": 1.9}},
+  {"step": "commit", "start": "2026-12-31T15:13:24", "s": 0.1},
+  {"step": "agent-in", "role": "surveyor", "start": "2026-12-31T15:13:24", "s": 0.3},
+  {"step": "agent-out", "role": "surveyor", "start": "2026-12-31T15:16:24", "s": 8.5},
+  {"step": "commit", "start": "2026-12-31T15:16:32", "s": 0.1},
+  {"step": "agent-in", "role": "cartographer", "start": "2026-12-31T15:16:32", "s": 0.7},
+  {"step": "agent wait", "role": "cartographer", "start": "2026-12-31T15:16:33", "s": 10.0},
+  {"step": "agent-out", "role": "cartographer", "start": "2026-12-31T15:18:46", "s": 0.0},
+  {"step": "commit", "start": "2026-12-31T15:18:46", "s": 0.1},
+  {"step": "agent-in", "role": "decorator", "start": "2026-12-31T15:18:47", "s": 0.7},
+  {"step": "agent wait", "role": "decorator", "start": "2026-12-31T15:18:47", "s": 2.0},
+  {"step": "agent-out", "role": "decorator", "start": "2026-12-31T15:20:33", "s": 0.1},
+  {"step": "commit", "start": "2026-12-31T15:20:33", "s": 0.1},
+  {"step": "compose", "start": "2026-12-31T15:20:33", "s": 8.3, "ok": true},
+  {"step": "commit", "start": "2026-12-31T15:20:41", "s": 0.1},
+  {"step": "agent-in", "role": "reviewer", "start": "2026-12-31T15:20:41", "s": 0.8},
+  {"step": "cells", "role": "reviewer", "start": "2026-12-31T15:20:42", "s": 24.2},
+  {"step": "agent wait", "role": "reviewer", "start": "2026-12-31T15:21:06", "s": 38.0},
+  {"step": "agent-out", "role": "reviewer", "start": "2026-12-31T15:24:44", "s": 0.1},
+  {"step": "commit", "start": "2026-12-31T15:24:44", "s": 0.1},
+  {"step": "picture", "start": "2026-12-31T15:24:44", "s": 6.3, "ok": true},
+  {"step": "debrief", "start": "2026-12-31T15:24:50", "s": 67.4, "ok": true, "cost_usd": 0.219558, "sessions": 4, "from_reports": 0, "part": 1}
+ ],
+ "rounds": [
+  {"loop": 1, "round": 0, "open": {"critical": 0, "high": 0, "low": 1, "medium": 0}, "sent_back_to": null, "sends": 1, "cells_needed": 31, "cells_opened": 31}
+ ],
+ "files": {
+  "cartographer": {"run": "2026-12-31T15:12:49", "files": {"draw.py": 2283}, "left_out": {}, "left_out_n": 0},
+  "decorator": {"run": "2026-12-31T15:12:49", "files": {}, "left_out": {}, "left_out_n": 0},
+  "reviewer": {"run": "2026-12-31T15:12:49", "files": {"edge.py": 735, "flood.py": 872, "steep.py": 1413, "fin.py": 4400}, "left_out": {}, "left_out_n": 0},
+  "surveyor": {"run": "2026-12-31T15:12:49", "files": {"t2.json": 781, "t4.json": 781, "t5.json": 781, "t1.5.json": 783, "tk.json": 835}, "left_out": {}, "left_out_n": 0}
+ }
+}

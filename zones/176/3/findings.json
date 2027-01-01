@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "176/3",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -162,6 +162,82 @@
     "E-11": "Unchanged dead end, clean."
    },
    "summary": "All three findings are fixed and nothing new came up. The low wooden stages of the deck chamber have no lines any more, as the new W-05 asks, and the dry hollow in D-9 is a brown pit."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T22:27Z",
+   "reviewed": {
+    "decor.svg": "880ae9ae70d1179bbf2d80f10ee967eef614c908",
+    "drawing.svg": "15cb5232a5299b01cfd72fcc9d4b2a32a99007dd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a5a11fbe98c010341ae2145d8867d783f304353e"
+   },
+   "coverage": {
+    "J-5": "dead end closed all round, smooth line, clean",
+    "J-6": "chamber walls join, pillar wall-6 closed; tip of the pond of I-6 has its light shore",
+    "I-6": "new pond filled up to wall-23 and to wall-1; boulder line wall-20 kept, open at its gentle south side",
+    "F-6": "dead end closed all round, clean",
+    "E-7": "tunnel bend, both walls run through, clean",
+    "F-7": "tunnel and side way open into each other, clean",
+    "G-6": "north chamber closed all round, its neck open to the south, clean",
+    "H-6": "only the east corner of the north chamber, clean",
+    "G-7": "three ways meet, all open, clean",
+    "H-7": "west dead end of the tunnel of I-7, closed, clean",
+    "K-6": "east bulge of the chamber of J-6, one wall, clean",
+    "K-7": "junction, open west, east and south, clean",
+    "L-7": "tunnel to the passage, both walls run on, clean",
+    "I-7": "two ways with a rock between them, no false joint, clean",
+    "J-7": "way round pillar wall-6 open on all sides, clean",
+    "I-8": "tunnel opens east into J-8; tip of the H-8 chamber closed, clean",
+    "J-8": "hall open round pillar wall-7, clean",
+    "M-7": "passage to 176/1 open, solid sides run on and fade out, no name as passages get none, clean",
+    "E-8": "tunnel and curved side way open, clean",
+    "F-8": "curved way up to the middle chamber, even width, clean",
+    "E-9": "new pond fits the dark bed in the data, light shore; dry strip along wall-1 keeps the way open; ledge-8 and its arrow right",
+    "F-9": "new pond fits the dark bed, dry strip on its east side keeps the way open; ledge-9 and its arrow right",
+    "G-8": "tunnel with the side way east, open, clean",
+    "H-8": "east chamber closed all round, its way in open, clean",
+    "G-9": "tunnel runs west to the pond of F-9, dry floor on both sides of its tip, clean",
+    "H-9": "tunnel bend, both walls run through, clean",
+    "K-8": "hall open north, west and east, clean",
+    "L-8": "east dead end closed, clean",
+    "K-9": "only the edge of the hall wall, joined, clean",
+    "C-10": "west end of the deck chamber, wall closed, low stages without lines as W-05 asks, clean",
+    "D-9": "wall-10 kept in place and size, now a pond with no brown and no floor; but the bed east of it is drawn as dry floor where the data has water: finding raised; the free end of ledge-12 is right, the drop runs out there",
+    "D-10": "small pool wall-25 filled up to its line; stairs on the separate planks fine; low ground in the south-east only 0.8 yalm under the deck, so floor is right though the data calls it out of reach",
+    "I-9": "two ways round the rock spur into the hall, all open, clean",
+    "J-9": "new pond fits the dark bed in the data, light shore towards the hall; boulder line wall-19 kept, open at its gentle north side",
+    "E-10": "door _4w7 open in its true width between wall-14 and wall-15, clean",
+    "F-10": "tunnel bend into the south hall, clean",
+    "E-11": "south dead end closed all round, clean",
+    "G-10": "south hall, both walls run through, clean",
+    "H-10": "south hall narrows into the tunnel north, open, clean"
+   },
+   "remarks": {
+    "cartographer:hollows-with-water": "followed: wall-10 has no pit mark, keeps its place and size with no floor inside, and is filled with the pond colour; the handoffs on a dry pit are taken back"
+   },
+   "summary": "The hollow in D-9 is a pond again, as the remark asks, and five more hollows with water are ponds too. Every way stays open, and the map reads well. One bed of the same kind, right beside the pond in D-9, is still drawn as dry floor."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T22:30Z",
+   "reviewed": {
+    "decor.svg": "9d87e94f1f9d9131d3637228d726620cbee8cdb5",
+    "drawing.svg": "513ea7b91abd133fe7881de699a6daaf03dfaba0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "147e64ddb4e4e28f451c44c2200556995b70e5dd"
+   },
+   "coverage": {
+    "E-8": "tunnel and curved side way open, unchanged, clean",
+    "D-9": "the east bed is a pond up to its light shore, wall-10 unchanged between the two waters, ledge-12 joins the shore; floor north and east stays open to E-9",
+    "E-9": "way west into D-9 open, wall-2 meets the new shore without a gap; pond, ledge-8 and arrow unchanged",
+    "C-10": "deck chamber, west end unchanged, clean",
+    "D-10": "deck, planks and small pool wall-25 unchanged, clean",
+    "E-10": "door _4w7 open between wall-14 and wall-15, unchanged, clean"
+   },
+   "summary": "F006 is fixed: the bed east of the pond in D-9 is water now, with a light shore. Nothing new came up. Every way is open, and all hollows with water are ponds."
   }
  ],
  "findings": [
@@ -403,6 +479,58 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "water.west-pool is out of decor.svg and no green shows in D-9; the brown comes from the pit outline alone."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "D-9/c3",
+   "box": [
+    511,
+    1144,
+    571,
+    1208
+   ],
+   "ids": [
+    "floor-1",
+    "ledge-12",
+    "wall-10",
+    "wall-2"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "the water bed east of the pond in D-9 is drawn as dry floor",
+   "text": "floor-1 covers the dark gravel bed between wall-10 and about x 550 to 570. The brief's water table lists water there: 149 yalm², heights -21.48 to -20.0, box (512, 1144) to (570, 1206). walkable.geojson leaves the same bed out, so by the data it is water and no floor. The bed is like those of wall-21 to wall-24 in every point I can check: the same dark gravel in the texture, the same hole in the walkable floor and the height map, a rim about 1.4 yalm high (-18.5 to -20.0 at (558, 1186)). Those four are ponds now, this one is not (W-12). It is missing from the brief's hollow table, but the water table has it; the pale ground of the game map does not count against it, as it did not for the other four. hollows-with-water speaks only of the hollow inside wall-10 and does not call this bed dry. Right: wall-10 stays as it is, in place and size. Take the bed out of floor-1 and give it a closed light shore line of its own like wall-21 (rm-s-water_edge, data-landing). Its course, from the edge of the walkable floor: from wall-10 at about (512, 1147) along ledge-12 to (535, 1147), (553, 1147), (557, 1158), (549, 1177), (556, 1190), (567, 1195), (571, 1206), then along wall-2 and back along wall-10. The two dry slivers at wall-2, near (522, 1200) and (558, 1209), may go under, as in the other ponds. Take back the handoff west-shelf and ask the decorator to fill the new line with rm-f-pond. If you know a reason why this bed is dry, give it.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The bed is out of floor-1 and has a closed light shore line of its own, wall-26 (rm-s-water_edge, data-landing), on the course you gave; wall-10 is unchanged. I know no reason why the bed is dry. One thing goes further than your course: wall-26 follows wall-2 all the way to its west end at (489, 1166), so the third dry bank, near (500, 1180), is under the pond too. Left as floor it would be a strip of about 10 px cut off from the rest. wall-2 has one more point, (571, 1210), where the shore meets it. The open end of ledge-12 now joins the shore. The handoff west-shelf is taken back; west-bed asks the decorator for rm-f-pond.",
+     "changed": [
+      "floor-1",
+      "wall-26",
+      "wall-2"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The bed is out of floor-1, and wall-26 closes it on the course asked for, filled with the pond colour up to its line; wall-10 is unchanged, and the floor north and east of the bed stays open. That the dry bank near (500, 1180) went under too is right: it would be a cut-off strip. No duplicate of F004: that one was about the deep hollow inside wall-10 and its pit mark, this one is about the shallow bed beside it, outside wall-10."
     }
    ]
   }

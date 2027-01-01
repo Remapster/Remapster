@@ -1,0 +1,108 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [
+    "decorator:wood-round-the-arena"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "f3c6fa7eb889be8905e4a37200459a331397dcc7",
+      "drawing.svg": "b54f9608f30ef74845f4d6ae000ee598b9121ae1",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "b4470d429b590ecf592c57860590ea1ce8783e0a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "D-10/c1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The rock pair south of the west mound is not drawn"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "J-11/a3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The two trees in the south leg of the south field are not drawn"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-9/a4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The arches look like closed huts"
+      }
+     ],
+     "remarks": {
+      "decorator:wood-round-the-arena": "e98bf21fb6e0"
+     }
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:wood-round-the-arena"
+    ],
+    "remarks": {
+     "decorator:wood-round-the-arena": "e98bf21fb6e0"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ecc825ee2254f8f56ce095c0110d81331e02d03f",
+      "frame.json": "9f79aa7dadf09a1b1874ff06202cc5b21152d834",
+      "walkable.geojson": "b6979ee37729666b73b4e8320175a1df38fa21f9"
+     },
+     "cartographer": {
+      "edges.geojson": "82db4d1a20a3f24918d68196117cc2d6b9acfa2a",
+      "features.geojson": "ecc825ee2254f8f56ce095c0110d81331e02d03f",
+      "frame.json": "9f79aa7dadf09a1b1874ff06202cc5b21152d834",
+      "trim.json": "ead9fec23ce3a440ce59ee266550ea20919d0565",
+      "walkable.geojson": "b6979ee37729666b73b4e8320175a1df38fa21f9"
+     },
+     "decorator": {
+      "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+      "drawing.svg": "b54f9608f30ef74845f4d6ae000ee598b9121ae1",
+      "edges.geojson": "82db4d1a20a3f24918d68196117cc2d6b9acfa2a",
+      "features.geojson": "ecc825ee2254f8f56ce095c0110d81331e02d03f",
+      "frame.json": "9f79aa7dadf09a1b1874ff06202cc5b21152d834",
+      "trim.json": "ead9fec23ce3a440ce59ee266550ea20919d0565",
+      "walkable.geojson": "b6979ee37729666b73b4e8320175a1df38fa21f9"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 3 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

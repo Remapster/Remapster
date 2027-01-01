@@ -1,0 +1,92 @@
+{
+ "format": "remapster-findings/2",
+ "map": "13/101",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:03Z",
+   "reviewed": {
+    "decor.svg": "2c94018a5bf25b6ad10db2bc7b864ec32619f635",
+    "drawing.svg": "62192ad5230630fc545b8fc717016d870bf8ab5d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0d29086f141498d5cdf216cb2892bec6a16cae83"
+   },
+   "coverage": {
+    "L-3": "pale platform wall-10 follows the planks; crates left out rightly",
+    "K-4": "furnace's east side and the platform's west corner lie on the data; clean",
+    "L-4": "pale platform wall-10 with its two steps matches the texture; crates left out rightly",
+    "J-4": "furnace and its dome ring lie on the shell of the data; the floor closes at its front, y 557; the fill beside wall-1 that decor-check names hides nothing; stops.png calls the last 45 px of planks before the furnace out of reach, but heights and 3D show level planks past the crates and no fence, so full lines are right",
+    "J-5": "hall's north part and north-west tower front match the heights; the 1 yalm stage edge rightly has no line (W-05); crates left out",
+    "K-5": "fence line across the north-east ramp stands where the heights show the rope fence; full lines before it, pale behind; notch at d3 is in the data; wall-1 has a 2 px jog at 1402,687, raised",
+    "M-4": "pale east corner of the platform on its plank edge; clean",
+    "L-5": "pale south edge follows the planks; two broken boards under 1.5 yalm rightly smoothed (W-07)",
+    "M-5": "only a tip of the pale edge; rock pillar in the void left out, as T-06 has it",
+    "E-5": "pale outer edge of the west ring on the planks; clean",
+    "F-5": "outer and inner edge of the ring match the heights; the barrier listed here is the ring's own outer edge",
+    "E-6": "pale west end of the ring matches the planks; clean",
+    "F-6": "the gap in the south-west of the ring is real (heights drop to the rock); collapsed boards drawn as one outline, right",
+    "G-5": "pale outer edge of the ring; the 8 px jog at the way is in the planks; clean",
+    "G-6": "ring joins the west way as in the heights; pillar side and south arm right; clean",
+    "H-6": "west way straight between its two plank edges, pale as the part behind the fence; clean",
+    "I-5": "line of the north-west tower front runs along its hanging gate, which 3D shows shut to the floor; the cage behind is left out",
+    "I-6": "wall across the west way stands on the rope fence and the unseen wall; full before it, pale behind",
+    "J-6": "open hall floor; the gratings are walked on and rightly plain",
+    "I-7": "south-west tower front lies on its gate and unseen wall; clean",
+    "J-7": "south way leaves the hall by a ramp, rightly no line across; sides on the plank edge",
+    "K-6": "east edge straight along the planks, small plank jogs smoothed; clean",
+    "K-7": "south-east tower front lies on its gate and unseen wall; the barrier listed here is the ramp's side",
+    "J-9": "south way between two straight plank edges; the traced crate-like box is a plank patch on flat floor, rightly not drawn",
+    "J-10": "tunnel mouth open, planks change to rock at y 1222 as in the texture; both sides follow the rock",
+    "J-8": "south way clean; the posts here are lamp posts at the sides, 3D shows the way free",
+    "F-11": "platform's north-west corner on its palisade; clean",
+    "G-11": "platform's north edge straight on the planks; clean",
+    "F-12": "gate _0d2 open 48 px wide between the palisade ends, as E-01 has it; its handoff names it for a marker",
+    "G-12": "platform's south edge on the planks; the barrier here is its fence; crates left out",
+    "H-11": "platform's north-east corner meets the rock beside the tunnel mouth; the barrier here is a row of crates; clean",
+    "H-12": "tunnel mouth open, planks end at the rock; the 2.3 yalm drop the tool names is a crate",
+    "I-12": "both tunnel sides follow the foot of the rock; clean",
+    "J-11": "tunnel bend follows the rock on both sides; clean",
+    "J-12": "bend clean; the 1 yalm drops the tool names here are fallen things on the floor, not a ledge",
+    "D-12": "mouth of the south-west tunnel and its two sides follow the rock; planks change to rock where the texture does",
+    "E-12": "plank way with its bend on the unseen walls of both sides; the two barriers here are those edges; gratings plain floor",
+    "D-13": "tunnel closed at y 1632 where the model stops; no exit or passage in the data, so E-01 and T-06 want the wall"
+   },
+   "summary": "A clean map: every drawn edge lies on the planks and the rock of the data, both rope fences close their ways, the gate and the tunnel mouths are open, and the furnace makes the hall easy to find. One tiny jog in the hall's outline is all there is to put right. Some points only an editor can settle are in the report."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "K-5/c4",
+   "box": [
+    1396,
+    680,
+    1412,
+    694
+   ],
+   "ids": [
+    "wall-1",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-1 has a 2 px jog at the hall's north-east corner",
+   "text": "Coming down the slanted edge from 1433,671, wall-1 stops at 1404,687, runs 2 px level to 1402,687 and only then turns south, which leaves a small nick at the corner. Built walls run long and straight, and nooks this small go (W-07). Right: take out the point 1404,687 in wall-1 and in floor-1, so that the slanted edge ends straight on the corner 1402,687.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

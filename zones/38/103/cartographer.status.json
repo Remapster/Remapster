@@ -1,0 +1,404 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8efd2d4c86de50529e9e62309f19228d3ec1dcba",
+    "features.geojson": "4e04df8438d91d06ade4c61cc68dc1ce58326091",
+    "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+    "trim.json": "3c399da7d5d0146a8e50e57614ad14bfa4beff34",
+    "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "island-north-west",
+   "text": "The north-west ground floats alone. No floor joins it to the other four and the data has no exit on it, so its edge is closed all round.",
+   "applies_to": {
+    "box": [
+     679,
+     499,
+     986,
+     782
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-north-east",
+   "text": "The north-east ground floats alone. No floor joins it to the other four and the data has no exit on it, so its edge is closed all round.",
+   "applies_to": {
+    "box": [
+     1127,
+     402,
+     1369,
+     718
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-west",
+   "text": "The west ground floats alone. No floor joins it to the other four and the data has no exit on it, so its edge is closed all round.",
+   "applies_to": {
+    "box": [
+     742,
+     849,
+     1023,
+     1225
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-south-east",
+   "text": "The south-east ground floats alone. No floor joins it to the other four and the data has no exit on it, so its edge is closed all round.",
+   "applies_to": {
+    "box": [
+     1148,
+     849,
+     1349,
+     1225
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-south",
+   "text": "The south ground floats alone. No floor joins it to the other four and the data has no exit on it, so its edge is closed all round.",
+   "applies_to": {
+    "box": [
+     934,
+     1297,
+     1214,
+     1647
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gap-north-west",
+   "text": "The ground is missing here and the 3D view shows only its empty background through it. Drawn as a closed edge without a fill, in the colour of the land outside. Editor: what does one see in it in the game, sky or black? If black, it becomes a pit.",
+   "applies_to": {
+    "box": [
+     878,
+     606,
+     914,
+     642
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gap-south-east",
+   "text": "As gap-north-west: a large opening in the ground, closed edge, no fill. Editor: sky or black in the game?",
+   "applies_to": {
+    "box": [
+     1199,
+     990,
+     1285,
+     1077
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "reward-exit",
+   "text": "The only exit in the brief, \"Collect reward and return to\", stands at the small ruin inside the ground and is set by hand. It is no way out through the edge, so the edge has no opening.",
+   "applies_to": {
+    "box": [
+     1236,
+     900,
+     1262,
+     926
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "markers-off-floor",
+   "text": "The four memory receptacles and the chest of the brief lie outside every ground. No floor is drawn to hold them.",
+   "applies_to": {
+    "box": [
+     640,
+     360,
+     1300,
+     1500
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-ruin-north-west",
+   "text": "Small square ruin with four broken pillars on a low step people walk over: plain floor in the drawing. A good landmark, alike on all five grounds.",
+   "applies_to": {
+    "box": [
+     726,
+     646,
+     746,
+     666
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-ruin-north-east",
+   "text": "Small square ruin with four broken pillars on a low step people walk over: plain floor in the drawing. A good landmark, alike on all five grounds.",
+   "applies_to": {
+    "box": [
+     1174,
+     454,
+     1194,
+     474
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-ruin-west",
+   "text": "Small square ruin with four broken pillars on a low step people walk over: plain floor in the drawing. A good landmark, alike on all five grounds.",
+   "applies_to": {
+    "box": [
+     790,
+     902,
+     810,
+     922
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-ruin-south-east",
+   "text": "Small square ruin with four broken pillars on a low step people walk over: plain floor in the drawing. A good landmark, alike on all five grounds.",
+   "applies_to": {
+    "box": [
+     1238,
+     902,
+     1258,
+     922
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-ruin-south",
+   "text": "Small square ruin with four broken pillars on a low step people walk over: plain floor in the drawing. A good landmark, alike on all five grounds.",
+   "applies_to": {
+    "box": [
+     982,
+     1350,
+     1002,
+     1370
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "graveyard",
+   "text": "Iron fences round a small graveyard with gravestones and bare trees. Drawn: the fences the data stops people at. Left out: a fence at x 1294, y 603 to 622, and short bits among the graves, which the barrier data does not have.",
+   "applies_to": {
+    "box": [
+     1260,
+     600,
+     1336,
+     670
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ruin-arcade",
+   "text": "Left out on purpose: the row of pillars at x 1091 is an arcade with open arches, and at x 1117 only a pillar and ragged beams stand. People can walk through both. The pillars could be landmarks. The wooden door in the wall at about (1109,1444) is shut and the data has no door there, so the wall runs on.",
+   "applies_to": {
+    "box": [
+     1086,
+     1444,
+     1132,
+     1502
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ruin-corner",
+   "text": "The brick corner is drawn from the 3D view. The barrier data does not have it, so people may be able to walk through it. West of it only a pillar at (1104,1555) and beams overhead remain.",
+   "applies_to": {
+    "box": [
+     1092,
+     1528,
+     1128,
+     1560
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-stub-south-east",
+   "text": "Remains of a brick wall at a tall pillar. Drawn because the barrier data has it; the other fragments on this ground are smaller and not in that data.",
+   "applies_to": {
+    "box": [
+     1305,
+     988,
+     1332,
+     1004
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "moss-lines",
+   "text": "The traced lines round moss patches and paving are left out: the ground is level there.",
+   "applies_to": {
+    "box": [
+     838,
+     579,
+     1326,
+     1500
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8efd2d4c86de50529e9e62309f19228d3ec1dcba",
+    "features.geojson": "4e04df8438d91d06ade4c61cc68dc1ce58326091",
+    "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+    "trim.json": "3c399da7d5d0146a8e50e57614ad14bfa4beff34",
+    "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+   },
+   "outputs": {
+    "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287"
+   }
+  }
+ ]
+}

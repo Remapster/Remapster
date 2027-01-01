@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "df4b812ecfed629c4355c9acd14eaa0bb4fe02ab",
+    "features.geojson": "4bb53acc4334036b6ca46809b35fe6a9da105115",
+    "frame.json": "5be64312068191ce20dd1b7304ba44bdd0aed203",
+    "trim.json": "1440f001dc192f97151e722a3e97a0f83c11b50c",
+    "walkable.geojson": "e95f00f1cef4c4b928b3d154c61faedbad80ff57"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arena-rim",
+   "text": "The arena's wall stands at the foot of the wall, 16 px inside the traced line, which follows the top of a sloping skirting. The corridor's walls stand at the foot too, so both join in one line. The walkable data runs a little further out, over the skirting; that strip is left out on purpose. The arena and the corridor north of y 1302 have one outline, wall-tea319, which takes in the traced lines of the rim, the pillars and the corridor.",
+   "applies_to": {
+    "box": [
+     860,
+     396,
+     1194,
+     716
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "Three round pillars stand in the arena's wall at N, SW and SE. The wall runs round the front of each. The ground inside and behind them is outside the room: no floor and no way on.",
+   "applies_to": {
+    "box": [
+     878,
+     410,
+     1176,
+     674
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-arches",
+   "text": "Six arches narrow the corridor by 9 px (half a yalm) on each side. W-07 would allow leaving them out; they are kept, with squared corners, since they are all the shape the corridor has.",
+   "applies_to": {
+    "box": [
+     985,
+     745,
+     1069,
+     1620
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-disc",
+   "text": "The round middle of the arena, twelve-sided, about 186 px across round (1027, 563), is 0.4 yalm higher than the ring round it, with a short slope down to the south (x 1003 to 1051, y 656 to 699). All of it can be walked over, so it has no wall. It could be a landmark in thin lines.",
+   "applies_to": {
+    "box": [
+     932,
+     468,
+     1124,
+     700
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-steps",
+   "text": "Steps cross the corridor from wall to wall, x 987 to 1067: edges near y 1217, 1235 and 1252, and near y 1305, 1323 and 1340. They rise to the south. Plain floor is drawn there; the stairs are yours.",
+   "applies_to": {
+    "box": [
+     987,
+     1214,
+     1067,
+     1342
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-door",
+   "text": "The corridor ends in a double door at y 1656, x 999 to 1055: the exit z504 to Ru'Aun Gardens. It is open in the drawing. The way behind it is marked as covered, as it lies behind a door in the rock. The anchor of the exit label is the middle of the trigger area at (1027, 1465), far inside the corridor. In the preview the arrow so stands wholly in the corridor (y 1557 to 1648) and the name lies over the dashed way past the door: move both south of the door.",
+   "applies_to": {
+    "box": [
+     987,
+     1550,
+     1067,
+     1710
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "same-arena",
+   "text": "This sandbox shows this map only. If the zone has other maps with the same arena, they should have the same drawing (T-07): the arches, the pillars and the wall at its foot.",
+   "applies_to": {
+    "box": [
+     860,
+     396,
+     1194,
+     1704
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "df4b812ecfed629c4355c9acd14eaa0bb4fe02ab",
+    "features.geojson": "4bb53acc4334036b6ca46809b35fe6a9da105115",
+    "frame.json": "5be64312068191ce20dd1b7304ba44bdd0aed203",
+    "trim.json": "1440f001dc192f97151e722a3e97a0f83c11b50c",
+    "walkable.geojson": "e95f00f1cef4c4b928b3d154c61faedbad80ff57"
+   },
+   "outputs": {
+    "drawing.svg": "f66a6301c1188b7298a4f7a69961f6450b3067bb"
+   }
+  }
+ ]
+}

@@ -38,12 +38,48 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e4f765a97bce30f747a962e653737ddf476e89b3",
+    "drawing.svg": "345ee56d8306c29bde0792239300cd04d908378b",
+    "edges.geojson": "6b78c9075b7f61a4663e85ee80544ecca948ff43",
+    "features.geojson": "cc601d947838d5228b5e6d0c20bc658426e805da",
+    "frame.json": "f81a73e75fb1807fb086c1e64757bb769ebfdb8d",
+    "trim.json": "524256431659ea84b75132017fa80daca84aff2c",
+    "walkable.geojson": "5aab3a78c87a02b825d9adf2823c16429974f706"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c6562b3efa27a91161316babff07c8d7946db57e",
+    "drawing.svg": "3044709cf4094b758acafb9bb563555e2b2f6412",
+    "edges.geojson": "6b78c9075b7f61a4663e85ee80544ecca948ff43",
+    "features.geojson": "cc601d947838d5228b5e6d0c20bc658426e805da",
+    "frame.json": "f81a73e75fb1807fb086c1e64757bb769ebfdb8d",
+    "trim.json": "524256431659ea84b75132017fa80daca84aff2c",
+    "walkable.geojson": "5aab3a78c87a02b825d9adf2823c16429974f706"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "elevator",
-   "text": "The round plate in the middle of the rift hall is drawn as the lift @094 and named Elevator (E-10). The lift's box is 8 yalm wide, as the plate, and the door _i9j at its edge stands at -32.5, the height of this floor, so the lift seems to come down here. Nobody confirmed it in the game. If it does not, only the name and its leader go; plate and pillars stay.",
    "applies_to": {
     "box": [
      1004,
@@ -52,6 +88,8 @@
      1044
     ]
    },
+   "id": "elevator",
+   "text": "The round plate in the middle of the rift hall is drawn as the lift @094 and named Elevator (E-10). The lift's box is 8 yalm wide, as the plate, and the door _i9j at its edge stands at -32.5, the height of this floor, so the lift seems to come down here. The brief's table of exits now has a way to 9/16 at (1025, 1027), set by hand, which fits. Nobody confirmed it in the game. If it does not, only the name and its leader go; plate and pillars stay.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +98,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "hall-rings",
-   "text": "The three pale rings are the low steps round the lift, each open or closed as the texture and height maps show; people walk over them. The Elevator leader has to cross them and the hall's wall, as no free place for the name exists inside the hall. Known and meant.",
    "applies_to": {
     "box": [
      980,
@@ -70,6 +106,8 @@
      1066
     ]
    },
+   "id": "hall-rings",
+   "text": "The three pale rings are the low steps round the lift, each open or closed as the texture and height maps show; people walk over them. The Elevator leader has to cross them and the hall's wall, as no free place for the name exists inside the hall. Known and meant.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +116,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "stairs-at-exits",
-   "text": "The stair lines beyond both exits to The Shrouded Maw are the first treads of the flights there. They lie on the fading piece of the way and fade with it.",
    "applies_to": {
     "box": [
      883,
@@ -88,6 +124,8 @@
      1184
     ]
    },
+   "id": "stairs-at-exits",
+   "text": "The stair lines beyond both exits to The Shrouded Maw are the first treads of the flights there. They lie on the fading piece of the way and fade with it.",
    "for": [
     "reviewer"
    ],
@@ -96,14 +134,51 @@
    "at": "2026-12-31"
   },
   {
-   "id": "west-door-jambs",
-   "text": "The door _i97 is 6.8 yalm (22 px) wide in a corridor of 26 px: 3D and texture show a frame of about 2 px on both sides at y 1008. The floorplan has no jambs there. Small; decide by R-07 whether they are worth drawing.",
    "applies_to": {
     "box": [
-     883,
-     1003,
-     909,
-     1013
+     934,
+     1096,
+     1130,
+     1216
+    ]
+   },
+   "id": "teleporter-name",
+   "text": "Beaucedine Glacier names the platform in the south room (remark south-room-teleporter). It stands below the room, 16 px from the platform, so it has no leader (N-10; the remark asks for one only when the name is not close). It is a teleporter, so no exit arrow.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     764,
+     992,
+     912,
+     1024
+    ]
+   },
+   "id": "stone-gate-name",
+   "text": "Stone Gate names the door _i97 at (896, 1008) (remark stone-gate). The corridor stays open and nothing is drawn at the door, as the remark asks. 3D shows a frame about 2 px deep on each side of the door; with this remark it needs no jambs in the floorplan. This replaces the earlier entry west-door-jambs.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "one-way-doorway-mark",
+   "text": "The red bar and the small one-way arrow at the doorway south of the east hall follow the remark one-way-doorway, with its measures. The bar is 12 px wide, over the whole cut in the wall line; its ends cover the 1.5 px by which compose lengthens the wall on each side, so no gap shows. The 3D view has a brick wall behind the frame and the data lists no door: the way rests on the remark. Known and meant.",
+   "applies_to": {
+    "box": [
+     1140,
+     984,
+     1164,
+     1032
     ]
    },
    "for": [
@@ -148,6 +223,42 @@
    "outputs": {
     "decor.svg": "94b8bde189ae67f590ead95586d9b4317dd9eee0",
     "labels.json": "0745f4c5f48cccbbe19479d32eef46e0b1df6b79"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e4f765a97bce30f747a962e653737ddf476e89b3",
+    "drawing.svg": "345ee56d8306c29bde0792239300cd04d908378b",
+    "edges.geojson": "6b78c9075b7f61a4663e85ee80544ecca948ff43",
+    "features.geojson": "cc601d947838d5228b5e6d0c20bc658426e805da",
+    "frame.json": "f81a73e75fb1807fb086c1e64757bb769ebfdb8d",
+    "trim.json": "524256431659ea84b75132017fa80daca84aff2c",
+    "walkable.geojson": "5aab3a78c87a02b825d9adf2823c16429974f706"
+   },
+   "outputs": {
+    "decor.svg": "94b8bde189ae67f590ead95586d9b4317dd9eee0",
+    "labels.json": "e32b04a237af15092fad96c9af8d7556924a78ca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c6562b3efa27a91161316babff07c8d7946db57e",
+    "drawing.svg": "3044709cf4094b758acafb9bb563555e2b2f6412",
+    "edges.geojson": "6b78c9075b7f61a4663e85ee80544ecca948ff43",
+    "features.geojson": "cc601d947838d5228b5e6d0c20bc658426e805da",
+    "frame.json": "f81a73e75fb1807fb086c1e64757bb769ebfdb8d",
+    "trim.json": "524256431659ea84b75132017fa80daca84aff2c",
+    "walkable.geojson": "5aab3a78c87a02b825d9adf2823c16429974f706"
+   },
+   "outputs": {
+    "decor.svg": "6ec65483d2b13d6141d841a5b5b6cca94ac8f06f",
+    "labels.json": "122beb5e53c0f86a681b8f0f184bbbad496dad41"
    }
   }
  ]

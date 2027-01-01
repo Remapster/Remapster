@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (island 0.999; all floor 0.999); marked not floor, in none of these shares: 590.8 m.u.² of reached floor: island.ops[2] 130 (the tops of the structure at G-6, over 5 yalms up: no stairs, nobody gets there); island.ops[3] 460.8 (the tops of the structure at J-9, over 8 yalms up: no stairs, nobody gets there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b5feb99a49d2ef9bd5ff7b7fc8b8c69424b038bf",
+    "frame.json": "ceee0f99c54639a80aa3ba9136f7d30d3cafcdd4",
+    "walkable.geojson": "8f5d4a2543bf11499dc6c97c133a3f1d7020c475"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wall-lines",
+   "text": "The wall tracer gives no line at all on this map, at the default settings and at eight other combinations. The reason is not known to me. The rim has to be drawn from the texture and height maps: it is the ragged edge of the island, where the ground ends over nothing. It is one closed line; no way leads off the rim.",
+   "applies_to": {
+    "box": [
+     112,
+     130,
+     398,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gaps-inside-the-rim",
+   "text": "walkable.floor-L0.png has a thin broken gap in the floor a little inside the island's edge, all the way round. Nothing is drawn there in the pictures. It is probably an unseen wall that stops people before the edge; I could not confirm it, as stops.geojson is not in my folder. Compare it there. The ground outside it is part of the island all the same.",
+   "applies_to": {
+    "box": [
+     112,
+     130,
+     398,
+     382
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "structure-g6",
+   "text": "A ruin with a square paved platform about 0.5 yalm high: four square pillars at its corners, and a low wall running out diagonally from each. It is cut at 2.5 yalms, so the pillars show as hollow squares: they are solid, not rooms. The two barriers of the brief at F-6 and G-6 are these pillars and walls. Between them the platform is open on all four sides.",
+   "applies_to": {
+    "box": [
+     190,
+     169,
+     230,
+     209
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "structure-j9",
+   "text": "A square paved platform about 1 yalm high, with steps round it and four free-standing pillars, one in the middle of each side. It is cut at 2.5 yalms: the grey shapes inside the pillar bases are the cut pillars, not floor. The exit to Al'Taieu (33) that was set by hand is at the middle of this platform, not at the rim.",
+   "applies_to": {
+    "box": [
+     286,
+     265,
+     326,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tops-are-no-floor",
+   "text": "All six level 1 pieces of the brief (P9, P21, P22, P24, P25, P26) are the tops of the two ruins, 5.9 to 9 yalms up. I saw no stairs or ramp to them, so they are marked as not floor. The brief says they cross the floor: draw no bars there. The data counts them as reached, but its simulated walker is off for this map (reach: off in frame.json).",
+   "applies_to": {
+    "box": [
+     190,
+     169,
+     326,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed: the islands of the zone 20 and 40 yalms above and below this one, and the two ruins above 2.5 yalms. This map has no game map, so no shape of a game map is lost. The islands above hid about a tenth of the floor, mostly at both ends of the island; those below have the same colour and blurred its rim.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b5feb99a49d2ef9bd5ff7b7fc8b8c69424b038bf",
+    "frame.json": "ceee0f99c54639a80aa3ba9136f7d30d3cafcdd4",
+    "walkable.geojson": "8f5d4a2543bf11499dc6c97c133a3f1d7020c475"
+   },
+   "outputs": {
+    "trim.json": "ee48281cf84a13928ab96dab37fd7e6010381445"
+   }
+  }
+ ]
+}

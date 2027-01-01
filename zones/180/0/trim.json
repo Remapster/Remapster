@@ -1,0 +1,63 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the arena and the corridor that leads down to it: one floor, nothing over it but the ceilings",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings of the corridor and the dome of the arena"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      124,
+      92,
+      248,
+      220
+     ],
+     "h": [
+      40.7,
+      45.1
+     ],
+     "why": "shelves in the corridor walls, 1.4 yalm and more over the upper floor (39.3), nobody gets onto them (F-05)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222,
+      216,
+      386,
+      420
+     ],
+     "h": [
+      39.4,
+      45.1
+     ],
+     "why": "shelves in the walls of the lower corridor and the arena, and behind a pillar, 1.6 yalm and more over the floor (37.8), nobody gets onto them (F-05)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      203,
+      214,
+      222,
+      238
+     ],
+     "h": [
+      39.6,
+      41.5
+     ],
+     "why": "the same wall shelf on the west side at the foot of the lower steps, 2 yalm over the floor (37.8), nobody gets onto it (F-05)"
+    }
+   ]
+  }
+ ]
+}

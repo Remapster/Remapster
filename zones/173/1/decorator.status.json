@@ -75,6 +75,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "0964e28f78b8878c4fa9f689e9f460680d6d53b1",
+    "drawing.svg": "58ef53842fbb43438d1f93178ae89c36fcbfb239",
+    "edges.geojson": "8e6641b4b74ccf38e997e4268d8b0bcaaf72365f",
+    "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+    "frame.json": "28043700512c304177214791a85757f7179ab2fc",
+    "trim.json": "65939aa6bf1ac0d611c48b15211f322fd87dcda8",
+    "walkable.geojson": "e3591573dcb443b0fa2a0c5927cce643120af3b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -99,49 +118,13 @@
   {
    "applies_to": {
     "box": [
-     165,
-     1152,
-     210,
-     1254
-    ]
-   },
-   "id": "west-pit-fill",
-   "text": "The decor has no fill, edge or red arrow at the two west pits any more (W-11, W-12, E-09): compose fills them from the closed lines ledge-2 and ledge-3. The game's map draws both dark. The group west-pits in decor.svg is empty on purpose.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     517,
-     1104,
-     572,
-     1160
-    ]
-   },
-   "id": "tall-outcrops",
-   "text": "F004 and F008 disagree on rock-1: F004 keeps it, F008 takes it out. It is out with the other four low mounds. The two rocks left in the hall mark tall outcrops, about 5 yalms high in the height map, that one walks round. The game's map draws neither. Whether the other maps have and draw outcrops like these cannot be seen from this folder.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "hall-steps-drawn",
-   "applies_to": {
-    "box": [
      1204,
      1006,
      1262,
      1064
     ]
    },
+   "id": "hall-steps-drawn",
    "text": "Seven stair lines, hall-step-1 to hall-step-7, as hall-steps asks. They follow the step edges in the texture, so they are 4 to 11 px apart, and the upper three are shorter, between the rock banks. The game's map does not draw them.",
    "for": [
     "reviewer"
@@ -151,18 +134,35 @@
    "at": "2026-12-31"
   },
   {
-   "id": "outcrops-as-outlines",
+   "id": "west-ponds-fill",
    "applies_to": {
     "box": [
-     520,
+     165,
+     1152,
+     210,
+     1258
+    ]
+   },
+   "text": "The two west hollows are ponds, water.pond-north and water.pond-south, in the pond colour right up to ledge-2 and ledge-3 (hollows-with-water, W-12, S-03). They have no edge of mine and no red arrow. The game's map shows both dark and the 3D view shows no water there; the floor data has it. This takes back the older entry west-pit-fill.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-rocks-bare",
+   "applies_to": {
+    "box": [
+     522,
      1104,
-     574,
+     573,
      1166
     ]
    },
-   "text": "The dungeon page now says (2026-12-30) that a rock standing free in a cave, from about 10 px across, has a closed outline with bare paper inside. The two tall outcrops of F004 are such rocks: one at about x 523-544, y 1106-1123, the other from about x 544, y 1140-1164, on to about x 570. An outline there means a gap in the floor, which is the cartographer's. Until then the rock stencils outcrop-1 and outcrop-2 stay; once the outlines are drawn, they are to come out.",
+   "text": "The rock stencils outcrop-1 and outcrop-2 are out: the cartographer's closed outlines wall-12 and wall-13 now show these two rocks, with bare paper inside (F010). This takes the place of what F004 asked for and of the older entries tall-outcrops and outcrops-as-outlines.",
    "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
@@ -237,6 +237,24 @@
    },
    "outputs": {
     "decor.svg": "6a09da7903d6b9caf703acdc1c904fc355b2fd67",
+    "labels.json": "103d28ebf39ea465fc2434c7bcc31611dc97ba43"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "0964e28f78b8878c4fa9f689e9f460680d6d53b1",
+    "drawing.svg": "58ef53842fbb43438d1f93178ae89c36fcbfb239",
+    "edges.geojson": "8e6641b4b74ccf38e997e4268d8b0bcaaf72365f",
+    "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+    "frame.json": "28043700512c304177214791a85757f7179ab2fc",
+    "trim.json": "65939aa6bf1ac0d611c48b15211f322fd87dcda8",
+    "walkable.geojson": "e3591573dcb443b0fa2a0c5927cce643120af3b3"
+   },
+   "outputs": {
+    "decor.svg": "690028e2178645096b82a388c44903661c9a573a",
     "labels.json": "103d28ebf39ea465fc2434c7bcc31611dc97ba43"
    }
   }

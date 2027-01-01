@@ -1,0 +1,103 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (field 1.000; all floor 1.000); marked not floor, in none of these shares: 3492.5 m.u.² of reached floor: field.ops[1] 3492.5 (tops of the ruined beams and pillars, 7 and 12 yalms up, with no stair or ramp to them: ornament over the ground, not bridges); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9353aa8d3eefadfbfba5eeb59903bbebf55d1609",
+    "frame.json": "8868df1ba3d5c3a964185912c70c4a827be7f399",
+    "walkable.geojson": "fbbdd91bd19fbbaa8a81ad56ceb0109eb896f4df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "beams-are-no-floor",
+   "applies_to": {
+    "box": [
+     90,
+     110,
+     420,
+     400
+    ]
+   },
+   "text": "All floor of levels 1 and 2 (7.2 and 12.4 yalms) is the tops of ruined stone beams on pillars. The floor data has nothing between the ground (-0.25 to 0.15) and 7.15 yalms, and no stair or ramp shows. They are marked as not floor and removed. The brief lists them as pieces that cross the floor, to be drawn as bars in floor-L1 with hidden walls: do not draw them as bridges. The parts of level 0 that stick out as thin crosses past the island's edge are the same beams, not ground.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-without-lines",
+   "applies_to": {
+    "box": [
+     100,
+     115,
+     415,
+     396
+    ]
+   },
+   "text": "The wall preview has no line along the edge of the island, and none of the tracing settings tried (waist, cliff drop and run, reach) gives one. The edge must be drawn by hand: natural and ragged, the island floats over open air, with other islands 20 to 40 yalms below in places. Take its shape from the texture. walkable.geojson runs in square steps a little past the drawn ground; the thin inner line in walkable.floor-L0.png and the three barriers in barriers.geojson (H-5, E-8, G-11) lie near the edge too.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillar-squares",
+   "applies_to": {
+    "box": [
+     165,
+     185,
+     350,
+     375
+    ]
+   },
+   "text": "The 26 lines in the preview, squares and larger brackets of 8 to 32 map units, follow flat shadow pictures on the ground (mesh ar_2ax0 at 0.03 yalm, and dark patches), not walls: cut them. The real thing in the middle of each small square is a pillar about 2 map units wide, which people walk round. Its stump up to 3 yalms is left in the trim to show where it stands.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "other-islands",
+   "text": "The land south and east of the island is other floating islands, 20 to 40 yalms down (the blue patches lie on those), and the round terrace with the tower at the north edge is at 0 yalms. This map's data has no floor on either and no passage to them. They are left in the picture as surroundings, not as floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9353aa8d3eefadfbfba5eeb59903bbebf55d1609",
+    "frame.json": "8868df1ba3d5c3a964185912c70c4a827be7f399",
+    "walkable.geojson": "fbbdd91bd19fbbaa8a81ad56ceb0109eb896f4df"
+   },
+   "outputs": {
+    "trim.json": "9d1f95683badd50514c1b0b3b7e2320306ec61cf"
+   }
+  }
+ ]
+}

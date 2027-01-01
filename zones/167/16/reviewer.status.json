@@ -222,6 +222,85 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1397",
+   "new_remarks": [
+    "cartographer:hollows-with-water"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "0ee1d9626a8debf0646c304329b35aa27b98d35e",
+      "drawing.svg": "07326c88accf54c4d1d2319c399995a3940c8059",
+      "labels.json": "e956efbee35cb8f3ebc00450f4e8b07690a32c7c",
+      "map.svg": "1586c0a2774356e9c92b37c1b7da6d7728fbf1ee"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "H-8/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The gutters with water in two square rooms are drawn as plain floor"
+      }
+     ],
+     "remarks": {
+      "cartographer:hollows-with-water": "ebebf34f34a6"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:hollows-with-water"
+    ],
+    "remarks": {
+     "cartographer:hollows-with-water": "ebebf34f34a6"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "36db2ab3aa1abaa3d18b090106da33b247a3a8a8",
+      "frame.json": "831d3a57ed882079358e3ddaa4f040bdaca6850b",
+      "walkable.geojson": "060e1e0dd70bb4bf368b7c0d7ae0634637876b9b"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "1a4d1da9eb68138bc6d65de28837dec59cefab77",
+      "edges.geojson": "a163772e5cd97c269c623c9582e4a938a8ff6ce0",
+      "features.geojson": "36db2ab3aa1abaa3d18b090106da33b247a3a8a8",
+      "frame.json": "831d3a57ed882079358e3ddaa4f040bdaca6850b",
+      "trim.json": "9b58b8e6c899e904e47f3be93abe33836ccd1083",
+      "walkable.geojson": "060e1e0dd70bb4bf368b7c0d7ae0634637876b9b"
+     },
+     "decorator": {
+      "drawing.svg": "07326c88accf54c4d1d2319c399995a3940c8059",
+      "edges.geojson": "a163772e5cd97c269c623c9582e4a938a8ff6ce0",
+      "features.geojson": "36db2ab3aa1abaa3d18b090106da33b247a3a8a8",
+      "frame.json": "831d3a57ed882079358e3ddaa4f040bdaca6850b",
+      "trim.json": "9b58b8e6c899e904e47f3be93abe33836ccd1083",
+      "walkable.geojson": "060e1e0dd70bb4bf368b7c0d7ae0634637876b9b"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -274,6 +353,21 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 3 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #1397; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

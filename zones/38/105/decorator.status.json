@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "b54f9608f30ef74845f4d6ae000ee598b9121ae1",
+    "edges.geojson": "82db4d1a20a3f24918d68196117cc2d6b9acfa2a",
+    "features.geojson": "ecc825ee2254f8f56ce095c0110d81331e02d03f",
+    "frame.json": "9f79aa7dadf09a1b1874ff06202cc5b21152d834",
+    "trim.json": "ead9fec23ce3a440ce59ee266550ea20919d0565",
+    "walkable.geojson": "b6979ee37729666b73b4e8320175a1df38fa21f9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wood-round-the-rim",
+   "text": "decorator:wood-round-the-arena: no wood stands round the fields. The trees stand in loose groups on the open floor, and the rim is a cliff edge over empty air. So no wood is drawn; nothing is missing there.",
+   "applies_to": {
+    "box": [
+     369,
+     540,
+     1678,
+     1506
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fewer-trees-than-the-data",
+   "text": "The data has 77 trees on the four fields. 37 are drawn, near their true places, moved by up to about 30 px to stay clear of rims, arches, bones and each other. The stencil is larger than a small crown, so all of them would not fit. The grey and the green trees have the same leafy shape and the same stencil.",
+   "applies_to": {
+    "box": [
+     369,
+     540,
+     1678,
+     1506
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bones-and-arches-on-floor",
+   "text": "The ribs, limbs and ruined arches lie on floor on purpose: people walk between and under them. Their lines are landmarks, no walls.",
+   "applies_to": {
+    "box": [
+     369,
+     540,
+     1678,
+     1506
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "No label is meant: there is no game map, no file here names a place on this map, and the one exit is inside the zone and has no label in exits.json.",
+   "applies_to": {
+    "box": [
+     369,
+     540,
+     1678,
+     1506
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "b54f9608f30ef74845f4d6ae000ee598b9121ae1",
+    "edges.geojson": "82db4d1a20a3f24918d68196117cc2d6b9acfa2a",
+    "features.geojson": "ecc825ee2254f8f56ce095c0110d81331e02d03f",
+    "frame.json": "9f79aa7dadf09a1b1874ff06202cc5b21152d834",
+    "trim.json": "ead9fec23ce3a440ce59ee266550ea20919d0565",
+    "walkable.geojson": "b6979ee37729666b73b4e8320175a1df38fa21f9"
+   },
+   "outputs": {
+    "decor.svg": "f3c6fa7eb889be8905e4a37200459a331397dcc7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

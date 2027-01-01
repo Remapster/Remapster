@@ -1,0 +1,50 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "peak",
+   "why": "the whole cave under its rock ceiling, from the west cavern to the east hall; no floor lies over other floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the rock ceiling of the cave, one skin over the whole floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      296,
+      184,
+      418,
+      252
+     ],
+     "h": [
+      -155.7,
+      -151.5
+     ],
+     "why": "tops of the posts, ropes and banners and of the rock shell round the east hall, 2 to 6 yalms over the ground: nobody stands there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      96,
+      226,
+      140,
+      253
+     ],
+     "h": [
+      -156.5,
+      -153.5
+     ],
+     "why": "outer side of the side tunnel rock shell, 1.5 to 3 yalms over the tunnel floor"
+    }
+   ]
+  }
+ ]
+}

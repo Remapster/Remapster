@@ -1,16 +1,14 @@
 # Report, 289/0 (Escha - Ru'Aun), r0
 
-There were no remarks and no findings. The map is an alternate of 130/0, so I looked at what the brief's table lists and at the exits.
+This run had one finding, F002, and no remarks.
 
-- **Row 1, rubble in G-6:** the original's decor has none there. Nothing changed.
-- **Rows 2 to 24, the closed ways:** no stairs, name or arrow of the decor lies behind them. Nothing had to go.
-- **Shrine, towers and hall:** their shapes stay. I looked at the shrine door, the north tower and the hall in 3D: all three are shut. I did not look at the other four towers in 3D; the drawing closes them in the same way.
-- **Labels:** none. The game map prints no names, and the map has no exits.
-- **Water:** none drawn, as in the original. The brief says the game map shows no water in the larger basins and cannot tell for the small ones.
-
-`decor.svg` is therefore the original's, unchanged.
+- **F002, missing ponds:** fixed. The 58 ponds are back, so all 60 are drawn. The two that were there are unchanged. Every hollow with water in the brief's table lies in one of them.
+- **Label:** Misareaux Coast, below the undulating confluence in H-11, stays where it was placed. It is clear of all lines.
+- **Everything else** in the decor is unchanged.
 
 ## Unsure
 
-- The two round plinths on the hall's landing are drawn about 4 px nearer the middle than in the texture. That comes from the approved original, so I left it.
-- The game map has a faint pointed shape over the shrine's porch, about (1024, 1040) to (1024, 1145). The original does not draw it, so I left it out.
+- The original's drawing is not in my folder. I took each pond's shape from the closed wall round its basin, as the two remaining ponds do. The ids are those of F002, but which pond has which number is worked out from the order of the walls. The reviewer can compare both with the original.
+- The game map shows no water in the basins. The zone's data does, and the style guide lets the data decide there.
+- The two round plinths on the hall's landing are drawn about 4 px nearer the middle than in the texture, by the last run's report. That comes from the approved original, so I left it.
+- The last run also saw a faint pointed shape on the game map over the shrine's porch, about (1024, 1040) to (1024, 1145). The original does not draw it, so I left it out.

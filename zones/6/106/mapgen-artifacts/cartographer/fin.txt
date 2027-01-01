@@ -1,0 +1,32 @@
+finish: NOT OK, 2 of 4 checks to look at
+  lint: NOT OK, 1 gap, 1 loose end
+  reach: OK: nothing but 1 place a handoff says is meant
+  doors: OK: all 0 doors open
+  drops: NOT OK, 2 beside walked floor with no drawn line, the tallest 0.8 yalm (1 more with a line just off, 0 elsewhere)
+
+== lint ==
+gap: ledge-931 ends 9.4 px from wall-924: they nearly meet (join them, or open it to a door's width)  at 956,1542
+loose end: ledge-936: a free end at 1153,628, no other wall within 70 px and no exit, door or walkway join near it  at 1153,628
+out/drawing.svg: 1 gap, 1 loose end
+
+== reach ==
+reach: OK: nothing but 1 place a handoff says is meant
+  meant: island 33.7 yalm² at I-4/b4 (bounded by lines changed this round: wall-910, wall-951) (meant: ice-behind-unseen-wall)
+out/drawing.svg: reach from the exits (openings under 8.8 px count as shut)
+  island 33.7 yalm² at I-4/b4, box 1069 525 1151.5 620.5, cells H-4 I-4 H-5 I-5; walls round it: ledge-936, wall-910, wall-920, wall-940, wall-950, wall-951, wall-t9a492; bounded by lines changed this round: wall-910, wall-951
+  exit z068 to zone 5: reachable  at 1057.6,1463.7 H-11/d4
+  ink: judged by ../preview/map.svg
+  1 exits, 0 not reachable; 1 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
+
+== doors ==
+doors: OK: all 0 doors open
+out/drawing.svg: 0 doors
+
+== drops ==
+layer cave, box 0 0 2048 2048: 3 drops over 0.77 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 3, 1 of them with a line just off, the tallest other 0.8 yalm
+beside walked floor, tallest first:
+    0.8 yalm down (-20.5 to -21.5), 3.7 long  (964, 438) -> (990, 454)
+    0.8 yalm down (-23.2 to -24.0), 1.1 long  (1066, 484) -> (1070, 492)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+    1.2 yalm down (-16.0 to -17.4), 1.5 long  (1194, 604) -> (1200, 614)  a drawn line 2.2 yalm off
+  6.3 yalm in all

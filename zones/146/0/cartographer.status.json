@@ -1,0 +1,149 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9c5bcee3aba3f427cbc05b8c139914f1d74550bc",
+    "features.geojson": "e376acf7a9d932823338508b3c83a80fd232b423",
+    "frame.json": "2d3688e9056489a16caedba65db02dd3368f80ed",
+    "trim.json": "929128aa932fa9eaf572de3651595f4b4f01b3f1",
+    "walkable.geojson": "62f9079ee8dd1369c47f23813c787681cf03fa14"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "short-way-past-exit",
+   "text": "The canyon is drawn to exit z420 at x 869, with a short way on to x 944 that fades out (E-02). The game data has about 700 px more canyon east of it, up to L-4, left out on purpose. Nobody has confirmed in the game that the exit stops everyone there. If it does not, the rest of the canyon has to be drawn.",
+   "applies_to": {
+    "box": [
+     860,
+     730,
+     1650,
+     890
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-east-shelf",
+   "text": "The grassy shelf south-east of the monument, with the pointed free rock on it, is left as bare paper (F-05). The rim runs along the foot of its rock face, about 1.5 yalms high and mostly 50 to 60 degrees steep. The walkable data calls the shelf reached, through a narrow strip near (652,1385), and the slope at its north-east end, near (710,1325), is only about 46 degrees. Not tried in the game. If people can get up, the shelf becomes floor, this line a ledge, and the free rock gets a closed outline.",
+   "applies_to": {
+    "box": [
+     632,
+     1328,
+     735,
+     1435
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-west-shelf",
+   "text": "The rock shelf at the canyon's bend stands about 2 yalms over the floor behind a steep face. It is left out, though the walkable data has it.",
+   "applies_to": {
+    "box": [
+     570,
+     740,
+     640,
+     830
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "monument-and-disc",
+   "text": "The floor runs on under the black monument to the cliff behind it. Its foot is an arc from (565,1384) over (597,1358) to (634,1400), and it is the landmark of this map. The black disc north of it is a low round platform people walk on, centre (597,1271), radius about 46 px; it has no wall line.",
+   "applies_to": {
+    "box": [
+     548,
+     1224,
+     644,
+     1405
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "palm-trunks",
+   "text": "Two big palm trunks stand on the floor, centres (533,1183) and (674,1181), radius about 19 px. They have no wall line, as each covers under 9 square yalms (W-08), but people walk round them, so they need a landmark to show.",
+   "applies_to": {
+    "box": [
+     510,
+     1158,
+     696,
+     1204
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "off-centre",
+   "text": "With the canyon ending at the exit, the drawing fills only about x 471 to 944, y 741 to 1402 of the 2048 px map. The frame was fitted to all the terrain. A frame fitted to this part would show the map larger and centred.",
+   "for": [
+    "surveyor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9c5bcee3aba3f427cbc05b8c139914f1d74550bc",
+    "features.geojson": "e376acf7a9d932823338508b3c83a80fd232b423",
+    "frame.json": "2d3688e9056489a16caedba65db02dd3368f80ed",
+    "trim.json": "929128aa932fa9eaf572de3651595f4b4f01b3f1",
+    "walkable.geojson": "62f9079ee8dd1369c47f23813c787681cf03fa14"
+   },
+   "outputs": {
+    "drawing.svg": "e8ff8a2eeb70db58708632197fa48b0cb5f1b4b0"
+   }
+  }
+ ]
+}

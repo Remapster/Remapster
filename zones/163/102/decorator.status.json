@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1933da8251b6344238044e63348b1e7c9a048126",
+    "edges.geojson": "33aba80ef58af81a7ab2c17c29bb43e1dcd9ecd2",
+    "features.geojson": "530bd78b597c0aaa03055a6d7c36569b284ba0fe",
+    "frame.json": "959c49f948a820ea7e99445d391b9c59c35c5096",
+    "trim.json": "5b1f77e76be03713682c8ac84f29b29ad560b1fb",
+    "walkable.geojson": "baf97104b7aecb07e9320aa7230e18d1a3d7f191"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg has no shapes on purpose. This map has no game map and no water. The texture map, the height map and the 3D pictures show only rough rock floor, the eight pillars (the cartographer's), the gate and banners hanging from the ceiling. T-06 says that nothing is invented round an arena.",
+   "applies_to": {
+    "box": [
+     380,
+     556,
+     1180,
+     1436
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-place-names",
+   "text": "The chamber, the gate and the hall have no label. Their names in the drawing (Ritual Chamber, Gate, Hall) are names of the drawing's groups; no file here gives them as names of the game (N-01, N-02).",
+   "applies_to": {
+    "box": [
+     573,
+     623,
+     976,
+     1433
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1933da8251b6344238044e63348b1e7c9a048126",
+    "edges.geojson": "33aba80ef58af81a7ab2c17c29bb43e1dcd9ecd2",
+    "features.geojson": "530bd78b597c0aaa03055a6d7c36569b284ba0fe",
+    "frame.json": "959c49f948a820ea7e99445d391b9c59c35c5096",
+    "trim.json": "5b1f77e76be03713682c8ac84f29b29ad560b1fb",
+    "walkable.geojson": "baf97104b7aecb07e9320aa7230e18d1a3d7f191"
+   },
+   "outputs": {
+    "decor.svg": "04c2eeeceeaa9067d956308c6254f7b18f53c17d",
+    "labels.json": "8fb7051374ec4ac53058a892b1e46818a2b7d733"
+   }
+  }
+ ]
+}

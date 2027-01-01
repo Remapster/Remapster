@@ -89,28 +89,27 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "22d8749be14b8437ef291f4f89946755c13ec291",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "8105f7e1e718c08f0be549a881ddd607d479836c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "applies_to": {
-    "box": [
-     1500,
-     1290,
-     1810,
-     1830
-    ]
-   },
-   "id": "dark-gravel",
-   "text": "The other water the brief lists is drawn as plain floor on purpose: the pictures show dark gravel in shallow dips and the game map shows plain ground there. Water put there would lie hidden under the floor.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
   {
    "applies_to": {
     "box": [
@@ -121,7 +120,7 @@
     ]
    },
    "id": "south-chamber-walkway",
-   "text": "The walkway at about -3 yalm runs over the chamber floor at about -11. Its two edges are ledges, as on the game map. It crosses the floor on two rock bridges, near (1258,1498) and (1303,1631); the dashed lines are the rock and the pits' rims under them.",
+   "text": "The walkway at about -3 yalm runs over the chamber floor at about -11. Its two edges are ledges, as on the game map. It crosses the floor on two rock bridges, near (1258,1498) and (1303,1631); the dashed lines are the rock and the ponds' rims under them.",
    "for": [
     "decorator",
     "reviewer"
@@ -245,8 +244,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "central-steps",
-   "meant": true,
    "applies_to": {
     "box": [
      960,
@@ -255,6 +252,8 @@
      1080
     ]
    },
+   "id": "central-steps",
+   "meant": true,
    "text": "Remark central-steps-ledges: four rock steps of about 2 yalm, ledge-44 to ledge-47 from north to south, high side south. They are no stairs: take out the thin stair lines there. People get down northwards over ledge-44, ledge-46 and ledge-47 and not back up, so the red arrow points north. ledge-45 is walked both ways round its east end: its free end at (1016,1031) and the gap to the wall are meant, so keep the arrow off that gap. The wall beside it (wall-19, x 1007 to 1030) was moved out by up to 4 px to the edge of the rock, as compose closed the gap otherwise. The floor between the ledges is cut off from one side on purpose.",
    "for": [
     "decorator",
@@ -265,8 +264,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "east-steps",
-   "meant": true,
    "applies_to": {
     "box": [
      1390,
@@ -275,6 +272,8 @@
      986
     ]
    },
+   "id": "east-steps",
+   "meant": true,
    "text": "Remark east-steps-ledges: four rock steps of about 2 yalm, ledge-48 to ledge-51 from north to south, high side north, each from wall to wall. They are no stairs: take out the thin stair lines there. People get down southwards and never back up, so the red arrow points south. The floor between the ledges is cut off on purpose.",
    "for": [
     "decorator",
@@ -285,45 +284,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "pit-h7",
-   "applies_to": {
-    "box": [
-     1022,
-     886,
-     1078,
-     972
-    ]
-   },
-   "text": "F007: the deep hollow at the east wall of the central caves is a dry pit, ledge-t68c4f with data-pit. compose fills it brown: no green or water here. The game map tints more ground than the pit. The gravel shelf west and north of it, about x 1026 to 1055, is now floor: the unseen wall runs along its inner rim, at the height of the shelf. The walkable data leaves the shelf out only where it carries the water flag, as with the other dark gravel. That people can stand there is read from the data, not tried in the game. The low bank down to the shelf has no ledge, like the other gravel dips; its height could not be measured.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "pits-south",
-   "applies_to": {
-    "box": [
-     1226,
-     1508,
-     1334,
-     1620
-    ]
-   },
-   "text": "F007: the two hollows beside the raised walkway are dry pits, ledge-t25a07 and ledge-t295ee with data-pit. compose fills them brown: no green or water here. Each is one closed line, so the walkway's edge along a pit is part of the pit's line; ledge-t5b001, ledge-1, ledge-52 and ledge-53 are the rest of the walkway's edges.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "plank-stage",
    "applies_to": {
     "box": [
      370,
@@ -332,10 +292,184 @@
      660
     ]
    },
+   "id": "plank-stage",
    "text": "F009: the plank stage at the north end, about 1.5 yalm high with a rope ramp, has no line on purpose (W-05). Map 176/3 shows the same chamber, so if it has a line there, it should go too; this folder does not show that drawing.",
    "for": [
     "decorator",
     "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-h7",
+   "text": "Remark hollows-with-water: this hollow is a pond and no pit. Fill it with rm-f-pond (S-03), right up to its edge: the thin shore wall-41 in the west and north, where people wade in, and the wall ledge-t68c4f in the east and south. The short dark piece of that wall from (1043,959) to (1054,969) is meant. The gravel shelf in the west is under the water now and no floor. The shore starts at (1060,893) and not at (1068,897), as the first two points of the remark lie on the wall line there. The older notes about a dry pit no longer hold.",
+   "applies_to": {
+    "box": [
+     1022,
+     886,
+     1078,
+     972
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ponds-south",
+   "text": "Remark hollows-with-water: the two hollows beside the raised walkway are ponds and no pits. Fill ledge-t25a07 and ledge-t295ee with rm-f-pond (S-03), right up to their lines. Each is one closed line without a mark, in its old place and size, so the walkway's edge along the water is part of it. The older notes about dry pits no longer hold.",
+   "applies_to": {
+    "box": [
+     1226,
+     1508,
+     1334,
+     1620
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-g5",
+   "text": "W-12 and the brief's table of hollows with water: this ground, plain floor until now, is a pond. The floor is cut out of it: fill it with rm-f-pond (S-03). Its edge is the thin shore wall-42, where people can walk in, and else the cave wall; the narrow rock shelf at the foot of the wall is left out (W-05).",
+   "applies_to": {
+    "box": [
+     862,
+     630,
+     930,
+     708
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-f6",
+   "text": "W-12 and the brief's table of hollows with water: this ground, plain floor until now, is a pond. The floor is cut out of it: fill it with rm-f-pond (S-03). Its edge is the thin shore wall-43, where people can walk in, and else the cave wall; the narrow rock shelf at the foot of the wall is left out (W-05).",
+   "applies_to": {
+    "box": [
+     736,
+     768,
+     804,
+     842
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-l11",
+   "text": "W-12 and the brief's table of hollows with water: this ground, plain floor until now, is a pond. The floor is cut out of it: fill it with rm-f-pond (S-03). Its edge is the thin shore wall-44, where people can walk in, and else the cave wall; the narrow rock shelf at the foot of the wall is left out (W-05).",
+   "applies_to": {
+    "box": [
+     1500,
+     1396,
+     1570,
+     1470
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-m10",
+   "text": "W-12 and the brief's table of hollows with water: this ground, plain floor until now, is a pond. The floor is cut out of it: fill it with rm-f-pond (S-03). Its edge is the thin shore wall-45, where people can walk in, and else the cave wall; the narrow rock shelf at the foot of the wall is left out (W-05). In the east it reaches to ledge-t1027a, the top of the drop, so the red arrow over that ledge ends in the water, and the rock face between is not shown. Dry floor stays between the water and the rock in the middle of the ring.",
+   "applies_to": {
+    "box": [
+     1610,
+     1284,
+     1690,
+     1372
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-n14",
+   "text": "W-12 and the brief's table of hollows with water: this ground, plain floor until now, is a pond. The floor is cut out of it: fill it with rm-f-pond (S-03). Its edge is the thin shore wall-46 and wall-47, where people can walk in, and else the cave wall; the narrow rock shelf at the foot of the wall is left out (W-05). The way from the chamber to door _4w5 leads through this water, so the floor has a gap there on purpose: no wall closes it. The map keeps the small discs of growth in the water out.",
+   "applies_to": {
+    "box": [
+     1666,
+     1694,
+     1804,
+     1830
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-puddles",
+   "text": "Question: five or six small patches of the same dark gravel lie beside the pond of N-14, near (1709,1700), (1757,1680), (1741,1702), (1671,1742), (1670,1773) and (1650,1788). The data has water on them too, but they are not in the brief's table of hollows, so they stay plain floor. Should they be ponds as well?",
+   "applies_to": {
+    "box": [
+     1632,
+     1664,
+     1766,
+     1798
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "plank-chamber-water",
+   "text": "Question: the brief's table lists water at (397,775), a strip of about 24 by 12 px at the south end of the low rock beside the planks. It ends at y 768 in a straight line where the data is cut, and the same dark ground goes on north of it without the mark. A pond with that straight edge would be wrong, so the low rock is still floor. Is all of it water in the game, as seen from the planks? Map 176/3 has the same chamber.",
+   "applies_to": {
+    "box": [
+     388,
+     690,
+     446,
+     782
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
@@ -418,6 +552,22 @@
    },
    "outputs": {
     "drawing.svg": "c5d609c29bd8de79e6ea01260f8da7d8f19c768b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "22d8749be14b8437ef291f4f89946755c13ec291",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "8105f7e1e718c08f0be549a881ddd607d479836c"
+   },
+   "outputs": {
+    "drawing.svg": "6f1a1ac9c67706710d22646688c9dfca9d0a4abf"
    }
   }
  ]

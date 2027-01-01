@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cfb0aaddb4adacb67cef923c08a295916d4e1017",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "12d6496052b75226512b2350d2b2921a84d9e822",
+    "trim.json": "ef76031d05d5351239c11e0d16145266c88affd7",
+    "walkable.geojson": "542173e4627fecfc5c9f1b40e99e90352b4ca720"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-rim",
+   "meant": true,
+   "text": "The arena is closed all round: the data has no exit and no passage (T-06). No opening, no exit label.",
+   "applies_to": {
+    "box": [
+     600,
+     600,
+     1448,
+     1448
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-line",
+   "text": "The rim is one line on the inner face of the wall (621 to 1427). The other traced lines are the back of the same wall and the unreachable stone strip outside it; they are left out on purpose. The 16 pillars stand out from the wall by only about half a yalm, so their jogs are left out too (W-07).",
+   "applies_to": {
+    "box": [
+     520,
+     520,
+     1528,
+     1528
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "braziers",
+   "text": "Four standing braziers, 3.9 yalms high and a little over 1 yalm wide, at (768,768), (1280,768), (768,1280) and (1280,1280). People walk round them. The drawing has plain floor there and no wall line: they are landmarks for the decorator, all four alike.",
+   "applies_to": {
+    "box": [
+     744,
+     744,
+     1304,
+     1304
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "same-shape",
+   "text": "I see this map only. If the zone has other arenas of this shape, they should have the same drawing (T-07): one closed square rim, no pillar jogs.",
+   "applies_to": {
+    "box": [
+     600,
+     600,
+     1448,
+     1448
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cfb0aaddb4adacb67cef923c08a295916d4e1017",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "12d6496052b75226512b2350d2b2921a84d9e822",
+    "trim.json": "ef76031d05d5351239c11e0d16145266c88affd7",
+    "walkable.geojson": "542173e4627fecfc5c9f1b40e99e90352b4ca720"
+   },
+   "outputs": {
+    "drawing.svg": "c873fcb9612ca6de90d57b541ce2ae1d1a5e58c8"
+   }
+  }
+ ]
+}

@@ -17,10 +17,11 @@ use rm_core::{
 };
 use std::{collections::BTreeMap, sync::Arc};
 
-/// The settings as they are at the start and the files of the theme that we ship, in one text, so that a test can change a value
-/// of any of them.
+/// The settings as they are at the start, but at the size of 100 percent, and the files of the theme that we ship, in one text, so
+/// that a test can change a value of any of them.
 pub const PAPER: &str = concat!(
     r#"open = "alt+m"
+interface-size = 100
 [minimap]
 turns = true
 locked = true
@@ -42,6 +43,7 @@ full = ["travel", "shops", "npcs", "monsters", "party", "pins"]
 /// The other look, which is as far from ours as it gets, and with everything set in another way.
 pub const CHALK: &str = concat!(
     r#"open = "f9"
+interface-size = 100
 [minimap]
 turns = false
 locked = false

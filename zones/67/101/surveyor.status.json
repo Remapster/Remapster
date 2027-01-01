@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000, ledge 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "919094162327a1f82d30512d0d51771dd3c4d904",
+    "frame.json": "bc6ea401ec30cf0fbc632a947aef0e913726326d",
+    "walkable.geojson": "5087bb26b6a9c66f3e93b3139010b32e4d8f20fa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tunnels-covered",
+   "text": "All four ways off the arena are real tunnels: earth walls and a ceiling along their whole length, seen in 3D. The arena trim takes the ceilings away, so in its picture they look open. They are covered ways. Near the arena their first stretch also runs under the ledge that the ledge trim shows.",
+   "applies_to": {
+    "box": [
+     118,
+     102,
+     396,
+     413
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-tunnel",
+   "text": "The north tunnel is the only one people walk in. Its floor climbs from -8.9 yalm at the arena to 0.6 at the north end. A gate with two leaves stands across it at y 202: it is the door _1v2 of the brief and needs its opening. At the north end, y 104 to 106, a tall double door closes the tunnel. The data has no exit there, so I take it as the end of the map; the brief has no door entry for it.",
+   "applies_to": {
+    "box": [
+     215,
+     102,
+     250,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gated-tunnels",
+   "text": "The south-west, south-east and east tunnels each have a low wooden palisade gate across the mouth, the thin lines at (247,329), (309,328) and (308,267) in the arena picture. The data has floor behind them, but nobody reaches it. The arena trim shows them in full, as parts nobody can reach. The east and south-east tunnels end in a round, closed end. The south-west one is cut off open at y 298, where the data ends.",
+   "applies_to": {
+    "box": [
+     118,
+     240,
+     396,
+     413
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ledge",
+   "text": "A grassy ledge 6 to 7 yalm above the arena floor runs all round it, between radius 37 and 56 map units from (279,298). Nobody gets onto it. The arena trim removes it because it lies over the tunnel mouths; the ledge trim shows it. The arena wall is the inner edge; the outer edge is the foot of a second slope up to 14 yalm. The ledge trim is there for this ledge only: take floor and tunnel walls from the arena trim.",
+   "applies_to": {
+    "box": [
+     220,
+     238,
+     338,
+     358
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map to compare with. The arena trim removes: the trees and plants (they cover the floor); five wooden balconies with a house front, door and banner, on the ledge and jutting out over the arena edge at about 7 yalm (floor goes on under them); the upper parts of the carved posts along the arena wall; the ledge and the slope behind it. No trim shows the top of that slope, 11 to 14 yalm, or the tops of the balcony houses: nobody gets there.",
+   "applies_to": {
+    "box": [
+     215,
+     235,
+     340,
+     360
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dark-ring",
+   "text": "The dark ring round the middle of the arena is wet-looking dark ground, about 1 yalm lower than the middle. It is walkable floor. The data has no water surface on this map, and there is no wall or drop at its edges.",
+   "applies_to": {
+    "box": [
+     241,
+     260,
+     317,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-gaps",
+   "text": "The traced wall lines have gaps where the tunnel sides are clear in the picture: the north tunnel's west side at y 168 to 206, its east side at y 128 to 153, both sides north of y 120, the south-west tunnel between x 150 and 187, and the last part of the east and south-east tunnels. No tracing setting I tried closed them. The walls go on there: follow the edge of the arena picture.",
+   "applies_to": {
+    "box": [
+     118,
+     102,
+     396,
+     413
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "919094162327a1f82d30512d0d51771dd3c4d904",
+    "frame.json": "bc6ea401ec30cf0fbc632a947aef0e913726326d",
+    "walkable.geojson": "5087bb26b6a9c66f3e93b3139010b32e4d8f20fa"
+   },
+   "outputs": {
+    "trim.json": "f74fff7df5b95c6c49f9b01b38aaee94fcae6db0"
+   }
+  }
+ ]
+}

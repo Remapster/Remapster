@@ -1,0 +1,145 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cbf94eb1c961eabcb5b2b862a46148aa51fcd5bc",
+    "edges.geojson": "ed3ded56c2fe1ffb3bb9ea12146eab737a8b4a4f",
+    "features.geojson": "b3bb15229a4304f320ecd554fe23499d5febe2fc",
+    "frame.json": "8f855550e4e5fa7b741bafe13bdcf5de541ec63e",
+    "trim.json": "2411f6d0cd64f72f8ae49fb216abf63725e92b11",
+    "walkable.geojson": "dab14b5a9c1653e9b9110992be38d2b3f91c3cb8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e4862feb211fb4a253cbda47b1e8c88ac80c2f54",
+    "edges.geojson": "ed3ded56c2fe1ffb3bb9ea12146eab737a8b4a4f",
+    "features.geojson": "b3bb15229a4304f320ecd554fe23499d5febe2fc",
+    "frame.json": "8f855550e4e5fa7b741bafe13bdcf5de541ec63e",
+    "trim.json": "2411f6d0cd64f72f8ae49fb216abf63725e92b11",
+    "walkable.geojson": "dab14b5a9c1653e9b9110992be38d2b3f91c3cb8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: there is no game map, no exit and no place name in the data. The names of the drawing's groups are only working names.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "jetty-drops",
+   "applies_to": {
+    "box": [
+     955,
+     680,
+     1060,
+     770
+    ]
+   },
+   "text": "The two drops of stops.geojson at the jetty lead down into the pool, which is water and no floor of this map, and walls close the jetty there. So they have no red arrow. This was not tried in the game.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bank-drops",
+   "applies_to": {
+    "box": [
+     1050,
+     600,
+     1395,
+     945
+    ]
+   },
+   "text": "No arrows at the banks ledge-3 and ledge-4: a slope in the same cave leads back up beside each.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crates",
+   "applies_to": {
+    "box": [
+     1050,
+     520,
+     1500,
+     915
+    ]
+   },
+   "text": "The small paper squares are crates and chests, thinned out from the texture map. In the caves and on the dock they stand where walkable.geojson has a gap, to show why nobody walks there. The three on the large island are scenery. One crate at (1403,834) is left out: it stands in the narrow corner of the fence wall-42, where it would crowd the lines.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cbf94eb1c961eabcb5b2b862a46148aa51fcd5bc",
+    "edges.geojson": "ed3ded56c2fe1ffb3bb9ea12146eab737a8b4a4f",
+    "features.geojson": "b3bb15229a4304f320ecd554fe23499d5febe2fc",
+    "frame.json": "8f855550e4e5fa7b741bafe13bdcf5de541ec63e",
+    "trim.json": "2411f6d0cd64f72f8ae49fb216abf63725e92b11",
+    "walkable.geojson": "dab14b5a9c1653e9b9110992be38d2b3f91c3cb8"
+   },
+   "outputs": {
+    "decor.svg": "5c3b83fedf87fc72f4f98d5e53e7e621a3ae3bcd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e4862feb211fb4a253cbda47b1e8c88ac80c2f54",
+    "edges.geojson": "ed3ded56c2fe1ffb3bb9ea12146eab737a8b4a4f",
+    "features.geojson": "b3bb15229a4304f320ecd554fe23499d5febe2fc",
+    "frame.json": "8f855550e4e5fa7b741bafe13bdcf5de541ec63e",
+    "trim.json": "2411f6d0cd64f72f8ae49fb216abf63725e92b11",
+    "walkable.geojson": "dab14b5a9c1653e9b9110992be38d2b3f91c3cb8"
+   },
+   "outputs": {
+    "decor.svg": "6d672b4a87a8e637a4069554a0e74bf6026d3e27",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

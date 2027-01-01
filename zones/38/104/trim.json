@@ -1,0 +1,50 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the ground of the five areas, one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the areas and the upper parts of ruins and pillars"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      165,
+      95,
+      345,
+      415
+     ],
+     "h": [
+      5.5,
+      14
+     ],
+     "why": "tops of the ruin's walls, of the five pavilions and of single rocks, 6 to 14 yalms up with no way onto them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      128,
+      76,
+      384,
+      428
+     ],
+     "h": [
+      -70,
+      -7.5
+     ],
+     "why": "bare platforms 20 and 40 yalms under the areas: scenery seen past the edge, with no floor data, which reads as ground beside the areas"
+    }
+   ]
+  }
+ ]
+}

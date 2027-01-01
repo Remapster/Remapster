@@ -1,0 +1,133 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "94c770791c42bd27599b3b7a351b3529adf90b00",
+    "edges.geojson": "cca66e735b3e816d4d69dc443026873f287eb6e8",
+    "features.geojson": "5306b2d239bcefb7060fee57d6e91e8674c591d3",
+    "frame.json": "b817186dfbcf59199ffc1f6d8f163f7555944838",
+    "trim.json": "a6aa883b1f29e7df3c03e6884edaeab08cf9e521",
+    "walkable.geojson": "3760542e4fb855dc75962ea8f54d74d8ef378d46"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wood",
+   "text": "decorator:wood-round-the-arena: no wood is drawn on purpose. The data has bare rock cliffs all round the gully; in the north single trees cling to them, and they stop nobody. The wood of that remark does not exist here.",
+   "applies_to": {
+    "box": [
+     540,
+     440,
+     1400,
+     1420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-arch-left-out",
+   "text": "The natural rock arch over the northern arena is not drawn. It is 9 to 20 yalms up and people walk under it; solid lines would read as walls on the floor, two dashed ones as a covered way. Editor: should it be hinted at?",
+   "applies_to": {
+    "box": [
+     788,
+     524,
+     968,
+     724
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "plants-stand-for-groups",
+   "text": "Each canopy stencil stands for one of the five groups of giant plants, twelve plants in all. Each is moved some px, that at (1258,1138) about 45, so that its crown stays clear of walls, bones and the round rock. No stencil has their broad leaves; canopy is the nearest.",
+   "applies_to": {
+    "box": [
+     760,
+     1000,
+     1300,
+     1236
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrows",
+   "text": "The three drops of stops.geojson lie on a shelf inside the rock west of the neck, off the drawn floor, so they have no arrow. The terrace ledge has none either: people walk round to its top in the open.",
+   "applies_to": {
+    "box": [
+     796,
+     686,
+     984,
+     916
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the zone has no game map, and the data names no place and has no exit here.",
+   "applies_to": {
+    "sub_area": "gully"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "94c770791c42bd27599b3b7a351b3529adf90b00",
+    "edges.geojson": "cca66e735b3e816d4d69dc443026873f287eb6e8",
+    "features.geojson": "5306b2d239bcefb7060fee57d6e91e8674c591d3",
+    "frame.json": "b817186dfbcf59199ffc1f6d8f163f7555944838",
+    "trim.json": "a6aa883b1f29e7df3c03e6884edaeab08cf9e521",
+    "walkable.geojson": "3760542e4fb855dc75962ea8f54d74d8ef378d46"
+   },
+   "outputs": {
+    "decor.svg": "f82799f30d846ccbdfa2f6bc4329cc4039736d20",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

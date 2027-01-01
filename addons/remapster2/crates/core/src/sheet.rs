@@ -7,6 +7,7 @@ use crate::{
     minimap::even,
     paint::{Paint, quad, shaded},
     read::Colour,
+    scale::Scale,
     state::{Cell, Layer, Time, Weather},
     theme::{Game, Markers, Theme, Tint},
     view::View,
@@ -46,6 +47,8 @@ pub enum Icon {
     Chosen,
     Back,
     Pin,
+    Maximize,
+    Restore,
     Close,
     Centre,
     /// The settings, on the full map.
@@ -211,7 +214,7 @@ impl Icon {
     }
 
     /// The file, the size and who needs it.
-    const ALL: [(Self, &str, Size, &[Widget]); 123] = [
+    const ALL: [(Self, &str, Size, &[Widget]); 125] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons, M),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons, M),
         (Self::Lock, "lock", |s| s.sizes.buttons, M),
@@ -231,6 +234,8 @@ impl Icon {
         (Self::Chosen, "chosen", |s| s.window.tool, F),
         (Self::Back, "back", |s| s.window.icons, F),
         (Self::Pin, "pin", |s| s.window.icons, F),
+        (Self::Maximize, "maximize", |s| s.window.icons, F),
+        (Self::Restore, "restore", |s| s.window.icons, F),
         (Self::Close, "close", |s| s.window.icons, F),
         (Self::Centre, "centre", |s| s.window.centre, F),
         (Self::Gear, "gear", |s| s.window.centre, F),
@@ -383,12 +388,12 @@ pub const EXITS: [&str; 2] = ["exit", "portal"];
 const WHOLE: f32 = 1.5;
 
 /// The picture of a marker. `size`: of one that can have any, on a screen 1080 high.
-pub fn marker(name: &str, size: f32, scale: f32, Markers { size: by, plate }: &Markers) -> Art {
+pub fn marker(name: &str, size: f32, scale: Scale, Markers { size: by, plate }: &Markers) -> Art {
     Art::Marker {
         name: name.into(),
-        size: (size * by.scale * scale).round().max(1.0) as u32,
-        whole: scale >= WHOLE,
-        scale: by.scale,
+        size: (size * by.scale * scale.ui()).round().max(1.0) as u32,
+        whole: scale.screen >= WHOLE,
+        scale: by.scale * scale.size,
         plate: (!plate.is_empty()).then(|| (plate.clone(), by.plate)),
     }
 }
@@ -439,9 +444,9 @@ fn says(widget: Widget, word: Word) -> [bool; 2] {
     }
 }
 
-/// Everything on the sheet of a widget. `scale`: pixels per pixel of a screen 1080 high. `marks`: the names of the pictures of the
-/// kinds.
-pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[String]) -> Vec<Art> {
+/// Everything on the sheet of a widget. `marks`: the names of the pictures of the kinds.
+pub fn items(widget: Widget, theme: &Theme, words: &Words, of: Scale, marks: &[String]) -> Vec<Art> {
+    let scale = of.ui();
     let [on_minimap, on_fullmap, on_compass] = Widget::ALL.map(|w| w == widget);
     let only = |needed: bool, art: Art| if needed { art } else { Art::None };
     let px = |size: f32| (even(size * scale) as u32).max(1);
@@ -499,7 +504,7 @@ pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[
         only(on_compass, text(all_words.get(*word).into(), size, &style))
     });
     let exits = EXITS.map(|name| icon(name, px(theme.sizes.markers * theme.markers.size.scale), true));
-    let marks = marks.iter().map(|name| marker(name, theme.sizes.markers, scale, &theme.markers));
+    let marks = marks.iter().map(|name| marker(name, theme.sizes.markers, of, &theme.markers));
     icons
         .chain(numbered.chain(weathers).map(|art| only(on_minimap, art)))
         .chain(columns)
@@ -1079,7 +1084,8 @@ mod tests {
             assert_eq!(*icon as usize, n);
         }
         let words = Words::ours();
-        let [minimap, fullmap, compass] = Widget::ALL.map(|w| items(w, &Theme::ours(w), &words, 1.0, &[]));
+        let [minimap, fullmap, compass] =
+            Widget::ALL.map(|w| items(w, &Theme::ours(w), &words, Scale::new(1080.0, 100.0), &[]));
         // Of the minimap, and what that has no use for of the full map.
         let text = |n: usize| match [&minimap[n], &fullmap[n], &compass[n]].into_iter().find(|art| **art != Art::None) {
             Some(Art::Text { text, .. } | Art::Icon { name: text, .. } | Art::Marker { name: text, .. }) => {
@@ -1120,7 +1126,7 @@ mod tests {
     fn what_lies_on_the_maps_can_have_the_look_of_ours() {
         let mut theme = Theme::ours(Widget::Fullmap);
         theme.read("[game]\npaper-map = true\n[text]\nrim = 0.2\n", None);
-        let all = items(Widget::Fullmap, &theme, &Words::ours(), 1.0, &[]);
+        let all = items(Widget::Fullmap, &theme, &Words::ours(), Scale::new(1080.0, 100.0), &[]);
         let on_map =
             |name: &str| all.iter().any(|art| matches!(art, Art::Icon { name: of, on_map: true, .. } if of == name));
         for name in ["arrow", "dot-npc", "dot-monster"] {

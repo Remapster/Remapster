@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "28196d13610ece983f28a769e0f93f08c39660f7",
+      "drawing.svg": "ed1f50cd9aecda011269ebdcaa4c161d7fca9891",
+      "labels.json": "92c427ced016b50681b77d0c78c565f4983603a7",
+      "map.svg": "e76cb03c4397bca97fc8e1b62f3053bf7f0a567f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "J-7/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "crates-south-east and cart-east-1 touch the wall lines"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a8e0512b4c932311e2e2ea9f74fa7442806517ce",
+      "frame.json": "8b38db166d652562e5818c6bbc94064df4b85a74",
+      "walkable.geojson": "12f9893168d1332351533ddeb9d8f88fa8646cb8"
+     },
+     "cartographer": {
+      "edges.geojson": "42c933d514055153579497c1638a0025f2cd1523",
+      "features.geojson": "a8e0512b4c932311e2e2ea9f74fa7442806517ce",
+      "frame.json": "8b38db166d652562e5818c6bbc94064df4b85a74",
+      "trim.json": "f3c34fc2bcda5e6e308da1bd178114ac1f0e4272",
+      "walkable.geojson": "12f9893168d1332351533ddeb9d8f88fa8646cb8"
+     },
+     "decorator": {
+      "drawing.svg": "ed1f50cd9aecda011269ebdcaa4c161d7fca9891",
+      "edges.geojson": "42c933d514055153579497c1638a0025f2cd1523",
+      "features.geojson": "a8e0512b4c932311e2e2ea9f74fa7442806517ce",
+      "frame.json": "8b38db166d652562e5818c6bbc94064df4b85a74",
+      "trim.json": "f3c34fc2bcda5e6e308da1bd178114ac1f0e4272",
+      "walkable.geojson": "12f9893168d1332351533ddeb9d8f88fa8646cb8"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (platform 0.998; all floor 0.998); marked not floor, in none of these shares: 587.5 m.u.² of reached floor: platform.ops[1] 439.2 (tops of the arches and broken pillars of the western ruin, 7 to 9 yalms up on bare pillars, no way up: roof, not floor); platform.ops[2] 148.3 (tops of the arches and broken walls of the eastern ruin, up to 6 yalms up, no way up: roof, not floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "967d07bd5e5a0eb6f6b52d24a464d5e64fda42de",
+    "frame.json": "b860ff30b5259ccb5140c8f6d2ff3555d14a526e",
+    "walkable.geojson": "2a17385e114ac2e829f44627761a77559c6caeb1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wall-lines",
+   "text": "The tracer gives no wall line on this map, at every setting tried. The map is one floating platform with open air all round. Draw its rim yourself, as one closed natural outline, from the edge of the ground in the texturemap and heightmap. Do not take it from walkable.geojson: that floor ends in square steps, a little inside or outside the ragged edge.",
+   "applies_to": {
+    "box": [
+     114,
+     130,
+     398,
+     382
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-ruin",
+   "text": "Ruin with a square dais about 1 yalm over the ground and four free-standing pillars, one on each side. The trim cuts the pillars at 3 yalms and removes the arches and the ring on top of them (7 to 9 yalms up). They hid floor, and there is no way up: the pieces P9 and P18 of the brief are the top of this ruin, no floor and no bridge. The brief says they cross the floor: do not draw them in floor-L1. The four pillar feet stay as solid things to walk round.",
+   "applies_to": {
+    "box": [
+     187,
+     266,
+     225,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-ruin",
+   "text": "Ruin with a square dais about half a yalm high and four corner pillars, each with a broken wall running outward on the diagonal. The trim cuts them at 3 yalms and removes the tops (5 to 6 yalms up): the pieces P97 and P22 of the brief are these tops, no floor and no bridge. The brief says they cross the floor: do not draw them in floor-L1. The pillars and the four diagonal walls stand on the floor and stop people.",
+   "applies_to": {
+    "box": [
+     283,
+     170,
+     321,
+     208
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "other-platforms",
+   "text": "The trim removes every other platform of the zone in the frame: those 20 yalms and more above, which hid the south-west half of this map, and those 8 yalms and more below, which showed in the north, west and south-east. They are other maps or scenery, with no floor of this map on them. There is no game map to compare with.",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     512,
+     512
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "face-e11",
+   "text": "The barrier the brief lists in E-11 runs along the outer edge of the platform. In the 3D view no rock stands there: the rim line is enough, no second line inside it.",
+   "applies_to": {
+    "box": [
+     147,
+     338,
+     160,
+     358
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lone-wall",
+   "text": "A broken wall stands alone here, thin and running north to south for about 5 yalms at x 187, from y 181 to y 193, with a pillar at its north end (187, 179). A second, single pillar is at (206, 170). From above they show almost only in the heightmap. The trim cuts both at 3 yalms; the pillar at the wall was about 8 yalms high.",
+   "applies_to": {
+    "box": [
+     184,
+     167,
+     208,
+     195
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "967d07bd5e5a0eb6f6b52d24a464d5e64fda42de",
+    "frame.json": "b860ff30b5259ccb5140c8f6d2ff3555d14a526e",
+    "walkable.geojson": "2a17385e114ac2e829f44627761a77559c6caeb1"
+   },
+   "outputs": {
+    "trim.json": "a63f5c3b211644e675df3d0882060bf9bdf21ee7"
+   }
+  }
+ ]
+}

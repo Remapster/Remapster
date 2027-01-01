@@ -1,0 +1,204 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (gully 0.996; all floor 0.996); marked not floor, in none of these shares: 1101 m.u.² of reached floor: gully.ops[2] 140.4 (the leaves of the same four plants: canopy tops, no floor (F-05)); gully.ops[3] 578.3 (F-4 to F-6, west: ground sealed under the solid rock of the arena, cut off straight at x 188, and small flats on top of that rock; no way in); gully.ops[4] 247.1 (F-4, north: the same sealed ground under the rock, cut off straight at y 130); gully.ops[5] 135.3 (H-5, east: the same sealed ground under the rock, cut off straight at x 252); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "806e2e34b8dc3378b38bbfabec5e39f4c33f73c6",
+    "frame.json": "b32ec6616188225a652c9a0f0ca7e2fc9b763425",
+    "walkable.geojson": "2f747ecff06e1d5c0e81cf0a5ce99b9468a91cd4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-arch",
+   "text": "A natural rock arch stands over the arena, 21 yalms up at its middle near (222,155), with legs to the north-west, west, east and south-east. The trim cuts it away because people fight on the floor under it. There is no game map to say whether it should be drawn.",
+   "applies_to": {
+    "box": [
+     188,
+     132,
+     246,
+     190
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arch-leg",
+   "text": "The south-east leg of the arch stands on the arena floor. Its shoulder, up to about 7 yalms high, shows as ground and the data counts part of it as floor. It looks like a steep rock face on the sides I saw. Draw a full outline with no floor inside (F-05). The white crescent on its north-west side is the leg cut open, not a hole.",
+   "applies_to": {
+    "box": [
+     222,
+     173,
+     240,
+     191
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "sealed-ground",
+   "text": "The walkable data has long strips of ground here, with straight ends at x 188, y 130 and x 252. They lie sealed under solid rock and are marked as not floor. The trim shows the top and foot of that rock instead on the west and the east; the north strip is blank. The ragged edges at x 190 and x 250, and the straight wall line at x 188 from y 152 to 168, come from the cut. The real edge is the foot of the rock, about y 191 in the west and y 187 in the east.",
+   "applies_to": {
+    "box": [
+     172,
+     114,
+     263,
+     192
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "giant-plants",
+   "text": "Four giant plants with broad leaves are removed, three round (317,260) and one at (321,274). Their leaves hid the ground, 3 to 9 yalms above it. The upper pieces P5, P6 and P75 in the brief are these leaves, no bridges: no bar and no dashed walls for them.",
+   "applies_to": {
+    "box": [
+     311,
+     254,
+     325,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-east-tunnel",
+   "text": "A tunnel from (324,295) down to (364,395), its roof cut away: a covered way (E-08). The data puts exit z082 to Attohwa Chasm at (341,367), partway along, and the tunnel floor goes on about 35 map units past it.",
+   "applies_to": {
+    "box": [
+     323,
+     293,
+     369,
+     396
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-west-tunnel",
+   "text": "A second tunnel, roof cut away, from (183,297) to (156,306). Its far end is open and the model just stops there. The data has no exit for it. The rule for ground that ends with no exit is a wall line (E-01); please check.",
+   "applies_to": {
+    "box": [
+     155,
+     295,
+     184,
+     321
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pass-door",
+   "text": "The data has a door, _088, across the narrow pass at (267,246). The 3D view shows no gate there, only the open pass. The trim leaves it open.",
+   "applies_to": {
+    "box": [
+     260,
+     238,
+     276,
+     254
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "black-strokes",
+   "text": "The thin black strokes at (170,238) and (268,246) belong to the ground of the pass, not to walls.",
+   "applies_to": {
+    "box": [
+     163,
+     230,
+     277,
+     255
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "far-cliffs",
+   "text": "The bands far to the north, west and south, and the thin lines round the gully, are the feet of cliffs nobody gets to. The cut took their upper parts.",
+   "applies_to": {
+    "box": [
+     30,
+     0,
+     475,
+     440
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "806e2e34b8dc3378b38bbfabec5e39f4c33f73c6",
+    "frame.json": "b32ec6616188225a652c9a0f0ca7e2fc9b763425",
+    "walkable.geojson": "2f747ecff06e1d5c0e81cf0a5ce99b9468a91cd4"
+   },
+   "outputs": {
+    "trim.json": "de8e259ef0250cd0156ded82cdd59c6fcc2d7649"
+   }
+  }
+ ]
+}

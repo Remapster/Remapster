@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5fddba95c6d876372aa9ffc8ac33031461694cd1",
+    "edges.geojson": "6a8550f09c4d3b4eaa7a546ca55e3995f407e440",
+    "features.geojson": "ccbbd4501000d066e31c257e7a9a5422eb748a21",
+    "frame.json": "7d9319ab497b3d2ba9fd929eb295b863db6be64b",
+    "trim.json": "8d8d15f53e3283cf289988d8ccb3ccb0c827d8c5",
+    "walkable.geojson": "46b0301b0c97999d1d153dd3dd95eaa64aab9133"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platform-line",
+   "text": "The arena's platform is 0.4 yalm high and people step onto it from every side, so its outline is the lighter rm-s-detail, not rm-s-building (L-01): the heavy line read as a second wall close to the pillars. It has no paper fill because it is walked on. Its north-east side is drawn about 2 px inside the true edge, to keep clear of the pillar's wall.",
+   "applies_to": {
+    "box": [
+     468,
+     812,
+     714,
+     1018
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "step-lines",
+   "text": "The platform has two broad treads and each corridor flight three edges about 19 px apart. They are drawn as lines 5 to 6 px apart, as F-08 asks, so there are more lines than steps.",
+   "applies_to": {
+    "box": [
+     1205,
+     1085,
+     1362,
+     1208
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-at-door",
+   "text": "The arrow of the exit z506 starts where the drawn way ends, past the door, not at the zone line 10 yalms before it. The name is wrapped because on one line beside the arrow it would leave the frame.",
+   "applies_to": {
+    "box": [
+     1690,
+     1240,
+     1940,
+     1344
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5fddba95c6d876372aa9ffc8ac33031461694cd1",
+    "edges.geojson": "6a8550f09c4d3b4eaa7a546ca55e3995f407e440",
+    "features.geojson": "ccbbd4501000d066e31c257e7a9a5422eb748a21",
+    "frame.json": "7d9319ab497b3d2ba9fd929eb295b863db6be64b",
+    "trim.json": "8d8d15f53e3283cf289988d8ccb3ccb0c827d8c5",
+    "walkable.geojson": "46b0301b0c97999d1d153dd3dd95eaa64aab9133"
+   },
+   "outputs": {
+    "decor.svg": "975bee6e135d064323d50d1ac2111d7ddc9f2169",
+    "labels.json": "625d6f989e3287a68116b5186c53cd5a9bf6bec1"
+   }
+  }
+ ]
+}

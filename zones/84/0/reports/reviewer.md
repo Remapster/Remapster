@@ -1,21 +1,27 @@
-# Review r1 of 84/0, Batallia Downs [S] (regeneration ticket)
+# Review r0 of 84/0, Batallia Downs [S] (regeneration ticket #1186)
 
-F004 is fixed: the island's exit arrow goes on from its way. Nothing new. Two findings for compose stay open: F005 (medium), the number over the door in I-6 touches the fort wall, and F003 (low), square wall ends.
-
-The ticket: the signs and their box are there. No exit here has a second line; the numbers stand over the doors, and all but the one in I-6 are clear of walls, trees and names.
+Both new remarks are followed. The ledge round the north-west plateau is closed from rock to rock, and three red arrows show where people drop down. Nothing new is raised. F005 is fixed: the number in I-6 stands below its door. F003 (low, for compose), square wall ends, stays open; two of the ends it named are done.
 
 ## Routes
 
-- Jugner Forest [S] to Beaucedine Glacier [S]: F-9, F-8, F-7, F-6, up a ramp, gate _2c6 or _2c7, F-5, gate _2c8, E-4. Readable.
+- Jugner Forest [S] to Beaucedine Glacier [S]: F-9, F-8, F-7, F-6, up a ramp, gate _2c6 or _2c7, F-5, gate _2c8, E-4. Walked again: the four ramps are open at both ends, and the ledge between them reads as closed.
+- From the plateau down to the plain, F-5 and F-6: at the three red arrows, (815,660), (783,724) and (749,751); back up by the ramps beside them. Readable; the third is the tightest (see below).
 - Jugner Forest [S] to Rolanberry Fields [S]: F-8, H-8, gate _2c3, I-9, J-9, gate _2c0, K-9, L-10, the bridge. Readable.
 - Along the road to the east: F-7, G-6, H-6, gate _2c5, I-6; and H-7, gate _2c4, J-7, J-8, K-8 to the fort. Readable; wall-101 and wall-102 close the east.
 - To the seven doors of The Eldieme Necropolis [S] (D-7, F-5, G-6, H-7, I-6, G-8, J-10): each is reached and shows on which side it opens. J-10 is reached through the gap in the rock band.
 - To the eight mounds without an exit: each is reached, none has a number.
-- The island in J-11: no way on foot, as on the original. Its arrow is right since r1 (F004).
+- The island in J-11: no way on foot, as on the original.
+
+## The tools' lists
+
+- doors: all 18 are gates of the fort walls or doors of the mounds, open as they should be.
+- lint: the loose ends are ends of ruin walls beside ramps or in the open (F003 for the square ones).
+- drops: the tallest without a line are at the ramps and gates of the fort in K-8 and K-9 and inside the mounds. The plateau has none left.
+- labels and leaders: what they flag at the necropolis concerns names the finished map does not show.
 
 ## Unsure of
 
-- Plateau, F-5 and F-6: beside three ramps, at (816,660), (786,724) and (749,753), the map leaves the ledge open, as the remark plateau-ledge-ramps says. The texture and the height map show the rock face running on to the ramp there, so W-05 alone would close them. Not raised, as the remark says to close only the two ends. The cartographer asks for a try in the game; I second that.
-- The closed fort in J-7 has no name. N-02 names outposts in the zone's markers; whether the campaign fort marker there counts as one is for the editors.
-- The name Batallia Downs of the Cavernous Maw stands about 110 px north of it, outside the rock, as on the original. It is a label in labels.json since r1, at the same place; the decorator names free paper nearer to it, at about (1152,628).
-- "Barrows" lies over the end of the road in F-8, as on the original. It reads well.
+- The third red arrow, at (749,751): its head lies on the corner where the ledge meets wall-108, and its tip ends at the foot of the ramp beside it. At full size it could be taken for an arrow to the ramp. The place comes from the remark plateau-drop-arrows, so it is not raised. About 6 px further west it would cross the ledge clear of the ruin walls, if the editors agree.
+- Whether wall ends beside a ramp count as an opening (W-10) and may stay square: F003 waits for that.
+- The closed fort in J-7 has no name. Whether the campaign fort marker there counts as an outpost (N-02) is for the editors.
+- The name Batallia Downs of the Cavernous Maw stands about 110 px north of it, outside the rock, as on the original.

@@ -3,7 +3,8 @@ mod helpers;
 use helpers::*;
 use rm_core::{
     draw::*,
-    input::{Area, Full, Hits},
+    input::{Area, Full, Hits, Mouse, MouseEvent, MouseKind},
+    parts::Edge,
     state::*,
     widget::Widget,
     work::*,
@@ -78,6 +79,11 @@ impl Player {
         self
     }
 
+    /// The window. `touched` in `window.rs` says why its area is not quite the same.
+    fn all(&self) -> Rect {
+        rect(self.hits.ours.unwrap()).moved([1.0 / 16.0; 2])
+    }
+
     /// The map's part of the window.
     fn window(&self) -> Rect {
         rect(self.hits.holds[0].1)
@@ -131,7 +137,7 @@ impl Player {
         if !self.is_open() {
             return;
         }
-        let (all, map) = (rect(self.hits.ours.unwrap()), self.window());
+        let (all, map) = (self.all(), self.window());
         for b in &self.g.list.batches {
             assert_eq!(b.mask, None);
             let clip = if matches!(b.tex, Tex::Tile(_)) { map } else { all };
@@ -181,7 +187,7 @@ fn it_opens_with_all_of_the_map_at_every_size_of_screen() {
         near(middle, [256.0; 2], 0.1);
         assert!((scale * 512.0 / window.w.min(window.h) - 1.0).abs() < 1e-3, "{screen:?}: {scale}");
         // The window is 4% of the height away from the edges.
-        let all = rect(p.hits.ours.unwrap());
+        let all = p.all();
         for gap in [all.x, all.y, screen[0] as f32 - all.x - all.w, screen[1] as f32 - all.y - all.h] {
             assert!((gap / screen[1] as f32 - 0.04).abs() < 0.002, "{screen:?}: {gap}");
         }
@@ -913,7 +919,8 @@ fn nothing_opens_while_everything_hides() {
 fn what_can_be_clicked_in_each_state() {
     let mut p = Player::new(SCREEN, 0.0, 0.0);
     let switches: Vec<_> = Layer::on_map(false).map(|l| Action::ToggleLayer(ViewKind::Full, l)).collect();
-    let always = [Action::TogglePin, Action::CloseFull, Action::Settings, Action::List(Choose::Region)];
+    let always =
+        [Action::TogglePin, Action::ToggleMaximized, Action::CloseFull, Action::Settings, Action::List(Choose::Region)];
     // The last is the button for a widescan, which this game does not allow.
     let always = [&always[..], &switches, &[Action::Nothing]].concat();
     let does = |p: &Player| p.hits.buttons.iter().map(|b| b.does).collect::<Vec<_>>();
@@ -921,7 +928,7 @@ fn what_can_be_clicked_in_each_state() {
         let all = does(p);
         assert_eq!(all.len(), always.len() + more.len(), "{all:?}");
         assert!(always.iter().chain(more).all(|a| all.contains(a)), "{all:?}");
-        let ours = rect(p.hits.ours.unwrap());
+        let ours = p.all();
         for (i, b) in p.hits.buttons.iter().enumerate() {
             let r = rect(b.area);
             let inside = r.x >= ours.x && r.y >= ours.y && r.x + r.w <= ours.x + ours.w && r.y + r.h <= ours.y + ours.h;
@@ -1343,6 +1350,402 @@ fn screens_that_make_no_sense_neither_panic_nor_draw_outside() {
             }
         }
     }
+}
+
+/// Its own window, not maximized, as the mouse of a player has it: every event goes the way that it goes in the game.
+struct Windowed {
+    p: Player,
+    mouse: Mouse,
+}
+
+const EVERY_SIDE: [Edge; 8] = [
+    Edge { x: -1, y: -1 },
+    Edge { x: 0, y: -1 },
+    Edge { x: 1, y: -1 },
+    Edge { x: 1, y: 0 },
+    Edge { x: 1, y: 1 },
+    Edge { x: 0, y: 1 },
+    Edge { x: -1, y: 1 },
+    Edge { x: -1, y: 0 },
+];
+/// But for the rounding of what is between two pixels.
+fn within(r: Rect, all: Rect) -> bool {
+    let all = all.grown(0.1);
+    r.x >= all.x && r.y >= all.y && r.x + r.w <= all.x + all.w && r.y + r.h <= all.y + all.h
+}
+
+const ALL_OF_IT: Edge = Edge { x: 0, y: 0 };
+
+impl Windowed {
+    fn new(look: &str, screen: [u32; 2]) -> Self {
+        let mut p = Player::of(Game::new(look), screen, 0.0, 0.0);
+        p.after(Action::ToggleFull).after(Action::ToggleMaximized);
+        Self { p, mouse: Mouse::default() }
+    }
+
+    fn all(&self) -> Rect {
+        self.p.all()
+    }
+
+    /// Whether the event was kept from the game.
+    fn event(&mut self, kind: MouseKind, at: [f32; 2]) -> bool {
+        let answer = self.mouse.event(&self.p.hits, MouseEvent { kind, at });
+        self.p.now.mouse = Some(at);
+        answer.action.into_iter().for_each(|action| self.p.act(action));
+        self.p.frame();
+        answer.used
+    }
+
+    fn drag(&mut self, from: [f32; 2], by: [f32; 2]) {
+        self.event(MouseKind::Move { down: false }, from);
+        assert!(self.event(MouseKind::LeftDown, from), "the press at {from:?} is the game's");
+        let mut to = from;
+        for i in 1..=8 {
+            to = [0, 1].map(|n| from[n] + by[n] * i as f32 / 8.0);
+            self.event(MouseKind::Move { down: true }, to);
+        }
+        assert!(self.event(MouseKind::LeftUp, to), "the release is the game's");
+        self.p.settle();
+    }
+
+    /// A place where a press takes hold of this side, by the same rules as in the game.
+    fn grab(&self, side: Edge) -> [f32; 2] {
+        let holds = self.p.hits.holds.iter().filter(|(hold, _)| *hold == Hold::Frame(side));
+        let spots = holds.flat_map(|(_, area)| {
+            let r = rect(*area);
+            (1..40).flat_map(move |i| [0.5, 0.9].map(|n| [r.x + r.w * i as f32 / 40.0, r.y + r.h * n]))
+        });
+        let mut free = spots.filter(|at| {
+            let answer = Mouse::default().event(&self.p.hits, MouseEvent { kind: MouseKind::LeftDown, at: *at });
+            answer.action == Some(Action::Hold(Hold::Frame(side), *at))
+        });
+        free.next().unwrap_or_else(|| panic!("nothing takes hold of {side:?} on {:?}", self.p.g.screen))
+    }
+
+    fn pull(&mut self, side: Edge, by: [f32; 2]) {
+        self.drag(self.grab(side), by);
+    }
+
+    /// All of it can be reached, nothing lies on anything else, and the map shows without a hole.
+    fn check(&self) {
+        let ([w, h], all) = (self.p.g.screen.map(|v| v as f32), self.all());
+        assert!(all.and(Rect { x: 0.0, y: 0.0, w, h }) == all, "{all:?} leaves {w} {h}");
+        self.p.check();
+        let window = self.p.window();
+        let of_window = |b: &&rm_core::input::Button| !matches!(b.does, Action::Go(_) | Action::GoZone(_));
+        let buttons: Vec<_> = self.p.hits.buttons.iter().filter(of_window).map(|b| (b.does, rect(b.area))).collect();
+        for (n, (does, a)) in buttons.iter().enumerate() {
+            let inside = a.w > 0.0 && a.h > 0.0 && within(*a, all);
+            assert!(inside, "{does:?} {a:?} leaves {all:?}");
+            let on_map = a.and(window);
+            assert!(on_map.w * on_map.h < 1.0, "{does:?} lies on the map");
+            for (other, b) in &buttons[..n] {
+                let both = a.and(*b);
+                assert!(both.w <= 1.0 || both.h <= 1.0, "{does:?} {a:?} lies on {other:?} {b:?} in {all:?}");
+            }
+        }
+        for action in [Action::ToggleMaximized, Action::TogglePin, Action::CloseFull, Action::Settings] {
+            assert!(self.p.does(action), "{action:?}");
+        }
+        EVERY_SIDE.into_iter().chain([ALL_OF_IT]).for_each(|side| _ = self.grab(side));
+    }
+}
+
+#[test]
+fn it_is_maximized_until_the_player_changes_that() {
+    let mut p = Player::new(SCREEN, 0.0, 0.0);
+    let whole = p.hits.ours;
+    assert!(!p.hits.holds.iter().any(|(hold, _)| matches!(hold, Hold::Frame(_))), "nothing moves it");
+    p.after(Action::ToggleMaximized);
+    let own = p.all();
+    assert!(own.w < rect(whole.unwrap()).w && p.g.wanted.keep.own.maximized == Some(false));
+    p.after(Action::ToggleMaximized);
+    assert_eq!((p.hits.ours, p.g.wanted.keep.own.maximized), (whole, None));
+    p.after(Action::ToggleMaximized).after(Action::ToggleFull).after(Action::ToggleFull);
+    assert_eq!(p.all(), own, "it opens as it was closed");
+}
+
+#[test]
+fn the_header_moves_the_window_and_nothing_else_does() {
+    for look in [PAPER, CHALK] {
+        let mut w = Windowed::new(look, SCREEN);
+        let (before, units) = (w.all(), w.p.view().1);
+        w.pull(ALL_OF_IT, [-150.0, 40.0]);
+        assert_eq!(w.all(), before.moved([-150.0, 40.0]));
+        assert!((0..2).all(|i| (w.p.view().1[i] - units[i]).abs() < 0.5), "the map goes with it");
+        w.check();
+        // The map moves alone, and what can be clicked in the title stays that.
+        let (before, units) = (w.all(), w.p.view().1);
+        w.p.after(Action::ZoomIn).after(Action::ZoomIn);
+        w.drag(w.p.middle(), [60.0, 50.0]);
+        assert!(w.all() == before && w.p.view().1 != units);
+        for does in [Action::List(Choose::Region), Action::TogglePin, Action::ToggleMaximized] {
+            let at = w.p.hits.buttons.iter().find(|b| b.does == does).unwrap().area.middle;
+            w.drag(at, [0.0, 200.0]);
+            assert_eq!(w.all(), before, "{does:?}");
+            assert!(w.p.hits.menu.is_none() && w.p.hits.full == Full::Open);
+        }
+        let zones = Action::List(Choose::Zone(0));
+        let at = w.p.hits.buttons.iter().find(|b| b.does == zones).unwrap().area.middle;
+        w.drag(at, [0.0; 2]);
+        assert!(w.p.hits.menu.is_some() && w.all() == before);
+    }
+}
+
+/// The size of the interface is for the controls. The window stays where the player has put it, unless they no longer fit.
+#[test]
+fn another_size_of_the_interface_leaves_the_window_where_it_is() {
+    for look in [PAPER, CHALK] {
+        let mut w = Windowed::new(look, SCREEN);
+        w.p.after(Action::ZoomIn).after(Action::ZoomIn);
+        w.pull(ALL_OF_IT, [-150.0, 40.0]);
+        let (before, zoom) = (w.all(), w.p.view().2);
+        for size in [70, 120, 100] {
+            w.p.after(Action::InterfaceTo(Some(size)));
+            w.p.settle();
+            assert_eq!(w.all(), before, "{size}");
+            assert!((w.p.view().2 / zoom - 1.0).abs() < 1e-3, "{size}");
+            w.check();
+        }
+        for size in [70, 150] {
+            w.p.after(Action::InterfaceTo(Some(size)));
+            w.p.settle();
+            for by in [-9000.0, 9000.0] {
+                w.pull(
+                    Edge { x: 1, y: if look == PAPER { 1 } else { -1 } },
+                    [by, if look == PAPER { by } else { -by }],
+                );
+                w.check();
+            }
+        }
+    }
+}
+
+/// The mouse stops at the first pixel of the screen, and the game must not get that one.
+#[test]
+fn it_can_be_grabbed_at_the_edge_of_the_screen() {
+    let mut w = Windowed::new(PAPER, SCREEN);
+    w.pull(ALL_OF_IT, [-9000.0, -9000.0]);
+    let (a, y) = (w.all(), w.all().middle()[1]);
+    assert_eq!([a.x, a.y], [0.0; 2]);
+    w.drag([0.0, y], [40.0, 0.0]);
+    assert_eq!(w.all().x, 40.0);
+    assert!(!w.event(MouseKind::LeftDown, [w.all().x + w.all().w, y]), "the first pixel beside it");
+}
+
+/// The next press ends a hold whose release never came.
+#[test]
+fn nothing_stays_at_the_mouse_after_a_lost_release() {
+    let mut w = Windowed::new(PAPER, SCREEN);
+    let (title, map) = (w.grab(ALL_OF_IT), w.p.middle());
+    w.event(MouseKind::LeftDown, title);
+    w.event(MouseKind::Move { down: true }, [title[0] + 30.0, title[1]]);
+    let all = w.all();
+    w.event(MouseKind::LeftDown, map);
+    w.event(MouseKind::Move { down: true }, [map[0] + 50.0, map[1] + 20.0]);
+    w.event(MouseKind::LeftUp, [map[0] + 50.0, map[1] + 20.0]);
+    w.p.settle();
+    assert_eq!(w.all(), all);
+    let units = w.p.view().1;
+    w.event(MouseKind::Move { down: false }, [map[0] - 90.0, map[1] - 90.0]);
+    w.p.settle();
+    assert_eq!(w.p.view().1, units);
+}
+
+/// Also when all characters share one that was moved, and while the mouse holds it.
+#[test]
+fn the_window_goes_back_to_its_first_place() {
+    let mut w = Windowed::new(PAPER, SCREEN);
+    let first = w.all();
+    w.pull(ALL_OF_IT, [-200.0, 90.0]);
+    w.p.act(Action::Share);
+    w.p.settle();
+    let title = w.grab(ALL_OF_IT);
+    w.event(MouseKind::LeftDown, title);
+    w.event(MouseKind::Move { down: true }, [title[0] + 50.0, title[1]]);
+    w.p.after(Action::ResetWindow);
+    w.event(MouseKind::LeftUp, title);
+    assert_eq!(w.all(), first);
+}
+
+#[test]
+fn each_edge_and_corner_resizes_and_the_zoom_stays() {
+    for screen in [SCREEN, [1280, 720], [3840, 2160]] {
+        let mut w = Windowed::new(PAPER, screen);
+        w.p.after(Action::ZoomIn).after(Action::ZoomIn);
+        let zoom = w.p.view().2;
+        for side in EVERY_SIDE {
+            let a = w.all();
+            w.pull(side, [f32::from(side.x) * 24.0, f32::from(side.y) * 18.0]);
+            let b = w.all();
+            let more = [f32::from(side.x.abs()) * 24.0, f32::from(side.y.abs()) * 18.0];
+            assert!((b.w - a.w - more[0]).abs() <= 1.0 && (b.h - a.h - more[1]).abs() <= 1.0, "{side:?} {a:?} {b:?}");
+            w.check();
+            assert!((w.p.view().2 / zoom - 1.0).abs() < 1e-3, "the map keeps its size");
+        }
+    }
+}
+
+#[test]
+fn every_part_works_at_the_least_and_the_most() {
+    at_the_least_and_the_most(PAPER, 100);
+}
+
+/// With the header below the map and the strip at its right.
+#[test]
+fn and_so_it_does_in_the_other_look() {
+    at_the_least_and_the_most(CHALK, 100);
+}
+
+#[test]
+fn and_in_a_small_interface() {
+    for percent in [50, 75] {
+        at_the_least_and_the_most(PAPER, percent);
+    }
+}
+
+#[test]
+fn and_in_a_large_one() {
+    at_the_least_and_the_most(PAPER, 150);
+}
+
+/// The smallest and the largest window on every screen, in two corners of it, with all that can open there.
+fn at_the_least_and_the_most(look: &str, percent: u32) {
+    // On an upright screen the other look has no room for a full map at all, and neither has a large interface.
+    let upright = (look == PAPER && percent <= 100).then_some([1080, 1920]);
+    let look = look.replace("interface-size = 100", &format!("interface-size = {percent}"));
+    for screen in SCREENS.into_iter().chain(upright) {
+        let mut w = Windowed::new(&look, screen);
+        let [width, height] = screen.map(|v| v as f32);
+        let mut pins = 0.0;
+        for by in [[-9e3, -9e3], [9e3, 9e3]] {
+            w.pull(Edge { x: 1, y: 1 }, by);
+            w.pull(Edge { x: -1, y: -1 }, by.map(|v| -v));
+            for corner in [[-9e3, -9e3], [9e3, 9e3]] {
+                w.pull(ALL_OF_IT, corner);
+                w.check();
+                let r = w.p.window();
+                let inside = |area: Option<Area>| {
+                    let r = rect(area.expect("nothing opened"));
+                    assert!(within(r, Rect { x: 0.0, y: 0.0, w: width, h: height }), "{r:?} leaves {screen:?}");
+                };
+                for share in [0.2, 0.8] {
+                    let at = [r.x + r.w * share, r.y + r.h * share];
+                    w.p.after(Action::OpenMenu(at));
+                    inside(w.p.hits.menu);
+                    w.p.hits.choices.iter().for_each(|choice| inside(Some(choice.area)));
+                    w.p.after(Action::CloseMenu);
+                }
+                w.p.after(Action::List(Choose::Zone(0)));
+                inside(w.p.hits.menu);
+                w.p.after(Action::CloseMenu);
+                pins += 1.0;
+                w.p.after(Action::AddPin([200.0 + pins, 220.0]));
+                inside(w.p.hits.panel);
+                w.p.after(Action::PinDone);
+            }
+        }
+    }
+}
+
+#[test]
+fn clicks_beside_the_window_are_the_games() {
+    let mut w = Windowed::new(PAPER, SCREEN);
+    w.pull(ALL_OF_IT, [-60.0, 30.0]);
+    let r = w.all();
+    let (left, right, top, bottom) = (r.x, r.x + r.w, r.y, r.y + r.h);
+    let [x, y] = r.middle();
+    let beside = [[left - 2.0, y], [right + 2.0, y], [x, top - 2.0], [x, bottom + 2.0], [5.0, 5.0]];
+    let inside = [[left + 2.0, y], [right - 2.0, y], [x, top + 2.0], [x, bottom - 2.0], [x, y]];
+    for (places, ours) in [(beside, false), (inside, true)] {
+        for at in places {
+            for kind in [MouseKind::LeftDown, MouseKind::LeftUp, MouseKind::Wheel(120), MouseKind::RightDown] {
+                assert_eq!(w.event(kind, at), ours, "{kind:?} at {at:?}");
+            }
+            w.event(MouseKind::RightUp, at);
+            w.p.after(Action::CloseMenu);
+        }
+    }
+    assert_eq!(w.all(), r);
+}
+
+#[test]
+fn a_reload_and_another_screen_find_the_window_again() {
+    let mut w = Windowed::new(PAPER, SCREEN);
+    w.pull(Edge { x: 1, y: 1 }, [-120.0, -60.0]);
+    w.pull(ALL_OF_IT, [9e3, 200.0]);
+    let there = w.all();
+    let text = w.p.g.wanted.keep.own.write().unwrap();
+    assert!(text.contains("[fullmap]") && text.contains("maximized = false"), "{text}");
+
+    let Done::Files(mut files) = files(PAPER) else { panic!() };
+    let mut own = rm_core::settings::Settings::default();
+    assert_eq!(own.read(&text), vec![]);
+    files.own = Some((Name::default(), own));
+    let mut again = Game::new(PAPER);
+    again.core.done(Done::Files(files));
+    let mut p = Player::of(again, SCREEN, 0.0, 0.0);
+    p.after(Action::ToggleFull);
+    let mut w = Windowed { p, mouse: Mouse::default() };
+    assert_eq!(w.all(), there);
+    for screen in SCREENS {
+        w.p.g.screen = screen;
+        w.p.settle();
+        w.check();
+    }
+    w.p.g.screen = SCREEN;
+    w.p.settle();
+    assert_eq!(w.all(), there, "back on the first screen it is as before");
+    w.p.after(Action::ResetWindow);
+    let middle = w.all().middle();
+    assert!((middle[0] - 960.0).abs() <= 1.0 && (middle[1] - 540.0).abs() <= 1.0 && w.all().w > there.w);
+    assert_eq!(w.p.g.wanted.keep.own.maximized, Some(false), "it is still a window");
+}
+
+/// Not one picture is made while the window changes, and the settings are written once.
+#[test]
+fn resizing_makes_no_pictures() {
+    let mut w = Windowed::new(PAPER, SCREEN);
+    let versions = |w: &Windowed| {
+        let wanted = &w.p.g.wanted;
+        (wanted.art.iter().map(|(_, a)| a.version).collect::<Vec<_>>(), wanted.labels.version, wanted.pin_art.version)
+    };
+    let (before, kept) = (versions(&w), w.p.g.wanted.keep.version);
+    let from = w.grab(Edge { x: 1, y: 1 });
+    w.event(MouseKind::LeftDown, from);
+    for i in 0..200 {
+        w.event(MouseKind::Move { down: true }, [from[0] - i as f32 * 3.0, from[1] - i as f32]);
+        assert!(w.p.g.renderer.came.iter().all(|tex| matches!(tex, Tex::Tile(_))), "{:?}", w.p.g.renderer.came);
+        assert_eq!((versions(&w), w.p.g.wanted.keep.version), (before.clone(), kept));
+        w.p.check();
+    }
+    w.event(MouseKind::LeftUp, [from[0] - 600.0, from[1] - 200.0]);
+    w.p.settle();
+    let after = versions(&w);
+    assert!(after.0 == before.0 && after.1 <= before.1 + 1, "only the title may be written anew");
+    assert_eq!(w.p.g.wanted.keep.version, kept + 1);
+    w.check();
+}
+
+/// The map closes while the mouse holds the window, or the screen changes: nothing keeps the mouse.
+#[test]
+fn a_hold_of_the_window_ends_with_it() {
+    let mut w = Windowed::new(PAPER, SCREEN);
+    let (start, from) = (w.all(), w.grab(ALL_OF_IT));
+    let begin = |w: &mut Windowed| {
+        w.event(MouseKind::LeftDown, from);
+        w.event(MouseKind::Move { down: true }, [from[0] + 50.0, from[1]]);
+    };
+    begin(&mut w);
+    w.p.after(Action::ToggleFull).after(Action::ToggleFull);
+    assert_eq!(w.all(), start.moved([50.0, 0.0]), "it stays where it was let go");
+    w.event(MouseKind::Move { down: true }, [from[0] + 90.0, from[1]]);
+    assert_eq!(w.all(), start.moved([50.0, 0.0]));
+    w.event(MouseKind::LeftUp, from);
+    begin(&mut w);
+    w.p.g.screen = [1280, 720];
+    w.p.settle();
+    w.check();
 }
 
 /// How wide the strips with the letters are.

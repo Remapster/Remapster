@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [
+    "decorator:wood-round-the-arena"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "dbed8ff85ccc202c3dc2c3ad5463fa07e04d554e",
+      "drawing.svg": "1ae7a5145cc01dd57a4acb19e43112decf5144b4",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "3ed0796d7520f6d0775fa0fcc5561d52f6ef124a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-5/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The cave's tunnel looks like an open way"
+      }
+     ],
+     "remarks": {
+      "decorator:wood-round-the-arena": "e98bf21fb6e0"
+     }
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:wood-round-the-arena"
+    ],
+    "remarks": {
+     "decorator:wood-round-the-arena": "e98bf21fb6e0"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "63e0c12a366a7d4580ecb0347a1a2be136698107",
+      "walkable.geojson": "d1ed1cd112e9ed44c6ba074d84c5584d743c8a00"
+     },
+     "cartographer": {
+      "edges.geojson": "cc87bea4606dd19284c524c75190159d59cc99c8",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "63e0c12a366a7d4580ecb0347a1a2be136698107",
+      "trim.json": "7ea267d4220925c257f2fa8a63a16a811b407ef3",
+      "walkable.geojson": "d1ed1cd112e9ed44c6ba074d84c5584d743c8a00"
+     },
+     "decorator": {
+      "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+      "drawing.svg": "1ae7a5145cc01dd57a4acb19e43112decf5144b4",
+      "edges.geojson": "cc87bea4606dd19284c524c75190159d59cc99c8",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "63e0c12a366a7d4580ecb0347a1a2be136698107",
+      "trim.json": "7ea267d4220925c257f2fa8a63a16a811b407ef3",
+      "walkable.geojson": "d1ed1cd112e9ed44c6ba074d84c5584d743c8a00"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

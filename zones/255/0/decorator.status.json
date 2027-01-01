@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2e85ebfe22de246ba675304e5bd20771290e3949",
+    "edges.geojson": "58b65de23ff35be0fc7a4c04e5f91ee46871691e",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "23af1880398cc5f43bc2d6e78ac1d5e75607190e",
+    "trim.json": "58c7756c6b5f7a9bd93e229d887a9451629fd816",
+    "walkable.geojson": "d550527432af946f444dab0efefc4f466137f2c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crystals-placed",
+   "text": "17 crystals mark the larger crystals of the texture map in the south. Ten were moved by up to about 20 px so that they stay clear of the wall lines; wall-1 is smoothed, and one real crystal stands right on it. The smallest crystals and the lattice are not drawn.",
+   "applies_to": {
+    "box": [
+     660,
+     1000,
+     1396,
+     1476
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: there is no game map, the data names no place, and the arena has no exit (T-06, N-01).",
+   "applies_to": {
+    "box": [
+     528,
+     458,
+     1520,
+     1476
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-pattern-left-out",
+   "text": "The white bands on the floor are a flat pattern and are left out. The strips along the side walls are only about 0.1 yalm higher, so there are no stairs or arrows.",
+   "applies_to": {
+    "box": [
+     528,
+     458,
+     1520,
+     1476
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2e85ebfe22de246ba675304e5bd20771290e3949",
+    "edges.geojson": "58b65de23ff35be0fc7a4c04e5f91ee46871691e",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "23af1880398cc5f43bc2d6e78ac1d5e75607190e",
+    "trim.json": "58c7756c6b5f7a9bd93e229d887a9451629fd816",
+    "walkable.geojson": "d550527432af946f444dab0efefc4f466137f2c0"
+   },
+   "outputs": {
+    "decor.svg": "4d3346c5bd846d00f7148900c338344b96fa9fa1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (corridor 1.000; all floor 0.999); marked not floor, in none of these shares: 60.1 m.u.² of reached floor: corridor.ops[1] 36.7 (tops of the lamp stands beside the pillars, about 3 yalms over the floor: nobody stands there); corridor.ops[2] 23.4 (top of the west wall of the hall, 16 yalms over its floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "bfb3c733aeeecfdec2481db35a3245d8ae4d8c96",
+    "frame.json": "c0499e948dda44a659612b8ecad4f6f0b861a8ae",
+    "walkable.geojson": "2ada98be9562ead018bf982ef1df2453b4b2d457"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arenas-off-map",
+   "text": "The map's frame holds only the entrance hall and its corridors. The zone's data has more, on no map: a corridor with a square chamber at the west edge of the frame (map units 0-47 by 64-328, seen with --of zone), and far outside the frame several copies of a large hall with a stage (meshes bos_* and stage_*), by their names the arenas where the fight takes place. No trim can show them; whether they get a map is a question of the cut.",
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-without-lines",
+   "text": "The wall lines are missing along both sides of all stairs, and no setting tried brings them. The walls are there: straight, laid stone, on the edge of the floor. Draw them on from the lines before and after: north arm x 264-302 (y 102.4 and 121.6), x 301.4 and 320.6 from y 119 to 155, again from y 310 to 347 and from y 357 to 391, and the south arm x 268-302 (y 390.4 and 409.6). Half pillars stand against these walls as in the level parts; they show as thin outlines in the picture.",
+   "applies_to": {
+    "box": [
+     264,
+     102,
+     321,
+     410
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "landing-lines",
+   "text": "The short wall lines that turn into the way at y 347 and y 357 are the half pillars or the stairs' ends, no wall: the way is open here over its full width.",
+   "applies_to": {
+    "box": [
+     301,
+     345,
+     321,
+     359
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "round-corners",
+   "text": "The two outer corners of the corridor are rounded walls; the floor goes on behind them to a square corner that nobody sees. The wall is the round line.",
+   "applies_to": {
+    "box": [
+     301,
+     102,
+     321,
+     410
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "veiled-doorway",
+   "text": "The way between the hall and the south corridor is a doorway about 7 map units wide, open in the floor data. From the corridor it is a door frame with a pale veil in it (mesh eff_surinuke); from the hall the same place looks like unbroken wall. It may be passable from one side only, but the data here does not say so. Draw it open; a one-way sign needs an editor's word. The preview's line runs across it.",
+   "applies_to": {
+    "box": [
+     306,
+     201,
+     317,
+     209
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-end",
+   "text": "At its west end the north arm stops at the top of the stairs in an open arch, with nothing built behind it. The data puts no exit here. It looks like the way in from Pso'Xja, but that is a guess.",
+   "applies_to": {
+    "box": [
+     262,
+     102,
+     268,
+     122
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-in-stairs",
+   "text": "The data puts exit z0a2 to Pso'Xja and z0a3 at 311,379 and 312,392, in the middle of the stairs and at their foot. No opening in the walls is there: solid stone on both sides. Do not open a wall for them; their true place is not settled, see north-end.",
+   "applies_to": {
+    "box": [
+     301,
+     372,
+     321,
+     398
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-door",
+   "text": "The north end of the west arm is a large carved double door in a frame (el_door), shut in the model. The floor ends at it. It is probably the way to the arena. The thin strips beside it at y 351 are the back of the frame, no floor.",
+   "applies_to": {
+    "box": [
+     181,
+     350,
+     200,
+     355
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lamps",
+   "text": "The small rings beside the pillars are lamp stands fixed to the wall about 3 yalms up. Not floor and no wall line.",
+   "applies_to": {
+    "box": [
+     181,
+     243,
+     321,
+     409
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "There is no game map to compare with. The trim takes away vaults, ceilings, and walls and pillars from 2 yalms over the floor up; nothing that people walk on.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "bfb3c733aeeecfdec2481db35a3245d8ae4d8c96",
+    "frame.json": "c0499e948dda44a659612b8ecad4f6f0b861a8ae",
+    "walkable.geojson": "2ada98be9562ead018bf982ef1df2453b4b2d457"
+   },
+   "outputs": {
+    "trim.json": "32094f672c3bc5d78c4b0973bf9b094ad96271bd"
+   }
+  }
+ ]
+}

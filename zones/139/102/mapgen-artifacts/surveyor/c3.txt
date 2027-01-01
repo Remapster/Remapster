@@ -1,0 +1,21 @@
+trim: out/trim.json
+Floor no picture shows: 2 places of 20 m.u.² or more, 66.8 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+2 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 465,1126 px (box [458, 1111, 477, 1142]): 38.8 m.u.², height -158.7 to -158.1, under it nothing; the data says players reach it
+  at 416,925 px (box [408, 917, 450, 952]): 28 m.u.², height -158.1 to -157.6, under it nothing; the data says players reach it
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+peak | 13508.6 | 88.4 | 0.9876 | 0.0094 | 0.0030 | 0.0000 | 0.0
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 13440.0 m.u.² (bare 88.4 left out), visible in a layer 0.9862, in no trim's target 0.0015; by bake {'main': 0.9862}; unreached floor visible in a trim 0.0000
+
+peak: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:194 gel_13 58.7 [102.1, 229.4, 130.6, 272.1] floor [-158.4, -157.1] surface [-155.6, -154.7]
+  0:195 gel_09n 27.1 [333.0, 185.7, 414.7, 250.3] floor [-158.7, -156.1] surface [-155.3, -152.8]
+  0:193 gel_00 19.0 [266.5, 199.0, 316.8, 237.9] floor [-159.2, -157.7] surface [-156.8, -155.1]
+  0:192 gel_05 11.7 [212.3, 200.9, 220.9, 206.6] floor [-158.0, -157.8] surface [-155.6, -155.3]
+  0:191 gel_05 9.0 [188.6, 269.3, 207.6, 299.7] floor [-158.4, -157.7] surface [-156.0, -155.4]
+  0:239 _boss_r_t1 0.9 [411.8, 232.2, 411.8, 232.2] floor [-157.0, -157.0] surface [-152.9, -152.9]
+passed (each layer and all floor at least 0.98): True
+cover run 2 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 2` brings it back); this text is in scratch/cover-history/002/cover.txt: read or grep it there rather than run cover again

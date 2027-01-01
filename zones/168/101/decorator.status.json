@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0d79b3231422ff2700737d0f666033007dcf392d",
+    "edges.geojson": "49b239e50002bddf3bdca3ecf2fb540e1eba7044",
+    "features.geojson": "3a10900ddf3f3d7784e697d588279ab763315d83",
+    "frame.json": "10224b99c037b661a7d35507a9c62bbcc26e1717",
+    "trim.json": "3536859433fdfaf43422b6b3775bb1ddb6e67158",
+    "walkable.geojson": "5b0ee8072ac789a873d786640a43178c0b8294cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pit-no-arrow",
+   "text": "No one-way arrow at the two short ledges at y 950 beside the ramp. The place is a pit, walled in on all sides, and E-09 gives a pit no arrow. The 3D view shows a low lip at the ledge and no way back up. stops.geojson is empty for this map, so it names no drop here either. Whether people can jump in is not tried in the game.",
+   "applies_to": {
+    "box": [
+     966,
+     944,
+     1082,
+     956
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tablet-foot",
+   "text": "The closed shape on the north platform is the foot of the carved stone tablet, with the paper colour inside (L-01). Its back edge is drawn up to 7 px further south than the texture map has it, so that it stays clear of the wall line. The two inner lines are the main grooves of its front, laid flat into the foot.",
+   "applies_to": {
+    "box": [
+     984,
+     408,
+     1064,
+     478
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-circles",
+   "text": "The circle in the arena is the rim of the shallow hollow, the two rings in the round hall are the pattern in its floor. People walk over both: they are thin detail lines, no walls. The outer ring of the hall has radius 58 px, not 64, to stay clear of the pillars.",
+   "applies_to": {
+    "box": [
+     932,
+     636,
+     1116,
+     1583
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "The map has no labels on purpose: there is no game map, no exit, and no file here names a place inside the chamber (N-01, T-06).",
+   "applies_to": {
+    "box": [
+     700,
+     400,
+     1346,
+     1640
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-piers",
+   "text": "The corridor is drawn with straight walls at x 989 and 1059. The floor data and the texture map have three pairs of piers that carry arches, at about y 1136 to 1160, 1256 to 1280 and 1376 to 1400, where the floor narrows to about x 996 at the west side; between them it reaches x 982. If the straight walls are a simplification on purpose, nothing is to do.",
+   "applies_to": {
+    "box": [
+     980,
+     1130,
+     1068,
+     1404
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0d79b3231422ff2700737d0f666033007dcf392d",
+    "edges.geojson": "49b239e50002bddf3bdca3ecf2fb540e1eba7044",
+    "features.geojson": "3a10900ddf3f3d7784e697d588279ab763315d83",
+    "frame.json": "10224b99c037b661a7d35507a9c62bbcc26e1717",
+    "trim.json": "3536859433fdfaf43422b6b3775bb1ddb6e67158",
+    "walkable.geojson": "5b0ee8072ac789a873d786640a43178c0b8294cd"
+   },
+   "outputs": {
+    "decor.svg": "5cb16eb9aa147aa8e11d394fe0ab6a15f2ad7551",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

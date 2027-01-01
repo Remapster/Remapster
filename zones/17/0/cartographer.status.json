@@ -1,0 +1,208 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "52447ccfa48d8e21164cd0aba0938bbcab0dd124",
+    "features.geojson": "6e49b8825ac82af39a4b78f6a38d413c1efb37da",
+    "frame.json": "6bd51d29015a9aaac95c4fd0f265ce9ad8f4b763",
+    "trim.json": "5e74adf18b2a3a9276800ff0f94edc55518e4fed",
+    "walkable.geojson": "8fde0ec17d2777cd8aae7121a0771fb8419dcd4f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "52447ccfa48d8e21164cd0aba0938bbcab0dd124",
+    "features.geojson": "6e49b8825ac82af39a4b78f6a38d413c1efb37da",
+    "frame.json": "6bd51d29015a9aaac95c4fd0f265ce9ad8f4b763",
+    "trim.json": "5e74adf18b2a3a9276800ff0f94edc55518e4fed",
+    "walkable.geojson": "8fde0ec17d2777cd8aae7121a0771fb8419dcd4f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platform-sides",
+   "text": "The two stone platforms stand 1.0 to 1.1 yalm above the arena floor. People get up only by the steps. Their sides have no line, by W-05: a platform up to about 1.5 yalms has one only where the game map draws one, and this map has no game map. The laid floor colour shows their shape. The drops check lists these four sides for that reason. Editor: if you want the ledges, they follow the traced lines wall-t7b847, wall-t9a691 and wall-tfdaab in walls.svg, open at the steps (the drawing has only the north part of wall-t7b847).",
+   "applies_to": {
+    "box": [
+     912,
+     733,
+     1136,
+     1315
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-north",
+   "text": "Four steps across the whole width between the two cheeks of the north platform, x 979 to 1069, y 823 to 845, going up to the north. The floor is plain there.",
+   "applies_to": {
+    "box": [
+     979,
+     823,
+     1069,
+     845
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-south",
+   "text": "Four steps between the cheeks of the south platform, x 979 to 1069, y 1203 to 1225, going up to the south. The floor is plain there.",
+   "applies_to": {
+    "box": [
+     979,
+     1203,
+     1069,
+     1225
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "Four real pillars, about 22 px square and 29 yalm high, at (957,733), (1091,733), (957,1315) and (1091,1315), in the line of the end walls. They are under 9 square yalms, so they are no holes in the floor and have no wall outline (W-08). They could be drawn as landmarks.",
+   "applies_to": {
+    "box": [
+     946,
+     722,
+     1102,
+     1326
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-door",
+   "text": "The north door _0h0 is open, as wide as the door in the data. Behind it lie a landing and a straight way that ends at (1024,464) in empty space. No exit or passage is listed there, so it is floor of this map with a wall across its end, and needs no exit arrow or name. Question for the editor: do players ever walk through this door? If not, a wall line at the door takes the place of all of this.",
+   "applies_to": {
+    "box": [
+     957,
+     464,
+     1091,
+     733
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim",
+   "text": "The side edges follow the ragged sheet of growth in the texture map, without its small tufts. The unseen walls of stops.geojson stop people up to about 40 px inside it; the strip between is floor nobody walks, drawn as floor (F-02). The short unseen wall at (1052,1095) to (1078,1100) is left out: it lies on open, level floor beside the waist.",
+   "applies_to": {
+    "box": [
+     830,
+     733,
+     1220,
+     1315
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "high-walls",
+   "text": "The high brick walls and towers that stand apart from the floor, over empty space, and the two halls without floor to the west and east are left out: they touch no floor, and T-06 has nothing invented round an arena. Only their parts across the north and south ends are drawn. Editor: say so if you want them on the map.",
+   "applies_to": {
+    "box": [
+     232,
+     720,
+     1816,
+     1328
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "52447ccfa48d8e21164cd0aba0938bbcab0dd124",
+    "features.geojson": "6e49b8825ac82af39a4b78f6a38d413c1efb37da",
+    "frame.json": "6bd51d29015a9aaac95c4fd0f265ce9ad8f4b763",
+    "trim.json": "5e74adf18b2a3a9276800ff0f94edc55518e4fed",
+    "walkable.geojson": "8fde0ec17d2777cd8aae7121a0771fb8419dcd4f"
+   },
+   "outputs": {
+    "drawing.svg": "2598bd77f688c00c6bf50d08e5a7d9fa401917af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "52447ccfa48d8e21164cd0aba0938bbcab0dd124",
+    "features.geojson": "6e49b8825ac82af39a4b78f6a38d413c1efb37da",
+    "frame.json": "6bd51d29015a9aaac95c4fd0f265ce9ad8f4b763",
+    "trim.json": "5e74adf18b2a3a9276800ff0f94edc55518e4fed",
+    "walkable.geojson": "8fde0ec17d2777cd8aae7121a0771fb8419dcd4f"
+   },
+   "outputs": {
+    "drawing.svg": "36665461e3dc4a0edb01ee4f19a17423e871b542"
+   }
+  }
+ ]
+}

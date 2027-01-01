@@ -1,0 +1,216 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7eeb86c16fbfbf30162ee5406467b3e144a86459",
+    "features.geojson": "bffe616bb590aeff83aa3ac642252de94cfb736a",
+    "frame.json": "7b51a9055d15611fde4a04ff965efab43e36d479",
+    "trim.json": "9c0d24c3a2a6e6de7099cd2d7ad49e153d1e5f3d",
+    "walkable.geojson": "5c82936902ac9fe49be5f7c4a9f261656ba5de92"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7eeb86c16fbfbf30162ee5406467b3e144a86459",
+    "features.geojson": "bffe616bb590aeff83aa3ac642252de94cfb736a",
+    "frame.json": "7b51a9055d15611fde4a04ff965efab43e36d479",
+    "trim.json": "9c0d24c3a2a6e6de7099cd2d7ad49e153d1e5f3d",
+    "walkable.geojson": "5c82936902ac9fe49be5f7c4a9f261656ba5de92"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pits",
+   "text": "The four large openings between the ring, the arms and the two walkways are pits (W-12, railed shaft): one looks down on the Second Floor (242/103), and unseen walls on both walkways keep people from falling in. The two dark halves round the lift are pits too: the bottom is flat black. Between the south-west pit and the ring, a strip of bare paper is left on purpose: the stairs of 242/103 run on down there.",
+   "applies_to": {
+    "box": [
+     560,
+     760,
+     1490,
+     1696
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "unreached-ring",
+   "text": "The ring, the two side arms and the low disc round the black basin are out of reach, by the data and the unseen walls. They are drawn with pale lines (F-03), on purpose. The arms have no floor in the data; they stand at the ring's height in the scene and are drawn as part of it.",
+   "applies_to": {
+    "box": [
+     512,
+     716,
+     1536,
+     1740
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "statues",
+   "text": "Two statues stand on the side arms: a star in the west, about 742,1228, and a feather in the east, about 1306,1228. Without them the arms make little sense.",
+   "applies_to": {
+    "box": [
+     700,
+     1186,
+     1348,
+     1270
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift",
+   "text": "Room 427 is a round platform in the dark shaft, at 1024,1228, at 47 yalm. It looks like the lift to the floors below; the data does not say so in words. The label Elevator belongs beside the shaft. The platform and the two walkways are drawn as joined, as the gap of about 1.2 yalm is small and the unseen walls lead people across it: so the room's outline is open to the north and south. Please say if the platform moves, so that it can become a marker.",
+   "applies_to": {
+    "sub_area": 427
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs to draw: the flight from the door _6q2 up north to the chamber, seen in the well at 986,444 to 1062,578 (climbs north, 49 to 60.5 yalm); the curved flight in the south-west, from about 966,1628 down west to 737,1515 and on to 242/103 (45 to 41 yalm). The north walkway falls gently from 49 to 47 yalm, and the south one from 47 to 45, between y 1430 and 1520: see in the texture map whether there are steps.",
+   "applies_to": {
+    "box": [
+     640,
+     430,
+     1240,
+     1700
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-well",
+   "text": "The U-shaped line in the chamber is the edge of the open stairwell. It is a line inside a room on purpose: without it nobody sees where the way from the door comes up. South of it the stairs run on under the chamber's floor, dashed. The room's outline is open at the door _6q2, though that door lies a storey lower, at the foot of the stairs.",
+   "applies_to": {
+    "box": [
+     980,
+     440,
+     1068,
+     720
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-inside",
+   "text": "Left out of the room's outline: the balcony at 67.5 yalm in the south (about 1024,665), people get up to it by the two curved stairs along the wall from about 885,530 and 1163,530; the telescope's round stand at 950,601; the step of 1.1 yalm along x 1075 to 1088, from y 300 to 476, with folding screens on it, which people walk round in the south. The decorator may show the balcony with its stairs where it helps.",
+   "applies_to": {
+    "sub_area": 428
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "glowing-well",
+   "text": "The side room has a round glowing well with a stone rim, middle 1382,348, radius about 29 px: a landmark. The floor runs on under it.",
+   "applies_to": {
+    "box": [
+     1350,
+     316,
+     1414,
+     380
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7eeb86c16fbfbf30162ee5406467b3e144a86459",
+    "features.geojson": "bffe616bb590aeff83aa3ac642252de94cfb736a",
+    "frame.json": "7b51a9055d15611fde4a04ff965efab43e36d479",
+    "trim.json": "9c0d24c3a2a6e6de7099cd2d7ad49e153d1e5f3d",
+    "walkable.geojson": "5c82936902ac9fe49be5f7c4a9f261656ba5de92"
+   },
+   "outputs": {
+    "drawing.svg": "1a31212df3e368d8c9c37bad813c1d90d84fd3e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7eeb86c16fbfbf30162ee5406467b3e144a86459",
+    "features.geojson": "bffe616bb590aeff83aa3ac642252de94cfb736a",
+    "frame.json": "7b51a9055d15611fde4a04ff965efab43e36d479",
+    "trim.json": "9c0d24c3a2a6e6de7099cd2d7ad49e153d1e5f3d",
+    "walkable.geojson": "5c82936902ac9fe49be5f7c4a9f261656ba5de92"
+   },
+   "outputs": {
+    "drawing.svg": "7a479afcace7db6c6261de0f500314b0798419be"
+   }
+  }
+ ]
+}

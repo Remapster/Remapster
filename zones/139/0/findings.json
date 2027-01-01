@@ -1,0 +1,112 @@
+{
+ "format": "remapster-findings/2",
+ "map": "139/0",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:24Z",
+   "reviewed": {
+    "decor.svg": "ca2e9acaa2c0e74d925ed2d13181ccd8d0fbe922",
+    "drawing.svg": "826f56a8b9b38173b1135bc129a6ae1ec33aa52d",
+    "labels.json": "d2d6e03cf68b89e5a9e396f91ec6a4e4a57d4a03",
+    "map.svg": "2e8780260f0537c717dc81a910ad89c2ee98936f"
+   },
+   "coverage": {
+    "G-4": "way past the exit fades out as a cave with solid sides, arrow starts at its end; clean",
+    "H-4": "both cave walls stand at the foot of the rock, the bulge at c3 is in the heights; exit open; clean",
+    "H-5": "west cave wall follows the foot of the rock; clean",
+    "I-4": "outer bend of the cave wall runs along the foot of the rock; clean",
+    "I-5": "east cave wall follows the rock's foot, small bends are in the data; clean",
+    "H-6": "west cave wall follows the wider part of the cave; clean",
+    "I-6": "east wall at the foot of the tall rock; the swell at a2 is a slope of 42 to 44 yalms and needs no line",
+    "H-7": "west wall at the rock's foot; clean",
+    "I-7": "east wall at the rock's foot, way about 75 px wide and open; clean",
+    "H-8": "cave mouth open, no line across at the rock lip as the handoff says; the nook at b3 is in the heights",
+    "I-8": "wall-1 joins wall-3 at the mouth without a gap; clean",
+    "H-9": "north rim follows the foot of the slope; clean",
+    "I-9": "north-east rim follows the slope's foot; clean",
+    "G-9": "north-west rim follows the slope's foot; clean",
+    "H-10": "ledge-1 stands on a bank of 1.5 to 2.5 yalms, free north end runs out where the bank gets low",
+    "G-10": "rim clean; ledge-2 stands on a drop of about 3 yalms, high side west",
+    "G-11": "ledge-2 and ledge-3 leave the slope up to the west shelf open; heights fall evenly there",
+    "H-11": "ledge-1 ends where the bank runs out; pond edge follows the hollow",
+    "I-10": "open arena floor, the bank here is a gentle slope with no line; clean",
+    "J-10": "east rim follows the slope's foot; clean",
+    "I-11": "ledge-t58408 stands on a bank of about 2 yalms, west end runs out where the bank gets gentle; pond edge right",
+    "J-11": "ledge-t58408 meets the rim; clean",
+    "G-12": "wall-4 and pond edge join and follow the data; the strip between wall-4 and wall-6 is bare paper though its ground is level with the floor beside it, see the finding",
+    "H-12": "pond edge right; wall-4 stands on the cut in the floor data",
+    "G-13": "wall-6 on the top of the cliff; strip behind it bare, see the finding",
+    "H-13": "strip between wall-4 and wall-6 bare, ground 39.7 to 40.1 yalms on both sides of wall-4, see the finding",
+    "I-12": "pond edge right, tongue of land at a3 is in the heights; clean",
+    "J-12": "wall-4 stands on a step of about 1 yalm here; strip behind it bare, see the finding",
+    "I-13": "strip bare, see the finding",
+    "J-13": "wall-6 meets the rim's end; strip bare, see the finding"
+   },
+   "summary": "The cave from Yughott Grotto and the arena read clearly: one way in, open from the exit to the pond, with walls and ledges where the heights have them. Two low points are left: the strip behind the south wall is bare paper though its ground is level with the floor beside it, and the subtitle needs a look by the editors."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-13/c1",
+   "box": [
+    888,
+    1541,
+    1252,
+    1656
+   ],
+   "ids": [
+    "wall-4",
+    "wall-6",
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The strip behind the south wall is bare paper, but its ground is not raised above the floor beside it",
+   "text": "Between wall-4 and wall-6 the map has bare paper, as for a height nobody can get onto (F-05). F-05 leaves out ground that is only cut off and not raised. The heights are even across wall-4 for most of its length: at x 1066 they are 39.73 yalms at y 1620, 39.87 at y 1625 and 40.14 at y 1640. Only in the south-east, near (1210,1590), is there a step of about 1 yalm. wall-4 itself is well founded: of 94 points tried along it, the floor data runs on unbroken across it at only 8, so an unseen wall there is likely, and it should stay. Right would be floor on the strip out to wall-6, and data-unreached=\"1\" on wall-6 if nobody gets there (F-03). reachable.geojson has the strip as reached, stops.geojson confirms only 1.5 yalms of the wall, so whether people get onto it is still the open question of your handoff south-unseen-wall. Also in: G-12, G-13, J-12, I-13, J-13.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "data",
+   "cell": "H-1",
+   "box": [
+    830,
+    190,
+    1220,
+    240
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Subtitle \"Map #1 - East Entrance\" has no source in the files of this review",
+   "text": "The line under the title says \"Map #1 - East Entrance\". The only exit on this map is at (971,508) and leads west to Yughott Grotto, at the north end of the drawing, and the brief lists no other map or entrance. Nothing in this folder but the finished map has the words, so I cannot tell whether they are right. Please check the entry in zone.json (N-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

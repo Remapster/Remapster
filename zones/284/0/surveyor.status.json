@@ -1,0 +1,163 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (hall 1.000, gallery 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "f48d030b0da5b4e398ccddf1585880e1b80afac0",
+    "walkable.geojson": "b1e0cbce2f9164ed9bd7e369dd0f9cd6391e0100"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "hall shows the ground floor at 2.15 yalms and the entrance way at 2.65. gallery shows the upper gallery at 8.15. The gallery ring lies mostly outside the hall's own wall line: its floor runs over the ground-floor bookcases and walls, so its outer wall is wider than the hall's. The hall floor seen in the middle of the gallery trim is the same floor as in hall; take it from hall.",
+   "applies_to": {
+    "box": [
+     146,
+     156,
+     348,
+     358
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gallery-unreached",
+   "text": "The upper gallery has a floor, a balustrade and bookcases, but the walkable data gives no way up: the ladders in the hall and on the gallery are scenery. I gave it a trim because F-03 draws a part nobody can reach, stepped back (data-unreached). There is no game map to say otherwise. The cover share does not measure it, as it counts reached floor only; I checked it by eye.",
+   "applies_to": {
+    "box": [
+     146,
+     156,
+     348,
+     358
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gallery-stray-lines",
+   "text": "In the gallery trim, the straight parallel lines at the north-east are not on the gallery. They lie where the entrance way's steps are, on the floor below.",
+   "applies_to": {
+    "box": [
+     288,
+     182,
+     322,
+     218
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "counter-room",
+   "text": "The small room east of the hall lies behind a counter: it opens to the hall over the counter top, and people do not walk through there. The data has floor in it (2.15 yalms) that no path reaches. A closed door is in its north wall. It shows in hall.",
+   "applies_to": {
+    "box": [
+     316,
+     206,
+     358,
+     258
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "entrance-doors",
+   "text": "A closed double door stands at the north-east end of the entrance way. It looks like the way in, but the data has no exit for this map. Whether the wall is open or closed there is for the later roles to settle.",
+   "applies_to": {
+    "box": [
+     312,
+     165,
+     338,
+     190
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "furniture",
+   "text": "The six rectangles round the middle of the hall are reading tables with lamps and chairs; the walkable data has star-shaped holes round them. The short strokes along the hall's wall are the sides of bookcases, and the dark blocks at the corners are pillars.",
+   "applies_to": {
+    "box": [
+     160,
+     170,
+     335,
+     345
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map, so no shape it draws is removed. Taken away are the dome, the upper bookcases and the chandelier over the middle, none of which has floor people reach.",
+   "applies_to": {
+    "box": [
+     146,
+     156,
+     348,
+     358
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "f48d030b0da5b4e398ccddf1585880e1b80afac0",
+    "walkable.geojson": "b1e0cbce2f9164ed9bd7e369dd0f9cd6391e0100"
+   },
+   "outputs": {
+    "trim.json": "7c4f43620fe741b4f0f6b67bfb280616875f2dfa"
+   }
+  }
+ ]
+}

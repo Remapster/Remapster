@@ -1,0 +1,190 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "hall",
+   "why": "the round hall, its spiral stairs, the way in under them, and the room in the north",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceiling of the room, the stairs over the way in, the great root in the east"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      140,
+      196,
+      255,
+      423
+     ],
+     "h": [
+      17.5,
+      30
+     ],
+     "why": "tops of the outer and inner wall; the stairs in this half stay under 16.5"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      255,
+      392,
+      285,
+      423
+     ],
+     "h": [
+      19.5,
+      30
+     ],
+     "why": "tops of the walls beside the stairs, which are at 16 to 18.5 here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      255,
+      365,
+      340,
+      423
+     ],
+     "h": [
+      21.6,
+      30
+     ],
+     "why": "tops of the walls beside the stairs, which end at 21.1"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      300,
+      196,
+      373,
+      307
+     ],
+     "h": [
+      2,
+      30
+     ],
+     "why": "wall tops, lintel and root over the stairs down to the basement, which are at 0.5 and lower"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      325,
+      307,
+      348,
+      328
+     ],
+     "h": [
+      1,
+      30
+     ],
+     "why": "wall top and lintel in the east; the hall floor is at 0.2"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      176,
+      310,
+      245
+     ],
+     "h": [
+      4.4,
+      30
+     ],
+     "why": "ledges and roof of the room's front; the floor is at 0.5 and lower"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      165,
+      331,
+      179,
+      353
+     ],
+     "h": [
+      5.3,
+      6.1
+     ],
+     "why": "mantel of the west fireplace"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      333,
+      329,
+      348,
+      352
+     ],
+     "h": [
+      3.9,
+      30
+     ],
+     "why": "mantel of the east fireplace"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:124",
+      "0:125",
+      "0:126"
+     ],
+     "why": "domed tops of the three wall turrets"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:154"
+     ],
+     "box": [
+      243,
+      384,
+      269,
+      438
+     ],
+     "h": [
+      1.5,
+      8
+     ],
+     "why": "vault over the way in; it hides both sides of its floor"
+    }
+   ]
+  },
+  {
+   "name": "stairs",
+   "why": "the spiral stairs where they run over the way in from the south gate",
+   "target": [
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      227,
+      365,
+      323,
+      426
+     ],
+     "h": [
+      15,
+      17.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "underside and wall of the stairs' next turn, over this one"
+    }
+   ]
+  }
+ ]
+}

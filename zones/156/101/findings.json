@@ -1,0 +1,128 @@
+{
+ "format": "remapster-findings/2",
+ "map": "156/101",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T22:17Z",
+   "reviewed": {
+    "decor.svg": "8cf882f1ccfe270e4d645adc5958c5e9e8eefba5",
+    "drawing.svg": "c58856cb2690b88ca9e0a78741558e5c26f3598b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "22a87e46acf395f3e08bd3fc2b4421b5b2d12778"
+   },
+   "coverage": {
+    "F-6": "hall wall follows the round wall of the data; rock-foot-n a thin line inside it",
+    "G-6": "hall wall straight and joined; teeth of rock-foot-n clear of it",
+    "F-7": "wall, rock foot and emblem clear of each other; brazier-stair-n whole",
+    "G-7": "emblem only, plain floor under it, no wall",
+    "H-6": "round wall joined at its corners; rock-foot-n inside",
+    "I-6": "arm closed by wall-1 where floor and shapes stop (T-06); the way on past the sill stays about 15 px wide, as in the heights",
+    "H-7": "rock foot and emblem tips, floor clean",
+    "I-7": "hall wall and front wall t1e15a, bare paper between them, right",
+    "J-6": "rim on the inner foot of the parapet; sill and columns n1, n2 sit where the heights have them",
+    "K-6": "corner of the rim only; rock outside left out, right",
+    "J-7": "sill with columns n2, n3 closed, court floor clean",
+    "K-7": "rim joined, columns n4, n5 on the sill; walk between sill and rim open",
+    "C-7": "corner of the dais wall, square and joined",
+    "D-7": "north wall of the dais straight; floor clean",
+    "C-8": "west wall of the dais at the data's edge, x 405",
+    "D-8": "throne where the heights have it, whole, paper inside; floor round it as the brief asks",
+    "E-7": "ledge-tc9895 meets the hall wall; the shadow at its foot is meant (H-06)",
+    "E-8": "stairs as in the texture, the way up between the two borders is open; ledges joined",
+    "L-7": "rim only, joined",
+    "L-8": "road stairs match the texture, x 1550 to 1588; way open",
+    "M-8": "wall-3 closes the road at the data's edge: no exit in the data, so T-06 holds; the question to the editors is in the handoff road-end",
+    "C-9": "south-west corner of the dais, joined",
+    "D-9": "south wall of the dais straight, floor clean",
+    "F-8": "foot of the stairs open to the hall; rock foot ends on the stair border",
+    "E-9": "ledge-t16bd1 meets the wall; shadow broken into patches, raised",
+    "F-9": "wall and rock-foot-s mirror the north side, as in the data",
+    "G-8": "emblem rings where the red pattern lies, floor under them",
+    "H-8": "emblem arms match the texture; way from the hall to the door clear",
+    "G-9": "emblem arm as in the texture",
+    "H-9": "emblem tip and rock-foot-s clear of each other",
+    "I-8": "door _4c2 open at its true width, both jambs joined",
+    "J-8": "open court, no line across the way from door to gap",
+    "I-9": "hall wall and front wall joined; rock foot passes brazier-door-s with clear floor",
+    "J-9": "sill and columns s2, s3 joined",
+    "K-8": "gap in the colonnade 36 px, as in the heights; way to the road open",
+    "K-9": "columns s4, s5 on the sill; rim joined",
+    "L-9": "corner of the rim only",
+    "F-10": "hall wall joined, rock foot clear of it",
+    "G-10": "wall straight; rock foot teeth as in the heights",
+    "H-10": "hall wall joined; rock foot clear of it",
+    "I-10": "south arm closed by wall-2, mirrors the north one (T-06)",
+    "J-10": "sill with columns s1, s2; walk outside it open, rim joined",
+    "K-10": "corner of the rim only"
+   },
+   "summary": "The arena reads well: the way from the throne down the stairs, through the hall and door _4c2, through the gap in the colonnade and on to the road is open and at its true width, and the rim is closed as T-06 asks. Walls, sill, stairs, throne and braziers sit where the heights and the texture have them. Two blemishes are left: the foot of the rock looks like a part of the floor pattern, and the shadow under the dais is patchy."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    708,
+    792,
+    1169,
+    1256
+   ],
+   "ids": [
+    "rock-foot-n",
+    "rock-foot-s"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The foot of the rock reads as part of the floor emblem",
+   "text": "rock-foot-n and rock-foot-s mark where rock nobody walks on rises by 0.5 to 0.75 yalm (heights 167.0 to 167.6). They have the same class, rm-s-detail, as floor-emblem, which people walk over, so the hall shows one big cogwheel and nobody can tell the edge from the pattern. The place and the course of the two lines are right. Make them differ from the emblem: for instance give these two paths the paler class rm-s-slope and leave the emblem and its rings as they are. Also in: F-6, G-6, H-6, F-7, H-7, I-7, F-8, I-8, F-9, G-9, H-9, I-9, F-10, G-10, H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "E-7",
+   "box": [
+    621,
+    915,
+    650,
+    973
+   ],
+   "ids": [
+    "ledge-tc9895",
+    "ledge-t16bd1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shadow under the dais edge breaks into patches",
+   "text": "The shadow at the foot of the dais (H-06) is wanted, but along x 621 to 650 it has a pale band at about y 928 to 936 and, on the south side, at about y 1112 to 1120, though the drop is about the same all along. It should run evenly from the hall wall to the stair border. Also in: E-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

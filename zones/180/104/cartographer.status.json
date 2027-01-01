@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6a8550f09c4d3b4eaa7a546ca55e3995f407e440",
+    "features.geojson": "ccbbd4501000d066e31c257e7a9a5422eb748a21",
+    "frame.json": "7d9319ab497b3d2ba9fd929eb295b863db6be64b",
+    "trim.json": "8d8d15f53e3283cf289988d8ccb3ccb0c827d8c5",
+    "walkable.geojson": "46b0301b0c97999d1d153dd3dd95eaa64aab9133"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "corridor-piers",
+   "text": "The corridor's 12 piers stand only about 9 px (0.5 yalm) out of the wall, so they are left out on purpose and both walls run straight (W-07). The outer traced lines are the moulding in the wall and are left out too. The walls run on unbroken beside the steps.",
+   "applies_to": {
+    "box": [
+     725,
+     920,
+     1665,
+     1306
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-wall-line",
+   "text": "In the arena the wall stands on the outer traced line, behind a low bank of up to 0.5 yalm that people can step onto; there the wall rises 1.5 yalms. In the corridor it stands at the foot of the bank, as the bank is only about 10 px wide there and the wall bulges over it.",
+   "applies_to": {
+    "box": [
+     388,
+     733,
+     755,
+     1097
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "three-pillars",
+   "text": "The three bays that push into the arena are thick stone pillars grown into its wall. The floor data has floor inside them, but it is sealed in stone: the land outside is right there.",
+   "applies_to": {
+    "box": [
+     390,
+     785,
+     710,
+     1096
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-door",
+   "text": "The corridor ends at a double door of stone, shut in the 3D shapes, with nothing modelled behind it. It is drawn open, because the exit to Ru'Aun Gardens (z506) faces it and no other way out exists. The zone line itself lies about 10 yalms before the door. The piece in context behind the door is only the short way on, marked covered because the door and its arch lie over it. In the preview the exit's name lies over this opening: please move name and arrow clear of it.",
+   "applies_to": {
+    "box": [
+     1630,
+     1220,
+     1710,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-platform",
+   "text": "A low round platform of 12 sides, 0.4 yalm high, about 200 px across, middle at about 570,915, with two broad steps between two rails on its east side (box 655,920 to 713,983). It has no line in the drawing, as it is no drop; it would make a good landmark.",
+   "applies_to": {
+    "box": [
+     468,
+     812,
+     714,
+     1018
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-steps",
+   "text": "Two flights of low steps across the whole corridor, climbing to the east. Edges from the north wall to the south wall: 1234,1087 to 1209,1166; 1252,1093 to 1226,1171; 1270,1098 to 1243,1177; then 1322,1115 to 1297,1194; 1340,1121 to 1314,1199; 1358,1127 to 1331,1205. The plan is plain floor there.",
+   "applies_to": {
+    "box": [
+     1205,
+     1085,
+     1362,
+     1208
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6a8550f09c4d3b4eaa7a546ca55e3995f407e440",
+    "features.geojson": "ccbbd4501000d066e31c257e7a9a5422eb748a21",
+    "frame.json": "7d9319ab497b3d2ba9fd929eb295b863db6be64b",
+    "trim.json": "8d8d15f53e3283cf289988d8ccb3ccb0c827d8c5",
+    "walkable.geojson": "46b0301b0c97999d1d153dd3dd95eaa64aab9133"
+   },
+   "outputs": {
+    "drawing.svg": "5fddba95c6d876372aa9ffc8ac33031461694cd1"
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the whole map: the corridor from the entrance and the round arena, one floor under one roof",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "the vault over the corridor and the dome over the arena"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      80,
+      170,
+      430,
+      340
+     ],
+     "h": [
+      176.2,
+      181
+     ],
+     "why": "tops of the wall mouldings, of the door frame and of the three pillars, 3 yalms and more over the floor on the outside of the vault, where nobody gets; all real floor lies under 175.5"
+    }
+   ]
+  }
+ ]
+}

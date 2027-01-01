@@ -1,0 +1,190 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0220e8e9233040a5d805132b99b513460a37d3d9",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1291340fc20fda5beb453d0da0ef31364f39c4a",
+    "trim.json": "a70e49c115822d57096c681213649e68a39550aa",
+    "walkable.geojson": "b14678fb2f5138be7cd87715b1997f4ed4bb7184"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0220e8e9233040a5d805132b99b513460a37d3d9",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1291340fc20fda5beb453d0da0ef31364f39c4a",
+    "trim.json": "a70e49c115822d57096c681213649e68a39550aa",
+    "walkable.geojson": "b14678fb2f5138be7cd87715b1997f4ed4bb7184"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-rim",
+   "text": "wall-1 closes the rim on the north. The cliff there is not in this map's trims or traced lines, as the cut gives it to map 282/0. The line is read by eye from mg view --of zone, straight down, and is good to about 1 yalm. The straight edge in the arena trim is the end of the data.",
+   "applies_to": {
+    "box": [
+     700,
+     530,
+     1350,
+     625
+    ]
+   },
+   "for": [
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lake-or-floor",
+   "text": "The lake is drawn as floor, because people walk on it at -1.4 yalm and the data marks no water. The pictures show the feet of the island and the rocks green, as if under water up to about -0.1 yalm. The island therefore has a light shore line (wall-8, data-landing) where people walk up from the lake. Question for the editor: does the lake show as water in the game? If yes, the decorator can fill it round the island up to the rim.",
+   "applies_to": {
+    "box": [
+     476,
+     536,
+     1586,
+     1540
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-open",
+   "meant": true,
+   "text": "The island is walked floor. People come up from the lake on the east and north, across the light shore line; the dark ledge on the west and south-west is the bank too steep to walk up. svgq reach counts the shore line as shut.",
+   "applies_to": {
+    "box": [
+     910,
+     920,
+     1122,
+     1072
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-no-exit",
+   "meant": true,
+   "text": "The arena has no exit, so its rim is closed all round (T-06).",
+   "applies_to": {
+    "box": [
+     470,
+     530,
+     1592,
+     1545
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-rocks",
+   "text": "The rocks in the outer lake have closed outlines and no floor (F-05), though the floor data runs on under them. Their outlines are the feet on the lake bed. Rocks that touch share one outline: three at the north-east, two at the west. The four small pieces in the brief's table 'Floor nobody walks' lie under such rocks, so they are not drawn as floor. Two low ones, at (1408,792) and (1105,845), have a flank that measures under 45 degrees; they are closed so that all these rocks look the same.",
+   "applies_to": {
+    "box": [
+     550,
+     625,
+     1540,
+     1262
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rocks-by-island",
+   "text": "The two rocks south of the island, wall-9 and wall-10, are closed outlines with no floor, like all other rocks here, though one flank of each can be walked up. Three low rocks, at (1005,885), (875,1000) and (1072,1108), rise about 1.2 to 1.4 yalm and have no line; a small rock stencil at each shows them. The one at (1072,1108) lies only about 3 px from the foot of wall-9: keep its stencil clear of that line.",
+   "applies_to": {
+    "box": [
+     855,
+     870,
+     1090,
+     1195
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0220e8e9233040a5d805132b99b513460a37d3d9",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1291340fc20fda5beb453d0da0ef31364f39c4a",
+    "trim.json": "a70e49c115822d57096c681213649e68a39550aa",
+    "walkable.geojson": "b14678fb2f5138be7cd87715b1997f4ed4bb7184"
+   },
+   "outputs": {
+    "drawing.svg": "b98ed6d24e3d461a4b385e11f898d63583b5bcb9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0220e8e9233040a5d805132b99b513460a37d3d9",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1291340fc20fda5beb453d0da0ef31364f39c4a",
+    "trim.json": "a70e49c115822d57096c681213649e68a39550aa",
+    "walkable.geojson": "b14678fb2f5138be7cd87715b1997f4ed4bb7184"
+   },
+   "outputs": {
+    "drawing.svg": "bd3adf4cce9371f1c433f0c0249bd845c7bbcdd8"
+   }
+  }
+ ]
+}

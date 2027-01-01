@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8acbc7f776559fd85c485507d04ed818e9223f69",
+    "features.geojson": "a28c445bc00e945efb5d2cf1907700c5398778bc",
+    "frame.json": "02c404e0a8c59d877343147d65832af6abf0184b",
+    "trim.json": "3b45da6172f350084bf7b334050a1d8b8af4ceb4",
+    "walkable.geojson": "cc202416dc264e24e1546003389dd7b6e13aca0c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-tunnel-cut",
+   "text": "The drawing ends a short way (about 85 px) past the exit line z4j0, though the data has floor for another 500 px south, to an open end at (450, 1568). Players change zone at the line, so by E-02 only a short piece is drawn. No game map exists to compare with. Drops and traced lines south and west of there (wall-tb9772, wall-t8f39b, wall-tf839f, wall-ta2b9b) are left out on purpose.",
+   "applies_to": {
+    "box": [
+     380,
+     985,
+     600,
+     1570
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-width",
+   "text": "Door _4j1 is open. The opening is 42 px, not the 57.6 px of the door's box: the rock piles on both sides stand in front of the ends of the box, and the heightmap leaves only this much floor between them. svgq doors calls it 'wall through' for that reason.",
+   "applies_to": {
+    "box": [
+     936,
+     560,
+     1020,
+     660
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-east-end",
+   "text": "The corridor is closed with a straight line at its end on purpose (E-01): the ground stops there, with no exit, passage or floor behind it in the data. It gets no exit label and no arrow.",
+   "applies_to": {
+    "box": [
+     1540,
+     1090,
+     1660,
+     1190
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-foot",
+   "text": "The walls run along the foot of the steep rock, taken from the heightmap (slope over about 45 degrees), so they lie up to 20 px inside the outer edge of the texture. The banks at the tunnel's sides, which walkable.geojson counts as floor (barriers F-7, D-8, F-6, L-9), are outside the line for that reason.",
+   "applies_to": {
+    "box": [
+     540,
+     680,
+     890,
+     1050
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "The eight closed outlines in the chamber are rock pillars from floor to roof that people walk round. They are no holes and get no fill or mark. The rock ring that joins them 7 yalms up is not drawn.",
+   "applies_to": {
+    "box": [
+     1268,
+     660,
+     1548,
+     940
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8acbc7f776559fd85c485507d04ed818e9223f69",
+    "features.geojson": "a28c445bc00e945efb5d2cf1907700c5398778bc",
+    "frame.json": "02c404e0a8c59d877343147d65832af6abf0184b",
+    "trim.json": "3b45da6172f350084bf7b334050a1d8b8af4ceb4",
+    "walkable.geojson": "cc202416dc264e24e1546003389dd7b6e13aca0c"
+   },
+   "outputs": {
+    "drawing.svg": "20808ebc30e2e20de1b5e3542e0b86b1c51a4bf3"
+   }
+  }
+ ]
+}

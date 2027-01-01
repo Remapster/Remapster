@@ -4,6 +4,7 @@
     saved(bundle, who, was)             after a save: what `who` changed
     claim(repo, who, changed)           the first name: what is not committed yet is theirs
     composed(bundle, since)             after a compose that began at `since` (time.time_ns())
+    uncomposed(repo, changed)           -> {the maps whose picture does not have a saved change}
     states(repo, changed)               -> {who: {map: 'saved', 'composed', 'remarks' or 'markers'}}
 
 Neither the files nor git say who: a label by hand has a mark without a name, and a commit has the name of whoever sent it. So the
@@ -29,6 +30,7 @@ from .imgio import atomic_write
 
 FILE = 'work.json'
 MAP_SVG = 'map.svg'
+PICTURE = 'renders/map.webp'
 REMARKS = '.feedback.json'
 LOCK = threading.Lock()
 _blobs = {}                                 # {path: (its time and size, its blob)}: the list is asked for after every save
@@ -39,7 +41,7 @@ def undrawn(name):
     return name.endswith(REMARKS) or name == editmarkers.FILE
 
 
-def _blob(path):
+def blob(path):
     """The git blob of a file, None when it is not there."""
     from .sandbox import blob_of
     try:
@@ -56,7 +58,7 @@ def _blob(path):
 
 
 def _at(bundle, name):
-    return _blob(editdoc.path_of(bundle, name))
+    return blob(editdoc.path_of(bundle, name))
 
 
 def before(bundle):
@@ -185,6 +187,23 @@ def composed(bundle, since):
                 late = e.get('at', 0) > since
                 e.update({'svg': _at(bundle, MAP_SVG)} if late else {'composed': True, 'at': 0})
         _write(bundle.repo, doc)
+
+
+def uncomposed(repo, changed):
+    """{maps with a saved change that is not in their picture}, whoever made it. `changed`: as in `states`."""
+    states_, rows = states(repo, changed), [(Bundle(c['map'], repo), c['files']) for c in changed if '/' in c['map']]
+    said = {k: any(m.get(k) == 'saved' for m in states_.values()) for k in {k for m in states_.values() for k in m}}
+    drawn = {b.map: [n for n in before(b) if n in files and not undrawn(n)] for b, files in rows}
+    head = _in_head(repo, [k for k, names in drawn.items() if names and k not in said])
+    out = {k for k, late in said.items() if late}
+    for b, files in rows:
+        svg, webp = (os.path.join(b.zone, *n.split('/')) for n in (MAP_SVG, PICTURE))
+        if b.map in head:                   # nobody saved it here with a name on: the times of the files say it
+            e = _uncommitted(b, drawn[b.map], head[b.map])
+            out |= {b.map} if e and not e['composed'] else set()
+        if MAP_SVG in files and not (os.path.exists(webp) and os.stat(svg).st_mtime_ns <= os.stat(webp).st_mtime_ns):       # `mg compose` without `mg picture`
+            out.add(b.map)
+    return out
 
 
 def states(repo, changed):

@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [
+    "decorator:wood-round-the-arena"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d50a6942e1345cefb62ec14a22dd8daf32ca2d26",
+      "drawing.svg": "eb8223be42fd0b125a6ca7eba7f354055ecfdcab",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "a286a26e09535261c72ba27671b07f62cc8ae133"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-9/b2",
+       "severity": "low",
+       "category": "missing",
+       "title": "Drops inside the two side clefts of the west terrace have no line"
+      }
+     ],
+     "remarks": {
+      "decorator:wood-round-the-arena": "e98bf21fb6e0"
+     }
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:wood-round-the-arena"
+    ],
+    "remarks": {
+     "decorator:wood-round-the-arena": "e98bf21fb6e0"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "b2e47cf4a1d756dc701a8701304595afadce689c",
+      "walkable.geojson": "50dc343c989ccd3220ee82d001b738d3e351e798"
+     },
+     "cartographer": {
+      "edges.geojson": "de42c5c80d1592681f456197a32266852984de13",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "b2e47cf4a1d756dc701a8701304595afadce689c",
+      "trim.json": "4a8ef331498109ee542b56f6f5b20bb16e59fee5",
+      "walkable.geojson": "50dc343c989ccd3220ee82d001b738d3e351e798"
+     },
+     "decorator": {
+      "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+      "drawing.svg": "eb8223be42fd0b125a6ca7eba7f354055ecfdcab",
+      "edges.geojson": "de42c5c80d1592681f456197a32266852984de13",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "b2e47cf4a1d756dc701a8701304595afadce689c",
+      "trim.json": "4a8ef331498109ee542b56f6f5b20bb16e59fee5",
+      "walkable.geojson": "50dc343c989ccd3220ee82d001b738d3e351e798"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

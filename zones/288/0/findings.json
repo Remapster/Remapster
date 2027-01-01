@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "288/0",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -260,6 +260,63 @@
     "K-13": "corner of the south bank, clean; foot of trunk-34 just above it"
    },
    "summary": "The map has what the ticket asks for: the 20 big trees and the great tree are tree-giant, and crystal-cluster stands at all 37 former trunks and in the three closed rings. Every way still reads open, and nothing else changed. The map is ready from my side."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T22:42Z",
+   "reviewed": {
+    "decor.svg": "f7e1f631ce8bddc1849f7577b0e730a722c61729",
+    "drawing.svg": "006a0b30f3c339e655f6f9527b313399bdf90f91",
+    "labels.json": "560ac2588363f1b288c2ae0cce9a3a98d4e7959c",
+    "map.svg": "2a520c80a1d40200e65c8450400ffbdb01613239"
+   },
+   "coverage": {
+    "F-4": "north end closed by wall-20, floor right, clean",
+    "F-5": "glade and its narrow neck open, tree-1 stands on the land side of the wall, clean",
+    "E-6": "wall-20 and wall-1 follow the bank, way to E-7 open, clean",
+    "F-6": "tree-2's crown lies over part of the way, floor shows west of it, open",
+    "E-7": "west loop open between wall-1 and wall-29, trunk-1 in its bite",
+    "F-7": "way by the hollow tree open on both sides of wall-29, tree-4 on the land side",
+    "D-7": "west end of the loop, wall-1 closed, floor right",
+    "D-8": "corner of the loop only, wall-1 joins, clean",
+    "E-8": "pond-32 and pond-33 filled up to wall-32 and wall-33, no brown left, the root between them is floor; way open on both sides",
+    "H-7": "tunnel-north dashed and closed at its end as its handoff says, mouth open",
+    "G-8": "pond-34 and pond-35 filled up to wall-34 and wall-35, root between them is floor, way open north and south of them",
+    "H-8": "glade open, the ring wall-24 is explained by the crystals of tree-10",
+    "F-8": "pond-40 lies in the narrow way, looked at close up; the rest of the way and the middle glade open",
+    "E-9": "southwest way open between wall-2 and wall-3, clean",
+    "F-9": "ways open, trunk-6 and trunk-9 on the land",
+    "G-9": "pond-41 lies in the narrow way, looked at close up; the rest of the way and the crossing open",
+    "H-9": "way south open between the crystals of trunk-7 and trunk-8, clean",
+    "I-9": "way to the east open between wall-13 and the island, clean",
+    "J-9": "way round the island open, tree-19's crown only on the land side, tree-20's tip just reaches the south bank",
+    "I-10": "pond-38 and pond-39 filled up to wall-38 and wall-39, root between them is floor and the way over it reads open",
+    "J-10": "island closed by wall-21 and bare inside, ways round it open",
+    "K-9": "north edge of the east clearing, wall-11 and wall-12 join, clean",
+    "L-9": "clearing closed by wall-11; the great tree stands outside it with its outline and crown",
+    "K-10": "narrow way into the clearing open between wall-12 and wall-10, clean",
+    "L-10": "clearing's south and east edge closed, clean",
+    "E-10": "end of the southwest glade, trunk-15 on the land; the name Qufim Island starts here, see F-10",
+    "F-10": "tunnel-southwest dashed and closed as its handoff says; the name Qufim Island is 56 px from its teleport with no leader and stands under the tunnel's end, raised",
+    "E-11": "west end of the south glade closed by wall-6, clean",
+    "F-11": "south glade open, tree-12 in its bite, clean",
+    "G-10": "pond-36 and pond-37 filled up to wall-36 and wall-37, root between them is floor, trunk-18 ends below them",
+    "H-10": "north part of the closed ground between the ways, bare inside, clean",
+    "G-11": "ways round the closed ground open, clusters in their bites",
+    "H-11": "pond-42 lies in the narrow way, a thin strip of floor passes it; tree-15 and tree-16 cover pieces of the way as on the game map",
+    "I-11": "narrow way and south way both open at their east ends, tree-17 covers a piece of the bank, clean",
+    "J-11": "wall-8 and the west pocket of the southeast glade closed, tree-21 on the land",
+    "K-11": "narrow way south open between wall-8 and wall-10, about 7 px clear at its tightest, no crown over it",
+    "J-12": "dead end open, clusters 33, 35 and 36 in or behind their bites",
+    "K-12": "way south open past the clusters 29 to 32, which stand apart",
+    "J-13": "south end of the southeast glade closed, trunk-37 on the land",
+    "K-13": "corner of the same glade, wall closed, clean"
+   },
+   "remarks": {
+    "cartographer:hollows-with-water": "followed"
+   },
+   "summary": "The four pairs of hollows are ponds now, as the remark asks, with the roots across them still floor, and three small ponds from the brief's table are new. Walls, ways, trees and crystals are otherwise right and every way reads open. One small thing is left: the name Qufim Island stands too far from its teleport."
   }
  ],
  "findings": [
@@ -619,6 +676,36 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "All 37 trunks and tree-10, tree-13 and tree-14 are rm-crystal-cluster in nearly full size. The ten at narrow ways stand back on the land with floor clear past the tip, trunk-18 ends below the south pit, and trunk-29, trunk-31 and trunk-32 stand apart. No duplicate: F001 and F002 were about bare trunks being missing and too tall, and both stay settled; this one replaced their stencil."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "F-10/a3",
+   "box": [
+    621,
+    1230,
+    757,
+    1319
+   ],
+   "ids": [
+    "teleport.undulating_confluence:126"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Qufim Island has no leader to its teleport",
+   "text": "The name belongs to the teleport at (717, 1235), at the end of the southwest glade. It stands 56 px away with no leader; N-10 allows about 40 px for a label of the type door. Between the two lies the closed end of tunnel-southwest, so the name reads as if that tunnel led to Qufim Island. There is no room for the name closer by: west of the glade are its wall and trunk-15, east of it tree-11. Right would be a thin slanted leader from the name to the teleport, with the name where it is: for instance from about (672, 1290) to (717, 1235). That line crosses only the glade's edge, wall-2, and passes west of the tunnel's dashed side. Keep it off that side. Also in: E-10.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

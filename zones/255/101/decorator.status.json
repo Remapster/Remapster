@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ce298df29f3bff9a343532919764477e68619d42",
+    "edges.geojson": "1d90ce7984cacb924be993e205829a4b7d349530",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a5a95b8fa138d08ec1221711d2c4669ccac4f102",
+    "trim.json": "a1974a147f4f1f51d3b2f52f96a13a2daca523fe",
+    "walkable.geojson": "2d1c212641e3caa75f0a6aa8ca3e0f2365175672"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. There is no game map, no exit, no water, no room and no drop here, and no file names a place inside the arena. The 3D views show nothing standing on the arena floor. The floating rocks and the city far below are backdrop outside the rim that nobody reaches; T-06 says nothing is invented round a single arena.",
+   "applies_to": {
+    "box": [
+     540,
+     540,
+     1508,
+     1508
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ce298df29f3bff9a343532919764477e68619d42",
+    "edges.geojson": "1d90ce7984cacb924be993e205829a4b7d349530",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a5a95b8fa138d08ec1221711d2c4669ccac4f102",
+    "trim.json": "a1974a147f4f1f51d3b2f52f96a13a2daca523fe",
+    "walkable.geojson": "2d1c212641e3caa75f0a6aa8ca3e0f2365175672"
+   },
+   "outputs": {
+    "decor.svg": "64f27077478974ed2608d68f54b59c9c30d714c1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

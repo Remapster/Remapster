@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "8171477eba02c48060f3646fe6cb71e9d5c01c26",
+    "drawing.svg": "ed684d95ca6d4be004ea50095c64825f58fb4f31",
+    "edges.geojson": "cc41d747f100042a3a574585ac838d9c87663404",
+    "features.geojson": "2b33b7cd0d0262a8428fd052d2ca4235d93d6e1b",
+    "frame.json": "7f5506260aaddb5c6c0cef74d58ffde405d5992c",
+    "trim.json": "83041c9a7d0a06af29fad81d7c88f352480e631f",
+    "walkable.geojson": "b902d151e9ea91931a649a485368e44363de9ad0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "steps-not-ramps",
-   "text": "The long sloping ways between the heights 16, 24 and 32 are real flights of steps in the 3D view, so they have stair lines. The game map has only thin lines at their ends. The way to Beaucedine Glacier has them only up to where its walls begin to fade, though the steps go on.",
    "applies_to": {
     "box": [
      832,
@@ -34,6 +51,8 @@
      1467
     ]
    },
+   "id": "steps-not-ramps",
+   "text": "The long sloping ways between the heights 16, 24 and 32 are real flights of steps in the 3D view, so they have stair lines. The game map has only thin lines at their ends. The way to Beaucedine Glacier has them only up to where its walls begin to fade, though the steps go on.",
    "for": [
     "cartographer",
     "reviewer"
@@ -43,8 +62,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "eighth-basin-water",
-   "text": "The basin at the north-western hall has the same water as the other seven, as the data has it. The game map does not show this one.",
    "applies_to": {
     "box": [
      780,
@@ -53,6 +70,8 @@
      875
     ]
    },
+   "id": "eighth-basin-water",
+   "text": "The basin at the north-western hall has the same water as the other seven, as the data has it. The game map does not show this one.",
    "for": [
     "reviewer"
    ],
@@ -61,8 +80,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "exits-not-on-game-map",
-   "text": "The game map names only Beaucedine Glacier. Cloister of Frost and the two Qu'Bia Arena labels come from exits.json. The roads of z5o8 and z5o4 turn north past the zone line, so their arrows point north from the drawn end, not east as exits.json has them. The two exits to Qu'Bia Arena are over 160 px apart, so each has its label.",
    "applies_to": {
     "box": [
      1417,
@@ -71,12 +88,50 @@
      1210
     ]
    },
+   "id": "exits-not-on-game-map",
+   "text": "The game map names only Beaucedine Glacier. Cloister of Frost and the two Qu'Bia Arena labels come from exits.json. The roads of z5o8 and z5o4 turn north past the zone line, so their arrows point north from the drawn end, not east as exits.json has them. The two exits to Qu'Bia Arena are over 160 px apart, so each has its label.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-24"
+  },
+  {
+   "id": "rubble-arrows-size",
+   "text": "rubble-arrows: the three red arrows at the rubble are 18 px long, not quite the 20 px of the remark, so that nearly 2 px of floor stay free on both sides of the head. Those in H-7 and H-6 cross at (979, 864) and (1043, 736), where the ledge lines are drawn. No stones are drawn, as the remark for the cartographer asks.",
+   "applies_to": {
+    "box": [
+     660,
+     725,
+     1055,
+     1095
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-stairs-no-arrow",
+   "text": "The two broken stairs in the eastern stair rooms, at (1350, 832) and (1350, 1152), have stair lines and no red arrow. stops.geojson has a drop to the west there with no way back, but this is the cartographer's open question to the editors (broken-stairs). An arrow without a ledge would settle it unasked.",
+   "applies_to": {
+    "box": [
+     1334,
+     824,
+     1376,
+     1160
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -95,6 +150,24 @@
    "outputs": {
     "decor.svg": "d3dc343add2ae243b84ff176e04845ceb004b162",
     "labels.json": "0b05e9baad8361a5aa043aad39110058e1634632"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "8171477eba02c48060f3646fe6cb71e9d5c01c26",
+    "drawing.svg": "ed684d95ca6d4be004ea50095c64825f58fb4f31",
+    "edges.geojson": "cc41d747f100042a3a574585ac838d9c87663404",
+    "features.geojson": "2b33b7cd0d0262a8428fd052d2ca4235d93d6e1b",
+    "frame.json": "7f5506260aaddb5c6c0cef74d58ffde405d5992c",
+    "trim.json": "83041c9a7d0a06af29fad81d7c88f352480e631f",
+    "walkable.geojson": "b902d151e9ea91931a649a485368e44363de9ad0"
+   },
+   "outputs": {
+    "decor.svg": "9d1d4a7bd1343dcd858156f125253e08dc163008",
+    "labels.json": "0a4b40b43dff3aa6cae2a4e15d30f0c043e040c4"
    }
   }
  ]

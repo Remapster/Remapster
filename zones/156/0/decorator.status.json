@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "db946a8cfc739628817cba6f9c30d86a5fe25ab0",
+    "edges.geojson": "3b81a90c70613853625e1087ef3758d9936fa8f3",
+    "features.geojson": "aa88c1e77d8084f41f597d4403b49afdf4e7d774",
+    "frame.json": "10e489d06976dce25ee516cceb68aed9847e2a7e",
+    "trim.json": "5603c03dde86730657fd6474a8da86981be12e11",
+    "walkable.geojson": "d6500f580cd3e947487cd75297c5953e1d7dc3f9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-banners-left-out",
+   "text": "Places 1 to 3 of the brief's table: the new objects are forked posts with two hanging cloth banners, standing in the rim wall of the arena. The 3D view shows a fourth at the south-east, about (1088, 1081), which the table lacks. Each post is about 8 px wide, lies on the wall line and changes no floor. The other posts of the rim are not drawn either. So the decor stays as on the original.",
+   "applies_to": {
+    "box": [
+     936,
+     956,
+     1096,
+     1092
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-door-no-exit",
+   "text": "The data has the door _4c1 and a short floor behind it at the west end, but no exit there. The table of differences does not list it, and the original has the same opening. It stays without a name or an arrow. Whether the way should be closed under E-01 is for the reviewer to decide.",
+   "applies_to": {
+    "box": [
+     472,
+     1010,
+     558,
+     1038
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-braziers-as-original",
+   "text": "The texture and height maps show more braziers than the decor taken over from the original: two in the arena, about (938, 1000) and (938, 1048), four in the bays of the two walks, about (809, 1003), (809, 1044), (1192, 1003) and (1192, 1044), and some behind the inner walls of the halls, such as (639, 1006). The table does not list them as a difference, so they were not added.",
+   "applies_to": {
+    "box": [
+     630,
+     992,
+     1200,
+     1056
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "db946a8cfc739628817cba6f9c30d86a5fe25ab0",
+    "edges.geojson": "3b81a90c70613853625e1087ef3758d9936fa8f3",
+    "features.geojson": "aa88c1e77d8084f41f597d4403b49afdf4e7d774",
+    "frame.json": "10e489d06976dce25ee516cceb68aed9847e2a7e",
+    "trim.json": "5603c03dde86730657fd6474a8da86981be12e11",
+    "walkable.geojson": "d6500f580cd3e947487cd75297c5953e1d7dc3f9"
+   },
+   "outputs": {
+    "decor.svg": "40febfd28835fdc01baa173520e38eb1826abef8",
+    "labels.json": "47743f3de40c659afe1afd9b4763b459ef393a79"
+   }
+  }
+ ]
+}

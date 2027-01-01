@@ -20,13 +20,31 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f3210b93879837615ba5257e0302dbb32820d819",
+    "drawing.svg": "afe71ffafab056d03894fa158ad1fc566da74859",
+    "edges.geojson": "5a9ea42c223601a11928ef8adbf4cb0d54173c01",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "319a8e7168a9462583cbc0a1f84bd2075aba7ef1",
+    "trim.json": "dbb525a9024b75122a9c8257788c546a43a99fb2",
+    "walkable.geojson": "14ed663fc1b96636cd072ded845464beda2fb295"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "decor-empty",
+   "id": "arena-is-closed",
    "meant": true,
-   "text": "decor.svg and labels.json are empty on purpose. The arena floor is plain grass within about 2 yalms of height: the pictures and the data show no water, stairs, landmark, exit or named place on it (T-06, N-01). The floor that `svgq.py reach` lists as an island is the arena itself: it has no exits, so its rim is closed.",
    "applies_to": {
     "box": [
      872,
@@ -35,6 +53,7 @@
      1690
     ]
    },
+   "text": "The floor that `svgq.py reach` lists as an island is the arena itself: it has no exits, so its rim is closed (T-06). Its floor is plain grass within about 2 yalms of height, with no water, stairs, landmark or named place on it, so nothing is drawn there and labels.json is empty on purpose (N-01).",
    "for": [
     "reviewer"
    ],
@@ -43,8 +62,7 @@
    "at": "2026-12-31"
   },
   {
-   "id": "bamboo-left-out",
-   "text": "A bamboo grove with bushes at its foot stands on the bank all round the rim, plain to see in the 3D view. It is not drawn: T-06 allows only the scenery the game map draws, and this map has no game map. It would explain the unseen wall at the rim (L-03), so an editor may want it. It would then be one rm-s-wood outline with data-tree=\"bamboo\" round the rim, within the box.",
+   "id": "bamboo-drawn",
    "applies_to": {
     "box": [
      672,
@@ -53,6 +71,7 @@
      1896
     ]
    },
+   "text": "The bamboo wood round the rim (wood.rim) is drawn because the remark bamboo-round-the-rim asks for it; it goes before T-06 here. Its outer edge follows the crowns in the 3D view. The outline runs over the arena on purpose: compose keeps the bamboo off the floor and the rim. The remark names maps 292/104 and 292/106 as the pattern; they are not in this sandbox, so please compare the depth and density of the wood with theirs.",
    "for": [
     "reviewer"
    ],
@@ -76,6 +95,24 @@
    },
    "outputs": {
     "decor.svg": "911f59b07e764515a4bd5b4e15fac320729f4243",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f3210b93879837615ba5257e0302dbb32820d819",
+    "drawing.svg": "afe71ffafab056d03894fa158ad1fc566da74859",
+    "edges.geojson": "5a9ea42c223601a11928ef8adbf4cb0d54173c01",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "319a8e7168a9462583cbc0a1f84bd2075aba7ef1",
+    "trim.json": "dbb525a9024b75122a9c8257788c546a43a99fb2",
+    "walkable.geojson": "14ed663fc1b96636cd072ded845464beda2fb295"
+   },
+   "outputs": {
+    "decor.svg": "877c47415360d25fdeba8f590d69fd491a4fa2bd",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

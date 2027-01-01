@@ -3,7 +3,11 @@ use rm_core::{
     draw::Pixels,
     map_look::{MapLook, Tone},
     pack::{Index, MapData},
+    scale::{SIZES, Scale},
+    sheet,
+    theme::Theme,
     widget::{PerWidget, Widget},
+    words::Words,
     work::{Art, ArtRequest, Done, MapId, OnSheet, PaperRequest, TILE, TileKey, Wanted},
 };
 use rm_raster::{Folders, Worker};
@@ -481,6 +485,32 @@ fn chat_says_when_a_sheet_is_full() {
         all.filter(|done| matches!(done, Done::Say(line) if line.contains("too large together"))).count()
     };
     assert_eq!([draw(1, true), draw(2, false), draw(3, false)], [0, 1, 0]);
+}
+
+/// 4K with the largest interface: all pictures of both widgets that show the maps are on one sheet.
+#[test]
+fn the_largest_interface_has_room_on_one_sheet() {
+    let markers = include_str!("../../../data/markers.toml").lines().filter_map(|l| l.strip_prefix("icon = \""));
+    let mut marks: Vec<_> = markers.filter_map(|l| l.split('"').next()).map(|l| l.replace("{N}", "1")).collect();
+    marks.sort();
+    marks.dedup();
+    let scale = Scale::new(2160.0, *SIZES.end());
+    let of = |widget| ArtRequest {
+        version: 1,
+        items: sheet::items(widget, &Theme::ours(widget), &Words::ours(), scale, &marks),
+        ..Default::default()
+    };
+    let [mut minimap, mut full] = [of(Widget::Minimap), of(Widget::Fullmap)];
+    assert!(minimap.join(&mut full));
+    let minimap = Arc::new(minimap);
+    let art = PerWidget::new(|w| if w == Widget::Minimap { minimap.clone() } else { Default::default() });
+    let pack = Pack::new("largest", &[]);
+    let Some(Done::Art { sheet, left_out, .. }) = step(&mut pack.worker(), &Wanted { art, ..Default::default() })
+    else {
+        panic!("no art")
+    };
+    assert_eq!(left_out, 0);
+    assert!(sheet.w.max(sheet.h) <= 2048, "{} by {}", sheet.w, sheet.h);
 }
 
 fn art(items: Vec<Art>, css: &str) -> (Pixels, Vec<OnSheet>, Pixels, Pixels) {

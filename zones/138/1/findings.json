@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "138/1",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -49,7 +49,70 @@
     "cartographer:west-gate-way-open": "followed: at y 985 to 999 no line crosses the way, its floor runs on to x 672 (floor-11) and fades out, and the two low side ways are closed at x 732"
    },
    "summary": "The map is its approved original with the changes this zone needs: the middle way at the west gate is open to 138/2, and the two low side ways beside it end at a wall. The way to Xarcabard [S] is open and named. No findings; one question for an editor stays with the cartographer's handoff low-floor-stairs."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T22:42Z",
+   "reviewed": {
+    "decor.svg": "b2354a8c658303238e829e2ffcca2c736d8a0b35",
+    "drawing.svg": "2c9e6897b6d0002a3791703a4c7eb22aa6923d5c",
+    "labels.json": "49e1463acb591fa28c905e53fa3ea60a87534d6a",
+    "map.svg": "2492b24b1082c5aaf617ad47dc8f2fbea62c23e8"
+   },
+   "coverage": {
+    "S1": "The middle way is open to x 672 and fades out, with no line across it. wall-t26cf2 and wall-1 join the outer wall to the gate. The low side ways and floor-10 and floor-12 behind them are gone, as low-floor-left-out and E-11 ask; bare paper on both sides. Place 13 is pillars and lamps.",
+    "S2": "The raised cross is closed all round but for its ways west and east; its lines join at every corner. No rest of the low floor or its outer walls.",
+    "S3": "wall-6 closes the north stairs at x 794, the landing round them is whole, one stair line at x 798. The low floor is gone. The side lines from x 794 to 798 are missing in the finished map: new finding.",
+    "S4": "wall-7 closes the south stairs in the same way, one stair line at x 798, low floor gone. The side lines from x 794 to 798 are missing here too: same finding.",
+    "S5": "Places 4, 9, 12 and 14 are cages, lamps and crates, too small to draw; the floor runs on under them. The unlined drops at (929, 1121) and (858, 1056) are crate stacks. Door _3u2 is as narrow as in the original.",
+    "S6": "Places 6, 8 and 11 are cages, lamps and crates, too small to draw. The unlined drop at (926, 858) is a crate stack. Door _3u1 is as narrow as in the original.",
+    "S7": "Places 10 and 15 are pillars, lamps and a banner along the walls; the way keeps its width and the walls are the original's.",
+    "S8": "Places 7, 16 and 17 are pillars, lamps and banners along the walls; walls and stairs are the original's and match the heights.",
+    "S9": "The gate _3u0 is open, the way runs on to Xarcabard [S], and both gate towers and the slanting outer wall join. Place 5 is pillars and wall pieces that change no floor.",
+    "S10": "The new tunnel floor to x 1491 is rightly left out: the game map ends the way near x 1350 and the drawing fades out at x 1384 (E-02). Arrow and name follow on, clear of all lines.",
+    "whole": "Beside the original only the low floor with its walls and stairs, the west gate, the title and the exit's name differ. Game map, texture and walkable floor show no other way, wall, water or building; the low floor they still show is left out by low-floor-left-out. The arrow points east out of the tunnel, and Xarcabard [S] is the name at its tip."
+   },
+   "remarks": {
+    "cartographer:low-floor-left-out": "followed but for one small part: wall-6 and wall-7 close both stairs at x 794, the low floor and its four outer walls are gone, the lines round the raised halls and landings stand, and wall-t26cf2 and wall-1 join the gate. The stairs' side lines east of x 794 are in drawing.svg but not in the finished map; raised as a new finding.",
+    "decorator:stairs-end-at-wall": "followed: the stair lines at x 790 and x 794 are gone, those at x 798 (stair-north-3, stair-south-3) stay, and nothing is drawn where the low floor was"
+   },
+   "summary": "The map is its approved original with the changes this zone needs: the low floor round the raised halls is left out, both stairs end at a wall, and the middle way at the west gate is open to 138/2. The way to Xarcabard [S] is open and named. One low finding: the short side lines of both stairs east of the new walls are missing in the finished map."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-7/d2",
+   "box": [
+    794,
+    856,
+    800,
+    872
+   ],
+   "ids": [
+    "ledge-t3911f",
+    "ledge-t9bca6",
+    "ledge-t9e116",
+    "ledge-t05c31"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The side lines of both stairs are missing east of the wall",
+   "text": "low-floor-left-out keeps the upper piece of the stairs with its side lines from x 794 on. drawing.svg has them, to x 798 at y 858 and 870, but map.svg ends them at the new wall-6 at x 794, so stair-north-3 at x 798 stands free with open floor at both ends. The likely cause: compose cuts a line that runs up to 4 px past another one, and these run exactly 4 px past the wall. The landing beside the stairs is about 1.5 yalms higher at x 796, so the line belongs there (W-05). Right: in the finished map the side lines reach the stair line at x 798, as in the original. Ending them at x 799 or 800, more than 4 px past the wall, may be enough; look at the preview, and if compose still cuts them, hand it on for compose. Also in: F-9, at wall-7 and stair-south-3, y 1114 and 1126.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
 }

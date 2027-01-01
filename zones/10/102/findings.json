@@ -1,0 +1,68 @@
+{
+ "format": "remapster-findings/2",
+ "map": "10/102",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T20:56Z",
+   "reviewed": {
+    "decor.svg": "b98a45adaf55b0e07820da8d95aac1de02f9fda9",
+    "drawing.svg": "580d9cee2548e57e590852678b71c1146926166a",
+    "labels.json": "07a4902f1f0ab666a5abdf92764086520b804113",
+    "map.svg": "0892f54203afab965987adf36158e1029c4c1982"
+   },
+   "coverage": {
+    "H-7": "Exit arrow points north from past the end of the way, clear of lines and of the name Pso'Xja above it; the way has faded out before it.",
+    "H-8": "Hall walls straight, open across the exit at y 1027; the stairs begin at y 1058 and fade out with the way. Clean.",
+    "H-9": "Plain hall between two straight walls; the half-round pillars are left out (W-07), which is right. Clean.",
+    "H-10": "Plain hall, walls straight and joined, no marks. Clean.",
+    "H-11": "The hall opens into the chamber with both corners joined; the foot of the platform stairs is open to the north, its first step at y 1455.",
+    "I-11": "North-east corner of the chamber at 1136,1416 is square and closed. Clean.",
+    "G-11": "North-west corner of the chamber at 912,1416 is square and closed. Clean.",
+    "G-12": "West wall straight, its half-round pillars left out (W-07); the shadow of the platform fades before the wall. Clean.",
+    "H-12": "Platform with ledges all round and open to its stairs, as the height map has it (2.5 yalms). The shadow at the foot of its north side breaks off at both corners, see the finding.",
+    "G-13": "South-west corner of the chamber at 912,1640 is square and closed. Clean.",
+    "H-13": "South wall straight and closed; the platform's shadow lies on the lower floor, as it should. Clean.",
+    "I-12": "East wall straight from corner to corner, open floor between it and the platform. Clean.",
+    "I-13": "South-east corner of the chamber at 1136,1640 is square and closed. Clean."
+   },
+   "summary": "A small battlefield entrance: one hall from the exit to Pso'Xja down to a square chamber with a raised stone platform. Walls, stairs, ledges, exit and name are right and easy to read. Only a small gap in the platform's shadow is left, for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-12/a1",
+   "box": [
+    960,
+    1480,
+    1088,
+    1520
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-tdeb31",
+    "ledge-t95b64"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The platform's shadow breaks off at its two north corners",
+   "text": "The shadow on the lower floor is even along the west, south and east sides of the platform and beside its stairs, but it has light patches right at the foot of the north side, at about px 985,1500 and 1063,1500, and stops short round the corners at 975,1504 and 1073,1504. The height map has a round post at each of these corners, level with the platform's top, which the drawing leaves out on purpose (W-07); this is probably why the height just outside the line counts as high ground. Right is one soft shadow that runs on round both corners along the drawn ledge (H-06). The lines themselves are right.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

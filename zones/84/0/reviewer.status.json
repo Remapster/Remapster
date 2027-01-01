@@ -263,6 +263,102 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1186",
+   "new_remarks": [
+    "cartographer:plateau-ledge-drops",
+    "decorator:plateau-drop-arrows"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ce1ca1d85f55a507d3bffae9c0b1518924a76a40",
+      "drawing.svg": "120794393206411786a645b6c16f4292cda2ac12",
+      "labels.json": "f90f4fe4b767edf8f175d4da4ca6896c710b24e0",
+      "map.svg": "cd2d4c5d4e4b3853b77ec72fca177fc1897225fb"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "F-6/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "Some short walls end square in the open"
+      }
+     ],
+     "remarks": {
+      "cartographer:burrows-taken-out": "c5d2b4710cb8",
+      "cartographer:plateau-ledge-drops": "54cdab16e29f",
+      "decorator:necropolis-hills": "ec3bb80706c3",
+      "decorator:plateau-drop-arrows": "f4c3962896d2",
+      "decorator:trees-bare": "f48e53e24c4a",
+      "decorator:z2ci-leader-slanted": "fb44f3f3dbd9"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:burrows-taken-out",
+     "cartographer:plateau-ledge-drops",
+     "decorator:z2ci-leader-slanted",
+     "decorator:necropolis-hills",
+     "decorator:trees-bare",
+     "decorator:plateau-drop-arrows"
+    ],
+    "remarks": {
+     "cartographer:burrows-taken-out": "c5d2b4710cb8",
+     "cartographer:plateau-ledge-drops": "54cdab16e29f",
+     "decorator:z2ci-leader-slanted": "fb44f3f3dbd9",
+     "decorator:necropolis-hills": "ec3bb80706c3",
+     "decorator:trees-bare": "f48e53e24c4a",
+     "decorator:plateau-drop-arrows": "f4c3962896d2"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+      "frame.json": "2d812a56fb164151d13fd8d261d711329e9fd16b",
+      "walkable.geojson": "b69efb07eb91f3d2e7fec96efa2146314f8bf968"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "bb7d1ae278d9adacc78409a2ca1e1f76353ce4eb",
+      "edges.geojson": "ab0f69cc824d18710086715f8449af52f8a21d80",
+      "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+      "frame.json": "2d812a56fb164151d13fd8d261d711329e9fd16b",
+      "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+      "walkable.geojson": "b69efb07eb91f3d2e7fec96efa2146314f8bf968"
+     },
+     "decorator": {
+      "decorator.feedback.json": "d2b11d60cb1c815246c5684383fbfa015aec4019",
+      "drawing.svg": "120794393206411786a645b6c16f4292cda2ac12",
+      "edges.geojson": "ab0f69cc824d18710086715f8449af52f8a21d80",
+      "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+      "frame.json": "2d812a56fb164151d13fd8d261d711329e9fd16b",
+      "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+      "walkable.geojson": "b69efb07eb91f3d2e7fec96efa2146314f8bf968"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -305,6 +401,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 2 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1186; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

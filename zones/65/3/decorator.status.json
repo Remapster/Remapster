@@ -98,10 +98,30 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "1a993c1317a467245996fb2a2b02a162fdf917d6",
+    "drawing.svg": "7726271c1f23a70510be86346d0fd4373381886b",
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "07199edec019158008d6d2170e3766d9759e9c8e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "no-names",
    "applies_to": {
     "box": [
      596,
@@ -110,14 +130,32 @@
      1200
     ]
    },
-   "id": "no-names",
-   "text": "labels.json is empty on purpose: the game map prints only its title, and the brief has no exits, only passages, which get no name (E-04).",
+   "text": "The only label is the exit Jade Sepulcher, from remark jade-sepulcher. The game map prints only its title, and the brief lists only passages, which get no name (E-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "jade-sepulcher",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     420,
+     840,
+     720,
+     980
+    ]
+   },
+   "text": "The exit follows remark jade-sepulcher: type exit, brown exit arrow up from the end of the alcove, name on the paper north-west of it. The wall at the end of the alcove stays closed, though E-01 opens the wall at an exit, because the remark keeps the walls as they are. The arrow therefore starts just outside that wall. The remark asks for the exit arrow, so there is no red one-way arrow, though no way comes back through the door. The label has no link field: the exit is in neither exits.json nor the brief, so no file here gives its zone number.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -159,7 +197,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "bank-arrow",
    "applies_to": {
     "box": [
      1322,
@@ -168,6 +205,7 @@
      1148
     ]
    },
+   "id": "bank-arrow",
    "text": "The arrow at the bank follows remark arrow-starts-above: turned to the south-west, square across the ledge, in the same size (0.55). The chamber is only a little longer than the arrow, so its anchor is at (1346.4,1121.6), which leaves about 2 px free at the tail and at the tip. That people cannot climb back is measured from the heights, not tried in the game.",
    "for": [
     "reviewer"
@@ -177,8 +215,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "arrow-to-map-1",
-   "meant": true,
    "applies_to": {
     "box": [
      688,
@@ -187,6 +223,8 @@
      824
     ]
    },
+   "id": "arrow-to-map-1",
+   "meant": true,
    "text": "The small arrow at the end of the two north-west tunnels follows remark arrow-to-map-1. There is no ledge here on purpose: the drop and its ledge are on 65/1. Its anchor is at (703,796.5), about 1 px left of and above the place in the remark, so that its head keeps clear of the fading wall of the tunnel from the east.",
    "for": [
     "reviewer"
@@ -299,6 +337,24 @@
    "outputs": {
     "decor.svg": "5e4a904adeae92efb62e3219594ea9bbbbc19689",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "1a993c1317a467245996fb2a2b02a162fdf917d6",
+    "drawing.svg": "7726271c1f23a70510be86346d0fd4373381886b",
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "07199edec019158008d6d2170e3766d9759e9c8e"
+   },
+   "outputs": {
+    "decor.svg": "5e4a904adeae92efb62e3219594ea9bbbbc19689",
+    "labels.json": "731aca75f6ac517283175fe7e608b8c2e331fe55"
    }
   }
  ]

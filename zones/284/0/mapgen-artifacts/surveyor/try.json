@@ -1,0 +1,40 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "hall",
+   "why": "the round library hall and its north-east entrance way, the only floor people walk on",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the dome, the upper gallery and the upper shelves over the hall"
+    }
+   ]
+  },
+  {
+   "name": "gallery",
+   "why": "the upper gallery round the hall, which nobody reaches: F-03 draws it, stepped back",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 10,
+     "why": "the dome, the upper bookcases above 10 yalms and the chandelier, over the gallery floor at 8.15"
+    }
+   ]
+  }
+ ]
+}

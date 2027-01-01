@@ -1,0 +1,81 @@
+{
+ "format": "remapster-findings/2",
+ "map": "180/102",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T22:12Z",
+   "reviewed": {
+    "decor.svg": "688235c0582595c96655f9974bb9899adda7f77d",
+    "drawing.svg": "7aa65f9faf8152d387a8ddf3acfa3a6ce1460ae8",
+    "labels.json": "f79da449e5f11f171780f96024db72e5d118b3ea",
+    "map.svg": "afab3ae8f923bbcc68e45419c9b5a55a7bd7516d"
+   },
+   "coverage": {
+    "K-6": "rim wall-2 lies at the foot of the wall, joins wall-te39af at the pillar; stage edge right",
+    "L-6": "rim and stage edge follow the height map, clean",
+    "K-7": "pillar front wall-te39af matches the heights; stage, rails and step lines sit on the data",
+    "L-7": "stage edge and front of the east pillar right, floor goes on between them",
+    "M-6": "rim corner of wall-2 meets wall-t3487c, nothing else here",
+    "M-7": "back of the east pillar closed, wall-t3487c joins wall-3 without a gap",
+    "I-7": "only the corridor wall in the south-east corner, right",
+    "I-8": "walls at the foot of the base moulding; the pier jogs are half a yalm deep, see the finding on them",
+    "J-7": "corridor opens into the arena without a line across, wall corner joins; pier jog as in I-8",
+    "J-8": "south wall and arena corner join at (1341,1001); pier jog as in I-8",
+    "K-8": "south pillar front and rim corner match the heights, floor open between pillar and stage; rail and steps in place",
+    "L-8": "wall-3 follows the foot of the rim, joins the south pillar; stage edge right",
+    "M-8": "rim bend of wall-3 right, bare paper outside",
+    "F-8": "only the corridor wall and the ends of two step lines, right",
+    "G-8": "wall-tf8c45 at the foot of the wall; pier jog as in I-8",
+    "F-9": "two flights where the texture shows the steps, landing between them left plain; walls go on beside them",
+    "G-9": "foot of the east flight and south wall right; pier jog as in I-8",
+    "H-8": "long straight wall wall-tf8c45, even floor, clean but for the pier jog at the east edge",
+    "H-9": "south wall wall-t02749 runs through, bare paper outside",
+    "C-9": "only the corridor wall in the corner, right",
+    "C-10": "open at the stone door as wide as the door, short way on fades with dashed sides, arrow starts at its end",
+    "D-9": "north wall at the foot of the moulding; pier jog as in I-8",
+    "D-10": "south wall wall-1 right; pier jog as in I-8",
+    "E-9": "start of the west flight and north wall right; no opening at the data position of z502, the door is in C-10",
+    "E-10": "south wall wall-1 right; pier jog as in I-8"
+   },
+   "summary": "The map reads well: one way in from Ru'Aun Gardens, a straight corridor with two short flights of steps, and the round arena with its stage and three pillars. Walls, openings, exit and steps agree with the heights and the texture. Only one blemish: the corridor keeps every small pier as a jog."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-8/c4",
+   "box": [
+    415,
+    923,
+    1307,
+    1293
+   ],
+   "ids": [
+    "wall-tc895c",
+    "wall-tf8c45",
+    "wall-1",
+    "wall-t02749"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Twelve pier jogs of half a yalm in the corridor walls",
+   "text": "The corridor walls step in and out at six pairs of piers, for example at (905,1056) to (934,1056) in the north wall and (928,1126) to (957,1126) in the south wall. Each jog is about 9 px (0.5 yalm) deep and 27 px (1.5 yalm) wide. W-07 wants built walls long and straight and lets a bump under 1.5 yalms deep or 2 yalms wide go. Right would be each wall straight along the line of the bays, north from (441,1207) to (1281,934) and on to the arena corner (1316,923), south from (467,1285) to (1281,1021) and on to the corner (1341,1001), with floor-1 along the same lines. The narrowing at the west door, (384,1226) to (388,1237) and (406,1292) to (410,1304), stays: it is the door's true width. Also in: C-9, C-10, D-9, D-10, E-9, E-10, F-9, G-9, H-8, I-8, J-7, J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

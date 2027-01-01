@@ -1,0 +1,56 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the arena, the corridor to it and its three round chambers: the only level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "vaults, galleries and roofs over the arena, the corridor and the chambers"
+    }
+   ]
+  },
+  {
+   "name": "stands",
+   "why": "the stands round the arena, the ring at their top and the corridor from Fei'Yin (height 4 to 30); the target is the arena floor in their middle, as the walkable floor leaves the stands out",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      232,
+      212,
+      312,
+      292
+     ]
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 32,
+     "why": "the ceiling and the arches over the stands and the way round them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:21",
+      "0:22",
+      "0:42",
+      "0:43"
+     ],
+     "why": "the three round chambers and the crossing between them, a storey below: their roofs stand out past the stands; the arena trim shows them"
+    }
+   ]
+  }
+ ]
+}

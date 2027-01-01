@@ -76,6 +76,44 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6262c1db49b2b09fb965d837dd86883b3a32e839",
+    "drawing.svg": "12d5621d2935285897e78b0a6dff5714100dcd28",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "fb97f3a1e1e214582484a5b6a6bc7335a1aef419"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6262c1db49b2b09fb965d837dd86883b3a32e839",
+    "drawing.svg": "da86424c030918fd197e13148c90e23c5f69aa75",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "fb97f3a1e1e214582484a5b6a6bc7335a1aef419"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -116,8 +154,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "boyahda-one-label",
-   "text": "The two exits to The Boyahda Tree share one label, beside the eastern exit. The northern exit now has its own arrow, drawn as two shapes on decorations, boyahda-north-line and boyahda-north-head, as boyahda-north-arrow asks. This also settles what F012 describes.",
    "applies_to": {
     "box": [
      1270,
@@ -126,6 +162,8 @@
      1585
     ]
    },
+   "id": "boyahda-one-label",
+   "text": "The two exits to The Boyahda Tree share one label, beside the eastern exit. The northern exit now has its own arrow, drawn as two shapes on decorations, boyahda-north-line and boyahda-north-head, as boyahda-north-arrow asks. This also settles what F012 describes.",
    "for": [
     "reviewer"
    ],
@@ -134,8 +172,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "trees-moved",
-   "text": "giant-trees: six trees moved from where they stood, so that they hide less of the ways: tree-2 by 12 px (F014), tree-11 by 6, tree-12 by 20, tree-15 by 18, tree-16 by 13, tree-17 by 5. The other 14 feet have not moved.",
    "applies_to": {
     "box": [
      720,
@@ -144,6 +180,8 @@
      1425
     ]
    },
+   "id": "trees-moved",
+   "text": "giant-trees: six trees moved from where they stood, so that they hide less of the ways: tree-2 by 12 px (F014), tree-11 by 6, tree-12 by 20, tree-15 by 18, tree-16 by 13, tree-17 by 5. The other 14 feet have not moved.",
    "for": [
     "reviewer"
    ],
@@ -152,8 +190,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "trees-over-south-way",
-   "text": "tree-15, tree-16 and tree-17 still cross the narrow way behind them. It runs about 50 to 75 px north of their feet and the trees are about 100 px high, so no place within the 20 px of giant-trees clears it. They stand where the least of it is hidden: floor and both walls show between the boughs and on both sides of each tree. Clearing the way needs smaller trees or a longer move, which is for the editors.",
    "applies_to": {
     "box": [
      985,
@@ -162,6 +198,8 @@
      1415
     ]
    },
+   "id": "trees-over-south-way",
+   "text": "tree-15, tree-16 and tree-17 still cross the narrow way behind them. It runs about 50 to 75 px north of their feet and the trees are about 100 px high, so no place within the 20 px of giant-trees clears it. They stand where the least of it is hidden: floor and both walls show between the boughs and on both sides of each tree. Clearing the way needs smaller trees or a longer move, which is for the editors.",
    "for": [
     "reviewer"
    ],
@@ -170,8 +208,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "ticket-trunks",
-   "text": "The ticket wants crystal-cluster in place of the bare trunks. The remark giant-trees says the 40 bare trunks stay as they are, and crystals-in-the-ways gives 16 places for crystals. Feedback ranks before the ticket, so all 40 trunks stay and the crystals are added. The editors may want to settle this.",
    "applies_to": {
     "box": [
      570,
@@ -180,6 +216,8 @@
      1630
     ]
    },
+   "id": "ticket-trunks",
+   "text": "The ticket wants crystal-cluster in place of the bare trunks. The remark giant-trees says the 40 bare trunks stay as they are, and crystals-in-the-ways gives 16 places for crystals. Feedback ranks before the ticket, so all 40 trunks stay and the crystals are added. The editors may want to settle this.",
    "for": [
     "reviewer"
    ],
@@ -188,22 +226,41 @@
    "at": "2026-12-30"
   },
   {
-   "id": "small-crystals",
-   "text": "crystal-1, crystal-11 and crystal-12 are about 7, 10 and 12 px high, below the 14 to 18 px of crystals-in-the-ways, because each may take only a third of the narrow way there. crystal-1 is hard to see at normal size.",
    "applies_to": {
     "box": [
-     750,
-     625,
-     1275,
+     1210,
+     950,
+     1270,
      1210
     ]
    },
+   "id": "small-crystals",
+   "text": "crystal-11 and crystal-12 are about 11 and 12 px high, below the 14 to 18 px of crystals-in-the-ways, because each may take only a third of the narrow way there. crystal-1 is 16 px high now, as the way there is broad without ledge-1; it stands about 8 px east of its given place, clear of the wall.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ponds",
+   "applies_to": {
+    "box": [
+     640,
+     960,
+     1210,
+     1370
+    ]
+   },
+   "text": "hollows-with-water: the four hollows inside wall-4, wall-5, wall-6 and wall-7 are filled as ponds, pond-1 to pond-4. F016: the three small pools are filled from shore to shore and wall to wall, pool-1 at (712, 975), pool-2 at (882, 1167) and pool-3 at (1007, 1357). All have the class rm-f-pond and no second outline: the cartographer's lines are the edges. tree-15 covers a good part of pool-3, as small-pools allows.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -275,6 +332,42 @@
    "outputs": {
     "decor.svg": "fe0a6f53d8405aa2253783368201b62dd3bebb01",
     "labels.json": "f4f591aa9849d68fa31a84b57446db3a23362248"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6262c1db49b2b09fb965d837dd86883b3a32e839",
+    "drawing.svg": "12d5621d2935285897e78b0a6dff5714100dcd28",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "fb97f3a1e1e214582484a5b6a6bc7335a1aef419"
+   },
+   "outputs": {
+    "decor.svg": "4504e669983aa76402017a53e68d75ea0ca4d145",
+    "labels.json": "184b484784860bd748b50a8050528ad0c8781735"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6262c1db49b2b09fb965d837dd86883b3a32e839",
+    "drawing.svg": "da86424c030918fd197e13148c90e23c5f69aa75",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "fb97f3a1e1e214582484a5b6a6bc7335a1aef419"
+   },
+   "outputs": {
+    "decor.svg": "5a20e1df08d05c28c59601593a2a78ca56a85742",
+    "labels.json": "184b484784860bd748b50a8050528ad0c8781735"
    }
   }
  ]

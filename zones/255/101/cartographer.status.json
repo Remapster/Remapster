@@ -1,0 +1,93 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1d90ce7984cacb924be993e205829a4b7d349530",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a5a95b8fa138d08ec1221711d2c4669ccac4f102",
+    "trim.json": "a1974a147f4f1f51d3b2f52f96a13a2daca523fe",
+    "walkable.geojson": "2d1c212641e3caa75f0a6aa8ca3e0f2365175672"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arena-rim",
+   "applies_to": {
+    "box": [
+     540,
+     540,
+     1508,
+     1508
+    ]
+   },
+   "text": "The rim is the unseen wall of stops.geojson: a regular ring of 32 sides, centre 1024,1024, radius 480 px (40 yalm). The notches along the edge of walkable.geojson are left out on purpose: the unseen wall runs straight past them. No exit in the data, so the rim is closed all round (T-06).",
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-ground",
+   "applies_to": {
+    "box": [
+     540,
+     540,
+     1508,
+     1508
+    ]
+   },
+   "text": "Laid or natural floor is a guess: the game's data draws nothing on the arena, only unseen collision floor. It is drawn as built because the rim is a regular ring of straight sides. If the game shows rock or bare ground there, floor and rim change to the natural classes.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "backdrop-left-out",
+   "text": "All 24 traced wall lines are left out on purpose. They lie on scenery nobody reaches: floating rocks round the arena and the city far below in the north-west. The flat floor at height 0 outside the rim is out of reach behind the unseen wall and is left out too. With no game map to show any scenery, nothing is drawn round the arena (T-06).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1d90ce7984cacb924be993e205829a4b7d349530",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a5a95b8fa138d08ec1221711d2c4669ccac4f102",
+    "trim.json": "a1974a147f4f1f51d3b2f52f96a13a2daca523fe",
+    "walkable.geojson": "2d1c212641e3caa75f0a6aa8ca3e0f2365175672"
+   },
+   "outputs": {
+    "drawing.svg": "ce298df29f3bff9a343532919764477e68619d42"
+   }
+  }
+ ]
+}

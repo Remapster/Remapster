@@ -19,3 +19,11 @@ Unsure:
 # Round r1
 
 The floorplan changed only in the two six-sided chambers: the slopes round the shafts are now floor, and the pit is smaller. Nothing drawn in the decor touches a change, so `decor.svg` and `labels.json` stay as they were. In `handoff.json` the entry on the shafts now cites the cartographer's new entry, shaft-is-pit.
+
+# New run, round r0 (regeneration ticket)
+
+No remarks and no findings for the decorator. The west and east gates of the central hall are now shut with a wall line each (remark shut-gates, for the cartographer). I compared the decor with the new floorplan in the preview and over the texture map: no column or ring touches the new wall lines, and the columns still stand on their marks. `decor.svg`, `labels.json` and `handoff.json` stay as they were.
+
+`svgq.py decor-check` lists the eight columns of the north hall as lying on a ledge. That is meant: they stand on the rim (handoff entry columns).
+
+The three points under "Unsure" above are still open.

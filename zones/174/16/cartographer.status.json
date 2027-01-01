@@ -55,27 +55,64 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c83a2f551577f45710ee6ed60706c7f8733a9880",
+    "edges.geojson": "66c5e9eaba61107c77d2bc33e13f53767ab69779",
+    "features.geojson": "6b59bf5daec09ecdc5983124b1d9ec35cd5f02f4",
+    "frame.json": "dacb1f0d602db0d2dc1402bee73518a068510254",
+    "trim.json": "ff8a8d7dc9255d62857fb39602464e086687ebc6",
+    "walkable.geojson": "3b35237d8dfdddf7410adadbc83128fb6d5365f9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "pond-ne",
+   "text": "The hollow in the north-east, at (1172, 780), is a pond and no pit (remark hollows-with-water, W-12). The closed line wall-3 is its edge, in its old place and size, with no pit mark and no floor inside. Decorator: fill the whole of wall-3 with the pond colour, rm-f-pond (S-03). This takes back the older handoffs named pit-ne, the surveyor's and the cartographer's: they call it a dry pit and say to draw no water. The floor data has deep water at the bottom, at -33 to -39 yalm; the 3D view does not show this water.",
    "applies_to": {
     "box": [
-     1136,
+     1153,
      760,
-     1196,
-     820
+     1191,
+     803
     ]
    },
-   "id": "pit-ne",
-   "text": "The dark shaft in the rock is drawn as a pit (data-pit), closed against the cave wall, about where the game map has its small ring. The sand bowl round it is walked floor or slopes gently, so it stays plain floor without a line. The water the brief lists here does not show in the pictures or in 3D: draw none.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-rim",
+   "text": "The brief's table Water lists 76 square yalm of water at -31.4 to -30.8 yalm in the box (1137, 774) to (1179, 816). Part of that box is the sand bowl south-west of the pond, outside wall-3, and an unseen wall runs through the bowl from (1152, 774) to (1177, 808), up to about 10 px outside wall-3. The bowl stays plain floor, as the remark hollows-with-water keeps the line in its place and size. Question for the editor: should the pond reach out over the bowl?",
+   "applies_to": {
+    "box": [
+     1136,
+     774,
+     1181,
+     817
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -152,8 +189,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "free-rocks",
-   "text": "Two rocks stand free in the south hall and have a closed outline with bare paper inside (W-08), though the game map leaves them out and walkable.geojson has floor over them. They are about 25 px across and 3.5 to 4 yalm over the hall floor, with a short steep face of about 1.2 yalm on the side of the near wall. They are rock, no pits: no mark and no fill.",
    "applies_to": {
     "box": [
      1010,
@@ -162,6 +197,8 @@
      1047
     ]
    },
+   "id": "free-rocks",
+   "text": "Two rocks stand free in the south hall and have a closed outline with bare paper inside (W-08), though the game map leaves them out and walkable.geojson has floor over them. They are about 25 px across and 3.5 to 4 yalm over the hall floor, with a short steep face of about 1.2 yalm on the side of the near wall. They are rock, no pits: no mark and no fill.",
    "for": [
     "decorator",
     "reviewer"
@@ -171,8 +208,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "low-mounds",
-   "text": "Three smaller rocks have no outline: at (1107,1033) and (1133,1014), about 12 by 17 px, up to 1.9 yalm high with a step of under 1 yalm on one side, and at (1268,1156), about 10 px and 1 to 1.5 yalm high. I take them for low mounds people can walk over (W-08).",
    "applies_to": {
     "box": [
      1100,
@@ -181,6 +216,8 @@
      1162
     ]
    },
+   "id": "low-mounds",
+   "text": "Three smaller rocks have no outline: at (1107,1033) and (1133,1014), about 12 by 17 px, up to 1.9 yalm high with a step of under 1 yalm on one side, and at (1268,1156), about 10 px and 1 to 1.5 yalm high. I take them for low mounds people can walk over (W-08).",
    "for": [
     "reviewer"
    ],
@@ -189,8 +226,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "corner-rocks",
-   "text": "The two narrow spurs of the wall, at G-8 and F-9, are meant (F001): each is a block of rock about 2.4 yalm high at the corner, and the game map runs its wall round it too. The low shelves beside them have no line.",
    "applies_to": {
     "box": [
      811,
@@ -199,6 +234,8 @@
      1134
     ]
    },
+   "id": "corner-rocks",
+   "text": "The two narrow spurs of the wall, at G-8 and F-9, are meant (F001): each is a block of rock about 2.4 yalm high at the corner, and the game map runs its wall round it too. The low shelves beside them have no line.",
    "for": [
     "decorator",
     "reviewer"
@@ -254,6 +291,22 @@
    },
    "outputs": {
     "drawing.svg": "e6e9e2a04e2b5fba14851fdef37ca44bc91a239f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c83a2f551577f45710ee6ed60706c7f8733a9880",
+    "edges.geojson": "66c5e9eaba61107c77d2bc33e13f53767ab69779",
+    "features.geojson": "6b59bf5daec09ecdc5983124b1d9ec35cd5f02f4",
+    "frame.json": "dacb1f0d602db0d2dc1402bee73518a068510254",
+    "trim.json": "ff8a8d7dc9255d62857fb39602464e086687ebc6",
+    "walkable.geojson": "3b35237d8dfdddf7410adadbc83128fb6d5365f9"
+   },
+   "outputs": {
+    "drawing.svg": "007835bbe36fc9003df283db5fa30c892d4406b6"
    }
   }
  ]

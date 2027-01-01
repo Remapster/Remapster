@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "19d5859ca63bd00971cb2002138c12a2e7a1703f",
+    "edges.geojson": "3baec999c61940042d6539a53c87d4045a8b47a2",
+    "features.geojson": "7d75f5f87a2f718371cc8f27b3ec692f529442f6",
+    "frame.json": "c64066a85781070c228208a8926d07c84913549e",
+    "trim.json": "2037fd2816ea44f2209ffeba81e16c21e544389a",
+    "walkable.geojson": "bbad296da61813da530565825fd5cff6317d19c8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "river",
-   "text": "The closed outline across the tunnel is the underground river, about 9 yalms below its banks. The floor is left out inside it; the decorator fills it with water. Its walls cross the way on purpose: people get over by the watercraft marker at (1182, 901), and the way goes on east to Yorcia Weald. The strands over the river are roots, no bridge.",
    "applies_to": {
     "box": [
      1145,
@@ -33,6 +49,8 @@
      945
     ]
    },
+   "id": "river",
+   "text": "The closed outline across the tunnel is the underground river, about 9 yalms below its banks. The floor is left out inside it; the decorator fills it with water. Its walls cross the way on purpose: people get over by the watercraft marker at (1182, 901), and the way goes on east to Yorcia Weald. The strands over the river are roots, no bridge.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,9 +60,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "yorcia-east-bank",
-   "meant": true,
-   "text": "The floor east of the river is cut off from the rest by the water. That is so in the game too.",
    "applies_to": {
     "box": [
      1184,
@@ -53,6 +68,9 @@
      960
     ]
    },
+   "id": "yorcia-east-bank",
+   "meant": true,
+   "text": "The floor east of the river is cut off from the rest by the water. That is so in the game too.",
    "for": [
     "reviewer"
    ],
@@ -61,9 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "climb-woh",
-   "meant": true,
-   "text": "The line across the tunnel is a cliff: -30 south of it, -20 north of it. The data has a climbing marker here, so people climb it. It is no closed wall.",
    "applies_to": {
     "box": [
      525,
@@ -72,6 +87,9 @@
      520
     ]
    },
+   "id": "climb-woh",
+   "meant": true,
+   "text": "The line across the tunnel is a cliff: -30 south of it, -20 north of it. The data has a climbing marker here, so people climb it. It is no closed wall.",
    "for": [
     "decorator",
     "reviewer"
@@ -81,9 +99,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "climb-dho",
-   "meant": true,
-   "text": "The line across the tunnel is a cliff with a climbing marker: -30 west of it, -20 east of it.",
    "applies_to": {
     "box": [
      536,
@@ -92,6 +107,9 @@
      1765
     ]
    },
+   "id": "climb-dho",
+   "meant": true,
+   "text": "The line across the tunnel is a cliff with a climbing marker: -30 west of it, -20 east of it.",
    "for": [
     "decorator",
     "reviewer"
@@ -101,9 +119,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "climb-dead-end",
-   "meant": true,
-   "text": "A cliff with a climbing marker: -20 west of it, -10 east of it. The dead end behind it is normal floor and has no paler lines, as the surveyor asks.",
    "applies_to": {
     "box": [
      980,
@@ -112,6 +127,9 @@
      1174
     ]
    },
+   "id": "climb-dead-end",
+   "meant": true,
+   "text": "A cliff with a climbing marker: -20 west of it, -10 east of it. The dead end behind it is normal floor and has no paler lines, as the surveyor asks.",
    "for": [
     "decorator",
     "reviewer"
@@ -121,8 +139,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "climbs-middle",
-   "text": "Two more cliffs across tunnels, each with a climbing marker: at x 988 (-20 west, -10 east) and at y 1217 (-10 north, -20 south).",
    "applies_to": {
     "box": [
      980,
@@ -131,6 +147,8 @@
      1224
     ]
    },
+   "id": "climbs-middle",
+   "text": "Two more cliffs across tunnels, each with a climbing marker: at x 988 (-20 west, -10 east) and at y 1217 (-10 north, -20 south).",
    "for": [
     "decorator",
     "reviewer"
@@ -140,27 +158,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "dead-end-tone",
-   "text": "In the preview the dead end west of the cliff is paler than the other floor, and the shadow of the cliff lies on its east side. Both are wrong: the height map has the dead end at -20, below the -10 floor east of it. The drawing has no height in it. No path reaches this floor in walkable.geojson, so compose may be taking its height from elsewhere; I could not confirm that.",
-   "applies_to": {
-    "box": [
-     980,
-     1130,
-     1100,
-     1174
-    ]
-   },
-   "for": [
-    "reviewer",
-    "surveyor"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "south-loop",
-   "text": "The southern loop reaches y 1993 in the data, past the map's frame at y 1984, where its south wall was cut off. Everything below y 1950 is pressed together by a third, so the wall lies up to 14 px north of its true place.",
    "applies_to": {
     "box": [
      895,
@@ -169,6 +166,8 @@
      1984
     ]
    },
+   "id": "south-loop",
+   "text": "The southern loop reaches y 1993 in the data, past the map's frame at y 1984, where its south wall was cut off. Everything below y 1950 is pressed together by a third, so the wall lies up to 14 px north of its true place.",
    "for": [
     "reviewer",
     "decorator"
@@ -178,8 +177,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-ways-open",
-   "text": "The ways past the five exits are set to data-covered no. compose dashed four of the five, but the whole map lies under rock and the game map draws these ways openly, so all five look alike.",
    "applies_to": {
     "box": [
      525,
@@ -188,6 +185,8 @@
      415
     ]
    },
+   "id": "exit-ways-open",
+   "text": "The ways past the five exits are set to data-covered no. compose dashed four of the five, but the whole map lies under rock and the game map draws these ways openly, so all five look alike.",
    "for": [
     "reviewer"
    ],
@@ -197,14 +196,54 @@
   },
   {
    "id": "not-on-game-map",
-   "text": "Four parts are missing on the game map but are floor people reach in the data: the chamber and loop in the north-west, the cave in the far west, the ring of four caves in the south-east, and the chamber and loop in the south.",
+   "text": "Four parts are missing on the game map but are floor in the data: the chamber and loop in the north-west, the cave in the far west, the ring of four caves in the south-east, and the chamber and loop in the south. People reach the last two. The first two lie behind rock doors that do not open and have paler walls (see shut-door-north, shut-door-west).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-door-north",
+   "applies_to": {
+    "box": [
+     655,
+     305,
+     810,
+     484
+    ]
+   },
+   "meant": true,
+   "text": "Remark two-doors-are-walls: the rock door _pi5 at (796, 480) does not open, so wall-3 closes the way there on purpose. Behind it lie the way north and the large room with its loop, which nobody can reach: walls paler (data-unreached), floor as usual. It is no climb: no vine and no arrow here. The remark's point is about 14 px off, on the side people come from; the wall stands at the door itself.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-door-west",
+   "applies_to": {
+    "box": [
+     288,
+     964,
+     448,
+     1166
+    ]
+   },
+   "meant": true,
+   "text": "Remark two-doors-are-walls: the rock door _7i5 at (444, 1152) does not open, so wall-4 closes the way there on purpose. Behind it lie the way west and north and the cave in the far west, which nobody can reach: walls paler (data-unreached), floor as usual. It is no climb: no vine and no arrow here. The remark's point is about 14 px off, on the side people come from; the wall stands at the door itself.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -221,6 +260,22 @@
    },
    "outputs": {
     "drawing.svg": "482625c2c41152ee2b2e4084c077bea98e1c14c2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "19d5859ca63bd00971cb2002138c12a2e7a1703f",
+    "edges.geojson": "3baec999c61940042d6539a53c87d4045a8b47a2",
+    "features.geojson": "7d75f5f87a2f718371cc8f27b3ec692f529442f6",
+    "frame.json": "c64066a85781070c228208a8926d07c84913549e",
+    "trim.json": "2037fd2816ea44f2209ffeba81e16c21e544389a",
+    "walkable.geojson": "bbad296da61813da530565825fd5cff6317d19c8"
+   },
+   "outputs": {
+    "drawing.svg": "ca53f64b698ee1eba6bead7016eb7b4b1c0baf25"
    }
   }
  ]

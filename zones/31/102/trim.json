@@ -1,0 +1,81 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the cavern of the battle, its open north end and the tunnel south of it, under the mountain",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "h": [
+      -12,
+      7.8
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      205,
+      95,
+      305,
+      199
+     ],
+     "why": "the floating islands and rocks north of the cavern: scenery over open sky with no way to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      210,
+      185,
+      295,
+      316
+     ],
+     "h": [
+      7.8,
+      45
+     ],
+     "why": "the top of the mountain 32 yalms over the arena, its trees, and the tops of the boulders wedged in the cleft: a hilltop nobody can reach"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock roof of the cavern and tunnel, the grass and trees on top of the mountain"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:133",
+      "0:134",
+      "0:135",
+      "0:200",
+      "0:201",
+      "0:205",
+      "0:208",
+      "0:210",
+      "0:216",
+      "0:219",
+      "0:225"
+     ],
+     "why": "the five floating islands and the small rocks beside them, whole, so that their outline shows"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:206",
+      "0:207",
+      "0:209",
+      "0:211",
+      "0:212",
+      "0:213",
+      "0:214",
+      "0:227"
+     ],
+     "why": "the trees on the floating islands: their crowns hide the outline"
+    }
+   ]
+  }
+ ]
+}

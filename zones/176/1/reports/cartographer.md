@@ -64,3 +64,19 @@ First drawing. There were no remarks and no findings.
 - Nobody has tried in the game whether people can stand on the H-7 shelf.
 - The bank down to it has no ledge, like the other gravel dips. Its height could not be measured, as the height map has no data on the shelf.
 - Map 176/3 may still have a line on the same plank stage.
+
+# Second regeneration run of 2026-12-31, round r0
+
+- **hollows-with-water**, done: the three hollows are ponds and no pits. `data-pit` is gone from `ledge-t25a07`, `ledge-t295ee` and `ledge-t68c4f`, and no floor lies inside. The two in J-12 keep their lines unchanged.
+- In H-7 the edge is now the shore (`wall-41`, thin, for wading in) and the shelf is no floor. The shore starts at (1060,893): the first two points of the remark, (1068,897) and (1062,893), lie on the wall line.
+- **central-steps-ledges** and **east-steps-ledges**: drawn in the last run and unchanged.
+- Beyond the remark: the brief now lists ten more hollows with water, and W-12 asks for a pond in each. Nine of them are drawn as five ponds with a thin shore: G-5 (`wall-42`), F-6 (`wall-43`), L-11 (`wall-44`), M-10 (`wall-45`, two of the table) and the south-east chamber (`wall-46`, `wall-47`, four of the table). They were plain floor before.
+- The handoff no longer says that these hollows are dry or that the dark gravel is floor.
+- `svgq reach` finds all exits and passages open. `svgq lint` names only the free end of `ledge-45`, which is meant.
+
+## Unsure
+- The nine further hollows come from the data and the rule. No editor's remark names them, and I know of no one who looked at them in the game.
+- That people can wade in them is taken from H-7, which has the same ground. If they cannot, the way to door _4w5 needs another look, as the water lies across it.
+- The tenth, at C-6 (397,775), is still floor: the data's water ends there in a straight cut. I ask the editor in the handoff.
+- Small puddles in the south-east chamber stay floor, also with a question.
+- In M-10 the water is drawn up to the top line of the drop, about 10 px too far east, so that no second line runs close beside it.

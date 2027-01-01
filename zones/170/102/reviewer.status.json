@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ec6e141d06fde370adb0e8ccf706bf3b166d9300",
+      "drawing.svg": "54121dfcdfeeae37dda81bbb6ef6fc30ea8a8e6d",
+      "labels.json": "9342695a5d6ee4338519e7aa0b7c12b0cd7ec9ca",
+      "map.svg": "5575a557d3b5f99179565e79d339a9ac3aceaf0a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-10/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "wall-6 runs behind the foot of the rock bank"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "68796aea156941aa89c5fe01ffd624b1b66a7422",
+      "frame.json": "a76e05ca54d605186caac3ded5f9362685b1b2df",
+      "walkable.geojson": "fec9dfbdb2353898366406466589f0176847626f"
+     },
+     "cartographer": {
+      "edges.geojson": "b1e85ca2fe0a7b9a532c7c6119e606335513420b",
+      "features.geojson": "68796aea156941aa89c5fe01ffd624b1b66a7422",
+      "frame.json": "a76e05ca54d605186caac3ded5f9362685b1b2df",
+      "trim.json": "679d901d0c73bed14dcf9f86bd3a2df00643d8a2",
+      "walkable.geojson": "fec9dfbdb2353898366406466589f0176847626f"
+     },
+     "decorator": {
+      "drawing.svg": "54121dfcdfeeae37dda81bbb6ef6fc30ea8a8e6d",
+      "edges.geojson": "b1e85ca2fe0a7b9a532c7c6119e606335513420b",
+      "features.geojson": "68796aea156941aa89c5fe01ffd624b1b66a7422",
+      "frame.json": "a76e05ca54d605186caac3ded5f9362685b1b2df",
+      "trim.json": "679d901d0c73bed14dcf9f86bd3a2df00643d8a2",
+      "walkable.geojson": "fec9dfbdb2353898366406466589f0176847626f"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

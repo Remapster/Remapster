@@ -51,10 +51,29 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "07326c88accf54c4d1d2319c399995a3940c8059",
+    "edges.geojson": "a163772e5cd97c269c623c9582e4a938a8ff6ce0",
+    "features.geojson": "36db2ab3aa1abaa3d18b090106da33b247a3a8a8",
+    "frame.json": "831d3a57ed882079358e3ddaa4f040bdaca6850b",
+    "trim.json": "9b58b8e6c899e904e47f3be93abe33836ccd1083",
+    "walkable.geojson": "060e1e0dd70bb4bf368b7c0d7ae0634637876b9b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "basins-filled-as-ponds",
    "applies_to": {
     "box": [
      760,
@@ -63,14 +82,13 @@
      1320
     ]
    },
-   "id": "no-water",
-   "text": "No water is drawn, though the data flags water in the four chamber basins and the pits. Looked at in 3D from above in all four basins, and from inside the round basin, down to 0.2 yalm over its bottom: cobbled floor, no water surface; the dark band low on the basin walls is a darker course of stone. The game map shows no water either. They stay pits, as the cartographer drew them.",
+   "text": "All 13 basins are filled with the pond colour, rm-f-pond (S-03), after the remark hollows-with-water (W-12). This takes back the older entry no-water, which called them dry pits: the 3D view does not show this water. Each fill has the shape of the cartographer's closed line, which is its edge, so no second, thin edge is drawn on it. The game map shows plain floor at all of them: a known difference. Of the smaller pond of each pair in the two wide halls, at (976, 936), (1056, 920) and (864, 984), only a speck of about 3 by 1 px shows between the lines.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -109,7 +127,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "one-way-arrow-small",
    "applies_to": {
     "box": [
      624,
@@ -118,6 +135,7 @@
      1256
     ]
    },
+   "id": "one-way-arrow-small",
    "text": "The red arrow at the mouth to West Ronfaure (F004) has K 0.3, the smallest L-06 allows. The way is 9 px wide between its wall lines, so 1 to 2 px stay free beside the head, a little less than the 2 px of E-09.",
    "for": [
     "reviewer"
@@ -127,7 +145,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "no-other-one-way",
    "applies_to": {
     "box": [
      856,
@@ -136,6 +153,7 @@
      1256
     ]
    },
+   "id": "no-other-one-way",
    "text": "No other red arrow is drawn. The drops in stops.geojson lie at the trap lids in the floor, which are plain floor (dungeon page) and holes, not ledges. The place at (1120, 801), where people only arrive from 167/15, is the foot of a drop from the map above, inside the north square room: it has no mouth and no edge on this map for an arrow to cross.",
    "for": [
     "reviewer"
@@ -177,6 +195,23 @@
    },
    "outputs": {
     "decor.svg": "5658d07fd4e1887a88d14ad1a82b972ed703f4f7",
+    "labels.json": "e956efbee35cb8f3ebc00450f4e8b07690a32c7c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "07326c88accf54c4d1d2319c399995a3940c8059",
+    "edges.geojson": "a163772e5cd97c269c623c9582e4a938a8ff6ce0",
+    "features.geojson": "36db2ab3aa1abaa3d18b090106da33b247a3a8a8",
+    "frame.json": "831d3a57ed882079358e3ddaa4f040bdaca6850b",
+    "trim.json": "9b58b8e6c899e904e47f3be93abe33836ccd1083",
+    "walkable.geojson": "060e1e0dd70bb4bf368b7c0d7ae0634637876b9b"
+   },
+   "outputs": {
+    "decor.svg": "0ee1d9626a8debf0646c304329b35aa27b98d35e",
     "labels.json": "e956efbee35cb8f3ebc00450f4e8b07690a32c7c"
    }
   }

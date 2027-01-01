@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -56,6 +56,19 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ec8a0ed59399ffcd49a401f433ce70b855f160f0",
+    "edges.geojson": "504ee41a5f39a8c7165e8453d03116fabe44696e",
+    "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+    "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+    "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c",
+    "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+   }
   }
  ],
  "handoff": [
@@ -79,17 +92,15 @@
   },
   {
    "id": "differences-checked",
-   "text": "Places 1 to 13 of the table: the changed original brought five small red arrows and one exit arrow of gone or level tunnels; they are taken out (F003, F004). No other name, arrow or shape is left for the gone tunnels, holes and exits. There are no exits, so no exit labels. The two large one-way arrows stay: at (683,1062) the ground drops from 40 to 25 yalms, at (833,1236) from 44 to 24.",
+   "text": "Places 1 to 20 of the table: no name, arrow or shape of the decor stands for the gone tunnels, holes and exits, and new ground there needs none. Nothing of the decor stood on the eight small hollows either. There are no exits, so no exit labels. The two large one-way arrows stay: they cross the ledges ledge-td0535 and ledge-t63980, where svgq.py reach also finds a drop of about 11 yalms out of the ridge.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
-   "id": "small-range-h9",
-   "text": "The game map shows a small range at about (955,1160) that this map does not draw. The approved original has none there either, and mountain-centre-1 stands a little south of it, so it is left as it is.",
    "applies_to": {
     "box": [
      885,
@@ -98,12 +109,50 @@
      1220
     ]
    },
+   "id": "small-range-h9",
+   "text": "The game map shows a small range at about (955,1160) that this map does not draw. The decor taken over from the original has none there either, so it is left as it is.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gully-mouth-g6",
+   "text": "ledge-tb337d runs round the east end of the gully at (877,716) to (879,723) and so closes the west mouth of the tunnel from G-6 to H-6 (E-08: both mouths are open). The floor of the tunnel goes on there without a step: along y=720 it is 163.6 yalm at x=875 and 165.7 at x=884 to 896. With the line there, svgq.py reach finds the fields of F-6 to H-8 cut off from the rest of the map. The two sides of the gully should end at the tunnel's sides, with nothing across.",
+   "applies_to": {
+    "box": [
+     872,
+     710,
+     892,
+     730
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-mouth-k9",
+   "text": "wall-4 and wall-5 end 5 px apart at x=1466, so on the finished map their lines leave only 1 to 2 px of light at the tunnel's mouth and svgq.py reach counts the way as closed by ink. The game's floor runs through at y=1136 to 1138. A px or two more between the two ends would let the way read as open.",
+   "applies_to": {
+    "box": [
+     1456,
+     1128,
+     1474,
+     1144
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [

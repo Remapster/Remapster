@@ -1,0 +1,159 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (hall 0.998; all floor 0.998); marked not floor, in none of these shares: 474.8 m.u.² of reached floor: hall.ops[2] 474.8 (floor data inside the solid stone platform (0:241 warp): closed by masonry on every side, nobody can stand there; its top at 2.5 yalms is the floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "596d5d96f73f192623e81b5d609f3fd0f3d62c54",
+    "frame.json": "2e3ef748d76c01835afe5a7002450e81d0d60d94",
+    "walkable.geojson": "d8f8470fa889e51df6af6d2a44ee08177d6648ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stair-walls",
+   "applies_to": {
+    "box": [
+     244,
+     219,
+     268,
+     266
+    ]
+   },
+   "text": "The wall lines miss both side walls of the hall along the stairs, about px y 886 to 1058. The walls are there: they run straight on at px x 979 and x 1069. Four half-round pillars stand on them like the others of the hall, at about px y 888 and y 1044, reaching to about px x 990 and x 1058; the texture shows their rims. No tracing setting tried brought these lines. The short strokes across the hall at y 886 (x 979 to 1002, x 1046 to 1069) and y 1058 (the same) are the first and last step, no walls.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform",
+   "applies_to": {
+    "box": [
+     242,
+     362,
+     270,
+     400
+    ]
+   },
+   "text": "A solid stone platform, top at 2.5 yalms, stands in the chamber. Its stairs come up from the north (px x 1008 to 1040, y 1455 to 1505) between two sloping stone rails, and a round post stands at each north corner. People walk on its top, on level 1, and all round it at 0 yalms. It is no bridge, although the brief lists P3 as crossing the floor: nothing goes under it, so no dashed walls there. The wall lines have its west, south and east side; the round posts, the north side and the west side of the stairs are missing. The stroke at px (1045, 1462) to (1061, 1501) is the east side of the stairs.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-inside",
+   "applies_to": {
+    "box": [
+     245,
+     375.8,
+     267,
+     398.5
+    ]
+   },
+   "text": "The data has floor at 0 yalms inside the platform and calls it reached. It is closed by masonry on every side, so the trim marks it as not floor. The cover lists it under 'Floor no picture shows'; that is meant.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "big-door",
+   "applies_to": {
+    "box": [
+     244,
+     140,
+     268,
+     148
+    ]
+   },
+   "text": "A big double door closes the hall at px y 576 (x 988 to 1060), with jambs on both sides. The trim removes its lintel and arch, which hide the doorway floor at 8 yalms, and with them the parts of jambs and leaves over 11 yalms. The rest stands but is seen edge-on from above: the texture shows only two thin lines there, and the wall lines run past without the door. The jambs narrow the hall to about px x 993 to 1054. Whether it ever opens is not in the data I have.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-end",
+   "applies_to": {
+    "box": [
+     244,
+     100,
+     268,
+     268
+    ]
+   },
+   "text": "The exit to Pso'Xja (z0a0) lies on the stairs at px (1024, 1027), not at the north end. The hall's geometry and floor go on north of it, up the stairs, through the big door, and stop at px y 408 with nothing behind and no end wall. The walkable data counts all of that as reached. The trim shows it all; how far the way past the exit is drawn is for you to decide.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lamps",
+   "applies_to": {
+    "box": [
+     246,
+     199,
+     265,
+     315
+    ]
+   },
+   "text": "The four small level 1 pieces of the brief (P29, P33, P45, P46) are lamp brackets on the pillars at 3 yalms over the floor, no floor and no bridge. Draw nothing in floor-L1 for them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "There is no game map to compare with. The trim removes the ceiling and vault everywhere, and everything of the big door over 11 yalms: arch, lintel and the tops of jambs and leaves. No floor lies on any of them.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "596d5d96f73f192623e81b5d609f3fd0f3d62c54",
+    "frame.json": "2e3ef748d76c01835afe5a7002450e81d0d60d94",
+    "walkable.geojson": "d8f8470fa889e51df6af6d2a44ee08177d6648ea"
+   },
+   "outputs": {
+    "trim.json": "54311e35da99a67b8cec32df81aca2bead589e14"
+   }
+  }
+ ]
+}

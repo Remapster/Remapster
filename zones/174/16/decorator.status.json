@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -46,6 +46,24 @@
     "trim.json": "ff8a8d7dc9255d62857fb39602464e086687ebc6",
     "walkable.geojson": "d41eb22b034701f9f832abcc009dbb6afeb043a5"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "007835bbe36fc9003df283db5fa30c892d4406b6",
+    "edges.geojson": "66c5e9eaba61107c77d2bc33e13f53767ab69779",
+    "features.geojson": "6b59bf5daec09ecdc5983124b1d9ec35cd5f02f4",
+    "frame.json": "dacb1f0d602db0d2dc1402bee73518a068510254",
+    "trim.json": "ff8a8d7dc9255d62857fb39602464e086687ebc6",
+    "walkable.geojson": "3b35237d8dfdddf7410adadbc83128fb6d5365f9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -58,8 +76,8 @@
      1260
     ]
    },
-   "id": "decor-empty",
-   "text": "decor.svg and labels.json are empty on purpose. The game map prints no name inside the frame but the title, and shows no landmark but the pit, which the cartographer drew and compose fills. The two free rocks (W-08) are the cartographer's too and need nothing from the decorator. The map has no exits, and a passage gets no name (E-04).",
+   "id": "decor-only-pond",
+   "text": "The pond at I-6 is the only thing in decor.svg, and labels.json is empty on purpose. The game map prints no name inside the frame but the title, and shows no landmark but the small closed ring that is the pond's edge. The two free rocks (W-08) are the cartographer's and need nothing from the decorator. The map has no exits, and a passage gets no name (E-04).",
    "for": [
     "reviewer"
    ],
@@ -71,19 +89,37 @@
    "applies_to": {
     "box": [
      1137,
-     774,
-     1179,
+     760,
+     1191,
      816
     ]
    },
-   "id": "no-water",
-   "text": "The water listed in the brief is not drawn: the texture and the 3D view show a dry sand bowl and a dark shaft there, and the game map shows no water.",
+   "id": "pond-ne-filled",
+   "text": "The hollow at I-6 is a pond and no pit (remark hollows-with-water, W-12). water.pond-ne fills the whole of wall-3 with rm-f-pond (S-03); wall-3 is its edge, so there is no second, thin edge line. This takes back the decorator's older entry no-water, which called the hollow dry. The game map shows no water colour and the texture shows a dark shaft: the floor data decides here. The brief's box of the water reaches up to about 20 px farther south-west, over the shallow sand bowl; that part stays floor, because the remark keeps the line in its place and size.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     690,
+     874,
+     770,
+     918
+    ]
+   },
+   "id": "west-passage-pale",
+   "text": "The west passage looks paler than the rest of the floor in the preview. That is compose's light tone for high ground, no shape of the decorator's: the floor there lies at about 0 yalm, the highest of the map, and the east passage at about -10.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -140,7 +176,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "free-rocks-plain",
    "applies_to": {
     "box": [
      1010,
@@ -149,6 +184,7 @@
      1047
     ]
    },
+   "id": "free-rocks-plain",
    "text": "The two free rocks at (1025, 1035) and (1216, 1013) have their closed outline with bare paper inside from the cartographer (W-08). They get no stencil and no fill: L-09 keeps stencils of the open land out of dungeons. walkable.geojson counts both as floor, and the west side of the first and the east side of the second climb at only about 35 degrees, so the data does not rule out that people can get onto them.",
    "for": [
     "reviewer"
@@ -158,7 +194,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "small-free-rocks",
    "applies_to": {
     "box": [
      1099,
@@ -167,6 +202,7 @@
      1045
     ]
    },
+   "id": "small-free-rocks",
    "text": "Two smaller rocks in the same hall have no outline: about (1101, 1024) to (1113, 1043) and (1127, 1005) to (1141, 1024) in the texture, so 12 to 14 px wide and about 19 px long. They stand about 2 yalm over the hall floor, with steep faces on some sides. W-08 asks for an outline from about 10 px across, unless people can walk over the mound; the data counts both as floor. Please check whether they need one.",
    "for": [
     "cartographer",
@@ -192,6 +228,23 @@
    },
    "outputs": {
     "decor.svg": "994c9dd36028cf6ab6b2ecc8067e6121a5bf84a3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "007835bbe36fc9003df283db5fa30c892d4406b6",
+    "edges.geojson": "66c5e9eaba61107c77d2bc33e13f53767ab69779",
+    "features.geojson": "6b59bf5daec09ecdc5983124b1d9ec35cd5f02f4",
+    "frame.json": "dacb1f0d602db0d2dc1402bee73518a068510254",
+    "trim.json": "ff8a8d7dc9255d62857fb39602464e086687ebc6",
+    "walkable.geojson": "3b35237d8dfdddf7410adadbc83128fb6d5365f9"
+   },
+   "outputs": {
+    "decor.svg": "24929c40074e01328fc3335d040ce5c9f672c48b",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c58856cb2690b88ca9e0a78741558e5c26f3598b",
+    "edges.geojson": "bed81e530056d47ce33d80ebbb6a58d389ab7812",
+    "features.geojson": "8ad678a0b8f31a82fcfa673490b7037b831a4fad",
+    "frame.json": "f9f6254e8e55046ce76e9a384024e6d65ddfa02a",
+    "trim.json": "64a1492d5b51e121750f0b91a79b90f27fe55276",
+    "walkable.geojson": "549e1c0e4c8eec1c40a35d8e9a04203a22b289e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "columns",
+   "text": "The five square columns on each arc of the colonnade are drawn as landmarks over the two lines of the sill, on purpose: they are a little wider than the sill, and decor-check reports them for it. The wide end piers at the gap are left as the sill's end.",
+   "applies_to": {
+    "box": [
+     1220,
+     805,
+     1402,
+     1243
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stair-border",
+   "text": "The sloping stone border on each side of the dais stairs is a landmark whose outer side lies on the ledge line. decor-check reports it; it is meant. It is drawn down to x 757, where the stone ends, past the end of the ledge at x 724.",
+   "applies_to": {
+    "box": [
+     608,
+     971,
+     759,
+     1077
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-foot",
+   "text": "The thin brown toothed line in the hall is the foot of the raised rock that nobody walks on, simplified from the height map. It is no wall. By reachable.geojson the two side bays beside the stairs are behind it, out of reach from the hall floor.",
+   "applies_to": {
+    "box": [
+     700,
+     768,
+     1170,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-emblem",
+   "text": "The emblem in the middle of the hall is the red pattern of the floor, in slight relief, from the texture and height maps. People walk over it, so it has no fill. With no game map to go by, drawing it was my choice.",
+   "applies_to": {
+    "box": [
+     780,
+     855,
+     1090,
+     1193
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "braziers-by-stairs",
+   "text": "The four braziers beside the dais stairs stand 3 px farther from the stairs than in the data, so that their outline keeps clear of the stair border.",
+   "applies_to": {
+    "box": [
+     662,
+     945,
+     762,
+     1103
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "The map has no labels: there is no game map, no exit, and no file here names a place inside it. Dais, Hall and Forecourt are only names of drawing groups.",
+   "applies_to": {
+    "box": [
+     405,
+     768,
+     1642,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c58856cb2690b88ca9e0a78741558e5c26f3598b",
+    "edges.geojson": "bed81e530056d47ce33d80ebbb6a58d389ab7812",
+    "features.geojson": "8ad678a0b8f31a82fcfa673490b7037b831a4fad",
+    "frame.json": "f9f6254e8e55046ce76e9a384024e6d65ddfa02a",
+    "trim.json": "64a1492d5b51e121750f0b91a79b90f27fe55276",
+    "walkable.geojson": "549e1c0e4c8eec1c40a35d8e9a04203a22b289e7"
+   },
+   "outputs": {
+    "decor.svg": "8cf882f1ccfe270e4d645adc5958c5e9e8eefba5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

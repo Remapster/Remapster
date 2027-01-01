@@ -1,0 +1,177 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "07201281079587c9a6147f13804745cca75d1ca6",
+    "features.geojson": "e5b1b9014fe165db97582dd6f1a0a69003034c02",
+    "frame.json": "303a71bd45410221d1da0c637f3527f9684bc363",
+    "trim.json": "dd6b430db6c8886013bddd4f0bfe6c93b6539dea",
+    "walkable.geojson": "d8e2657385c245a3f20d01b975fa6e5da9957a61"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "outer-slope",
+   "text": "The dark rock slope outside the parapet and the two towers north and south of the east end are left as bare paper, alike on both sides. Nobody gets past the parapet: 1 to 2.6 yalm high, sheer on its inner side. walkable.geojson joins the north slope across the red barrier only.",
+   "applies_to": {
+    "box": [
+     972,
+     704,
+     1676,
+     1342
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "porch-wall",
+   "text": "The curved line on the terrace is a wall, against the surveyor's entry 'parapet'. mg view shows a porch front with a roof: square pillars, arched windows between them over a sill 0.7 yalm high, which is more than the climb of 0.5. The one way through is the arch in the middle, y 1013 to 1035. walkable.geojson has floor across the sill.",
+   "applies_to": {
+    "box": [
+     1010,
+     874,
+     1172,
+     1174
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Three flights of stairs, left as plain floor: in the throne room x 610 to 700, y 997 to 1051 (down to the east, 5 yalm); on the bridge x 1262 to 1290 and x 1398 to 1466, y 990 to 1058 (both down to the east).",
+   "applies_to": {
+    "box": [
+     608,
+     988,
+     1468,
+     1060
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-ledge",
+   "text": "The west hall lies 5 yalm above the throne room. Its edge at x 624 and the sides of the stairs are ledges. The stairs are in the same hall, so no red arrow (E-09).",
+   "applies_to": {
+    "box": [
+     616,
+     949,
+     704,
+     1099
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dais",
+   "text": "The eight-sided raised slab at (426, 1024), about 42 by 58 px, with the big red ornament behind it at the west wall, is what people find their way by here. It stands on plain floor and may become a landmark. It is no water.",
+   "applies_to": {
+    "box": [
+     400,
+     985,
+     455,
+     1063
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "data-ends",
+   "text": "At the east end of the bridge (x 1676) and at the west ends of the two walks beside the porch (x 972) the geometry just stops. No exit or passage is there, so each has a wall line (E-01, T-06) and no arrow.",
+   "applies_to": {
+    "box": [
+     972,
+     864,
+     1676,
+     1184
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-exit",
+   "meant": true,
+   "text": "The arena has no exit in the data, so its rim is closed all round (T-06). svgq.py reach therefore calls the whole arena, hall to bridge, one island.",
+   "applies_to": {
+    "box": [
+     368,
+     848,
+     1676,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "07201281079587c9a6147f13804745cca75d1ca6",
+    "features.geojson": "e5b1b9014fe165db97582dd6f1a0a69003034c02",
+    "frame.json": "303a71bd45410221d1da0c637f3527f9684bc363",
+    "trim.json": "dd6b430db6c8886013bddd4f0bfe6c93b6539dea",
+    "walkable.geojson": "d8e2657385c245a3f20d01b975fa6e5da9957a61"
+   },
+   "outputs": {
+    "drawing.svg": "3833205aa8fb50f3e8bbdc3b7463a84bbd44df88"
+   }
+  }
+ ]
+}

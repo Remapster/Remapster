@@ -1,0 +1,79 @@
+{
+ "format": "remapster-findings/2",
+ "map": "179/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:28Z",
+   "reviewed": {
+    "decor.svg": "82508c39535db426cc8811a76b78c27d5530ac5c",
+    "drawing.svg": "37481b5870238cb768cb639fb375e70c80d8cb17",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "52e87f8fabfbe4d3d10df7c3c6c170e7e0d4382d"
+   },
+   "coverage": {
+    "H-3": "The way north ends in a wall line at px y 384, where the data ends too; no exit or passage there, so closed is right (E-01). Drawn too narrow, see H-8.",
+    "H-4": "Straight corridor, both walls whole, but narrower than the floor is along most of it, see H-8.",
+    "H-5": "Walls straight and whole, floor level and even; leaving out the short piers is right (W-07), the width is not, see H-8.",
+    "H-6": "Same corridor, nothing across it. The brief calls this floor doubtful behind the door; drawn at full strength, the question to the editor stands in the handoff north-way.",
+    "H-7": "Corridor straight and open, both walls whole.",
+    "H-8": "The way widens to 40 px at the door _4z0 and stays open, as wide as the door. The two short drops the tool lists at px y 1072 and 1086 are the foot of the door's slab, no ledge. The corridor north of it is drawn narrower than it mostly is: raised as low.",
+    "G-8": "Only the tip of the raised corner at the bottom edge; its line is whole.",
+    "G-9": "Rim with its set-in pillars follows the height map; the raised corner has its sill line and bare paper inside (F-05).",
+    "H-9": "Landing open to the door in the north and the stairs in the south; its two sides drop about 5.8 yalm and have their line and shadow, no arrow as the stairs lead back up (E-09).",
+    "I-8": "Only the tip of the raised corner at the left edge, line whole.",
+    "I-9": "Mirror of G-9: raised corner closed with bare paper, rim and set-in pillars where the height map has them.",
+    "G-10": "Rim and set-in pillars match the height map; the bank about 2.5 yalm high at the foot of the wall is under 10 px wide and has no line, as W-05 asks.",
+    "F-11": "Only the two corners of the rim beside the pillar at the west end; they meet and follow the data.",
+    "G-11": "Rim closed; the two pillars at the right edge are closed with bare paper. The cracked patch near px 922,1415 is only painted on flat floor, so left out rightly.",
+    "H-10": "Stairs open at the foot between two side walls, which end wide as beside an opening (W-10); lines faint and 5 px apart (F-08). The two faces of the brief are these walls. One tone above and below is right, as 5.8 yalm is under one step of tone.",
+    "H-11": "Open arena floor, flat and even, nothing on it in the data either.",
+    "I-10": "Mirror of G-10: rim, set-in pillars and the free pillars at the left edge closed and in place.",
+    "I-11": "Rim closed, pillars closed with bare paper; the cracked patch near px 1126,1415 is only painted on flat floor.",
+    "J-11": "Only the two corners of the rim beside the pillar at the east end, joined and in place.",
+    "G-12": "Rim closed and in place, corners joined.",
+    "H-12": "Platform rim, its open stairs and the disc at px 1024,1578 fit texture and heights. The two loose ends lint names at px y 1510 are the foot of the stairs and stay free. The disc has floor inside, as people stand on it.",
+    "G-13": "Rim closed, in place.",
+    "H-13": "South end of rim and platform joined; the small horns and loops outside the platform's rim are left out as nooks (W-07).",
+    "I-12": "Rim closed, corners joined, mirror of G-12.",
+    "I-13": "Rim closed, in place."
+   },
+   "summary": "The arena, its rim, the pillars, the stairs, the landing and the south platform are all there, in their true place and easy to read. Every way is open and nothing crosses one. One blemish is left: the way north is drawn narrower than it is for most of its length, which leaves a small jog before the door."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/b4",
+   "box": [
+    1000,
+    380,
+    1048,
+    1090
+   ],
+   "ids": [
+    "wall-t6ac8e",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way north is drawn too narrow and has a jog before the door",
+   "text": "wall-t6ac8e runs at x 1008 and 1040, 32 px apart, and jogs out by 4 px at y 1057 to the 40 px of the door. The walkable floor is about 41 px wide, x 1004 to 1045, along nearly all of the way; only the short piers between the niches, about 14 px long every 72 px, narrow it to about 1011 to 1036. The jog of 4 px, about half a yalm, stands for nothing a player sees (W-07). Right: run both sides straight at x 1004 and 1044 from y 384 to 1086, with the end wall at y 384 between them, and take the floor along. The piers stay left out. Also in: H-3, H-4, H-5, H-6, H-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

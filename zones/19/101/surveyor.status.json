@@ -1,0 +1,190 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4fa4aa53d9ce9bbdb7d40fa25618cec6df637d4a",
+    "frame.json": "c2b152d379a56d518bfe394a3067bf9dbc22e776",
+    "walkable.geojson": "b3fd3057654d1495ef78859af27359099750b918"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-game-map",
+   "text": "There is no game map here. What stays or goes was decided from the data, the 3D pictures and the style guide (T-06, a single arena). One trim, arena, shows the whole floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-frames",
+   "text": "The trim removes everything more than 3 yalms over the floor: the frames over the four stages, the four diagonal trusses, the arches and the upper rim walls. The unreached floor in the cover at 9.8 and 13.1 yalms is the top of these frames and walls. Nobody walks there. The view with --trim none shows them.",
+   "applies_to": {
+    "box": [
+     164,
+     196,
+     348,
+     380
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-corners",
+   "text": "The wall preview has no line in the four corners between the stages, and no tracing setting tried gave one. The ground there fades out in ragged edges, over a drop. walkable.geojson stops short of the ragged edge in most places: people walk to the edge of walkable.geojson, not to the last bit of texture. Close the rim there by hand.",
+   "applies_to": {
+    "box": [
+     180,
+     212,
+     332,
+     364
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "middle-square",
+   "text": "The square line in the middle (about 230,262 to 281,313 in map units) is no wall and no step: two floor meshes meet there, both at -0.75 yalm. Leave it out.",
+   "applies_to": {
+    "box": [
+     229,
+     261,
+     282,
+     314
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stage-edges",
+   "text": "The four stages lie at about 0 yalm, the middle at -0.75. Their fronts are steps people walk up; the preview draws a line across them. The flight at (256,217) climbs from the north stage to the walkway at 2 yalms; the lines the preview runs beside its top are the sides of the walkway.",
+   "applies_to": {
+    "box": [
+     168,
+     200,
+     344,
+     376
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars-ribs",
+   "text": "On each stage two pillars, each with a slanting wall running out from it, stand on the floor. The trim cuts them at 3 yalms, so their feet show as pale slanted strips. They are the holes in walkable.geojson; the wall preview gives them no line of their own. On the south stage a thin low strip runs between the two pillars at v 345, with a gap in the middle.",
+   "applies_to": {
+    "box": [
+     196,
+     227,
+     317,
+     349
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "walkway",
+   "text": "The walkway runs north at 2 yalms to v 96, where floor and texture end; its texture fades to black there. The data has no exit or passage. Door _0j1 stands across it at v 159; the data counts the floor behind it as walked. Whether players get past that door in the fight is not known. The low floor beside and under the walkway at -1.25 yalms is a flat sheet with no texture, which nobody reaches: not part of the map.",
+   "applies_to": {
+    "box": [
+     247,
+     95,
+     265,
+     212
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "walkway-east-edge",
+   "text": "The barrier at u 262 to 264, v 186 to 218 runs along the east edge of the walkway and on beside the flight. No wall is drawn in the game there: probe and pictures show plain walkway. The strip of floor east of it, 1.6 map units wide, is the walkway's own edge. One straight side line for the walkway is enough.",
+   "applies_to": {
+    "box": [
+     261,
+     185,
+     265,
+     218
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "outer-ring",
+   "text": "The ring of square pillars and thin walls at 128 to 384 map units, and the piece of a second ring at v 135, are the outer shell of the tower, beyond a drop. Nobody gets there and no floor leads to it. They remain in the pictures as cut stumps, since they hide nothing. They are not the rim of the arena.",
+   "applies_to": {
+    "box": [
+     124,
+     130,
+     388,
+     420
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "4fa4aa53d9ce9bbdb7d40fa25618cec6df637d4a",
+    "frame.json": "c2b152d379a56d518bfe394a3067bf9dbc22e776",
+    "walkable.geojson": "b3fd3057654d1495ef78859af27359099750b918"
+   },
+   "outputs": {
+    "trim.json": "d799c32cd5f1c4d70169323e383e2f37a357b0da"
+   }
+  }
+ ]
+}

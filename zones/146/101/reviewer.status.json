@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "dfd84fdab16c6aefccfd39050ffdc9df6148cdad",
+      "drawing.svg": "f22fc9ef736b9487a47fc2b1e44145ef3cde024a",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "d831383a64f8d11d57c41cecc9051e63c0498b77"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-5/c2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "palm-2 stands beside its trunk"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-12/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "rock-tower-2 is no four-pointed star"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "8040b8b62f93480cc81a4d7486e4698e13105018",
+      "walkable.geojson": "0faf12da136b3e79310655c3ee6fef19cf37305b"
+     },
+     "cartographer": {
+      "edges.geojson": "7ed106630b1e16050d902c801b9723428767de27",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "8040b8b62f93480cc81a4d7486e4698e13105018",
+      "trim.json": "bd6b1ffee7efbd797b18915bf51b8c6712ae385c",
+      "walkable.geojson": "0faf12da136b3e79310655c3ee6fef19cf37305b"
+     },
+     "decorator": {
+      "drawing.svg": "f22fc9ef736b9487a47fc2b1e44145ef3cde024a",
+      "edges.geojson": "7ed106630b1e16050d902c801b9723428767de27",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "8040b8b62f93480cc81a4d7486e4698e13105018",
+      "trim.json": "bd6b1ffee7efbd797b18915bf51b8c6712ae385c",
+      "walkable.geojson": "0faf12da136b3e79310655c3ee6fef19cf37305b"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

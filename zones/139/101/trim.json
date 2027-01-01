@@ -1,0 +1,186 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "everything on one picture: the entrance cave, the valley that climbs round the hill, and the arena at its end",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      216,
+      250,
+      250,
+      300
+     ],
+     "h": [
+      23,
+      28.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the hill over the entrance cave, and the spires and horns of rock over the arena"
+    },
+    {
+     "op": "keep",
+     "box": [
+      216,
+      250,
+      256,
+      300
+     ],
+     "h": [
+      21,
+      28.5
+     ],
+     "why": "the raised way into the arena between the two spires: players walk over it; the ground under it is only the hillside it stands on"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "boss_ped1"
+     ],
+     "why": "the platform of the arena, with the step up to the statue in the north"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      100,
+      125,
+      262,
+      386
+     ],
+     "h": [
+      32,
+      90
+     ],
+     "why": "top of the outer hills; steep on every side, no way up from the valley, the cave or the arena; also the tops of the arena's spires"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262,
+      170,
+      352,
+      386
+     ],
+     "h": [
+      20.5,
+      60
+     ],
+     "why": "top of the hill in the middle, and of the outer hills in the south: cliffs all round"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      225,
+      125,
+      345,
+      170
+     ],
+     "h": [
+      6,
+      60
+     ],
+     "why": "top of the outer hills; steep on every side, no way up from the valley, the cave or the arena"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      345,
+      140,
+      410,
+      215
+     ],
+     "h": [
+      6,
+      46
+     ],
+     "why": "top of the outer hills; steep on every side, no way up from the valley, the cave or the arena"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      336,
+      215,
+      410,
+      350
+     ],
+     "h": [
+      13,
+      46
+     ],
+     "why": "top of the outer hills; steep on every side, no way up from the valley, the cave or the arena"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      185,
+      172,
+      213,
+      187
+     ],
+     "h": [
+      26,
+      31
+     ],
+     "why": "hillside over the cave, behind the arena's rocks"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      219,
+      256,
+      243,
+      282
+     ],
+     "h": [
+      19.5,
+      23.4
+     ],
+     "why": "hillside under the raised way into the arena, closed in by the way itself: nobody gets there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      178,
+      190,
+      254,
+      262
+     ],
+     "h": [
+      21.5,
+      24.2
+     ],
+     "why": "hillside under the arena's platform, closed in by it"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "gel_n2_01"
+     ],
+     "box": [
+      221,
+      176,
+      236,
+      182
+     ],
+     "h": [
+      26,
+      32
+     ],
+     "why": "hillside over the cave, behind the arena's rocks"
+    }
+   ]
+  }
+ ]
+}

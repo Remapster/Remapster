@@ -1,0 +1,292 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (cave 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b5bd78f993555827bd8e61f0a2cab0a9ae333703",
+    "frame.json": "f1c605b74d0ba655e0102666c4f28308edd176cf",
+    "walkable.geojson": "518b9b8b45a9f4a1e6c1d5f504c7eb907588ddc9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "door-open",
+   "text": "Door _1l0: the trim removes its three leaves (one faced with rock, two of iron). The frame and sill stay in the picture as two dark bars across the way. They are flat to walk over: draw no line across, only an opening as wide as the door.",
+   "applies_to": {
+    "box": [
+     169,
+     186,
+     179,
+     191
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dead-end-north-west",
+   "text": "This tunnel ends at rock. The data has no exit here, so a wall line closes it.",
+   "applies_to": {
+    "box": [
+     188,
+     162,
+     200,
+     173
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-ways",
+   "text": "The wall lines run on past the zone lines and close the far ends. Past exit z1l2 (Arrapago Reef) at about y 197 and past z1l0 (Caedarva Mire) at about x 219 the floor is only the short way on, and both are open.",
+   "applies_to": {
+    "box": [
+     199,
+     174,
+     310,
+     353
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "water-edge",
+   "text": "The data has no water surface, so there is no shore line from water. The dark teal is a flat bed at -1 yalm made of square tiles: its stepped edge is no shore. The banks have a pale band with dark, wet rock below it: that band, where the brown strip begins in the pictures, is the natural shore. The wall lines follow the edge of the walked floor, along the top of that bank. The low ground below the band, in the pool and the inlet, is best read as water.",
+   "applies_to": {
+    "box": [
+     210,
+     206,
+     320,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pool-island",
+   "text": "An island in the pool, 1.5 to 5.7 yalm high with a peak of about 9. I found no way onto it: the plank at its south-east side leans into the water. It has no wall line in the preview; its edge is clear in the pictures. Cut off, not walked.",
+   "applies_to": {
+    "box": [
+     226,
+     251,
+     250,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "far-shore",
+   "text": "Ground across the headland that nobody reaches, with two tall rocks at (307, 282) and (319, 290) that the trim keeps whole. It has no wall line in the preview. Its straight west and south edges are where the data ends, not a shore.",
+   "applies_to": {
+    "box": [
+     286,
+     266,
+     327,
+     344
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "behind-north-headland",
+   "text": "A small shore behind the north headland that nobody reaches; its straight north edge is where the data ends.",
+   "applies_to": {
+    "box": [
+     324,
+     215,
+     351,
+     248
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "open-headlands",
+   "text": "The two white areas here are headlands 14 to 31 yalm high, cut open by the trim, and not gaps in the floor. A third stands at (330, 236). They are high rock beside the floor: bare inside.",
+   "applies_to": {
+    "box": [
+     226,
+     222,
+     317,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-cave-rocks",
+   "text": "Free rocks people walk round, two in each side cave: (170, 196) and (174, 206) here, (234, 165) and (241, 175) in the north cave. The trim keeps them whole. Their wall lines are partly open and need closing.",
+   "applies_to": {
+    "box": [
+     161,
+     189,
+     187,
+     216
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-lumps",
+   "text": "Three small rock lumps stand in the floor near the tunnel mouths, at (205, 231), (237, 199) and (270, 199). The preview has a closed line round each.",
+   "applies_to": {
+    "box": [
+     202,
+     196,
+     274,
+     234
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ship-wreck",
+   "text": "Planks and masts in the open water, at (354, 290) and (360, 240), are the wreck of a ship. The trim keeps them; nobody reaches them. Smaller planks, barrels and a box lie in the pool.",
+   "applies_to": {
+    "box": [
+     346,
+     231,
+     364,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map to compare with. The trim removes only the cave roof, the upper cliffs and headlands, and the leaves of door _1l0.",
+   "applies_to": {
+    "box": [
+     160,
+     150,
+     350,
+     353
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-cave-opening",
+   "text": "A small dark opening high in the north-east wall of this cave, 13 to 14 yalm up and about 5 over the floor. Nobody reaches it and it leads nowhere on this map. The trim cuts it off: no opening in the wall here.",
+   "applies_to": {
+    "box": [
+     241,
+     151,
+     248,
+     161
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-causeway",
+   "text": "The way between the pool and the inlet goes over a broad back of rock, up to about 5.8 yalm high. It is solid: I looked from both sides and no way runs under it. The pool and the inlet do not join here.",
+   "applies_to": {
+    "box": [
+     257,
+     230,
+     281,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b5bd78f993555827bd8e61f0a2cab0a9ae333703",
+    "frame.json": "f1c605b74d0ba655e0102666c4f28308edd176cf",
+    "walkable.geojson": "518b9b8b45a9f4a1e6c1d5f504c7eb907588ddc9"
+   },
+   "outputs": {
+    "trim.json": "49900eacc93cff064b318c56648818de1ba67dec"
+   }
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "format": "remapster-findings/2",
+ "map": "31/0",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:14Z",
+   "reviewed": {
+    "decor.svg": "3c9e4623d3c4e85a052004b37d72ab6ab26b503a",
+    "drawing.svg": "2d74aca2b62230df430d916193338856b4cce5f7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "899774f5cdcc5eecaaae6ef81d375ad90ec90973"
+   },
+   "coverage": {
+    "C-7": "only the cave's north-west corner; the line runs on the foot of the rock face, clean",
+    "D-7": "north wall of the cave follows the edge in the height map, floor up to the line",
+    "C-8": "west wall stands at the foot of the 5 to 10 yalm face, joined at both corners",
+    "D-8": "open cave floor at about 1 yalm, no step or line missing",
+    "E-7": "only the end of the cave's north wall; it follows the height map",
+    "F-7": "north-west corner of the arena on the sheer face; the floor the data has behind it is behind that face and rightly left out",
+    "E-8": "ledge-ta734b leaves an opening at the bench's east end where the bench ends in a steep face; the hall's walls are clean",
+    "F-8": "hall opens into the arena with full width, corners joined; the boulder's foot is closed, its fill is raised as low",
+    "G-7": "north rim follows the foot of the face; clean",
+    "H-7": "north-east corner of the arena, both lines share their end points; clean",
+    "G-8": "open arena floor; the rock at (942, 1064) stands on the 2.5 yalm rock of the height map, the lower one in b1 rightly has no line",
+    "H-8": "the way east opens at full width, corners joined, no line across it",
+    "I-7": "north cleft in pale lines, closed at y 908 where the 10 yalm face stands; the shelf above it is out of reach and rightly left out",
+    "I-8": "ledge-t86df1 runs on the 4 yalm drop and joins both walls; no red arrow, as the unseen wall along x 1112 stops people before it; the ledge behind it is pale",
+    "J-8": "the ledge ends at open air behind a closed pale line; right, as there is no exit (E-01)",
+    "I-9": "south cleft in pale lines, ledge-1 on the drop from -4 to -8 yalms, closed at y 1187 at the foot of the rock",
+    "J-9": "only the south tip of the pale ledge; nothing else to draw",
+    "C-9": "only the cave's south-west wall, on the thin rock face of the height map; clean",
+    "D-9": "south wall of the cave on the face; the ground the data has south of it lies behind the face and is rightly left out",
+    "E-9": "south-west foot of the bench, its two lines meet at (577, 1109); clean, but its top stops being floor once the bench is closed (E-8)",
+    "F-9": "south-west corner of the arena on the face, corners joined; clean",
+    "G-9": "south rim on the thin face of the height map; the floor of the data south of it is behind that face, so rightly left out",
+    "H-9": "south-east corner follows the face to the way east, joined at both ends; clean"
+   },
+   "summary": "A cave, an arena and a pale ledge behind a drop, all closed and in the right place, and easy to read. One thing misleads: the rock bench in E-8 looks open at its east end, where a steep face closes it. The boulder's fill is a small matter of style."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T21:17Z",
+   "reviewed": {
+    "decor.svg": "4cf01ba98374ced5356541aad80bfeec483fccf8",
+    "drawing.svg": "c2525317e39bb1a76c1a4c8ac1e37051cf3919a2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f91a2c5362646715f739271bed28504633325aa9"
+   },
+   "coverage": {
+    "D-7": "unchanged; the cave's north wall is clean",
+    "E-7": "unchanged; clean",
+    "D-8": "unchanged open floor; the darker edge along the bench is the soft edge of the ground",
+    "E-8": "the bench is closed: ledge-ta734b ends on wall-t98467 at (684, 1068), bare paper inside, the hall beside it stays wide open",
+    "F-7": "unchanged; the arena's north-west corner is clean",
+    "G-7": "unchanged; north rim is clean",
+    "F-8": "the boulder now has paper inside and still reads as a rock by its two facet lines; hall mouth and corners unchanged",
+    "G-8": "unchanged but for the boulder's east edge; the small rock keeps its stencil fill, as it should",
+    "D-9": "unchanged; the cave's south wall is clean",
+    "E-9": "the bench's south-west tip has no floor any more, its lines meet at (577, 1109) with no gap",
+    "F-9": "unchanged; south-west corner of the arena is clean",
+    "G-9": "unchanged; south rim is clean"
+   },
+   "summary": "A cave, an arena and a pale ledge behind a drop, all closed and in the right place, and easy to read. Both findings are fixed: the rock bench is closed all round and the boulder has bare paper inside. Nothing new was found."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "E-8/d4",
+   "box": [
+    670,
+    1050,
+    692,
+    1072
+   ],
+   "ids": [
+    "ledge-ta734b",
+    "wall-t98467",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The bench looks open at its east end, but a steep face closes it",
+   "text": "ledge-ta734b stops at (675, 1056), 12 px before wall-t98467, so the bench along the wall looks like a narrow way people can walk into from the east. There is no smooth slope there: in the height map the ground falls from 2.9 to 1.5 yalms between x 676 and 683 at y 1062, about 60 degrees, and it is as steep on every row from y 1057 to 1066; people walk up less than 45. In 3D, seen from (715, 1040) at yaw 245, the bench ends in a flat face with a sharp upper edge (W-05). Right: ledge-ta734b goes on to about (680, 1057) and along the foot of that face to end on wall-t98467 near (683, 1068). With the bench closed all round, nobody gets onto its top, so take the top out of floor-1 (F-05).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right. The upper part of the east end falls about 1 yalm at some 60 degrees on every row; only the low apron at its foot, by the wall, is gentle. I had taken the two together for a slope. ledge-ta734b now runs on along the foot of that face and ends on wall-t98467 at (684, 1068). The bench is closed, and its top is out of floor-1.",
+     "changed": [
+      "ledge-ta734b",
+      "wall-t98467",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-ta734b follows the foot of the steep end face and meets wall-t98467 with no gap; the top is out of floor-1 and shows bare paper"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "F-8/d1",
+   "box": [
+    804,
+    956,
+    836,
+    988
+   ],
+   "ids": [
+    "boulder"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The boulder's outline is filled with the rock colour instead of paper",
+   "text": "The boulder is 11.7 yalms high, nobody gets onto it, and it has a closed outline of its own. F-05 gives a large rock like this bare paper inside; only the small rock stencils keep their own fill, such as rock-south-east. Right: boulder has the class rm-f-paper; the lines of boulder-facets can stay. Also in: F-7, G-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The boulder now has the class rm-f-paper, bare paper inside as F-05 asks. The lines of boulder-facets stay, and rock-south-east keeps the stencil's own fill.",
+     "changed": [
+      "boulder"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "boulder has rm-f-paper up to its outline, no floor or rock colour is left inside, and boulder-facets is whole"
+    }
+   ]
+  }
+ ]
+}

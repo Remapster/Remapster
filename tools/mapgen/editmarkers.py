@@ -115,6 +115,33 @@ def save(bundle, data, state):
     return {FILE if z == zone else os.path.relpath(path(bundle, z), bundle.zone): _moved(texts[z], to[z]).encode('utf-8') for z in to}
 
 
+def carried(bundle, was, now):
+    """{map: {id: (x, y)}} of the markers of this map that stand elsewhere in the text `now` of its zone's file than in `was`, with those of
+    other maps that went along."""
+    number = int(bundle.map.split('/')[1])
+    (old, before), (new, after) = ((e, _of(e, number)) for e in ([e for e, _, _ in _entries(t)] for t in (was, now)))
+    moved = {k: i for k, i in after.items() if k in before and not _same(old[before[k]], new[i])}
+    out = {bundle.map: {k: (new[i]['x'], new[i]['y']) for k, i in moved.items()}} if moved else {}
+    for k, others in twins(bundle, new, moved).items():
+        for key in others:
+            there = zonedata.read(int(key.split('/')[0]), FILE, bundle.repo)
+            out.setdefault(key, {}).update({j: (new[moved[k]]['x'], new[moved[k]]['y']) for j, i in _of(there, int(key.split('/')[1])).items() if _same(there[i], new[moved[k]])})
+    return out
+
+
+def put(was, text, number, places, sent):
+    """The `text` of a zone's file with the markers of a map at these places, {id: (x, y)}; the others stay as they are there. None when one of them
+    is elsewhere than in `was` by somebody else (`sent`: {id: [where it went from here before]}), or markers came or went, which moves the ids."""
+    (old, before), (new, there) = ((e, _of(e, number)) for e in ([e for e, _, _ in _entries(t)] for t in (was, text)))
+    if before.keys() != there.keys():
+        return None
+    for k, at in places.items():
+        e = new[there[k]]
+        if not _same(old[before[k]], e) and [e['x'], e['y']] not in ([*at], *sent.get(k, ())):
+            return None
+    return _moved(text, {there[k]: at for k, at in places.items()})
+
+
 def _same(a, b):
     return all(a.get(k) == b.get(k) for k in ('marker', 'x', 'y'))
 

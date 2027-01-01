@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "54276ad8cc58b4e2b98738eccd433c62e4716e93",
+    "features.geojson": "79243aead8324a1458c67787f91211e470099492",
+    "frame.json": "b2f5381eccb7e62bb4354c7ea03d746106148fab",
+    "trim.json": "af959e2a51d7e1509ae07e021d027e1c54b3d663",
+    "walkable.geojson": "04ff8807936c7180d1d21820ad2df14728aada09"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "unseen-wall",
+   "text": "The slanting wall at the south end of the chamber (wall-1) is an unseen wall from stops.geojson: people coming from the northeast are stopped here, on open snow, about 3 yalms before the lip of the crevasse. The floor looks the same on both sides. No one-way arrow belongs here: nobody is known to get onto the south side.",
+   "applies_to": {
+    "box": [
+     1250,
+     1340,
+     1366,
+     1440
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "beyond-unseen-wall",
+   "meant": true,
+   "text": "The snow round the crevasse, south of the unseen wall, is floor nobody reaches: drawn with data-unreached, so with paler lines. The island here is meant.",
+   "applies_to": {
+    "box": [
+     1040,
+     1340,
+     1390,
+     1630
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crevasse-pit",
+   "text": "The crevasse is a pit (W-12), not a hole: its bottom is black in the game, 7 to 10 yalms down, and the unseen wall keeps people out. The floor data has ground on the bottom, and reachable.geojson counts part of it as reached; that data does not know the unseen wall. The rim is drawn at the top of its sides. It is one crevasse from end to end; the outline follows the geometry under the overhanging rock in the west.",
+   "applies_to": {
+    "feature": "wall-t5efb7"
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crevasse-seen",
+   "text": "Please check in the game whether people are stopped on the snow before the crevasse at about (1306, 1378), and whether anybody can get down into it. If they can, the crevasse is a hole or lower floor, and the slanting wall goes.",
+   "applies_to": {
+    "box": [
+     1240,
+     1340,
+     1390,
+     1480
+    ]
+   },
+   "for": [
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-past-exit",
+   "text": "The tunnel goes on for a long way west and north behind exit z064, to (512, 384). By E-02 only 85 px of it is drawn, as the fading way past the exit. The drops that svgq finish lists west of x = 785 lie on the part left out.",
+   "applies_to": {
+    "box": [
+     440,
+     380,
+     785,
+     710
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-ledge",
+   "text": "ledge-1 is a steep bank of about 2 yalms with a narrow shelf above it. Its north end is open on purpose: there the shelf runs smoothly into the main floor. People can get back up round that end, so it needs no arrow.",
+   "applies_to": {
+    "feature": "ledge-1"
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-shelves",
+   "text": "The bends of the tunnel wall run along the front of rock shelves 1 to 3 yalms high at its foot. The floor data has patches on top of them; they are left as bare land outside the wall (F-05). So are the snow ledge at (1195, 1420) and the scraps of rock at (940, 1560) and (1000, 1560).",
+   "applies_to": {
+    "box": [
+     1000,
+     560,
+     1610,
+     1440
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "54276ad8cc58b4e2b98738eccd433c62e4716e93",
+    "features.geojson": "79243aead8324a1458c67787f91211e470099492",
+    "frame.json": "b2f5381eccb7e62bb4354c7ea03d746106148fab",
+    "trim.json": "af959e2a51d7e1509ae07e021d027e1c54b3d663",
+    "walkable.geojson": "04ff8807936c7180d1d21820ad2df14728aada09"
+   },
+   "outputs": {
+    "drawing.svg": "a8fd2297af3288803c9b5cea68a03859b71af7b9"
+   }
+  }
+ ]
+}

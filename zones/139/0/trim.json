@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the cave from Yughott Grotto, the arena on the peak and the ledge round its pond",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave's ceiling and the rock over its mouth"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      257.4,
+      247.8,
+      280.1,
+      253.7
+     ],
+     "h": [
+      46.15,
+      48.45
+     ],
+     "why": "the flat top of the rock lip over the cave mouth, 8 yalms up a cliff face; no bridge, nobody gets onto it"
+    }
+   ]
+  }
+ ]
+}

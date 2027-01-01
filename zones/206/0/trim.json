@@ -1,0 +1,22 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "hall",
+   "why": "the whole map in one picture: the corridor where people arrive, the round chamber it leads to, and the hall west of the shut gate, which nobody walks. The name is from the first round and stays, since the wall lines take their ids from it",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "ceilings of corridor, chamber and hall, and the rock that leans in from about 2 yalms over the floor"
+    }
+   ]
+  }
+ ]
+}

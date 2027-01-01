@@ -1,7 +1,7 @@
 alternate 90/0 of 109/0, layout 1
 drawing.svg   from 5447568196027975d2f6d3c88c25e9eeb2bfd017 gives 0f868092cae8a200134658821672497e40d8c66c
-decor.svg     from b77b199920c769ccf08589e8b0f758a2dc5a4ed6 gives fb203e233c6190284653357c050d536a86865f2a
-labels.json   from aa02dcbb3c1dcf757b54d9a35395c8edcd8a226b
+decor.svg     from b77b199920c769ccf08589e8b0f758a2dc5a4ed6 gives a81ab00024e670b7bae23439ff3651396cf3e2be
+labels.json   from bdc62ba3fa5029d0cf46c46125ef5a81d8fa4d7a
 --- 109/0/drawing.svg
 +++ 90/0/drawing.svg
 @@ -259,7 +259,87 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
@@ -784,7 +784,7 @@ labels.json   from aa02dcbb3c1dcf757b54d9a35395c8edcd8a226b
  </g>
 --- 109/0/decor.svg
 +++ 90/0/decor.svg
-@@ -447,6 +447,51 @@ <path id="road.southwest" data-layer="decorations" class="rm-f-road" d="
+@@ -447,6 +447,66 @@ <path id="road.southwest" data-layer="decorations" class="rm-f-road" d="
  L795,1283
  Z
  "/>
@@ -833,10 +833,25 @@ labels.json   from aa02dcbb3c1dcf757b54d9a35395c8edcd8a226b
 +L1077,561
 +Z
 +"/>
++<path id="road.southwest-bay" data-layer="decorations" class="rm-f-road" d="
++M813,1339
++L811,1360
++L812,1363
++L815,1364
++L818,1363
++L819,1360
++L821,1341
++L829,1317
++L829,1314
++L826,1312
++L823,1312
++L821,1315
++Z
++"/>
  <path id="water.hoaxmarsh" data-layer="water" class="rm-f-pond" d="
  M683,627
  L675,621
-@@ -769,13 +814,76 @@ <path id="water.outpost-pool-edge" data-layer="decorations" class="rm-s-water_ed
+@@ -769,13 +829,76 @@ <path id="water.outpost-pool-edge" data-layer="decorations" class="rm-s-water_ed
  Q1365,786 1365,785.5
  L1365,785
  "/>
@@ -897,8 +912,8 @@ labels.json   from aa02dcbb3c1dcf757b54d9a35395c8edcd8a226b
 +L722,703
 +Z
 +"/>
-+<circle id="boulder.north-way-1" data-layer="decorations" class="rm-f-rock rm-s-decoration" cx="998" cy="654.5" r="3"/>
-+<circle id="boulder.north-way-2" data-layer="decorations" class="rm-f-rock rm-s-decoration" cx="999" cy="660.5" r="3"/>
++<circle id="boulder.north-way-1" data-layer="decorations" class="rm-f-rock rm-s-decoration" cx="998" cy="657.5" r="2"/>
++<circle id="boulder.north-way-2" data-layer="decorations" class="rm-f-rock rm-s-decoration" cx="1002" cy="658.5" r="1.5"/>
  </g>
  <g id="outpost" data-name="Outpost">
 -<path id="outpost.house" data-layer="landmarks" class="rm-f-paper" d="

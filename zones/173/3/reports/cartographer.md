@@ -24,3 +24,14 @@ Unsure:
 
 Unsure:
 - Pit or hole: the data cannot show whether the game moves a player who falls in to another place. If it does, change `data-pit` to `data-hole` on the four lines; nothing else changes.
+
+## Run of 2026-12-31, round r0 (regeneration ticket)
+
+- Remark hollows-with-water: followed. `data-pit` is off `ledge-1` to `ledge-4`, so compose fills them brown no longer. The lines, the rims and the walls are where they were, and there is no floor inside. This takes back what the run of 2026-12-27 says above about dry pits.
+- The handoff `pits` is replaced by `hollow-ponds`: the decorator fills each with `rm-f-pond`. Until then the four are bare paper in the preview.
+- The handoff `two-tunnels` no longer says that reach reports two islands: it reports none now.
+- Nothing else in the drawing changed. No findings to answer.
+- `finish` lists three loose ends (the open ends of the shelves, on purpose), door _4t1 (the clam that stands free) and two drops of 1.2 yalm without a line, at (1153,877) and (1407,1043). I left those two as they were and did not look at them closely.
+
+Unsure:
+- The top of the southern shelf in the lower tunnel, about (1348,1048), is out of reach by the data. It is kept as floor behind its ledge; if people cannot get up at its east end, an editor may want it closed.

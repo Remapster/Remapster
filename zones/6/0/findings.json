@@ -1,0 +1,111 @@
+{
+ "format": "remapster-findings/2",
+ "map": "6/0",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:56Z",
+   "reviewed": {
+    "decor.svg": "2814ea70329ebf1c1a0ca8227119720cd2d31318",
+    "drawing.svg": "fd5cc5abc9fbebe4d22ef8d26daca7ecc82e7175",
+    "labels.json": "89057915113e9e57e6472508fe87e2d71973a12d",
+    "map.svg": "64b4435d6a31a69ebccf691bec408e29bbb46e14"
+   },
+   "coverage": {
+    "D-3": "only the north-west corner of the pit wall-30; it follows the edge in the height map, clean",
+    "E-3": "north rim of the pit wall-30 on the edge of the data, clean",
+    "D-4": "west end of the pit, closed, on the edge of the data, clean",
+    "E-4": "south rim of the pit on the edge of the data, fill reaches the line, clean",
+    "F-3": "north rim of the pit wall-30 on the crevasse's edge; the snow shelf beside it (-9 yalm, out of reach) is bare paper, right by F-05",
+    "F-4": "both rims of the pit on the crevasse's edge, fill whole; the 3.3 yalm face of the brief is the pit's own bank, no line needed inside",
+    "G-4": "pit rim on the edge of the crevasse, the 3D view shows it black; the north-east shelf is out of reach and bare; wall-1 meets the rim",
+    "H-4": "cave wall-1 on the floor's edge; ledge-1 starts in this cell too far east, see the finding",
+    "G-5": "pit closed at the south-east, wall-8 joins it; the unseen wall 3 yalms before the rim needs no line, the pit already shuts the way",
+    "H-5": "ledge-1 is a real step of 1.3 to 2 yalms between x 984 and 996; its south end tapers where the ground becomes a slope under 40 degrees, so lint's loose end is right; its north end is off, see the finding; walls clean",
+    "G-6": "only a corner of the west wall on the floor's edge, clean",
+    "H-6": "both tunnel walls at the foot of the rock; the rock shelf at c3/d3 is left bare, right; clean",
+    "I-6": "east wall at the foot of the rock face; clean",
+    "H-7": "west wall on the floor's edge; clean",
+    "I-7": "east wall at the foot of a rock shelf 2 yalms up, steep on every side in the height map, so bare paper is right; clean",
+    "H-8": "west wall passes the foot of the rock shelf at d1 and follows the bay at c4; ice plants rightly left out; clean",
+    "I-8": "east wall on the floor's edge, the bank at a4 left out; clean",
+    "H-9": "west wall at the foot of the shelf at c2/c3; clean",
+    "I-9": "wall-2 runs straight for 36 px along the foot of the rock, as the data has it; clean",
+    "H-10": "west wall at the foot of the shelf at d4 (about 1.5 yalms up); clean",
+    "I-10": "east wall on the floor's edge; clean",
+    "H-11": "west wall right; the mound at d3/d4 is a slope of about 1 yalm in 8 px, so no line is needed",
+    "I-11": "walls follow the bend; a step of 1.2 to 1.5 yalms at c3 before the east wall has no ledge, see the finding",
+    "J-11": "north wall right, cut at zone line z060 and open there; past it solid sides that fade (E-02, a cave)",
+    "J-12": "south wall on the floor's edge, open at the exit; clean",
+    "I-12": "south wall right; the mound at c1/d1 is about 0.8 yalm, no line needed",
+    "K-11": "the way fades out past the exit; the arrow starts within the width of the way, clear of lines and text; the name stands beside it",
+    "K-12": "only the fading end of the way; the tunnel's bend beyond is left out, right by E-02"
+   },
+   "summary": "The map reads well: one tunnel from the exit to Uleguerand Range up to a cave that ends at a crevasse nobody can enter. The walls follow the data, and the exit, its name and the pit are right. Two low findings on small steps in the ground are left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-4/a4",
+   "box": [
+    970,
+    550,
+    998,
+    590
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The north end of ledge-1 runs up to 18 px east of the real step",
+   "text": "North of y 584 ledge-1 goes straight up x 992 into wall-1. In the height map the step bends to the north-west there: at y 576 it lies at x 986 (-7.4 to -6.1 yalm within 4 px), at y 568 at x 978, at y 560 at x 974 (-7.4 to -6.1), and at y 552 it has become a slope. The strip between it and wall-1 is about 2 yalms higher than the cave floor, but the map shows it as part of that floor. Right: from (992,612) north to about (991,584), then along the step by (984,574) and (975,563) to an open end near (973,553). The part south of y 612 is right and stays. Also in: H-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "I-11/c3",
+   "box": [
+    1144,
+    1394,
+    1170,
+    1430
+   ],
+   "ids": [
+    "wall-3"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The step in front of wall-3 at the bend has no ledge",
+   "text": "A rock shelf runs along the foot of wall-3 on the inner side of the bend, about 14 to 16 px wide. Its edge is a sharp step of 1.2 to 1.5 yalms: at y 1400 from -13.6 (x 1144) to -12.4 (x 1148), at y 1416 from -14.9 (x 1148) to -13.4 (x 1156), at y 1420 from -14.9 (x 1156) to -13.6 (x 1160). The 3D view from (1120,1420) to the east shows it as a clear edge. By W-05 a shelf wider than 10 px has its ledge. Right: one ledge line from about (1146,1396) by (1149,1410) to (1165,1427), with both ends open, as the ground is a slope to the north and south of it; wall-3 stays. No red arrow, as people can walk round (E-09).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

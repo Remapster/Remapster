@@ -1,0 +1,48 @@
+{
+ "format": "remapster-findings/2",
+ "map": "163/102",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:59Z",
+   "reviewed": {
+    "decor.svg": "04c2eeeceeaa9067d956308c6254f7b18f53c17d",
+    "drawing.svg": "1933da8251b6344238044e63348b1e7c9a048126",
+    "labels.json": "8fb7051374ec4ac53058a892b1e46818a2b7d733",
+    "map.svg": "8ae5c8faf0a61f95e496c8314d9f9143c8ae7a76"
+   },
+   "coverage": {
+    "C-4": "wall-1 begins at the corner with the closing wall, joined; follows the edge of the texture map",
+    "D-4": "wall-1 runs on along the tunnel's north side, clean",
+    "C-5": "the north-west tunnel is closed by a wall where the ground ends and the data has no exit (E-01); corners joined",
+    "D-5": "both sides of the tunnel follow the texture map, floor up to the line",
+    "E-5": "wall-1 turns from tunnel to chamber as in the texture map; west half of pillar wall-13 closed, bare paper inside",
+    "F-5": "the chamber's north rim is one clean line; pillars wall-13 and wall-17 closed, people can walk round them",
+    "E-6": "two west pillars, wall-16 and wall-tae1a4, closed and free of the rim; open floor between",
+    "F-6": "middle of the chamber: plain floor, as the height map is flat here",
+    "G-5": "a short piece of the chamber's north-east rim, clean",
+    "G-6": "wall-1 follows the east rim; pillars wall-tb6047 and wall-14 closed, with a way between them and the rim",
+    "D-6": "only the outermost bulge of the chamber's west rim, clean",
+    "E-7": "wall-2 follows the south-west rim; pillar wall-15 stands clear of it",
+    "F-7": "pillar wall-11 closed; wall-2 turns from the chamber into the south tunnel, whose mouth is open",
+    "G-7": "wall-1 bends in at the chamber's mouth as in the texture map, way open and wide",
+    "F-8": "only the corner of wall-2, clean",
+    "G-8": "both sides of the south tunnel follow the texture map, about 95 px apart",
+    "G-9": "gate _4j0 open, about 35 px, as wide as the two leaves between the rock stacks in 3D and in the height map; the walls the doors check calls across are the stacks, which cover the ends of the door's box",
+    "H-9": "bare paper, only wall-t2da03's corner at the edge",
+    "G-10": "hall floor, plain and even; way to the gate open",
+    "H-10": "wall-t0457f and wall-3 join; the way to the exit is open over its full width, floor-2 goes on without a seam",
+    "F-10": "wall-4 meets wall-t1f4e5 without a gap and follows the hall's west side",
+    "F-11": "wall-4 follows the south-west side of the hall, clean",
+    "G-11": "wall-4 closes the hall in the south as in the texture map. The low rock mound at (962, 1350), also in H-11, is about 1.3 yalm over the floor on its steep west side and runs level into the floor in the south-east: a low mound, no outline (W-08)",
+    "I-10": "the way past the exit is open and fades out; the arrow starts where it ends and lies clear; its solid sides are right in a cave (E-02)",
+    "I-11": "the south side of the way past the exit goes on from wall-4 and fades out",
+    "H-11": "wall-4 leads from the hall into the exit tunnel as in the texture map, clean"
+   },
+   "summary": "The map shows the round chamber with its eight pillars, both tunnels, the gate and the hall, true to the texture and height maps. The way from Den of Rancor to the chamber is open and easy to follow, and the one exit has its arrow and name. Nothing to fix."
+  }
+ ],
+ "findings": []
+}

@@ -1,0 +1,246 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (tower 0.988; all floor 0.988); marked not floor, in none of these shares: 7485.4 m.u.² of reached floor: tower.ops[2] 4445.4 (top of the dome over the beds: a roof with no way up); tower.ops[3] 532.5 (top of the light over the middle of the hall, 21 yalms up; nothing is drawn there); tower.ops[4] 84.5 (tops of the four stone half domes at the outer ends of the bridges); tower.ops[5] 2284.8 (crest of the outer wall, 45 yalms up; the ramp ends at 41 yalms); tower.ops[6] 138.2 (ledges inside the wall over the stairs that come up from the ground floor: closed on all sides, no way in); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "789202166fc3ec4a3f813e49db3bda94444cee0e",
+    "walkable.geojson": "6629a6a767b50da23fceb0c8c39e4ba54bd43a56"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, tower, shows the whole map. Main hall at 25.5 to 26.2 yalms; the ramp in the east goes down to 21, the ramp from the north round the west goes up to 41. The zone has no game map for it, so nothing can be compared.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Taken away: the round canopy with the light over the middle of the hall (38 to 41 yalms) and the stone dome over the alcove with the beds (29 to 36 yalms). Both hang over walkable floor, and nobody can stand on them.",
+   "applies_to": {
+    "box": [
+     221,
+     199,
+     358,
+     342
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bed-alcove",
+   "text": "Alcove with three beds, a round table and curtains. It is open to the hall: its edge is a low wall, 1 yalm high, with a gap in the middle near (288, 268) and open ends at the outer wall near (289, 205) and (351, 255). The traced lines miss the two curved pieces of this wall beside the gap; take them from the height map. The step at 0.2 yalm round the alcove is no wall.",
+   "applies_to": {
+    "box": [
+     277,
+     198,
+     360,
+     277
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "room-427",
+   "text": "Room 427 in the data is only furniture: four round mats and the pedestal in the middle of the hall, the round table and the three beds in the alcove. There is no room there with walls or a door: draw no outline for it.",
+   "applies_to": {
+    "box": [
+     237,
+     207,
+     345,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "water-ring",
+   "text": "The six dark fields between the bridges lie 1 yalm lower, at 25 yalms, and the data has deep water in them. The pictures show bare dark stone there. The bridges and the middle of the hall stand over them.",
+   "applies_to": {
+    "box": [
+     167,
+     219,
+     344,
+     395
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ground-floor-roofs",
+   "text": "No floor of this map: the plain arc north of the outer wall (20 yalms) and the arc in the south-west between the end of the ramp and the slab (20 to 23 yalms). They are roofs of 242/102. The traced lines round them can go. They stay in the pictures because lines ran across the hall when they were removed.",
+   "applies_to": {
+    "box": [
+     176,
+     178,
+     315,
+     418
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramp-ends",
+   "text": "Both ramps are cut off straight where the next map begins, and there is no wall there. East ramp: goes on down to 242/102 past the edge from (320, 371) to (337, 388). West ramp: goes on up to 242/104 past the edge from (177, 387) to (192, 371). Both have steps.",
+   "applies_to": {
+    "box": [
+     142,
+     192,
+     372,
+     390
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "line-at-ramp-head",
+   "text": "The traced line straight across from (345, 307) to (371, 307) is no wall: it is the top step of the east ramp, open to the hall. The lines across the cut ends of both ramps are no walls either.",
+   "applies_to": {
+    "box": [
+     343,
+     303,
+     373,
+     311
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "upper-landing",
+   "text": "The grey slab at 45 yalms is the top landing of the west ramp. The stretch of ramp that joins it to this map belongs to 242/104, so here it stands alone. It is best left to 242/104.",
+   "applies_to": {
+    "box": [
+     238,
+     396,
+     257,
+     422
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-wedge",
+   "text": "The wedge south of the hall is the inside of the wall over the stairs from 242/102, cut open at 30 yalms. It is neither floor nor a way, and its lines can go.",
+   "applies_to": {
+    "box": [
+     274,
+     389,
+     303,
+     418
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stone-half-domes",
+   "text": "Four bridges (north-west, west, south-west, south) end at a solid stone half dome against the wall, 4 yalms high. In the pictures there is no opening in it. The bridge in the south-east has none.",
+   "applies_to": {
+    "box": [
+     167,
+     241,
+     262,
+     396
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "inner-wall-recesses",
+   "text": "The two frames on the inner side of the west ramp, near (170, 277) and (170, 341), and the one near (222, 391) are recesses high in the hall's wall, below or beside the ramp. They are no rooms and no ways; the wall of the ramp runs on past them.",
+   "applies_to": {
+    "box": [
+     164,
+     261,
+     233,
+     398
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "789202166fc3ec4a3f813e49db3bda94444cee0e",
+    "walkable.geojson": "6629a6a767b50da23fceb0c8c39e4ba54bd43a56"
+   },
+   "outputs": {
+    "trim.json": "d3a5a83c0e573175e732bc24da3b923d473ada80"
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # The map editor
 
-Change the labels, stencils and shapes of a finished map by hand, in your browser, and write remarks on it for the agents that draw the maps. Everything runs on your own computer. Nothing reaches the others until you send it with git.
+Change the labels, stencils and shapes of a finished map by hand, in your browser, and write remarks on it for the agents that draw the maps. Everything runs on your own computer. Nothing reaches the others until you send it.
 
 You need a GitHub account that can see this repository, and about 2 GB of free disk space. You do not need the game or Claude.
 
@@ -120,7 +120,20 @@ Walls and floors cannot be changed here: write a [remark](#remarks). Water lies 
 
 If other things on the map look a little different afterwards, such as the colour of a wall, the map was older than the current style. That is meant to happen.
 
-**4. Send it.** One pull request can hold as many maps as you like. Choose a new name for the branch each time, without spaces, here `labels-jeuno`:
+**4. Send it.** **Send** at the top lists the maps that you saved and did not commit. Tick those that should go, and press **Send 3 maps**. They become one pull request, whatever branch you are on, and all else stays on your computer as it is: other maps, drafts, your branch.
+
+- The first time it asks for your name on GitHub, the one in `github.com/<name>`. The pull request gets that name and GitHub's no-reply address, never your real one.
+- Your browser then opens GitHub's page for the new pull request, already filled in, with the label `mapgen-pr`. Look at your maps further down, then click **Create pull request**. That click is the only thing left to do.
+- *Not composed* means that the picture of the map is still the old one: open it and press Save and compose. A map with remarks or moved markers alone needs none.
+- A map that somebody else changed on GitHub since you last got the newest maps is not sent, so that nobody's work is lost. The message names it.
+- Something went wrong? Press Send again. The same maps are always the same pull request, never two.
+- Changed a map again after you sent it? Send it again. If the first pull request is not merged yet, this makes a second one: write in the first that it can be closed.
+
+**5. Afterwards.** When your pull request is merged, `git add zones`, then `git pull`. Git needs the first line because the files that come in are in your folder already. Maps you have not sent yet stay as they are.
+
+### Send it by hand
+
+The same with git. Choose a new name for the branch each time, without spaces, here `labels-jeuno`:
 
 ```
 git switch -c labels-jeuno
@@ -140,7 +153,7 @@ The last line prints the address of the pull request. Open it and look at your m
 
 **The label `mapgen-pr` matters.** Without it, GitHub opens a ticket for each of your maps when the pull request is merged, and an agent then goes over them again. With it, only a map with a new remark gets one. Forgotten? Before the merge: `gh pr edit --add-label mapgen-pr`.
 
-**5. Afterwards.** `git switch master`, and begin again at 1. To add something to a pull request that is not merged yet:
+Afterwards `git switch master`, and begin again at 1. To add something to a pull request that is not merged yet:
 
 ```
 git switch labels-jeuno
@@ -158,7 +171,7 @@ Walls and floors cannot be changed in the editor. A remark tells the agent that 
 
 **3. Save.** Remarks need no composing.
 
-**4. Send them** together with your labels, in the same pull request and with the label `mapgen-pr`, as above. When it is merged, GitHub opens a ticket for each map with a new remark, and an agent takes it from there. The labels you placed stay where they are.
+**4. Send them** together with your labels, in the same pull request, as above. When it is merged, GitHub opens a ticket for each map with a new remark, and an agent takes it from there. The labels you placed stay where they are.
 
 ## When something goes wrong
 
@@ -171,7 +184,9 @@ Walls and floors cannot be changed in the editor. A remark tells the agent that 
 | The page says that the server is gone | Double click `Map editor` again. Your tabs and drafts come back |
 | uv finds no Python 3.13 | It is too old: `winget upgrade --id astral-sh.uv -e` |
 | Letters on the map look wrong | `.\mg.cmd install fonts --force`, on Linux `./mg install fonts --force`, then start the editor again |
-| `git pull` says that your changes `would be overwritten` | Somebody changed a map that you saved and have not sent. Do step 4 first, then ask in the pull request |
+| Send says that GitHub did not let git in | `git push --dry-run` in the folder asks you to sign in. The account has to be one that can write to this repository. Then send again |
+| Send says that a map was changed on GitHub since your copy | Somebody else worked on it too. Ask Akaden before you do anything with that map. The others can go: take the tick off this one |
+| `git pull` says that your changes `would be overwritten` | Was your pull request just merged? `git add zones`, then `git pull` again. If it still says so, you changed a map again after you sent it: send that one too, and pull after its merge. Otherwise somebody else changed a map that you saved: ask Akaden |
 | The pull request says `This branch has conflicts` | The same map changed on both sides. Write that in the pull request and leave it to Akaden. Your work is safe there |
 | You want to drop what you saved for a map | `git restore --staged --worktree zones/246/0` (zone 246, map 0) brings back the files as they were last committed. **This cannot be undone** |
 

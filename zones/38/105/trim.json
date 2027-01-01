@@ -1,0 +1,5 @@
+{"format":"remapster-trim/2","trims":[{"name":"ground","why":"the four fields, all on one level: the whole map","target":[{"source":"main","level":0}],"ops":[
+{"op":"cut","h":12,"why":"the painted island pictures 20 and 40 yalms up and their pillars, which hang over the fields: backdrop, no floor"},
+{"op":"drop","box":[0,0,512,512],"h":[-60,-3],"why":"the same backdrop 7 to 40 yalms below the fields: flat pictures and pillars, no floor of this map; left in, they read as land joined to the fields"},
+{"op":"drop","names":["_m_w3aa_h","_m_w3ha_h","_m_w3hc_h","m_w3a_h","m_w3b_h","m_w3c_h"],"why":"trees: the crowns hide the ground under them"},
+{"op":"notfloor","box":[0,0,512,512],"h":[2.5,12],"why":"the ground is flat and under 2 yalms high; what is higher is the tops of trees, bones, mounds and the four ruined arches"}]}]}

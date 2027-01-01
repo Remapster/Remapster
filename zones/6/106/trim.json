@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the one way of this map: the cave from its open mouth in the south to the ice and the crevasse in the north",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock roof over the cave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      221.7,
+      370.3,
+      227.9,
+      378.7
+     ],
+     "h": [
+      8.4,
+      10.7
+     ],
+     "why": "the outer side of the cave roof, about 6 yalm over the walked floor and with nothing over it (P15): it lies outside the cave, nobody gets onto it"
+    }
+   ]
+  }
+ ]
+}

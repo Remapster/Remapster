@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (ground 0.997; all floor 0.997); marked not floor, in none of these shares: 52.7 m.u.² of reached floor: ground.ops[3] 52.7 (the 16 level-1 pieces: tops of ruined walls and of the five small square ruins, 5.9 to 11.3 yalms up, with no way onto them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4e04df8438d91d06ade4c61cc68dc1ce58326091",
+    "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+    "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "five-grounds",
+   "text": "The map is five separate grounds that float in the air. No floor joins them. Each has a natural edge where the ground ends in the air: the land outside is empty, not a cliff face or water. The two holes, in the north-west and the south-east ground, are real: the ground is missing there.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "sheets-removed",
+   "text": "Removed: the floating sheets of ground about 20 and 40 yalms over and under the floor, with their columns and blue lights, and the low sheets 10 to 13 yalms over the south-east ground. The data has no floor on any of them. There is no game map of this map to compare with.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "moss-lines",
+   "text": "The wall lines on open ground in the north-west, north-east and west grounds lie round flat patches of green moss under bare trees. In the 3D pictures looked at (two groups) there is no step or wall there. They look like stray lines.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ruin",
+   "text": "A ruined brick building without a roof stands on the south ground, and a corner of another south-east of it. Their walls are real and stand in the picture. The dark patches beside them are paving or stain on level ground, not walls or pits. The preview lines there partly follow the patches: take the walls from the picture and barriers.geojson.",
+   "applies_to": {
+    "box": [
+     262,
+     350,
+     283,
+     391
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-ruins",
+   "text": "Five small square ruins, one on each ground, at about (184,164), (296,116), (200,228), (312,228) and (248,340) in map units: a low step of half a yalm with four broken pillars. The step is floor. The preview gives them no line.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-tops",
+   "text": "The 16 pieces of level 1 are the tops of the ruined walls and of the five small ruins, 5.9 to 11.3 yalms up. They are marked as not floor, so this map needs no upper level.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "markers-off-floor",
+   "text": "The four memory receptacles and the chest in the brief have positions where this map has no floor: in map units (242.5,372.8), (182.8,232.3), (162.8,152.5), (303.5,92.8) and (322.3,232.3). Each lies beside a ground, not at its small ruin. Their positions look wrong, or are not meant for this map: draw no floor to hold them until that is settled.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "4e04df8438d91d06ade4c61cc68dc1ce58326091",
+    "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+    "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+   },
+   "outputs": {
+    "trim.json": "3c399da7d5d0146a8e50e57614ad14bfa4beff34"
+   }
+  }
+ ]
+}

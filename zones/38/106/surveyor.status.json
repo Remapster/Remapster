@@ -1,0 +1,106 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (ground 0.996; all floor 0.996); marked not floor, in none of these shares: 569.1 m.u.² of reached floor: ground.ops[0] 121.8 (three windmills and five round towers: their ledges, insides and roofs cannot be reached, as no door is seen); ground.ops[1] 17.2 (branches of dead trees); ground.ops[2] 96.5 (wooden scaffolds at 3.5 to 4.7 yalms with only a ladder, and the crates and barrels on and beside them); ground.ops[3] 306 (tops of single rocks, too steep to climb); ground.ops[4] 19.6 (tops of the pillars round the four stone platforms); ground.ops[5] 45.6 (sails of the three windmills, 12 to 18 yalms up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "bdbb530ca5ae8ef22a8927492b2535a88ff57e67",
+    "frame.json": "3f8a847463172d86adba6b59b36a98335b463986",
+    "walkable.geojson": "76908cbd7f6a13d4464fd2bcdb1cf546e4ba1160"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "four-areas",
+   "text": "The map is four separate pieces of ground with nothing walkable between them. The other ground in the picture, with pale blue lights and pillars, lies 20 to 40 yalms higher or lower and is scenery: draw nothing there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "towers-cut",
+   "text": "Three windmills (map units 139,200; 384,273; 350,258) and five round towers (107,227; 206,325; 212,332; 252,354; 368,328) are cut about 3.5 yalms up, with sails and roofs gone, as those hide ground. The windmills and the towers at 252,354 and 368,328 show their base as a ring. The other three are ragged and hardly show in the picture; the 3D view shows them. They are solid things on the floor, and landmarks.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "scaffolds-cut",
+   "text": "Wooden scaffolds beside the towers, decks 3.5 to 4.7 yalms up with only a ladder, are removed with the crates on them. The floor levels L1 and L2 of the brief are these decks, tower roofs, sails, rock tops, dead trees and pillar tops: none is a bridge or an upper floor to draw.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "litter-lines",
+   "text": "The stepped wall lines inside the areas, at about 142,199, 356,253, 387,280, 393,301, 365,325 and 112,228, are the edges of flat patches of leaves on the ground. There is no wall. The small closed lines are rocks.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gate-platforms",
+   "text": "Each area has one square stone platform, half a yalm high, with four broken pillars at its corners: 160,184; 304,160; 400,256; 232,304. It is laid floor on natural ground, and people walk on it.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hole-k8",
+   "text": "The hole in the ground at 364,268 is real: open air with nothing drawn in it, not a missing piece.",
+   "applies_to": {
+    "box": [
+     356,
+     261,
+     372,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "bdbb530ca5ae8ef22a8927492b2535a88ff57e67",
+    "frame.json": "3f8a847463172d86adba6b59b36a98335b463986",
+    "walkable.geojson": "76908cbd7f6a13d4464fd2bcdb1cf546e4ba1160"
+   },
+   "outputs": {
+    "trim.json": "521a1cd15e431f2119ee24948da25e8e4b8339a6"
+   }
+  }
+ ]
+}

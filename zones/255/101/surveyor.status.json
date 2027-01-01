@@ -1,0 +1,167 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "agent-out refused the attempt: extract cover fails (arena 0.000)",
+   "failed": {
+    "id": "surveyor-failure-1",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim arena shows 0.000 of its floor (goal 0.98)",
+     "cover: all trims show 0.000 of the floor (goal 0.98)"
+    ],
+    "outputs": "22f7d3bd0e7ab539"
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "agent-out refused the attempt: extract cover fails (arena 0.000)",
+   "failed": {
+    "id": "surveyor-failure-2",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim arena shows 0.000 of its floor (goal 0.98)",
+     "cover: all trims show 0.000 of the floor (goal 0.98)"
+    ],
+    "outputs": "22f7d3bd0e7ab539"
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "agent-out refused the attempt: extract cover fails (arena 0.000)",
+   "failed": {
+    "id": "surveyor-failure-3",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim arena shows 0.000 of its floor (goal 0.98)",
+     "cover: all trims show 0.000 of the floor (goal 0.98)"
+    ],
+    "outputs": "22f7d3bd0e7ab539"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-31",
+   "what": "accepted by remy with 2 errors (surveyor-failure-3): The game draws no arena floor here; it is the flat floor for walking alone, as in 36/101. No trim can change that, so the cover does not count.; took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a5a95b8fa138d08ec1221711d2c4669ccac4f102",
+    "walkable.geojson": "2d1c212641e3caa75f0a6aa8ca3e0f2365175672"
+   },
+   "accepted": {
+    "stage": "surveyor",
+    "failure": "surveyor-failure-3",
+    "loop": 1,
+    "by": "remy",
+    "at": "2026-12-31",
+    "why": "The game draws no arena floor here; it is the flat floor for walking alone, as in 36/101. No trim can change that, so the cover does not count.",
+    "errors": [
+     "cover: trim arena shows 0.000 of its floor (goal 0.98)",
+     "cover: all trims show 0.000 of the floor (goal 0.98)"
+    ]
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "accepted": [
+  {
+   "stage": "surveyor",
+   "failure": "surveyor-failure-3",
+   "loop": 1,
+   "by": "remy",
+   "at": "2026-12-31",
+   "why": "The game draws no arena floor here; it is the flat floor for walking alone, as in 36/101. No trim can change that, so the cover does not count.",
+   "errors": [
+    "cover: trim arena shows 0.000 of its floor (goal 0.98)",
+    "cover: all trims show 0.000 of the floor (goal 0.98)"
+   ]
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arena-not-drawn",
+   "text": "The only floor is one flat round arena at height 0. The game's data has it as invisible collision floor only: no mesh is drawn on it, so the texture and height pictures are empty there. The empty middle is the arena, not a hole. Take its shape from walkable.geojson, not from the pictures. They cannot tell whether the floor is laid or natural.",
+   "applies_to": {
+    "box": [
+     136,
+     136,
+     376,
+     376
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-rim",
+   "text": "The wall lines have none for the rim. By the walkable floor it is a circle, centre 1024,1024 px, radius about 480 px (40 yalm). The edge in walkable.geojson has notches up to about 35 px deep, at regular angles. Narrow strips at height 6 (listed in the brief under Floor no path reaches) lie along the edge; they look like the top of an unseen wall. So the notches are probably that wall's thickness, not shapes to draw; nothing visible confirms it. The data has no exit, so the rim is closed (T-06).",
+   "applies_to": {
+    "box": [
+     136,
+     136,
+     376,
+     376
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "backdrop",
+   "text": "Everything the pictures do show is backdrop outside the arena: dark floating rocks, and in the north-west a pale round city about 94 to 117 yalm below, whose straight edges are where its mesh ends. All 24 previewed wall lines lie on this backdrop and none on the arena: cut them all. Nobody reaches any of it, and there is no game map that draws it. The trim leaves it in because it hides no floor.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cover-cannot-pass",
+   "text": "extract cover reports passed: False, and no trim can change that. All 44566.9 square map units of target floor are bare (nothing drawn there even untrimmed) and are left out of the shares, which leaves 0 of 0. extract bare suggests a scenery operation over the arena; it was not used, because this is the real floor of the map. Tested in r1: with that scenery operation the cover still says passed: False (0 of 0), and also with the whole backdrop dropped. The gate itself has no case for a map whose floor is all bare; a person or a change to the tool has to decide it, not the trim.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a5a95b8fa138d08ec1221711d2c4669ccac4f102",
+    "walkable.geojson": "2d1c212641e3caa75f0a6aa8ca3e0f2365175672"
+   },
+   "outputs": {
+    "trim.json": "a1974a147f4f1f51d3b2f52f96a13a2daca523fe"
+   }
+  }
+ ]
+}

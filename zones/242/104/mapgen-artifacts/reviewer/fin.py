@@ -1,0 +1,21 @@
+import json
+p='out/review-delta.json'; d=json.load(open(p))
+d['coverage']['I-14']='bottom of the ring, clean'
+d['summary']="The map reads well: the walkways, the lift, the pits and the chamber are at their places, every door is open, and the parts nobody reaches are pale. The shadow along the southern stair lies on the wrong side, on the higher ring, and the stairs up into the chamber are missing from the finished map. The rest are blemishes."
+d['new']=[
+{"role":"cartographer","cell":"F-13/c1","box":[651,1499,1222,1740],"ids":["wall-14","floor-6"],"severity":"medium","category":"correctness",
+ "title":"The shadow along wall-14 lies on the ring, though the ring is the higher side",
+ "text":"The finished map has a drop's shadow on the ring all along wall-14, so the stairs and the landing look higher than the ring. Height map, trim main: the ring is at 44.9 yalm all the way. The flight beside it goes down from 45 to 41 (42.7 at 800,1600; 44.1 at 900,1600), and the landing east of it is at 44.9 too (1100,1640 and 1100,1700). H-06 wants the shadow on the lower ground: on the stairs, stronger towards the west, and none along the landing, which is level with the ring. A likely cause, not proved: floor-6 is one shape on floor-L1, from the walkway at 47 yalm down to the foot of the flight at 41, while the ring is on floor-L0; the brief's table has only the parts near the shaft on level 1. Try the landing and the flight as a floor of their own on floor-L0, with only the walkway left on floor-L1, joined without a seam. If the shadow stays where it is, say so in your handoff, for compose. Also in: E-12, F-12, G-13, H-13, I-13, J-13."},
+{"role":"cartographer","cell":"E-12/c2","box":[651,1434,766,1554],"ids":["wall-14","wall-tcffc3"],"severity":"low","category":"design",
+ "title":"wall-14 stays at full strength to the end of the way down, while the other side fades",
+ "text":"At the way down to the Second Floor the inner side of the stairs fades out from 766,1486 on, as E-02 asks. The outer side does not: wall-14 runs dark to 651,1499 and turns pale there at once. End wall-14 at 698,1554, where the map's own floor (floor-6) ends, as wall-13 ends at 766,1486, and let the ring's pale inner edge wall-tcffc3 run on to 698,1554, so that the ring stays closed."},
+{"role":"compose","cell":"H-4/b2","box":[986,444,1062,578],"ids":["stairs-chamber"],"severity":"medium","category":"missing",
+ "title":"The stairs up into the chamber are left out of the finished map",
+ "text":"decor.svg has the flight in the open stairwell as stairs-chamber, but map.svg does not have it: compose leaves it out, as it lies wholly inside room 428. F-08 asks for a flight on a way people walk between two levels, also when it lies wholly inside a building. This one is the only way from the door _6q2 (49 yalm) up to the chamber (60.5). The 3D view and the height map show real steps. Without them the well is a shaded recess, and nobody sees that people come up there. Keep stairs-chamber in the finished map. Also in: H-3."},
+{"role":"decorator","cell":"H-5/c3","box":[999,640,1049,690],"ids":["balcony"],"severity":"low","category":"design",
+ "title":"The balcony is filled with paper, as if nobody could stand on it",
+ "text":"balcony has the fill rm-f-paper, which on this map also marks the well and the urns, things people walk round. By the data it is floor at 67.5 yalm that people reach by the two curved stairs, and F-02 wants every floor people can walk on to show. Keep its outline and take the paper fill out (fill none), so that the chamber's floor colour shows in it. The dashed sides of the covered way run past it at x 986 and 1062 and stay as they are."},
+{"role":"decorator","cell":"J-9/c4","box":[1299,1205,1335,1248],"ids":["statue-feather","statue-feather-lines"],"severity":"low","category":"readability",
+ "title":"The feathered statue touches the edge of its arm",
+ "text":"The west tip of statue-feather at 1305,1207 lies on the arm's edge line, which passes there at about y 1206, and its foot at 1313,1248 is only a few px from the south edge. The star in the west keeps clear on all sides. Move both shapes together about 8 px east, where the arm is wider, or draw them a little smaller. Also in: J-10."}]
+json.dump(d,open(p,'w'),indent=1)

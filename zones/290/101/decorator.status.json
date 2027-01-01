@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7dab247a8b4f7f2a690fccf1341418c266a26b02",
+    "edges.geojson": "c1e9ef604700c84282074231a17645b79b1ed1db",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "ba1737e7ea39ce3a499e27bd3de3275fb460e9bd",
+    "trim.json": "a1974a147f4f1f51d3b2f52f96a13a2daca523fe",
+    "walkable.geojson": "b5dd1d7a4f45dc7b333aa8002846d33f66b23329"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor-on-purpose",
+   "text": "decor.svg and labels.json are empty on purpose, as on the approved original 255/101. The brief lists no difference between the two. The data here has no water, stairs, drops, rooms or exits, there is no game map, and no file here names a place in the arena (T-06, N-01).",
+   "applies_to": {
+    "box": [
+     540,
+     540,
+     1508,
+     1508
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rocks-left-out",
+   "text": "The rocks floating in the void near the edges of the texture map are left out on purpose, as on the original: nobody can reach them, no game map draws them, and nothing is invented round a single arena (T-06).",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     2048,
+     2048
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7dab247a8b4f7f2a690fccf1341418c266a26b02",
+    "edges.geojson": "c1e9ef604700c84282074231a17645b79b1ed1db",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "ba1737e7ea39ce3a499e27bd3de3275fb460e9bd",
+    "trim.json": "a1974a147f4f1f51d3b2f52f96a13a2daca523fe",
+    "walkable.geojson": "b5dd1d7a4f45dc7b333aa8002846d33f66b23329"
+   },
+   "outputs": {
+    "decor.svg": "904c9a980e4b31df68867a5eda51ed79734b7b2b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

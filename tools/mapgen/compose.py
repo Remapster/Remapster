@@ -599,6 +599,7 @@ UPPER_DH = 2.0          # yalm: a drawn floor's heights this near the floor roun
 UNREACHED_CORE = 3.0    # yalm: floor nobody reaches is a place, not a strip along a wall, where it is twice as wide as this
 UNREACHED_PART = 2 / 3  # and it takes its own heights where they cover more than this part of that wide floor
 UPPER_RING = 4.0        # yalm: how far round such a patch the floor of its tone region is read
+OWN_HEIGHTS = 0.1       # a piece of drawn floor whose level has heights for less than this part of it has none of its own (Heights.joined)
 
 
 class Heights:
@@ -755,17 +756,18 @@ class Heights:
         """Drawn floor that nobody reaches from the exits has no height in the level maps: it takes its own from heights.py's map of such
         floor, where a patch is large enough to be a place (UNREACHED_CORE) and that map knows most of it (UNREACHED_PART: heights for a
         piece of a street end in a wedge on it, 257/0). Else it would have the height of the nearest other floor: a plateau's in wedges
-        (266/0), a canyon's the same as the ground above it (265/0). Changes self.h; returns how many pixels."""
+        (266/0), a canyon's the same as the ground above it (265/0). A drawn level that the data has none of, as nobody reaches any of it
+        (the stands of 206/101), has those heights alone. Changes self.h; returns how many pixels."""
         try:
             own = self.read(folder, 'unreached')
         except FileNotFoundError:                 # none here, or a map whose setup is older
             return 0
         got, yalm = 0, Y * self.size / 512
         for k, floor in drawing.floors.items():
-            if floor.is_empty or k not in self.h or own.shape != self.h[k].shape:
+            if floor.is_empty or not self.h or own.shape != (self.size, self.size):
                 continue
             win, inside = poly_part(floor, self.size)
-            missing, known = inside & ~np.isfinite(self.h[k][win]), np.isfinite(own[win])
+            missing, known = inside & ~np.isfinite(self.h[k][win]) if k in self.h else inside, np.isfinite(own[win])
             part, n = ndimage.label(missing, np.ones((3, 3), bool))
             if not n:
                 continue
@@ -773,9 +775,42 @@ class Heights:
             wide, has = (np.bincount(part[core & also], minlength=n + 1) for also in (True, known))
             need = missing & known & ((has > UNREACHED_PART * wide) & (wide > 0))[part]
             if need.any():
-                self.h[k] = self.h[k].copy()
+                self.h[k] = self.h[k].copy() if k in self.h else np.full_like(own, np.nan)
                 self.h[k][win][need] = own[win][need]
                 got += int(need.sum())
+        return got
+
+    def joined(self, drawing, Y):
+        """A piece of drawn floor whose own level has no heights in the data (OWN_HEIGHTS), as the falls of 5/0 and 253/0, too steep to walk
+        on, goes on at the height of the floor it joins with no wall between, where more than half of that has heights, near one another (UPPER_DH).
+        Else it showed the heights of the level under it, or of the nearest floor on any side, parted along a hard edge. Not one that another
+        level has heights for (the walkway of 242/104, in the data a level lower). Changes self.h; returns how many pixels."""
+        from . import relief as RL
+        share = lambda k, p: self.values(k, p).size / (p.area * (self.size / 512) ** 2)
+        bare = [(k, p) for k, floor in drawing.floors.items() for p in polygons(floor) if p.area > MIN_PATCH * Y * Y
+                and share(k, p) < OWN_HEIGHTS and all(share(j, p) < 0.5 for j in self.h)] if self.h and len(drawing.floors) > 1 else []
+        if not bare:
+            return 0
+        high, got = RL.surface(drawing, self), 0                 # not of the covered ways, which run on under it
+        walls = line_mask([ln for el, lns in drawing.lines('walls') if set(cls_of(el)) & set(RL.WALLS) for ln in lns], RL.GRID)
+        free, _ = ndimage.label(poly_mask(shapely.union_all(list(drawing.floors.values())), RL.GRID) & ~walls)
+        for _, p in bare:                                        # what one of them has is no height to go by for another
+            win, m = poly_part(p, RL.GRID)
+            high[win][m] = np.nan
+        ring = max(2, int(round(UPPER_RING * Y * RL.GRID / 512)))
+        for k, p in bare:
+            win = geom_window(p, RL.GRID, ring)
+            inside = poly_part(p, RL.GRID, win)[1]
+            part, much = np.unique(free[win][inside], return_counts=True)
+            on = part[(part > 0) & (much > 0.1 * inside.sum())]          # not the ground past a wall that its edge reaches over a little
+            rim = grow(inside, ring) & ~inside & np.isin(free[win], on)
+            beside = high[win][rim & np.isfinite(high[win])]         # a few px of a way under it are no floor to go by (28/2)
+            if beside.size <= rim.sum() / 2 or (np.abs(beside - np.median(beside)) <= UPPER_DH).mean() <= 0.5:
+                continue
+            win, m = poly_part(p, self.size)
+            self.h[k] = self.h[k].copy() if k in self.h else np.full((self.size, self.size), np.nan, np.float32)
+            self.h[k][win][m] = np.median(beside)
+            got += int(m.sum())
         return got
 
     def set_main(self, level, floor, **how):
@@ -881,6 +916,7 @@ def heights_of(bundle, drawing, walls, frame, tokens, most=None):
     points, bad = drawing.tone
     h.set_main(levels[0], drawing.floors.get(levels[0], Polygon()), points=points,
                min_range=sh.get('min_range', 0), min_side=sh.get('min_side', 0))
+    h.joined(drawing, frame['s'])
     h.notes = bad + h.notes
     h.bared = h.bare(drawing, [ln for k in levels for ln in walls.get(k, [])], MIN_DROP, frame['s'])
     return h, upper_px
@@ -2540,7 +2576,8 @@ def ways_to_maps(drawing, zone_lines, near):
 
 def indoor_stairs(drawing, decor, onward=()):
     """Takes out the flights that lie wholly in one room or building (style guide F-08): one that leads in or out stays,
-    and so does one beside a way of `onward`, to another map of the zone. How many treads."""
+    and so does one beside a way of `onward`, to another map of the zone, and one between two drawn levels, as the way up
+    into the chamber of 242/104. How many treads."""
     shapes = lambda els: [sub for el in els for sub in el.iter() if isinstance(sub.tag, str) and etree.QName(sub).localname in SR.SHAPES]
     homes = [room_area(el) for el in shapes(drawing.groups.get('interiors', []))]
     homes += [SR.area_of([r for r in SR.element_rings(el) if r[1]], True)
@@ -2559,7 +2596,8 @@ def indoor_stairs(drawing, decor, onward=()):
     for f in set(flight):
         mine = [n for n, g in enumerate(flight) if g == f]
         whole = shapely.union_all([treads[n][1] for n in mine])
-        if any(h.covers(whole) for h in homes) and not any(whole.distance(w) <= TREADS[1] / 4 for w in onward):
+        if any(h.covers(whole) for h in homes) and not any(whole.distance(w) <= TREADS[1] / 4 for w in onward) \
+                and sum(whole.distance(g) <= TREADS[1] / 4 for g in drawing.floors.values()) < 2:
             gone |= set(mine)
     for el in {id(el): el for n, (el, _) in enumerate(treads) if n in gone}.values():
         left = [ln for n, (e, ln) in enumerate(treads) if e is el and n not in gone]
@@ -2956,16 +2994,20 @@ def ways(drawing, floor, walls, frame, tokens):
         length = far[np.isfinite(far)].max()
         mouth = way.boundary.intersection(ground).difference(drawn)
         if not mouth.is_empty:                    # not from a ledge that runs along the way behind a wall
-            open_ = way_lengths(inside, at & poly_part(mouth.buffer(1.5 * near), WAY_GRID, win)[1])
+            seam = at & poly_part(mouth.buffer(1.5 * near), WAY_GRID, win)[1]
+            # the floor behind the wall, and the wall, stay as they are
+            wall = lambda: poly_part(floor.union(shapely.union_all(walls).intersection(floor.buffer(LINE_NEAR / 2))).buffer(WAY_WALL), WAY_GRID, win)[1]
+            open_ = way_lengths(inside, seam)
             if open_ is not None and open_[np.isfinite(open_)].max() - length > WAY_BEHIND * k:
                 far, length = open_, open_[np.isfinite(open_)].max()
+                at = seam | wall()                                                 # else the way shows unfaded beside its walls (242/0)
             elif walls:                           # nor for a part of it, where the whole is no longer for that
                 beside = floor.intersection(way.buffer(2 * near)).difference(shapely.union_all(walls).buffer(0.05))
                 seam = at & poly_part(shapely.union_all([p.buffer(near) for p in polygons(beside) if p.distance(mouth) < near / 2]), WAY_GRID, win)[1]
                 open_ = way_lengths(inside, seam)
                 if open_ is not None and np.isfinite(open_[inside]).all() and (open_[inside] - far[inside]).max() > WAY_BEHIND * k:
                     far, length = open_, open_[inside].max()
-                    at = seam | poly_part(floor.buffer(WAY_WALL), WAY_GRID, win)[1]      # the floor behind the wall, and the wall, stay as they are
+                    at = seam | wall()
         if length < WAY_LEAST * WAY_GRID / 512:
             continue
         across = min(way.area / max(way.length / 2, 1e-6) * WAY_GRID / 512, length / 2)     # about its width
@@ -4048,7 +4090,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         for i in coast_ends(drawing.lines('walls') + coast, tapers, decor, floor_all, fade, fine):
             for part in root.xpath('//*[@id=$a or @id=$b]', a=i, b=f'{i}.bank'):
                 part.set('mask', 'url(#rm-water-fade)')
-    seams = PA.carry_on(root, exits, floor_all, way_near(frame), grey['edge'])
+    seams = PA.carry_on(root, exits, floor_all, way_near(frame), grey['edge'], [ln for _, lns in drawing.lines('walls') for ln in lns])
     add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()) + D.grid_letters(tokens))
     doc = ornaments(bundle, labels, repo, not preview, removed_labels(labels_path)) if with_labels else None
     items = [o for o in label_items(doc) if not signs or o['id'] not in signs.instead] if doc else []

@@ -1,0 +1,199 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c100d34f205386f157e53cc1c1259effa40d4cd2",
+    "features.geojson": "919094162327a1f82d30512d0d51771dd3c4d904",
+    "frame.json": "bc6ea401ec30cf0fbc632a947aef0e913726326d",
+    "trim.json": "f74fff7df5b95c6c49f9b01b38aaee94fcae6db0",
+    "walkable.geojson": "5087bb26b6a9c66f3e93b3139010b32e4d8f20fa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-map",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     860,
+     415,
+     1275,
+     1350
+    ]
+   },
+   "text": "The arena and the north tunnel are one closed piece of floor: the map has no exit in the data. The tall double door at the north end (y 424) is neither a door nor an exit in the data, so a wall line stands there (E-01, T-06).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-gate",
+   "applies_to": {
+    "box": [
+     880,
+     796,
+     960,
+     820
+    ]
+   },
+   "text": "The gate _1v2: two short built walls leave an opening of 38 px, the width of the door's box. They are short on purpose; a fence stands on both sides of the door.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gated-east",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1210,
+     945,
+     1566,
+     1092
+    ]
+   },
+   "text": "The palisade gate at the mouth is no door in the data and stays shut, so it is a wall line. The tunnel behind it is a part nobody can reach, with pale lines (F-03).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gated-southeast",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1214,
+     1290,
+     1360,
+     1646
+    ]
+   },
+   "text": "As the east tunnel: shut palisade gate as a wall line, pale lines behind it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gated-southwest",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     478,
+     1188,
+     1014,
+     1457
+    ]
+   },
+   "text": "As the east tunnel: shut palisade gate as a wall line, pale lines behind it. Its far end at y 1193 is where the data stops, with no exit there. I closed it with a pale line (E-01).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnels-solid",
+   "applies_to": {
+    "box": [
+     478,
+     415,
+     1566,
+     1646
+    ]
+   },
+   "text": "The surveyor calls the four tunnels covered ways. I drew them as cave ways, natural floor with solid sides, and not with the dashed sides of E-08: this map has the look of a dungeon, where rock lies over every way, and the north tunnel is a main part of the floor people walk. There is no game map to decide it. If the editors want dashes, the sides change to rm-s-trail and the floor to rm-f-paper.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ledge-left-out",
+   "applies_to": {
+    "box": [
+     885,
+     965,
+     1340,
+     1420
+    ]
+   },
+   "text": "The grassy ledge 6 to 7 yalm above the arena, its outer edge and the five balconies have no line. Nobody gets up there, and the lines would cross the tunnels and the arena floor. The arena wall is the rim. The balconies, the carved posts along the rim and the posts in the north tunnel are scenery that the decorator may judge.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dark-ring",
+   "applies_to": {
+    "box": [
+     964,
+     1040,
+     1268,
+     1344
+    ]
+   },
+   "text": "The dark ring in the arena is walkable ground about 1 yalm lower, with smooth slopes and no water in the data. It has no line on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c100d34f205386f157e53cc1c1259effa40d4cd2",
+    "features.geojson": "919094162327a1f82d30512d0d51771dd3c4d904",
+    "frame.json": "bc6ea401ec30cf0fbc632a947aef0e913726326d",
+    "trim.json": "f74fff7df5b95c6c49f9b01b38aaee94fcae6db0",
+    "walkable.geojson": "5087bb26b6a9c66f3e93b3139010b32e4d8f20fa"
+   },
+   "outputs": {
+    "drawing.svg": "be9ea62806ebfbcae43f16791f7e656fe2334cfc"
+   }
+  }
+ ]
+}

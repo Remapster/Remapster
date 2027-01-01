@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.980, lower-way 1.000; all floor 0.981); marked not floor, in none of these shares: 19448.1 m.u.² of reached floor: arena.ops[0] 17326.9 (nothing over 34.6 yalms is walked on: the stands, the ledge and the south way lie at 33 to 34; above are the sloping hall wall, gate arches, tunnel roofs, pillar tops and the dome's ring); arena.ops[1] 4488.8 (the backs of the six great pillars, arms that rise out of the hall between the stands, with sheer sides); arena.ops[2] 44.7 (the ledge on the wall of the north-east chamber, 5 yalms over its floor); arena.ops[3] 225 (the ends of the stands' steps, which run on inside the solid north pillar behind its sheer sides); arena.ops[4] 230.3 (the ends of the stands' steps, which run on inside the solid south pillar behind its sheer sides); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "5e92126c288997b34433161b9e6a9fdd48e68df3",
+    "frame.json": "41c94084e0664c7af7a4e858ddc3b8c411c56805",
+    "walkable.geojson": "3d6e1139e70ebebf58e6184fc9f72b262d8ca691"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "`arena` is the main picture: arena floor, stands, upper ledge, gates, the south way and its chamber, and the north-east chamber. `lower-way` shows the north-east way whole: from the arena floor at (281,203), through the door in the foot of the sixth pillar, under the stands and the ledge, to the round chamber. In `arena` the pillar and the ledge lie over it as far as about u 326; take its walls there from `lower-way`. In `lower-way` the ragged outer edge of the stands comes from the cut and is no wall.",
+   "applies_to": {
+    "box": [
+     278,
+     144,
+     374,
+     212
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillar-archways",
+   "text": "The upper ledge (32.9 yalms) runs on through an archway in each of the six pillars, so it goes all the way round. It is floor; do not close it at the pillars. The arch walls over it are cut away, and the outer end of each pillar beyond it is removed.",
+   "applies_to": {
+    "box": [
+     158,
+     136,
+     350,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "The six great pillars between the stands are solid and nobody can get onto them: bare inside with a full outline. `arena` keeps their bodies up to the ledge. On the four slanting ones the kept body ends in a straight north-south edge near u 195.5 and u 311, with small white corners beside it: that edge comes from the box of the operation, the real end is the ledge's inner edge.",
+   "applies_to": {
+    "box": [
+     194,
+     149,
+     312,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "step-ends",
+   "text": "The data's steps run on 1 to 3 map units inside the pillars. That accounts for most of the 2 % of `arena` that stays hidden: no floor is missing there. For the north and south pillars it is marked as not floor.",
+   "applies_to": {
+    "box": [
+     194,
+     149,
+     312,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "glow-ring",
+   "text": "The bright blue ring round the arena floor is a deep lit gap, the bottom about 18 yalms down, with no floor in it. The data has no water surface there. The blue slope outside it rises to a raised lip 1 to 3 yalms higher than the stands behind it. Fallen rubble at (275,252) lies across the gap, below the broken stair.",
+   "applies_to": {
+    "box": [
+     208,
+     176,
+     298,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dead-end-gates",
+   "text": "Six gates open off the ledge. Only the south-east one leads on, to the south way. The other five are short tunnels closed by a wall at their end.",
+   "applies_to": {
+    "box": [
+     158,
+     136,
+     350,
+     304
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map to compare with. Removed: the dome, the upper ends and overhanging fronts of the six pillars, the twelve pendants on the hall wall, gate arches and tunnel roofs. The sloping hall wall over the ledge is cut 3 yalms up. None of them carries floor people walk on.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "5e92126c288997b34433161b9e6a9fdd48e68df3",
+    "frame.json": "41c94084e0664c7af7a4e858ddc3b8c411c56805",
+    "walkable.geojson": "3d6e1139e70ebebf58e6184fc9f72b262d8ca691"
+   },
+   "outputs": {
+    "trim.json": "a254757683633c978f045d3de3a6fdb84edbac00"
+   }
+  }
+ ]
+}

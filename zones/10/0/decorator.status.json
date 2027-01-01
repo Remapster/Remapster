@@ -1,0 +1,131 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "32daa77c45009fd99d2537ea6d8eac597813f365",
+    "edges.geojson": "b0e5930869471304e688bd81da9e7f1c55fccb84",
+    "features.geojson": "bfb3c733aeeecfdec2481db35a3245d8ae4d8c96",
+    "frame.json": "c0499e948dda44a659612b8ecad4f6f0b861a8ae",
+    "trim.json": "32094f672c3bc5d78c4b0973bf9b094ad96271bd",
+    "walkable.geojson": "2ada98be9562ead018bf982ef1df2453b4b2d457"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ed3e7d5822260acd475f5aad63fc37d19d319e38",
+    "edges.geojson": "b0e5930869471304e688bd81da9e7f1c55fccb84",
+    "features.geojson": "bfb3c733aeeecfdec2481db35a3245d8ae4d8c96",
+    "frame.json": "c0499e948dda44a659612b8ecad4f6f0b861a8ae",
+    "trim.json": "32094f672c3bc5d78c4b0973bf9b094ad96271bd",
+    "walkable.geojson": "2ada98be9562ead018bf982ef1df2453b4b2d457"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-arrow-on-stairs",
+   "text": "The zone line z0a2 to Pso'Xja lies across the middle of the south stairs. The arrow starts at the line and is about 110 px long on purpose: its head lies on the plain landing, clear of the stair lines (E-05); only its shaft crosses them. The direction, north, is the data's. The name stands east of the corridor, as it is wider than the corridor.",
+   "applies_to": {
+    "box": [
+     1206,
+     1389,
+     1440,
+     1545
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-spacing",
+   "text": "Five flights, their ends read from the height map: x 1062 to 1206 and y 477 to 630 in the north, y 1242 to 1389, y 1427 to 1562 and x 1062 to 1215 in the south. The lines are 6 px apart (F-08). The real steps are about 6.4 px deep in the flight from y 1242 to 1389 and about 9.6 px in the others, so the number of lines is not the number of steps.",
+   "applies_to": {
+    "box": [
+     1052,
+     410,
+     1282,
+     1638
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "veiled-doorway",
+   "text": "Seen from the south corridor the doorway has a pale veil; seen from the hall it is unbroken wall. It may let people through from one side only, but no remark names it, so it has no red bar and no arrow (E-09). An editor may know.",
+   "applies_to": {
+    "box": [
+     1224,
+     804,
+     1268,
+     836
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-off-the-map",
+   "text": "The data has a second exit to Pso'Xja, z0a0, at (92, 786), on no floor of this map. It is left out and noted here (E-04).",
+   "applies_to": {
+    "box": [
+     64,
+     760,
+     120,
+     812
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "32daa77c45009fd99d2537ea6d8eac597813f365",
+    "edges.geojson": "b0e5930869471304e688bd81da9e7f1c55fccb84",
+    "features.geojson": "bfb3c733aeeecfdec2481db35a3245d8ae4d8c96",
+    "frame.json": "c0499e948dda44a659612b8ecad4f6f0b861a8ae",
+    "trim.json": "32094f672c3bc5d78c4b0973bf9b094ad96271bd",
+    "walkable.geojson": "2ada98be9562ead018bf982ef1df2453b4b2d457"
+   },
+   "outputs": {
+    "decor.svg": "5c26d5dd11dd04e619de929f4e92514e534db738",
+    "labels.json": "fbbabfffeb3e18305450dd75ffb7501f569a02c4"
+   }
+  }
+ ]
+}

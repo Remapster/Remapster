@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "58b65de23ff35be0fc7a4c04e5f91ee46871691e",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "23af1880398cc5f43bc2d6e78ac1d5e75607190e",
+    "trim.json": "58c7756c6b5f7a9bd93e229d887a9451629fd816",
+    "walkable.geojson": "d550527432af946f444dab0efefc4f466137f2c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arena-closed",
+   "meant": true,
+   "text": "The arena is closed all round: the data has no exit (T-06). The three doors, north (1024,468), west (528,964) and east (1520,964), never open, so the rim runs across them. No exit arrow or label there.",
+   "applies_to": {
+    "box": [
+     528,
+     458,
+     1520,
+     1364
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-closed-off",
+   "meant": true,
+   "text": "wall-1 closes the hall in the south, from (666,1052) over (1024,1364) to (1382,1052). A broken lattice stands there; the walkable data stops people along it in steps, which are smoothed and made alike on both sides, so the line is up to about 2.5 yalms off the data in places. Behind it is laid floor of the same height that nobody reaches: it is drawn as floor with paler lines (F-03).",
+   "applies_to": {
+    "box": [
+     666,
+     1052,
+     1382,
+     1476
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-edge",
+   "text": "At y 1476 the floor ends in the open, with no wall in the game and see-through scenery beyond. It is closed with a line there (E-01). The small tip of floor to y 1505 in the middle, about 1 yalm deep, is left out (W-07).",
+   "applies_to": {
+    "box": [
+     666,
+     1460,
+     1382,
+     1510
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "straight-sides",
+   "text": "The long side walls are drawn straight at x 666 and x 1382. The real ones step out by 13 px (half a yalm) beside the side arms and near y 1386, and by 7 px behind the side posts; left out on purpose (W-07).",
+   "applies_to": {
+    "box": [
+     653,
+     823,
+     1395,
+     1476
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "Six free-standing round pillars to the ceiling, two half pillars at the north wall and a post at each side wall are outlined, with bare paper inside. They are under 9 square yalms, but they are what people walk round and find their way by here.",
+   "applies_to": {
+    "box": [
+     878,
+     458,
+     1170,
+     1340
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crystals",
+   "text": "The grey-green blocks in the south are crystals up to about 3 yalms high, some in front of wall-1 and most along or behind it. They are not drawn. A few along the line would show why nobody goes on. The white bands on the floor are a flat pattern.",
+   "applies_to": {
+    "box": [
+     660,
+     992,
+     1396,
+     1476
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "58b65de23ff35be0fc7a4c04e5f91ee46871691e",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "23af1880398cc5f43bc2d6e78ac1d5e75607190e",
+    "trim.json": "58c7756c6b5f7a9bd93e229d887a9451629fd816",
+    "walkable.geojson": "d550527432af946f444dab0efefc4f466137f2c0"
+   },
+   "outputs": {
+    "drawing.svg": "2e85ebfe22de246ba675304e5bd20771290e3949"
+   }
+  }
+ ]
+}

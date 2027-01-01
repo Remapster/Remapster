@@ -53,6 +53,42 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "ec7eb4645983fccf5d03907dcac69a47688f980b",
+    "edges.geojson": "4e4f7961aa0bf4bf523924b73f5b2b7632569ba7",
+    "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+    "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+    "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
+    "walkable.geojson": "76e8e7213a15b61961fcc6c37bab731ab3359f6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "ec7eb4645983fccf5d03907dcac69a47688f980b",
+    "edges.geojson": "4e4f7961aa0bf4bf523924b73f5b2b7632569ba7",
+    "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+    "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+    "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
+    "walkable.geojson": "76e8e7213a15b61961fcc6c37bab731ab3359f6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -66,7 +102,26 @@
     ]
    },
    "id": "west-pool-cut",
-   "text": "The deep hollow and the low tunnel going west from it are a dry pit (W-12, F004): wall-10 is one closed outline with data-pit, and compose fills it brown. No floor in it on purpose. Draw no water here, though the game map tints it greenish: the 3D view shows bare rock at the bottom.",
+   "text": "The deep hollow and the low tunnel going west from it hold water: a pond and no pit (W-12, hollows-with-water). wall-10 is its closed edge, unmarked, in its old place and size, with no floor inside. Decorator: fill it up to that line with the pond colour, rm-f-pond (S-03). This takes back what older handoffs said about a dry pit here and about drawing no water; findings F004 and F005 are out of date on this. The 3D view does not show this water, so its bare rock says nothing against it. The edge is a full wall, as an unseen wall runs along its east rim.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-bed",
+   "applies_to": {
+    "box": [
+     489,
+     1139,
+     571,
+     1214
+    ]
+   },
+   "text": "The low dark gravel bed round the east and south of the pond in D-9 is water too (F006): wall-26, with no floor inside. Decorator: fill it up to its line with rm-f-pond (S-03), as wall-21 to wall-24. This takes back the handoff west-shelf, which kept it as floor. Its outer edge is the lighter shore line, as people can wade in. wall-10 stays a full wall between the two waters, on purpose: an unseen wall runs along its east rim, where the ground falls to the deep hollow. The narrow dry banks along wall-2, also the one west of x 513, are under the pond: a strip of floor there would be cut off.",
    "for": [
     "decorator",
     "reviewer"
@@ -85,14 +140,14 @@
     ]
    },
    "id": "two-drops",
-   "text": "Both diagonal lines are drops of about 10 yalm from the middle chamber (near -10) to the low tunnels (near -19.7). The game map has no line there. By the floor data nobody walks up; whether people jump down is not checked.",
+   "text": "Both diagonal lines are drops of about 10 yalm from the middle chamber (near -10) to the low tunnels (near -19.7), now with a pond at the foot of each. The game map has no line there. By the floor data nobody walks up; the data has both as drops people can take, with another way back. Not tried in the game.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -124,25 +179,6 @@
    },
    "id": "door-4w7",
    "text": "Door _4w7: two short wall pieces leave its true width open. The game keeps no room behind it, so the chamber is floor with walls and no room outline.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1150,
-     738,
-     1350,
-     1182
-    ]
-   },
-   "id": "dark-patches",
-   "text": "Dark low ground flagged as water (near -20 to -21.5) stays floor, as the game map shows plain ground at each.",
    "for": [
     "decorator",
     "reviewer"
@@ -198,14 +234,52 @@
     ]
    },
    "id": "boulders",
-   "text": "A boulder stands at the wall here and another, alike, in the box 1147, 758 to 1172, 792. Each has a line along its steep foot. The line ends open on purpose at the gentle side (north here, south at the other), where the walkable floor goes on up.",
+   "text": "A boulder stands at the wall here and another, alike, in the box 1147, 758 to 1172, 792. Each has a line along its steep foot. The line ends open on purpose at the gentle side (north here, south at the other), where the walkable floor goes on up. The pond beside each boulder ends on that line, and its lighter shore line goes on from the open end.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wade-ponds",
+   "applies_to": {
+    "box": [
+     619,
+     738,
+     1350,
+     1212
+    ]
+   },
+   "text": "Four more hollows of the brief's table \"Hollows with water\" are ponds, with no floor inside: wall-21 (E-9), wall-22 (F-9), wall-23 (I-6), wall-24 (J-9). Decorator: fill each up to its line with rm-f-pond (S-03). This takes back the older handoff dark-patches, which kept them as floor; the game map shows plain ground there, but the data decides (W-12). Their edges are the lighter shore line (S-04, data-landing) and no wall, on purpose: the data has no unseen wall there, and the walker gets on foot to small dry spots in the middle of the ponds in E-9 and F-9. Each is drawn as far as the dark gravel bed. The steep face under the two ledges and the narrow shelf along the wall in I-6 and J-9 are not drawn apart, so the pond runs up to the ledge or wall line; small dry spots in the water are left out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "deck-pool",
+   "applies_to": {
+    "box": [
+     509,
+     1284,
+     526,
+     1313
+    ]
+   },
+   "text": "wall-25 is the small pool of the brief's table in D-10, between the ramp and the cave wall, about 10 px wide. Decorator: fill it with rm-f-pond. Its west side is where the water in the data stops at a straight cut (x 512); the picture shows no shore there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -252,6 +326,38 @@
    },
    "outputs": {
     "drawing.svg": "77ee4f4f8bdc46224a39cd5d4c7451657fdf4ce8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "ec7eb4645983fccf5d03907dcac69a47688f980b",
+    "edges.geojson": "4e4f7961aa0bf4bf523924b73f5b2b7632569ba7",
+    "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+    "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+    "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
+    "walkable.geojson": "76e8e7213a15b61961fcc6c37bab731ab3359f6a"
+   },
+   "outputs": {
+    "drawing.svg": "15cb5232a5299b01cfd72fcc9d4b2a32a99007dd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "ec7eb4645983fccf5d03907dcac69a47688f980b",
+    "edges.geojson": "4e4f7961aa0bf4bf523924b73f5b2b7632569ba7",
+    "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+    "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+    "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
+    "walkable.geojson": "76e8e7213a15b61961fcc6c37bab731ab3359f6a"
+   },
+   "outputs": {
+    "drawing.svg": "513ea7b91abd133fe7881de699a6daaf03dfaba0"
    }
   }
  ]

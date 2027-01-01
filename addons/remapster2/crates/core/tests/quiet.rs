@@ -4,6 +4,7 @@ mod helpers;
 use helpers::*;
 use rm_core::{
     input::Hits,
+    scale::Scale,
     state::{Action, Crowd, Door, Eye, Hold, Lift, Ship, Snapshot, Someone},
 };
 use rm_core::{theme::Theme, widget::Widget, words::Words};
@@ -98,6 +99,33 @@ fn nor_does_one_of_the_full_map() {
     };
     g.core.act(Action::Hold(Hold::Map, [900.0, 500.0]));
     assert!(quiet(&mut g, (0..400).map(dragged)) > 200, "the exits move with the map");
+}
+
+/// The full map in a window of its own, at rest with the mouse on its edge, and while it is moved and resized.
+#[test]
+fn nor_does_one_of_a_window_that_moves() {
+    use rm_core::parts::Edge;
+    let mut g = Game::new(PAPER);
+    let still = snapshot(1, 40.0, 30.0, 0.0);
+    g.settle(&still);
+    g.core.act(Action::ToggleFull);
+    g.core.act(Action::ToggleMaximized);
+    let mut hits = Hits::default();
+    g.settle(&still);
+    g.core.hits(&mut hits);
+    for side in [Edge { x: 0, y: 0 }, Edge { x: 1, y: 1 }] {
+        let [x, y] = hits.holds.iter().find(|(hold, _)| *hold == Hold::Frame(side)).unwrap().1.middle;
+        quiet(&mut g, (0..100).map(|_| Snapshot { mouse: Some([x, y]), ..still }));
+        g.core.act(Action::Hold(Hold::Frame(side), [x, y]));
+        let dragged = |i: usize| {
+            let turn = i as f32 * 0.05;
+            Snapshot { number: 2 + i as u32, mouse: Some([x + 60.0 * turn.sin(), y + 60.0 * turn.cos()]), ..still }
+        };
+        assert!(quiet(&mut g, (0..200).map(dragged)) > 100, "it moves");
+        g.core.act(Action::Drop([x, y]));
+        g.settle(&still);
+        g.core.hits(&mut hits);
+    }
 }
 
 /// A bridge goes up and a ship comes, on the minimap while that turns, and on the full map.
@@ -292,7 +320,7 @@ fn names_that_were_drawn_once_allocate_nothing() {
         MapId { zone: 1, map: 0 },
         &data,
         &Index::default(),
-        1.0,
+        Scale::new(1080.0, 100.0),
         &Theme::ours(Widget::Fullmap),
         &Words::ours(),
     );

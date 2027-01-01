@@ -1,46 +1,167 @@
 alternate 138/1 of 161/1, layout 1
-drawing.svg   from 4c33d1638fa4608692b65b23cdcfe5dc61d2606f gives 888efe77d0ee94b35d36ed52c1d5690673c0bc95
-decor.svg     from cef820475f6bb9168ad64f6ebc18c77d6d866fcb gives ccb92ef56bda18cad7039ed3e71d2af7e77f5be4
+drawing.svg   from 4c33d1638fa4608692b65b23cdcfe5dc61d2606f gives 2c9e6897b6d0002a3791703a4c7eb22aa6923d5c
+decor.svg     from cef820475f6bb9168ad64f6ebc18c77d6d866fcb gives b2354a8c658303238e829e2ffcca2c736d8a0b35
 labels.json   from b4c115aa9a14fca3db3d194b3c682761f4f465ff
 --- 161/1/drawing.svg
 +++ 138/1/drawing.svg
-@@ -35,7 +35,7 @@ <path id="wall-t9c911" data-layer="walls" class="rm-s-wall_built" d="
- L794,903
- L775,903
- L775,967
+@@ -16,36 +16,19 @@ <style id="rm-tokens">
+ </defs>
+ <g id="north-hall" data-name="North Hall">
+ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" d="
+-M775,839
+-L825,839
+-L825,889
+-L806,889
+-L806,903
+-L794,903
+-L794,889
+-L775,889
+-Z
+-"/>
+-<path id="wall-t9c911" data-layer="walls" class="rm-s-wall_built" d="
+-M825,858
+-L825,839
+-L775,839
+-L775,889
+-L794,889
+-L794,903
+-L775,903
+-L775,967
 -L704,967
-+L732,967
+-"/>
+-<path id="wall-t80f91" data-layer="walls" class="rm-s-wall_built" d="
+-M825,870
+-L825,889
+-L806,889
+-L806,903
+-L825,903
+-L825,967
+-L889,967
+-L889,986
++M787,851
++L813,851
++L813,858
++L825,858
++L825,870
++L813,870
++L813,877
++L787,877
++L787,870
++L794,870
++L794,858
++L787,858
++Z
  "/>
- <path id="wall-t80f91" data-layer="walls" class="rm-s-wall_built" d="
- M825,870
-@@ -144,7 +144,7 @@ <path id="wall-ta8a5d" data-layer="walls" class="rm-s-wall_built" d="
- L794,1081
- L775,1081
- L775,1017
+ <path id="ledge-t3911f" data-layer="walls" class="rm-s-wall_built" d="
+ M798,858
+@@ -63,6 +46,7 @@ <path id="ledge-t9bca6" data-layer="walls" class="rm-s-wall_built" d="
+ L813,870
+ L825,870
+ "/>
++<path id="wall-6" data-layer="walls" class="rm-s-wall_built" d="M794,858 L794,870"/>
+ </g>
+ <g id="north-corridor" data-name="North Corridor">
+ <path id="floor-2" data-layer="floor-L0" class="rm-f-floor_built" d="
+@@ -125,36 +109,19 @@ <path id="floor-4" data-layer="interiors" class="rm-s-room" d="
+ </g>
+ <g id="south-hall" data-name="South Hall">
+ <path id="floor-5" data-layer="floor-L0" class="rm-f-floor_built" d="
+-M775,1145
+-L825,1145
+-L825,1095
+-L806,1095
+-L806,1081
+-L794,1081
+-L794,1095
+-L775,1095
+-Z
+-"/>
+-<path id="wall-ta8a5d" data-layer="walls" class="rm-s-wall_built" d="
+-M825,1126
+-L825,1145
+-L775,1145
+-L775,1095
+-L794,1095
+-L794,1081
+-L775,1081
+-L775,1017
 -L704,1017
-+L732,1017
+-"/>
+-<path id="wall-t8afd5" data-layer="walls" class="rm-s-wall_built" d="
+-M825,1114
+-L825,1095
+-L806,1095
+-L806,1081
+-L825,1081
+-L825,1017
+-L889,1017
+-L889,998
++M787,1133
++L813,1133
++L813,1126
++L825,1126
++L825,1114
++L813,1114
++L813,1107
++L787,1107
++L787,1114
++L794,1114
++L794,1126
++L787,1126
++Z
  "/>
- <path id="wall-t8afd5" data-layer="walls" class="rm-s-wall_built" d="
- M825,1114
-@@ -247,21 +247,17 @@ <path id="floor-9" data-layer="floor-L0" class="rm-f-floor_built" d="
- L825,1081
- L775,1081
- L775,1017
+ <path id="ledge-t05c31" data-layer="walls" class="rm-s-wall_built" d="
+ M798,1126
+@@ -172,6 +139,7 @@ <path id="ledge-t9e116" data-layer="walls" class="rm-s-wall_built" d="
+ L813,1114
+ L825,1114
+ "/>
++<path id="wall-7" data-layer="walls" class="rm-s-wall_built" d="M794,1114 L794,1126"/>
+ </g>
+ <g id="south-corridor" data-name="South Corridor">
+ <path id="floor-6" data-layer="floor-L0" class="rm-f-floor_built" d="
+@@ -234,34 +202,30 @@ <path id="floor-8" data-layer="interiors" class="rm-s-room" d="
+ </g>
+ <g id="cross-hall" data-name="Cross-shaped Hall">
+ <path id="floor-9" data-layer="floor-L0" class="rm-f-floor_built" d="
+-M775,903
+-L825,903
+-L825,967
+-L889,967
+-L889,986
++M787,914
++L813,914
++L813,979
++L878,979
++L878,986
+ L916,986
+ L916,998
+-L889,998
+-L889,1017
+-L825,1017
+-L825,1081
+-L775,1081
+-L775,1017
 -L704,1017
 -L704,1005
--L732,1005
-+L732,1017
++L878,998
++L878,1005
++L813,1005
++L813,1070
++L787,1070
++L787,1005
+ L732,1005
  L732,999
 -L728,999
 -L728,985
 +L726,999
 +L726,985
  L732,985
--L732,979
+ L732,979
 -L704,979
 -L704,967
-+L732,967
- L775,967
+-L775,967
++L787,979
  Z
  "/>
  <path id="ledge-t2c978" data-layer="walls" class="rm-s-wall_built" d="
@@ -49,7 +170,7 @@ labels.json   from b4c115aa9a14fca3db3d194b3c682761f4f465ff
  L787,979
  L787,914
  L813,914
-@@ -271,7 +267,7 @@ <path id="ledge-t2c978" data-layer="walls" class="rm-s-wall_built" d="
+@@ -271,7 +235,7 @@ <path id="ledge-t2c978" data-layer="walls" class="rm-s-wall_built" d="
  L916,986
  "/>
  <path id="ledge-1" data-layer="walls" class="rm-s-wall_built" d="
@@ -58,7 +179,7 @@ labels.json   from b4c115aa9a14fca3db3d194b3c682761f4f465ff
  L787,1005
  L787,1070
  L813,1070
-@@ -281,28 +277,20 @@ <path id="ledge-1" data-layer="walls" class="rm-s-wall_built" d="
+@@ -281,28 +245,20 @@ <path id="ledge-1" data-layer="walls" class="rm-s-wall_built" d="
  L916,998
  "/>
  <path id="wall-t26cf2" data-layer="walls" class="rm-s-wall_built" d="
@@ -97,7 +218,7 @@ labels.json   from b4c115aa9a14fca3db3d194b3c682761f4f465ff
  Z
  "/>
  </g>
-@@ -379,12 +367,12 @@ <path id="wall-2" data-layer="walls" class="rm-s-wall_built" d="
+@@ -379,12 +335,12 @@ <path id="wall-2" data-layer="walls" class="rm-s-wall_built" d="
  <path id="wall-2" data-layer="walls" class="rm-s-wall_built" d="
  M712,716
  L712,944
@@ -112,3 +233,23 @@ labels.json   from b4c115aa9a14fca3db3d194b3c682761f4f465ff
  "/>
  <path id="wall-4" data-layer="walls" class="rm-s-wall_built" d="
  M1272,716
+--- 161/1/decor.svg
++++ 138/1/decor.svg
+@@ -86,8 +86,6 @@ <style id="rm-tokens">
+ </style>
+ </defs>
+ <g id="north-hall" data-name="North Hall">
+-<path id="stair-north-1" data-layer="stairs" class="rm-s-stair" d="M790,858 L790,870"/>
+-<path id="stair-north-2" data-layer="stairs" class="rm-s-stair" d="M794,858 L794,870"/>
+ <path id="stair-north-3" data-layer="stairs" class="rm-s-stair" d="M798,858 L798,870"/>
+ </g>
+ <g id="north-corridor" data-name="North Corridor">
+@@ -95,8 +93,6 @@ <g id="north-room" data-name="North Room">
+ <g id="north-room" data-name="North Room">
+ </g>
+ <g id="south-hall" data-name="South Hall">
+-<path id="stair-south-1" data-layer="stairs" class="rm-s-stair" d="M790,1114 L790,1126"/>
+-<path id="stair-south-2" data-layer="stairs" class="rm-s-stair" d="M794,1114 L794,1126"/>
+ <path id="stair-south-3" data-layer="stairs" class="rm-s-stair" d="M798,1114 L798,1126"/>
+ </g>
+ <g id="south-corridor" data-name="South Corridor">

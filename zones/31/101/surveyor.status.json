@@ -1,0 +1,182 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.996, upper-cave 1.000; all floor 0.991); marked not floor, in none of these shares: 40427.7 m.u.² of reached floor: arena.ops[0] 38832.3 (tops of the cliffs, of the high rock pillars and of the floating rocks: 18 to 73 yalms up, nobody can reach them (F-05, H-03)); arena.ops[1] 3236.7 (tops of the free rock pillars, the floating rocks and the boulders: raised rock nobody can get onto (F-05)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "b2e47cf4a1d756dc701a8701304595afadce689c",
+    "walkable.geojson": "50dc343c989ccd3220ee82d001b738d3e351e798"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "layout",
+   "text": "The battle floor is the grass disc at -2 yalms, with stone steps at its east rim up into the lower cave (floor about 0), which ends in a closed chamber. A gap of bottomless dark ground lies round the disc. The terrace to the west (4 to 13 yalms) lies across that gap; no way from the disc to it was found, and the data gives no exit on this map.",
+   "applies_to": {
+    "box": [
+     134,
+     222,
+     404,
+     297
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "upper-cave",
+   "text": "The upper cave (floor 16 yalms) lies right over the lower one and has the trim upper-cave to itself. Only its floor from about x 322 to x 375 belongs to it; the wider chamber east of x 375 in that picture is the lower cave seen from above. Its back end is open to nothing, and nobody was found to reach it.",
+   "applies_to": {
+    "box": [
+     320,
+     239,
+     376,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-cave",
+   "text": "A third cave, floor 12 yalms, runs north through the cliff from a mouth high over the disc. It is no exit in the data and ends open at the edge of the terrain. The trim arena shows it with its roof cut away. Nobody was found to reach it.",
+   "applies_to": {
+    "box": [
+     272,
+     144,
+     287,
+     208
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "base-plane",
+   "text": "The black area with a stepped, straight outline round the disc is a flat plane at -32 yalms that closes the gap below. It is no floor, and the wall lines along its stepped outline are no walls.",
+   "applies_to": {
+    "box": [
+     201,
+     177,
+     359,
+     335
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "The grass-topped patches in the gap round the disc, and two beside the terrace, are the tops of free rock pillars at 2 to 24 yalms. They are kept whole for their outline and counted as no floor (F-05), though they look like floor in the picture.",
+   "applies_to": {
+    "box": [
+     231,
+     205,
+     327,
+     308
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-cliffs",
+   "text": "There is no game map to compare with. Removed: the cliffs from 3 yalms over the floor beside them, with their tops at 43 to 73 yalms, because they lean over the terrace, the ledges and the caves; the picture with nothing removed shows them. Also removed: the floating rocks over the east rim of the disc and high over the pillars. No reachable floor lies on any of them.",
+   "applies_to": {
+    "box": [
+     104,
+     144,
+     404,
+     368
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-trees",
+   "text": "All trees and bushes on the cliff tops are removed from the pictures, as their crowns hang over the edges. One tall conifer stands on the east end of the terrace itself; the trims cut it off above 3 yalms.",
+   "applies_to": {
+    "box": [
+     218,
+     260,
+     229,
+     271
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "outer-slopes",
+   "text": "The bare rock strips at the far west are the outer foot of the cliffs. The data calls them floor, but they are steep rock outside the arena; judge them as cliff.",
+   "applies_to": {
+    "box": [
+     104,
+     144,
+     168,
+     368
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "b2e47cf4a1d756dc701a8701304595afadce689c",
+    "walkable.geojson": "50dc343c989ccd3220ee82d001b738d3e351e798"
+   },
+   "outputs": {
+    "trim.json": "4a8ef331498109ee542b56f6f5b20bb16e59fee5"
+   }
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "70a8b606e712deaac0b57f6e541b3d14945e2186",
+    "features.geojson": "e94133d64ec83c41306c27a4a9ebff1b2b39473f",
+    "frame.json": "35b4a58cf48a291c201da7867e6b42b5d0db10bf",
+    "trim.json": "adf0a0cabca25d6a3b460d7d5bc5403dbf86db92",
+    "walkable.geojson": "8bdc3b6782322269811dc108ecef14fa8f8c1cfa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "middle-crystal",
+   "text": "The closed ring in the middle has no floor and no pit mark on purpose: a pointed crystal rock stands in it, rising from below the floor to about 11 yalm over it, and people walk round it. It needs the crystal as a landmark to make sense. If an editor would rather have the gap round the crystal brown, it takes data-pit on wall-tf90a6.",
+   "applies_to": {
+    "box": [
+     1266,
+     931,
+     1453,
+     1118
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-hexagons",
+   "text": "The dark hexagons in the ring and the side platforms are only the look of the floor; the data has walkable floor across them. The floor is drawn closed, without lines round them. The traced lines there are left out on purpose.",
+   "applies_to": {
+    "box": [
+     700,
+     881,
+     1568,
+     1168
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-closed",
+   "text": "The rim runs on closed across the feet of the five pillars. They are no ways and no exits. The line is the outer edge of the pale rim, about 14 px outside the edge of the walkable data.",
+   "applies_to": {
+    "box": [
+     1151,
+     816,
+     1568,
+     1233
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "walkway-ledges",
+   "text": "The walkway falls east from 25.5 to 19.1 yalm between low parapets. The two long ledges end at x 914 on purpose: from there walkway and platforms lie level and people walk across, so there is a way back up and the ledges need no red arrow. The short ledges at x 707 to 746 are the sides of the upper ramp over the terrace, and end where the heights meet. It is a ramp without steps, as far as the height map shows.",
+   "applies_to": {
+    "box": [
+     707,
+     960,
+     914,
+     1089
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-west",
+   "meant": true,
+   "text": "The tunnel is shut by the double doors at x 515, where the reachable floor starts. The data has no door entry and no exit there, so it is a wall line. The piece west of it is floor nobody reaches, drawn with paler lines and closed at the last doors. There is no exit on this map.",
+   "applies_to": {
+    "box": [
+     380,
+     998,
+     515,
+     1051
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-exit",
+   "meant": true,
+   "text": "The arena is one closed piece without an exit: the data has none, players are carried in and out. Nothing opens in the rim and no way leads past it.",
+   "applies_to": {
+    "box": [
+     515,
+     816,
+     1568,
+     1233
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "70a8b606e712deaac0b57f6e541b3d14945e2186",
+    "features.geojson": "e94133d64ec83c41306c27a4a9ebff1b2b39473f",
+    "frame.json": "35b4a58cf48a291c201da7867e6b42b5d0db10bf",
+    "trim.json": "adf0a0cabca25d6a3b460d7d5bc5403dbf86db92",
+    "walkable.geojson": "8bdc3b6782322269811dc108ecef14fa8f8c1cfa"
+   },
+   "outputs": {
+    "drawing.svg": "24d38e154c12dedf970ffcdeded4ad0fc6cadc46"
+   }
+  }
+ ]
+}

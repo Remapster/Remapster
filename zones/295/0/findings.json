@@ -1,0 +1,61 @@
+{
+ "format": "remapster-findings/2",
+ "map": "295/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T20:57Z",
+   "reviewed": {
+    "decor.svg": "014f270b97dd375463bb585a4db879630b568e40",
+    "drawing.svg": "9da3d2249b7bcf5150fb0c49c895dd46fb29d337",
+    "labels.json": "68cf915c684210e49d3fda5271d9235269a19724",
+    "map.svg": "2646049b0bf9042b9c007bd1d67d3ab9ebc0b785"
+   },
+   "coverage": {
+    "S1": "Place 16: the floor ends 9 px inside the gate, at the unseen wall (y 579), and wall-t0a9bc closes it from side to side. The tunnel, stairs, name and arrow behind it are gone (E-11).",
+    "S2": "Place 1: the new ground is a roof eave and door canopy; the street front stays. The gold keeps its shape without the name Bat's Lair Inn (N-15).",
+    "S3": "Places 2, 4, 10, 12: the new ground is eaves 4 to 7 yalm up over the doors, and only rooms behind the fronts are gone, so no line changes. Walkways and bars are as in the original. The two shop names and their leaders are gone, rightly.",
+    "S4": "Places 3, 6, 11: two eaves over the walkway and rooms that were never drawn, so nothing to draw. The guild keeps its gold shape and has lost its name.",
+    "S5": "Place 15: the wall runs on across the mouth at x 472, where the unseen wall stops people, and joins both sides. No tunnel, name or arrow behind it.",
+    "S6": "Places 5, 9: only rooms inside the gold block are gone. The outline fits the height map and is the original's.",
+    "S7": "Places 14, 18: one straight wall, wall-t97461, runs across all three doors, which are shut in the 3D view. The short floors, the name and the arrow are gone. The lost water object lies behind the doors, where nothing is drawn.",
+    "S8": "Place 17: the floor goes 11 px into the gate, to the unseen wall at y 1259, and wall-tbe711 closes it between the two towers. Nothing is drawn behind it.",
+    "S9": "Places 8, 13: the building is shut in the 3D view, so the name Chocobo Stables is gone, rightly (N-15); this is also the reason for the change at J-9 that the list calls elsewhere. The yard is open to the north. A thin wooden fence still stands in it at x 1203, small and left out as in the original (W-08).",
+    "S10": "Place 7: the new ground is at street height beside wall-t6ed5e, which fits the edge of the height map. Nothing to draw.",
+    "whole": "Beside the original only the closed ways and the names differ. Texture and floor data show no other new way, wall, road, water or building. No exit arrow is left over. The kept names (Ore Street, Depot, South Gate, South Auction House) are clear; their places and the leader are the original's. The drops listed without a line are crates, barrels, decks and small spots, as in the original. The large ground out of reach at E-8 is the two gold buildings; the terrace at H-8 has open stairs in the 3D view. Raised: the name at the threshold, H-10."
+   },
+   "summary": "The four ways out of the original are closed at the right spots with nothing drawn behind them, and the five names of buildings nobody can enter are gone. Everything else is as in the approved original. The one finding goes to the editors: the name of the zone the threshold leads to is missing."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-10/a1",
+   "box": [
+    975,
+    1216,
+    1000,
+    1240
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The threshold to Bastok Mines has no name",
+   "text": "The brief's table of exits has one way out, to Bastok Mines (234) at (991, 1224), set by hand and not exact, beside the marker dynamis_threshold at (983, 1232). The finished map has no name there, so a player sees no way out at all. N-02 asks for the zone's name beside a teleport to another zone, small and pale, in the type door, and names that table as the source. exits.json is empty and labels.json has no teleport label, so none was made. Right would be \"Bastok Mines\" in the type door beside the marker, with no arrow and no opening in the wall. If the editors do not count a threshold as a teleport, the map is right as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

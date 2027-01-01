@@ -1,0 +1,192 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (hall 1.000; all floor 0.993); marked not floor, in none of these shares: 46.9 m.u.² of reached floor: hall.ops[1] 46.9 (tops of the three wall ornaments (r_mark03, r_mark02) beside and over the first gate, 3 to 10 yalm over the floor with no way up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "7cd28c934d73e95cf8e01fdc70215912ccf1eff0",
+    "frame.json": "1151b6181fcacf891b6dfbe677c172898a73f903",
+    "walkable.geojson": "9f336314900c7c93f76ac8f6e925497e5bd9bb80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "slab-ends-first-chamber",
+   "text": "No rooms: the floor in the two corners beside the first gate, x 217 to 237, y 207 to 217 and y 228 to 237, is the hidden end of the floor slab behind the solid chamber wall. The brief calls it 'floor behind a door' (43 square yalms each), but the 3D view shows no opening to it. The real wall runs slanting from about (220, 210) to (231, 214) and from (220, 235) to (231, 231), then in to the gate posts at about (233, 217) and (233, 228). The wall lines have both the slant and the square outer edge: keep the slant. The short gap at x 230 to 233 between slant and gate post is closed in the game, by a wall ornament the trim cuts.",
+   "applies_to": {
+    "box": [
+     217,
+     207,
+     237,
+     238
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-ends-second-chamber-west",
+   "text": "No rooms: the two small squares outside the west end wall of the second chamber (x 293 to 298, y 211 to 217 and y 228 to 234) are floor slab behind solid wall, with no opening. The brief lists them as floor behind door _512.",
+   "applies_to": {
+    "box": [
+     292,
+     211,
+     299,
+     234
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-ends-second-chamber-east",
+   "text": "No rooms: the two small squares outside the east end wall of the second chamber (x 343 to 349, y 211 to 217 and y 228 to 234), as at its west end. The brief lists them as floor behind door _513.",
+   "applies_to": {
+    "box": [
+     343,
+     211,
+     349,
+     234
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "second-chamber-side-walls",
+   "text": "The side walls of the second chamber stand at about y 213 and y 232, where the walkable floor ends. The wall lines instead follow the end of the floor slab at y 205.5 and y 239, which is behind the wall and dark in the picture. The strips between are the sloping foot of the wall and three lattice windows on each side (x 304, 321, 338); the short upright lines there are the edges of those windows. The four pillars (x 312 and 329, y about 215 and 230) stand against the side walls.",
+   "applies_to": {
+    "box": [
+     298,
+     205,
+     344,
+     240
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gates-across-the-way",
+   "text": "Double doors stand across the corridor at x 235, 265, 296 and 346 (doors _510 to _513): openings, also where the wall lines have a line across (x 346). The same kind of gate stands at x 376.7 and 396.5, but the data has no door for these two. The floor people reach ends at the first of them.",
+   "applies_to": {
+    "box": [
+     234,
+     216,
+     398,
+     229
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-behind-last-gate",
+   "text": "The corridor goes on behind the gate at x 376.7 to a plain end at x 405. The data has floor there, but no way to it and no exit. It is not raised, so it is shown as floor in the trim; style guide F-03 (a part nobody can reach, paler lines) seems to fit.",
+   "applies_to": {
+    "box": [
+     376,
+     216,
+     406,
+     229
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-past-west-exit",
+   "text": "West of exit z510 (x 180) the trim still shows the tunnel to The Shrine of Ru'Avitau, west to x 107 and then south to y 306. It lies past the zone line and is not part of the walkable floor. There is no game map to say how far to draw it, so a short piece is enough (E-02).",
+   "applies_to": {
+    "box": [
+     106,
+     214,
+     180,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-upper-floor",
+   "text": "The map has one storey. The pieces of level 1 in the brief (P7, P8, height 11.7) are the tops of two wall ornaments beside the first gate, and the piece at height 15.5 is the top of the one over it. They are no bridges: draw no bar in floor-L1 and no hidden walls under them.",
+   "applies_to": {
+    "box": [
+     228,
+     213,
+     234,
+     232
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map to compare with. The trim removes only the ceiling, the vaults and the walls and ornaments more than 2 yalms over the floor; no floor people walk on is among them.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "7cd28c934d73e95cf8e01fdc70215912ccf1eff0",
+    "frame.json": "1151b6181fcacf891b6dfbe677c172898a73f903",
+    "walkable.geojson": "9f336314900c7c93f76ac8f6e925497e5bd9bb80"
+   },
+   "outputs": {
+    "trim.json": "a939e797c3d49ad8cf3b32a7ef0b05f22b2716a5"
+   }
+  }
+ ]
+}

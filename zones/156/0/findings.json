@@ -1,0 +1,26 @@
+{
+ "format": "remapster-findings/2",
+ "map": "156/0",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T22:25Z",
+   "reviewed": {
+    "decor.svg": "40febfd28835fdc01baa173520e38eb1826abef8",
+    "drawing.svg": "db946a8cfc739628817cba6f9c30d86a5fe25ab0",
+    "labels.json": "47743f3de40c659afe1afd9b4763b459ef393a79",
+    "map.svg": "3e1d31d5ae31eecef35186d39458a4d16085baeb"
+   },
+   "coverage": {
+    "S1": "Places 1 and 2: the new things are posts with two cloth banners. The 3D view to the north-west shows one standing in the low rim wall; the height map has both posts on the wall line. They take no floor from the arena and close no way, and the other rim posts are not drawn either, so leaving them out is right. The rim and the mouth of the west walk are as on the original and join cleanly.",
+    "S2": "Place 3: the same post in the rim wall, small and on the wall line, rightly not drawn. The 3D view shows a fourth to the south-east that the table lacks; the same holds for it. The rim is whole, as on the original.",
+    "S3": "Exit z4c0: the wall is open as wide as door _4c0 (20 px), the short way on is dashed under the rock and fades out. The two braziers stand where the height map has them. The drops listed at (1464, 996) and (1464, 1042) are these braziers, not ledges.",
+    "whole": "Same walls, floor, stairs, emblem and braziers as the original; the texture, height and walkable maps show no other way, wall or building people can reach. The arrow points east out of z4c0 and Castle Zvahl Keep [S] is the only name, right at its tip. The west door _4c1 at (553, 1024) is open with a short way behind it and no exit; the original has the same door, the same opening and no exit there either (original.json), so no exit is gone and it stays as approved. The four strips behind the hall walls are out of reach, with paler lines as F-03 asks. The other drops at (568, 1042) and (564, 996) are the west braziers."
+   },
+   "summary": "The map is its approved original in the colours of [S], with its own title and exit name. The only change the game makes, banner posts in the rim of the arena, touches no floor and is rightly left out. Every way reads well and nothing is raised."
+  }
+ ],
+ "findings": []
+}

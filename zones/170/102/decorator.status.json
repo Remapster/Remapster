@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "54121dfcdfeeae37dda81bbb6ef6fc30ea8a8e6d",
+    "edges.geojson": "b1e85ca2fe0a7b9a532c7c6119e606335513420b",
+    "features.geojson": "68796aea156941aa89c5fe01ffd624b1b66a7422",
+    "frame.json": "a76e05ca54d605186caac3ded5f9362685b1b2df",
+    "trim.json": "679d901d0c73bed14dcf9f86bd3a2df00643d8a2",
+    "walkable.geojson": "fec9dfbdb2353898366406466589f0176847626f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-drop-arrows",
+   "meant": true,
+   "text": "No red arrows on the three ledges of the North Terrace, on purpose. The ledges run from wall to wall, stops.geojson lists no drop there, and neither the height map nor the 3D view shows a way up onto the terrace. Arrows would point out of ground nobody is known to reach. If an editor knows that people start or land on the terrace, three arrows belong there: north over ledge-t78384, south over ledge-tfefaf and ledge-t6fe27.",
+   "applies_to": {
+    "box": [
+     712,
+     745,
+     1146,
+     1050
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ceiling-spout-left-out",
+   "text": "A carved stone spout hangs from the ceiling over the pond, seen in the 3D view. It is left out: on the pond it would read as an island, there is no game map that shows it, and dashes mean a covered line. Question for an editor: should it be drawn, as it may be what the map is named after?",
+   "applies_to": {
+    "box": [
+     888,
+     1032,
+     968,
+     1096
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "domes-paper",
+   "text": "The three closed stone domes have paper fill, not gold, as no game map shows them gold. The small ring is the stone collar on top. They have no label: nothing in the data names them.",
+   "applies_to": {
+    "box": [
+     760,
+     886,
+     1096,
+     1233
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "only-exit-label",
+   "text": "The exit is the only label. There is no game map, and the data names no area here; the group names in the drawing are the cartographer's own.",
+   "applies_to": {
+    "box": [
+     668,
+     450,
+     1366,
+     1652
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "54121dfcdfeeae37dda81bbb6ef6fc30ea8a8e6d",
+    "edges.geojson": "b1e85ca2fe0a7b9a532c7c6119e606335513420b",
+    "features.geojson": "68796aea156941aa89c5fe01ffd624b1b66a7422",
+    "frame.json": "a76e05ca54d605186caac3ded5f9362685b1b2df",
+    "trim.json": "679d901d0c73bed14dcf9f86bd3a2df00643d8a2",
+    "walkable.geojson": "fec9dfbdb2353898366406466589f0176847626f"
+   },
+   "outputs": {
+    "decor.svg": "ec6e141d06fde370adb0e8ccf706bf3b166d9300",
+    "labels.json": "9342695a5d6ee4338519e7aa0b7c12b0cd7ec9ca"
+   }
+  }
+ ]
+}

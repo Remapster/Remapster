@@ -215,6 +215,64 @@
     "decorator:giant-clam-stencil": "followed"
    },
    "summary": "The sides of the ways past the exit and the three passages are solid and fade out, as the ticket asks (E-02). The pond colour, the hall steps and the giant clam are as the feedback wants them. All ways are open; one low finding: the two free-standing rocks in the hall are stencils, not closed outlines."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2026-12-31T21:35Z",
+   "reviewed": {
+    "decor.svg": "690028e2178645096b82a388c44903661c9a573a",
+    "drawing.svg": "58ef53842fbb43438d1f93178ae89c36fcbfb239",
+    "labels.json": "103d28ebf39ea465fc2434c7bcc31611dc97ba43",
+    "map.svg": "823a9d18abb57e46ecb75c9176e2815100b651a6"
+   },
+   "coverage": {
+    "L-6": "west wall of the tunnel, one clean line",
+    "M-6": "both walls whole, way open, light high floor",
+    "L-7": "tunnel open, walls join, tone changes softly with the climb",
+    "M-7": "south wall clean, nothing across the way",
+    "N-6": "tunnel bends south, walls whole; the shade step at c3 is one tone level and hardly shows",
+    "O-6": "outer wall of the bend, clean",
+    "N-7": "west side of the way past the exit is solid and fades out",
+    "O-7": "way to Zeruhn Mines open, sides solid and fading (E-02), arrow starts at its end",
+    "K-7": "west wall of the tunnel, clean",
+    "K-8": "hall end widens, ways north-east and south both open",
+    "L-8": "south-east wall, one line, clean",
+    "C-8": "way to map 3 open, sides solid and fading",
+    "D-8": "ledge and wall both whole, the ledge way is open to C-8 and D-9",
+    "C-9": "ledge way open, ledge-4 and the dashes of wall-6 meet the ledge",
+    "D-9": "wall-12 and wall-13 are closed outlines with paper inside, the way round both is open",
+    "E-8": "north ledge way between wall and ledge, open along its length",
+    "F-8": "ledge meets the bridge side ledge-5, bridge way open",
+    "E-9": "hall wall and ledge join at d2, the way to the spring cave is open",
+    "F-9": "south ledge way open, bridge joins it, dashes of wall-9 under the bridge",
+    "G-8": "bridge edge joins the hall wall at b3, dashes under the bridge",
+    "H-8": "hall north wall whole, open floor",
+    "G-9": "ledge and south wall whole, bridge way opens onto the south ledge",
+    "H-9": "south ledge way open and turns south at d3",
+    "I-8": "hall climbs east, first steps read as steps, way open",
+    "J-8": "seven faint stair lines as hall-steps asks, both ways round the rock open",
+    "I-9": "ledge-7 joins the wall at b2; the small stone at (1164, 1119) stays without a line, at the limit of W-08 (handoff left-out-rocks)",
+    "J-9": "loop passage open, walls whole",
+    "A-9": "north pond is green up to its line, no brown, way to map 2 open and fading",
+    "B-9": "pond east side clean, bridge edge joins the wall, dashes of wall-6 under it",
+    "A-10": "south pond meets the wall on its west side, floor between the ponds is open",
+    "B-10": "south pond green up to its line, wall-11 joins it, way south past the bridge whole",
+    "D-10": "hall south wall whole",
+    "E-10": "cave wall closed, the pools have the pond colour and thin edges",
+    "F-10": "giant clam reads as a shell, clear of the pools; east pool in the pond colour; cave wall closed",
+    "H-10": "west wall of the loop passage, clean",
+    "I-10": "loop passage open round the rock, both walls whole",
+    "K-9": "east wall of the passage south from the hall, clean",
+    "J-10": "east wall of the loop passage, clean",
+    "C-10": "bridge meets the south wall, dashes of wall-7 under it, passage south open",
+    "B-11": "west side of the way to map 4, solid and fading",
+    "C-11": "way to map 4 open, sides solid and fading"
+   },
+   "remarks": {
+    "cartographer:hollows-with-water": "followed"
+   },
+   "summary": "The change of the ticket is in the map: the two west hollows are ponds in the pond colour right up to their lines, with no pit fill and no arrow. The two free-standing rocks in the hall now have closed outlines. All ways are open, and no new fault was found."
   }
  ],
  "findings": [
@@ -681,7 +739,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The two free-standing rocks in the hall have no closed outline",
@@ -693,6 +751,25 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both rocks have a closed natural wall line round the foot the height map shows, with bare paper inside and their floor taken out of floor-1: wall-12 (x 524-544, y 1106-1123) and wall-13 (x 544-571, y 1141-1164). The way between wall-13 and the hall wall stays open, about 12 px at (566, 1172). The low mounds get none. The handoff hall-rocks asks the decorator to take out outcrop-1 and outcrop-2.",
+     "changed": [
+      "wall-12",
+      "wall-13",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-12 and wall-13 are closed outlines that follow the foot of both rocks in the height map, with bare paper inside. The stencils outcrop-1 and outcrop-2 are gone, and the way between wall-13 and the hall wall is open."
     }
    ]
   }

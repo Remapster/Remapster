@@ -1,0 +1,233 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "dc0298b9255d6a3301760fe8103dfe7f4c65f7e2",
+    "features.geojson": "b5bd78f993555827bd8e61f0a2cab0a9ae333703",
+    "frame.json": "f1c605b74d0ba655e0102666c4f28308edd176cf",
+    "trim.json": "49900eacc93cff064b318c56648818de1ba67dec",
+    "walkable.geojson": "518b9b8b45a9f4a1e6c1d5f504c7eb907588ddc9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool-water",
+   "text": "The pool is all inside the shore line wall-3 together with the headland line wall-13. The island in it is floor. The low, dark, wet ground below the pale band of the banks is meant as water, so no floor is drawn there. The pool and the inlet do not join: solid rock lies between them.",
+   "applies_to": {
+    "box": [
+     844,
+     820,
+     1064,
+     1166
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "sea-water",
+   "text": "The sea lies east of the shore: the inlet (wall-2), the headlands (wall-14, wall-15), the shore behind the north headland (wall-32) and the far shore (wall-23 to wall-25)..",
+   "applies_to": {
+    "box": [
+     1106,
+     860,
+     1480,
+     1420
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pool-island",
+   "text": "Island in the pool that nobody reaches: pale line, floor inside, its peak a rock with paper inside. The plank at its south-east side leans into the water and is no way up.",
+   "applies_to": {
+    "box": [
+     904,
+     1004,
+     1002,
+     1106
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "far-shore",
+   "text": "Shore across the headland that nobody reaches: pale lines. Its two tall rocks have paper inside. Its south-west end is cut straight in the data; there I closed it with an uneven line of my own.",
+   "applies_to": {
+    "box": [
+     1144,
+     1064,
+     1300,
+     1368
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-shore",
+   "text": "Small shore behind the north headland that nobody reaches: pale lines. Its north edge is where the data ends, closed with a line of my own.",
+   "applies_to": {
+    "box": [
+     1298,
+     862,
+     1386,
+     940
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "inner-ledges",
+   "text": "The short lines inside the cove are ledges, drops of 1 to 3 yalms that stand steep in the height map. Their ends are open on purpose: people walk round every one of them on the same floor, so none needs a red arrow.",
+   "applies_to": {
+    "box": [
+     794,
+     776,
+     1222,
+     1206
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shore-line",
+   "text": "The shore follows the pale band of the bank, up to 14 px outside the traced line, which runs along the edge of the walked floor. An unseen wall stops people at that edge. The strip between the two gets no second line.",
+   "applies_to": {
+    "box": [
+     1026,
+     940,
+     1126,
+     1072
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-rocks",
+   "text": "Rock lumps at (950,798), (1082,797), (822,925) and (1101,1034) are 10 to 17 px wide and about 2 yalms high, with steep sides. They are drawn as free rocks with paper inside, although the brief lists the tops of three of them as floor nobody walks.",
+   "applies_to": {
+    "box": [
+     812,
+     786,
+     1110,
+     1042
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-1l0",
+   "text": "Door _1l0 stands here. The way is open at its full width, and there is no line across.",
+   "applies_to": {
+    "box": [
+     676,
+     744,
+     716,
+     768
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wreck",
+   "text": "Wreck of a ship in the open water, at (1416,1160) and by the rock at (1422,972). Smaller planks, barrels and boxes lie in the pool. The rock by the wreck is drawn, the wreck is not.",
+   "applies_to": {
+    "box": [
+     1384,
+     924,
+     1456,
+     1220
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "dc0298b9255d6a3301760fe8103dfe7f4c65f7e2",
+    "features.geojson": "b5bd78f993555827bd8e61f0a2cab0a9ae333703",
+    "frame.json": "f1c605b74d0ba655e0102666c4f28308edd176cf",
+    "trim.json": "49900eacc93cff064b318c56648818de1ba67dec",
+    "walkable.geojson": "518b9b8b45a9f4a1e6c1d5f504c7eb907588ddc9"
+   },
+   "outputs": {
+    "drawing.svg": "8bf5d7a8a2a0cd40001cc3c5c83f2daa276f99a7"
+   }
+  }
+ ]
+}

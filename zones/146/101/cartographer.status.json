@@ -1,0 +1,178 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7ed106630b1e16050d902c801b9723428767de27",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8040b8b62f93480cc81a4d7486e4698e13105018",
+    "trim.json": "bd6b1ffee7efbd797b18915bf51b8c6712ae385c",
+    "walkable.geojson": "0faf12da136b3e79310655c3ee6fef19cf37305b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "text": "The rim is closed all round: the data has no exit here, and the whole walk is one piece: north path, causeway, arena, short recess at the south.",
+   "applies_to": {
+    "box": [
+     768,
+     440,
+     1196,
+     1590
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-ground-west",
+   "text": "Low sand ground and the shelf above it, west of the causeway, 2 to 4 yalms below it. I found no way down in the data or the pictures, but it was not tried in the game. Drawn as a part nobody reaches, lines at half strength (F-03). If it can be reached, the lines need full strength; an editor may also want it left out. Its outer edge is the end of the floor data, a straight line there, drawn uneven along the rocks; the last 35 px or so down to the arena rim show in the picture but are not in the floor data. No arrow at the drops.",
+   "applies_to": {
+    "box": [
+     776,
+     914,
+     934,
+     1180
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-ground-east",
+   "text": "As low-ground-west, on the east side. A low terrace step of about 1.2 yalms at y 1000 has no line, to keep this small part readable.",
+   "applies_to": {
+    "box": [
+     1030,
+     908,
+     1170,
+     1180
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-ground-under-causeway",
+   "text": "The low ground runs on under the causeway. At the north its bank under the causeway has no dashed line: nobody walks below, and dashes there would look like a bar across the only way.",
+   "applies_to": {
+    "box": [
+     934,
+     880,
+     1030,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "northwest-bank",
+   "text": "The shelf in the northwest corner of the clearing is walkable floor in the data, but a bank of about 1.5 yalms at 50 to 60 degrees cuts it off. Left as bare paper behind the wall (F-05).",
+   "applies_to": {
+    "box": [
+     884,
+     436,
+     953,
+     503
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "causeway-pillars",
+   "text": "The causeway has a low parapet about 8 px wide on each side, drawn as one line. The two closed shapes where it meets the arena are the feet of tall pillars: solid rock, no pits. Six smaller spires stand on the parapets at y 1010, 1067 and 1124, left out of the wall line.",
+   "applies_to": {
+    "box": [
+     918,
+     1000,
+     1046,
+     1178
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "landmarks",
+   "text": "Not drawn by me, as they are landmarks: the round dark stone in the clearing, middle 982,550, radius 36; four small posts round it at 942,492, 1018,491, 946,592 and 1016,592; two palm trunks at 907,624 and 1031,622; the pattern in the arena floor, middle 982,1348; the great winged rock at the south end, foot at 948 to 1014, 1582 to 1656; the spires and rock towers round the arena. No stairs on this map.",
+   "applies_to": {
+    "box": [
+     768,
+     440,
+     1196,
+     1660
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7ed106630b1e16050d902c801b9723428767de27",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8040b8b62f93480cc81a4d7486e4698e13105018",
+    "trim.json": "bd6b1ffee7efbd797b18915bf51b8c6712ae385c",
+    "walkable.geojson": "0faf12da136b3e79310655c3ee6fef19cf37305b"
+   },
+   "outputs": {
+    "drawing.svg": "f22fc9ef736b9487a47fc2b1e44145ef3cde024a"
+   }
+  }
+ ]
+}

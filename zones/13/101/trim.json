@@ -1,0 +1,70 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mine",
+   "why": "the whole arena: tunnels, plank ways and the hall, on one walked storey",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      90,
+      130,
+      380,
+      420
+     ],
+     "h": [
+      -41,
+      -39
+     ],
+     "why": "black backdrop slabs (gb_yuka01) 40 yalm under the plank ways; nobody walks there"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "gb_yuka01"
+     ],
+     "why": "the same black slabs: they would read as ground beside the ways"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160,
+      130,
+      380,
+      390
+     ],
+     "h": [
+      3.4,
+      19
+     ],
+     "why": "tops of tunnel beams, rock snags and the scaffolds and crates on the corner towers; the walked floor lies between -2.3 and 2"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      380,
+      100,
+      404,
+      152
+     ],
+     "h": [
+      0.5,
+      5.9
+     ],
+     "why": "tops of the crates and barrels on the east platform (gb_hako)"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock pillars, roofs and beams over the walked floor"
+    }
+   ]
+  }
+ ]
+}

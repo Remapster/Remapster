@@ -1,26 +1,27 @@
-# Review 0, map 173/3 (ticket #772)
+# Review 0, map 173/3 (ticket #1400)
 
-No new finding. F003 and F004 are fixed, and both remarks are followed. The change from master, solid sides at the south-west passage, is in the finished map.
+No new finding, and none was open. The remark hollows-with-water is followed: the four hollows at J-7 and J-8 are ponds up to their closed wall lines, with no brown fill left.
 
 ## Routes
 
-- South-west passage (F-10) to the west chamber, by F-9: open. The passage's sides are solid now.
-- West chamber to the middle chamber, by E-8, F-8, G-8, G-7: open, the pools leave room to walk.
+- South-west passage (F-10) to the west chamber, by F-9: open.
+- West chamber to the middle chamber, by E-8, F-8, G-8, G-7: open, the ponds leave room to walk.
 - Middle chamber to the south passage, by H-8, H-9: open.
-- Middle chamber to the north-east chamber, by H-7, I-7, J-7, K-7, K-6: open. The way runs between the two pits; the clam and three pools stand in the last chamber, which is a dead end on the game map too.
-- South passage of the lower tunnel (I-9) to the east passage (L-8), by I-8, J-8, K-8: open. The way runs between the two pits and between the shelves.
+- Middle chamber to the north-east chamber, by H-7, I-7, J-7, K-7, K-6: open. The way runs between the two ponds of J-7; the last chamber is a dead end on the game map too.
+- South passage of the lower tunnel (I-9) to the east passage (L-8), by I-8, J-8, K-8: open. The way runs between the two ponds of J-8 and between the shelves.
 - The upper and the lower tunnel do not meet on this map; the game map shows the same.
 
 ## What I am unsure of
 
-- The south coral shelf in K-8, about (1348,1048): the data calls it out of reach. Its front is a step of 1.1 to 1.3 yalm, but behind the rock column wall-16 the ground climbs gently, from 5.2 to 7.2 yalm over about 4 yalm. I left it as floor with an open west end. Only a try in the game would settle it.
-- data-pit or data-hole: still data-pit. The data now has unseen walls along all four pits, which fits a pit nobody falls into.
-- Ponds: that cave pools count as ponds is a reading of S-03; the remark pools-pond-colour says the same, an editor has not.
+- The south coral shelf in K-8, about (1348,1048): the data calls it out of reach, but at its west end the ground climbs gently, from 4.9 to 7.2 yalm over about 6 yalm. I left it as floor. The cartographer's handoff calls its east end the open one. Only a try in the game would settle it.
+- The two ponds in J-8 rest on the floor data and the remark: the remark says that only those in J-7 were looked at in the game.
 
 ## Looked at and found fine
 
+- The four deep ponds have a thick wall line, the shallow pools a thin edge: the remark keeps the wall line.
+- The two small patches of deep water at (1286,845) and (1274,1075): under the rock behind the wall, left out (handoff hollow-ponds).
 - The free ends of ledge-5 and ledge-6: the rock slopes up beside them.
 - Door _4t1: the giant clam itself, free on the floor.
-- The two drops with no line, 1.2 yalm, at (1153,877) and (1407,1043): the sloping foot of the wall. I took this from the last review; nothing drawn there has changed.
-- A rock of about 7 px at (757,1206), close to the wall: too small for an outline (W-08).
-- The clam in gone.md: the old circle, replaced on purpose.
+- The barrier the brief lists at (1444,784) in K-6: the foot of the chamber wall, which is drawn.
+- Two drops with no line, 1.2 yalm, at (1153,877) and (1407,1043): the sloping foot of the wall. I took this from the earlier reviews and did not measure them again.
+- A rock of about 7 px at (757,1206), close to the wall: too small for an outline (W-08). Also taken from the last review.

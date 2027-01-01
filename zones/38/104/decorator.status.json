@@ -1,0 +1,116 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "3318009f1a43ccdd1ae4d9a262771626fdef2042",
+    "edges.geojson": "487d6cc1a71cd0b14605b0ff4db6114eaf5af721",
+    "features.geojson": "916b4c39f39acd98881af548fa12b0df17578822",
+    "frame.json": "b3802b4747c2f57942cb7d0ca682075f3ece4892",
+    "trim.json": "d485da5a13ba2418593902591c483ba39cc654f0",
+    "walkable.geojson": "974ca0831d31d63afb6ffdee1fadc7ac7e3dfc87"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "5297b31f4749be44f63e09b91e142830de609dc8",
+    "edges.geojson": "487d6cc1a71cd0b14605b0ff4db6114eaf5af721",
+    "features.geojson": "916b4c39f39acd98881af548fa12b0df17578822",
+    "frame.json": "b3802b4747c2f57942cb7d0ca682075f3ece4892",
+    "trim.json": "d485da5a13ba2418593902591c483ba39cc654f0",
+    "walkable.geojson": "974ca0831d31d63afb6ffdee1fadc7ac7e3dfc87"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wood-at-the-rim",
+   "text": "Remark wood-round-the-arena: no wood stands round any of the five areas. The texture map and the 3D views show the ground ending in the open, with only scattered bare trunks and a few firs on the floor. So no wood is drawn, as the remark says for that case.",
+   "applies_to": {
+    "box": [
+     660,
+     380,
+     1380,
+     1660
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "firs-on-the-snow",
+   "text": "Six fir stencils stand at firs of the texture map on the snow patches. The stencil is larger than the space between the real firs, so some are left out, such as those at (1202,629) and (1224,632), which would hide the outlines of rocks. The bare trunks, the bushes and the small pillars of the southern ruin (2 to 3 px wide) are left out too.",
+   "applies_to": {
+    "box": [
+     735,
+     515,
+     1240,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "The map has no labels: there is no game map, the data names no area, and the one way out leads to another map of the same zone, which gets none (E-04). Chest and memory receptacles are markers (N-02).",
+   "applies_to": {
+    "box": [
+     660,
+     380,
+     1380,
+     1660
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "3318009f1a43ccdd1ae4d9a262771626fdef2042",
+    "edges.geojson": "487d6cc1a71cd0b14605b0ff4db6114eaf5af721",
+    "features.geojson": "916b4c39f39acd98881af548fa12b0df17578822",
+    "frame.json": "b3802b4747c2f57942cb7d0ca682075f3ece4892",
+    "trim.json": "d485da5a13ba2418593902591c483ba39cc654f0",
+    "walkable.geojson": "974ca0831d31d63afb6ffdee1fadc7ac7e3dfc87"
+   },
+   "outputs": {
+    "decor.svg": "c9f73e279d794c163a4eb55305d27d92f8a2d747",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

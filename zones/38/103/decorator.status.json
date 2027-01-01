@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287",
+    "edges.geojson": "8efd2d4c86de50529e9e62309f19228d3ec1dcba",
+    "features.geojson": "4e04df8438d91d06ade4c61cc68dc1ce58326091",
+    "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+    "trim.json": "3c399da7d5d0146a8e50e57614ad14bfa4beff34",
+    "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287",
+    "edges.geojson": "8efd2d4c86de50529e9e62309f19228d3ec1dcba",
+    "features.geojson": "4e04df8438d91d06ade4c61cc68dc1ce58326091",
+    "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+    "trim.json": "3c399da7d5d0146a8e50e57614ad14bfa4beff34",
+    "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wood",
+   "text": "decorator:wood-round-the-arena: no wood stands round any of the five grounds. The 3D pictures show bare trees only on the grounds, in loose groups; past each edge is empty air. So no wood is drawn round the rims.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "The map has no labels on purpose: there is no game map, the data names no place, and the only exit in the brief has no id and is set by hand.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "trees-thinned",
+   "text": "The bare trees stand for groups, not for each single tree of the game: where the real trees crowd, fewer are drawn, and some are moved a few px (L-07). The tree at the south graveyard stands about 17 px east of its real place, so that the graves show.",
+   "applies_to": {
+    "box": [
+     1225,
+     400,
+     1345,
+     670
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "graveyard-north",
+   "text": "A second small graveyard lies in the north of the north-east ground: graves, thin iron fences with posts, and low pieces of ruined brick wall by two tall columns. The barrier data has none of these, so the drawing has no fence there. The decor shows some of the graves and the two columns. Whether the fences stop people in the game is not known.",
+   "applies_to": {
+    "box": [
+     1280,
+     508,
+     1326,
+     556
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-columns",
+   "text": "The south ground has a few tall square columns like those of F002 that are not drawn. Seen in 3D: (1162,1427) and (1181,1427). Rings in the height map, not checked in 3D: (1123,1517), (1046,1542) and (1066,1619). No finding asks for them, so they were left; say if they should be drawn too.",
+   "applies_to": {
+    "box": [
+     1040,
+     1420,
+     1190,
+     1625
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287",
+    "edges.geojson": "8efd2d4c86de50529e9e62309f19228d3ec1dcba",
+    "features.geojson": "4e04df8438d91d06ade4c61cc68dc1ce58326091",
+    "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+    "trim.json": "3c399da7d5d0146a8e50e57614ad14bfa4beff34",
+    "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+   },
+   "outputs": {
+    "decor.svg": "1724247e2a8ed2399971371a65860534ae7bda6f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287",
+    "edges.geojson": "8efd2d4c86de50529e9e62309f19228d3ec1dcba",
+    "features.geojson": "4e04df8438d91d06ade4c61cc68dc1ce58326091",
+    "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+    "trim.json": "3c399da7d5d0146a8e50e57614ad14bfa4beff34",
+    "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+   },
+   "outputs": {
+    "decor.svg": "8317788f5a6275b3ef4301fe74d77e0477f246ce",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

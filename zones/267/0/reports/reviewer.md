@@ -1,12 +1,17 @@
-# Review r1, map 267/0 Kamihr Drifts (regeneration ticket for W-05)
+# Review r0, map 267/0 Kamihr Drifts (regeneration ticket for the pond in J-8)
 
-The map has the new rule now. F004 is fixed, F003 is accepted, and there is no new finding: nothing sends the map back. All 35 cells were looked at in r0, and the 29 that changed or lie next to a change again in r1.
+The pond is drawn as the remark asks. There is no new finding: nothing sends the map back. All 35 cells were looked at.
 
-## The new rule W-05
+## The pond (remark hollows-with-water)
 
-- At the eleven cave mouths people can only drop out of (F-8, G-9, H-7, H-8, I-8, H-9, I-10, G-10 twice, H-10, H-11) a ledge line, wall-72 to wall-82, runs from side wall to side wall under the red arrow. I looked at each at zoom 9.
-- In r0 I measured the heights through all cave mouths but the crevasse's low way under the field (G-11). Only these eleven fall about 7 to 8 yalms, and `stops.geojson` has its drops at the same eleven. The others stay open.
-- The line over the ice in J-7 and K-7 runs under its arrow too.
+- The hollow at (1279, 1034) has the pond colour right up to its edge wall-64, no brown and no floor inside. Its shape matches the black hollow in the texture.
+- It lies from rock to rock, so the east field and the way south still do not meet there.
+- wall-62 (F-8, G-8) and wall-63 (I-11, J-11) are still brown pits. The brief lists no water in them.
+
+## Changes of earlier runs, still in place
+
+- The eleven ledge lines (wall-72 to wall-82) under their red arrows, seen in the cell pictures at zoom 5 and in the walk at zoom 2.
+- The closed snow bank (I-6, J-6) with paler sides, and the closed west arm in F-11.
 
 ## For an editor
 
@@ -15,7 +20,7 @@ The map has the new rule now. F004 is fixed, F003 is accepted, and there is no n
 ## Routes
 
 - Woh Gates (K-11) to the crystal cave (K-10), on to the field in J-10 and the ways in I-9 and J-9: open all the way.
-- J-9 north by its cave to the hollow in J-8: ends at the pit, with the east field on the other side. In the texture the hollow is dark from rock to rock.
+- J-9 north by its cave to the hollow in J-8: ends at the pond, with the east field on the other side. The pond reads as water that closes the way.
 - J-10 south to the south chasm (I-11, J-11): ends at the pit; its south side is reached from the west.
 - Leafallia (F-11) to the south-west field (G-11), round by F-10 and G-10 to H-10 and I-10: open. In by the drop at G-10 (857, 1228), out by the drop at G-10 (870, 1323). The arrow to Leafallia starts beside its road: see above.
 - The crevasse (G-11): in and out by its cave at H-11 only. The dashes and the closed rim say so.
@@ -32,7 +37,7 @@ The map has the new rule now. F004 is fixed, F003 is accepted, and there is no n
 - **The arrows' tails** show only 1 to 3 px behind the new lines. At zoom 1 line and arrow run together into a small dark spot; from zoom 2 on they are clear.
 - **The arrows in the cave mouths** are 0.3 of their size, and some heads just touch a wall, as the ways are only 5 to 7 px wide between their lines. At zoom 1 they are small red specks, at zoom 2 they read well. I raised nothing: the remark asks for this size.
 - **The field behind the ice (J-7)**: a player with only this map sees a way in and none out. The map does not say that people are carried out.
-- **The hollow in J-8**: the texture shows a dark surface with an ice floe in it, and the data flags water at -22.5; the game map shows a filled shape and no water. The pit stands, but it may be a pool. An editor could settle it.
+- **The pond in J-8** is small, about 22 by 16 px. At zoom 1 it is a green speck between dark lines; from zoom 2 on it reads as water. Its water is known from the floor data and the remark only: the pictures I have show a dark surface with one floe, the game map a filled shape.
 
 ## Flagged by the tools, and fine
 
@@ -43,4 +48,4 @@ The map has the new rule now. F004 is fixed, F003 is accepted, and there is no n
 - Doors: _7f3 is a gate across an open way; _7f4 stands free in the crystal cave.
 - Loose ends (8, in J-7, K-7 and F-8): ice faces that end in the open, and walls that end at the west gate.
 - The arrow to Outer Ra'Kaznar starts 28 px south of the gate: gate and name are still read together.
-- Drops: I went by the pictures of every cell and the tallest of the list, not each of the 205. The tallest lie on the ice spires.
+- Drops: I went by the pictures of every cell and the tallest of the list, not each of the 205. The tallest lie on the ice spires. I did not measure the heights at the cave mouths again; that was done in an earlier run.

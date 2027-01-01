@@ -1,20 +1,16 @@
-# Report: review r1 of map 76/5, regeneration ticket #820
+# Report: review r0 of map 76/5, regeneration ticket #1180
 
-F002 is fixed: the name Alzadaal Undersea Ruins stands once beside each side hall. With the decorator's two names gone, compose moved its own up beside the halls (y about 1066). No new findings.
-
-platform-stencil is still followed: all five teleporter platforms have the stencil at the places and in the size it asks for.
+No new findings. terrace-unreached is followed: the terrace's outer walls (wall-3, wall-4, wall-1) come out at half opacity from y 1180 on, and the ledge, the round rim, the pit, the jetty and the room to the north keep full strength. platform-stencil is still followed, and each side hall has its zone name once.
 
 ## Routes
 
-- North hall (H-8) to the west teleporter, by the west corridor (H-8, G-8): open all the way; the zone name beside the hall is clear (F002 fixed).
-- North hall (H-8) to the east teleporter, by the east corridor (H-8, I-8): open all the way; the zone name beside the hall is clear (F002 fixed).
+- North hall (H-8) to the west teleporter, by the west corridor (H-8, G-8): open all the way; the zone name stands beside the hall.
+- North hall (H-8) to the east teleporter, by the east corridor (H-8, I-8): open all the way; the zone name stands beside the hall.
 - North hall (H-8) to the arena platform and its two teleporters (H-9), by the stairs: open all the way.
-- Arena platform to the ring and jetty (H-9): the jetty ends over the pit, which reads as a drop with no way on.
-- Arena platform to the south floor (H-9, H-10): the ledge closes the way. `stops.geojson` has an unseen wall along it that stops people both ways, so it needs no red arrow.
+- Arena platform to the jetty (H-9): the jetty ends over the pit, which reads as a drop with no way on.
+- Arena platform to the terrace round the pit (H-9, H-10): the ledge closes the way, and the pale walls beyond it say that nobody gets there. An unseen wall stops people both ways, so it needs no red arrow.
 
 ## Unsure of
 
-- The south floor's lines. The data gives no way to it, but the game map has it in the floor colour. F-03 leaves that case to an editor: full lines, as now, or paler ones. Nobody has tried the ledge in the game.
-- Whether the other maps of the zone name their teleporters the same way: they are not in this sandbox.
-- The ring round the pit has the floor's colour and can read as a walkway. The brief calls it one, so I raised nothing.
-- The decorator's handoff labels-empty still says the names stand at y 1112, below the halls. That was so in its preview; on the finished map they stand beside the halls.
+- The ring round the pit has the floor's colour and is open to the platform beside the jetty, so it can read as a walkway. `stops.geojson` has an unseen wall there, along the jetty's sides. terrace-unreached says that the rim stays as it is, so I raised nothing; an editor may want to look.
+- Whether the pale walls look like the two on map 73/2 that the remark names: that map is not in this sandbox. I judged them by F-03.

@@ -1,0 +1,91 @@
+{
+ "format": "remapster-findings/2",
+ "map": "57/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:19Z",
+   "reviewed": {
+    "decor.svg": "ffe8a1f2a30d0239b2bbb63db62ff916bca12fa7",
+    "drawing.svg": "8bf5d7a8a2a0cd40001cc3c5c83f2daa276f99a7",
+    "labels.json": "b86e3b5504c68fa9972442ff8e4cc3598b14028c",
+    "map.svg": "78c9e9beffe049b44e443844f7444cbbb6ce7892"
+   },
+   "coverage": {
+    "E-5": "bend of the north-west tunnel, both walls whole, floor clean",
+    "F-5": "the tunnel ends closed at rock, as the data has no exit there",
+    "G-5": "north side cave: wall closed, free rock with paper inside, clean",
+    "H-5": "east wall of the north cave closed; the high opening there leads nowhere and is rightly left out",
+    "E-6": "west side cave with two free rocks; door _1l0 is open at full width",
+    "F-6": "east wall of the west cave, joins the tunnel walls cleanly",
+    "E-7": "tunnel bend south of the west cave, open and whole",
+    "F-7": "tunnel runs into the cove unbroken; free rock at its mouth has paper inside",
+    "G-6": "way from the north cave into the cove is open; ledge-4 is a true drop of about 1.5 to 2.5 yalm at 61 degrees or more, people pass at both ends",
+    "H-6": "north wall whole; ledge-5 is a true drop of 1.5 to 2 yalm",
+    "G-7": "west wall and the two arms of the cove are right, headland bare",
+    "H-7": "pool shore follows the pale band of the bank; ledge-6 is a true drop of about 2 yalm",
+    "I-6": "tunnel to Arrapago Reef open, walls fade past the exit",
+    "J-6": "exit end open, arrow starts at the end of the way",
+    "I-7": "corner of the cove closed; ledge-t1b71d and ledge-t5458d are true drops, 46 to 75 degrees",
+    "J-7": "north wall of the east arm whole, headland bare, pale shore behind it",
+    "K-7": "pale shore nobody reaches and the coast going on north; the wreck's planks lie by the rock on purpose",
+    "F-8": "west wall whole; ledge-t74f1c rings a real terrace, 1.5 to 3 yalm high, open at both ends",
+    "G-8": "pool shore and the pale island nobody reaches are right; plank stays clear of the shore",
+    "F-9": "the pointed cleft at the west wall is floor in the data, so it stays; ledge-t56a10 joins the wall",
+    "G-9": "south-west bay of the pool follows the bank; ledge-8 is a true drop of 2 yalm",
+    "H-8": "the causeway is solid ground, its bank drawn once; pool and inlet rightly do not join",
+    "I-8": "inlet shore whole; ledge-10 drops 2 to 3 yalm to the low shelf, which stays open past the free rock; ledge-9 is a true drop",
+    "H-9": "south-east bay of the pool right, wreckage clear of the shore; ledge-t91543, ledge-t99f7c and ledge-tf4cb3 are true drops",
+    "I-9": "east wall of the cove closed; pale far shore lies apart from it behind bare rock",
+    "J-8": "headlands bare with full outline, inlet open to the sea; wall-16, a rock in the sea, is dark where F-03 wants it pale",
+    "K-8": "open sea; rock wall-17 with the mast over it on purpose, its line is dark like wall-16",
+    "J-9": "far shore and its two tall rocks pale and right; the rock wall-18 beside them is dark",
+    "G-10": "tunnel to Caedarva Mire open, sides fade past the exit, arrow starts at its end",
+    "H-10": "east side of the tunnel whole; the small cleft in the cove's south wall is floor in the data",
+    "G-11": "only the foot of the tunnel's bend, closed",
+    "H-11": "bare paper apart from the end of the bend, clean",
+    "I-10": "west side of the far shore pale and closed, its cut end drawn uneven on purpose",
+    "J-10": "east shore of the far shore follows the bank in the data",
+    "I-11": "foot of the far shore right; the coast south of it is the decorator's own line, as its handoff says",
+    "J-11": "open sea only"
+   },
+   "summary": "The map reads well: both exits, the door and every cave can be reached, and the shore, ledges and free rocks agree with the heights. Only a blemish is left: three rocks in the sea that nobody reaches have dark lines, where the unreached shores and rocks beside them are pale."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-9/c1",
+   "box": [
+    1270,
+    1102,
+    1292,
+    1125
+   ],
+   "ids": [
+    "wall-16",
+    "wall-17",
+    "wall-18"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Three rocks in the sea are dark, not pale",
+   "text": "The rocks wall-18 at (1281, 1113), wall-16 at (1341, 987) and wall-17 at (1422, 972) stand in open water and nobody reaches them, but their lines have full strength. wall-18 stands right beside the far shore and its rocks wall-28 and wall-29, which are pale, so it looks like a thing people can get to. By F-03 and S-02 the lines of such rocks have half their opacity. Right: data-unreached=\"1\" on wall-16, wall-17 and wall-18; shape and paper inside stay as they are. Also in: J-8, K-8, K-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

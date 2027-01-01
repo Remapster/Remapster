@@ -1,0 +1,95 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0d9bb609df43ba6e3b141e6047fbbd86db3f32c9",
+    "edges.geojson": "05bece7aeb6319e6755316002a02d76d9b404219",
+    "features.geojson": "03048aa67932427cf00406cea5a607e747186609",
+    "frame.json": "a53ee1c94a7e911354168940f1eed9d1afc3fe78",
+    "trim.json": "8864c080f062861ecc5da43917d4cd7986d21a07",
+    "walkable.geojson": "b0c9224f91ebcc12ca2c670a14515caa8cd6276b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arena-disc-open",
+   "text": "The round slab in the arena (arena-disc) is an outline without a fill on purpose: the data counts it as floor, about 0.3 yalm over the rock. The paper colour of L-01 would make it read as a place people cannot walk on. Whether it is stone or liquid is not known, so it is not drawn as water.",
+   "applies_to": {
+    "feature": "arena-disc"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "posts-left-out",
+   "text": "The painted posts, ropes and banners along both walls, the gate frame at the east end and the four tripod stands round the slab are left out on purpose. There is no game map that draws them, and T-06 wants nothing added round an arena. An editor may want the posts or the gate frame; no stencil fits them. The gate frame stands against the rock and is no exit.",
+   "applies_to": {
+    "box": [
+     1184,
+     768,
+     1656,
+     992
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-left-out",
+   "text": "Still open, from the cartographer: the bend, the south-west cavern and the side tunnel behind the exit are not drawn (E-02). If an editor wants them pale (F-03), the exit's name and arrow, which now stand on that ground, must move.",
+   "applies_to": {
+    "box": [
+     384,
+     784,
+     928,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0d9bb609df43ba6e3b141e6047fbbd86db3f32c9",
+    "edges.geojson": "05bece7aeb6319e6755316002a02d76d9b404219",
+    "features.geojson": "03048aa67932427cf00406cea5a607e747186609",
+    "frame.json": "a53ee1c94a7e911354168940f1eed9d1afc3fe78",
+    "trim.json": "8864c080f062861ecc5da43917d4cd7986d21a07",
+    "walkable.geojson": "b0c9224f91ebcc12ca2c670a14515caa8cd6276b"
+   },
+   "outputs": {
+    "decor.svg": "42cdb3eab6c3022f4912620647a5e2dca30aae01",
+    "labels.json": "109455222458f483519e22289a6a1933eb731ab5"
+   }
+  }
+ ]
+}

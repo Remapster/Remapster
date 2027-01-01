@@ -1,0 +1,185 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (peak 0.997; all floor 0.997); marked not floor, in none of these shares: 206.7 m.u.² of reached floor: peak.ops[1] 191.3 (tops of the posts, ropes and banners and of the rock shell round the east hall, 2 to 6 yalms over the ground: nobody stands there); peak.ops[2] 15.3 (outer side of the side tunnel rock shell, 1.5 to 3 yalms over the tunnel floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "03048aa67932427cf00406cea5a607e747186609",
+    "frame.json": "a53ee1c94a7e911354168940f1eed9d1afc3fe78",
+    "walkable.geojson": "b0c9224f91ebcc12ca2c670a14515caa8cd6276b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "walls-by-hand",
+   "text": "The wall lines are nearly empty: 4 lines, 509 px, for the whole cave. The natural-line tracer gives none on this map, at any setting tried. Only the arcs at the east end follow the cave wall. Draw the rock walls from the edge of the floor and the grey rim in the texture and height maps.",
+   "applies_to": {
+    "box": [
+     96,
+     184,
+     418,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "straight-ends",
+   "text": "The cavern in the south-west stops at two straight edges, west at x 96 and south at y 327. The zone's geometry ends there and the 3D view shows open sky: they are not rock walls. The traced line along the west edge (px 384,1082 to 384,1308) is that end, not a wall. The data has no exit there.",
+   "applies_to": {
+    "box": [
+     94,
+     264,
+     160,
+     329
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-mid-way",
+   "text": "The exit to Yughott Grotto (z3v0) stands at px 992,852, in the middle of the way, with floor on both sides and nothing built there. The way on to the arena is east of it. The bend, the cavern and the side tunnel to the west lie behind the exit, so players may never walk there, though the cover counts them as reached. The trim shows all of it; how much is drawn is still to be decided (E-02, F-03).",
+   "applies_to": {
+    "box": [
+     96,
+     196,
+     249,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "blended-floor",
+   "text": "The white hole at px 458,1111 to 484,1146 is a gap in the picture, not in the ground: the ground there is a see-through mesh that the picture leaves out. Most of it is floor (39 square map units, height -158.7 to -158.1). The rock rib just west and south of it is real.",
+   "applies_to": {
+    "box": [
+     111,
+     273,
+     122,
+     291
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-tunnel-step",
+   "text": "The dark side tunnel is a dead end. Its floor lies about 1.4 yalms over the cavern, up a face too steep to walk (px 520 to 552, 1004 to 1020). The floor data breaks there too.",
+   "applies_to": {
+    "box": [
+     99,
+     226,
+     137,
+     255
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-upper-level",
+   "text": "Piece P21 of level 1, and the level 0 patches from -155.7 up in the east hall, are tops of posts, ropes, banners and the rock shell, marked notfloor. Draw no upper level. The barrier at K-7 (px 1292,888 to 1436,912) comes from the same patches along a row of posts and ropes: it is no ledge.",
+   "applies_to": {
+    "box": [
+     296,
+     184,
+     418,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dark-disc",
+   "text": "The dark disc in the arena is a flat round slab of dark, veined stone or liquid (mesh boss_r_p1), about 0.3 yalm over the rock under it. It is no hole, and the data counts it as floor. What it is in the game is not known to me.",
+   "applies_to": {
+    "box": [
+     373,
+     208,
+     403,
+     238
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cut-away",
+   "text": "There is no game map to compare with. The trim removes the rock ceiling and the upper parts of what stands under it: painted posts with ropes and banners along both walls from x 298 east, and a wooden gate frame with a banner at the east end (x 411, y 224). In the texture map only thin traces of them are left; the height map shows the posts as small rings. Four tripod stands round the disc stay.",
+   "applies_to": {
+    "box": [
+     296,
+     192,
+     414,
+     248
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "03048aa67932427cf00406cea5a607e747186609",
+    "frame.json": "a53ee1c94a7e911354168940f1eed9d1afc3fe78",
+    "walkable.geojson": "b0c9224f91ebcc12ca2c670a14515caa8cd6276b"
+   },
+   "outputs": {
+    "trim.json": "8864c080f062861ecc5da43917d4cd7986d21a07"
+   }
+  }
+ ]
+}

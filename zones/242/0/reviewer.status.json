@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4a6d491f6252b1ced4fb8c197038db091333ab15",
+      "drawing.svg": "b9f076a112c84f172f3624256f60a30d8ad8a49e",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "9d86601a7314f27c3d7cb995f82aac6c627b4409"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "K-10/c1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The top of the stairs does not read as the way on, and seems to join the terrace"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-13/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The long climb of the stairs shows in one step of tone only"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "f9c57b8957c45c5c8674571e1393e2a467fcccff",
+      "drawing.svg": "de200c913d120ad8160b11cd5d1691b41f79fcd6",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "63b9c314d4e66260d72e30ad8ba403d9f40b42b5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "K-9/c4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The fade at the top of the stairs is blotchy"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "K-10/a3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A pale sliver of the stairs' tone shows on the hall side of the wall"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "062e7290a8de8a7c6413860b99d1ff7bbf4a7a0b",
+      "frame.json": "df54a0b5c46690dd75e55e506d5cfee01fba2def",
+      "walkable.geojson": "52829d0ec2ee8b2260b437e3f7efe5c1882ed5e9"
+     },
+     "cartographer": {
+      "edges.geojson": "92d9f706f6fe1e7719780fa76be7e5519456c937",
+      "features.geojson": "062e7290a8de8a7c6413860b99d1ff7bbf4a7a0b",
+      "frame.json": "df54a0b5c46690dd75e55e506d5cfee01fba2def",
+      "trim.json": "5aa5f0ea26b8333aec855565861c3ff6688f20a7",
+      "walkable.geojson": "52829d0ec2ee8b2260b437e3f7efe5c1882ed5e9"
+     },
+     "decorator": {
+      "drawing.svg": "de200c913d120ad8160b11cd5d1691b41f79fcd6",
+      "edges.geojson": "92d9f706f6fe1e7719780fa76be7e5519456c937",
+      "features.geojson": "062e7290a8de8a7c6413860b99d1ff7bbf4a7a0b",
+      "frame.json": "df54a0b5c46690dd75e55e506d5cfee01fba2def",
+      "trim.json": "5aa5f0ea26b8333aec855565861c3ff6688f20a7",
+      "walkable.geojson": "52829d0ec2ee8b2260b437e3f7efe5c1882ed5e9"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

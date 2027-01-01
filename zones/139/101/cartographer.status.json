@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cc87bea4606dd19284c524c75190159d59cc99c8",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "63e0c12a366a7d4580ecb0347a1a2be136698107",
+    "trim.json": "7ea267d4220925c257f2fa8a63a16a811b407ef3",
+    "walkable.geojson": "d1ed1cd112e9ed44c6ba074d84c5584d743c8a00"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-map",
+   "meant": true,
+   "text": "The whole floor is one closed shape: the data has no exit, so no wall is open. It runs from the cave through the valley and up the raised way into the arena.",
+   "applies_to": {
+    "box": [
+     680,
+     550,
+     1504,
+     1434
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-of-spires",
+   "text": "The arena's rim runs along the edge of its platform, at the feet of the spires. The grass between and behind the spires is left out as floor, though walkable.geojson has it: in 3D it is a steep bank behind the rim. The small drop in stops.geojson near 1012,990 and nearly all drops the drops check lists lie there, outside the rim. Whether people can squeeze between the spires is not tried in the game.",
+   "applies_to": {
+    "box": [
+     596,
+     724,
+     1068,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-foot",
+   "text": "The raised way starts on the valley floor without a step, so there is no line across it at its foot or at the arena. At its foot the wall runs round the spires on both sides to the hills. The gap of about 3 yalm between the eastern spires and the hill is closed on purpose: behind it is only the steep bank.",
+   "applies_to": {
+    "box": [
+     900,
+     1030,
+     1036,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "middle-hill",
+   "text": "The hill in the middle and the mound round the arena are one piece of raised ground nobody can climb: bare paper, no floor. The wall stands at the foot of the slopes, not at their top.",
+   "applies_to": {
+    "box": [
+     1028,
+     674,
+     1395,
+     1296
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "things-to-draw",
+   "text": "Seen in the pictures, not drawn by me: the round stone disc in the cave (centre about 728,678, radius about 23; no hole), painted posts along the cave's walls, the ring pattern on the arena's floor (centre about 860,916), the ring of spires round the rim, the tall spires beside the raised way (about 880,1042 and 938,1015), and the large statue at the north rim (its foot about 797,773, just outside the wall).",
+   "applies_to": {
+    "box": [
+     680,
+     628,
+     1030,
+     1200
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cc87bea4606dd19284c524c75190159d59cc99c8",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "63e0c12a366a7d4580ecb0347a1a2be136698107",
+    "trim.json": "7ea267d4220925c257f2fa8a63a16a811b407ef3",
+    "walkable.geojson": "d1ed1cd112e9ed44c6ba074d84c5584d743c8a00"
+   },
+   "outputs": {
+    "drawing.svg": "1ae7a5145cc01dd57a4acb19e43112decf5144b4"
+   }
+  }
+ ]
+}

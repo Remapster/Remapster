@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "aba678d28cbf4607a6fe60a6a1b5284ebe3f1ffc",
+    "edges.geojson": "aa51c81f0f3e8b2262ff8055a1eb050ebf11859d",
+    "features.geojson": "fde288b1fc908f98d642c9bad4e1ddab4eba60a8",
+    "frame.json": "c3d8c5b1aba273dade1fbc1a72df6f97579bcd13",
+    "trim.json": "303c8c30cffe91976d5acb82d11ecba502b1a1f6",
+    "walkable.geojson": "537174e02fdb39ea72f2fcf5ec5b15b687c72f75"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "horns-touch-ledge",
+   "text": "The five horns grow out of the platform's side, so each shape ends on the ledge ledge-t3f38b. decor-check reports the five for lying on that wall; this is meant.",
+   "applies_to": {
+    "box": [
+     755,
+     440,
+     900,
+     536
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tall-horns-closed",
+   "text": "The texture map shows the two tall horns as open rings, because the trim cuts them off about 3 yalms over the ground. In the 3D view they are solid, so they are drawn as closed shapes with paper inside.",
+   "applies_to": {
+    "box": [
+     755,
+     456,
+     900,
+     484
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-label-moved",
+   "text": "The anchor of the Quicksand Caves label moved from x 1184 to x 1232, so that the arrow starts at the middle of the faded way (floor-3 ends at x 1182 to 1279).",
+   "applies_to": {
+    "box": [
+     1080,
+     1160,
+     1385,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "aba678d28cbf4607a6fe60a6a1b5284ebe3f1ffc",
+    "edges.geojson": "aa51c81f0f3e8b2262ff8055a1eb050ebf11859d",
+    "features.geojson": "fde288b1fc908f98d642c9bad4e1ddab4eba60a8",
+    "frame.json": "c3d8c5b1aba273dade1fbc1a72df6f97579bcd13",
+    "trim.json": "303c8c30cffe91976d5acb82d11ecba502b1a1f6",
+    "walkable.geojson": "537174e02fdb39ea72f2fcf5ec5b15b687c72f75"
+   },
+   "outputs": {
+    "decor.svg": "aea696d6d26d602e5f7bbdec69a1944115be2e75",
+    "labels.json": "ac8f74240964095df809952b5d1e14f0545a7c25"
+   }
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f22fc9ef736b9487a47fc2b1e44145ef3cde024a",
+    "edges.geojson": "7ed106630b1e16050d902c801b9723428767de27",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8040b8b62f93480cc81a4d7486e4698e13105018",
+    "trim.json": "bd6b1ffee7efbd797b18915bf51b8c6712ae385c",
+    "walkable.geojson": "0faf12da136b3e79310655c3ee6fef19cf37305b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "No labels on purpose: there are no exits, no game map, and nothing here gives a name for a place on this map.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "spires-on-parapet",
+   "text": "Six small paper diamonds lie on the causeway's wall lines on purpose: tall spires that stand on the parapets. decor-check lists them.",
+   "applies_to": {
+    "box": [
+     926,
+     1000,
+     1038,
+     1134
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "winged-rock-foot",
+   "text": "The closed shape south of the recess is the foot of the great winged rock, solid, no room. Its north edge lies on the wall line, which decor-check lists. The wings reach far wider overhead and are left out, as their outline from above was not measured.",
+   "applies_to": {
+    "box": [
+     943,
+     1582,
+     1020,
+     1660
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-towers",
+   "text": "The six pointed shapes outside the rim are the feet of the cross-shaped rock towers. The many plain spires between them are left out to keep the map calm (T-06).",
+   "applies_to": {
+    "box": [
+     688,
+     1150,
+     1248,
+     1540
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stone-is-floor",
+   "text": "The round stone in the clearing has an outline only, without the paper colour: the data says people walk on it.",
+   "applies_to": {
+    "box": [
+     944,
+     512,
+     1020,
+     588
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f22fc9ef736b9487a47fc2b1e44145ef3cde024a",
+    "edges.geojson": "7ed106630b1e16050d902c801b9723428767de27",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8040b8b62f93480cc81a4d7486e4698e13105018",
+    "trim.json": "bd6b1ffee7efbd797b18915bf51b8c6712ae385c",
+    "walkable.geojson": "0faf12da136b3e79310655c3ee6fef19cf37305b"
+   },
+   "outputs": {
+    "decor.svg": "dfd84fdab16c6aefccfd39050ffdc9df6148cdad",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

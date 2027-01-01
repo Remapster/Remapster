@@ -1,0 +1,427 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "22020c87c8f647759f8703b03218ab4afa0c9fe6",
+    "features.geojson": "68ba0b25634f048c0060d0867395ecbad03e8c85",
+    "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+    "trim.json": "2ba4a148fa1f101dd9f69f129c0ddbabd29ea6a5",
+    "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "22020c87c8f647759f8703b03218ab4afa0c9fe6",
+    "features.geojson": "68ba0b25634f048c0060d0867395ecbad03e8c85",
+    "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+    "trim.json": "2ba4a148fa1f101dd9f69f129c0ddbabd29ea6a5",
+    "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "271818aaef2de0fa1e1f5842b04e76892b22c6f0",
+    "edges.geojson": "22020c87c8f647759f8703b03218ab4afa0c9fe6",
+    "features.geojson": "7ce50fa738b07d0f97bca3a26b2a7053097fd4e1",
+    "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+    "trim.json": "2ba4a148fa1f101dd9f69f129c0ddbabd29ea6a5",
+    "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "applies_to": {
+    "box": [
+     660,
+     1020,
+     930,
+     1260
+    ]
+   },
+   "id": "west-storeys",
+   "meant": true,
+   "text": "The west cave has tunnels on three storeys, drawn one over another: low (-3 to 31 yalms), middle (29 to 56), high (65 to 107). Tunnels that only cross in the drawing do not join. The layers follow the data: floor-L1 only where a tunnel lies over another, floor-L0 elsewhere. Where two tunnels run along the same line, the lower one has no dashes of its own.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     694,
+     1035,
+     792,
+     1112
+    ]
+   },
+   "id": "west-low-dead-end",
+   "text": "The low tunnel from (698, 1103) runs on under the middle tunnel: east to (750, 1104), north to (752, 1056), then under the high tunnel to a dead end at (781, 1047). Covered lines show it at (724, 1100), (751, 1105), (749, 1070), (757, 1074) and (780, 1042). Between them its sides lie right under the walls above and have no lines of their own. The strip of its floor beside the high tunnel at (770, 1048) is left out, as the remark low-west-tunnel-goes-on allows.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     776,
+     1062,
+     796,
+     1090
+    ]
+   },
+   "id": "west-middle-end",
+   "text": "The middle tunnel from the south ends at (785, 1067), at 52 yalms, over the middle tunnel from west to east at 40 yalms. They do not join.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     838,
+     1176,
+     860,
+     1200
+    ]
+   },
+   "id": "west-high-south-mouth",
+   "meant": true,
+   "text": "The high tunnel opens to the surface at (848, 1186), at 105 yalms, straight over a middle tunnel at 29 yalms. The two do not join. Its sides run apart there on purpose, about 5 px wider than the data, and end before the solid walls of the middle tunnel begin at 1195 (remark top-tunnel-over-middle). The dashes from (842, 1165) to (852, 1195) and from (843, 1176) to (842, 1195) are the bend of the middle tunnel, which comes from the west. The bend of the low tunnel under the same spot is left out, as its line would cross these dashes.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     716,
+     1062,
+     745,
+     1082
+    ]
+   },
+   "id": "west-high-west-mouth",
+   "text": "The high tunnel opens to the surface at (737, 1072). Its way beyond starts at the bend, at x 746, so that floor and sides have room to fade before the middle tunnel at (720, 1072). The sides end at 734, as compose would join them to the middle wall if they came nearer.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     845,
+     1060,
+     890,
+     1112
+    ]
+   },
+   "id": "exit-z05a",
+   "meant": true,
+   "text": "Exit z05a at (864, 1104) is in the low tunnel, under the high one. Its floor is drawn on to (880, 1091), past the exit line, so that the way shows north of the high tunnel. The high wall goes round its corner at (880, 1102) without a gap, so the way does not start from the high floor. Point the exit label at the way. Home point 5 is low too.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-z05a-tone",
+   "applies_to": {
+    "box": [
+     874,
+     1060,
+     888,
+     1100
+    ]
+   },
+   "text": "Open: the remark way-out-in-low-tunnel wants the way past exit z05a in the dark tone of the low tunnel, and it is still pale. Its floor lies at about 9 yalms, but heightmap.L0 has no height there, and compose seems to take the 84 yalms of the high tunnel beside it. No change to the drawing gave the dark tone. It needs a height of about 9 yalms at (876 to 885, 1062 to 1100) in the height map, or a way to set the height of a floor in compose.",
+   "for": [
+    "editor",
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-drops",
+   "text": "Five steps of about 1.7 yalms cross a tunnel, one way down, seen in the 3D view: ledge-1 at (1360, 699) down to the south, (1061, 1104) down to the west, (1104, 955) down to the south, (1552, 987) down to the south, (1349, 1360) down to the west. Each needs its red arrow, small, as the tunnels are about 8 px wide.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1034,
+     900,
+     1180,
+     1115
+    ]
+   },
+   "id": "ledge-reach",
+   "meant": true,
+   "text": "svgq reach says that exits z052 and z05c are walled off. The ledges across the tunnels do that: people get out over them, and not back in.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1285,
+     1095,
+     1372,
+     1368
+    ]
+   },
+   "id": "ledge-reach-south",
+   "meant": true,
+   "text": "Exit z052 leads into the south cave, whose way out to the surface is a drop at (1349, 1360). So svgq reach calls it walled off, as people get out there and not back in.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     776,
+     1034,
+     794,
+     1056
+    ]
+   },
+   "id": "west-high-loop",
+   "text": "At (784, 1045) a wall stands between two high tunnels: the one from the south ends at 66 yalms, under the loop at 84 yalms. They do not join.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     770,
+     1525,
+     800,
+     1555
+    ]
+   },
+   "id": "surface-exit-z050",
+   "meant": true,
+   "text": "Exit z050 to Xarcabard at (784, 1541) is on the surface, on map 5/0. No cave of this map is near it, so nothing is drawn, and its label should not stand on this map.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1015,
+     1020,
+     1060,
+     1120
+    ]
+   },
+   "id": "surface-ground",
+   "meant": true,
+   "text": "The ways to 5/0 at (1024, 1041), (1024, 1082), (1024, 1115), (1040, 1024) and (1051, 1024) are ground of the surface over the central cave. Nobody gets there from this map, so it is left out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1405,
+     805,
+     1445,
+     835
+    ]
+   },
+   "id": "east-junction",
+   "text": "The middle of the T junction at (1424, 816) is not in this map's data. It is drawn from the 3D view of the whole zone, as the way from the south and both arms are one tunnel. If map 5/0 draws it too, take it out there.",
+   "for": [
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1320,
+     695,
+     1402,
+     755
+    ]
+   },
+   "id": "north-junction",
+   "text": "The T junction at (1360, 720) is on map 5/0 by the cut. It is drawn from the 3D view, with the start of both arms fading out. The east arm comes out at about (1395, 746). The west arm turns north at 1328, goes over this map's tunnel at (1328, 688) and on to about (1313, 656); that part is not drawn.",
+   "for": [
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dead-ends",
+   "text": "An unseen wall closes the tunnels at (1040, 629), (1397, 817), (784, 1046) and (875, 1200) in front of a dark hollow with icicles. They end there with a wall. The ends at (752, 1135) and (781, 1047) look alike and are closed the same way, but no unseen wall is in the data there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shafts",
+   "text": "Shafts from the surface come down into the tunnels, among them at (1232, 656), (1424, 816), (752, 1104) and (816, 1168). People may fall in there. Nothing is drawn for them. Should such a place have a marker?",
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-doors",
+   "text": "Doors _051 to _057 have their foot far above the tunnels they stand over, so there is no gap or room for them. Door _058 at (1028, 1002) lies on the way out of the central cave, which is open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "22020c87c8f647759f8703b03218ab4afa0c9fe6",
+    "features.geojson": "68ba0b25634f048c0060d0867395ecbad03e8c85",
+    "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+    "trim.json": "2ba4a148fa1f101dd9f69f129c0ddbabd29ea6a5",
+    "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+   },
+   "outputs": {
+    "drawing.svg": "afed30e72d2bb5fd45be04e391a3c2726f8dab1f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "22020c87c8f647759f8703b03218ab4afa0c9fe6",
+    "features.geojson": "68ba0b25634f048c0060d0867395ecbad03e8c85",
+    "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+    "trim.json": "2ba4a148fa1f101dd9f69f129c0ddbabd29ea6a5",
+    "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+   },
+   "outputs": {
+    "drawing.svg": "acc6a23e6709135fae8fbc458b2fa29e5d2b6a67"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "271818aaef2de0fa1e1f5842b04e76892b22c6f0",
+    "edges.geojson": "22020c87c8f647759f8703b03218ab4afa0c9fe6",
+    "features.geojson": "7ce50fa738b07d0f97bca3a26b2a7053097fd4e1",
+    "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+    "trim.json": "2ba4a148fa1f101dd9f69f129c0ddbabd29ea6a5",
+    "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+   },
+   "outputs": {
+    "drawing.svg": "1ce31ac26ddd611e2c8711abfdc0b2212b3f8b9d"
+   }
+  }
+ ]
+}

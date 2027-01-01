@@ -1,0 +1,102 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "09bbc152a1c57fdf1d5c385d0a27146ecc163ad9",
+    "edges.geojson": "f47ab52e794e1b683850dd952f4526417d7acd49",
+    "features.geojson": "967d07bd5e5a0eb6f6b52d24a464d5e64fda42de",
+    "frame.json": "b860ff30b5259ccb5140c8f6d2ff3555d14a526e",
+    "trim.json": "a63f5c3b211644e675df3d0882060bf9bdf21ee7",
+    "walkable.geojson": "2a17385e114ac2e829f44627761a77559c6caeb1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wood",
+   "text": "Remark decorator:wood-round-the-arena: no wood is drawn because the data shows none. The rim is the ragged edge of a floating platform with open air behind it, in the height map and in the 3D views. What stops people there are unseen walls.",
+   "applies_to": {
+    "box": [
+     456,
+     520,
+     1592,
+     1528
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "altaieu-place",
+   "text": "The name Al'Taieu stands beside the west ruin, as the brief's table of exits puts the way at (824, 1140), set by hand and not exact. The brief's marker promyvion_exit, which features.geojson gives zone 33 (Al'Taieu), is at (752, 1288), about 165 px away. The data here does not settle which is the true spot. If it is the marker, the name belongs beside that.",
+   "applies_to": {
+    "box": [
+     655,
+     1080,
+     890,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "scrub-from-data",
+   "text": "The eight tufts are not invented: each stands at a clump of low scrub seen in the texture map, the height map or the 3D views. One tuft stands for a whole clump.",
+   "applies_to": {
+    "box": [
+     715,
+     650,
+     1325,
+     1240
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "09bbc152a1c57fdf1d5c385d0a27146ecc163ad9",
+    "edges.geojson": "f47ab52e794e1b683850dd952f4526417d7acd49",
+    "features.geojson": "967d07bd5e5a0eb6f6b52d24a464d5e64fda42de",
+    "frame.json": "b860ff30b5259ccb5140c8f6d2ff3555d14a526e",
+    "trim.json": "a63f5c3b211644e675df3d0882060bf9bdf21ee7",
+    "walkable.geojson": "2a17385e114ac2e829f44627761a77559c6caeb1"
+   },
+   "outputs": {
+    "decor.svg": "4d801e496546a30305b9f6de999f0f11d4a95c99",
+    "labels.json": "6f7da2e6819de7510a01f32ccc4c884b5d770a8f"
+   }
+  }
+ ]
+}

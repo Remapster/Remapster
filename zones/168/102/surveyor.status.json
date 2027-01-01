@@ -1,0 +1,112 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (cave 0.982; all floor 0.982); marked not floor, in none of these shares: 484 m.u.² of reached floor: cave.ops[1] 484 (the tops and ledges of the seven boulders (ari_rock10, 13, 14) along the walls: steep rocks 3 to 8 yalms high that nobody climbs); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fde288b1fc908f98d642c9bad4e1ddab4eba60a8",
+    "frame.json": "c3d8c5b1aba273dade1fbc1a72df6f97579bcd13",
+    "walkable.geojson": "537174e02fdb39ea72f2fcf5ec5b15b687c72f75"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "boulders-cut-open",
+   "text": "Seven boulders stand along the walls. The trim cuts them about 3 yalms over the floor, so some look like open rings with sand inside. They are rocks, and their tops are no floor. The walkable data runs on inside and under them. Kept whole they hid too much floor, as two of them (at 240,214 and 314,304) lean out over floor at the top. Where a rock stands at the wall, let the wall line go round its foot; mg view shows each foot.",
+   "applies_to": {
+    "box": [
+     171,
+     124,
+     324,
+     369
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "few-wall-lines",
+   "text": "The traced wall lines are only 8 short pieces: the tunnel and most of the arena have none. The cave is a round tube whose sides rise gently from the floor, which is probably why. The tracing settings tried and cuts from 2 to 5 yalms brought back no tunnel walls. Take the rim from the edge of the trim's picture and of walkable.geojson. The change from light sand to dark brown inside it is only the texture going up the side.",
+   "applies_to": {
+    "box": [
+     171,
+     100,
+     340,
+     412
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stone-platform",
+   "text": "In the arena stands a pale stone platform, 1.9 yalms over the ground, with steps on its south side and tall horns. Its top is floor (level 1). The data also has floor under it at -0.3, about 127 square map units, which no trim shows because the platform stands on it. The cut takes off the tips of the horns, which have only ground under them.",
+   "applies_to": {
+    "box": [
+     190,
+     109,
+     225,
+     147
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-end",
+   "text": "The tunnel stops with a straight open edge at x 339 and nothing lies behind it, also with the whole zone shown. The data lists its two exits elsewhere, z4o0 at 296,268 and z4o1 at 300,259, in the middle of the tunnel beside a boulder, where nothing was seen that looks like a way out. Not settled: whether the east end is closed with a wall line (E-01) or is a way in or out, and what the two exits stand for.",
+   "applies_to": {
+    "box": [
+     286,
+     255,
+     341,
+     412
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fde288b1fc908f98d642c9bad4e1ddab4eba60a8",
+    "frame.json": "c3d8c5b1aba273dade1fbc1a72df6f97579bcd13",
+    "walkable.geojson": "537174e02fdb39ea72f2fcf5ec5b15b687c72f75"
+   },
+   "outputs": {
+    "trim.json": "303c8c30cffe91976d5acb82d11ecba502b1a1f6"
+   }
+  }
+ ]
+}

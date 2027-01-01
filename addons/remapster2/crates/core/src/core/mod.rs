@@ -12,6 +12,7 @@ use crate::{
     dots::{Dots, Scene},
     draw::{DrawList, Rect, WHITE},
     edit::Edit,
+    frame,
     full::Full,
     input::Hits,
     list::List,
@@ -28,6 +29,7 @@ use crate::{
     panel::{self, Panel},
     paper::Paper,
     pin_window,
+    scale::Scale,
     scan::{Heard, Ready, Scan, Sight},
     settings::{Choice, Settings},
     sheet::Pictures,
@@ -132,6 +134,8 @@ pub struct Core {
     screen: [u32; 2],
     layout: Option<Layout>,
     window: Option<Window>,
+    /// The mouse moves or resizes it.
+    held: Option<frame::Held>,
     strip: Option<Strip>,
     compass: Compass,
     sheets: Sheets,
@@ -206,9 +210,8 @@ impl Core {
 
     /// A packet about a widescan or tracking.
     pub fn hear(&mut self, heard: &Heard) {
-        let in_town = self.index.zones.get(&heard.zone).is_some_and(|zone| zone.kind == "city");
         // Also in a zone without a map here: the compass shows who is tracked.
-        self.scan.hear(self.clock, heard, self.floor.id(), in_town);
+        self.scan.hear(self.clock, heard, self.floor.id());
     }
 
     /// Somebody scanned this many seconds ago, before this core was there.
@@ -309,10 +312,15 @@ impl Core {
 
     /// Something of ours moves with the mouse until the button is up.
     fn holds(&self) -> bool {
-        self.full.holding()
+        self.grabs()
             || self.list.as_ref().is_some_and(List::holding)
             || self.open.edit().is_some_and(Edit::holding)
             || self.pins.window.as_ref().is_some_and(|w| w.held.is_some())
+    }
+
+    /// The same on the full map: its map, its zoom or its window.
+    fn grabs(&self) -> bool {
+        self.full.holding() || self.held.is_some()
     }
 
     /// Every texture is gone: asks for all of it again.
@@ -341,7 +349,7 @@ impl Core {
 
         if screen != self.screen {
             self.screen = screen;
-            (self.menu, self.list) = (None, None);
+            (self.menu, self.list, self.held) = (None, None, None);
             self.open.edit_mut().into_iter().for_each(Edit::drop);
             self.open.panel_mut().into_iter().for_each(Panel::forget);
             self.pins.window.iter_mut().for_each(pin_window::PinWindow::forget);
@@ -352,7 +360,7 @@ impl Core {
             self.paper.lose();
             self.ask_for_art(true);
         }
-        self.upload_art(&mut list.uploads);
+        self.upload_art(mouse, &mut list.uploads);
         // The map itself comes first, however coarse. Each of these waits for a frame without another upload.
         if !self.tiles.has_first() {
             self.names.upload(&mut list.uploads, self.behaviour.layers.full);
@@ -391,6 +399,7 @@ impl Core {
             self.full_map(passed, now, list);
         } else {
             self.full.hide();
+            self.end_hold();
             if now.visible && !self.hidden {
                 if let Some(at) = now.mouse {
                     self.drag(at, Some(now.number));
@@ -454,25 +463,29 @@ impl Core {
         let names = PerWidget::new(|w| names[w].as_str());
         let minimap = &self.themes[Widget::Minimap];
         let place = &self.themes[Widget::Compass].place;
-        let compass = [place.width, place.height];
-        let what =
-            panel::PanelState { behaviour: &self.behaviour, minimap, compass, names, one, can_hide: !self.cannot_hide };
+        let (compass, interface) = ([place.width, place.height], self.size());
+        let (behaviour, can_hide) = (&self.behaviour, !self.cannot_hide);
+        let what = panel::PanelState { behaviour, interface, minimap, compass, names, one, can_hide };
         let sheet = &self.sheets.ready[Widget::Fullmap];
         let (Some(panel), Some(layout), Some(sheet)) = (self.open.panel_mut(), &self.layout, sheet) else { return };
+        let scale = Scale::new(layout.screen.h, self.sheets.sizes[Widget::Fullmap]).ui();
         let mut p = Pictures { list, clip: layout.screen, sheet };
-        let (screen, over) = ([layout.scale, layout.screen.w, layout.screen.h], shows.then_some(layout.view));
+        let (screen, over) = ([scale, layout.screen.w, layout.screen.h], shows.then_some(layout.view));
         panel.draw(&mut p, &self.themes[Widget::Fullmap], &what, screen, over, now.mouse, &mut self.hits);
         self.hits.closes = true;
     }
 
     fn want_names(&mut self, subject: names::Subject, full: bool) {
-        let (Some(layout), Some(files)) = (&self.layout, &self.files) else { return };
+        let Some(files) = &self.files else { return };
         let Some(letters) = &self.sheets.ready[Widget::Fullmap] else { return };
+        // While it is resized the names stay as they are, and what has no room is cut off.
         let room = self.window.as_ref().map_or(f32::INFINITY, |window| window.title().1.w);
+        let room = if self.held.is_some() { self.names.room() } else { room };
         // Those in the title are drawn before the full map opens, so always in its look.
         let theme = &self.themes[Widget::Fullmap];
         let tone = self.sheets.worn[Widget::Fullmap].drawn_in(self.tone);
-        self.names.want(subject, full, &self.index, layout.scale, theme, tone, &files.words, letters, room);
+        let scale = Scale::new(self.screen[1] as f32, self.sheets.sizes[Widget::Fullmap]);
+        self.names.want(subject, full, &self.index, scale, theme, tone, &files.words, letters, room);
     }
 
     /// What the tile thread should do, when that changed.
