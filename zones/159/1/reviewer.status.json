@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -135,7 +135,40 @@
    "new_remarks": [
     "cartographer:garden-bank-ledge"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2038f380c655d42a9863f673020a1633cfa90f81",
+      "drawing.svg": "9dd1e979be68d8cc628db2cdf8398a48a226b25c",
+      "labels.json": "fff40cc723e2560e49b9b957e7f7d1993cf50ce2",
+      "map.svg": "f25e8a79b68efce45b41ab74424198742bd30732"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "F-10/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The two garden ledges end square"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "F-10/b3",
+       "severity": "low",
+       "category": "missing",
+       "title": "No shadow shows at the foot of the two garden ledges"
+      }
+     ],
+     "remarks": {
+      "cartographer:garden-bank-ledge": "fa0c6b618942"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -146,7 +179,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:garden-bank-ledge"
+    ],
+    "remarks": {
+     "cartographer:garden-bank-ledge": "fa0c6b618942"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "35f6314a91cac7a3190b5c22b38c37dd28811983",
+      "frame.json": "ea919796ddaf3e31ac984e886008ad2a36af0443",
+      "walkable.geojson": "5ffe3937beaf54c9aa44b3fd858fa6a43aca1133"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "58d216df5dd9ce420e7b0022b872012f21dec1c7",
+      "edges.geojson": "fd867b4702d6db13b17c8004cd76e662bea9a2fa",
+      "features.geojson": "35f6314a91cac7a3190b5c22b38c37dd28811983",
+      "frame.json": "ea919796ddaf3e31ac984e886008ad2a36af0443",
+      "trim.json": "144d376e5c5add52d052809522fdbbcea4eb6f6f",
+      "walkable.geojson": "5ffe3937beaf54c9aa44b3fd858fa6a43aca1133"
+     },
+     "decorator": {
+      "drawing.svg": "9dd1e979be68d8cc628db2cdf8398a48a226b25c",
+      "edges.geojson": "fd867b4702d6db13b17c8004cd76e662bea9a2fa",
+      "features.geojson": "35f6314a91cac7a3190b5c22b38c37dd28811983",
+      "frame.json": "ea919796ddaf3e31ac984e886008ad2a36af0443",
+      "trim.json": "144d376e5c5add52d052809522fdbbcea4eb6f6f",
+      "walkable.geojson": "5ffe3937beaf54c9aa44b3fd858fa6a43aca1133"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -184,6 +250,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1811; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

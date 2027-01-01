@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "159/1",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -77,6 +77,54 @@
     "E-11": "stairs, drop and ledge unchanged; the arrow's head now stands clear of both walls"
    },
    "summary": "The map is complete and clean, and both open findings are fixed: the one-way arrow stands clear of the walls, and the three ways out to Yhoator Jungle have solid sides that fade out. Nothing else changed, and there is nothing new to raise."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:13Z",
+   "reviewed": {
+    "decor.svg": "2038f380c655d42a9863f673020a1633cfa90f81",
+    "drawing.svg": "9dd1e979be68d8cc628db2cdf8398a48a226b25c",
+    "labels.json": "fff40cc723e2560e49b9b957e7f7d1993cf50ce2",
+    "map.svg": "f25e8a79b68efce45b41ab74424198742bd30732"
+   },
+   "coverage": {
+    "F-9": "garden: outer wall closed, pond filled up to the shore of island and bridge, way open",
+    "G-9": "only the garden's and the octagon's outer side, empty paper",
+    "F-10": "both garden ledges stand as the remark has them, pond edge ends on them, slope to the south open; door _mf2 open",
+    "J-3": "north-east exit open, its way fades, arrow and name in line with it",
+    "K-3": "stairs round the corner drawn thin, both walls join",
+    "K-4": "corridor with its jog east, walls closed and joined",
+    "F-5": "north-west exit open, way fades, arrow starts past its end",
+    "F-6": "upper corridor closed on both sides, joins the exit",
+    "G-6": "stairs round the corner thin, walls join",
+    "K-5": "corridor and its two side chambers, both doors open at door width",
+    "J-6": "north hall, west end closed, way south open",
+    "K-6": "north hall joins the K corridor, corners clean",
+    "I-6": "northern exit open, way fades, arrow starts past its end",
+    "H-7": "corridor turns south, both walls join at the corner",
+    "I-7": "stairs round the corner thin, walls join",
+    "F-7": "square room, door to the corridor open at its true width",
+    "G-7": "crossing with its rounded west side, ways north, east and south open",
+    "F-8": "octagon west half: steps, pillars and plinths from the data, walls join",
+    "G-8": "octagon east half mirrors the west, way north open",
+    "J-7": "crossing with its rounded east side, door _4fy open at its width",
+    "J-8": "wide hall, east end closed, way north open",
+    "H-8": "corridor with two side chambers, both doors open; the brief's wall here is a chamber's own side",
+    "I-8": "wide hall, west end closed, way south open",
+    "H-9": "hall crosses the corridor, ways north and south open",
+    "I-9": "hall's east end closed, way north open",
+    "H-10": "corridor with two side chambers, both doors open",
+    "H-11": "corridor turns west, corner joins on both sides",
+    "D-11": "passage to 159/2 open, its way fades",
+    "E-11": "drop has its line and shadow, red arrow points down it, steps thin",
+    "F-11": "square hall, chamber in its middle open to the south, arrow's tip on free floor",
+    "G-11": "corridor with two side chambers, both doors open"
+   },
+   "remarks": {
+    "cartographer:garden-bank-ledge": "followed: ledge-29 runs (723,1299), (736,1299), (741,1303), (742,1304), (742,1312) and ledge-30 mirrors it from (813,1299) to (794,1312). The pond's thin edge ends on them at (742,1304) and (794,1304), the small points at y 1305 are gone, and there is no line south of y 1312."
+   },
+   "summary": "The garden bank now has its ledge on both sides of the walkway, exactly where the remark has it, and the pond's edge ends on it. The rest of the map is complete and clean: all exits, the passage and all 12 doors are open, and the walls join. Two blemishes remain, both for compose: the new ledges end square and have no visible shadow."
   }
  ],
  "findings": [
@@ -182,6 +230,68 @@
    "title": "The ways out to Yhoator Jungle have dashed sides here and solid ones on 159/2 and 159/3",
    "text": "The way past each of the three exits has dashed sides on this map. The same built corridors to the same zone are solid and fade out on 159/2 (H-5) and 159/3 (E-7), where their floors have data-covered=\"no\"; floor-17, floor-18 and floor-19 have no such mark, so compose judged them covered. Nothing sets these corridors apart from those on the other maps. Right: solid sides that fade out, with data-covered=\"no\" on the three floors. Also in: F-5, J-3.",
    "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "F-10/b3",
+   "box": [
+    738,
+    1299,
+    798,
+    1314
+   ],
+   "ids": [
+    "ledge-29",
+    "ledge-30"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The two garden ledges end square",
+   "text": "ledge-29 at (742,1312) and ledge-30 at (794,1312) end in the open at full width, cut off square. A slope leads down beside these ends, and the W-05 picture of a gap with a slope shows both ledge ends running to a point; W-10 asks the same of a line that ends in the open. The drawing is right: both are plain lines that end where the remark has them. Right: compose narrows the last stretch of both. If compose takes the walkway between them for an opening in a built wall, that is the cause to look at.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "F-10/b3",
+   "box": [
+    742,
+    1299,
+    794,
+    1312
+   ],
+   "ids": [
+    "ledge-29",
+    "ledge-30"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "No shadow shows at the foot of the two garden ledges",
+   "text": "The walkway lies about 1.2 yalm below the bank (-1.5 against -0.3), and H-06 gives every drop a soft shadow on the lower ground, half strength at this height. Beside ledge-29 and ledge-30 the floor has the plain colour #f1daa4. The shadow mask in map.svg (rm-drops) is only 1 to 2 of 255 there, against 47 at the foot of ledge-1 in E-11, a drop of 1.9 yalm. Right: a faint shadow on the walkway side of both ledges, from y 1304 to 1312.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
