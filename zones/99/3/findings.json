@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "99/3",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -58,6 +58,27 @@
     "whole": "Same ways, hall, pool and stairs as the original; only the two pillars and the dashed ends differ. Game map and texture show no other way, wall, road, water or building. No exits, so no arrows or names to check."
    },
    "summary": "The map is its approved original with two rubble pillars added in the hall, at the right spots. The stairs taken over from the original are in the game here too. One blemish: the ways past both passages have dashed sides, where the original now has solid ones."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T04:58Z",
+   "reviewed": {
+    "decor.svg": "8b79561a2558cc556a342b04124207665ed54759",
+    "drawing.svg": "8198dbe53a972b45cfe25351b34c75ba5f23632c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "69cf9fa7416ff74e31b082e44ba77c486c46b228"
+   },
+   "coverage": {
+    "S1": "floor-2 has data-covered=\"no\"; both sides run on solid from the walls and fade out from about x 816 to 804, as on the original. Only the floor's tone steps at x 832, raised for compose",
+    "S2": "both rubble pillars stand where the texture shows their rings, closed, with bare paper inside and room to walk round; pool, lamp stands and hall walls as on the original",
+    "S3": "floor-5 has data-covered=\"no\"; both sides solid, fading out from about x 1008 to 996, as on the original. The same faint step in the floor's tone, at x 1024",
+    "whole": "same ways, hall, pool and stairs as the original and the game map; the walkable floor has nothing more; only the two pillars are added. No exits, so no arrows or names; the title is this zone's"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The sides of both ways past the passages are now solid and fade out, 32 px long as before, as the ticket asks and as the original has them. The rest is the approved original plus the two rubble pillars of this zone. One new blemish, for compose: the floor of both ways is a shade darker than the map's floor, with a faint step at the passage."
   }
  ],
  "findings": [
@@ -131,7 +152,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Ways past both passages are dashed, on the original solid",
@@ -154,6 +175,44 @@
       "floor-2",
       "floor-5"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen at zoom 8 beside the original and the game map: the sides of floor-2 (F-9) and floor-5 (H-11) are solid and fade out, and both carry data-covered=\"no\". Both are still 32 px long, so F001 stays fixed."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "F-9/d2",
+   "box": [
+    800,
+    1114,
+    834,
+    1126
+   ],
+   "ids": [
+    "floor-2",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The floor steps in tone where the ways past the passages begin",
+   "text": "E-02 asks that the floor of the way past a passage goes on from the map's without a seam. Here it is a little darker from the joint on: measured in the picture, (228, 215, 185) on the map's floor at x 834 and (226, 212, 179) on floor-2 at x 830, before the fade begins. On the original 151/3 both sides of the joint are the same (241, 218, 164). It shows as a faint edge at zoom 8 and is hard to see at zoom 2. The shapes are the same as on the original, so it is not from the drawing: the pictures compose lays over the ways (context.shade.0 and context.shade.1) are filled with (226, 212, 179), while the floor class of this map's [S] colours is (228, 215, 185). On the original the two are equal. Right: one even tone across the joint, then the fade. Also in: H-11 (floor-5, the joint at x 1024 to 1026).",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

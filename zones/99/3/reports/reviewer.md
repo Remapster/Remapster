@@ -1,8 +1,15 @@
-# Review of 99/3, Castle Oztroja [S], regeneration after 151/3 changed
+# Review of 99/3, Castle Oztroja [S], ticket on the sides of the passages
 
-One new finding, low: the ways past both passages (F-9, H-11) have dashed sides here and solid ones on the original. The rest is right: the two rubble pillars, the hall, the pool and the stairs taken over from the original. In 3D I saw steps in the west passage and in the last two flights of the south passage; for the first flight there (x 1086 to 1060) I saw only that the floor climbs about 4 yalm.
+The ticket is done: the ways past both passages (F-9, H-11) have solid sides that fade out, 32 px long as before, like the original 151/3. F002 is fixed. One new finding, low, for compose: the floor of both ways is a shade darker than the map's floor, with a faint step at the joint that the original does not have. Nothing else differs from the original but the two rubble pillars, which belong to this zone.
+
+## Routes
+
+- Passage to 99/2 to the hall: F-9, G-9, G-8, H-8, H-9. Open all the way; the stairs read as stairs, and the fading end reads as a way on.
+- Hall to the passage to 99/4: H-9, H-10, I-10, H-10, H-11. Open all the way, with three flights of stairs; the end fades in the same way.
+- Round the hall: H-9. Both pillars and the pool can be walked round.
 
 ## Unsure
 
-- **Dashed or solid.** E-02 asks for dashes where rock lies over the way, and a stone vault does lie over both. But it lies over the whole corridor, whose walls are solid, and the original says "not covered" for both ways. I went by the original. My last review accepted the dashes, when the original still had short ends without side walls. If the editors want dashes, 151/3 needs them too.
-- **The other side of the passages.** F001 said that 99/4 has dashed sides at its end of the passage. I cannot see 99/4 or 99/2 as they are now, so solid sides here may differ from theirs.
+- **The neighbour maps.** The ticket says that 99/4 draws its side of the passage solid. My folder has no drawing of 99/4 or 99/2, so I compared only with the original and the game map.
+- **The step in tone.** It is faint: 2 to 6 steps of 255 per colour. It comes from the two shade pictures that compose lays over the ways, whose colour is not that of this map's floor class. Why compose picks that colour I did not see. Other maps with the [S] colours may have it too.
+- **The stairs.** I did not look at them in 3D again. The last review did, and they have not changed.
