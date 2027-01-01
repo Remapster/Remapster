@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "1a7c8729f85b6b743d8b35a80c9626d67a015de5",
+    "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+    "features.geojson": "dc4d48839bb4483e746b9795e884132ae657a1a9",
+    "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+    "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+    "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "low-court-ledge",
-   "text": "The line across the hall at y 932 and round the half-round platform is a sheer drop of 4.5 yalms from the hall down to the low court. The game map draws hall and court as one floor without it. No stairs or ramp join them, so the line has no opening, and svgq.py reach may list the court as cut off.",
    "applies_to": {
     "box": [
      960,
@@ -50,18 +66,56 @@
      936
     ]
    },
+   "id": "low-court-ledge",
    "meant": true,
+   "text": "The line across the hall at y 932 and round the half-round platform is a sheer drop of 4.5 yalms from the hall down to the low court. The game map draws hall and court as one floor without it. No stairs or ramp join them, and an unseen wall runs along the edge, so the line has no opening and nobody drops down; svgq.py reach may list the court as cut off.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "arcade-line",
-   "text": "The curved north wall is one line along the six pillars, as on the game map. The strip, parapet, rock banks and domed towers beyond are left out on purpose.",
+   "id": "low-court-pale",
+   "meant": true,
+   "text": "Nobody gets down to the low court: an unseen wall stands on its edge. So its outer walls, the curved north wall and the two short sides, are pale (data-unreached), as remark ticket-2026-12-31 asks. The ledge, the hall's walls and the floor are unchanged, and no red arrow belongs here. The two columns in the court keep full lines, as the remark names the outer walls only; compare them with the other maps of the zone.",
+   "applies_to": {
+    "box": [
+     956,
+     868,
+     1092,
+     936
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "pale-wall-joints",
+   "text": "At (971, 932) and (1077, 932) a dark stub about 2 px long stands at the foot of each pale side wall. compose makes it: it joins the three lines that meet there at full strength. In the drawing the lines only share their end point. If it disturbs, it is a matter for compose; the other maps with pale low courts may have it too.",
+   "applies_to": {
+    "box": [
+     964,
+     924,
+     1084,
+     938
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
    "applies_to": {
     "box": [
      912,
@@ -70,6 +124,8 @@
      908
     ]
    },
+   "id": "arcade-line",
+   "text": "The curved north wall is one line along the six pillars, as on the game map. The strip, parapet, rock banks and domed towers beyond are left out on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -79,8 +135,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-way",
-   "text": "The way behind door _20n is not on the game map, which ends in a round nub there. It is walkable floor in the data and holds the marker assault_seal, so it is drawn. Its south end is a closed double door, drawn as wall. A flight of stairs climbs south from 0 to 4 yalms, about y 1109 to 1130, x 1018 to 1030: left as plain floor for the decorator.",
    "applies_to": {
     "box": [
      1008,
@@ -89,6 +143,8 @@
      1156
     ]
    },
+   "id": "south-way",
+   "text": "The way behind door _20n is not on the game map, which ends in a round nub there. It is walkable floor in the data and holds the marker assault_seal, so it is drawn. Its south end is a closed double door, drawn as wall. A flight of stairs climbs south from 0 to 4 yalms, about y 1109 to 1130, x 1018 to 1030: left as plain floor for the decorator.",
    "for": [
     "decorator",
     "reviewer"
@@ -98,8 +154,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "low-platforms",
-   "text": "No lines round the three teleporter platforms at (986,946), (1068,946) and (1024,923), nor round the four three-cornered column bases round (1024,992): all are 1 yalm high or lower. The bases with their columns are what a player sees first in the hall and may be worth a landmark.",
    "applies_to": {
     "box": [
      968,
@@ -108,6 +162,8 @@
      1024
     ]
    },
+   "id": "low-platforms",
+   "text": "No lines round the three teleporter platforms at (986,946), (1068,946) and (1024,923), nor round the four three-cornered column bases round (1024,992): all are 1 yalm high or lower. The bases with their columns are what a player sees first in the hall and may be worth a landmark.",
    "for": [
     "decorator",
     "reviewer"
@@ -117,8 +173,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "narrow-doorways",
-   "text": "The game map draws the ways as open as the corridors into the chambers. The doorways are really about 4 to 5 yalms wide, so each has a wall line with a narrow opening. Four shut doorways of the chambers and the half-pillar bulges are drawn as plain wall.",
    "applies_to": {
     "box": [
      860,
@@ -127,6 +181,8 @@
      1156
     ]
    },
+   "id": "narrow-doorways",
+   "text": "The game map draws the ways as open as the corridors into the chambers. The doorways are really about 4 to 5 yalms wide, so each has a wall line with a narrow opening. Four shut doorways of the chambers and the half-pillar bulges are drawn as plain wall.",
    "for": [
     "reviewer"
    ],
@@ -135,8 +191,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-exits",
-   "text": "This map has no zone line: people come and go by the teleporters. So svgq.py reach lists the whole hall with its ways and chambers as an island; that is right.",
    "applies_to": {
     "box": [
      860,
@@ -145,7 +199,9 @@
      1156
     ]
    },
+   "id": "no-exits",
    "meant": true,
+   "text": "This map has no zone line: people come and go by the teleporters. So svgq.py reach lists the whole hall with its ways and chambers as an island; that is right.",
    "for": [
     "decorator",
     "reviewer"
@@ -184,6 +240,22 @@
    },
    "outputs": {
     "drawing.svg": "09bbf271683304ffbc5f5750ddcfa790cfeba5b1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1a7c8729f85b6b743d8b35a80c9626d67a015de5",
+    "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+    "features.geojson": "dc4d48839bb4483e746b9795e884132ae657a1a9",
+    "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+    "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+    "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+   },
+   "outputs": {
+    "drawing.svg": "d4dc7086548cb74507eb025d2a5394a2955029ea"
    }
   }
  ]
