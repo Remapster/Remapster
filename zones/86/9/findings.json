@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "86/9",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -29,6 +29,37 @@
     "I-10": "passage to map 15 bends east and fades out, open"
    },
    "summary": "The map has the game map's shape with true walls: all eight passages and door _2em are open, the three flights into the low hall lie where the treads are, and the pond fills its hollow. One low finding: the steep side of the mound in the low hall has no ledge."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T07:33Z",
+   "reviewed": {
+    "decor.svg": "9e65a1214c9483edecf4c2aa1f9dfc7ae48afc74",
+    "drawing.svg": "74d721f291b62062602d034a458ef5a9518e5f14",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "80ee4ee5f67554cea4d369aba5bebf6b0f3ac7db"
+   },
+   "coverage": {
+    "H-6": "The way to map 7 runs on and fades, open; clean.",
+    "G-7": "The way to map 8 runs on and fades, open; clean.",
+    "H-7": "Walls follow the rock and the game map, the crossing is open. The boulder at (1040, 934) has no outline: new finding.",
+    "I-7": "The pond at (1172, 918) fills the dip from wall to wall, its shores are light and the way to map 10 stays open. The brief's hollow at (1184, 935) is the floor of a small hole in the rock behind an unseen wall, so it is rightly left out (W-07). The boulder at (1136, 922) has no outline: see the finding in H-7.",
+    "G-8": "Both dips are ponds with light shores from wall to wall, the way over them open; the small holes are left out. Clean.",
+    "H-8": "ledge-1 stands at the mound's steep side, open to the north, as the ticket asks; its two free ends are meant. Stairs and walls are right. The boulder at (976, 998) has no outline: see the finding in H-7.",
+    "G-9": "Walls follow rock and game map, the way to map 14 is open. Clean.",
+    "H-9": "Ways, flight and walls are right. The boulder at (1040, 1190) has no outline: see the finding in H-7.",
+    "I-8": "Flight, walls and the way to map 10 are right; the small holes are left out. Clean.",
+    "I-9": "The pond fills its hollow up to the rock, the ways to maps 11 and 15 are open. Clean.",
+    "J-9": "The way to map 11 runs on and fades, open; clean.",
+    "H-10": "The way to map 14 runs on and fades, open; clean.",
+    "I-10": "The way to map 15 runs on and fades, open; clean."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: ledge-1 runs along the points given, open to the north, and the three dips, deep water in the brief's table, are cut out of the floor with light shores (wall-3 to wall-8), the ways open.",
+    "decorator:ticket-2026-12-31": "followed: the three dips are filled with the pond colour from wall to wall, with no barrier and no second edge; the mound rightly has no red arrow."
+   },
+   "summary": "The map has the game map's shape with true walls, and the ticket's wishes are in it: the mound has its open ledge, and the three dips are ponds with light shores and open ways over them. All eight passages and door _2em are open. One low finding: four boulders that stand free in the halls have no outline."
   }
  ],
  "findings": [
@@ -47,7 +78,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The mound in the low hall has no ledge on its steep side",
@@ -55,6 +86,53 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The mound has one open ledge, ledge-1, along its rock face at the points the finding gives, open to the north, where the height map shows a smooth slope. The other short drops stay without a line.",
+     "changed": [
+      "ledge-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 runs along the south and east face of the mound at the points the finding gives, and is open to the north, where the height map shows the slope people walk up."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-7/c4",
+   "box": [
+    1034,
+    928,
+    1047,
+    940
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Four free-standing boulders have no outline",
+   "text": "The same boulder stands in the halls four times, at (1040, 934), (1136, 922), (976, 998) and (1040, 1190). Each is about 12 px across; its top is at about 2.4 yalm, its foot at -1.7 on the open side and at 0.6 to 1.0 on the side of the wall, where a strip of sand runs past behind it (height map and 3D view). The map shows plain floor there. W-08 on the dungeon page asks for a closed outline with bare paper inside for a rock that stands free in a cave, from about 10 px across, also where the game map leaves it out. Right would be one small closed natural outline each, with the floor taken out inside: about (1035, 930), (1041, 928), (1046, 933), (1045, 939), (1038, 939), (1034, 935); the same shape moved by (-64, +64) and by (0, +256); and, turned by half, (1141, 926), (1135, 928), (1130, 923), (1131, 917), (1138, 917), (1142, 921). The smaller rocks beside them, under 10 px, need none. Also in: I-7, H-8, H-9.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",

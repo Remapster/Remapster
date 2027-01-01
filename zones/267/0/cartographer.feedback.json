@@ -69,6 +69,23 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "ice-field-unreached",
+   "by": "Remy",
+   "at": "2027-01-01",
+   "kind": "draw",
+   "text": "The map has been drawn like this since 2027-01-01, so nothing is to do as long as it looks so: keep it. J-7 to K-8, the field with the ice crystals south of the den: a part nobody can reach (F-03). Two natural walls (rm-s-wall) close it: one across its west mouth from (1267,939) to (1264,974), and one across the pond way in the south, along the south shore of the pond from (1272,1039) to (1288,1042). Every line of the field between these two and the ice has data-unreached=\"1\": its sides, the ice spires and the edge of the pond. The floor, the pond and the four crystals stay as they are. The line of the ice belongs to the den and keeps its full strength, and so do the ways up to both walls. No one-way arrow at either wall.",
+   "why": "Tried in the game on 2027-01-01 with the client's own collision; an editor's word counts more. Into the field: from the west mouth 0 of 25 walks got through, all stopped by px x 1265, and a search of 54 walks ended with nothing left to try. From the pond way 0 of 21, stopped near px y 1040, and a search of 48 walks ended the same way. From the den the ice stops people (den-closed). Under the snow at the west mouth lies a second floor, about 2 yalms lower. A tester set down on it got in, but the data has no way down to it from the corridor and no walk found one, so this does not count. People set down inside can get out, to the west in 12 of 15 walks, and past the pond in 3 of 3 walks with a bend (0 of 9 straight). Since nobody gets in, nobody can use these ways out, so they have no arrow.",
+   "applies_to": {
+    "box": [
+     308.0,
+     225.0,
+     348.0,
+     262.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }

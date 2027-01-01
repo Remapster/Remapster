@@ -129,6 +129,7 @@ pub enum Icon {
     RowTheme,
     RowMinimap,
     RowFullmap,
+    RowMaximize,
     RowShape,
     RowSize,
     RowOver,
@@ -214,7 +215,7 @@ impl Icon {
     }
 
     /// The file, the size and who needs it.
-    const ALL: [(Self, &str, Size, &[Widget]); 125] = [
+    const ALL: [(Self, &str, Size, &[Widget]); 126] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons, M),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons, M),
         (Self::Lock, "lock", |s| s.sizes.buttons, M),
@@ -296,6 +297,7 @@ impl Icon {
         (Self::RowTheme, "theme", |s| s.menu.icons, F),
         (Self::RowMinimap, "minimap", |s| s.menu.icons, F),
         (Self::RowFullmap, "fullmap", |s| s.menu.icons, F),
+        (Self::RowMaximize, "maximize", |s| s.menu.icons, F),
         (Self::RowShape, "shape", |s| s.menu.icons, F),
         (Self::RowSize, "size", |s| s.menu.icons, F),
         (Self::RowOver, "over", |s| s.menu.icons, F),

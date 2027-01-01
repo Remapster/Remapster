@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "86/2",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -21,7 +21,61 @@
     "I-8": "the hollow is drawn as plain floor: the 3D view shows sand and no water surface, and the game map shows floor; passage to 86/3 open; the two dark side holes are walled past as on the game map"
    },
    "summary": "The cave reads well: the rim follows the data, has the composition of the game map, and every part is reached. The three passages are open at their true width and fade out. Nothing to send back."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T07:39Z",
+   "reviewed": {
+    "decor.svg": "fcf4de1b99b1dd2f6508cb0320bf08f2853713a7",
+    "drawing.svg": "cfe4bebf293d7f7f7c461e5d1b65ee7417cb9f5b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "fdaa69bb6a762b1f0c75e539a16439e14da5173f"
+   },
+   "coverage": {
+    "G-8": "The rim is closed and fits the floor; the two dark holes at the north end are rightly walled past (W-07). The pillar is closed with bare paper inside. The boulder at (922, 1040) has no outline: see the finding. The standing rock at (932, 1028) is only about 7 px across, under the size of W-08.",
+    "H-8": "The way from the chamber to the north-east is open and its walls join. The drops listed at (1046, 999), (1072 to 1083, 980) and (968, 1045) are low shelves within 10 px of the wall, so they need no line (W-05).",
+    "I-8": "Pond in the pond colour, in the shape of the gap in the floor data; the brief lists both its parts as deep water. West and east shores are light landing lines and no wall crosses the way. The north shore is a thin edge against a strip of floor. The way to 86/3 is open and fades out. The hole at (1120, 984) lies behind the wall and is rightly left out.",
+    "G-9": "The way to 86/1 is open at the width of the data and fades out. The drop listed at (947, 1130) is a low shelf within 10 px of the wall (W-05).",
+    "H-9": "The way to 86/7 is open at the width of the data and fades out. The drop listed at (1003, 1096) is a low shelf within 10 px of the wall (W-05)."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed",
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The north-east hollow is a pond now, as the ticket asks, and the way over it to 86/3 stays open. The rim, the pillar and the three passages fit the data and read well. One low finding: a free-standing rock in the west chamber has no outline."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-8/c3",
+   "box": [
+    916,
+    1034,
+    928,
+    1046
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The free-standing boulder in the west chamber has no outline",
+   "text": "At about (922, 1040) a boulder stands on the floor, and the map shows plain floor there. The texture shows it about 12 px across. Its top is at 2.2 yalm, the ground east of it at -1.4 to -1.7, and the shoulder on its north and west side at 0.6 to 0.9, still more than 1 yalm below the top. In the 3D view it is a block of rock with floor round it, no low mound. W-08 on the dungeon page asks for a closed outline with bare paper inside from about 10 px across, also where the game map leaves the rock out. Right is one small closed natural wall line round it, with the floor-1 floor taken out inside and the way open on both sides. It is close to the size limit: if only the upper block of about 8 px counts, leaving it out is fine.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
 }

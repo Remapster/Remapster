@@ -90,6 +90,42 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "8b81fca1e1b9ca865795478cfbe103318bdd0e5d",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "8c65fe94b8760992c703792c7ad684bd771d3c78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "e0f347329047bd6553eab8823884c88c5ff08d9b",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "8c65fe94b8760992c703792c7ad684bd771d3c78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -361,14 +397,14 @@
     ]
    },
    "id": "gate-north",
-   "text": "Two gate posts of black spires stand here on the floor, at the door _3s1. Not drawn; a landmark helps.",
+   "text": "A black iron gate stands shut across the whole way here, at the door _3s1, between two posts of black spires that fill the rest of the way up to the cliff on both sides. Seen in mg view from the south and from above. By R-03 it is two thin lines close together, straight across from cliff line to cliff line, at y 832: the cliff lines cross that height at about x 905.5 and x 917, so the way is narrower than 12 px and the space between the lines is 2.5 px. Walls and floor go on through it, and nothing in my drawing closes it. mg view does not say whether examining opens it or whether it needs something; that decides plain or golden yellow. The posts are not drawn.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -380,14 +416,14 @@
     ]
    },
    "id": "gate-south",
-   "text": "Two gate posts of black spires stand here on the floor, at the door _3s0. Not drawn; a landmark helps.",
+   "text": "A black iron gate stands shut across the whole way here, at the door _3s0, between two posts of black spires that fill the rest of the way up to the cliff on both sides. Seen in mg view from the north and from above. By R-03 it is two thin lines close together, straight across from cliff line to cliff line, at y 1344: the cliff lines cross that height at about x 1097.5 and x 1110, so the way is narrower than 12 px and the space between the lines is 2.5 px. Walls and floor go on through it, and nothing in my drawing closes it. mg view does not say whether examining opens it or whether it needs something; that decides plain or golden yellow. The posts are not drawn.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
    "id": "black-spires",
@@ -491,6 +527,17 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "pits",
+   "text": "The three hollows wall-1 (1232, 848), wall-2 (944, 1328) and wall-3 (1040, 1104) are dry pits and no ponds, by the remark dry-hollows-pits, which goes before the table \"Hollows with water\" in the brief and the later sentence of W-12. Each is one closed wall line with data-pit=\"1\" and a hole in the floor; compose fills it brown. No rm-f-pond fill belongs in them: one left from the last run has to go. The three small holes wall-85 to wall-87 are holes still.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -570,6 +617,38 @@
    },
    "outputs": {
     "drawing.svg": "e33713f6f2942872a51327d2c89e21140b3c17f1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "8b81fca1e1b9ca865795478cfbe103318bdd0e5d",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "8c65fe94b8760992c703792c7ad684bd771d3c78"
+   },
+   "outputs": {
+    "drawing.svg": "00f06b9d441163b3d3e684480e6b99c3673012d0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "e0f347329047bd6553eab8823884c88c5ff08d9b",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "8c65fe94b8760992c703792c7ad684bd771d3c78"
+   },
+   "outputs": {
+    "drawing.svg": "8ff1c8e4b00a8f65d3ace5156ec45ec1c30f4606"
    }
   }
  ]

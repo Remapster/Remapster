@@ -100,6 +100,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "b94e9841ddd5aa49a6e7f334eda75401010fa61f",
+    "drawing.svg": "120794393206411786a645b6c16f4292cda2ac12",
+    "edges.geojson": "ab0f69cc824d18710086715f8449af52f8a21d80",
+    "features.geojson": "1f0ccf4c201dc51d70656c4518d3c63159a88af4",
+    "frame.json": "2d812a56fb164151d13fd8d261d711329e9fd16b",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "b69efb07eb91f3d2e7fec96efa2146314f8bf968"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -284,8 +303,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "plateau-drop-arrows",
-   "text": "By the remark plateau-drop-arrows three red one-way arrows cross the ledge round the north-west plateau, from the plateau down to the plain: at (815,660) pointing east and at (783,724) pointing south-east, both at K 0.4, and at (749,751) pointing south-east at K 0.32. The third is smaller because at 0.4 its tip lay on the end of the ruin wall at (757,763). Its head still lies over the spot where the ledge meets the upper ruin wall, at (754,755), because the place is given.",
    "applies_to": {
     "box": [
      730,
@@ -294,12 +311,32 @@
      775
     ]
    },
+   "id": "plateau-drop-arrows",
+   "text": "By the remark plateau-drop-arrows three red one-way arrows cross the ledge round the north-west plateau, from the plateau down to the plain: at (815,660) pointing east and at (783,724) pointing south-east, both at K 0.4, and at (749,751) pointing south-east at K 0.32. The third is smaller because at 0.4 its tip lay on the end of the ruin wall at (757,763). Its head still lies over the spot where the ledge meets the upper ruin wall, at (754,755), because the place is given.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "shut-gates",
+   "applies_to": {
+    "box": [
+     675,
+     590,
+     1445,
+     1180
+    ]
+   },
+   "text": "By the remark ticket-2026-12-31 (R-03) each of the eleven gates _2c0 to _2ca has two thin lines across its gap, 2.5 px apart, as every way here is narrower than 12 px. In mg view each is shut from wall to wall, with open ground on both sides: grilles at _2c3 to _2c7, wooden double doors at the others. At _2c1 and _2c2 the lines stand at the outer face of the thick wall, where the door is. All are plain: the files here do not say whether any needs a key or an item, or never opens. In the sandbox's preview the leader of z2ca runs over the gate _2c4; the finished map does not show it (remark necropolis-hills).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -406,6 +443,24 @@
    },
    "outputs": {
     "decor.svg": "ce1ca1d85f55a507d3bffae9c0b1518924a76a40",
+    "labels.json": "f90f4fe4b767edf8f175d4da4ca6896c710b24e0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "b94e9841ddd5aa49a6e7f334eda75401010fa61f",
+    "drawing.svg": "120794393206411786a645b6c16f4292cda2ac12",
+    "edges.geojson": "ab0f69cc824d18710086715f8449af52f8a21d80",
+    "features.geojson": "1f0ccf4c201dc51d70656c4518d3c63159a88af4",
+    "frame.json": "2d812a56fb164151d13fd8d261d711329e9fd16b",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "b69efb07eb91f3d2e7fec96efa2146314f8bf968"
+   },
+   "outputs": {
+    "decor.svg": "6153dcce7de87e3e2fe7eeceebcb740fc64705b3",
     "labels.json": "f90f4fe4b767edf8f175d4da4ca6896c710b24e0"
    }
   }

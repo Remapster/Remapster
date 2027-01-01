@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "86/16",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -77,6 +77,35 @@
     "I-9": "east chamber unchanged; clean"
    },
    "summary": "The four findings of the zone review are fixed: steps on the slope to the hall, a wall straight past the two side holes, a pale edge round the flooded cave and plain water in it. The ways are open and the walls join. Whether people can walk into the two side holes is for the editors to settle, for the whole zone."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T07:42Z",
+   "reviewed": {
+    "decor.svg": "78d0d0cba90ea778d38e007d907f2dee96c77ca5",
+    "drawing.svg": "389d55290e138f3b6dab2883b2a9484f20923f22",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6aa3375dae67fcc6afa9cce5eee457633934e54b"
+   },
+   "coverage": {
+    "G-7": "the way to 86/11 is open at its end and fades; clean",
+    "H-7": "the way to 86/17 bends east, open and fading at its end, both walls join; clean",
+    "G-8": "pond-west fills the branch from wall to wall, its light shores leave the way open; the south end of wall-8 pokes out past the wall",
+    "H-8": "the north branch is open; pond-middle fills its way, light shores wall-10 and wall-11, no wall across",
+    "G-9": "the west chamber is closed all round and open to the crossing; clean",
+    "H-9": "crossing with five ways, six faint steps to the hall, the small lake inside its nook; clean",
+    "I-8": "pond-east fills the way from wall to wall, light shores wall-12 and wall-13; the way to 86/18 is open and fades",
+    "I-9": "the east chamber is closed all round and open to the crossing; clean",
+    "H-10": "the hall ends at the south lake; wall-4 is the light shore, wall-6 and wall-7 full, wall-1 pale round the flooded cave; clean",
+    "I-10": "only the pale edge of the flooded cave touches it; no floor in the data is missing",
+    "H-11": "bare paper; the lake ends at its upper edge; clean"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: the floor is left out at all three dips, the shores across the way are light and no wall crosses. Two are named in the brief's table; the entry for the third has its point in the side hole beside it, but its area fits the pond",
+    "decorator:ticket-2026-12-31": "followed: water.pond-west, water.pond-middle and water.pond-east fill the three dips with the pond colour"
+   },
+   "summary": "The three dips are now ponds in the pond colour, from wall to wall, with light shores and no wall across, as the ticket asks. The crossing, its five ways, the hall, the two lakes and the three open passages are as they were. One tiny shore end pokes out past the wall."
   }
  ],
  "findings": [
@@ -403,6 +432,36 @@
    "title": "A pillar in the flooded cave that the other maps leave out",
    "text": "lake-pillar is one of three rock pillars in this cave in the texture. The same pillars stand in the flooded caves of 86/5, 86/10, 86/11, 86/14 and 86/15, which draw plain water, and the game map shows only green. Right (Z-01): plain water without lake-pillar.",
    "status": "fixed"
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "G-8/d3",
+   "box": [
+    922,
+    1044,
+    930,
+    1052
+   ],
+   "ids": [
+    "wall-8"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The end of wall-8 pokes out past the wall",
+   "text": "The light shore wall-8 runs on across wall-t87797 and shows as a pale stub of about 1.5 px on the bare paper at (926,1049), seen at zoom 16. W-04: a line that meets another ends inside it. Right: end wall-8 inside the dark line, at about (926,1047). The shore's other end and the shores of the other two ponds are clean.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

@@ -67,6 +67,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "dbf87ddfb1c0abb686b51ed03081977faac0089d",
+    "drawing.svg": "4730005ddfc8d43bb3bedc888f38c39525a9ab84",
+    "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+    "features.geojson": "7fa88b0c335fb3d2a1ec56cbe5ed5dcac5414210",
+    "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -156,6 +175,16 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "shut-gates",
+   "text": "The four gates _2p0 (D-4), _2p1 (C-7), _2p2 (C-8) and _2p3 (C-10) stand shut in mg view, a grille from pillar to pillar, so each has the two thin lines of R-03 (gate.d4, gate.c7, gate.c8, gate.c10), 2.5 px apart as the openings are 5 px wide. They are plain: no data here says whether one needs a key or an item. The lines lap 1 px over the ends of the gate wall, which is 3 px thick, so that they join it. svgq.py reach lists them as covering a narrow way: that is meant, the floor goes on through. The gate _2p4 at Castle Oztroja [S] is shut too, but it is the exit and gets no mark, as ticket-2026-12-31 says.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -244,6 +273,24 @@
    "outputs": {
     "decor.svg": "d4be7b7c73ada69d630d2da0dc77f195ac0a3769",
     "labels.json": "8a20d9185ac5be2637db8d5f07f2743c546af6bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "dbf87ddfb1c0abb686b51ed03081977faac0089d",
+    "drawing.svg": "4730005ddfc8d43bb3bedc888f38c39525a9ab84",
+    "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+    "features.geojson": "7fa88b0c335fb3d2a1ec56cbe5ed5dcac5414210",
+    "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+   },
+   "outputs": {
+    "decor.svg": "5ff9bf90bc4f77c48f92cb522231511ed4d81471",
+    "labels.json": "f282e0eb9439aedbfb0f8fd2752081df5a77e764"
    }
   }
  ]

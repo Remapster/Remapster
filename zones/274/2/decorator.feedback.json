@@ -9,6 +9,31 @@
    "kind": "draw",
    "text": "Three things. 1. Cartographer's remark corridors-as-wide-as-map-1 was never carried out: the corridors are still about 18 px wide (for example y 467 to 485); they should be 14 px and the chambers 48 px, as on 274/1 (Z-01). 2. I-8, the Elevator at (1110,1055): N-02 (2026-12-30) gives an Elevator to another zone that zone's name beside its word and names this very place; \"Ra'Kaznar Inner Court\" is missing. 3. D-8, open finding F003: the recess round the west hall's west door is drawn straight at x 521; the wall should step out to about x 514 from y 1021 to 1083, with floor in it and the 12 px door gap kept. (The same text stands for the other role; do what is yours, as the decorator.)",
    "why": "remy's look through all finished maps on 2026-12-31, which Akaden asked for; taken from the map's regeneration ticket. An editor's word counts more."
+  },
+  {
+   "id": "west-chamber-steps-pale",
+   "by": "Akaden",
+   "at": "2027-01-01",
+   "kind": "draw",
+   "text": "The map has been drawn like this since 2027-01-01, so nothing is to do as long as it looks so: keep it, and draw it again in a new drawing. C-8: the three step lines in the small room (west-chamber-step-1 to -3) carry data-unreached=\"1\" and are paler, as the room's walls are.",
+   "why": "Nobody gets into the room: its door at (439,1052) never opens (Akaden, 2027-01-01).",
+   "applies_to": {
+    "box": [
+     94.0,
+     256.0,
+     111.0,
+     270.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "bars-at-shut-doors",
+   "by": "Akaden",
+   "at": "2027-01-01",
+   "kind": "draw",
+   "text": "The map has been drawn like this since 2027-01-01, so nothing is to do as long as it looks so: keep it, and draw it again in a new drawing. Eight doors of this floor never open. Each has the red-brown bar of E-15 across the way at the door, in the group shut-doors on decorations: straight, 4 px wide, rm-f-barrier rm-s-barrier, from wall to wall, so that it touches both walls. Every bar has its full strength, without data-unreached, also where the way behind it is paler. No wall line lies at the door besides. The doors: F-6 (796,708) _7ms, G-7 (860,884) _7mt, J-7 (1220,860) _7mr, C-8 (439,1052) _7mw, D-9 (540,1140) _7mv, G-10 (884,1244) _7mu, J-10 (1244,1220) _7mq, L-10 (1564,1217) _7mp. All places in px. No other door of this floor has a bar.",
+   "why": "Akaden chose the bar on 2027-01-01, because a thin wall line across a corridor is easy to miss at the map's size. The list of doors and its proof are in the cartographer's remark doors-that-never-open."
   }
  ]
 }

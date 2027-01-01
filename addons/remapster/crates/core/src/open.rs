@@ -1,6 +1,6 @@
 //! The settings and the edit mode. Only one of them can be open, and whatever is open ends with what it is for, so nothing keeps the
 //! mouse that nobody can see.
-use crate::{edit::Edit, panel::Panel};
+use crate::{edit::Edit, panel::Panel, widget::Widget};
 
 enum One {
     Panel(Panel),
@@ -45,6 +45,12 @@ impl Open {
 
     pub fn edit_mut(&mut self) -> Option<&mut Edit> {
         if let Some(One::Edit(edit)) = &mut self.one { Some(edit) } else { None }
+    }
+
+    /// The widget of the tab that is open in the settings: the only one that shows. Nothing keeps this, so all is as the player has it
+    /// as soon as they close, however that happens.
+    pub fn only(&self) -> Option<Widget> {
+        self.panel()?.tab.widget()
     }
 
     /// Before each frame. `shows`: the addon does. `full`: the full map lies over the widgets, which cannot be moved then.

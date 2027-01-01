@@ -61,6 +61,90 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1796",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31",
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "9e65a1214c9483edecf4c2aa1f9dfc7ae48afc74",
+      "drawing.svg": "74d721f291b62062602d034a458ef5a9518e5f14",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "80ee4ee5f67554cea4d369aba5bebf6b0f3ac7db"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-7/c4",
+       "severity": "low",
+       "category": "missing",
+       "title": "Four free-standing boulders have no outline"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "f927513afd1c",
+      "decorator:ticket-2026-12-31": "f927513afd1c"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "f927513afd1c",
+     "decorator:ticket-2026-12-31": "f927513afd1c"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "72e335de70c596492f3a596a1a82ed504cd58ce2",
+      "frame.json": "8a57ed422e9ed697375a2819ccf712292e31556e",
+      "walkable.geojson": "85c46cf570f489a90065e1a3a074de61b5f4a492"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "5d34fa83a63bb43dfdf3ff7157a1fd564db64835",
+      "edges.geojson": "538b6cd36d604ad7cb416710d543d21e48222c30",
+      "features.geojson": "72e335de70c596492f3a596a1a82ed504cd58ce2",
+      "frame.json": "8a57ed422e9ed697375a2819ccf712292e31556e",
+      "trim.json": "bd87ac091c98f703b7bd8733e723c895a83656e8",
+      "walkable.geojson": "85c46cf570f489a90065e1a3a074de61b5f4a492"
+     },
+     "decorator": {
+      "decorator.feedback.json": "842d9a3c6b2036c69255116865ea139cd621e74f",
+      "drawing.svg": "74d721f291b62062602d034a458ef5a9518e5f14",
+      "edges.geojson": "538b6cd36d604ad7cb416710d543d21e48222c30",
+      "features.geojson": "72e335de70c596492f3a596a1a82ed504cd58ce2",
+      "frame.json": "8a57ed422e9ed697375a2819ccf712292e31556e",
+      "trim.json": "bd87ac091c98f703b7bd8733e723c895a83656e8",
+      "walkable.geojson": "85c46cf570f489a90065e1a3a074de61b5f4a492"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -78,6 +162,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 2 started: regeneration ticket #1796; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

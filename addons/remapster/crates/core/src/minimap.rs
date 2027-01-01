@@ -320,7 +320,7 @@ mod tests {
             layout(&[("lock = 135", "lock = { at = 90, shift = [-10, 4] }")], [1920 * scale, 1080 * scale])
         };
         assert_eq!([1, 2].map(|scale| moved(scale).items[2].middle[1] - moved(scale).view.middle()[1]), [4.0, 8.0]);
-        assert_eq!(layout(&[("lock = 135", "lock = false")], [1920, 1080]).items.len(), 4);
+        assert_eq!(layout(&[("lock = 135", "lock = false")], [1920, 1080]).items.len(), 5);
     }
 
     #[test]
@@ -334,11 +334,11 @@ mod tests {
                 for step in 0..3600 {
                     let angle = (step as f32 / 10.0).to_radians();
                     let at = l.north_spot(angle, size);
-                    for b in &l.items[..4] {
+                    for b in &l.items[..5] {
                         let far = (at[0] - b.middle[0]).hypot(at[1] - b.middle[1]);
                         assert!(far >= n + b.half[0], "{shape} {step}");
                     }
-                    let p = l.items[4];
+                    let p = l.items[5];
                     assert_eq!(p.part, Part::Position);
                     let (x, y) = ((at[0] - p.middle[0]).abs() - p.half[0], (at[1] - p.middle[1]).abs() - p.half[1]);
                     assert!(x.max(0.0).hypot(y.max(0.0)) >= n - 5.0 * l.scale, "{shape} {step}: behind the position");
@@ -346,7 +346,7 @@ mod tests {
                     let (x, y) = (at[0] - cx, at[1] - cy);
                     assert!((x * angle.cos() + y * angle.sin()).abs() < 1.5, "{shape} {step}");
                     let jump = (at[0] - before[0]).hypot(at[1] - before[1]);
-                    assert!(jump < 16.0 * l.scale, "{shape} {step}: a jump of {jump}");
+                    assert!(jump < 17.0 * l.scale, "{shape} {step}: a jump of {jump}");
                     before = at;
                 }
             }

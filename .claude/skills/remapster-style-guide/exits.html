@@ -13,7 +13,7 @@
 <img src="pics/entered.svg" alt>
 <p>A room is a place people enter and leave by its own door, so floor behind a door is a room. If people walk through it to get on, or the game map draws it as street, it is street: floor with walls. <i>(Spalose, 2026-12-23)</i>
 <img src="pics/rooms-beside.svg" alt>
-<p>Two rooms with only a wall between them have one line that both share, as in Lower Jeuno at J-7, or two lines with a clear gap: at least 8 px from the middle of one line to the middle of the other, so that about 5 px stay free. Two lines never touch, and never run closer than that. <i>(Spalose, 2026-12-29; the 8 px: measured at half size)</i>
+<p>Two rooms with only a wall between them share one line, as in Lower Jeuno at J-7, or have two with a clear gap: never less than 8 px from middle to middle, so that about 5 px stay free. <i>(Spalose, 2026-12-29; the 8 px: measured at half size)</i>
 <p class="check">Seen at half size: is there between two rooms either one line of the usual width, or light between two?
 <p class="how">Where the real wall is thinner than the gap, draw one line along its middle and end the other lines of both rooms on it (<a href="walls.html#W-04">W-04</a>).
 </article>
@@ -31,7 +31,7 @@
 <p>The opening is the door: there are no door symbols. <i>(Akaden, 2026-12-19)</i> A room has one outline, open at each door, as wide as the door, and nowhere else.
 <p class="how"><code>rm-s-room: #432206, 2.5 px</code> <i>(Spalose, 2026-12-23)</i>
 <img src="pics/shut-gate.svg" alt>
-<p>One exception: a gate that stands shut across an open way or road is two thin lines close together, straight across the way from wall to wall. The walls stay open at it and run on a few px past it, and so does the floor. One that a player opens by examining it stays plain between the lines. One that needs a key, a lockpick, an item or several players is golden yellow between them. Doors of rooms and buildings still get none. <i>(Akaden, 2027-01-01)</i>
+<p>One exception: a gate that stands shut across an open way or road is two thin lines close together, straight across from wall to wall. The walls stay open at it; they and the floor run on a few px past it. Between the lines, one that a player opens by examining it stays plain, and one that needs a key, a lockpick, an item or several players is golden yellow. Doors of rooms and buildings still get none. <i>(Akaden, 2027-01-01)</i>
 <p class="how">Lines: closed shapes 1.5 px thick, <code>rm-f-ink: #432206</code>. Between them 6 px, or 2.5 px where the way is narrower than 12 px. Locked: that space filled with <code>rm-f-gate_locked: #d8971a</code>, up to the inner edges of the walls. All on <code>decorations</code>.
 </article>
 <article id="R-04">
@@ -55,7 +55,7 @@
 </article>
 <article id="E-11">
 <img src="pics/closed-way.svg" alt>
-<p>On an alternate, a map of the same place in another time or state, a way that is closed there ends at the wall. Nothing is drawn behind it: no floor, no pale lines, no dashes, no name and no arrow. <i>(Spalose, 2026-12-25)</i> On Windurst Walls a road leads south to Windurst Woods. In Dynamis - Windurst it is closed, so the map ends there with a wall. The same goes for everything people can no longer reach behind a closing, such as a gate, a wall or a palisade: in Jugner Forest [S] two palisades close off land that is open in Jugner Forest, and that land is left out. Where people can still walk a piece of the way, that piece is drawn, and the wall stands at its end.
+<p>On an alternate, a map of the same place in another time or state, a way that is closed there ends at the wall. Nothing is drawn behind it: no floor, no pale lines, no dashes, no name and no arrow. <i>(Spalose, 2026-12-25)</i> The road south from Windurst Walls to Windurst Woods is closed in Dynamis - Windurst, so the map ends there with a wall. The same goes for everything people can no longer reach behind a closing, such as a gate, a wall or a palisade: Jugner Forest [S] leaves out the land that two palisades close off. A piece of the way that people can still walk is drawn, with the wall at its end.
 <img src="pics/crossing.svg" alt>
 <p>A crossing, log or bridge of the original stays only where this map's own height map shows a way over the water. <i>(Spalose, 2026-12-29)</i>
 <p class="check">Behind each closed way and closing, is there only what the land there has anyway?
@@ -70,7 +70,7 @@
 <img src="pics/leaves.svg" alt>
 <p>Leaves and branches over a way are no roof: its sides stay solid, also where plants close it in. Only a real tunnel of plants, which the cartographer marks with <code>data-covered="yes"</code>, has dashed sides (<a href="#E-08">E-08</a>). Behind an exit the short way on is drawn, never the room it leads into; for the Residential Area see <a href="city.html#E-07">E-07</a>. <i>(Akaden and Spalose, 2026-12-29)</i>
 <img src="pics/dash-start.svg" alt>
-<p>Past an exit the sides of the short way on are solid while it lies in the open, and dashed only where rock, a building or a real tunnel of plants (<a href="#E-08">E-08</a>) lies over it. An open stretch of less than 16 px before a tunnel is dashed along with it. Both fade out at the end as before. Ground of another map that the game map draws pale beyond the exit is not meant. <i>(Akaden and Spalose, 2026-12-29)</i>
+<p>Past an exit the sides of the short way on are solid while it lies in the open, and dashed only where rock, a building or a real tunnel of plants (<a href="#E-08">E-08</a>) lies over it. An open stretch of less than 16 px before a tunnel is dashed along with it. Ground of another map that the game map draws pale beyond the exit is not meant. <i>(Akaden and Spalose, 2026-12-29)</i>
 </article>
 <article id="E-08">
 <img src="pics/covered.svg" alt>
@@ -120,9 +120,9 @@
 </article>
 <article id="E-15">
 <img src="pics/barrier.svg" alt>
-<p>A barrier that always closes a way, where the floor or the water people wade in seems to go on behind it, has a thin red-brown bar across the opening, from shore to shore or from wall to wall. The bar is straight, with a darker line along both long sides and no glow. A bridge over it stays open and lies over the bar: the five mouths of the water round the Celestial Capital in Al'Taieu (33). <i>(Akaden, 2026-12-31)</i>
+<p>A barrier that always closes a way, where the floor or the water people wade in seems to go on, has a thin, straight red-brown bar across the opening, from shore to shore or wall to wall, with darker long sides and no glow. A bridge over it stays open and lies over the bar: the five mouths of the water round the Celestial Capital in Al'Taieu (33). <i>(Akaden, 2026-12-31)</i> The shut doors of a maze have it too, not a wall line: Outer Ra'Kaznar (274). <i>(Akaden, 2027-01-01)</i>
 <p class="check">Is the way shut at all times and from both sides? One that opens for a time is drawn open (<a href="#E-01">E-01</a>), one people can pass from one side only has the red bar of <a href="#E-09">E-09</a>.
-<p class="how">One closed shape with four corners, 4 px wide, on <code>decorations</code>: <code>rm-f-barrier: #94452e</code> with <code>rm-s-barrier: #432206, 1.25 px</code>. Its ends touch the wall lines. Under a bridge it is two bars, each up to the bridge's side. The walls keep their gap.
+<p class="how">One closed shape, 4 px wide, on <code>decorations</code>: <code>rm-f-barrier: #94452e</code> with <code>rm-s-barrier: #432206, 1.25 px</code>. Under a bridge: two bars, each up to the bridge's side. The walls keep their gap.
 </article>
 
 <h2>Several maps of one zone</h2>

@@ -188,7 +188,7 @@ impl Core {
         if self.behaviour.hides_compass && !seen && !std::mem::replace(&mut self.told_of_clock, true) {
             // Only what is off: a switch that is on already would go off.
             let switches = [
-                (!minimap, "\"Minimap\" on the page \"General\""),
+                (!minimap, "the eye beside \"Minimap\" on the page \"General\""),
                 (off(Part::Clock), "\"Clock\" on the page \"Minimap\""),
                 (off(Part::Position), "\"Position\" on the page \"Minimap\""),
             ];
@@ -277,7 +277,7 @@ impl Core {
         let (size, high) = (self.size(), self.screen[1] as f32);
         let Some(layout) = Layout::new(&minimap, self.screen, size) else { return };
         let scale = Scale::new(high, size);
-        let shows_compass = self.behaviour.compass;
+        let shows_compass = self.shows(Widget::Compass);
         let all = Widget::ALL.map(|widget| {
             let worn = &files.worn[widget];
             let (theme, pictures, tone) = (&worn.theme, worn.pictures, worn.drawn_in(self.tone));

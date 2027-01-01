@@ -7,7 +7,7 @@ did not set is as the tokens have it. An own one stands
 
 - on one label, in `look.glow` of its entry of labels.json; on one stencil, in `data-glow` of its <use> in decor.svg (`text`, `parse`);
 - once for all of a kind on the map, in `glow` of labels.json, beside `labels`: {kind: glow}. The kind of a label is its style, else its
-  type; that of a stencil its name without the number of a variant; both red arrows are one, and the key and the sack with them.
+  type; that of a stencil its name without the number of a variant; both red arrows are one, and the key, the sack and the flame with them.
 
 A value of the one thing counts before that of its kind, each value for itself. The three usual glows are drawn in three ways: round a
 label the paper's colour lightens what is under it (`label`), round a stencil and a label on darker ground fills give way to the paper
@@ -23,7 +23,7 @@ SHARE = (0, 3)                      # a number in place of the four values: a sh
 OWN = '.own'                       # ends the id, in map.svg, of a glow in a colour that an editor chose: no theme changes it
 CHOSEN = re.compile(r'(^glow|\.light)\.\d+\.own(\.vec)?$')
 COLOUR = re.compile('#[0-9a-f]{6}')
-ARROWS, ARROW = {'one-way', 'two-way', 'key', 'sack'}, 'red-arrow'      # the key and the sack have their glow
+ARROWS, ARROW = {'one-way', 'two-way', 'key', 'sack', 'flame-spout'}, 'red-arrow'      # the key, the sack and the flame have their glow
 
 
 def _number(v):

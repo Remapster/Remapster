@@ -52,6 +52,90 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1881",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31",
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "fcf4de1b99b1dd2f6508cb0320bf08f2853713a7",
+      "drawing.svg": "cfe4bebf293d7f7f7c461e5d1b65ee7417cb9f5b",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "fdaa69bb6a762b1f0c75e539a16439e14da5173f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-8/c3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The free-standing boulder in the west chamber has no outline"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "e226e2e4d799",
+      "decorator:ticket-2026-12-31": "e226e2e4d799"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "e226e2e4d799",
+     "decorator:ticket-2026-12-31": "e226e2e4d799"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "12b9939ab1bbf3edfc79126a293a574313d7c1f9",
+      "frame.json": "60cb10a014f5bf2ffb04cb3887c366a128b99f40",
+      "walkable.geojson": "575330fb738d098a027b359bcb9c8e9c8e284d0f"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "e17514bb8f444f0f7456ec744117ec7a0313b8cb",
+      "edges.geojson": "2ed9d09e553d17f9a6d10222106f736e17774dcc",
+      "features.geojson": "12b9939ab1bbf3edfc79126a293a574313d7c1f9",
+      "frame.json": "60cb10a014f5bf2ffb04cb3887c366a128b99f40",
+      "trim.json": "288bb67849f9921140d9163d8d90b0abdd0d9941",
+      "walkable.geojson": "575330fb738d098a027b359bcb9c8e9c8e284d0f"
+     },
+     "decorator": {
+      "decorator.feedback.json": "15f4b77205f58192085599d9803beeded5c77d31",
+      "drawing.svg": "cfe4bebf293d7f7f7c461e5d1b65ee7417cb9f5b",
+      "edges.geojson": "2ed9d09e553d17f9a6d10222106f736e17774dcc",
+      "features.geojson": "12b9939ab1bbf3edfc79126a293a574313d7c1f9",
+      "frame.json": "60cb10a014f5bf2ffb04cb3887c366a128b99f40",
+      "trim.json": "288bb67849f9921140d9163d8d90b0abdd0d9941",
+      "walkable.geojson": "575330fb738d098a027b359bcb9c8e9c8e284d0f"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -69,6 +153,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 2 started: regeneration ticket #1881; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

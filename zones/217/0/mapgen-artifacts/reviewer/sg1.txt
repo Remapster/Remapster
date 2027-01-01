@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Remapster style guide</title>
+<link rel="stylesheet" href="guide.css">
+<nav><a href="walls.html">Walls</a>
+<a href="floor.html">Floor and height</a>
+<a href="exits.html">Rooms and exits</a>
+<a href="water.html">Water and landmarks</a>
+<a href="labels.html">Labels</a>
+<a href="city.html">City</a>
+<a href="world.html">World</a>
+<a href="dungeon.html">Dungeon</a>
+<a href="battlefield.html">Battlefield</a>
+<a href="classes.html">Classes</a></nav>
+<main>
+<h1>Remapster style guide</h1>
+<p><b>px</b> are those of the finished map, 2048 px wide. A <b>yalm</b> is the game's unit of distance. <b>The game map</b> is the map the game itself shows, <b>the data</b> its own 3D shapes and names. A <b>class</b> is a named style; its values stand behind it. The <b>cartographer</b> draws walls and floors, the <b>decorator</b> the rest, and the program <b>compose</b> puts the map together.
+<p>Every rule has an id, such as W-05. One id on several pages is one rule in parts. Every map has a type, city, world, dungeon or battlefield; where that page differs from the others, it counts. <b>A name and a date</b>: that editor decided what stands before it, back to the last mark. <b>Proposed</b>: not decided yet. <b>No mark</b>: how the maps have been drawn so far. <b>Under discussion</b>: it holds as written until the editors decide. All count the same.
+<img src="pics/anatomy.svg" alt>
+
+<h2>The aim</h2>
+<article id="M-01">
+<img src="pics/aim.svg" alt>
+<p>A map is the game map made better: its composition and hand-drawn look, with true shapes, and with the floor it leaves out. <i>(Akaden, 2026-12-15)</i>
+<p class="check">Does a player who knows the game map find their way at once, and see more?
+</article>
+<article id="M-02">
+<img src="pics/strokes.svg" alt>
+<p>It looks drawn by hand, not like a scan or a technical drawing. <i>(Akaden, 2026-12-15)</i> Simple shapes with few points, on whole px, finer in a place that a remark names. <i>(Akaden, 2026-12-17 and 2026-12-29)</i> Lines that meet share an end point.
+</article>
+<article id="M-03">
+<img src="pics/place.svg" alt>
+<p>Shape and position are those of the game's data. What is shown, what is stressed and how it is drawn come from the game map. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="M-04">
+<img src="pics/colours.svg" alt>
+<p>The map is nearly one colour: ochre and brown. Only water, ponds, farms and gold buildings add another; snow and sand stay ochre, and so does lava. <i>(Spalose, 2026-12-23)</i>
+<p class="how">Paper <code>rm-f-paper: #edd08e</code>, ink <code>rm-f-ink: #432206</code>, farms and grass <code>rm-f-vegetation: #8dae7a, 50 %</code>.
+</article>
+<article id="M-05">
+<p>Colours, widths and dashes come from the classes in <code>tokens.css</code>.
+</article>
+<article id="M-06">
+<img src="pics/north.svg" alt>
+<p>North is up.
+</article>
+</main>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Walls</title>
+<link rel="stylesheet" href="guide.css">
+<nav><a href="index.html">Style guide</a></nav>
+<main>
+<h1>Walls</h1>
+<article id="W-01">
+<img src="pics/walls.svg" alt>
+<p><b>Lines follow the ground.</b> Beside brick, tile or planks a wall is built and straight. Beside rock, sand, grass or snow it is natural and uneven. This goes by the ground at each place, whatever the map's type. <i>(Akaden, 2026-12-17 and 2026-12-22)</i>
+<p class="how">Built: <code>rm-s-wall_built: #432206, 3 px</code>. Natural: <code>rm-s-wall: #432206, 3 px</code>, drawn as a plain line; compose shifts it a little to and fro, rounds its corners and makes it 2.25 to 3 px wide. <i>(Spalose, 2026-12-23)</i> The floor's edge runs exactly along the wall line, so that no corner of it shows on the other side. A closed natural outline of up to 16 px, round a tree trunk or a small rock, is about 1.75 px wide, so that the hole stays open. <i>(Spalose, 2026-12-23)</i>
+</article>
+<article id="W-04">
+<img src="pics/joins.svg" alt>
+<p>Walls reach their corners and join. A line that meets another ends inside it: nothing pokes out on the far side, and no gap stays. <i>(Spalose, 2026-12-23)</i> Where a thinner or lighter line meets a wall, the wall lies on top. <i>(Spalose, 2026-12-23)</i> No wall crosses a way people walk.
+<p class="how">End the line on the other one. compose closes what is up to 6 px short, cuts what is up to 4 px too long, and leaves openings. It also puts the lighter lines under the walls.
+</article>
+<article id="W-05">
+<img src="pics/ledge.svg" alt>
+<p>Outside rooms, every cliff edge and every drop people cannot walk up, about 1 yalm, has a line, the ledge. Lower steps, kerbs, counters and posts have none. <i>(Akaden, 2026-12-17)</i> A low step that the game map draws may have one. <i>(Spalose, 2026-12-23)</i> A drawn ledge may run on to where the drop falls under half a yalm. <i>(Akaden, 2026-12-29)</i>
+<img src="pics/ledge-gap.svg" alt>
+<p>A ledge has a gap only where the full-size height map shows a smooth slope, with no sharp edge, from its top to its foot. The walkable data does not tell: it fills narrow steep strips in, so a cliff can look walkable. <i>(Spalose, 2026-12-29)</i>
+<img src="pics/tried-ledge.svg" alt>
+<p>When an editor has tried in the game whether people can get up or down a ledge, the feedback of one map says so. That holds for the same place on the zone's other maps too. <i>(Spalose, 2026-12-29)</i>
+<img src="pics/low-shelf.svg" alt>
+<p>A shelf up to about 2 yalms high, or a steep bank, that runs along the foot of a wall and is no more than 10 px wide has no line of its own; a wider one has its ledge: Kuftal Tunnel (174/15, G-9). <i>(Akaden and Spalose, 2026-12-30)</i>
+<img src="pics/low-stage.svg" alt>
+<p>A wooden stage, hut floor or platform up to about 1.5 yalms high has a line only where the game map draws one, alike on all maps of the zone: Garlaige Citadel [S] (164/3, H-7). <i>(Akaden and Spalose, 2026-12-30)</i>
+<img src="pics/tunnel-ledge.svg" alt>
+<p>Where a covered way or tunnel crosses a drop or ends in one, the ledge line runs across it, under the red arrow: Beadeaux (147/1, L-8). <i>(Akaden and Spalose, 2026-12-30)</i>
+</article>
+<article id="W-07">
+<img src="pics/nooks.svg" alt>
+<p>Outlines are as simple as on the game map. Built walls run long and straight, a natural edge keeps its shape, and small nooks and jogs are left out. A nook or bump under 1.5 yalms deep or 2 yalms wide can go. <i>(Spalose, 2026-12-23)</i>
+<img src="pics/burrows.svg" alt>
+<p>Burrows and clefts in a cave wall that nobody can enter are left out, also where the game map draws them as spikes: Moh Gates (269/1, F-7). <i>(Akaden and Spalose, 2026-12-30)</i>
+</article>
+<article id="W-08">
+<img src="pics/fences.svg" alt>
+<p>A hole in the floor under 9 square yalms, such as round a post or planter, is no wall. A hole people can fall through is not meant, however small: it is drawn and filled (<a href="#W-11">W-11</a>). Free-standing fences, stone walls and other thin things are left out when they are small. They are drawn when they are big, or when there are many and they change how a player walks through the zone. A sunken channel, such as a canal below street level, has one line along each long side, from end to end. <i>(Spalose, 2026-12-23)</i>
+<img src="pics/thin-walls.svg" alt>
+<p>A thin wall that only the collision data has, such as along a row of plants, is drawn where people cannot walk through it, single posts not. It has floor on both sides; only ground closed in all round has none. <i>(Spalose, 2026-12-29)</i>
+</article>
+<article id="W-10">
+<img src="pics/tapers.svg" alt>
+<p>A wall line that ends in the open tapers to a point, like a pen stroke. It is never cut off square. Where it meets another line, and on both sides of a door or another opening in a built wall, it keeps its full width to the end. <i>(Spalose, 2026-12-23)</i> A short built wall, such as a ruin's, tapers over a shorter stretch and only to half its width. <i>(Spalose, 2026-12-28)</i> The end of a ledge narrows to a point too where a stair or a wall only runs beside it; ends at an opening stay wide. <i>(Akaden, 2026-12-29)</i>
+<p class="how">Draw a plain line and no point by hand: compose tapers its last 28 px, or a quarter of a built wall under 112 px. An end within 6 px of another line counts as meeting it, so end a line on the one it joins.
+<img src="pics/arc-end.svg" alt>
+<p>The open end of a landmark's long line, such as the arc of a tower or a ring that is not closed, tapers to a point over its last 28 px, as a wall's open end does. A closed ring, and an end that meets another line, stay as they are. <i>(Spalose, 2026-12-29)</i>
+<p class="how">Waiting for compose: do not draw it by hand.
+</article>
+<article id="W-11">
+<img src="pics/hole.svg" alt>
+<p>A hole that people can drop through is filled darker than the shadow below a ledge, <i>(Spalose, 2026-12-26)</i> right up to its line all the way round. <i>(Spalose, 2026-12-25)</i> A hole is a place inside the floor, or against its wall, where the ground drops away and floor people walk lies below, on this map or another of the zone, such as the small square holes in the rooms of Pso'Xja. It gets no red arrow (<a href="exits.html#E-09">E-09</a>), but for the round drop below. With no such floor below it is a pit (<a href="#W-12">W-12</a>); with water in it, it is water.
+<p class="check">Can a player drop in here and walk on below?
+<p class="check">Zoomed in on the hole: is there no strip of floor between the fill and the line?
+<p class="how">Draw its outline as one closed <code>rm-s-wall</code> or <code>rm-s-wall_built</code> with <code>data-hole="1"</code>, and take its floor out. compose fills it, and says so when the outline is open or the mark is on something else; nobody adds a fill, a tone or an edge by hand. An outline round rock, a pillar or a post is no hole and does not get the mark. The fill: <code>shading.hole</code> in the tokens.
+<img src="pics/round-drop.svg" alt>
+<p>A round drop with ledges inside shows its ledges on every floor, dark only in the open part between them, and has exactly one red arrow, also on the floor where the ledges lead away: Castle Zvahl Baileys (161/2, G-7; 161/15). <i>(Akaden, 2026-12-30)</i>
+</article>
+<article id="W-12">
+<img src="pics/pit.svg" alt>
+<p>An open shaft or pit that nobody can walk on is filled brown, darker than a hole, so that it reads as a drop with no way on. <i>(Spalose, 2026-12-26)</i> Example: the open shaft round the lift in Pso'Xja. The lift's platform and the bridge to it are floor and stay light.
+<p class="check">Is there no floor people walk at the bottom, on any map of the zone, or does something keep people from falling in?
+<img src="pics/sky-opening.svg" alt>
+<p>What one sees in an opening decides. Black or very dark in the game, as in Promyvion: brown. Sky or light, as in the Quadrangle of Ru'Lude Gardens (H-9): the colour of the land outside, with an outline and no fill. <i>(Spalose, 2026-12-29)</i>
+<p class="check">Is each brown opening dark in the game, and does each one to the sky keep the land's colour?
+<p class="how">Look down with <code>mg view</code>. Dark rock or a floor below: a pit. Flat light blue is only its empty background, and says nothing about sky or black. Then a remark for the map decides. Without one, leave the outline unfilled and ask in your handoff, <code>for</code> the <code>editor</code>, what one sees there.
+<img src="pics/dry-hollow.svg" alt>
+<p>A deep hollow with a dry bottom that nobody can walk in is a pit too, also where the game map tints it like water: the three on Beaucedine Glacier (J-7, H-9, G-10). <i>(Spalose, 2026-12-29)</i>
+<p class="check">Does the data have water in each hollow that is green?
+<img src="pics/wet-hollow.svg" alt>
+<p>A hollow with terrain 8 (shallow water) or 9 (deep water) at its bottom in the floor data is water, also when the 3D view shows bare ground there: a pond, and no pit. <i>(Akaden, 2026-12-31)</i> The 3D view does not have this water. The brief lists these hollows. In the game such water can look black from a few steps away and show only at the rim, as in the pits of Korroloka Tunnel (173). The number misleads only where a sheet of ice or snow lies over the water: that hollow stays a pit.
+<p class="check">Is each hollow in the brief's table "Hollows with water" a pond, and none of them brown?
+<p class="how">The cartographer draws the edge as one closed wall line without a mark and leaves the floor out of it; the decorator fills it with <code>rm-f-pond</code> (<a href="water.html#S-03">S-03</a>).
+<p class="how">Draw it as a hole (<a href="#W-11">W-11</a>), with <code>data-pit="1"</code> in place of <code>data-hole</code>: one closed wall line round the open part, along the bridge where there is one. A platform that stands free in it is a second closed part of the same path. compose lays on <code>rm-f-pit: #926332, 80 %</code>; nobody draws that fill by hand.
+<img src="pics/crack.svg" alt>
+<p>A crack that people can neither walk in nor cross, such as one with lava, is a pit too. One narrower than 12 px is drawn 12 px wide, so that the fill shows. A seam along a ledge is no crack, nor is a row of rock, which leaves the same narrow gap in the height map: the game map tells them apart. A lake of lava is no pit. <i>(Spalose, 2026-12-29)</i>
+<img src="pics/railed-shaft.svg" alt>
+<p>A shaft over floor of a lower map is a pit too where a rim, a rail or an unseen wall keeps people out of it: Upper Delkfutt's Tower (158/2, G-10). <i>(Akaden and Spalose, 2026-12-30)</i>
+<img src="pics/tiny-gap.svg" alt>
+<p>A small gap that one can look through but nobody can fall into stays plain floor: Promyvion - Vahzl (22/0, K-9). <i>(Akaden, 2026-12-30)</i>
+</article>
+<article id="S-04">
+<img src="pics/pond.svg" alt>
+<p>The shore has a line where ground meets water. <i>(Spalose, 2026-12-23)</i> The cartographer draws it. <b>Coast</b> is every line between land and sea, also where nobody can walk: the outline of the whole land. It looks like a natural wall. <i>(Spalose, 2026-12-23)</i> Beside the floor it is a wall, <code>rm-s-wall</code>. The edges of ponds and basins inside the floor are the decorator's.
+<p>Where players walk into the water to cross a river, the shore is a much lighter line, so that the way does not look shut. <i>(Spalose, 2026-12-28)</i>
+<p class="how">Give the shore line there a piece of its own with <code>data-landing="1"</code>; compose makes it lighter.
+</article>
+<article id="E-01">
+<img src="pics/grille.svg" alt>
+<p>A grille, door leaf or heap of rocks that fills a way from side to side is a wall line where the data has neither a door nor an exit, also where the game map draws the way through: Middle Delkfutt's Tower (157/4, G-7). <i>(Akaden and Spalose, 2026-12-30)</i>
+<p class="how">Where the data's list of names has a door there, leave it open and ask the <code>editor</code>.
+</article>
+<article id="E-02">
+<img src="pics/cave-way.svg" alt>
+<p>In a cave the sides of the way past an exit or passage are solid, as rock lies over everything there, and dashed only under a gate, a building or an upper floor: Korroloka Tunnel (173/1, O-7). <i>(Akaden and Spalose, 2026-12-30)</i>
+<p class="how">compose does it, and knows the gates that are doors in the data. Under another gate, a building or an upper floor in a cave, put <code>data-covered="yes"</code> on the floor of the way.
+</article>
+</main>

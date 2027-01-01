@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "217/0",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -78,6 +78,60 @@
     "whole": "Beside the original only the listed things differ: exits with names and arrows, towers, Nashron's Fist, the way in K-5, the ramp in I-11, title and compass. Water, bridges, trees, lighthouse and the red arrows in F-5, E-12 and F-12 are alike. The game map shows no road, water or building that is missing. No exit is left, so there is no exit name to check"
    },
    "summary": "The map follows its original well and shows what the game has otherwise here: four closed tunnels end at their lids, the way behind the closed gate in K-5 is gone, four camp towers and the name Nashron's Fist are out, and the ramp in I-11 is open. What the original changed on master is in the map too. No findings."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T07:17Z",
+   "reviewed": {
+    "decor.svg": "8b45d7f2a2211572c738cb388905240e91683fdf",
+    "drawing.svg": "feff48f35cfe7d8fbdb4f076dc4f05ff8f4e9c03",
+    "labels.json": "de6bc28b9445e3360897ee4ff88c8f5cb3565853",
+    "map.svg": "1a06d5fcc8ebe83634dcf04ee2b603e2620c0785"
+   },
+   "coverage": {
+    "S1": "the tunnel of the gone exit ends at its lid with wall-201, nothing behind it, no name or arrow of the old exit; the name of the Maw stands far off (raised for compose)",
+    "S2": "tower-ludiwa is gone as in the game; the gate in F-4 has both lines; new ground in G-4 and G-5 is camp ground of the same shape, so walls and floor stay",
+    "S3": "the map ends at the closed gate wall-ta0cec, whole and joined at both ends, nothing north of it; the tower is gone; the gate in I-6 has both lines; the other places are camp gear too small to draw",
+    "S4": "the tunnel ends at its lid with wall-202; the gate at door _2b2 lacks its north-west line, gate-west-1 (raised)",
+    "S5": "the tunnel ends at its lid with wall-203, the tower is gone; the gate at door _2b3 lacks its south line, gate-southwest-2 (raised)",
+    "S6": "only camp gear and the ground under it differ; cliff and ledge fit the height map as in the original",
+    "S7": "tower and name of Nashron's Fist are gone, the texture shows bare grass on the island; the footbridge is there in the texture and stays",
+    "S8": "new ground is camp ground in the same shape; the walls fit the heights, the dead end stays",
+    "S9": "only small camp gear differs; the dead end and the drop with its red arrow are as in the original",
+    "S10": "the ramp between ledge-126 and ledge-127 is open: unbroken floor from 47.6 to 39.9 yalms, so no red arrow; both ledges end at the smooth slope",
+    "S11": "the tunnel ends at its lid with wall-204, nothing behind it, no name or arrow left",
+    "whole": "ways, coast, water, bridges, trees and lighthouse are as in the original; the four exits with names and arrows, four towers, Nashron's Fist and the way in K-5 are gone with reason; no further way, road or building in the texture or game map. Two gates lack a line and the Maw's name is far from it (both raised)"
+   },
+   "summary": "The map follows its original well: the four closed tunnels end at their lids, the way behind the gate in K-5 is gone, and the ramp in I-11 is open. The gates in E-7 and D-11 have only one of their two lines, and the name at the Maw in F-4 stands far from it."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T07:27Z",
+   "reviewed": {
+    "decor.svg": "49e4725b716f23d39348fd2a23385639be048048",
+    "drawing.svg": "feff48f35cfe7d8fbdb4f076dc4f05ff8f4e9c03",
+    "labels.json": "57679a77a168513ea5be22c237235351c2a51251",
+    "map.svg": "65397ce940fe9c812777a4bce769009de84a8a0c"
+   },
+   "coverage": {
+    "F-3": "only the name Jugner Forest stands here, still far from the Maw in F-4 (F003); the rest is bare paper",
+    "D-6": "the end of the inlet fades out between its two banks, as in the original",
+    "E-6": "the inlet and its banks are as before, no line across",
+    "E-7": "the gate has both lines now, straight across the opening, as in the original; the tunnel still ends at its lid",
+    "F-6": "nothing changed: the way, the blind tunnel and the bridge over the inlet are open and clear",
+    "F-7": "nothing changed: the bridge joins both banks, the dead end is closed",
+    "E-8": "nothing changed: the way south from E-7 is open to the bridge, the shore is whole",
+    "F-8": "nothing changed: the bridge over the inlet is open at both ends",
+    "D-10": "nothing changed: the tunnel ends at its lid with wall-203",
+    "E-10": "nothing changed: the ledge has its open slope in the middle",
+    "D-11": "the gate has both lines now, as in the original; the tower stays out and the tunnel behind the gate is open to its lid",
+    "E-11": "nothing changed: ledges, trees and walls as in the original",
+    "D-12": "nothing changed: the dead end is closed all round",
+    "E-12": "nothing changed: the drop has its ledge and red arrow, the tunnel to F-13 is open"
+   },
+   "summary": "The gates in E-7 and D-11 have both their lines now, like the other two, and nothing else in the drawing changed. Only the name at the Maw in F-4 is left: it still stands far from it, a low finding for compose."
   }
  ],
  "findings": [
@@ -140,6 +194,92 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "Seen at zoom 8: floor, pale lines and dashes behind the gate are gone, floor-23 ends at wall-ta0cec, and the wall meets the cliff at (1342, 694) and (1378, 694) with nothing poking out. Reach finds no island any more."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "E-7/c3",
+   "box": [
+    636,
+    891,
+    647,
+    903
+   ],
+   "ids": [
+    "gate-west-2",
+    "gate-southwest-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "Two of the four gates have only one of their two lines",
+   "text": "A gate that stands shut across an open way is two thin lines close together, straight across the way from wall to wall (R-03). The gates in F-4 and I-6 have both (gate-north-1 and -2, gate-east-1 and -2). The gate in E-7 has only gate-west-2: its line on the north-west side is missing, so the mark is a bracket open to the tunnel. The gate in D-11 has only gate-southwest-1: its south line is missing. Also in: D-11. The original has both lines at each (gate-west-1, gate-southwest-2); the brief lists the two under 'Not carried over'. The game does not differ here: the data has a door at each (_2b2, _2b3), and in the 3D view both gates stand there with their wings shut. The exit that is gone in E-7 lies farther on, at the lid of the tunnel, and what is gone in D-11 is the tower, not the gate. Right: add gate-west-1 as M638.06,897.06 L642.06,893.06 L643.12,894.12 L639.12,898.12 Z and gate-southwest-2 as M557,1378.25 L563,1378.25 L563,1379.75 L557,1379.75 Z, both rm-f-ink on decorations, where the original has them. Keep the two lines that are there, and the openings in the walls.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both missing lines are in, where the finding gives them: gate-west-1 in E-7 and gate-southwest-2 in D-11. The 3D view shows both gates with their wings shut, and in the preview each mark is now two lines across the way. The two lines that were there and the openings in the walls are unchanged.",
+     "changed": [
+      "gate-west-1",
+      "gate-southwest-2"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen at zoom 8 beside the original: gate-west-1 in E-7 and gate-southwest-2 in D-11 are in, each gate is two lines straight across its way, and the other two lines and the openings in the walls are as before."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "F-3/d3",
+   "box": [
+    703,
+    378,
+    837,
+    406
+   ],
+   "ids": [
+    "teleport.maw_abyssea_right:104"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The name of the Maw stands far from it",
+   "text": "Jugner Forest names the zone that the Cavernous Maw in F-4, at (768, 496), leads to. Such a name stands beside the Maw (N-02), but this one is centred at (770, 392), about 104 px above it and a grid line away, with no leader. With only the map one cannot tell what it belongs to. There is bare paper nearer: right above the way in F-4, for example centred near (840, 464), below the grid line at y 448.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The name has not moved: it is still centred at (770, 392), and svgq.py labels measures 88 px from its box to the Maw, with no leader. A better spot than the one the finding names: svgq.py labelspot finds room centred at (768, 462), box (700, 448) to (836, 476), 34 px from the Maw and clear of the lines. The name is also in labels.json now, with the old offset [2, -104]; for this spot the offset is [0, -36]."
     }
    ]
   }

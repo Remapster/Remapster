@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "842d9a3c6b2036c69255116865ea139cd621e74f",
+    "drawing.svg": "74d721f291b62062602d034a458ef5a9518e5f14",
+    "edges.geojson": "538b6cd36d604ad7cb416710d543d21e48222c30",
+    "features.geojson": "72e335de70c596492f3a596a1a82ed504cd58ce2",
+    "frame.json": "8a57ed422e9ed697375a2819ccf712292e31556e",
+    "trim.json": "bd87ac091c98f703b7bd8733e723c895a83656e8",
+    "walkable.geojson": "85c46cf570f489a90065e1a3a074de61b5f4a492"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "pond-low-hall",
-   "text": "The green patch of the game map is drawn as a pond in the hollow itself, in the south-east corner of the low hall. The game map prints it about 10 px farther south-east, past the wall line. The data flags the hollow as water and lily pads float there, so the pond stops at the rock wall.",
    "applies_to": {
     "box": [
      1092,
@@ -34,6 +51,8 @@
      1122
     ]
    },
+   "id": "pond-low-hall",
+   "text": "The green patch of the game map is drawn as a pond in the hollow itself, in the south-east corner of the low hall. The game map prints it about 10 px farther south-east, past the wall line. The data flags the hollow as water and lily pads float there, so the pond stops at the rock wall.",
    "for": [
     "reviewer"
    ],
@@ -42,26 +61,60 @@
    "at": "2026-12-28"
   },
   {
-   "id": "dips-plain",
-   "text": "The dips at (1172, 918), (916, 1044) and (876, 1064) are flagged as water in the data but have no water here: the game map draws the way unbroken over them.",
+   "id": "pond-north-east-filled",
    "applies_to": {
     "box": [
      1160,
      900,
-     1190,
-     944
+     1184,
+     934
     ]
    },
+   "text": "The dip at (1172, 918) is filled with the pond colour (ticket-2026-12-31, W-12), from wall to wall, up to the cartographer's light shores wall-3 and wall-4. The game map draws plain floor there; the brief's table Hollows with water has deep water, and the walkable floor leaves the dip out. The way to the passage at (1184, 896) leads over the pond and is open: no second edge and no barrier, on purpose.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "stairs-low-hall",
-   "text": "Three slopes lead down some 10 yalm into the low hall, and each has treads of rock across the climb, some of them broken in the middle. They are drawn as stairs from side to side, five lines each; the game map shows none. The west way and the way to the passage at (1216, 1120) slope as well, but have no treads: they are ramps and stay plain floor.",
+   "id": "ponds-west-filled",
+   "applies_to": {
+    "box": [
+     866,
+     1036,
+     926,
+     1076
+    ]
+   },
+   "text": "The dips at (916, 1044) and (876, 1064) are filled the same way (ticket-2026-12-31, W-12), between the light shores wall-5 to wall-8. The way leads over both and is open. Two of the three points the brief's table gives for these hollows, (906, 1037) and (886, 1075), lie in the small burrows beside the dips, where nothing is drawn; the third, (921, 1052), and the gaps in the walkable floor are in the dips themselves.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "mound-no-arrow",
+   "applies_to": {
+    "box": [
+     1074,
+     1026,
+     1093,
+     1042
+    ]
+   },
+   "text": "ledge-1 at the mound has no red arrow on purpose: people walk round and up again from the north in the same hall (E-09).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
+  },
+  {
    "applies_to": {
     "box": [
      1030,
@@ -70,6 +123,8 @@
      1144
     ]
    },
+   "id": "stairs-low-hall",
+   "text": "Three slopes lead down some 10 yalm into the low hall, and each has treads of rock across the climb, some of them broken in the middle. They are drawn as stairs from side to side, five lines each; the game map shows none. The west way and the way to the passage at (1216, 1120) slope as well, but have no treads: they are ramps and stay plain floor.",
    "for": [
     "reviewer"
    ],
@@ -78,11 +133,11 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game map prints only the title, the brief names no place, and the map has no exit to another zone.",
    "applies_to": {
     "sub_area": "hollow"
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints only the title, the brief names no place, and the map has no exit to another zone.",
    "for": [
     "reviewer"
    ],
@@ -106,6 +161,24 @@
    },
    "outputs": {
     "decor.svg": "382b1ac06688f3839812e944094fb247e5bb6eca",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "842d9a3c6b2036c69255116865ea139cd621e74f",
+    "drawing.svg": "74d721f291b62062602d034a458ef5a9518e5f14",
+    "edges.geojson": "538b6cd36d604ad7cb416710d543d21e48222c30",
+    "features.geojson": "72e335de70c596492f3a596a1a82ed504cd58ce2",
+    "frame.json": "8a57ed422e9ed697375a2819ccf712292e31556e",
+    "trim.json": "bd87ac091c98f703b7bd8733e723c895a83656e8",
+    "walkable.geojson": "85c46cf570f489a90065e1a3a074de61b5f4a492"
+   },
+   "outputs": {
+    "decor.svg": "9e65a1214c9483edecf4c2aa1f9dfc7ae48afc74",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

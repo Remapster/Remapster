@@ -177,7 +177,7 @@ A box belongs only where the game's number is wrong or missing, or where it cuts
 
 **The title of the full map** has the region, the zone and the map, and each opens a list. The regions with their zones come from [`zones/world.json`](../../zones/world.json), in `regions` of the pack's index. An older pack has none, and then the title has no list for the region and the zone. A map is called by its name or by the number in the title of the finished map, `number` in the index, which is another one than the game's. The list of maps is there only for a zone with several. Names that are too long for the window get shorter, that of the region first. A list is made when it opens and only its rows that show are drawn, so a closed one costs nothing. `core/tests/lists.rs` holds the rules.
 
-**The full map is maximized or a window.** It starts maximized. The button beside the pin makes it a window, and the same button maximizes it again. `core/src/frame.rs` holds the rules, and the last tests in `core/tests/full.rs` play them with the mouse.
+**The full map is maximized or a window.** It starts maximized. The button beside the pin makes it a window, and the same button maximizes it again. So does "Maximize" on the page "Full map" of the settings, which can also put the window back to where it was at the start. `core/src/frame.rs` holds the rules, and the last tests in `core/tests/full.rs` play them with the mouse.
 
 - **Move it** by the title, where no button or name is. Three lines mark a part of it that is always free. Within 10 pixels, on a screen 1080 high, it jumps to an edge or the middle of the screen, as the minimap does in the edit mode.
 - **Resize it** at an edge or a corner. What the mouse can take hold of lights up. The map keeps its zoom, and the window shows more or less of it.
@@ -187,7 +187,7 @@ A box belongs only where the game's number is wrong or missing, or where it cuts
 - **While it is resized** no picture is made and nothing is written. When the mouse lets go, the settings are written, and the names once more if the title has another length now.
 - **The minimap and the compass** are away while the full map is open, however small it is.
 
-The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in the settings says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
+The switches at the left of the full map belong to the full map; `layer` has those of both, and so do the pages "Full map" and "Minimap" of the settings. `[layers]` in the settings says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
 
 **The pictures of markers** are those of the old addon, one PNG for each kind: `raster/src/marker.rs`. At an interface size of 100 percent they are drawn pixel for pixel. The shop signs (76 to 78 pixels) then have half their size below 1620 lines and their own above, all others always their own. At another size each is that much larger or smaller. The half is made once, with the sheet. `data/markers.toml` says which kind has which picture and which pixel of it stands on the place, and the pack takes that over as a share of the picture's size. A marker whose picture is missing or damaged has that of an exit, and chat says so once. A theme can make all of them larger or smaller, put a plate under them (`[markers]`), and have other pictures in some zones, in folders such as `icons-dynamis`. Only a theme that has such a folder is drawn again when the zone changes.
 
@@ -235,7 +235,7 @@ Switch and start belong to the player, on the page "General" of the settings: `c
 
 ## Compass
 
-A bar with the directions 90 degrees to each side of where the camera looks (`core/src/compass.rs`). It is off at the start: "Compass" on the page of that name in the settings, or `//rmap compass`. The minimap can be switched off in the same way. With both off nothing is drawn.
+A bar with the directions 90 degrees to each side of where the camera looks (`core/src/compass.rs`). It is off at the start: the eye beside "Compass" on the page "General" of the settings turns it on, or `//rmap compass`. The minimap has an eye too, and can be switched off in the same way. With both off nothing is drawn.
 
 | | |
 |---|---|
@@ -388,7 +388,7 @@ A **theme** is the look of one **widget**: of the minimap, or of the full map, w
 - **The smallest size** depends on the screen, as text has to stay readable: 100 percent at 720 lines, 80 at 900, 70 at 1080, and 50 from 1440 lines on. A smaller one in a file is kept for another screen, and this one shows its smallest.
 - **A change** needs no reload. The sheets are drawn anew for the new size. Until one is there, its widget goes on in the old size, so what shows and what can be clicked are always the same. The old texture is let go before the new one is made.
 
-**The settings** have three tabs, for what counts for everything, for the minimap and for the compass, and below them what every tab has. A new option is one more line in `Now::rows` of `core/src/panel.rs`: the panel measures itself, and its rows get lower on a screen where the highest tab would not fit.
+**The settings** have four tabs: "General" for what counts for everything, and one each for the full map, the minimap and the compass. The button at the top right of the minimap opens them, and the player can switch it off on the page "Minimap". "General" shows the widgets as the player has them. Each other tab shows its own widget alone, also one that is off. That is only how it looks: `Open::only` asks the open tab in every frame, and nothing of it is kept, so no crash or reload can change what the player has. A new option is one more line in `Now::rows` of `core/src/panel.rs`: the panel measures itself, and its rows get lower on a screen where the highest tab would not fit.
 
 **The edit mode** is the only way to move the minimap and its buttons. It ends with "Done", Escape, a zone change, a menu of the game, the full map, a logout and an unload. If a mouse button is still down when the addon is unloaded, the game gets its release: there is nothing left of us that could keep it.
 

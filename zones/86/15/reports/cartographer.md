@@ -1,23 +1,23 @@
-# Report: 86/15 Everbloom Hollow, round r2
+# Report: 86/15 Everbloom Hollow, regeneration run, round r0
 
-**F003, fixed.** The shores of the three ponds are soft bends now, at most 1.6 px off the old line, with the same ends. The decorator's ponds and their edges have to follow the new points, which are in the handoff.
+**ticket-2026-12-31, carried out.** The brief's table "Hollows with water" lists all six places, each as deep water, and no ice or snow lies over them: the texture shows dark sand with plants. They are ponds now. I cut the floor out of them along the edge that the floor data and the texture share.
+- (992, 976) and (1012, 1000) lie in the big cavern. People walk round them.
+- (1000, 856), (940, 1128), (1304, 936) and (1320, 980) lie across tunnels, from wall to wall. The tunnel walls run on beside the water and no line goes across, so the ways stay open.
 
-**F004, fixed.** The rock walls round the two large ponds (`wall-1`, `wall-2`) are marked as unreached and show pale. The small pond keeps its full wall.
+The floor is five pieces now, as the ponds in the tunnels part it (`floor-1`, `floor-6` to `floor-9`). Seven walls have an extra point where a shore meets them, which moves them by 0.3 px at most. Nothing else changed.
 
-Nothing else in the drawing changed. F001, from the round before, stays as it was settled: the three side caves are ponds.
+**Waits for the decorator.** The six ponds have no colour yet; until then they show as bare paper. Their points are in the handoff.
 
-**Drawn.** One cave of natural ground, with one floor and natural walls from the traced lines, straightened and joined. All four passages are open, and their floor runs on 34 px in `context`.
+**Changed on purpose**
+- I drew no wall line round the two ponds in the cavern, though W-12 asks the cartographer for a closed one. The remark wants the way over them open, and the three side caves have their thin edge from the decorator too.
+- The rows of the table at (1014, 845), (1332, 969), (928, 1113) and (944, 1139) are the burrows beside the four ponds in the tunnels. They stay left out (W-07).
 
-**Left out or changed on purpose**
-- The narrow burrows in the rock: the wall runs past their mouths.
-- The hollows of darker sand away from the ponds are plain floor, and the wall goes on beside them where the traced lines stop.
-- The south-west tunnel is floor with walls, not a room.
-- Traced lines `wall-te9cb2` (the edge of a hollow) and `wall-t93565` (a stub) are not drawn.
-- The boulder has three ledges on its steep sides and is open at its ramps.
-- The two notches in the rock beside the two large ponds are smoothed.
-- Drops still listed by `finish` are steps in the steep sandy ramps, the feet of the rock walls and burrows. They have no line.
+**Kept from the earlier runs**
+- The three side caves are ponds (F001), with soft shores (F003) and pale walls round the two large ones (F004).
+- The narrow burrows are left out. The south-west tunnel is floor with walls, not a room. The boulder has three ledges and is open at its ramps.
+- Drops still listed by `finish` are steps in the sandy ramps, feet of the rock walls and burrows, and the rims of the new ponds. They have no line.
 
 **Unsure**
-- The ponds' water surface does not show in the 3D views, so its height is not measured.
-- The four passages: in the 3D views of the whole zone a rock face closes the way at each, perhaps a door that looks like rock, and the game map closes the ends too. They are open here because the brief lists them as passages. What lies past them was not measured; the way on is drawn straight.
+- Whether people can wade through the four ponds in the tunnels. The floor data calls them deep water and has no floor in them, and they are the only way to three of the four passages: 86/9, 86/11 in the east and 86/14. I drew them open, as the remark says. A look in the game would settle it.
+- The four passages: in the 3D views a rock face closes each, and the game map closes the ends too. They are open here because the brief lists them.
 - Whether the boulder's ledges are wanted, as the game map does not draw it.

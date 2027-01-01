@@ -102,6 +102,30 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "7369dd618f9cd5e6452d8daa30714ab93f212df7",
+    "drawing.svg": "aabebdf4c13f44f51290fd6ec39a24eaafdc25d1",
+    "edges.geojson": "ba08a6a1feae2176f078fd0ec836846af5bb1162",
+    "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+    "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+    "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
+    "walkable.geojson": "8d12d744b7b7b9b757cef3995de07338432d4a29"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -160,7 +184,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "gallery-arrow-gone",
    "applies_to": {
     "box": [
      1030,
@@ -169,6 +192,7 @@
      1090
     ]
    },
+   "id": "gallery-arrow-gone",
    "text": "Remark no-gallery-arrow: the red arrow drop.gallery is out, and nothing takes its place. The ledge ledge-tfb2bf stays. The brief still lists a drop at (1069, 1071); by the remark, people cannot get off the gallery there.",
    "for": [
     "reviewer"
@@ -178,7 +202,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "deck-spur-drops",
    "applies_to": {
     "box": [
      1012,
@@ -187,6 +210,7 @@
      1036
     ]
    },
+   "id": "deck-spur-drops",
    "text": "F005: a red one-way arrow stands at the end of each of the three spurs of the round deck: drop.spur-west (1016, 992), drop.spur-north (1056, 953), drop.spur-south (1056, 1031), at size 0.3 as the spurs are narrow. They rest on the data alone: stops.geojson has a drop of 21 yalm at each end, with no way back and no unseen wall across it. Nobody has tried these drops in the game. The remark no-gallery-arrow is about the south gallery, not these.",
    "for": [
     "reviewer"
@@ -194,6 +218,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "id": "island-arrow-gone",
+   "applies_to": {
+    "box": [
+     1020,
+     983,
+     1040,
+     995
+    ]
+   },
+   "text": "F006, table row 3: the original's arrow drop.island is left out here on purpose. The round deck of this zone lies over the island and runs on level into its west spur, so nothing drops there. The drop is at the end of the spur, shown by drop.spur-west. If a later regeneration brings drop.island in again from 151/6, it has to go again.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -261,6 +303,42 @@
     "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
     "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
     "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+   },
+   "outputs": {
+    "decor.svg": "9d06fa5755c56c88ef83d4b47305020a0a196aa3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "7369dd618f9cd5e6452d8daa30714ab93f212df7",
+    "drawing.svg": "aabebdf4c13f44f51290fd6ec39a24eaafdc25d1",
+    "edges.geojson": "ba08a6a1feae2176f078fd0ec836846af5bb1162",
+    "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+    "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+    "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
+    "walkable.geojson": "8d12d744b7b7b9b757cef3995de07338432d4a29"
+   },
+   "outputs": {
+    "decor.svg": "74120990a0b2e640de5cb4df01a5974f9dfcc28f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "7369dd618f9cd5e6452d8daa30714ab93f212df7",
+    "drawing.svg": "aabebdf4c13f44f51290fd6ec39a24eaafdc25d1",
+    "edges.geojson": "ba08a6a1feae2176f078fd0ec836846af5bb1162",
+    "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+    "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+    "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
+    "walkable.geojson": "8d12d744b7b7b9b757cef3995de07338432d4a29"
    },
    "outputs": {
     "decor.svg": "9d06fa5755c56c88ef83d4b47305020a0a196aa3",

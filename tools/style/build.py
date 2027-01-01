@@ -198,7 +198,7 @@ def read_stencils(t, css):
     for n in names:
         path = os.path.join(STENCILS, n + '.svg')
         text = inject(path, css)
-        if n in (*arrows.SHAPES, *arrows.LIT):    # the red arrows are drawn from the tokens, and the glow of the key and the sack
+        if n in (*arrows.SHAPES, *arrows.LIT):    # the red arrows are drawn from the tokens, and the glow of those in LIT
             text = (arrows.redraw if n in arrows.SHAPES else arrows.relit)(n, text, t['red_arrow'])
             with open(path, 'w') as f:
                 f.write(text)

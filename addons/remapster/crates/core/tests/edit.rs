@@ -81,7 +81,8 @@ impl Desk {
     }
 
     fn button(&self, does: Action) -> Option<[f32; 2]> {
-        self.hits.buttons.iter().chain(&self.hits.choices).find(|b| b.does == does).map(|b| b.area.middle)
+        // The settings have some that the full map under them has too. What is on top comes last.
+        self.hits.choices.iter().chain(&self.hits.buttons).rfind(|b| b.does == does).map(|b| b.area.middle)
     }
 
     fn drag(&mut self, from: [f32; 2], to: [f32; 2]) {
@@ -121,8 +122,9 @@ fn everything_in_the_settings_does_what_it_says() {
         let mut d = Desk::new(look);
         d.act(Action::Settings);
         assert!(d.hits.panel.is_some() && d.hits.escapes());
-        for to in [Tab::Compass, Tab::General, Tab::Minimap] {
-            let tabs = |d: &Desk| [Tab::General, Tab::Minimap, Tab::Compass].map(|tab| d.button(Action::Tab(tab)));
+        for to in [Tab::Compass, Tab::General, Tab::Full, Tab::Minimap] {
+            let tabs =
+                |d: &Desk| [Tab::General, Tab::Full, Tab::Minimap, Tab::Compass].map(|tab| d.button(Action::Tab(tab)));
             let before = tabs(&d);
             d.press(Action::Tab(to));
             assert_eq!(tabs(&d), before, "they stay under the mouse");
@@ -163,6 +165,9 @@ fn everything_in_the_settings_does_what_it_says() {
             (Tab::Compass, Action::ToggleByHeight),
             (Tab::Compass, Action::ToggleByDistance),
             (Tab::Compass, Action::ToggleHideCompass),
+            (Tab::Minimap, Action::ToggleLayer(ViewKind::Minimap, Layer::Shops)),
+            (Tab::Full, Action::ToggleLayer(ViewKind::Full, Layer::Shops)),
+            (Tab::Full, Action::ToggleMaximized),
             (Tab::General, Action::ToggleWidget(Widget::Compass)),
             (Tab::General, Action::ToggleWidget(Widget::Minimap)),
             (Tab::General, Action::TogglePaper),
@@ -201,6 +206,223 @@ fn everything_in_the_settings_does_what_it_says() {
     }
 }
 
+/// What shows of the minimap, the full map and the compass.
+fn seen(d: &Desk) -> [bool; 3] {
+    let map = d.g.renderer.view(&d.g.list).is_some();
+    let full = d.hits.full != Full::Hidden;
+    [map && !full, full, d.icons().iter().any(|name| name == "compass-notch")]
+}
+
+const ALONE: [(Tab, [bool; 3]); 3] =
+    [(Tab::Full, [false, true, false]), (Tab::Minimap, [true, false, false]), (Tab::Compass, [false, false, true])];
+
+/// With each of the minimap and the compass on and off: a tab shows its widget alone, whatever the player has, and "General" all as
+/// the player has it. Nothing of this is kept, and however the settings end, all is as before.
+#[test]
+fn a_tab_shows_its_widget_alone_and_changes_nothing() {
+    type End = (&'static str, fn(&mut Desk));
+    let ends: [End; 7] = [
+        ("settings", |d| d.act(Action::Settings)),
+        ("the cross", |d| {
+            // The one of the window, not that of the full map.
+            let panel = d.hits.panel.unwrap();
+            let cross = d.hits.buttons.iter().rfind(|b| b.does == Action::Settings && panel.has(b.area.middle));
+            let at = cross.unwrap().area.middle;
+            assert!(d.click(at));
+        }),
+        ("escape", |d| d.act(Action::Escape)),
+        ("general", |d| d.press(Action::Tab(Tab::General))),
+        ("a menu of the game", |d| {
+            d.now.menu_open = true;
+            d.wait();
+            d.now.menu_open = false;
+        }),
+        ("a zone", |d| {
+            d.now.visible = false;
+            d.wait();
+            d.now.visible = true;
+        }),
+        ("the full map, opened and closed", |d| {
+            d.act(Action::ToggleFull);
+            d.wait();
+            d.act(Action::CloseFull);
+        }),
+    ];
+    for [minimap, compass] in [[true, false], [true, true], [false, false], [false, true]] {
+        for (tab, alone) in ALONE {
+            for (how, end) in ends {
+                let mut d = Desk::new(PAPER);
+                if !minimap {
+                    d.act(Action::ToggleWidget(Widget::Minimap));
+                }
+                if compass {
+                    d.act(Action::ToggleWidget(Widget::Compass));
+                }
+                d.wait();
+                let (own, before) = (d.own().clone(), seen(&d));
+                let say = format!("minimap {minimap}, compass {compass}, {tab:?}, then {how}");
+                assert_eq!(before, [minimap, false, compass], "{say}");
+                d.act(Action::Settings);
+                d.wait();
+                assert_eq!(seen(&d), before, "{say}: \"General\" is as the player has it");
+                d.press(Action::Tab(tab));
+                d.wait();
+                assert_eq!(seen(&d), alone, "{say}");
+                assert_eq!(*d.own(), own, "{say}: nothing is kept that a crash could leave behind");
+                end(&mut d);
+                d.wait();
+                assert_eq!(seen(&d), before, "{say}");
+                assert_eq!(*d.own(), own, "{say}");
+            }
+        }
+    }
+}
+
+/// The full map that was open comes back with "General", and a click on its own button or key does what it says.
+#[test]
+fn an_open_full_map_is_open_again_after_the_tabs() {
+    for tab in [Tab::Minimap, Tab::Compass, Tab::Full] {
+        let mut d = Desk::new(PAPER);
+        d.act(Action::ToggleFull);
+        d.act(Action::Settings);
+        d.press(Action::Tab(tab));
+        d.wait();
+        assert_eq!(seen(&d), ALONE.iter().find(|a| a.0 == tab).unwrap().1);
+        d.act(Action::Settings);
+        d.wait();
+        assert_eq!(seen(&d), [false, true, false], "{tab:?}");
+    }
+    // It shows in its tab and the key for it is pressed: it goes, and does not stay open behind the minimap.
+    let mut d = Desk::new(PAPER);
+    d.act(Action::Settings);
+    d.press(Action::Tab(Tab::Full));
+    d.wait();
+    d.act(Action::ToggleFull);
+    d.wait();
+    assert_eq!(seen(&d), [true, false, false]);
+    // And from the tab of the minimap it opens.
+    d.act(Action::Settings);
+    d.press(Action::Tab(Tab::Minimap));
+    d.act(Action::ToggleFull);
+    d.wait();
+    assert_eq!(seen(&d), [false, true, false]);
+}
+
+/// The full map shows only because its tab is open. Who works with it there keeps it, when that ends the settings.
+#[test]
+fn work_on_the_full_map_of_the_tab_keeps_it() {
+    let pin = |d: &Desk| d.g.worker.pins().len();
+    type Work = (&'static str, fn(&mut Desk));
+    let works: [Work; 5] = [
+        ("region", |d| d.act(Action::List(Choose::Region))),
+        ("map", |d| d.act(Action::List(Choose::Map))),
+        ("add a pin", |d| d.act(Action::AddPin([300.0, 300.0]))),
+        ("edit a pin", |d| {
+            // By its number, which is one of the first.
+            let found = (0..9).any(|pin| {
+                d.act(Action::EditPin(pin));
+                d.button(Action::PinDone).is_some()
+            });
+            assert!(found);
+        }),
+        ("pin it", |d| {
+            d.press(Action::TogglePin);
+            d.act(Action::Settings);
+        }),
+    ];
+    for (what, work) in works {
+        let mut d = Desk::new(PAPER);
+        if what == "edit a pin" {
+            d.act(Action::ToggleFull);
+            d.wait();
+            d.act(Action::AddPin([300.0, 300.0]));
+            d.act(Action::PinDone);
+            d.act(Action::ToggleFull);
+            d.wait();
+        }
+        let before = pin(&d);
+        d.act(Action::Settings);
+        d.press(Action::Tab(Tab::Full));
+        d.wait();
+        work(&mut d);
+        d.wait();
+        assert_eq!(seen(&d), [false, true, false], "{what}");
+        assert!(d.hits.panel.is_none() || what.contains("a pin"), "{what}");
+        match what {
+            "region" | "map" => assert!(!d.hits.choices.is_empty(), "{what}"),
+            "pin it" => assert!(d.own().maximized.is_none()),
+            _ => assert!(d.button(Action::PinDone).is_some(), "{what}: its window is open"),
+        }
+        assert_eq!(pin(&d), before + usize::from(what == "add a pin"), "{what}");
+    }
+}
+
+/// A menu of the game ends the settings, and what was open on the full map of their tab goes in the same frame.
+#[test]
+fn a_menu_of_the_game_ends_all_on_the_full_map_of_the_tab() {
+    for pinned in [false, true] {
+        let mut d = Desk::new(PAPER);
+        d.act(Action::Settings);
+        d.press(Action::Tab(Tab::Full));
+        d.wait();
+        if pinned {
+            d.press(Action::TogglePin);
+        }
+        d.act(Action::OpenMenu([900.0, 600.0]));
+        assert!(d.hits.menu.is_some());
+        d.now.menu_open = true;
+        d.frame();
+        assert_eq!((d.hits.panel.is_some(), d.hits.full != Full::Hidden), (false, pinned));
+        d.wait();
+        d.now.menu_open = false;
+        d.wait();
+        assert_eq!(seen(&d), [!pinned, pinned, false], "only a pinned one stays");
+    }
+}
+
+/// The eyes on the page "General" are the switches of the minimap and the compass, and the only ones. The full map has none.
+#[test]
+fn the_eyes_switch_the_minimap_and_the_compass() {
+    let mut d = Desk::new(PAPER);
+    d.act(Action::Settings);
+    d.wait();
+    for (widget, shown) in [(Widget::Compass, [true, false, true]), (Widget::Minimap, [false, false, true])] {
+        d.press(Action::ToggleWidget(widget));
+        d.wait();
+        assert_eq!(seen(&d), shown);
+        assert_eq!(d.own().on[widget], Some(widget == Widget::Compass));
+    }
+    assert!(d.button(Action::ToggleWidget(Widget::Fullmap)).is_none());
+    // Left of the picture of the row, one below the other.
+    let eyes = [Widget::Minimap, Widget::Compass].map(|w| d.button(Action::ToggleWidget(w)).unwrap());
+    let arrow = d.button(Action::NextTheme(Some(Widget::Minimap), false)).unwrap();
+    assert!(eyes[0][0] == eyes[1][0] && eyes[0][0] < arrow[0] && eyes[0][1] == arrow[1]);
+    for tab in [Tab::Full, Tab::Minimap, Tab::Compass] {
+        d.press(Action::Tab(tab));
+        for widget in Widget::ALL {
+            assert!(d.button(Action::ToggleWidget(widget)).is_none(), "{tab:?} has a second switch for {widget:?}");
+        }
+    }
+}
+
+/// "Move and resize" on the page of a widget that is off: it can be moved all the same, and is off again after that.
+#[test]
+fn the_edit_mode_shows_the_widget_that_it_was_opened_for() {
+    let mut d = Desk::new(PAPER);
+    d.act(Action::Settings);
+    d.press(Action::Tab(Tab::Compass));
+    d.wait();
+    d.press(Action::Edit);
+    d.wait();
+    assert_eq!(seen(&d), [true, false, true]);
+    let middle = d.hold(Hold::Move(Widget::Compass)).middle;
+    d.drag(middle, [middle[0], middle[1] + 300.0]);
+    assert!(d.own().stands[Widget::Compass].place.is_some() && d.own().on[Widget::Compass].is_none());
+    d.act(Action::Edit);
+    d.wait();
+    assert_eq!(seen(&d), [true, false, false]);
+}
+
 /// On every screen, over the minimap and over the full map: all of a tab is on the screen, no button is under another, and each
 /// is large enough to be hit.
 #[test]
@@ -216,7 +438,7 @@ fn every_setting_can_be_reached_on_every_screen() {
                 d.wait();
             }
             d.act(Action::Settings);
-            for tab in [Tab::General, Tab::Minimap, Tab::Compass] {
+            for tab in [Tab::General, Tab::Full, Tab::Minimap, Tab::Compass] {
                 let say = format!("{tab:?} on {screen:?}, full map {full}");
                 d.press(Action::Tab(tab));
                 let panel = d.hits.panel.unwrap();
@@ -340,6 +562,10 @@ fn handles(d: &Desk, widget: Widget) -> [[f32; 2]; 4] {
         let at = d.hold(Hold::Corner(widget, right, below)).middle;
         let seen = Rect { x: at[0], y: at[1], w: 0.0, h: 0.0 }.grown(11.0).and(ON);
         let there = |i: &[f32; 2]| (i[0] - seen.middle()[0]).hypot(i[1] - seen.middle()[1]) < 1.0;
+        // One that only touches the edge of the screen has a picture with no width.
+        if at.iter().zip([ON.w, ON.h]).any(|(at, end)| *at == end + 11.0 || *at == -11.0) {
+            return [at[0] - middle[0], at[1] - middle[1]];
+        }
         assert_eq!(drawn.iter().any(there), seen.w * seen.h > 0.0, "{widget:?} {at:?}: {drawn:?}");
         [at[0] - middle[0], at[1] - middle[1]]
     })
@@ -516,7 +742,7 @@ fn another_theme_comes_without_a_hole() {
             assert!(d.g.list.vertices.len() > 60, "a frame without the map");
             seen.push(d.hits.buttons.len());
         }
-        let count = if look == CHALK { 6 } else { 4 };
+        let count = if look == CHALK { 6 } else { 5 };
         assert_eq!(*seen.last().unwrap(), count, "{seen:?}");
     }
 }
@@ -805,7 +1031,7 @@ fn the_game_never_gets_half_a_click() {
     let (mut presses, mut edits, mut panels) = (0, 0, 0);
     for look in looks {
         let mut d = Desk::new(&look);
-        for _ in 0..5000 {
+        for _ in 0..6000 {
             // Who has each button now: `Some(true)` is us. And what the left one was pressed on, while it has not left that.
             let mut held: [Option<bool>; 2] = [None; 2];
             let mut pressed: Option<Action> = None;

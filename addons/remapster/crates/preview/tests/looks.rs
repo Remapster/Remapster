@@ -77,7 +77,7 @@ const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 /// Each with what the preview tool gets. What begins with "old" has the tone, what begins with "test" the look for tests, and what
 /// begins with "named" the map with the names of its colours. "bridge" has a bridge: after four seconds it is on its way up.
 /// "gate" has gates, and those that begin with "gate-" are close enough for their colour.
-const LOOKS: [(&str, &str); 37] = [
+const LOOKS: [(&str, &str); 38] = [
     ("bridge", "--turn you --close _1br,4"),
     ("bridge-full", "--full --close _1br,9"),
     ("bridge-dark", "--turn you --theme dark-clean/dark-clean --close _1br,9"),
@@ -106,6 +106,7 @@ const LOOKS: [(&str, &str); 37] = [
         "--do shape --do clock --do day --do weather --at 754 --weather 7 --crowd 9 --turn camera --camera 200 --eye 6,43 --do cone-from-you",
     ),
     ("paper-settings", "--settings"),
+    ("paper-settings-full", "--settings --tab full"),
     ("paper-settings-minimap", "--settings --tab minimap"),
     ("paper-settings-compass", "--settings --tab compass"),
     ("paper-edit", "--edit"),

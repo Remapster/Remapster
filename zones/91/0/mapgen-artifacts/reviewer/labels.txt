@@ -1,0 +1,58 @@
+Labels
+Style guide
+Labels
+A name comes from the game map or the data, never from memory.
+A way that only an Assault leads through has the name of the place behind it in the region type, light and italic, and no exit arrow: in Bhaflau Thickets, Mamool Ja Training Grounds at the dashed tunnel. (Spalose, 2026-12-28)
+Places have labels. Enemies, chests and characters are markers in Remapster, not part of the drawing. (Spalose, 2026-12-23)
+An outpost in the zone's markers has its name, also where the game map prints none. (Spalose, 2026-12-29)
+A teleport, vortex or Cavernous Maw to another zone has that zone's name beside it, small and pale, and so has an Elevator to one, beside its word: Sih Gates (268/2, H-7), Outer Ra'Kaznar (274/2, I-8). Teleports inside the zone and places of arrival have none. (Akaden and Spalose, 2026-12-30)
+The ways into Dynamis have the name too, in the cities as well: Dynamis - Xarcabard (112/0, J-9). (Akaden, 2027-01-01)
+The lettering of a door, type door . The brief's table of exits has the places.
+A label stands where the game map prints it, in the size of its kind ( N-09 ). (Spalose, 2026-12-23) If it does not fit there, wrap it, take the next smaller type, or move it out with a leader, the thin line from a label to its place. (Spalose, 2026-12-23)
+A name that is too long or too tall for its place by no more than about 10 px moves by those px before it takes a smaller type. The name of a street, square, bridge or exit never takes the type of a building or a door. The name of a street or square stays inside it, turned along it where that helps, in the largest type that crosses no wall. (Spalose, 2026-12-29)
+Text lies between two horizontal grid lines, which run every 128 px from 64. (Akaden, 2026-12-17) Text turned on its side lies between two vertical ones.
+A label crosses no wall, stays inside the frame (64 to 1984 px) and keeps 3 px from every line. It lies on water if it names the water. (Spalose, 2026-12-23) Where the land is crowded, the name of a shop or place may stand on open water too, but never where a label stands whose position you were given: that one keeps its place, and the shop or place name goes elsewhere. (Spalose, 2026-12-26)
+A harbour front with six shops: two of the names may stand on the sea beside the quay. If the brief gives a position for the sea's own name there, they stand beside it.
+Is there really no room on the land near the shop, and does the name keep clear of every label with a given position?
+Streets and squares are named inside their shape, turned along a slanted street.
+Each kind of label has its own size and strength. (Spalose, 2026-12-23) All of these are the same dark brown. (proposed, 2026-12-23)
+A label mostly on plain paper, gold or anything lighter (laid floor, a road, high ground) has a soft, narrow glow round it in the paper's colour. On anything darker (water, natural ground, a shadow) the paper shines through round it instead, as round symbols ( L-06 ). (Spalose, 2026-12-23)
+compose sets size, strength and glow, and sees what the label lies on; you give each label its type and nothing else. Exit rm-t-exit: #6e4523, 42 px , place rm-t-area: #6e4523, 75 %, 36 px , building rm-t-building: #6e4523, 85 %, 34 px , region rm-t-region: #6e4523, 60 %, 32 px , water rm-t-water: #6e4523, 60 %, 28 px , sea rm-t-sea: #6e4523, 60 %, 36 px , door rm-t-door: #6e4523, 50 %, 26 px .
+A label where the game map prints it, or near its place, needs no leader. Near is up to about 40 px for a building or door, 80 for an exit, 100 for a place or region. (Spalose, 2026-12-23) But if most buildings on a map have a leader, the others beside them get one too. (Spalose, 2026-12-26)
+At Port Windurst the shops and houses round the harbour have leaders, so Air Travel Agency and Fishermen's Guild get one as well, though their names stand close by.
+Is it clear without guessing what each name belongs to, and does no building name stand without a leader among others that have one?
+When the name of a water stands beside it and is smaller than on the game map, the side of the name that faces the water stays where the game map has it, also when it has a leader. A name that lies on the water keeps its middle. A name that a remark moved stays there. (Spalose, 2026-12-29)
+A leader may cross its own building, the edges of water and one line more: the room's outline or the street's edge. It never runs along a line, and two side by side keep 12 px apart. (Spalose, 2026-12-23) A shop's leader ends on that room's floor. (Akaden, 2026-12-19) A leader that ends in a dot ends well inside the shape it points to, as far from walls and borders as it can be, never on a line or right beside one. Its straight parts keep clear of lines that run alongside, dashed ones too. (Spalose, 2026-12-26)
+At Port Windurst the dot of Kususu's Hoodoos belongs in the middle of the shop, not on its wall. The Orastery's dot stands in the round hall, and the upright part of its leader well away from the dashed corridor next to it.
+Does each dot have clear floor or colour all round it, about as far to one wall as to the other, and does no leader run close beside another line?
+In the open, a leader that runs within about 30 px of a wall of a ruin or fort is slanted there and has no square corner, so that it does not look like one of its walls. On a City map leaders may stay straight. (Spalose, 2026-12-29)
+An exit's label is the zone's name, but for four or more to one zone ( E-12 ). Only where exits of one map lead to different maps of one zone, compose adds which: Map #2, slanted. Leave 32 px under the name for it. Passages get none. (Akaden, 2026-12-28; Spalose, 2026-12-29)
+An exit to another zone through a door, a gate or a boat has a label too when only the zone's list of exits has it and the data has no zone line for it. If the place in the list lies on no floor, door or boat of the map, it is left out and noted. A lift or stairs to another map of the same zone is no such exit. (Spalose, 2026-12-29)
+The arrow of an exit starts where the drawn road ends, and the label moves to fit. Its head, with wings swept back, lies on no line or text. Up to 52 px long, an arrow has a head of three quarters; from 80 px on, the whole one. Exits to the same zone within 160 px of each other share one label. (Spalose, 2026-12-23)
+The arrow of an exit has the same colour as its label, whatever that is: on a City map red to a World or Dungeon zone, dark brown to a City, blue to the Residential Area; on every other map dark brown. (Spalose, 2026-12-29)
+Waiting for compose: do not draw it by hand.
+From four ways of one map into the same zone on, each ends at a sign instead of name, leader and arrow: a bracket in the zone's colour, softly lit. If they lead to several, the map's number stands behind it. One box, top right if there is room, names each once. A tree or name makes way for a sign, a landmark never. On Batallia Downs the mounds' doors are the signs, on Beaucedine Glacier the towers (Spalose, 2026-12-30) : only the number, over it, no colour. (Akaden and Spalose, 2026-12-30)
+mapgen draws it. Leave these labels, draw no leader or arrow.
+mapgen adds ruler, grid letters, title and compass where they fit.
+mapgen adds old paper, a torn edge but for towns, other colours for zones such as [S]. You see flat, whole paper. (Akaden, 2026-12-24)
+The name of a sea stands in wide, spaced capitals of an old book hand, as on the hand-drawn maps. (Spalose, 2026-12-25) Each word has a line of its own, the lines are centred under each other, and the whole stands in the open water, near the coast and along it: SEA / OF / ZAFMLUG off Valkurm Dunes. Where the water is only a wide strip, the name is one line. Bays and straits that are open sea have the same lettering, such as Bibiki Bay and Pamtam Straits; the hand-drawn maps do it so. (proposed, 2026-12-25) A name whose position and line breaks you were given keeps both, also when that puts two words on a line. (Spalose, 2026-12-26) Rivers, lakes, ponds, springs, harbours and docks stay light italic ( N-08 ).
+Do the wide letters cross no wall, no islet and no other name, and does no horizontal grid line run through a word?
+Type sea , with a line break after each word, or the line breaks you were given; class rm-t-sea: #6e4523, 60 %, 36 px . compose makes the capitals, their width and their spacing. A line is 64 px high, half a cell, so that two lines fit between two grid lines.
+On an alternate or event map, a building or room that people enter on the original but not here keeps its shape and loses its name. (Spalose, 2026-12-25; Akaden, 2026-12-30) In Dynamis - Bastok that is Bat's Lair Inn. If its rooms are not drawn there at all, it stays so.
+A landmark loses its name the same way: Heavens Tower in Dynamis - Windurst (187/0, H-6). (Akaden, 2026-12-30)
+Can a player here go into every building that has a name for its rooms?
+The decorator takes the label out of labels.json , with its leader. Streets, squares and other landmarks keep their names.
+A nation's banner, its name over its crest, stands on these outdoor maps by its city, no others:
+San d'Oria: West Ronfaure, East Ronfaure, East Ronfaure [S];
+Bastok: North Gustaberg, South Gustaberg, North Gustaberg [S];
+Windurst: West Sarutabaruta, East Sarutabaruta, West Sarutabaruta [S];
+Jeuno: Batallia Downs, Rolanberry Fields, Sauromugue Champaign, Qufim Island;
+Aht Urhgan: Wajaom Woodlands, Bhaflau Thickets (Map #1);
+Adoulin: Ceizak Battlegrounds, Yahse Hunting Grounds;
+Tavnazia: Lufaise Meadows, Misareaux Coast.
+Alternates not named leave it out. It stands on empty paper near the exits to it, its words between two grid lines. The roles keep it 16 px from all that is drawn, water too, but Jeuno's may stand on open sea, and its words 32 px from names. One that an editor placed stays, on the sea too. It glows as a label does (N-09). Title and compass make way. Where it does not fit, it has 80 %, then 70 %; else none; that is no mistake. A small label of that name goes. (proposed, 2026-12-29; Akaden, Spalose)
+svgq.py banner finds the place. Stencils banner-* .
+Not built yet
+On no finished map yet. A map without them is complete.
+Signs for warps and for where a battlefield starts; links to other maps.
+The soft shadow under ink lines.
