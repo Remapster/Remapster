@@ -1,14 +1,12 @@
 # Decorator's report, Sacrarium 28/1, r0
 
-There were no remarks and no findings.
+This run is for the ticket about the ways closed by rubble. There were no remarks and one finding.
 
-- **Water**: none on this map.
-- **Landmarks and names**: the game map shows no landmark and prints one name, Misareaux Coast. It stands on two lines west of the drawn way, with the arrow pointing west from the end of the way, as printed.
-- **Stairs**: three pairs of flights round a corner, and the four low steps from the chamber down to the side chamber with the shaft. Places and extents are from the height map.
-- **Rubble**: a few plain stones where rubble blocks the corridors in the north, northeast and southeast. The game map does not show them.
-- **Left plain**: the maze halls, the ladder shaft (compose fills the pit) and the closed south door of the chamber. The passages to map 28/2 have no label (E-04).
+- **F003, partly done**: the cartographer's new wall lines cross the three ways at the heaps, and the old stones hid most of each line. The stones now lie clear of it, one behind and three in front, alike at all three heaps. Two stones of each heap are a little shorter than before.
+- **Not done**: matching the stones to those on 28/2 (Z-01). That map's drawing is not in this folder, so nothing was compared.
+- **Unchanged**: the stairs, the chamber steps and the label and arrow to Misareaux Coast. There is no water, and the game map shows no landmark.
 
 ## Unsure
 
-- The stones use the rock colour, so that they stand out from the floor. If they are too strong, the paper colour would do.
+- Whether the stones look like those on 28/2. With that map's decor.svg here they can be matched.
 - The ladder shaft has no label, as the game map names nothing there. Where the ladder leads is not known from the data here.
