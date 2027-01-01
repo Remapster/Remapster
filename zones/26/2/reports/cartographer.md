@@ -1,15 +1,27 @@
-# Report: 26/2 Tavnazian Safehold, run of 2026-12-31, r0
+# Report: 26/2 Tavnazian Safehold, second run of 2026-12-31, r0
 
 ## This round
+- ticket-2026-12-31, H-9 (F007): each edge of the plank bridge is now one straight built line of 3 px, with the brown up to it. The outlines of the two pits, wall-41 and wall-42, are built lines and lie exactly on the bridge's edges.
+- The rock side of the pits keeps its shape. Its bends are curves, up to about 3 px inside the old corners, and the floor's edges follow them.
+- ticket-2026-12-31, G-9 and F-9 (F008): the fill of the water is the decorator's. Nothing is changed in the drawing there.
+
+## Unsure of in this round
+- The pit's line along the rock is an even 3 px now, where W-01 wants a natural line beside rock. One outline can have only one class, so the bridge's straight edge went first, as the ticket asks.
+- The dark specks of about 2 px where the end of each way meets the ring are still there. They come from compose (F004).
+- Pit or hole is still open: the question to the editor stays in the handoff (bridge-pit-or-hole).
+
+# Earlier run (2026-12-31, F005)
+
+## What I did in that run
 - F005: the open shaft round Breakaway Bridge is now two brown pits (W-12), one on each side. The bridge, the ramp to 26/3 and the stairs to 26/1 stay light and open at the ring.
 - The end of the stairs to 26/1 is slanted now, up to 12 px further north, so that it fades and no line closes it.
 - N-02 (names at teleports and Elevators) asks nothing of the drawing.
 - The four changed floors past the exits (floor-18 to floor-21) are as they were on master.
 
-## Unsure of in this round
+## Unsure of in that run
 - Pit or hole: the bridge and the planks have rope rails, but the 3D view shows none along the bare rock of the ramp to 26/3. If people can drop from there onto map 26/3, W-11 makes the shaft a hole. The question is in the handoff, for the editor.
 - A dark speck of about 2 px stays where the end of each way meets the ring. It comes from compose.
-- Beside the bridge the edge is up to about 1.5 px thicker than other walls, as the pit's line lies against the planks' line.
+- Beside the bridge the edge was up to about 1.5 px thicker than other walls. Put right in the run above.
 
 # Earlier run (2026-12-24)
 
