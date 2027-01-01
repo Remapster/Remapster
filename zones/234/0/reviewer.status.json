@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 3,
@@ -181,7 +181,26 @@
    "new_remarks": [
     "decorator:dynamis-name"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "c0a7c24e645a771ae9a25a821cf04536860c7f59",
+      "drawing.svg": "6eaac96db3900dab05db48c7a5a25d8abd9134e3",
+      "labels.json": "9d15bf1d7784b12016f93cf38bb1ac06a8b6aade",
+      "map.svg": "f61e8ae74372feb0649bd0f84d8653015f4433f3"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:depot-lane-upper-end": "a4b1e79bcb69",
+      "decorator:auction-dot-inside": "d2c72df41473",
+      "decorator:auction-gold-to-wall": "02acaa8457aa",
+      "decorator:dynamis-name": "b909935ad8cc"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -190,7 +209,47 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:depot-lane-upper-end",
+     "decorator:auction-gold-to-wall",
+     "decorator:auction-dot-inside",
+     "decorator:dynamis-name"
+    ],
+    "remarks": {
+     "cartographer:depot-lane-upper-end": "a4b1e79bcb69",
+     "decorator:auction-gold-to-wall": "02acaa8457aa",
+     "decorator:auction-dot-inside": "d2c72df41473",
+     "decorator:dynamis-name": "b909935ad8cc"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f697ebdabdf3d63118f9867820b2a00fe0601df3",
+      "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+      "walkable.geojson": "540292a438c1b108b59674c2e853bdc288fad8f6"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "130ffcbf120112e6713d6879df2beef81080e74d",
+      "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
+      "features.geojson": "f697ebdabdf3d63118f9867820b2a00fe0601df3",
+      "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+      "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+      "walkable.geojson": "540292a438c1b108b59674c2e853bdc288fad8f6"
+     },
+     "decorator": {
+      "decorator.feedback.json": "e4089bae1f6651336286a0a9543847a7fe19a85b",
+      "drawing.svg": "6eaac96db3900dab05db48c7a5a25d8abd9134e3",
+      "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
+      "features.geojson": "f697ebdabdf3d63118f9867820b2a00fe0601df3",
+      "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+      "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+      "walkable.geojson": "540292a438c1b108b59674c2e853bdc288fad8f6"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -233,6 +292,16 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 5 started: regeneration ticket #2081; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }
