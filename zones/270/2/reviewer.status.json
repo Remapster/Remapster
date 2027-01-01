@@ -27,9 +27,19 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1711; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ],
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -89,7 +99,32 @@
    "new_remarks": [
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "0f04f5e6a811b13831bfdc8e5a909c1c305c1324",
+      "drawing.svg": "560741355667934d8fc27cb80b3de9593ff488bb",
+      "labels.json": "04ca8b69e50b1802ce8bde677cb223f44c68b3b6",
+      "map.svg": "6bcdb6904512d3baa5b0cf6b7bc9ed2a509eaa85"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-6/a2",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The data contradicts itself on the direction of the two teleports"
+      }
+     ],
+     "remarks": {
+      "decorator:ticket-2026-12-31": "388616bad458"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -98,7 +133,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "decorator:ticket-2026-12-31": "388616bad458"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "c46bd05d89d46a2a5d6287e376903215701dbf4c",
+      "frame.json": "08ed6efb657062dace7580f2ce8883f3323aceac",
+      "walkable.geojson": "1a45e804bbc5364e7724934acd274dcd58f9ca0e"
+     },
+     "cartographer": {
+      "edges.geojson": "977e39eb3055827124e0deb3a498eb4d2f22f9e6",
+      "features.geojson": "c46bd05d89d46a2a5d6287e376903215701dbf4c",
+      "frame.json": "08ed6efb657062dace7580f2ce8883f3323aceac",
+      "trim.json": "e6b5c97878895117738df22d66f996cd0f45734e",
+      "walkable.geojson": "1a45e804bbc5364e7724934acd274dcd58f9ca0e"
+     },
+     "decorator": {
+      "decorator.feedback.json": "189cce360fc7d2cb0526766bca1bb5fc12edc1cf",
+      "drawing.svg": "560741355667934d8fc27cb80b3de9593ff488bb",
+      "edges.geojson": "977e39eb3055827124e0deb3a498eb4d2f22f9e6",
+      "features.geojson": "c46bd05d89d46a2a5d6287e376903215701dbf4c",
+      "frame.json": "08ed6efb657062dace7580f2ce8883f3323aceac",
+      "trim.json": "e6b5c97878895117738df22d66f996cd0f45734e",
+      "walkable.geojson": "1a45e804bbc5364e7724934acd274dcd58f9ca0e"
+     }
+    }
+   }
   }
  ]
 }
