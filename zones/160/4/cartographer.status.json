@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "0c4cda62fada6fdb7c4837552c424e95e97262cd",
+    "edges.geojson": "be50516919cb6b93419dfab467063b9141772b3b",
+    "features.geojson": "8eb1aeef41466d8c5e190a0ba608b16d4971cf4b",
+    "frame.json": "b01c857e4208ac837d4187ec647588982b193247",
+    "trim.json": "7c5057b47a713ba6f5791dd1dfb5b941023dc4e2",
+    "walkable.geojson": "516ec749896eaaefa1e28f1cd0c460f9cccbe8c8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "north-gate",
-   "text": "The narrow opening (13 px) is the lattice gate _4g2, open on purpose; the way goes on to map 160/5. The game map closes the chamber here. The four roped stone pillars beside the gate are not drawn.",
    "applies_to": {
     "box": [
      808,
@@ -33,6 +49,8 @@
      802
     ]
    },
+   "id": "north-gate",
+   "text": "The narrow opening (13 px) is the lattice gate _4g2, open on purpose; the way goes on to map 160/5. The game map closes the chamber here. The four roped stone pillars beside the gate are not drawn.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +60,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-gate",
-   "text": "The narrowing just past the edge is a gate on map 160/3, about 14 px wide, seen in the 3D view of the zone. It is drawn in the floor past the passage; the game map shows a plain way.",
    "applies_to": {
     "box": [
      1278,
@@ -52,6 +68,8 @@
      1240
     ]
    },
+   "id": "east-gate",
+   "text": "The narrowing just past the edge is a gate on map 160/3, about 14 px wide, seen in the 3D view of the zone. It is drawn in the floor past the passage; the game map shows a plain way.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "chamber-ledges",
-   "text": "The short lines with free ends in the chamber are ledges of 1.1 to 1.5 yalms, higher on the wall side. They end where the drop fades out. The gap between ledge-2 and ledge-3 at x 860 to 876 is a slope people walk up, left open on purpose. The game map draws none of these ledges.",
    "applies_to": {
     "box": [
      798,
@@ -71,32 +87,15 @@
      994
     ]
    },
+   "id": "chamber-ledges",
+   "text": "The short lines with free ends in the chamber (ledge-1 to ledge-4) are ledges of 1.1 to 1.5 yalms, higher on the wall side. They end where the drop fades out; ledge-1 ends on the pond's edge, which carries its drop on to the south. The gap between ledge-2 and ledge-3 at x 860 to 876 is a slope people walk up, left open on purpose. The game map draws none of these ledges.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "dark-patch",
-   "text": "The data flags water here. The 3D view shows dark gravel and the game map plain ground, so floor is drawn over it; add no water unless an editor says so.",
-   "applies_to": {
-    "box": [
-     804,
-     916,
-     864,
-     992
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "pillars",
@@ -120,8 +119,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tunnel-ramp",
-   "text": "The tunnel falls from -7 to -26 yalms as a ramp. The dark curves across it are low sills: no stairs, no walls.",
    "applies_to": {
     "box": [
      936,
@@ -130,6 +127,8 @@
      1030
     ]
    },
+   "id": "tunnel-ramp",
+   "text": "The tunnel falls from -7 to -26 yalms as a ramp. The dark curves across it are low sills: no stairs, no walls.",
    "for": [
     "decorator",
     "reviewer"
@@ -147,6 +146,45 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "south-west-pond",
+   "applies_to": {
+    "box": [
+     803,
+     918,
+     864,
+     990
+    ]
+   },
+   "text": "Remark ticket-2026-12-31, W-12: the deep water of the floor data is cut out of the floor. Its edge is the closed line wall-1, without a mark: a pond, no pit. Decorator: fill it with rm-f-pond, along the points of wall-1. This replaces the earlier handoff dark-patch of both roles. The 3D view shows dark gravel and the game map plain ground; by W-12 neither counts here. Between x 805 and 821 and at (861,988) the edge lies on the cave wall on purpose: the strip of floor between them is under 5 px.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-rock",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     822,
+     972,
+     861,
+     996
+    ]
+   },
+   "text": "The rock on the south wall, 1.3 to 3 yalms over the pond, is cut off from the chamber on purpose. The data joins it to the chamber only by strips under 5 px wide beside the water, too narrow to draw. It stays floor, as the data has it. The pond's edge is also its ledge; the earlier ledge-t8c133 is gone.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -163,6 +201,22 @@
    },
    "outputs": {
     "drawing.svg": "469f6f178f8a5312c43d7a523de4f5a2c4110a86"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "0c4cda62fada6fdb7c4837552c424e95e97262cd",
+    "edges.geojson": "be50516919cb6b93419dfab467063b9141772b3b",
+    "features.geojson": "8eb1aeef41466d8c5e190a0ba608b16d4971cf4b",
+    "frame.json": "b01c857e4208ac837d4187ec647588982b193247",
+    "trim.json": "7c5057b47a713ba6f5791dd1dfb5b941023dc4e2",
+    "walkable.geojson": "516ec749896eaaefa1e28f1cd0c460f9cccbe8c8"
+   },
+   "outputs": {
+    "drawing.svg": "1a965f31b4a984a8d1cc32f5f2b959cb75b2b796"
    }
   }
  ]

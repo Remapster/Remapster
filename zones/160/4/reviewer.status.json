@@ -165,6 +165,90 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1840",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31",
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "801a0fb7a309a8703d10ca115696ee06c6b4fbe5",
+      "drawing.svg": "1a965f31b4a984a8d1cc32f5f2b959cb75b2b796",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "3535f46fd85a1ba5f172925aa6cdb45d16dc6b45"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "J-9/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "Corners of floor-5 show outside the wall at the east gate"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "fd2b9868fb4a",
+      "decorator:ticket-2026-12-31": "b92801418390"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "fd2b9868fb4a",
+     "decorator:ticket-2026-12-31": "b92801418390"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8eb1aeef41466d8c5e190a0ba608b16d4971cf4b",
+      "frame.json": "b01c857e4208ac837d4187ec647588982b193247",
+      "walkable.geojson": "516ec749896eaaefa1e28f1cd0c460f9cccbe8c8"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "0c4cda62fada6fdb7c4837552c424e95e97262cd",
+      "edges.geojson": "be50516919cb6b93419dfab467063b9141772b3b",
+      "features.geojson": "8eb1aeef41466d8c5e190a0ba608b16d4971cf4b",
+      "frame.json": "b01c857e4208ac837d4187ec647588982b193247",
+      "trim.json": "7c5057b47a713ba6f5791dd1dfb5b941023dc4e2",
+      "walkable.geojson": "516ec749896eaaefa1e28f1cd0c460f9cccbe8c8"
+     },
+     "decorator": {
+      "decorator.feedback.json": "0243db8eb29c1240e2a071496a2519e6a59193e9",
+      "drawing.svg": "1a965f31b4a984a8d1cc32f5f2b959cb75b2b796",
+      "edges.geojson": "be50516919cb6b93419dfab467063b9141772b3b",
+      "features.geojson": "8eb1aeef41466d8c5e190a0ba608b16d4971cf4b",
+      "frame.json": "b01c857e4208ac837d4187ec647588982b193247",
+      "trim.json": "7c5057b47a713ba6f5791dd1dfb5b941023dc4e2",
+      "walkable.geojson": "516ec749896eaaefa1e28f1cd0c460f9cccbe8c8"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -197,6 +281,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1840; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

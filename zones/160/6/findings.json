@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "160/6",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -28,6 +28,36 @@
     "H-10": "only the south tunnel's wall touches the corner; clean"
    },
    "summary": "One cave with a tunnel at each end: the outline follows the texture's rock edge, both ways out are open, and the name of the exit is clear. Nothing misleads a player. Two blemishes remain at the open end of the way to Cloister of Tides."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T04:21Z",
+   "reviewed": {
+    "decor.svg": "66967b9de6367df86f8e2f20595c603fbc1fffd2",
+    "drawing.svg": "159982504a75120b0ee9a0a2cffec808705d7240",
+    "labels.json": "e353e26d14ad53070be994958a941c10da983044",
+    "map.svg": "9399e1ee2edf77c7d67be729cd440d329b4435d0"
+   },
+   "coverage": {
+    "H-7": "only the top of the north wall, closed; the water reaches the rock there, clean",
+    "G-8": "west end of the cave closed and smooth; pond-west and half of pond-middle filled to their edges, light shore line",
+    "H-8": "stream filled, shore follows the data; islets under about 10 yalm² and two hollows of 9 yalm² left out, fine at this size. The low shore strips of wall-3 and wall-5 have the dark line (new finding). The rock at (978,1086) stays floor: the data has steps of 0.7 to 0.8 yalm up to it in the south-west and north-west and walkable runs over it. The island reach names is the north bank, meant.",
+    "I-7": "bend past the exit: both sides dark, both fade from about y 910; arrow in the middle, name clear",
+    "J-7": "east side of the way fades level with the west side; the water fades with it",
+    "I-8": "tunnel open from wall to wall, water between two narrow banks, no line across; home point on the north bank",
+    "J-8": "only the outer corner of the bend, closed and dark",
+    "G-9": "north side of the south tunnel and the cave's south-west corner, lines join",
+    "H-9": "south part of the cave closed, pond-south-east filled to its edge, clean",
+    "F-10": "passage to 160/2 open, sides fade evenly",
+    "G-10": "south tunnel, both sides run through, ramp without stair lines is right",
+    "H-10": "only the corner of the south wall, clean"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: the water is cut out along its edge, the main shore and the four ponds have the lighter line, the way to the exit stays open. Two short wading strips lack the lighter line (new low finding).",
+    "decorator:ticket-2026-12-31": "followed: stream and four hollows are filled with rm-f-pond up to their shore lines, and the exit arrow stands in the middle of its way."
+   },
+   "summary": "The stream in the north-east and along the east tunnel, and four small hollows, are now water, and the way through to Cloister of Tides still reads as open. The bend past the exit fades evenly and its arrow stands in the middle. One blemish remains: two low strips of shore that people wade from have the darker bank line."
   }
  ],
  "findings": [
@@ -46,7 +76,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two sides of the way past the exit fade unevenly",
@@ -58,6 +88,25 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both sides are dark round the bend and fade over the same stretch, about y 925 to y 870. An end level at y 868 still faded the outer side about 7 px too early, measured in the preview, so the outer side ends at y 860 and the inner at y 868. The slant is gone. The bend now also has the water between its banks, which fades with the walls.",
+     "changed": [
+      "floor-2",
+      "wall-4",
+      "wall-5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at zoom 4: both sides are dark round the bend and fade over the same stretch, from about y 910 to y 870; the slanted end is gone."
     }
    ]
   },
@@ -76,7 +125,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The exit arrow stands left of the middle of its way",
@@ -84,6 +133,54 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow and the name moved 8 px east, to x 1217, the middle of the way. The arrow's tail is now at y 862, where the cartographer's new end of floor-2 lies (y 868 west, 860 east). The arrow lies along the grid line at x 1216, which cannot be helped in the middle of the way; it reads clearly in the preview.",
+     "changed": [
+      "exit.zone_line:z4gc"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow stands at x 1217, between sides at about x 1199 and x 1234, and its tail starts where the way fades out. The name moved with it."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-8/b1",
+   "box": [
+    995,
+    964,
+    1088,
+    1056
+   ],
+   "ids": [
+    "wall-3",
+    "wall-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Two low shores that people wade from have the dark bank line",
+   "text": "wall-3 from about (1000,974) to (1028,978) and wall-5 from about (1068,1029) to its west end at the rock wall near (1086,1053) run along low strips of ground, 6 to 7 px wide, that lie at -35.8 to -36.3 yalm, as low as the shore of wall-2, and slope gently into the water. The bank, at about -34.3, stands behind them (at y 977 and x 1071), not at the line. People wade in and out there, so the lighter shore line belongs there (S-04, ticket-2026-12-31). Right is: split off those two stretches as pieces of their own with data-landing=\"1\", on the same points; the rest of wall-3 and wall-5, where the bank itself meets the water, stays as it is. Also in: H-8/d3.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",

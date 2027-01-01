@@ -69,6 +69,90 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1806",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31",
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "66967b9de6367df86f8e2f20595c603fbc1fffd2",
+      "drawing.svg": "159982504a75120b0ee9a0a2cffec808705d7240",
+      "labels.json": "e353e26d14ad53070be994958a941c10da983044",
+      "map.svg": "9399e1ee2edf77c7d67be729cd440d329b4435d0"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-8/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "Two low shores that people wade from have the dark bank line"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "1612163e8246",
+      "decorator:ticket-2026-12-31": "d00750fb7144"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "1612163e8246",
+     "decorator:ticket-2026-12-31": "d00750fb7144"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d735801510d9503400319dd0136fedd315a445ed",
+      "frame.json": "32fb54387845f96be423d2c63c2ed9c8d0d5c201",
+      "walkable.geojson": "220fb1e2d648e4751a7ca3c2b29cf03d9d0082d1"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "12464aaaed38752f94aced80c9a5c37202750906",
+      "edges.geojson": "813728fdf0e05a2f94972305d60e2b97c2d2920e",
+      "features.geojson": "d735801510d9503400319dd0136fedd315a445ed",
+      "frame.json": "32fb54387845f96be423d2c63c2ed9c8d0d5c201",
+      "trim.json": "406539ffd157d1a106e5b1e903090a56fea98290",
+      "walkable.geojson": "220fb1e2d648e4751a7ca3c2b29cf03d9d0082d1"
+     },
+     "decorator": {
+      "decorator.feedback.json": "b7358dc89926afb813b8cc121059d0793d14ce3a",
+      "drawing.svg": "159982504a75120b0ee9a0a2cffec808705d7240",
+      "edges.geojson": "813728fdf0e05a2f94972305d60e2b97c2d2920e",
+      "features.geojson": "d735801510d9503400319dd0136fedd315a445ed",
+      "frame.json": "32fb54387845f96be423d2c63c2ed9c8d0d5c201",
+      "trim.json": "406539ffd157d1a106e5b1e903090a56fea98290",
+      "walkable.geojson": "220fb1e2d648e4751a7ca3c2b29cf03d9d0082d1"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -86,6 +170,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #1806; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
