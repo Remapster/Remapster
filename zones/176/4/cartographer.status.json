@@ -71,6 +71,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "8c5cf93e2a81f6d6d40c2e403b2dd035fb57fba8",
+    "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+    "walkable.geojson": "af4d7755b06ed3f6735c0687129593e85f6984c9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -85,14 +103,14 @@
    },
    "id": "crossing-ledges",
    "meant": true,
-   "text": "The seven crossings have a ledge across the whole way, a drop of about 10 yalm; the game map shows them open. High side: south-east at the three northern ones, north-east at the three southern ones and at the one at (640,1288). Going down is one way by the data (it shows only that nobody walks up), so each may want the red arrow. The lower cave is cut off by these ledges on purpose: people drop in and drop out.",
+   "text": "The seven crossings have a ledge across the whole way, a drop of about 10 yalm; the game map shows them open. High side: south-east at the three northern ones, north-east at the three southern ones and at the one at (640,1288). Going down is one way by the data (it shows only that nobody walks up), so each may want the red arrow. The lower cave is cut off by these ledges on purpose: people drop in and drop out. At the foot of each lies a pond (ponds), with rock slope between ledge and water, which stays floor. The red arrows stay.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -105,53 +123,33 @@
    },
    "id": "passage-ledge",
    "meant": true,
-   "text": "The way to 176/5 ends in a ledge at its north end, about 10 yalm down to the big chamber. The game map has neither the way nor the ledge; the floor data has both. The wet bed and its banks are drawn as one way.",
+   "text": "The way to 176/5 ends in a ledge at its north end, about 10 yalm down to the big chamber. The game map has neither the way nor the ledge; the floor data has both. Its bed is deep water with a narrow bank on each side (ponds). The middle of the way has no floor on purpose: people wade there, so what svgq.py reach says about it is no mistake. The water and its two light shore lines run on past the cut to y 1132, and the floor there is only the two banks.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     830,
-     1345,
-     1085,
-     1450
-    ]
-   },
-   "id": "hall-room",
-   "meant": true,
-   "text": "The tunnel and hall east of door _4w8 are a room, open at the door. The cave west of the door is floor with walls, as people cross it. The game map leaves out all of this. The hall ground is wet pebble without a water surface; its low mounds with jars and chests have no wall lines. The islands svgq reach reports here come from the hull it lays round the open room outline.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
     "box": [
      615,
-     1412,
-     695,
+     1375,
+     705,
      1498
     ]
    },
    "id": "south-west-pool",
-   "text": "The closed line wall-120 in the south-west chamber is the shore of a pool, no longer a pit (F002). Its inside has no floor: the decorator fills that shape with water in the pond colour. The game map has its own greener shape here, and the data flags water in the trench down to about y 1463; the short burrow south of that is part of the same shape. The 3D view shows no water surface. The dark pebble ground north of the line stays floor. The bed lies about 5 yalm under the floor. The narrow rock rim along its east side is left out.",
+   "text": "The pool in the south-west chamber is larger now: the dark pebble ground north of the trench is deep water in the floor data too (E-11 in the brief's table of hollows, W-12), so pool and pebbles are one pond with one outline. wall-120 is an open line now: its old north side lay in the water and is gone. In the north people wade in over a light shore line, in the west ledge-122 is the edge. The pond the decorator drew before fills only the southern part: take the new outline from pond-outlines. The narrow rock rim along the east side is left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -182,18 +180,16 @@
     ]
    },
    "id": "bank-by-pool",
-   "text": "ledge-122 is a drop of 2.8 yalm from the rock in the west to the pebble ground in the east. Its north end at (636,1413) is open on purpose: the ground slopes evenly there and people walk round it both ways, so it needs no red arrow.",
+   "text": "ledge-122 is a drop of 2.8 yalm from the rock in the west to the pool in the east. At its north end, (636,1413), the light shore line begins: the ground slopes evenly there and people walk round it both ways, so it needs no red arrow.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "tunnel-steps",
-   "meant": true,
    "applies_to": {
     "box": [
      1126,
@@ -202,6 +198,8 @@
      916
     ]
    },
+   "id": "tunnel-steps",
+   "meant": true,
    "text": "The remark steps-ledges is done: ledge-123 to ledge-126 are four rock faces of about 2 yalm, each across the whole tunnel, with flat ground between them. The low side is the east side of each; people get down and never back up. The thin stair lines that lay here go, and the tunnel needs its red arrow, from west to east. The game map shows the tunnel open. The ground between the ledges and the caves to the west are cut off by lines on purpose: people reach the west by the crossings and drop out here.",
    "for": [
     "decorator",
@@ -212,8 +210,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "west-caves",
-   "meant": true,
    "applies_to": {
     "box": [
      478,
@@ -222,7 +218,86 @@
      1455
     ]
    },
+   "id": "west-caves",
+   "meant": true,
    "text": "The caves in the west, and the ways between the crossings that belong to them, are closed off by ledges on purpose: people get in by dropping at the crossings, and out by the four steps of the tunnel in I-7 (tunnel-steps). They are reached ground, so their walls keep full strength.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     830,
+     1345,
+     1085,
+     1450
+    ]
+   },
+   "id": "hall-floor",
+   "meant": true,
+   "text": "The tunnel and hall east of door _4w8 are floor with natural cave walls now (wall-127), open at the door, and no room any more: compose lays a room's own floor over the water, which would hide the pond that fills most of the hall. It is a cave hall on natural ground. The brief asks for it in interiors; this is meant. The game map leaves out all of this. The five islands and the two spits in the pond are low mounds with jars and chests that people can stand on. The parts svgq.py reach calls islands here are cut off by light shore lines only.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ponds",
+   "applies_to": {
+    "box": [
+     585,
+     895,
+     1560,
+     1500
+    ]
+   },
+   "text": "The remark ticket-2026-12-31 is done: the deep water is cut out of the floor, for the decorator to fill with rm-f-pond: the big chamber L-8, the way to 176/5, the hall H-11 and the foot of the six drops F-8, G-8, H-8, F-9, G-9, H-9. By the same rule (W-12) three more: the foot of the seventh drop at E-10 (622,1300), the pebble ground in the south-west chamber at E-11, and a pond of about 50 square yalms west of the big one at (1410,941). Light shore lines (data-landing) mark where people wade in; they shut no way. Each of the four puddles of about 23 square yalms and less stays floor. This replaces what older handoffs say of wet ground that is not to be drawn.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-outlines",
+   "applies_to": {
+    "box": [
+     585,
+     895,
+     1560,
+     1500
+    ]
+   },
+   "text": "The outlines of the ponds that touch a cave wall, which are no closed holes in the floor; the other eight are closed holes in floor-1. Islands stay out of the fill (evenodd). Big chamber L-8: M1530,902 L1525,903 L1520,902 L1514,901 L1509,901 L1505,902 L1500,905 L1496,909 L1491,914 L1488,919 L1487,924 L1489,928 L1487,931 L1484,933 L1480,931 L1480,926 L1476,923 L1473,922 L1467,925 L1462,931 L1456,934 L1452,934 L1447,935 L1444,936 L1440,941 L1437,947 L1435,954 L1434,960 L1435,964 L1436,967 L1440,968 L1443,969 L1446,971 L1446,975 L1445,978 L1442,978 L1439,978 L1436,975 L1431,976 L1426,979 L1421,984 L1417,988 L1414,993 L1413,997 L1413,1002 L1414,1008 L1415,1013 L1414,1019 L1428,1023 L1445,1023 L1444,1016 L1446,1010 L1449,1006 L1455,1003 L1461,1002 L1467,1003 L1469,1005 L1475,1007 L1486,1008 L1493,1009 L1496,1009 L1501,1007 L1505,1003 L1509,1000 L1512,999 L1515,997 L1517,994 L1517,989 L1517,983 L1516,975 L1516,970 L1515,963 L1515,958 L1514,952 L1514,949 L1515,944 L1515,942 L1518,938 L1522,936 L1527,934 L1534,934 L1534,914 Z M1473,947 L1476,942 L1481,942 L1483,945 L1483,950 L1479,953 L1476,952 Z M1460,960 L1463,955 L1468,955 L1471,957 L1470,963 L1466,966 L1463,965 Z M1447,986 L1450,981 L1456,981 L1458,983 L1458,988 L1453,991 L1450,991 Z. Way to 176/5: M1512,1011 L1519,1005 L1524,998 L1528,1008 L1530,1015 L1533,1019 L1536,1026 L1538,1031 L1541,1038 L1541,1044 L1543,1051 L1545,1058 L1546,1066 L1545,1084 L1545,1092 L1545,1132 L1527,1132 L1527,1092 L1527,1084 L1524,1065 L1523,1057 L1520,1044 L1518,1036 L1514,1029 L1513,1021 Z. Hall H-11: M915,1396 L916,1398 L918,1400 L921,1401 L925,1402 L931,1402 L934,1406 L935,1414 L937,1421 L940,1426 L945,1430 L948,1432 L955,1433 L962,1433 L969,1434 L975,1435 L981,1438 L987,1443 L997,1447 L998,1441 L997,1435 L996,1431 L997,1427 L999,1426 L1002,1426 L1005,1428 L1006,1431 L1005,1435 L1006,1439 L1008,1443 L1015,1439 L1024,1436 L1030,1436 L1037,1432 L1040,1424 L1043,1419 L1047,1415 L1052,1412 L1056,1408 L1057,1404 L1058,1400 L1058,1396 L1057,1391 L1056,1387 L1054,1381 L1050,1375 L1041,1374 L1026,1369 L1017,1361 L1009,1358 L1008,1363 L1009,1366 L1011,1369 L1012,1372 L1010,1376 L1008,1377 L1005,1376 L1002,1376 L1000,1376 L997,1375 L995,1373 L995,1369 L995,1365 L996,1361 L996,1359 L993,1357 L990,1358 L984,1360 L976,1364 L970,1364 L966,1362 L959,1360 L953,1361 L946,1361 L939,1361 L930,1369 L929,1374 L929,1377 L931,1380 L934,1381 L937,1381 L939,1383 L939,1386 L938,1388 L935,1389 L933,1388 L931,1386 L927,1384 L921,1383 L919,1390 Z M952,1373 L955,1366 L960,1366 L962,1368 L962,1374 L957,1376 Z M959,1395 L962,1390 L967,1390 L969,1387 L975,1386 L978,1388 L978,1392 L974,1397 L974,1403 L962,1401 Z M970,1417 L972,1413 L976,1412 L980,1414 L981,1418 L978,1423 L975,1423 L970,1421 Z M994,1396 L997,1391 L1001,1390 L1006,1393 L1007,1396 L1004,1402 L1000,1403 L995,1400 Z M1036,1390 L1037,1387 L1042,1384 L1046,1385 L1049,1390 L1048,1394 L1042,1397 L1039,1396 Z. South-west pool E-11: M636,1413 L635,1408 L634,1404 L635,1400 L637,1397 L640,1394 L645,1394 L648,1397 L653,1399 L655,1402 L659,1403 L663,1403 L667,1401 L670,1399 L674,1395 L676,1393 L679,1389 L680,1387 L683,1384 L687,1382 L691,1382 L697,1383 L701,1390 L701,1400 L693,1413 L688,1438 L676,1451 L660,1460 L655,1458 L653,1476 L647,1494 L627,1494 L622,1484 L622,1458 L619,1446 L628,1439 L635,1431 L637,1424 Z.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-banks",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1440,
+     930,
+     1560,
+     1135
+    ]
+   },
+   "text": "The narrow banks between the big pond and the cave wall, in the south and east of the big chamber and on both sides of the way to 176/5, are floor in the data. They are cut off only by light shore lines: people wade to them.",
    "for": [
     "decorator",
     "reviewer"
@@ -292,6 +367,22 @@
    },
    "outputs": {
     "drawing.svg": "d521ebd30953512ba45a5a7f83fb4693ea4742e0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "8c5cf93e2a81f6d6d40c2e403b2dd035fb57fba8",
+    "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+    "walkable.geojson": "af4d7755b06ed3f6735c0687129593e85f6984c9"
+   },
+   "outputs": {
+    "drawing.svg": "0930536c0500dbf60ccd3dda5e0b1e982181ee07"
    }
   }
  ]
