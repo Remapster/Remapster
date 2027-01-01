@@ -54,6 +54,58 @@
     "decorator:wood-round-the-arena": "followed: there is no such wood. The 3D views from the arena and both hollows show bare rock cliffs all round, with a few single trees on ledges in the cliff of the arena; the rock stops people, not the trees. So nothing is to be drawn"
    },
    "summary": "The arena, its two necks, the two southern hollows and both tunnels are drawn as the height map has them, with every way open and the rim closed. The names are rightly none, and no wood stands round the gully. One blemish: the largest skeleton of the arena, on its north rim, is left out while three others are drawn."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:01Z",
+   "reviewed": {
+    "decor.svg": "937a05dff81e009bb5c2311994ada7b23dbe7e6a",
+    "drawing.svg": "94c770791c42bd27599b3b7a351b3529adf90b00",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3e9faada65c3d99c94f122afbec920067baf4151"
+   },
+   "coverage": {
+    "F-4": "rim closed at the foot of the cliff, bare rock outside; clean",
+    "G-4": "bones-rim is drawn: a spine with five ribs hanging south, as in the texture map, clear of wall-1; rim closed",
+    "F-5": "rim closed and joined with the ledge at (802,692); the small upright bones at (812,584) are left out for a good reason (standing-bones)",
+    "G-5": "bones-arena lies on open floor, clear of the walls; top of the hillock closed",
+    "H-4": "only the rim touches the cell, closed; the traced pieces outside lie in the cliff",
+    "H-5": "rim closed along the east cliff; the buried shelf is rightly not drawn",
+    "E-6": "the neck out of the arena is open, rock on both sides; clean",
+    "F-6": "terrace open to the west and south, rim closed on both sides; clean",
+    "E-7": "widening of the western way, open to both ends; door _084 lies over an open neck, so wall through is only its two sides",
+    "F-7": "bare rock inside the bend, only the rim at its south-west corner; clean",
+    "G-6": "hillock closed with bare paper (F-05); the ledge ends in the open at (854,751), as the cartographer says of the slope south of it",
+    "H-6": "rim closed on the east, way to the south wide open; clean",
+    "G-7": "rim steps down the south side of the arena without a gap; the shelf at (970,895) is rightly left out",
+    "H-7": "way narrows to the neck of door _085, open, rock on both sides; clean",
+    "H-8": "the neck at door _085 is narrow but open; wall through is only its two sides; clean",
+    "E-8": "only the rim of the western way at the east edge, closed; bare rock elsewhere",
+    "F-8": "western way opens into the hollow, both sides closed, nothing across; clean",
+    "E-9": "top of the west tunnel end, dashed and closed, as no exit lies there; clean",
+    "F-9": "plant-1 is a palm, as the ticket asks, clear of walls and bones; tunnel mouth open at (728,1180) with dashed sides; bones-west clear of the palms",
+    "I-8": "way from the neck widens into the eastern hollow, rim closed both sides; clean",
+    "J-8": "plant-4 is a palm, its crown about 5 px clear of the rim; the round rock is closed with bare paper, ways open on both sides of it",
+    "I-9": "only the south-west rim at the top right, closed; clean",
+    "J-9": "plant-5 is a palm, clear of the walls; its distance from its group has a reason (plants-stand-for-groups); east tunnel mouth open with dashed sides",
+    "E-10": "west tunnel bends and ends in a dashed line, paper inside, two dashed sides; clean",
+    "F-10": "tunnel side and the rim south of the hollow; plant-2 stays inside the rim; clean",
+    "G-9": "plant-2 and plant-3 are palms, clear of the walls, of bones-west and of each other; rim closed; clean",
+    "G-10": "southern end of the hollow closed all round, bones-south clear of the walls; clean",
+    "K-9": "upper bend of the east tunnel, two dashed sides; clean",
+    "J-10": "tunnel goes on south with both sides dashed, nothing across; clean",
+    "K-10": "bend of the tunnel, sides whole and well apart; clean",
+    "J-11": "middle of the east tunnel, both sides dashed and whole, open from north to south; clean",
+    "K-11": "north side of the tunnel turning east; clean",
+    "J-12": "bare paper, only the tunnel side at its top right corner; clean",
+    "K-12": "last stretch of the east tunnel, closed by the dashed line where a rock wall ends it; clean",
+    "L-12": "only the tunnel east side runs along the cell edge; bare paper, clean"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed: bones-rim is drawn on the bare paper just north of the rim at (833 to 886, 540 to 562), in the style of bones-arena and clear of wall-1; plant-1 to plant-5 are all the palm stencil, clear of walls, bones and the round rock"
+   },
+   "summary": "The map has both things the ticket asks for: the rib cage on the arena's north rim is drawn, and the giant plants of the two southern hollows are palms. Every way is open, the rim is closed, and both tunnels read as covered ways. Nothing new to raise."
   }
  ],
  "findings": [
@@ -72,7 +124,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The large rib cage on the arena's north rim is not drawn",
@@ -94,6 +146,13 @@
      "changed": [
       "bones-rim"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "bones-rim shows a spine with five ribs hanging south, as the texture map and the 3D view from (860,600) have it, and no rib touches wall-1. It stands about 10 px north of its true place, which keeps it off the wall. Leaving out the small bones at (812,584) is accepted: the handoff standing-bones gives a good reason."
     }
    ]
   }
