@@ -1,5 +1,18 @@
 # Woh Gates, map 273/1
 
+## Run of 2026-12-31, regeneration ticket, r0
+
+- **hall-bridge-shape, done**: each side of the rock bridge in I-7 is now one uneven natural line along the points of the remark. The square corners and the flat shelves at y 887 and y 905 are gone. The bridge is about 12 px wide at its narrowest and open from north to south. The floors follow the new sides, and the two faint covered lines end on them. In the preview it fits the height map, the view from above and the game map's slant.
+- **How it is built**: each side is three pieces with shared ends, and keeps its old ids. As one single line, `svgq.py reach` took it for a wall across the hall below. I added four points on or within half a px of the remark's line, where the pieces meet, so that the joins do not show as corners.
+- **outer-rakaznar-opening**: done before this run, not changed. The drawing I was given has the sides of the short way solid, not dashed as the last report says; that fits E-02 for a cave, so I left it and corrected the handoff.
+- **Handoff**: one-way-hall now says that an unseen wall runs along most of both sides of the bridge.
+- Nothing else changed. lint and reach are clean. finish lists the same three doors and three drops of 1.1 yalm as before this run; I did not look into them.
+
+### Unsure
+
+- Whether people can drop into the hall at the outer corners of the bridge, where the unseen wall has short gaps.
+- I could not compare with the bridges of 273/2, as that map is not in my folder.
+
 ## Run of 2026-12-30, regeneration ticket, r0
 
 - **outer-rakaznar-opening, done**: the wall of the west chamber is open at the carved front in D-8, from (457,1019) to (470,1036). A short way of about 33 px goes on to the south-west and fades out, with dashed sides, as the front and rock lie over it. The rest of the chamber's wall keeps its course. This settles what F009 had left open.
