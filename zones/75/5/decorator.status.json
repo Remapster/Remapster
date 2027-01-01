@@ -89,11 +89,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "bb08c8651f064c7a2c2d4637ef57691d7f005da7",
+    "drawing.svg": "d7eaf7792675e7b72e10197502b493ffa5dd468a",
+    "edges.geojson": "ae526abfa0fdec6bee93c4134640304a61866844",
+    "features.geojson": "f2d37f5c9eb54b638a97a0a5fcc8327be431dcec",
+    "frame.json": "d258b4d7bbe65b191c66a0c60c903fe6874aa020",
+    "trim.json": "157d873671687ce1649766f55526384ab4b4a12c",
+    "walkable.geojson": "1c9c1e081253a36d1366fde1d08e8e55a39cb8c9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "teleporters-to-72",
    "applies_to": {
     "box": [
      660,
@@ -102,13 +120,14 @@
      1195
     ]
    },
-   "text": "labels.json is empty on purpose. The two names Alzadaal Undersea Ruins (N-02), one at each side teleporter, come from the list names in exits.json and compose draws them: teleport.teleporter:72 and teleport.teleporter:72-2. The game map prints no name but the title. The south platform and the two in the hall have no name, as the brief lists no way to another zone there.",
+   "id": "teleporters-to-72",
+   "text": "The two names Alzadaal Undersea Ruins (N-02), one at each side teleporter, are in labels.json as mg placed them, with the ids teleport.teleporter:72 and teleport.teleporter:72-2. The preview shows each once. The game map does not print them. The south platform and the two in the hall have no name, as the brief lists no way to another zone there.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -120,13 +139,13 @@
     ]
    },
    "id": "no-one-way-at-ledge",
-   "text": "No red arrow at the ledge at y 996, and none is needed: stops.geojson has an unseen wall there that stops people both ways, so nobody drops into the low curved end. This settles the doubt of the last run and agrees with F002. The drops it lists round the platform and its shaft start where nobody gets to, or lead into a pit, so they have no arrow either (W-12).",
+   "text": "No red arrow at the ledge at y 996, and none is needed: stops.geojson has an unseen wall there, and along the sides and end of the walkway, that stops people both ways. So nobody drops into the low curved end or the shaft. This agrees with F002 and W-12.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -216,6 +235,24 @@
    "outputs": {
     "decor.svg": "cb3ad2c96ec22b5511a4fc65d73c1a1316469aae",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "bb08c8651f064c7a2c2d4637ef57691d7f005da7",
+    "drawing.svg": "d7eaf7792675e7b72e10197502b493ffa5dd468a",
+    "edges.geojson": "ae526abfa0fdec6bee93c4134640304a61866844",
+    "features.geojson": "f2d37f5c9eb54b638a97a0a5fcc8327be431dcec",
+    "frame.json": "d258b4d7bbe65b191c66a0c60c903fe6874aa020",
+    "trim.json": "157d873671687ce1649766f55526384ab4b4a12c",
+    "walkable.geojson": "1c9c1e081253a36d1366fde1d08e8e55a39cb8c9"
+   },
+   "outputs": {
+    "decor.svg": "cb3ad2c96ec22b5511a4fc65d73c1a1316469aae",
+    "labels.json": "a38e404b022597a2fa742685d0e4f9300028047e"
    }
   }
  ]
