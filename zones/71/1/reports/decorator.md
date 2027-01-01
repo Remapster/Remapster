@@ -1,18 +1,16 @@
-# Decorator's report, map 71/1 (The Colosseum), r1
+# Decorator's report, map 71/1 (The Colosseum), r0 of the regeneration ticket
 
-There were no remarks. Three findings, all answered in `replies.json`.
+There was no feedback for the decorator. One finding, F008, answered in `replies.json`.
 
 ## Changed in this round
-- F003: the exit label "Aht Urhgan Whitegate", on two lines, with an arrow pointing west from the end of the drawn way. In r0 it was left out because the data has no exit there.
-- F007: the six stands have a thin brown outline, open towards the arena's wall, and are 16 px deep, as on the game map.
-- F002: the paper fill of the stands leaves no lighter border any more.
+- F008, also named in the ticket: the sides of the six stands no longer lie on the arena's wall. Each stand now has a fill of its own that ends at the wall's inner edge, and an outline whose round ends just touch it. Place, width and depth are as before.
 
 ## As before
-- Four fire stands, as solid dots at their places in the data.
+- The four fire stands, and the exit label "Aht Urhgan Whitegate" with its arrow.
 - No water, stairs or trees: the map has none.
-- The title and compass are planned, not built yet (P-01).
+- The gate piers of the ticket are the cartographer's. They are in the floorplan, and nothing of the decor touches them.
 
 ## Unsure of
-- The link of the exit label is zone 50, from my own knowledge: no file here gives the number. Please compare it with 71/2.
-- I cannot see 71/2, so whether the stands and the label match it exactly is for the reviewer to check.
+- The link of the exit label is zone 50, from an earlier session's own knowledge: no file here gives the number. Please compare it with 71/2.
+- 71/2 cannot be seen from here. If its stands end on the wall in the same way, they need the same change, so that both maps match.
 - The stands cover floor under the awnings that people can walk on. The game map does the same.
