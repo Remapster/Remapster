@@ -116,6 +116,24 @@ The editor asks who you are when you save for the first time, and the list shows
 
 Walls and floors cannot be changed here: write a [remark](#remarks). Water lies under the floor, so a pond that you draw where people can walk does not show on the finished map. Write a remark for that as well. While you edit, shapes look plainer than on the finished map, and Save and compose shows them as they will be: narrow water away from walls gets faint, and a wood gets its trees where floors, lines and names leave room.
 
+**Compare.** `D`, or the button with the two halves at the left, puts our map beside another picture of it. Choose the picture at the right: the game map, the hand-drawn map, the texture map or the height map. One that is grey is not on your computer, and the line below it says why. With several levels you choose one of them. There are three ways to look:
+
+- **Side by side**: ours on the left, the other on the right. Moving or zooming one moves the other, and a cross shows where your mouse is on the other one.
+- **Wiper**: a line that you drag, ours on its left.
+- **Peek**: ours fills the view. Hold the left mouse button to see the other picture in a circle round the mouse. To move the map, hold the space bar and drag, or drag with the middle button.
+
+The picture and the way stay as they are when you go to another map. Nothing can be changed while you compare: `D` or `Esc` goes back. The height map comes with the maps. The others need lines in `local.settings.json`, a file in the folder of the repository that git leaves alone. Leave out what you do not have:
+
+```json
+{
+  "ffxi_dir": "C:/Program Files (x86)/PlayOnline/SquareEnix/FINAL FANTASY XI",
+  "handDrawnMaps": "D:/hand-drawn-maps",
+  "workDir": "D:/remapster-work"
+}
+```
+
+`ffxi_dir` is the game, for the game map. `handDrawnMaps` is the folder with the hand-drawn maps. `workDir` is the work folder of mapgen, which has the texture maps of the maps that were drawn on this computer. None of these pictures is ever saved or sent with a map.
+
 **3. Save and compose.** This writes the files of the map and draws it anew, with a picture before and after. The first time for a large outdoor map can take a minute or two. Do this for every map you want to send. A map that was only saved still has its old picture.
 
 If other things on the map look a little different afterwards, such as the colour of a wall, the map was older than the current style. That is meant to happen.

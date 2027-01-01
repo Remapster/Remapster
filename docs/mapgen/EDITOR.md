@@ -10,6 +10,7 @@
 | `tools/mapgen/editwork.py` | who changed which map, and whether it was composed since. No HTTP in it |
 | `tools/mapgen/editsend.py` | sending maps to GitHub as one branch. No HTTP server in it |
 | `tools/mapgen/editpic.py` | the pictures of the map without what is edited live, and the drawing of one label, title or compass, with compose's own code |
+| `tools/mapgen/editcompare.py` | the other pictures of a map that ours is compared with: which there are, where each lies. No HTTP in it |
 | `tools/mapgen/edit.html` | the page: one file, plain JavaScript |
 | `tools/mapgen/byhand.py` | the marks of what a person edited or removed, and how the agents' tools keep them |
 
@@ -76,6 +77,7 @@ Every call needs the header `X-Edit-Token`. The server writes the token into the
 | `POST /api/who` | `{"who": "Spalose"}` | `{}`. Who is at the page: "Whose changes" |
 | `PUT /api/open` | `{"open": ["230/0", "104/0"]}` | `{}`: the tabs, for the next start |
 | `GET /api/map/230/0` | | Doc |
+| `GET /api/others/230/0` | | `{"kinds": [Kind]}`: the other pictures of the map ("Comparing") |
 | `PUT /api/draft/230/0` | `{"state": State, "base": Base, "by": "<window>", "n": 12, "over": "<rev>" or null}` | `{"saved": "<time>"}`; 409 with `{"error": ..., "other": true, "rev": "<rev>"}` when another window wrote the draft since |
 | `DELETE /api/draft/230/0` | | `{}`: moved to `drafts/old/`, not deleted |
 | `POST /api/rebase/230/0` | `{"state": State, "base": Base}` | `{"doc": Doc, "state": State, "both": ["shop.gems"]}`: the person's changes on the files as they are now. `both`: what both changed; the person's stays. A remark is `<role>:<id>` there |
@@ -88,6 +90,7 @@ Every call needs the header `X-Edit-Token`. The server writes the token into the
 | `POST /api/account` | `{"login": "Spalose"}` | `{"login", "id"}`, 409 when GitHub does not know it or cannot be asked |
 | `POST /api/send` | `{"maps": ["230/0"]}` | `{"url", "branch", "maps"}`, 409 with the reasons, a line each. The server opens `url` in the browser |
 | `GET /pic/230/0/<stamp>/<name>.png` | | a picture (below), cached for good |
+| `GET /other/230/0/<kind>/<floor>?t=<token>` | | one of those pictures. The browser keeps none (`no-store`) |
 | `GET /asset/<name>?t=<token>` | | `CrimsonPro[wght].ttf`, `CrimsonPro-Italic[wght].ttf`, `UncialAntiqua-Regular.ttf` (in a CSS url the brackets as `%5B`, `%5D`), or a sheet of paper |
 
 The page's Content-Security-Policy runs its own `<script>` alone: no `onclick=` in the HTML, no `eval`. Styles may be inline.
@@ -139,6 +142,20 @@ From below: `below` (all under the labels), the markers, the glow, leaders and t
 - **Colours**: a map with a theme ([S], Dynamis, Abyssea) has its own. `pics.css` is tokens.css in them, and Drawn's SVG has them too. The page takes the css of the tab that is shown, in place of the one of `/api/start`.
 - **The glow**: `pics.glow` has the three usual ones, all four values, in the theme's colours. The page makes a filter for each label (`drawGlow`) over a copy of `text`: `glow` blends with `screen`, for a label with `on_tint` it is `paper` without a blend mode, the copy with `fill-opacity:1` (a faint label has as much paper), and one with a colour of its own lies in `tints`, without a blend mode too. The usual glow of a label grows by `feMorphology`, any other by a line round the letters, as in compose: that is round at the corners. The order as compose has it: paper, leaders and arrows, texts with `on_tint`, glows, the other texts. The paper is an approximation: compose takes it from the ground only, and here it lightens lines under it as well.
 - **The torn edge**: outside it `edge` is opaque, `#1b1b1d`, which is therefore the ground of the page round the map.
+
+## Comparing
+
+Our map against one other picture of it. The page asks for the list when a map is first compared, so an editor that compares nothing reads none of this.
+
+**Kind**: `{"id": "game", "drawn", "texture" or "height", "name": "Game map", "floors": [{"id": "L0", "name": "Level 0", "at": [x, y, width, height], "note": "<a sentence>", "url": "<url>"}], "why": null}`. All four kinds are always there. Without `floors`, `why` says for a person what is missing. `at` is where the picture lies, in px of the map; it can be larger than the map.
+
+- **Height map**: `heightmap.L<k>.webp` of the map's folder, one for each level. **Texture map**: `texturemap.*` in the work root's cache, made smaller in memory. Both are in the map's own frame. A texture map in another scale than `frame.json` is not offered.
+- **Game map**: `gamemap.webp` of the cache, else decoded from the game (`ffxi_dir`). It is moved by the shift that `refs` measures, as in `ximap`. A map with a frame of ours has none (SPEC 32).
+- **Hand-drawn map**: the `image` of zone.json in the folder `handDrawnMaps`. It is placed by the transform that the old addon has for it (`bounds` in `addons/remapster/metadata/zones/`), else it lies in the frame of the game's record. A map with a frame of ours and no transform has none, since nothing says where it would lie.
+
+These pictures stay where they are. Nothing copies one into the checkout, a log or a pull request.
+
+In the page the other picture is in `#other`, over the stage and moved with it. What shows of it is cut out in px of the screen: its half, what is right of the line, or the circle. In the half view `viewWide()` is half as wide, and a place of the right half counts as the same place of the left one (`inHalf`). The picture, the way, the line and the size of the circle are in localStorage as `edit.other`. `comparing(t)` says that nothing can be edited.
 
 ## Files outside git
 
