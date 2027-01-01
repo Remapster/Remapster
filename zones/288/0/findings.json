@@ -317,6 +317,64 @@
     "cartographer:hollows-with-water": "followed"
    },
    "summary": "The four pairs of hollows are ponds now, as the remark asks, with the roots across them still floor, and three small ponds from the brief's table are new. Walls, ways, trees and crystals are otherwise right and every way reads open. One small thing is left: the name Qufim Island stands too far from its teleport."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T06:08Z",
+   "reviewed": {
+    "decor.svg": "c497ea992da994fdfd89c05a923d6fe49afd97e5",
+    "drawing.svg": "169e8269310f7039cec358c257b072b8e6c326cb",
+    "labels.json": "7cf81f9a52fbd363d5d668c9b6ab46475cd32041",
+    "map.svg": "ddf3076a83c425436906bff46d84d9515acd05a3"
+   },
+   "coverage": {
+    "F-4": "North end, closed and clean; the edge now stands at the foot of the bank.",
+    "F-5": "Both edges moved in and even, the way stays wide; tree-1 stands in its bite.",
+    "E-6": "The west bay's edge is clean, tree-1 and tree-3 as on the game map.",
+    "F-6": "Way narrows but stays open; wall-20 runs behind tree-2, whose crown covers part of it as on the game map.",
+    "E-7": "Both edges of the west loop are even; trunk-1 stands on the bite of the inner edge, way open to its west.",
+    "F-7": "The narrow way by the hollow tree is open, about 12 px wide; tree-4 in its bite.",
+    "D-7": "West bend of the loop, edge clean and way open.",
+    "D-8": "Only the corner of wall-1 by trunk-2; clean.",
+    "E-8": "Both ponds filled up to their line with the root as floor between them; ways on both sides and to the south open.",
+    "H-7": "tree-9 in its bite; the tunnel is a dashed covered way with an open mouth, closed at its end as its handoff says.",
+    "G-8": "North ponds filled, root between them leads through; about 3 px of floor is left at pond-35's south side, the way still reads open.",
+    "H-8": "Large glade clean; the crystal tree-10 stands in its closed ring.",
+    "F-8": "The narrow way past pond-40 and trunk-4 is open, about 3 px of floor west of the pond and more east of it; glade edge clean.",
+    "E-9": "Southwest way and glade open; tree-7 and trunk-12 in their bites.",
+    "F-9": "Way down from the middle glade open; trunk-5 and trunk-9 stand back on the land.",
+    "G-9": "The narrow way past pond-41 reads open, about 3 px of floor on each side; central crossing clean.",
+    "H-9": "Glade to crossing wide open; trunk-7, trunk-8, trunk-11 and trunk-13 in their bites.",
+    "I-9": "The narrow way east is open and even; tree-18 in its bite.",
+    "J-9": "Way round the island open, see J-10 for tree-20's crown.",
+    "I-10": "East ponds filled up to their line, root between them is floor; way south open, tree-17's crown lies over the narrow way as on the game map.",
+    "J-10": "Ways round the island open; tree-20's crown covers part of the north one, floor still shows beside it.",
+    "K-9": "North point of the east clearing, closed and clean.",
+    "L-9": "great-tree with its crown stands behind the clearing, whole; nothing else here.",
+    "K-10": "Narrow way to the clearing open, about 10 px wide; clearing edge clean.",
+    "L-10": "East edge of the clearing closed and clean, clear of the great tree.",
+    "E-10": "The leader of Qufim Island starts just above the name and runs slanted to the teleport, clear of trunk-15 and the tunnel.",
+    "F-10": "The leader crosses only wall-2 and ends on the floor at the teleport, west of the dashed tunnel; tunnel closed at its end as its handoff says.",
+    "E-11": "West end of the south glade closed and clean.",
+    "F-11": "South glade's west arm even on both sides, tree-12 in its bite.",
+    "G-10": "South ponds filled up to their line; the root between them is floor and the way opens south; trunk-18 stands back on the land.",
+    "G-11": "Island in the south glade closed, ways on all sides open; tree-13 and tree-14 in their closed rings.",
+    "H-10": "Only the edges of the crossing and the narrow way, clean; no floor in the land between.",
+    "H-11": "The narrow way with pond-42 is open at both ends and shows floor on both sides of the crowns of tree-15 and tree-16, as on the game map; south way wide open.",
+    "I-11": "South way round to the east pond open; tree-17's crown covers about 30 px of the narrow way, which shows again on both sides.",
+    "J-11": "wall-8, tree-21 and tree-23 as on the game map; way beside them open.",
+    "K-11": "Narrow way south open, about 9 px at its narrowest; tree-22 in its bite.",
+    "J-12": "Dead end of the southeast glade closed; way past trunk-33, trunk-35 and trunk-36 open.",
+    "K-12": "Glade and way south open past the crystals trunk-29 to trunk-34.",
+    "J-13": "South edge closed and clean; trunk-36 and trunk-37 stand back on the land.",
+    "K-13": "Only a short piece of the south edge, clean."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed",
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The map is clean and reads well. The whole edge now stands at the foot of the bank, every way is still open, and the name Qufim Island has its slanted leader to the teleport. Nothing new to raise."
   }
  ],
  "findings": [
@@ -694,7 +752,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Qufim Island has no leader to its teleport",
@@ -706,6 +764,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Qufim Island now has a thin slanted leader from (674, 1286), just above the name, to the teleport at (717, 1235). The name stays where it was. The leader crosses only wall-2 and passes west of the tunnel's dashed side.",
+     "changed": [
+      "teleport.undulating_confluence:126"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "A thin slanted leader runs from (674, 1286), just above the name, to the teleport at (717, 1235). It crosses only wall-2, ends on the floor and passes west of the tunnel's dashed side, so the name no longer reads as the tunnel's goal."
     }
    ]
   }

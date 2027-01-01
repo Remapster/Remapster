@@ -1,30 +1,35 @@
 # Review r1 of map 114/0, regeneration ticket
 
-The ticket's wish is met: every number stands clear and close to its own name. F002 to F005 are fixed. One new finding, low, for the decorator: the leader of the middle Quicksand Caves runs up beside its name instead of to it.
+F007 to F010 are fixed. One low finding stays open, F011, for compose. Nothing new was raised.
 
-This review looked at the 37 cells it was asked for.
+Of the ticket's two wishes, one is met: the north arrow to Western Altepa Desert stands clear of the cliff. The other is not: the leader of the middle Quicksand Caves still ends left of its name. The label format cannot end it under the Q, so it needs a change in compose (F011).
+
+This review looked at the 24 cells it was asked for; r0 looked at all 39.
 
 ## Routes
 
 - West exit (E-9) to the oasis and the Outpost (F-9, F-10): open, clear.
-- West exit to the north exit (F-8, G-7, H-6, I-6): open. The cliff across the north tunnel lies above it; its mouth is open.
+- West exit to the north exit (F-8, G-7, H-6, I-6): open. The cliff across the north tunnel lies above it; its mouth is open. The arrow starts past the cliff, nearly in line with the tunnel, and still reads as its exit.
 - North exit to the north-west court (G-6, G-7): open at both ends. It leads to no exit, and the data has no tunnel there.
-- Desert to the north-east exit (J-8, J-7, K-7): round the cliff, into the court, by its gate into the dashed tunnel. Name and number now clear.
+- Desert to the north-east exit (J-8, J-7, K-7): round the cliff, into the court, by its gate into the dashed tunnel. Clear.
 - Desert to the east exit (J-8, K-8, K-9): mouth open, clear.
-- Desert to the middle court and its two exits (H-8, H-9): both gates open. Leaders now lead from the names to the gates; the one of Quicksand Caves runs past its name: raised, low.
-- Desert to the south exit (G-9, G-10, H-10, G-11): court open, gate open. A leader leads from the name to the gate, name and number clear.
+- Desert to the middle court (H-8): closed all round, as in the data. Clear.
+- The two tunnels of the middle court to the desert (H-8, H-9): a red arrow at each gate into the court, and one over the ledge at the east end to the desert. Clear.
+- Desert to the south exit (G-9, G-10, H-10, G-11): court open, gate open, leader and name clear.
 
 ## Unsure
 
-- **Leaders for exits under the desert.** E-08 says this in a paragraph that begins with jungle tunnels. I read it as any tunnel under other floor, and the decorator followed. The north exit's tunnel also ends under open ground, but it keeps its arrow, as the game map prints one. An editor could settle both.
-- **The south leader** is long, about 155 px across the sand. It is thinner than a wall and slanted, so I left it.
-- **Middle court, H-8.** The data counts its floor as not reached. An earlier session saw a sand ramp up its east arm in the heights and in 3D, and the game map draws that end open.
-- **Five sand pits** (ledge-1 to ledge-5). They have the fill of a hole (W-11), and people can drop in. The data shows no way out, so the brown of a pit (W-12) could be meant instead. I raised nothing.
+- **The middle court.** That it is closed from the desert rests on the game's data and the 3D view; nobody tried it in the game for this review, and the game map draws the east end open. On the south side only an unseen wall closes it. An editor who knows the place could confirm it.
+- **The names at the middle court.** By the data nobody can go back into its tunnels, so Quicksand Caves Map #1 and Cloister of Tremors are places people come from there. The arrows show this. The style guide takes away only the brown exit arrow in such a case, so the names stay.
+- **The two small arrows at its gates** fill the court nearly from line to line. They are at the smallest size allowed and can still be read at normal size.
+- **The north arrow** no longer starts where the drawn tunnel ends (E-05). The ticket asks for that.
+- **Leaders for exits under the desert.** E-08 says this in a paragraph that begins with jungle tunnels. I read it as any tunnel under other floor.
 - **Ground outside the cliffs.** The data has walkable ground there. The map ends at the cliffs as the game map does.
 
 ## Checks
 
-- Reach: only the seven places that handoffs call meant. Decor: OK.
+- Reach: only three places that handoffs call meant; the middle court is one of them. Doors and decor: OK.
 - Labels: only the middle Quicksand Caves is flagged, for its box; its letters are clear.
-- Leaders: two flagged. The south one starts at the corner of its mouth, as asked. The middle one is flagged for that same box.
-- Lint, doors and drops were not run again: drawing.svg has not changed since r0. There, I read the 40 tallest of 391 drops and relied on the pictures and the earlier review for the rest.
+- Leaders: three flagged. The south one starts at the corner of its mouth. The two at the middle court start close to the red arrows, whose strokes are clear of them.
+- Lint: 25 loose ends, all cliffs that taper outside the map, open ends of courts, or sides of tunnels.
+- Drops: 391 undrawn ones beside walked floor; I did not go through that list. The drops of `stops.geojson`, all in the middle court, now have their lines.

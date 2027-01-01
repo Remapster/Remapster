@@ -33,12 +33,12 @@
     {
       "anchor": {
         "map": [
-          1157,
-          726
+          1149,
+          677
         ]
       },
       "arrow": {
-        "angle": 264,
+        "angle": 270,
         "gap": 0,
         "length": 84
       },
@@ -46,8 +46,8 @@
       "label": {
         "align": "center",
         "offset": [
-          43,
-          -214
+          51,
+          -165
         ],
         "text": "Western\nAltepa Desert",
         "valign": "middle",
@@ -56,7 +56,7 @@
       "link": {
         "zone": 125
       },
-      "note": "exits.json: the exit label compose generates (rid:z362>z3h1); gamemap: printed at (1220, 515)",
+      "note": "exits.json: the exit label compose generates (rid:z362>z3h1); gamemap: printed at (1220, 515); the arrow starts just outside the cliff, in line with the tunnel, as from the tunnel's end it would cross the cliff line",
       "style": "label.exit",
       "type": "exit"
     },
@@ -138,13 +138,8 @@
         "valign": "middle",
         "wrap": 400
       },
-      "link": {
-        "zone": 208
-      },
-      "note": "exits.json: the exit label compose generates (rid:z368>z5s3); its tunnel runs under the desert, so no arrow: a leader to the tunnel's mouth in the sunken court (E-08); name and number between the grid lines y 1344 and 1472, moved right so that the leader slants away from the tunnel and crosses the cliff once",
-      "style": "label.exit",
-      "type": "exit",
       "leader": {
+        "attach": "top",
         "points": [
           [
             51,
@@ -152,76 +147,81 @@
           ]
         ],
         "shape": "straight",
-        "start": "none",
-        "attach": "top"
-      }
+        "start": "none"
+      },
+      "link": {
+        "zone": 208
+      },
+      "note": "exits.json: the exit label compose generates (rid:z368>z5s3); its tunnel runs under the desert, so no arrow: a leader to the tunnel's mouth in the sunken court (E-08); name and number between the grid lines y 1344 and 1472, moved right so that the leader slants away from the tunnel and crosses the cliff once",
+      "style": "label.exit",
+      "type": "exit"
     },
     {
       "anchor": {
         "map": [
-          1012,
-          1040
+          1008,
+          1038
         ]
       },
       "id": "exit.zone_line:z36a",
       "label": {
         "align": "right",
         "offset": [
-          176,
-          -20
+          180,
+          -18
         ],
         "text": "Quicksand\nCaves",
         "valign": "middle",
         "wrap": 400
+      },
+      "leader": {
+        "attach": "left",
+        "points": [
+          [
+            -17.4,
+            -40
+          ]
+        ],
+        "shape": "straight",
+        "start": "none"
       },
       "link": {
         "zone": 208
       },
       "note": "exits.json: the exit label compose generates (rid:z36a>z5s9); its tunnel runs under the desert, so no arrow: a leader to the tunnel's mouth in the sunken court (E-08); wrapped and set to the right, so that name and number stand clear of the sand pits, the court and the tunnel, and the name does not read on from Cloister of",
       "style": "label.exit",
-      "type": "exit",
-      "leader": {
-        "points": [
-          [
-            -21.4,
-            -42
-          ]
-        ],
-        "shape": "straight",
-        "start": "none",
-        "attach": "left"
-      }
+      "type": "exit"
     },
     {
       "anchor": {
         "map": [
-          976,
-          1074
+          973.5,
+          1071
         ]
       },
       "id": "exit.zone_line:z36c",
       "label": {
         "align": "right",
         "offset": [
-          -31,
-          -38
+          -28.5,
+          -35
         ],
         "text": "Cloister of\nTremors",
         "valign": "middle",
         "wrap": 320
+      },
+      "leader": {
+        "attach": "right",
+        "points": [],
+        "shape": "straight",
+        "start": "none"
       },
       "link": {
         "zone": 209
       },
       "note": "exits.json: the exit label compose generates (rid:z36c>z5t3); its tunnel runs under the desert, so no arrow: a leader to the tunnel's mouth in the sunken court (E-08); moved west of the court, the one side where the leader crosses a single line",
       "style": "label.exit",
-      "type": "exit",
-      "leader": {
-        "points": [],
-        "shape": "straight",
-        "start": "none",
-        "attach": "right"
-      }
+      "type": "exit"
     },
     {
       "anchor": {

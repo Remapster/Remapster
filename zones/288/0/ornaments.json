@@ -14,7 +14,7 @@
     "version": "4",
     "rules": "docs/ornaments/ornament-rules.yaml",
     "client": "2026-11-27",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "orphans": []
   },
   "generated": [
@@ -39,6 +39,17 @@
         "zone": 126
       },
       "type": "door",
+      "leader": {
+        "points": [
+          [
+            -10.75,
+            12.775
+          ]
+        ],
+        "shape": "straight",
+        "start": "none",
+        "attach": "top"
+      },
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",
