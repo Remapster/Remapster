@@ -174,7 +174,7 @@ def jumps(doc, mid):
     for j in (doc or {}).get('jumps') or ():
         ends = j.get('ends') if isinstance(j, dict) else None
         if isinstance(ends, list) and any(isinstance(e, dict) and str(e.get('map')) == mid for e in ends):
-            out.append(json.dumps([[isinstance(e, dict) and (e.get('map'), e.get('at'), str(e.get('map')) == mid and e.get('key') is True) for e in ends],
+            out.append(json.dumps([[isinstance(e, dict) and (e.get('map'), e.get('at'), e.get('needs')) for e in ends],
                                    j.get('bend')]))
     return sorted(out)
 

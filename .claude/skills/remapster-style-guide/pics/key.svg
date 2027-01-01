@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 124" width="400" height="124">
-<title>The key on the end where an item is needed</title>
+<title>A sack where an item is needed, a key where a key item is</title>
 <style>
 .back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
 .rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -9,26 +9,29 @@
 .rm-f-floor_built{fill:#f1daa4}
 .rm-f-floor_field{fill:#eac883}
 .rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
 .rm-c-one_way_light{stroke:#fff3cf}
 </style>
 <defs class="stencils">
+<symbol id="rm-sack.light" viewBox="0 0 48 48" style="overflow:visible"><g class="rm-glow rm-c-one_way_light" fill="none" stroke-linecap="round" stroke-linejoin="round" style="mix-blend-mode:screen"><path stroke-width="8" stroke-opacity="0.0624" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/><path stroke-width="7.04" stroke-opacity="0.159" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/><path stroke-width="6.08" stroke-opacity="0.225" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/><path stroke-width="5.12" stroke-opacity="0.243" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/><path stroke-width="4.16" stroke-opacity="0.135" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/></g></symbol>
+<symbol id="rm-sack" viewBox="0 0 48 48" style="overflow:visible"><path class="rm-f-one_way_light" d="M20 14.4 H28 V19.4 H20 Z"/><path class="rm-f-one_way" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z"/><path class="rm-f-one_way" d="M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/></symbol>
 <symbol id="rm-key.light" viewBox="0 0 48 48" style="overflow:visible"><g class="rm-glow rm-c-one_way_light" fill="none" stroke-linecap="round" stroke-linejoin="round" style="mix-blend-mode:screen"><path stroke-width="8" stroke-opacity="0.0624" d="M24.57 10.99 A9.6 9.6 0 1 1 10.99 24.57 A9.6 9.6 0 1 1 24.57 10.99 Z M20.75 14.81 A4.2 4.2 0 1 1 14.81 20.75 A4.2 4.2 0 1 1 20.75 14.81 Z M25.56 21.88 L21.88 25.56 L26.12 29.8 L20.89 35.03 L24.28 38.42 L29.52 33.19 L31.5 35.17 L27.39 39.27 L30.79 42.67 L38.57 34.89 Z"/><path stroke-width="7.04" stroke-opacity="0.159" d="M24.57 10.99 A9.6 9.6 0 1 1 10.99 24.57 A9.6 9.6 0 1 1 24.57 10.99 Z M20.75 14.81 A4.2 4.2 0 1 1 14.81 20.75 A4.2 4.2 0 1 1 20.75 14.81 Z M25.56 21.88 L21.88 25.56 L26.12 29.8 L20.89 35.03 L24.28 38.42 L29.52 33.19 L31.5 35.17 L27.39 39.27 L30.79 42.67 L38.57 34.89 Z"/><path stroke-width="6.08" stroke-opacity="0.225" d="M24.57 10.99 A9.6 9.6 0 1 1 10.99 24.57 A9.6 9.6 0 1 1 24.57 10.99 Z M20.75 14.81 A4.2 4.2 0 1 1 14.81 20.75 A4.2 4.2 0 1 1 20.75 14.81 Z M25.56 21.88 L21.88 25.56 L26.12 29.8 L20.89 35.03 L24.28 38.42 L29.52 33.19 L31.5 35.17 L27.39 39.27 L30.79 42.67 L38.57 34.89 Z"/><path stroke-width="5.12" stroke-opacity="0.243" d="M24.57 10.99 A9.6 9.6 0 1 1 10.99 24.57 A9.6 9.6 0 1 1 24.57 10.99 Z M20.75 14.81 A4.2 4.2 0 1 1 14.81 20.75 A4.2 4.2 0 1 1 20.75 14.81 Z M25.56 21.88 L21.88 25.56 L26.12 29.8 L20.89 35.03 L24.28 38.42 L29.52 33.19 L31.5 35.17 L27.39 39.27 L30.79 42.67 L38.57 34.89 Z"/><path stroke-width="4.16" stroke-opacity="0.135" d="M24.57 10.99 A9.6 9.6 0 1 1 10.99 24.57 A9.6 9.6 0 1 1 24.57 10.99 Z M20.75 14.81 A4.2 4.2 0 1 1 14.81 20.75 A4.2 4.2 0 1 1 20.75 14.81 Z M25.56 21.88 L21.88 25.56 L26.12 29.8 L20.89 35.03 L24.28 38.42 L29.52 33.19 L31.5 35.17 L27.39 39.27 L30.79 42.67 L38.57 34.89 Z"/></g></symbol>
 <symbol id="rm-key" viewBox="0 0 48 48" style="overflow:visible"><path class="rm-f-one_way" fill-rule="evenodd" d="M24.57 10.99 A9.6 9.6 0 1 1 10.99 24.57 A9.6 9.6 0 1 1 24.57 10.99 Z M20.75 14.81 A4.2 4.2 0 1 1 14.81 20.75 A4.2 4.2 0 1 1 20.75 14.81 Z"/><path class="rm-f-one_way" d="M25.56 21.88 L21.88 25.56 L26.12 29.8 L20.89 35.03 L24.28 38.42 L29.52 33.19 L31.5 35.17 L27.39 39.27 L30.79 42.67 L38.57 34.89 Z"/></symbol>
 </defs>
 <rect class="back" width="100%" height="100%"/>
 <svg width="190" height="98"><rect class="rm-f-paper" width="190" height="98"/>
-<g><rect class="rm-f-floor_field" x="12" y="34" width="56" height="48" rx="14"/><use href="#rm-key.light" x="20" y="34" width="48" height="48"/><rect class="rm-s-wall" x="12" y="34" width="56" height="48" rx="14"/></g>
+<g><rect class="rm-f-floor_field" x="12" y="34" width="56" height="48" rx="14"/><use href="#rm-sack.light" x="20" y="34" width="48" height="48"/><rect class="rm-s-wall" x="12" y="34" width="56" height="48" rx="14"/></g>
 <g><rect class="rm-f-floor_field" x="126" y="30" width="52" height="48" rx="14"/><rect class="rm-s-wall" x="126" y="30" width="52" height="48" rx="14"/></g>
 <g fill="none" class="rm-c-one_way_light" stroke-opacity="0.22"><path stroke-width="16" d="M44 58Q95 38 150 54"/><path stroke-width="13" d="M44 58Q95 38 150 54"/><path stroke-width="10.5" d="M44 58Q95 38 150 54"/></g>
 <path class="rm-s-jump" style="mix-blend-mode:multiply;stroke-dasharray:12.8 7" d="M44 58Q95 38 150 54"/>
-<use href="#rm-key" x="20" y="34" width="48" height="48"/>
+<use href="#rm-sack" x="20" y="34" width="48" height="48"/>
 </svg>
-<text class="cap" x="0" y="116">Item needed from the left</text>
+<text class="cap" x="0" y="116">Sack: an item to trade</text>
 <svg x="210" width="190" height="98"><rect class="rm-f-paper" width="190" height="98"/>
 <rect class="rm-f-floor_built" y="30" width="194" height="40"/>
 <use href="#rm-key.light" x="71" y="26" width="48" height="48"/>
 <path class="rm-s-wall_built" d="M-4 30H194M-4 70H194"/>
 <use href="#rm-key" x="71" y="26" width="48" height="48"/>
 </svg>
-<text class="cap" x="210" y="116">Another way that needs one</text>
+<text class="cap" x="210" y="116">Key: a key item</text>
 </svg>

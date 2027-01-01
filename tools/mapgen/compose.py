@@ -20,7 +20,7 @@ for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table
   (`drawn_lines`, joints.py, SPEC 40);
 - a line between treads that lie farther apart than the style guide says (`close_treads`), and the outline of the land as
   a natural wall (`draw_coast`, `land_edges`);
-- the red dashed lines of the zone's jumps, with a key where one needs an item (jumps.py, SPEC 58);
+- the red dashed lines of the zone's jumps, with a sack where one needs an item and a key where one needs a key item (jumps.py, SPEC 58);
 - the title and the compass, by title.json and compass.json alone (title.py, SPEC 43; compass.py, SPEC 45), in `ornaments.gen`; not in
   a preview, and no map without the file has one;
 - the signs at many ways into one zone and their legend, by signs.json alone (signs.py, SPEC 57), in `ornaments.gen`; a way that has one ends
@@ -1961,14 +1961,15 @@ def banner_ground(root, banner, tokens):
     return [np.where(ndimage.distance_transform_edt(~i) <= BANNER_NEAR * k, tint, 0) if i.any() else np.zeros_like(tint) for i in ink]
 
 def place_jumps(root, bundle, tokens, repo):
-    """The lines and keys of the jumps (jumps.py, style guide E-13, E-14), over the decorations and under the names. (How many jumps the
+    """The lines, sacks and keys of the jumps (jumps.py, style guide E-13, E-14), over the decorations and under the names. (How many jumps the
     map shows, what of the file is not drawn.)"""
     jumps, bad = JP.read(os.path.dirname(bundle.zone))        # zones/<zone>/, and the map's own folder in it
     n, text = JP.drawn(jumps, int(os.path.basename(bundle.zone)), tokens)
     if n:
         by_id(root, 'decorations.gen').extend(fragment(text))
-        if JP.KEY_USED in text and by_id(root, f'rm-{JP.KEY}') is None:
-            root.find('svg:defs', NS).extend(fragment(D.symbol(JP.KEY, repo)))
+        for name in JP.NEEDS.values():
+            if f'href="#rm-{name}"' in text and by_id(root, f'rm-{name}') is None:
+                root.find('svg:defs', NS).extend(fragment(D.symbol(name, repo)))
     return n, bad
 
 

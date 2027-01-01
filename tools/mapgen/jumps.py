@@ -1,15 +1,15 @@
-"""The jumps between the places of a zone: zones/<zone>/jumps.json, and the red dashed lines and keys that compose draws for them
+"""The jumps between the places of a zone: zones/<zone>/jumps.json, and the red dashed lines, keys and sacks that compose draws for them
 (SPEC 58, style guide E-13 and E-14). Our own code.
 
     {"format": "remapster-jumps/1", "zone": 29, "units": "px", "jumps": [
-      {"id": "1a-2h", "ends": [{"map": 1, "at": [947, 976], "key": true}, {"map": 2, "at": [938, 906]}]}, ...]}
+      {"id": "1a-2h", "ends": [{"map": 1, "at": [947, 976], "needs": "item"}, {"map": 2, "at": [938, 906]}]}, ...]}
 
-A jump has two ends. `at` is a place in px on the map `map` of the zone. `key`: who starts there needs a special item, so a key stands
-there. `bend`, if a line has to lie another way: how far its middle is off the straight line, as a share of its length, up
+A jump has two ends. `at` is a place in px on the map `map` of the zone. `needs`: what one has to have to
+start there, "item" (a sack stands there) or "key item" (a key). `bend`, if a line has to lie another way: how far its middle is off the straight line, as a share of its length, up
 (right, of an upright line), down with a minus; 0 is straight. Without it, `jumps.bend` of the tokens.
 
 A map shows each jump that has an end on it. The other end may be on another map: the line then runs on to the same px here, where the
-pale island of that map is drawn. So this is for zones whose maps lie over one another px for px, as the two of each Riverne site do.
+pale island of that map is drawn, and has its sack or key there too. So this is for zones whose maps lie over one another px for px, as the two of each Riverne site do.
 
 Nothing here stops compose. An entry that cannot be read is left out, and compose.json says so (`jump_problems`)."""
 import json
@@ -26,8 +26,8 @@ from . import vectors as V
 from .rendered import JUMPS
 
 GROUP = 'decorations.gen.jumps'
-STROKE, KEY = 'jump', 'key'
-KEY_USED = f'href="#rm-{KEY}"'
+STROKE = 'jump'
+NEEDS = {'item': 'sack', 'key item': 'key'}        # what an end needs: the stencil that stands there
 RINGS = 8                   # steps of the glow, one inside the other
 REACH = 2.0                 # how many blurs past its middle the glow goes on
 
@@ -48,6 +48,8 @@ def _problem(jump):
             return '`map` of an end is no number of a map'
         if not isinstance(at, list) or len(at) != 2 or not all(_number(v) and 0 <= v <= 2048 for v in at):
             return '`at` of an end is no place in px, 0 to 2048'
+        if 'needs' in e and e['needs'] not in tuple(NEEDS):
+            return '`needs` of an end is none of ' + ', '.join(f'"{n}"' for n in NEEDS)
     if ends[0]['at'] == ends[1]['at']:
         return 'both ends are at one place'
     return None if jump.get('bend') is None or _number(jump['bend']) else '`bend` is no number'
@@ -107,7 +109,7 @@ def glow(pieces, red, width, look, unit):
 
 
 def drawn(jumps, map_id, tokens):
-    """(how many jumps have an end on the map, their SVG): the glows, over them the red, over all the keys."""
+    """(how many jumps have an end on the map, their SVG): the glows, over them the red, over all the sacks and keys."""
     look, stroke, unit = tokens['jumps'], tokens['strokes'][STROKE], tokens['units']['px_per_map_unit']
     here = [j for j in jumps if any(e['map'] == map_id for e in j['ends'])]
     if not here:
@@ -132,10 +134,11 @@ def drawn(jumps, map_id, tokens):
     out += [f'<path id="{i}" class="rm-m-{STROKE}" style="stroke-dasharray:{dash:.3f} {gap:.3f}" d="{d}"/>'
             for (i, _), (d, dash, gap, _) in zip(lines, reds)]
     out.append('</g>')
-    (w, h), (ax, ay) = (tokens['stencils'][KEY][k] for k in ('size_px', 'anchor_px'))
     for j, (i, _) in zip(here, lines):
         for n, e in enumerate(j['ends']):
-            if e.get('key') is True and e['map'] == map_id:
-                out.append(f'<use id="{i}.key{n or ""}" {KEY_USED} x="{(e["at"][0] - ax) / unit:g}" y="{(e["at"][1] - ay) / unit:g}" '
+            if 'needs' in e:
+                name = NEEDS[e['needs']]
+                (w, h), (ax, ay) = (tokens['stencils'][name][k] for k in ('size_px', 'anchor_px'))
+                out.append(f'<use id="{i}.{name}{n or ""}" href="#rm-{name}" x="{(e["at"][0] - ax) / unit:g}" y="{(e["at"][1] - ay) / unit:g}" '
                            f'width="{w / unit:g}" height="{h / unit:g}"/>')
     return len(here), ''.join(out) + '</g>'

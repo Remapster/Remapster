@@ -734,7 +734,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "accepted",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "no jump leads to the island at D-6",
@@ -752,6 +752,12 @@
      "at": "2026-12-31T07:23Z",
      "text": "Wanted as it is, answered by Bev: the island is the arena of a battlefield. Its jump, (598,885) on 2e to (553,809) on 2d, is the way in and out of the battlefield and is left out of jumps.json on purpose, as the source line there says (E-13). No jump is missing, and the lines do not go paler.",
      "status": "accepted"
+    },
+    {
+     "by": "remy",
+     "at": "2027-01-01T01:45Z",
+     "text": "Akaden wants a battlefield's way in and out drawn after all (2026-12-31, E-13). The jump from (598,885) to (553,809) is in zones/29/jumps.json now, so the island at D-6 has its line, with a sack at the start.",
+     "status": "fixed"
     }
    ]
   }
