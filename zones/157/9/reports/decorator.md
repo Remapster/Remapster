@@ -1,4 +1,19 @@
-# Report of the decorator, 157/9, round r0
+# Report of the decorator, 157/9
+
+## Run of 2026-12-31, round r0
+
+- F007, the reason for the regeneration ticket: the warp pad in the northwest chamber has the name Upper Delkfutt's Tower beside it, small and pale, in two lines, with no arrow and no leader.
+- F009: the basin has the greener colour of ponds. This settles what was unsure in the last run.
+- F010: a short dashed arc at each of the three spiral stairs shows which way the steps go on.
+- The middles of the stairs are brown pits now (F008, the cartographer's); nothing of mine lies on them.
+
+Unsure: E-03 wants spiral stairs open at their end, with no line across. The curved ledges stay, as F010 asks.
+
+# The run of 2026-12-27
+
+What it says of the basin's colour, and that there are no exits, no longer holds.
+
+## Round r0
 
 There were no remarks and no findings.
 

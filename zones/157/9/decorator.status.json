@@ -56,15 +56,33 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e7a4670d559db664b9791e8254151c58c8a738a3",
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "851fa10f8d4d1628730af67fa7f307a4bdcfb468"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tower-outline",
-   "text": "The faint scalloped line round the floor is the outline of the whole tower, as the game map draws it. The data has no wall there. Its shape follows the game map, made even on all four sides; its middle is that of the hall, (1024, 1024), as on 157/4, 157/5 and 157/8 (F005). The game map prints it about 8 px farther northwest. It has half opacity because nobody gets there.",
    "applies_to": {
     "feature": "tower.outline"
    },
+   "id": "tower-outline",
+   "text": "The faint scalloped line round the floor is the outline of the whole tower, as the game map draws it. The data has no wall there. Its shape follows the game map, made even on all four sides; its middle is that of the hall, (1024, 1024), as on 157/4, 157/5 and 157/8 (F005). The game map prints it about 8 px farther northwest. It has half opacity because nobody gets there.",
    "for": [
     "reviewer"
    ],
@@ -73,8 +91,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "basin-colour",
-   "text": "The basin has the colour of lakes and rivers, not the greener one of ponds, because the game map fills it with that grey-green. The data flags it as water, but holds no water surface. Its far end follows the drawn walls, blunt since F002.",
    "applies_to": {
     "box": [
      1111,
@@ -83,16 +99,16 @@
      1175
     ]
    },
+   "id": "basin-colour",
+   "text": "The basin has the greener colour of ponds, rm-f-pond (F009): the brief lists it under Hollows with water, and W-12 asks for a pond there. The game map fills it grey-green; the rule goes before that. Its far end follows the drawn walls, blunt since F002.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "treads-under-quarter",
-   "text": "The treads of the three spiral stairs go on over the quarter whose floor belongs to 157/8, up to the curved ledge. With --of zone the steps are seen to go on there. The game map has one full line at the top of each flight; here it is the first tread, thin as all stairs (F-08).",
    "applies_to": {
     "box": [
      1161,
@@ -101,6 +117,8 @@
      887
     ]
    },
+   "id": "treads-under-quarter",
+   "text": "The treads of the three spiral stairs go on over the quarter whose floor belongs to 157/8, up to the curved ledge. With --of zone the steps are seen to go on there. The game map has one full line at the top of each flight; here it is the first tread, thin as all stairs (F-08).",
    "for": [
     "reviewer"
    ],
@@ -110,13 +128,31 @@
   },
   {
    "id": "one-label",
-   "text": "Ninth Floor is the only label on purpose: the game map prints no other name, the map has no exits, and a passage gets no name (E-04).",
+   "text": "The map has two labels on purpose. Ninth Floor is the only name the game map prints. Upper Delkfutt's Tower names the zone that the warp pad at (811, 811) leads to, by the brief's table of exits; it is a teleport, so the name is of type door, with no arrow (N-02, F007). It has no leader: it ends about 21 px from the platform. The three spiral stairs are passages to 157/8 and get no name (E-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-dashes",
+   "applies_to": {
+    "box": [
+     1198,
+     777,
+     1250,
+     832
+    ]
+   },
+   "text": "The short dashed arc beside the ring of each spiral stair shows which way the steps go on under the chamber floor (E-03, F010). It is at the inner rim only, as the chamber wall stands along the outer one. The full line at the end of the treads stays, as F010 says: it is the edge of the floor above the flight. Also at the southeast and southwest stairs.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -169,6 +205,23 @@
    "outputs": {
     "decor.svg": "e5ff4ca19ccee7abdea8c8f26b1008e3f730b034",
     "labels.json": "23bc77f547a265eabe9dbfaa418d318c704b7e47"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e7a4670d559db664b9791e8254151c58c8a738a3",
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "851fa10f8d4d1628730af67fa7f307a4bdcfb468"
+   },
+   "outputs": {
+    "decor.svg": "5696da0f6edfd82655f39e39b01c74f658addfd0",
+    "labels.json": "c7a0437dabeb4f68ed5517b15561d381ed598b2a"
    }
   }
  ]
