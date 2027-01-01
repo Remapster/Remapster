@@ -70,6 +70,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "f4c2003d18cf5dde5390f5667edb5d7a1b87554d",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -121,14 +138,14 @@
     ]
    },
    "id": "stair-corridor",
-   "text": "The corridor that goes down from the hall's west door to -64 is not on the game's map. It ends open at (704, 960), where the data stops; nothing was found beyond, in this map or in the whole zone. It lies 6 px beside the upper west corridor: two corridors with a wall each, not a doubled line.",
+   "text": "The corridor that goes down from the hall's west door to -64 is not on the game's map. Its open end at (704, 960) is taken as the exit to Promyvion - Vahzl (22): the whole-zone view shows an open arch there, 8 yalms wide, and nothing of this zone beyond, because another zone begins. The brief's spot for the exit, (770, 1048), is set by hand and lies behind solid wall. The way past the exit (floor-16) runs north from y 960 to y 912 and fades out; it is drawn past the data on purpose (E-02, F005). Name and arrow belong at its north end, about (704, 912). The corridor lies 6 px beside the upper west corridor: two corridors with a wall each, not a doubled line.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -187,8 +204,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "wall-ledge-west",
-   "text": "The brief lists a way to map 9/13 at (906, 914). The view of the whole zone shows only a solid wall with a ledge there, over the pit: no opening, so none is drawn.",
    "applies_to": {
     "box": [
      900,
@@ -197,7 +212,9 @@
      920
     ]
    },
+   "id": "wall-ledge-west",
    "meant": true,
+   "text": "The brief lists a way to map 9/13 at (906, 914). The view of the whole zone shows only a solid wall with a ledge there, over the pit: no opening, so none is drawn.",
    "for": [
     "reviewer"
    ],
@@ -206,8 +223,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "wall-ledge-east",
-   "text": "The brief lists a way to map 9/13 at (1145, 927). The view of the whole zone shows only a solid wall with a ledge there, over the pit: no opening, so none is drawn.",
    "applies_to": {
     "box": [
      1139,
@@ -216,7 +231,9 @@
      933
     ]
    },
+   "id": "wall-ledge-east",
    "meant": true,
+   "text": "The brief lists a way to map 9/13 at (1145, 927). The view of the whole zone shows only a solid wall with a ledge there, over the pit: no opening, so none is drawn.",
    "for": [
     "reviewer"
    ],
@@ -225,8 +242,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-hall",
-   "text": "Stairs, drawn as plain floor: a flight at each side of the middle platform, about x 967 to 982 and x 1066 to 1081, y 955 to 991, climbing outwards; the two side stairs, about y 1018 to 1037, climbing south; and on the walk along the south wall a flight from each side up to the middle, seen in the whole-zone view only.",
    "applies_to": {
     "box": [
      902,
@@ -235,6 +250,8 @@
      1082
     ]
    },
+   "id": "stairs-hall",
+   "text": "Stairs, drawn as plain floor: a flight at each side of the middle platform, about x 967 to 982 and x 1066 to 1081, y 955 to 991, climbing outwards; the two side stairs, about y 1018 to 1037, climbing south; and on the walk along the south wall a flight from each side up to the middle, seen in the whole-zone view only.",
    "for": [
     "decorator"
    ],
@@ -243,8 +260,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-west",
-   "text": "Stairs, drawn as plain floor: long flights in the upper west corridor (climbing south from -48, then east to -16) and in the stair corridor (going down from about y 960 to -64). See the hall and pit trims for where they start and end.",
    "applies_to": {
     "box": [
      691,
@@ -253,16 +268,16 @@
      1037
     ]
    },
+   "id": "stairs-west",
+   "text": "Stairs, drawn as plain floor: long flights in the upper west corridor (climbing south from -48, then east to -16) and in the stair corridor. The stair corridor is level at -48 to about (832, 960), then goes down south, west and north to -64 at its exit at (704, 960). See the trims for where the flights start and end.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "stairs-east",
-   "text": "Stairs, drawn as plain floor: long flights in the east corridor, climbing south from -48 and then west to -16, the mirror of the west one.",
    "applies_to": {
     "box": [
      1216,
@@ -271,26 +286,10 @@
      1005
     ]
    },
+   "id": "stairs-east",
+   "text": "Stairs, drawn as plain floor: long flights in the east corridor, climbing south from -48 and then west to -16, the mirror of the west one.",
    "for": [
     "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "corridor-tone",
-   "text": "The west and east corridors climb from -48 to about -16 but compose gives them the plain colour, while the short bridge piece at (832, 992) comes out a little lighter. Other tone heights did not change that. It is not in the drawing.",
-   "applies_to": {
-    "box": [
-     723,
-     723,
-     1325,
-     1005
-    ]
-   },
-   "for": [
-    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -356,6 +355,21 @@
    },
    "outputs": {
     "drawing.svg": "ce24f215793d594db5c32cc38f159ddb67d4208e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "f4c2003d18cf5dde5390f5667edb5d7a1b87554d",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   },
+   "outputs": {
+    "drawing.svg": "cabe8b8e5294d2771efcc24b1c671b42f91396c3"
    }
   }
  ]

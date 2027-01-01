@@ -1,5 +1,16 @@
 # Notes, map 9/15
 
+## Run of 2026-12-31, round 0
+For the regeneration ticket about the exit to Promyvion - Vahzl. One finding, no remarks.
+- F005, done: the stair corridor goes on past its exit at (704, 960), north to y 912, and fades out (floor-16). Nothing else in the drawing changed.
+- The name and the arrow are the decorator's. The handoff says where they belong.
+- Handoff: stair-corridor and stairs-west are brought up to date. corridor-tone is taken out, as the tone seam is gone (F002).
+- This replaces two older points below: the fade that was tried and undone at this end, and the doubt about what lies past it.
+
+Unsure:
+- That this end is the exit is concluded from the open arch and from the brief, which has no other open end for it. The brief's own spot, (770, 1048), is set by hand and lies behind solid wall. Nobody has tried it in the game.
+- `svgq.py finish` lists one gap, at (717, 960): two corridors 6 px apart, which is meant. It also lists seven drops of 1.2 to 2 yalms with no line, and none needs one: five are the rails and posts beside the stairs of the hall's middle platform (W-05), two are on the pit floor, where the pit is filled.
+
 ## Run of 2026-12-27, round 0
 For the regeneration ticket. No findings and no remarks.
 - Holes and pits: the hall's dark floor at -64 is now a pit (W-12), in three closed parts with `data-pit`. Its floor is taken out, and compose fills it. Shapes and places of the platforms are unchanged.
