@@ -1,6 +1,8 @@
 """The packs to download (pack.py) and the SVG without pictures (plainsvg.py), SPEC 61."""
 import contextlib
+import glob
 import io
+import json
 import os
 import tempfile
 import unittest
@@ -78,6 +80,17 @@ class Parts(unittest.TestCase):
         self.assertIn(['Spire of Dem - Map 2 - Arena.png', 'Spire of Dem', '19', '2', '101'], rows)
         self.assertIn(['Spire of Dem - Map 2 - Arena.png', 'Spire of Mea', '21', '2', '101'], rows)       # same_as 19/101
         self.assertNotIn('In a.zip:', pack.listed('png', files, {'a.zip': list(files)}))
+
+    def test_the_list_has_them_of_every_zone(self):
+        """Also of zones without markers and exits of their own, such as the airships."""
+        homes = {}
+        for path in glob.glob('zones/*/zone.json'):
+            with open(path, encoding='utf-8') as fh:
+                doc = json.load(fh)
+            homes |= {f'{doc["zone"]}/{m["id"]}': home for m in doc['maps'] if (home := m.get('same_as') or m.get('part_of'))}
+        files = pack.files_of(title.finished())
+        self.assertEqual(dict(pack.shared(files)), {key: home for key, home in homes.items() if home in files})
+        self.assertEqual(homes['224/0'], '223/0')
 
 
 class PlainSvg(unittest.TestCase):

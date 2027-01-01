@@ -91,7 +91,7 @@ def parts_of(kind, keys):
 def shared(files):
     """[(map, the map whose file shows it)] of the maps without a drawing of their own, as the addon shows them."""
     out = []
-    for zone in zonedata.zones():
+    for zone in zonedata.zones(names=(zonefile.FILE,)):
         for m in (zonefile.load(zone) or {'maps': []})['maps']:
             if (home := m.get('same_as') or m.get('part_of')) in files:
                 out.append((f'{zone}/{m["id"]}', home))
