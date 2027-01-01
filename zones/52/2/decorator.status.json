@@ -86,6 +86,25 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f3242fcdf09c4dd591b3655103dffcb8e3fda9f0",
+    "drawing.svg": "cc6e44a7d080bf8d7da6d9f87df4bb4b06d0a35f",
+    "edges.geojson": "a0d6b74fc3f9b5afb171d7e4f902b5d5433dfa00",
+    "features.geojson": "0089c12b4ef697068f6a4c3910b750c7c863929a",
+    "frame.json": "91730fc8dcf1aeb3f12bab83c32f7e06421dbd70",
+    "trim.json": "a242987c250f130125a99bb008e50b0f1967617f",
+    "walkable.geojson": "2e2ac7fb3086027e52b790552492a968e0cc6d0d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -199,7 +218,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "bush-spread",
    "applies_to": {
     "box": [
      840,
@@ -208,16 +226,16 @@
      1560
     ]
    },
-   "text": "compose places the bushes, and any change to an outline scatters all of them anew. The outlines of thicket-m-1, thicket-m-2, thicket-m-5 and thicket-m-17 were adjusted so that every thicket has a bush and none lies on a name or runs into a mountain's peak. Bushes that stand off the middle of their outline come from compose.",
+   "id": "bush-spread",
+   "text": "compose places the bushes, and any change to an outline or a label scatters all of them anew. The outlines of thicket-m-1, thicket-m-2, thicket-m-5 and thicket-m-17 were adjusted for a clean spread. thicket-m-13 and thicket-m-16 have no bush of their own, as the name Mamool Ja Staging Point (remark staging-point-name) takes their land; thicket-m-17 has one small bush between two names. Bushes that stand off the middle of their outline come from compose.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "mamook-one-way-direction",
    "applies_to": {
     "box": [
      880,
@@ -226,6 +244,7 @@
      804
     ]
    },
+   "id": "mamook-one-way-direction",
    "text": "The red arrow into the islet's Mamook tunnel follows the brief's table: people only leave here. The hand-set marker zone_from_1 could mean the opposite, and no file here settles it. A try in the game would. If people only arrive, one-way-mamook turns west and the brown arrow goes.",
    "for": [
     "reviewer"
@@ -233,6 +252,42 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "whitegate-name-east",
+   "applies_to": {
+    "box": [
+     1010,
+     1346,
+     1290,
+     1384
+    ]
+   },
+   "text": "Aht Urhgan Whitegate (remark whitegate-name) stands east of the camp, its left edge 40 px from the Runic Portal at (1016,1352), on one line and without a leader. West of the camp the coast is too near: on two lines its first letter lies in the sea. So it stands between the two Mamool Ja names, smaller and paler than both.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "staging-name-grid",
+   "applies_to": {
+    "box": [
+     1062,
+     1278,
+     1234,
+     1345
+    ]
+   },
+   "text": "The labels report says the grid line y 1344 runs through Mamool Ja Staging Point. Its place is the one the remark staging-point-name gives; the box passes the line by 1 px, and only the tails of the two g reach it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -340,6 +395,24 @@
    "outputs": {
     "decor.svg": "2e514e77ad6b86b80eced7407da45519dfab3be4",
     "labels.json": "6bdf5aa7600e17622742bdc966a09f81587bcd48"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f3242fcdf09c4dd591b3655103dffcb8e3fda9f0",
+    "drawing.svg": "cc6e44a7d080bf8d7da6d9f87df4bb4b06d0a35f",
+    "edges.geojson": "a0d6b74fc3f9b5afb171d7e4f902b5d5433dfa00",
+    "features.geojson": "0089c12b4ef697068f6a4c3910b750c7c863929a",
+    "frame.json": "91730fc8dcf1aeb3f12bab83c32f7e06421dbd70",
+    "trim.json": "a242987c250f130125a99bb008e50b0f1967617f",
+    "walkable.geojson": "2e2ac7fb3086027e52b790552492a968e0cc6d0d"
+   },
+   "outputs": {
+    "decor.svg": "7d51a245ba6944d52dd39945820b824e396dcd21",
+    "labels.json": "2e2fb76cc5982bf9218c16d410f3dc3f3c7c0d07"
    }
   }
  ]
