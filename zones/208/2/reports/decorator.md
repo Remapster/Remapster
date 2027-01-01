@@ -1,5 +1,7 @@
 # Quicksand Caves, map 208/2, r0 (regeneration ticket)
 
+> Out of date since 2027-01-01: the sand bowl at M-9. Its rim is whole and has a red one-way arrow, as people drop there to Map #1 and cannot climb out. Akaden's remarks `bowl-m9-rim-whole` and `bowl-m9-drop-arrow` say so.
+
 There were no remarks and no findings for the decorator. The cartographer's remark hollows-with-water asks for one thing of the decorator, and it is done.
 
 ## New in this run

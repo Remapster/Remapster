@@ -1,5 +1,7 @@
 # Quicksand Caves, map 208/2, round r0 (regeneration, 2026-12-31)
 
+> Out of date since 2027-01-01: the sand bowl at M-9. Its rim is whole and has a red one-way arrow, as people drop there to Map #1 and cannot climb out. Akaden's remarks `bowl-m9-rim-whole` and `bowl-m9-drop-arrow` say so.
+
 ## Remark
 - **hollows-with-water**: done. The basin at G-14 is a pond, no pit: data-pit is off wall-t305da. The line keeps its place and size, and there is no floor inside. The handoff pond-f14 asks the decorator for the pond colour (rm-f-pond, S-03) and takes back the older one, pit-f14, about a dry pit. Until the decorator fills it, the preview shows bare paper there.
 
