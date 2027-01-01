@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -222,7 +222,70 @@
    "new_remarks": [
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "72aac088967d258cfca332130bce0030824cb505",
+      "drawing.svg": "137f79b672b5c9e4ea98cfb0f03dbdce2a7cbef7",
+      "labels.json": "8371ce1021a047d84f5f2adfacad4a116a1fa2a6",
+      "map.svg": "e48d1395fb201e99f95f2682d28de2d0f956dfe0"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "H-8/c4",
+       "severity": "high",
+       "category": "wrong",
+       "title": "The middle court looks open to the desert at its east end"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "H-8/b3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The drops below the two gates of the middle court have no line"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "H-8/c4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The one-way drop out of the middle court has no red arrow"
+      },
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "H-6/a4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The five sand pits are marked as holes, but nobody can drop in"
+      },
+      {
+       "id": "F011",
+       "role": "compose",
+       "cell": "H-8/b2",
+       "severity": "low",
+       "category": "readability",
+       "title": "A leader cannot end under the first line of a wrapped name"
+      }
+     ],
+     "remarks": {
+      "decorator:ticket-2026-12-31": "cd69cb48af65"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -279,6 +342,11 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 3 started: regeneration ticket #1875; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 r0: open for the roles: 1 high, 2 medium, 1 low, sent back from the cartographer"
   }
  ]
 }
