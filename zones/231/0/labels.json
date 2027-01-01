@@ -17,13 +17,8 @@
         "text": "Carpenters'\nLanding",
         "valign": "middle"
       },
-      "link": {
-        "zone": 2
-      },
-      "note": "exits.json: the exit label compose generates (rid:z6fa>z025); placed after feedback:labels-after-sketch",
-      "style": "label.exit.field",
-      "type": "exit",
       "leader": {
+        "attach": "left",
         "points": [
           [
             142,
@@ -31,9 +26,14 @@
           ]
         ],
         "shape": "elbow",
-        "start": "dot",
-        "attach": "left"
-      }
+        "start": "dot"
+      },
+      "link": {
+        "zone": 2
+      },
+      "note": "exits.json: the exit label compose generates (rid:z6fa>z025); placed after feedback:labels-after-sketch",
+      "style": "label.exit.field",
+      "type": "exit"
     },
     {
       "anchor": {
@@ -41,6 +41,11 @@
           409.1,
           1075.5
         ]
+      },
+      "arrow": {
+        "angle": 180,
+        "gap": 77,
+        "length": 84
       },
       "id": "exit.zone_line:z6f2",
       "label": {
@@ -58,12 +63,7 @@
       },
       "note": "exits.json: the exit label compose generates (rid:z6f2>z2s3); placed after feedback:labels-after-sketch",
       "style": "label.exit.field",
-      "type": "exit",
-      "arrow": {
-        "angle": 180,
-        "gap": 77,
-        "length": 84
-      }
+      "type": "exit"
     },
     {
       "anchor": {
@@ -71,6 +71,11 @@
           452.2,
           876.9
         ]
+      },
+      "arrow": {
+        "angle": 180,
+        "gap": 42,
+        "length": 84
       },
       "id": "exit.zone_line:z6f8",
       "label": {
@@ -88,12 +93,7 @@
       },
       "note": "gamemap: printed at (226, 869), in red; the zone line leads to West Ronfaure (exits.json rid:z6f8>z2sb); placed after feedback:labels-after-sketch",
       "style": "label.exit.field",
-      "type": "exit",
-      "arrow": {
-        "angle": 180,
-        "gap": 42,
-        "length": 84
-      }
+      "type": "exit"
     },
     {
       "anchor": {
@@ -132,6 +132,11 @@
           350.3
         ]
       },
+      "arrow": {
+        "angle": 315,
+        "gap": 52,
+        "length": 84
+      },
       "id": "exit.zone_line:z6f6",
       "label": {
         "align": "center",
@@ -148,12 +153,7 @@
       },
       "note": "exits.json: the exit label compose generates (rid:z6f6>z6g1); placed after feedback:labels-after-sketch",
       "style": "label.exit.city",
-      "type": "exit",
-      "arrow": {
-        "angle": 315,
-        "gap": 52,
-        "length": 84
-      }
+      "type": "exit"
     },
     {
       "anchor": {
@@ -161,6 +161,11 @@
           1648,
           1243
         ]
+      },
+      "arrow": {
+        "angle": 45,
+        "gap": 28,
+        "length": 50
       },
       "id": "exit.residential:zmr2",
       "label": {
@@ -177,12 +182,7 @@
       },
       "note": "exits.json: the exit label compose generates (rid:zmr2); placed after feedback:labels-after-sketch",
       "style": "label.exit.residential",
-      "type": "exit",
-      "arrow": {
-        "angle": 45,
-        "gap": 28,
-        "length": 50
-      }
+      "type": "exit"
     },
     {
       "anchor": {
@@ -228,9 +228,6 @@
         "text": "Carpenters' Guild",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (318, 185); placed after feedback:labels-after-sketch",
-      "room": 350,
-      "type": "building",
       "leader": {
         "points": [
           [
@@ -240,7 +237,10 @@
         ],
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "note": "gamemap: printed at (318, 185); placed after feedback:labels-after-sketch",
+      "room": 350,
+      "type": "building"
     },
     {
       "anchor": {
@@ -259,9 +259,6 @@
         "text": "Royal Armoury",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (303, 418); placed after feedback:labels-after-sketch",
-      "room": 355,
-      "type": "building",
       "leader": {
         "points": [
           [
@@ -275,7 +272,10 @@
         ],
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "note": "gamemap: printed at (303, 418); placed after feedback:labels-after-sketch",
+      "room": 355,
+      "type": "building"
     },
     {
       "anchor": {
@@ -294,9 +294,6 @@
         "text": "Blacksmiths' Guild",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (277, 553); placed after feedback:labels-after-sketch",
-      "room": 351,
-      "type": "building",
       "leader": {
         "points": [
           [
@@ -310,7 +307,10 @@
         ],
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "note": "gamemap: printed at (277, 553); placed after feedback:labels-after-sketch",
+      "room": 351,
+      "type": "building"
     },
     {
       "anchor": {
@@ -329,9 +329,6 @@
         "text": "Phoenix Perch Inn",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (493, 1242); placed after feedback:labels-after-sketch",
-      "room": 353,
-      "type": "building",
       "leader": {
         "points": [
           [
@@ -341,7 +338,10 @@
         ],
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "note": "gamemap: printed at (493, 1242); placed after feedback:labels-after-sketch",
+      "room": 353,
+      "type": "building"
     },
     {
       "anchor": {
@@ -360,9 +360,6 @@
         "text": "Justi's Furniture",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (672, 1322); placed after feedback:labels-after-sketch",
-      "room": 354,
-      "type": "building",
       "leader": {
         "points": [
           [
@@ -372,7 +369,10 @@
         ],
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "note": "gamemap: printed at (672, 1322); placed after feedback:labels-after-sketch",
+      "room": 354,
+      "type": "building"
     },
     {
       "anchor": {
@@ -453,10 +453,8 @@
         "text": "Consulate of\nBastok",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (1631, 1406); placed after feedback:labels-after-sketch",
-      "room": 357,
-      "type": "building",
       "leader": {
+        "attach": "left",
         "points": [
           [
             0,
@@ -464,9 +462,11 @@
           ]
         ],
         "shape": "straight",
-        "start": "dot",
-        "attach": "left"
-      }
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (1631, 1406); placed after feedback:labels-after-sketch",
+      "room": 357,
+      "type": "building"
     },
     {
       "anchor": {
@@ -485,9 +485,8 @@
         "text": "Cathedral",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (1748, 517); placed after feedback:labels-after-sketch",
-      "type": "building",
       "leader": {
+        "attach": "bottom",
         "points": [
           [
             69,
@@ -495,9 +494,10 @@
           ]
         ],
         "shape": "straight",
-        "start": "dot",
-        "attach": "bottom"
-      }
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (1748, 517); placed after feedback:labels-after-sketch",
+      "type": "building"
     },
     {
       "anchor": {
@@ -533,9 +533,9 @@
           0,
           0
         ],
+        "rotate": 90,
         "text": "Drawbridge",
-        "valign": "middle",
-        "rotate": 90
+        "valign": "middle"
       },
       "note": "gamemap: printed at (1215, 853); placed after feedback:labels-after-sketch",
       "type": "region"
@@ -557,14 +557,14 @@
         "text": "Laborman's\nWay",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (885, 685); placed after feedback:labels-after-sketch",
-      "type": "place",
       "leader": {
+        "attach": "left",
         "points": [],
         "shape": "straight",
-        "start": "dot",
-        "attach": "left"
-      }
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (885, 685); placed after feedback:labels-after-sketch",
+      "type": "place"
     },
     {
       "anchor": {

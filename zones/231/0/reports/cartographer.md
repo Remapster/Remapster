@@ -1,4 +1,14 @@
-# Report: map 231/0, Northern San d'Oria, r1
+# Report: map 231/0, Northern San d'Oria, run of 2026-12-31, r0
+
+## This round
+- residential-bridge: drawn. The paved way ends at 1485,1217 to 1513,1189, and a bridge 18 px wide goes on south-east between two solid built lines. Behind it the way has its old width again. Laid floor runs to the line 1502,1234 to 1530,1206, and natural ground and natural walls begin there.
+- Some points are 1 px off the remark's, so that all lines run at 45 degrees and join the old walls.
+- The short ends of the way before and behind the bridge have built lines too, as the ground drops 8 yalms there.
+- The moat's outline is unchanged and there is no new water. I touched no labels. Only two floors and four walls of Residential Way changed.
+- Not sure: the game map draws the crossing as a square about as wide as the way, with no narrow part. The drawing follows the remark and the height map instead.
+- Checks: I looked at the preview of the bridge, its surroundings and the whole map. svgq reach still reaches all six exits, the residential one too. lint names eight loose ends, none at the bridge. reach, doors and drops also still report spots, none of them at the bridge; the doors and islands are those explained below and in the handoff.
+
+# Report of the run of 2026-12-23
 
 ## Round r1
 - F025: the way to the Chateau runs on 32 px past the gate and fades out (floor-60).

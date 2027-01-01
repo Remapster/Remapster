@@ -1,24 +1,24 @@
 # Decorator, map 231/0, regeneration run, round r0
 
-## The remark labels-after-sketch: done
-- All 15 labels stand at the positions, types, line breaks, leaders and arrows it gives. Ids and links are unchanged.
-- The other 6 labels stay where they were: Southern San d'Oria, Chateau d'Oraguille, Consulate of Windurst, Consulate of Jeuno, Moat, Ranperre Gate.
-- I looked at the dots it moves on the finished map: each stands inside its shape, clear of the lines round it. None had to be moved from the given position.
+## This round: no change to decor.svg or labels.json
+- The ticket asks for the bridge on the way to the Residential Area (remark residential-bridge). It is the cartographer's, and it is in the drawing.
+- I looked at it on the preview beside the texture and the game map. The moat's water ends at its line as before, the kerbs meet the paved way, and no label or leader lies near the bridge. The remark wants no new water, so the notches beside the bridge stay bare (handoff moat-at-bridge).
 
-## One change of my own
-- The two kerbs beside the road to the drawbridge run through again (y 960 to 1005). They paused only for Parade Ground, which has left that place; the game map draws them whole.
-- The rest of the decor is as it was on master.
+## The remark labels-after-sketch: done in the last run, still so
+- Its 15 labels stand at the positions it gives; the other 6 stay where they were.
 
 ## Reported by the checks, and meant
 - Drawbridge on its grid line, Parade Ground over kerbs and stairs, Carpenters' Landing's leader over stairs and water (handoff labels-as-sketched).
 - Ranperre Gate: only the empty corner of its box crosses the wall (handoff ranperre-box).
 - The leaders of the two guilds cross the street wall and the room outline (handoff guild-leaders).
-- The dots of the two guilds and the inn stand 5 to 7 px off the reached floor of their rooms, in the middle of the drawn room.
+- The dots of the two guilds and the inn stand 5 to 7 px off the data floor of their rooms, in the middle of the drawn room, as the remark gives them.
+- The two piers at the Cathedral's front touch the walls they stand against (handoff porch-wall-end).
 
 ## Kept from earlier findings
-- F003, F006, F008, F009, F010, F013: the labels stay clear of the walls and frame named there, now at the sketch's positions.
+- F003, F006, F008, F009, F010, F013: their labels have not moved.
 
 ## Unsure of
 - Watchtower as an exit name: the data says West Ronfaure (handoff watchtower-name).
 - Chateau d'Oraguille has no exit in the brief (handoff chateau-label).
 - Parade Ground is less easy to read over the kerbs than on clear floor; the remark asks for it so.
+- water-names.json puts Moat 3 px from where it stands. I left it, as both remarks say the label stays.
