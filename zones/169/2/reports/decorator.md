@@ -1,25 +1,21 @@
-# Decorator, map 169/2, round r3
+# Decorator, map 169/2, round r0 of the regeneration ticket
 
-There were no remarks, and one finding, F007.
+## The remarks
 
-## Changed in r3
+- **canal-is-dry**, done: all thirteen ponds are out, the eight in the two round halls and the five at the ends of the channels. No water is left on the map.
+- **treads-over-corridor**, done in the last run and checked again: the treads of the long stairs stand in the gaps between the dashes of the lower corridor, at x 998, 1006, 1014, 1030 and 1038.
+- **channel-drop-arrows**, done in the last run and checked again: two red one-way arrows in each of the two big halls, one for each side of the channel, at scale 0.3. East hall: (1240, 1068) and (1256, 1108). West hall: (812, 1240) and (852, 1256). None had to be left out.
 
-- F007, fixed: the pillars in the three round rooms on the west and in the one east of the west hall have full strength, as the walls of their rooms now have.
+## Kept
 
-## Drawn
-
-- **Stairs**: every flight found in the height map and checked by kind in 3D: the way from Windurst Walls, the ways between the halls, both flights from the middle hall, the canals, the two big halls and the two round halls, and the few low steps in the canal beds.
-- **Landmarks**: the warp pad in the north round room, and the thick pillar in the middle of each of the seven round basins. The game map has no landmarks of its own.
-- **Label**: Windurst Walls, the only name on the game map, with its arrow where the game map has them.
+- All stairs, the warp pad, the seven pillars, and the label Windurst Walls with its arrow.
 
 ## Left out
 
-- **Water**: neither the game map nor the data shows any.
-- **Roots** in the broken corners of the round halls (L-09).
+- **Arrows at the loft, the canal stairs and the platform of the round halls**: stairs in the same place lead back up (E-09).
 - **The second warp pad**: it lies almost wholly under the stairs from the middle hall.
 
 ## Unsure
 
-- **One-way arrows in the two big halls**: people can drop into the channel there, but the stencil is far too large for the place.
-- **Steps in the canal beds**: only two or three low steps each. They could go if the beds look too busy.
-- **The covered wall at y 1075**: it shows as one solid, darker line across the stairs, as it is too short for dashes. It could be taken for a step.
+- **The stairs over the corridor**: their treads are 8 px apart, wider than on the other flights.
+- **The covered wall at y 1075**: it is too short for dashes, so it shows as one darker line across the stairs and could be taken for a step.

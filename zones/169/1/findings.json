@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "169/1",
- "next_id": 16,
+ "next_id": 17,
  "rounds": [
   {
    "loop": 1,
@@ -153,6 +153,89 @@
     "decorator:fountain-arrive-only": "followed"
    },
    "summary": "The map is sound and the one wanted change is in it: the northern Full Moon Fountain has lost its brown arrow and kept its name and the red arrow. Every way is open and no wall, stair or landmark got lost. Two small points at that spot are for the decorator, three old blemishes for compose."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T03:42Z",
+   "reviewed": {
+    "decor.svg": "daa71e62158474660fa27aebf157dfa11c26445b",
+    "drawing.svg": "60d4119cf3477660bea21826217c3089eb401fa7",
+    "labels.json": "25c5f21cd9a0cc26f46e73479726da03103c70b9",
+    "map.svg": "a888f2ddc26a41f83adb943669293fa240a4538a"
+   },
+   "coverage": {
+    "F-5": "the two ways no longer cross, each fades soon after its exit; small red arrow with floor on both sides; small thick spots on the walls at y 648",
+    "G-5": "corridor and its corner are clean",
+    "F-6": "Ruins arrow starts under its way, as on the game map; the Fountain's leader runs down beside it, 32 px apart, and crosses one wall",
+    "G-6": "corridor open into the canal walkway; sump pond closed by its line; gate alcove open; the name's top line keeps clear",
+    "G-7": "way past z4p4 open; its outer wall pale and its inner corner slanted as before (F008, F010); no letter on the grid line",
+    "H-6": "bridge with its pond, light shores across the bed; bed and walkway read apart",
+    "I-6": "closed canal end, its ledge, stairs down to the bed: clean",
+    "H-7": "canal junction open, stairs to the bed and the gate alcove open; bed goes on under the walkway in the south",
+    "I-7": "ring and its widenings open; bridge with its pond, light shores",
+    "J-7": "ring corner, canal end and the way to the octagon open; lines across the bed are the walkway's edges",
+    "K-7": "passage to 169/2 open, fading at its end",
+    "F-8": "stairs and chamber on the way to z4p4 clean, door _4pb fills its corridor but for 2 px each side, as its handoff says; thick spots on the walls at y 1017",
+    "E-9": "round chamber with its pillar, open to the hall",
+    "F-9": "hall as settled: basins, cross walkways, low passages and channel can be told apart",
+    "G-8": "west canal end and stairs clean; tunnel goes on north under the walkway",
+    "H-8": "tunnel and round chamber open, pillar a closed circle",
+    "G-9": "canal, walkways and the way to the hall open; bed goes on under the landing",
+    "H-9": "canal bend and stairs to the bed open; landing in the south still in the bed's shadow (F006)",
+    "I-8": "bridge with its pond, tunnel mouth under the ring's corner open",
+    "J-8": "ring corner and octagon chamber clean",
+    "I-9": "sump pond closed by its line, gate alcove open, passage in the south-west fades",
+    "J-9": "stairs to the bed and both passages to 169/2 open; the landing no longer in shadow",
+    "H-10": "only the foot of the landing's wall, clean"
+   },
+   "remarks": {
+    "cartographer:exit-ways-apart": "followed: the way past z4p0 runs straight south and fades out by y 712, the way past z4p6 is only the landing and fades before x 748; nothing crosses or joins. The treads west of the landing are left out, as they would lie in the fade.",
+    "decorator:exit-names-apart": "followed: the Ruins' arrow starts below its way and points south, as on the game map; the northern Full Moon Fountain has a leader to the landing and no brown arrow",
+    "decorator:fountain-arrow-smaller": "followed: size 0.3, with floor on both sides of the head"
+   },
+   "summary": "The three new remarks are followed: the two ways past the exits in F-5 stand apart, each name belongs to its own way, and the red arrow is small enough for its corridor. All ways are open and match the game map. What is left is low and for compose."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2027-01-01T04:06Z",
+   "reviewed": {
+    "decor.svg": "d003aa8e89b4dca641e30d6960d5e108a095e5e4",
+    "drawing.svg": "f703c71bf7e8d8a0bd909b108165228b645b6f3b",
+    "labels.json": "714f7182e5f0c2b0769c95f140cd6a7dd052ae5e",
+    "map.svg": "a722cb0346e5cf3e2bf10067d50573c03ad3ca6e"
+   },
+   "coverage": {
+    "F-5": "the two ways past the exits stand apart, both fade out, and the small red arrow crosses ledge-9 with floor round its head; only the thick spots at y 648 (F016) are left",
+    "G-5": "the corridor turns south with closed corners, open all the way",
+    "F-6": "the Ruins' arrow starts below its way and points south; the leader of the northern Full Moon Fountain runs clear of it and the name reads well",
+    "G-6": "the corridor meets the canal walkway, the alcove gate is open, the pond at (922,736) is gone and plain floor lies there",
+    "G-7": "way past z4p4: inner corner still slants at (858,934) (F008), outer wall pale from its corner (F010); the grid line y 832 runs between the two lines of the name, through no letter",
+    "H-6": "bed runs on plain under the small bridge at (992,800), no pond and no shore; the bridge's two edges are solid, its ends open",
+    "I-6": "canal end with its steps and the stairs down to the bed are open at door _4p1",
+    "H-7": "ring and bed join cleanly, stairs at (988,913) open, alcove gate _4p9 open",
+    "I-7": "bed plain under the bridge at (1120,928), the pond and its shores are gone; the junctions are closed and clean",
+    "J-7": "the canal runs under the walkway at (1325,928) and on to map 2, the side way south to the chamber is open; clean",
+    "K-7": "the way past to 169/2 fades out evenly on both sides, no name, as a passage",
+    "F-8": "stairs, chamber and the way into the hall are open; door _4pb fills its corridor but for 2 px, so no jambs, as settled; thick spots at y 1017 (F016)",
+    "E-9": "round chamber with its pillar, reached by the narrow bed from the hall; clean",
+    "F-9": "hall as before: cross walkways, basins and channel join cleanly, all doors open, no pond in the small hollows; the 1.1 yalm steps without a line are the low walls left out on purpose",
+    "G-8": "narrow bed bends cleanly into the canal end under the walkway, stairs at door _4p2 open",
+    "H-8": "narrow beds and the round chamber are open, pillar as on map 2; clean",
+    "G-9": "canal, walkways and the bridge at (851,1120) join cleanly, corridor to the hall open",
+    "H-9": "canal corner, stairs at door _4p3 and the way under the walkway to map 2 are open; clean",
+    "I-8": "bed plain under the bridge at (1184,1056), the pond and its shores are gone; the ring's corner over the narrow bed is clean",
+    "J-8": "ring corner and the octagon chamber closed and open where they should be",
+    "I-9": "the pond at (1114,1120) is gone, plain floor behind ledge-2; alcove gate _4pa and the passage fade are fine",
+    "J-9": "stairs at door _4p4 open, both passages to map 2 fade out open and without names",
+    "H-10": "only the south tip of the bay at door _4p3, closed; nothing else"
+   },
+   "remarks": {
+    "cartographer:canal-is-dry": "followed: floor lies again under and beside the three small bridges, in the tone of the bed, with no shore lines; the two sunk ends are plain floor behind their ledge",
+    "decorator:canal-is-dry": "followed: no pond and no water edge is left in decor.svg or on the map"
+   },
+   "summary": "The map is sound: every way is open, the exits read clearly, and no water is left. The canal bed runs on as plain floor under the three small bridges, and the two sunk canal ends are plain floor too. Only three low blemishes for compose are still there."
   }
  ],
  "findings": [
@@ -412,7 +495,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The canal's shadow spills onto the higher landing",
@@ -445,6 +528,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "no change: the landing south of the stairs, round (1056,1206), is still in the shadow of the bed below it"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the landing south of the stairs is now 240,218,163 at (1056,1206), against 241,218,164 on the walkways; the one in J-9 is clean too"
     }
    ]
   },
@@ -548,6 +638,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "no change in G-7: the inner corner past z4p4 still slants from x 852 to the corner at (858,934)"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change in G-7: the inner corner past z4p4 still slants from x 852 to the corner at (858,934)"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change in G-7: the inner corner past z4p4 still slants from x 852 to the corner at (858,934)"
     }
    ]
   },
@@ -639,6 +743,20 @@
     },
     {
      "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change: the outer side of floor-20 is pale from its corner (870,922) on, the inner side is at full strength up to about x 852"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change: the outer side of floor-20 is pale from its corner (870,922) on, the inner side is at full strength up to about x 852"
+    },
+    {
+     "loop": 5,
      "round": 0,
      "by": "reviewer",
      "status": "open",
@@ -859,7 +977,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The head of the red arrow touches both walls of the corridor",
@@ -871,6 +989,62 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The red arrow has the smallest size, 0.3: width 33.6, height 12, x 765.8, y 665.7, still across ledge-9 at (779,672). Floor shows on both sides of its head.",
+     "changed": [
+      "drop-fountain"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the arrow has size 0.3, and floor shows on both sides of its head"
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "role": "compose",
+   "cell": "F-5/a3",
+   "box": [
+    727,
+    643,
+    745,
+    653
+   ],
+   "ids": [
+    "wall-tf2982",
+    "wall-t02dba",
+    "wall-11"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "Walls look thicker for 6 px where two pieces join",
+   "text": "Both walls of the way past z4p0 have a small thick spot round y 648, visible at zoom 1 and 3. There compose lays a short joining piece (about 3 px to each side of the seam) over the ends of the two wall pieces. All lie exactly on one another, so their soft edges add up: at zoom 3 the edge pixel is 80,46,17 at y 648 against 152,121,74 at y 640 and 656. Right: one even width along a straight wall, for example by joining the pieces into one path where they run on straight. Also in: F-8, both walls round y 1017.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change: at zoom 3 the edge pixel is 80,46,17 at y 648 against 152,121,74 at y 640 and 656; in F-8 it is 91,58,24 at y 1018 against 152,121,74 at y 1024"
     }
    ]
   }

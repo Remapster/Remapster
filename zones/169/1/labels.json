@@ -32,36 +32,47 @@
     {
       "anchor": {
         "map": [
-          736,
-          712
+          768,
+          672
         ]
       },
       "id": "exit.zone_line:z4p6",
       "label": {
-        "align": "center",
+        "align": "left",
         "offset": [
-          -67,
-          14
+          20,
+          116
         ],
         "text": "Full Moon Fountain",
-        "valign": "top"
+        "valign": "top",
+        "wrap": 200
+      },
+      "leader": {
+        "points": [
+          [
+            0,
+            138
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot"
       },
       "link": {
         "zone": 170
       },
-      "note": "exits.json: the exit label compose generates (rid:z4p6>z4q3). Not on the game map. The way comes out south from under the way to Inner Horutoto Ruins; the name stands at its end. No arrow: people only arrive here (feedback: fountain-arrive-only).",
+      "note": "exits.json: the exit label compose generates (rid:z4p6>z4q3). Not on the game map. Belongs to the landing west of the red arrow, so a leader goes there (feedback: exit-names-apart). On two lines, as the canal leaves no room for one; the grid line y 832 runs between the two lines, through no letter. No arrow: people only arrive here (feedback: fountain-arrive-only).",
       "style": "label.exit",
       "type": "exit"
     },
     {
       "anchor": {
         "map": [
-          698,
-          672
+          736,
+          712
         ]
       },
       "arrow": {
-        "angle": 180,
+        "angle": 90,
         "gap": 8,
         "length": 60
       },
@@ -69,8 +80,8 @@
       "label": {
         "align": "right",
         "offset": [
-          -90,
-          0
+          -22,
+          40
         ],
         "text": "Inner Horutoto Ruins",
         "valign": "middle"
@@ -78,7 +89,7 @@
       "link": {
         "zone": 192
       },
-      "note": "exits.json: the exit label compose generates (rid:z4p0>z5cd). The game map prints Horutoto Ruins at (577, 768), arrow down; here the road ends to the west, so arrow and name stand there.",
+      "note": "gamemap: printed at (577, 768) as Horutoto Ruins, left of an arrow that points south. The zone name is from exits.json (rid:z4p0>z5cd). Arrow below the end of the way, name beside it as on the game map (feedback: exit-names-apart).",
       "style": "label.exit",
       "type": "exit"
     }

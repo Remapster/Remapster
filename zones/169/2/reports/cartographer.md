@@ -1,23 +1,17 @@
-# Toraimarai Canal, 169/2, round r3
+# Toraimarai Canal, 169/2, regeneration run, round r0
 
 ## This round
-- F006: the west tunnels and the round room east of the west hall have lines at full strength. Map 1 leads into them by an open way.
-- F008, partly: the three heights are those of map 1, so the deep tunnels and canal beds are a shade darker. The west tunnels stay plain, most likely as the walkable data leaves them out. The middle hall is no longer lighter than the walkways.
-- No remarks.
-
-## What is drawn
-- The whole map is brick, so all lines are built and straight. Shapes and places come from the trim canal; the lower corridor and its round room from lower-corridor.
-- Drawn as on the game map: the halls, ways and round rooms. Added from the data: the channels, the sunken floors, the walkways and stair sides in the halls, and the deep tunnels with their basins.
-- Lines were redrawn from measured corners, as the traced ones were in many pieces.
+- Remark canal-is-dry: done. The eight sunken floors of the two round halls and the five deep ends of the channels are floor again, with no water and no pits. The four kerb gaps are open, and their shore lines are gone. The ledges round the sunken floors are as they were.
+- Remark corridor-under-stairs (H-8): already drawn in the last run, looked at again on the preview and left as it is. The corridor turns east and runs on under the stairs as two dashed lines, with no whole line across its mouth.
+- Handoffs: sunken-north-west, sunken-south-east and sump-1 to sump-5 are gone. In their place dry-north-west, dry-south-east and channel-end-1 to channel-end-5 say that these places are dry floor. small-water is gone too, as there is no water. west-tunnels-tone is gone, as the west tunnels now have the darker tone (F009).
+- No open findings. Nothing else is changed in the drawing.
 
 ## Left out or changed on purpose
-- Pillars and nooks in the walls, low kerb walls, and the 1.2 yalm step between the terraces of the big halls.
-- The narrow ledges along the deep tunnels: one line on each side stands for wall and ledge.
-- Some stair sides are moved by up to 1 px, so that the flight between them stays open.
-- The west end wall of the lower corridor, which would cross the mouth of the ramp above it.
-- The edges of the warp pads and the fixtures in the basins; they are in the handoff.
+- The brief's table Hollows with water is not followed anywhere on this map: the remark goes before it.
+- The dashed sides of the corridor under the stairs stand 4 px inside the walls of the stairs, as the remark asks; their true place is right under those walls.
+- As before: pillars and nooks in the walls, low kerb walls, the 1.2 yalm step between the terraces of the big halls, and the narrow ledges along the deep tunnels.
 
 ## Unsure
-- Whether the walkable data can be made to include the west tunnels, so that they get their darker tone.
-- Whether players get past the roots at the four kerb gaps of the round halls. The ground lets them through, but the walkable data stops there.
-- The big halls hold many lines in little space. If it looks crowded, the lines along the channel could go first.
+- Whether players get past the roots at the four kerb gaps.
+- The mouth of the corridor has no line at all, so it could be read as a way onto the stairs.
+- The five deep channel ends show the plain tone on the preview, lighter than the channel beside them, though they lie 2 yalms deeper. compose sets that tone, likely because each is under 40 square yalms. It could be read as a raised block.

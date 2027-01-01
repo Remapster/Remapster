@@ -404,6 +404,224 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1707",
+   "new_remarks": [
+    "cartographer:exit-ways-apart",
+    "decorator:exit-names-apart",
+    "decorator:fountain-arrow-smaller"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "daa71e62158474660fa27aebf157dfa11c26445b",
+      "drawing.svg": "60d4119cf3477660bea21826217c3089eb401fa7",
+      "labels.json": "25c5f21cd9a0cc26f46e73479726da03103c70b9",
+      "map.svg": "a888f2ddc26a41f83adb943669293fa240a4538a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "F-5/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Walls past two exits have a small kink at the corner"
+      },
+      {
+       "id": "F010",
+       "role": "compose",
+       "cell": "G-7/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The outer wall past z4p4 is pale up to its corner, the inner one is not"
+      },
+      {
+       "id": "F016",
+       "role": "compose",
+       "cell": "F-5/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "Walls look thicker for 6 px where two pieces join"
+      }
+     ],
+     "remarks": {
+      "cartographer:exit-ways-apart": "94e48fa9cb7f",
+      "decorator:exit-names-apart": "674919971410",
+      "decorator:fountain-arrive-only": "9624f2d4795d",
+      "decorator:fountain-arrow-smaller": "b6574ebfe1fe"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:exit-ways-apart",
+     "decorator:fountain-arrive-only",
+     "decorator:exit-names-apart",
+     "decorator:fountain-arrow-smaller"
+    ],
+    "remarks": {
+     "cartographer:exit-ways-apart": "94e48fa9cb7f",
+     "decorator:fountain-arrive-only": "9624f2d4795d",
+     "decorator:exit-names-apart": "674919971410",
+     "decorator:fountain-arrow-smaller": "b6574ebfe1fe"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+      "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+      "walkable.geojson": "619fa05ae396c1a2c69e77b949d40bc8ed95a672"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "aea4772f1668bb51f2dd4aac8cb7ab0b0b67530b",
+      "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+      "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+      "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+      "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+      "walkable.geojson": "619fa05ae396c1a2c69e77b949d40bc8ed95a672"
+     },
+     "decorator": {
+      "decorator.feedback.json": "386203a86b82e6c90fc42f2d4a9db45e5b6fdb1e",
+      "drawing.svg": "60d4119cf3477660bea21826217c3089eb401fa7",
+      "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+      "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+      "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+      "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+      "walkable.geojson": "619fa05ae396c1a2c69e77b949d40bc8ed95a672"
+     }
+    }
+   }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "feedback changed since the last loop",
+   "new_remarks": [
+    "cartographer:canal-is-dry",
+    "decorator:canal-is-dry"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d003aa8e89b4dca641e30d6960d5e108a095e5e4",
+      "drawing.svg": "f703c71bf7e8d8a0bd909b108165228b645b6f3b",
+      "labels.json": "714f7182e5f0c2b0769c95f140cd6a7dd052ae5e",
+      "map.svg": "a722cb0346e5cf3e2bf10067d50573c03ad3ca6e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "F-5/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Walls past two exits have a small kink at the corner"
+      },
+      {
+       "id": "F010",
+       "role": "compose",
+       "cell": "G-7/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The outer wall past z4p4 is pale up to its corner, the inner one is not"
+      },
+      {
+       "id": "F016",
+       "role": "compose",
+       "cell": "F-5/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "Walls look thicker for 6 px where two pieces join"
+      }
+     ],
+     "remarks": {
+      "cartographer:canal-is-dry": "ca9c6dab0bdc",
+      "cartographer:exit-ways-apart": "94e48fa9cb7f",
+      "decorator:canal-is-dry": "1606ab4f6689",
+      "decorator:exit-names-apart": "674919971410",
+      "decorator:fountain-arrive-only": "9624f2d4795d",
+      "decorator:fountain-arrow-smaller": "b6574ebfe1fe"
+     }
+    }
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:exit-ways-apart",
+     "cartographer:canal-is-dry",
+     "decorator:fountain-arrive-only",
+     "decorator:exit-names-apart",
+     "decorator:fountain-arrow-smaller",
+     "decorator:canal-is-dry"
+    ],
+    "remarks": {
+     "cartographer:exit-ways-apart": "94e48fa9cb7f",
+     "cartographer:canal-is-dry": "ca9c6dab0bdc",
+     "decorator:fountain-arrive-only": "9624f2d4795d",
+     "decorator:exit-names-apart": "674919971410",
+     "decorator:fountain-arrow-smaller": "b6574ebfe1fe",
+     "decorator:canal-is-dry": "1606ab4f6689"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+      "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+      "walkable.geojson": "619fa05ae396c1a2c69e77b949d40bc8ed95a672"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "69afe32d4702f257efe2d90b9c91c4476b639be3",
+      "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+      "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+      "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+      "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+      "walkable.geojson": "619fa05ae396c1a2c69e77b949d40bc8ed95a672"
+     },
+     "decorator": {
+      "decorator.feedback.json": "5a303735c1fe690e6287b50703cf2be556c8d253",
+      "drawing.svg": "f703c71bf7e8d8a0bd909b108165228b645b6f3b",
+      "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+      "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+      "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+      "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+      "walkable.geojson": "619fa05ae396c1a2c69e77b949d40bc8ed95a672"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -456,6 +674,36 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #1707; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 5 started: feedback changed since the last loop; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }
