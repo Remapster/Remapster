@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c9a3f8d2fc745c7d00eb0b95f17cbe8a9c334418",
+    "edges.geojson": "5393718b7fe1be73a1204583d3a8caf5e5850c3e",
+    "features.geojson": "a3e62d8ade5c26a0f78583f37b4aa8bad53d8b28",
+    "frame.json": "f0f0d5d31c2ac30c67c43071507724500ea20b9f",
+    "trim.json": "569ae738b2f80f484a564e6c8b87f35a952afa5e",
+    "walkable.geojson": "83ad1469fc316813cdb0fc115b55cb0e78c3b084"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "past-the-exit",
-   "text": "The way past the exit is drawn straight north to y 920, as on the game map. The cross corridor at its top (x 832 to 896, y 922 to 934) is left out on purpose: it lies past the exit line and the game map does not draw it.",
    "applies_to": {
     "box": [
      832,
@@ -33,6 +49,8 @@
      1006
     ]
    },
+   "id": "past-the-exit",
+   "text": "The way past the exit is drawn straight north to y 920, as on the game map. The cross corridor at its top (x 832 to 896, y 922 to 934) is left out on purpose: it lies past the exit line and the game map does not draw it.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +60,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs",
-   "text": "Long flights, left as plain floor: the entrance stairs, y 968 to 1018, going down to the south, and the stairs from the turn chamber down to the east, x 904 to 954. On both the climb is about 8 yalm.",
    "applies_to": {
     "box": [
      858,
@@ -52,6 +68,8 @@
      1062
     ]
    },
+   "id": "stairs",
+   "text": "Long flights, left as plain floor: the entrance stairs, y 968 to 1018, going down to the south, and the stairs from the turn chamber down to the east, x 904 to 954. On both the climb is about 8 yalm.",
    "for": [
     "decorator"
    ],
@@ -60,8 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "devices",
-   "text": "Six raised platforms, 2.5 yalm high, each with a ledge on three sides. The fourth side is open on purpose: there the steps go up, about 4 px wide and 6 px long, and the two glass orbs stand at its corners. There is no room for wall stubs beside the steps. The brief says these pieces cross the floor; they are solid blocks, so no walls run on under them. The game map does not draw them.",
    "applies_to": {
     "box": [
      987,
@@ -70,7 +86,9 @@
      1131
     ]
    },
+   "id": "devices",
    "meant": true,
+   "text": "Six raised platforms, 2.5 yalm high, each with a ledge on three sides. The fourth side is open on purpose: there the steps go up, about 4 px wide and 6 px long, and the two glass orbs stand at its corners. There is no room for wall stubs beside the steps. The brief says these pieces cross the floor; they are solid blocks, so no walls run on under them. The game map does not draw them.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,28 +98,25 @@
    "at": "2026-12-27"
   },
   {
-   "id": "gates",
-   "text": "Gates of upright bars stand across two corridors, at (992, 1023) and (1120, 1088). They are not in the list of doors and the walkable floor runs through them, so the corridors are open in the drawing. Whether players can open or pass them could not be told from the data.",
    "applies_to": {
     "box": [
-     986,
+     984,
      1020,
-     1126,
+     1128,
      1092
     ]
    },
+   "id": "gates",
+   "text": "Fixed bars that never open stand across two corridors, at (992, 1024) and (1120, 1088). Each is drawn as one wall line from side wall to side wall, wall-911 and wall-912 (remark barred-gates, E-01). Meant: the floor runs on at full strength on both sides, as both sides are reached by the other ways. They are no doors: no opening, no gate symbol, no arrow. The walkable floor data runs through the bars; it does not know them.",
    "for": [
     "decorator",
-    "reviewer",
-    "surveyor"
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "door-frames",
-   "text": "At doors _5e6 (1136, 1056) and _5e7 (1254, 1056) the frame is only about 2 px narrower than the corridor on each side. The two short wall ends at each are meant: they make the opening as wide as the door.",
    "applies_to": {
     "box": [
      1134,
@@ -110,6 +125,8 @@
      1064
     ]
    },
+   "id": "door-frames",
+   "text": "At doors _5e6 (1136, 1056) and _5e7 (1254, 1056) the frame is only about 2 px narrower than the corridor on each side. The two short wall ends at each are meant: they make the opening as wide as the door.",
    "for": [
     "reviewer"
    ],
@@ -118,8 +135,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "machine",
-   "text": "The machine in the round chamber, a stone dome about 12 px wide centred at (1376, 1056), has no outline here and the floor runs on under it. Nobody can walk through it: it needs its landmark.",
    "applies_to": {
     "box": [
      1367,
@@ -128,6 +143,8 @@
      1069
     ]
    },
+   "id": "machine",
+   "text": "The machine in the round chamber, a stone dome about 12 px wide centred at (1376, 1056), has no outline here and the floor runs on under it. Nobody can walk through it: it needs its landmark.",
    "for": [
     "decorator",
     "reviewer"
@@ -137,8 +154,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-pillars",
-   "text": "The four squares are solid pillars up to the ceiling, not holes. Their small round bumps are left out.",
    "applies_to": {
     "box": [
      1194,
@@ -147,6 +162,8 @@
      1088
     ]
    },
+   "id": "hall-pillars",
+   "text": "The four squares are solid pillars up to the ceiling, not holes. Their small round bumps are left out.",
    "for": [
     "reviewer"
    ],
@@ -155,8 +172,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-part",
-   "text": "The hall, the chamber behind it and the round chamber are not on the game map, but are walkable floor of this map.",
    "applies_to": {
     "box": [
      1136,
@@ -165,6 +180,8 @@
      1128
     ]
    },
+   "id": "east-part",
+   "text": "The hall, the chamber behind it and the round chamber are not on the game map, but are walkable floor of this map.",
    "for": [
     "decorator",
     "reviewer"
@@ -188,6 +205,22 @@
    },
    "outputs": {
     "drawing.svg": "60493adddd876d0202bee7a443a102b9c15c10ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c9a3f8d2fc745c7d00eb0b95f17cbe8a9c334418",
+    "edges.geojson": "5393718b7fe1be73a1204583d3a8caf5e5850c3e",
+    "features.geojson": "a3e62d8ade5c26a0f78583f37b4aa8bad53d8b28",
+    "frame.json": "f0f0d5d31c2ac30c67c43071507724500ea20b9f",
+    "trim.json": "569ae738b2f80f484a564e6c8b87f35a952afa5e",
+    "walkable.geojson": "83ad1469fc316813cdb0fc115b55cb0e78c3b084"
+   },
+   "outputs": {
+    "drawing.svg": "056dead41b07fe5f075134c0d88eac2c5c435008"
    }
   }
  ]
