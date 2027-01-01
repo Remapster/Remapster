@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "184/3",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -69,6 +69,48 @@
     "J-10": "treads go on without a gap or a double line at x 1216, clean"
    },
    "summary": "The three findings of the zone review are fixed: the stair runs on to the curved ledge, the block in the hall is the square of the game map, and Third Floor has its label. The rest is unchanged and clean. Two low blemishes in the stair chamber stay open for compose."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:29Z",
+   "reviewed": {
+    "decor.svg": "a30bf298f29ec5a604f7b6443cc674d866390dd2",
+    "drawing.svg": "7287b5661d83d49b0e9b607d46af5adf27bb717c",
+    "labels.json": "cbe5bf3fb7666e0165b6a2ac4bcc1fee95e61b3c",
+    "map.svg": "df2df315999e8b46cf28d6a971f6e54987f1ab83"
+   },
+   "coverage": {
+    "F-6": "Left half of the name Middle Delkfutt's Tower over the north-west chamber, small and pale, clear of the wall; the left rail of the warp ramp ends free at an opening, as meant",
+    "G-6": "The warp platform at (853,811) has its name right above its chamber, type door, no arrow; about 3 px free under the f; the platform's line and shadow are right",
+    "F-7": "West bay of the hall, its arcs join, floor whole",
+    "G-7": "Hall open from the north-west chamber to the middle; the right ramp rail ends free as meant",
+    "H-6": "The north channel is closed, filled to its line and joins the hall's wall on both sides; the end of the name stays about 20 px clear of it; its fill has the river colour instead of the pond colour (raised under H-6)",
+    "I-6": "North bay, arcs join, floor whole",
+    "H-7": "Two arcs of the hall meet cleanly, floor whole",
+    "I-7": "Hall floor open to the north-east, the arcs of its south-east side join",
+    "J-6": "North-east chamber, its arc runs on without a break",
+    "J-7": "The corridor opens from the north-east chamber with no line across, both walls join their corners",
+    "I-8": "East bay of the hall, arc and corners join",
+    "J-8": "Round room open to both corridors; only a place of arrival from 157/4, so it rightly has no name (N-02)",
+    "F-8": "The west channel is closed, filled to its line and joins the hall's wall; its fill has the river colour instead of the pond colour (raised under H-6)",
+    "G-8": "Two arcs of the hall's south-west side join, floor whole",
+    "F-9": "Top of the south-west chamber, closed as meant: people come and go by the warp",
+    "G-9": "The south-west channel is filled to its line; it comes close to the round chamber but leaves a clear gap; its fill has the river colour instead of the pond colour (raised under H-6)",
+    "H-8": "The block in the middle is a closed plain square without floor, as the game map has it",
+    "H-9": "The corridor south opens from the hall with no line across, both walls join",
+    "I-9": "The south-east channel is filled to its line and keeps a clear gap to the stair chamber; no shadow on the upper floor any more; its fill has the river colour instead of the pond colour (raised under H-6)",
+    "F-10": "The warp platform at (811,1237) has its name right under its chamber, type door, no arrow, clear of the wall; no leader needed at 40 px",
+    "G-10": "Right half of the name, clear of all lines; the chamber has no way on foot, as meant, and keeps full lines because the warp reaches it",
+    "H-10": "South chamber open to its corridor; the hole in the middle is filled up to its line and rightly has no arrow",
+    "J-9": "The corridor opens into the stair chamber with no line across; upper floor even in tone, F001 is gone",
+    "I-10": "The flight runs on in an even fan to the curved ledge that covers the rest; the free end of the ring now tapers to a point, F002 is gone",
+    "J-10": "The stair starts at the east side with no line across it, treads clear of both walls"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "Middle Delkfutt's Tower now stands beside both warp platforms, small and pale, type door, without an arrow, and the round room at J-8 has no name, as the ticket asks. The rest of the map is clean and every way is open. One low finding: the four channels have the colour of a river, where the style guide now asks for that of a pond."
   }
  ],
  "findings": [
@@ -87,7 +129,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The shadow in the stair chamber lies on the upper floor",
@@ -106,6 +148,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The shadow still lies north of the ring and the curved edge, on the upper floor, and the lower side has none. For compose. By the data of 184/2 the lower side goes down to about 24 yalms at the ledge, so the drop there is larger than the finding says."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen at zoom 5 in I-9, J-9 and I-10: the upper floor north of the ring and of the curved edge is even in tone, the shadow there is gone. The finding allowed for none at all."
     }
    ]
   },
@@ -124,7 +173,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The free end of the ring is cut off square",
@@ -143,6 +192,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The end at (1209, 1234) is still square at full width. For compose."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The free end of the ring at (1209, 1234) now narrows to a point (W-10)."
     }
    ]
   },
@@ -308,6 +364,39 @@
    "title": "the name Third Floor is missing",
    "text": "The game map prints ~Third Floor~ under its title, near (1024, 416). 184/15 has its own, Basement, as a place label at (1024, 416); 184/1, 184/2 and 184/3 have none. Right: \"Third Floor\" in the same type at the same position as Basement on 184/15 (N-03, Z-01).",
    "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    995,
+    739,
+    1065,
+    808
+   ],
+   "ids": [
+    "water.north",
+    "water.west",
+    "water.southwest",
+    "water.southeast"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The four channels have the river colour, not the pond colour",
+   "text": "water.north, water.west, water.southwest and water.southeast are filled with rm-f-water. The brief lists all four under \"Hollows with water\" (deep, 1.9 yalms under the floor), and W-12 (2026-12-31) asks that each hollow of that table is a pond, filled with rm-f-pond. Right: the same four shapes with the class rm-f-pond; outline and place stay as they are. The game map's own fill is a grey-green close to the present colour, so this is a matter of the rule, not of a wrong shape. Also in: F-8, G-9, I-9.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
