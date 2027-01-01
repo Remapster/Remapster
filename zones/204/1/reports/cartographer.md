@@ -1,20 +1,19 @@
 # Report of the cartographer, map 204/1 (Fei'Yin), r0
 
-This run is for a regeneration ticket. It had one remark for me, rubble-ledges, and no findings. The rest of the drawing is as it was.
+This run is for a regeneration ticket. The new remark for me is broken-stairs-ledges; there were no findings. Two lines are new, the rest of the drawing is as it was.
 
-## The remark
+## The remarks
 
-rubble-ledges: done. Three ledge lines, each from wall to wall, where the height map has the edge of the rubble. Walls and floor are unchanged, and no stones are drawn.
+broken-stairs-ledges: done. One ledge line across each broken stair, from side line to side line. The sides, doors, corridors and floor are unchanged, and no rubble is drawn.
 
-| cell | line | place | high side | rubble top to floor (yalm) |
+| cell | line | place | high side | fall (yalm) |
 |---|---|---|---|---|
-| E-8 | ledge-46 | y 1083, x 665 to 679 | north | about 17.2 to 16 |
-| H-7 | ledge-47 | x 979, y 857 to 871 | west | about 17.2 to 16 |
-| H-6 | ledge-48 | x 1043, y 729 to 743 | west | about 17.2 to 16 |
+| K-7 | ledge-49 | x 1350, y 826 to 838 | east | about 1.9 (stops.geojson) |
+| K-9 | ledge-50 | x 1350, y 1146 to 1158 | east | about 1.9 (stops.geojson) |
 
-Right at the foot of the rubble the ground lies at about 15.5, which gives the 1.5 yalms and more of the remark. The line in H-7 stands at x 979, not 980: the edge is there, and so is the corner of the south wall. The ends in H-7 and H-6 are those of the drawn walls, up to 2 px beyond the remark's numbers.
+The height map has the edge at x 1349 to 1351, so the line stands on it. This settles the question broken-stairs of the last run, and that entry is gone from the handoff. The decorator is told where the two one-way arrows to the west go.
 
-The decorator is told where the three one-way arrows go. I looked over the texture of the whole map: no other corridor has rubble across it.
+rubble-ledges: done in the last run and still there: ledge-46 in E-8, ledge-47 in H-7 (at x 979, where the edge and the wall's corner are) and ledge-48 in H-6.
 
 ## Left out on purpose
 
@@ -25,12 +24,11 @@ The decorator is told where the three one-way arrows go. I looked over the textu
 
 ## Unsure
 
-- The broken stairs in the two eastern stair rooms, at (1350, 832) and (1350, 1152). A step is missing there: about 1.5 yalms up in the south and middle, about 0.9 on the north side. stops.geojson calls it a drop with no way back. I drew no ledge, as two exits lie behind these stairs. Somebody should try in the game whether people get up.
-- The preview shows no visible shadow at the foot of the three new ledges. The lines stand where the drop is; the rubble is small.
+- The exits to Cloister of Frost (1417, 832) and to Qu'Bia Arena (1448, 1200) can now only be walked into from outside: nobody gets to them from the halls. That follows from the remark. Whether their labels should say so is for the decorator and the editors.
 - The eighth basin, at (780-811, 844-875): in the data, not on the game map. It is drawn.
 - The west end at (922, 736): closed on the game map, a passage to 204/14 in the brief. It is drawn open.
 - Heights: the halls lie at 16 and 24 yalms, and with the standard tone they look alike. I set nothing.
 
 ## Checks
 
-All 4 exits are reachable, all 3 passages have floor and all 15 doors are open. reach counts a ledge as shut both ways, and still finds no part cut off: every place has another way round. Lint names four stubs, which are the sides of the two stair room doors. The drops still listed are the fountain, the two broken stairs, wall feet, fallen pillars, posts and the part past the southern exit.
+All 15 doors are open and all 3 passages have floor. Two of the 4 exits are reachable from each other; the other two are the ones behind the broken stairs, marked as meant in the handoff. Lint names four stubs, which are the sides of the two stair room doors. The drops still listed are the fountain, the top of the two stairs at x 1363 (trim L0 leaves out the upper steps there, so it is no drop), wall feet, fallen pillars, posts and the part past the southern exit.
