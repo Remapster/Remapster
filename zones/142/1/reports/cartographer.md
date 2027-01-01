@@ -1,29 +1,24 @@
-# Yughott Grotto (142/1), round r0 of the run of 2026-12-27
+# Yughott Grotto (142/1), round r0 of the run of 2026-12-31
 
-There was no feedback and no open finding. The ticket asks to bring the drawing to today's style guide.
+One remark, `ticket-2026-12-31`, and no open finding. Only the east pool changed.
 
-## Changed
-- Eight more rocks have a closed ledge, `ledge-12` to `ledge-19`: near (1322, 885), (1266, 944), (1234, 912), (1173, 970) and (1142, 938) in the great cave, (1494, 726) and (1489, 784) in the north-east cave, (976, 1134) in the middle cave. They are 15 to 20 square yalms and people cannot walk up them. W-05 wants a line there, and W-08 leaves out only what is under 9 square yalms. F002 had said they may stay out because they are small; small outlines are now drawn thinner and stay open.
-- Three pillars, `wall-4`, `wall-6` and `wall-7`, have their size in the data again, 5 px in place of 3, in the wall and in the floor. At 3 px they closed up to dots.
+## ticket-2026-12-31: carried out
+The smaller east pool at J-7, box 1258,902 to 1299,925, is cut out of the floor (a new hole in `floor-5`). I checked first whether it holds:
+- Floor data: a hole of 228 square yalms in the walkable floor, so nobody walks there. I have no terrain numbers of my own; the brief lists the place as a hollow with deep water.
+- Look: in the texture and in the 3D view it has the same dark bed with stone columns as the west pool.
+- Depth, which the remark doubts: the brief gives the bottom as 1.2 yalms under the floor beside it, and 1.1 for the west pool. Its water table gives heights of 11.4 to 11.9 yalms, against about 12.0 for the floor round it, so 0.1 to 0.6 yalm. Either way W-12 asks for water at the bottom, not for a depth.
+- Game map: plain ground. By W-12 the floor data goes before it.
 
-## Checked against the style guide, left as it was
-- Walls and floors: all ground is rock, so all lines are natural and the floor is natural ground. The wall and the floor's edge share their points.
-- Exits: all three are open, with only floor in `context`, about as far as the game map draws it. compose dashes their sides because rock lies over them (E-02); I did not overrule it.
-- Holes and pits: none found. The closed shapes in the floor are rocks and pillars, and the dark patches are pools, so nothing has a hole or pit mark.
-- Labels are the decorator's. Ghelsba Outpost still runs across the pool cave at its starting place (handoff `outpost-label`).
+The hole follows the edge of the walkable floor, simplified to 18 points on whole px. Until the decorator fills it, it shows as a bare paper patch, as the west pool does.
 
-## Moved or left out on purpose
-- Thin rock spurs are closed up a little, so that their two sides read as one line.
-- The dead-end side tunnel east of the pool cave is drawn, 2 to 3 px wider than the data. The game map leaves it out.
-- Traced lines dropped: `wall-tb0e38` (inside the west pool) and `wall-tbc0ef` (bank of the east pool). `wall-tf47fd` is part of `wall-t93346`.
-- The pillar near (1460, 756) has no line: under 9 square yalms, and not on the game map.
+## Left as it was
+- Neither pool has a wall line. S-04 leaves the edges of ponds inside the floor to the decorator, and F002 settled that the east pool gets no ledge.
+- All walls, ledges, exits and other floors.
+- Traced lines still dropped: `wall-tb0e38` (inside the west pool) and `wall-tbc0ef` (bank of the east pool).
 
 ## Checks
-- `lint` and `doors`: nothing found. `reach`: all three exits reachable; the twenty islands are the tops of the rocks, on purpose.
-- `drops`: 12 short drops beside walked floor have no line within 2 yalms, none longer than about 3 yalms. By their positions they lie at the cave walls, the exit tunnels and the bank of the east pool. The tallest, 2.5 yalms near (1176, 949), is at the foot of the rock spur, whose line runs close by.
+`finish` (lint, reach, doors, drops) is clear. `reach` lists the twenty rock tops, which are meant. I looked at the preview of the great cave and of the west pool, not of the whole map again.
 
 ## Unsure
-- East pool, box 1256,900 to 1302,926: left as plain floor, as the game map shows it (M-03). But the texture shows the same dark water as in the west pool, the surveyor calls it a pool, and nobody walks there. If it is to be water, its floor must be cut out first.
-- Whether the editors want all twenty rocks, which the game map leaves out.
-- The dashed sides of the exits: the game map draws them solid.
-- Tone: heights not set, so the caves show almost one colour although the floor climbs about 28 yalms.
+- Edge of the pools: the how-to of W-12 asks for a closed wall line by the cartographer round a hollow with water, and S-04 gives pond edges to the decorator. I kept both pools alike; if W-12 is meant here, both need the line.
+- Rocks in the caves: a rule of 2026-12-30 on the dungeon page wants bare paper inside a free-standing rock from about 10 px across. Here they have floor under the decorator's rock fill (F003). The ticket does not ask for it, so I left them.
