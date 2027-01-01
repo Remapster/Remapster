@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "158/1",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -98,6 +98,47 @@
     "J-10": "east stairs unchanged, treads right by F-08; dashed end wall right by F-07"
    },
    "summary": "The name Tenth Floor now stands where the game map prints it. The step lines on the two spirals and on the short flight to the platform are right: the ground there has real steps. Nothing else changed and nothing new was found."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:08Z",
+   "reviewed": {
+    "decor.svg": "5390f6feecc9e5c3808afd590fbde000eb52ca3a",
+    "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606",
+    "labels.json": "eb9c33a00af89fdefa7f77a09b001a5008ce1c5a",
+    "map.svg": "1b3799b4a62330ce06bbb275f6f6af771aa43198"
+   },
+   "coverage": {
+    "F-6": "The name Middle Delkfutt's Tower stands west of the hall, small and pale, no arrow, about 6 px clear of its wall; platform and steps are whole. The two free ends lint names are the side walls of the steps, open on purpose.",
+    "G-6": "The hall wall is an even round, clean; the steps come down openly into the hall.",
+    "F-7": "Corridor joins the hall openly, both walls meet the ring, clean.",
+    "G-7": "Corridor to the east leaves the hall openly, walls join, clean.",
+    "H-6": "Corridor bend with even walls on both sides, clean.",
+    "I-6": "Corridor opens into the north-east hall, both walls meet the ring, clean.",
+    "H-7": "Three ways meet openly; door _4e0 into the great hall is an opening of its true width.",
+    "I-7": "Walls of the north-east hall and the great hall are even and closed, nothing between them.",
+    "J-6": "North-east hall, its wall an even round without a gap, clean.",
+    "J-7": "Hall opens to the south-east into the corridor, walls join on both sides, clean.",
+    "I-8": "East lobe of the great hall, closed wall without gaps, clean.",
+    "J-8": "East side hall open to the north; in the south door _4e5 is an opening of its true width.",
+    "F-8": "West side hall open to the north; door _4e4 in the south is an opening of its true width.",
+    "G-8": "West lobe of the great hall, closed wall, clean.",
+    "F-9": "The dashes of stair-west-goes-on run from the end of the inner wall at (813,1216) to (822,1200), pale and thin; the way in from the corridor stays open. wall-td055c ends at (832,1197) on purpose, where the inner floor is open to the corridor.",
+    "G-9": "Treads of the west stairs fan evenly between the two walls; great hall wall clean.",
+    "H-8": "Lift platform is a plain ring with Elevator under it, clear of all lines. Doors _4e2 and _4e3 are the lift in the floor, so no opening is due; the drops measured here are the shaft under the hall floor.",
+    "H-9": "South lobe of the great hall, closed wall, clean.",
+    "I-9": "The basin has its neck and wider end, filled to the line, but in the colour of sea and rivers where W-12 and S-03 ask for the pond colour: raised. East stairs clean.",
+    "F-10": "Last treads of the west stairs end at y 1216 without a line across, and the new dashes carry on from there. The dashed wall-16 is the end wall of the lower floor under the stairs.",
+    "G-10": "Treads even between both walls, clean.",
+    "J-9": "Corridor runs openly into the east stairs; treads at the mouth belong to the upper flight, as settled in F001. No dashes here: the inner rim is a closed wall.",
+    "I-10": "Treads even between both walls, clean.",
+    "J-10": "Treads even; the dashed wall-20 is the end wall of the lower floor under the stairs."
+   },
+   "remarks": {
+    "decorator:west-stairs-go-on": "followed: stair-west-goes-on is a dashed arc along the inner rim, radius 19 round (832,1216), from (813,1216) to (822,1200), on in the same turn; the outer rim has none"
+   },
+   "summary": "Both points of the ticket are carried out: the west stairs have their dashes, and the platform in the north-west hall has the name Middle Delkfutt's Tower beside it. All ways are open and the map reads well. One blemish: the basin in I-9 has the colour of rivers and sea, not that of ponds."
   }
  ],
  "findings": [
@@ -342,6 +383,36 @@
    "title": "Step lines on smooth ramps",
    "text": "The two round ramps in the south have step lines all the way round. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out the lines numbered stair-west-1 to -36, stair-east-1 to -48 and, on the short slope up to the platform in the north-west hall, stair-warp-1 to -4. Also in: G-9, I-9, J-9, F-6.",
    "status": "accepted"
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "I-9/b2",
+   "box": [
+    1110,
+    1108,
+    1176,
+    1176
+   ],
+   "ids": [
+    "water-alcove"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The basin has the colour of rivers, not of ponds",
+   "text": "water-alcove has the class rm-f-water, the grey-green of sea, lakes and rivers. The brief lists this basin under \"Hollows with water\" (I-9, deep, 8.6 yalms under the floor beside it), and W-12 of 2026-12-31 says each hollow of that table is a pond, filled with rm-f-pond; S-03 has the same two colours. Right: the class rm-f-pond on water-alcove. Its shape is right and stays, and it needs no edge of its own, as the walls already run round it.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

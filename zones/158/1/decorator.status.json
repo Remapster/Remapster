@@ -56,12 +56,34 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6526a468fdd78a7acdadf9326062fab406071725",
+    "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606",
+    "edges.geojson": "6766903d13030efe35e43312cfcad2510936f5f1",
+    "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+    "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+    "trim.json": "96dd74d160c5831baa59394be15fb5e9ee593be8",
+    "walkable.geojson": "6a1ff067e02744460589d5a9f6b3b471cfe2cd09"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "spiral-stairs",
-   "text": "The two spiral ways the brief calls ramps are stairs, and so is the short way up to the platform in the north-west hall: mg view shows the risers and treads from eye height, for example --at 866,1236 --yaw 215 --pitch -8 --height 150.6 (see the answer to F005). They are drawn as fanned treads, fewer than in the game. The west flight is level from the corridor to x 832, so it has no treads there. The east one has them all the way round, also at the corridor's open mouth: those belong to its last part, about 14 yalms over the level foot the corridor runs onto.",
    "applies_to": {
     "box": [
      772,
@@ -70,6 +92,8 @@
      1276
     ]
    },
+   "id": "spiral-stairs",
+   "text": "The two spiral ways the brief calls ramps are stairs, and so is the short way up to the platform in the north-west hall: mg view shows the risers and treads from eye height, for example --at 866,1236 --yaw 215 --pitch -8 --height 150.6 (see the answer to F005). They are drawn as fanned treads, fewer than in the game. The west flight is level from the corridor to x 832, so it has no treads there. The east one has them all the way round, also at the corridor's open mouth: those belong to its last part, about 14 yalms over the level foot the corridor runs onto.",
    "for": [
     "cartographer",
     "reviewer"
@@ -79,8 +103,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tower-outline",
-   "text": "The large scalloped line round the floor is the tower's outline, traced from the game map. The data has no wall there, so its place is the game map's: its middle is at about (1018, 1014), not on the lift at (1024, 1024). It is paler, as nobody gets there.",
    "applies_to": {
     "box": [
      484,
@@ -89,6 +111,8 @@
      1550
     ]
    },
+   "id": "tower-outline",
+   "text": "The large scalloped line round the floor is the tower's outline, traced from the game map. The data has no wall there, so its place is the game map's: its middle is at about (1018, 1014), not on the lift at (1024, 1024). It is paler, as nobody gets there.",
    "for": [
     "reviewer"
    ],
@@ -97,8 +121,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-passage-labels",
-   "text": "The passages to map 158/2 have no label or arrow, on purpose: the style guide lets nothing on a map say which map a passage leads to (E-04), and links to other maps are not built yet (P-01).",
    "applies_to": {
     "box": [
      772,
@@ -107,6 +129,8 @@
      1276
     ]
    },
+   "id": "no-passage-labels",
+   "text": "The passages to map 158/2 have no label or arrow, on purpose: the style guide lets nothing on a map say which map a passage leads to (E-04), and links to other maps are not built yet (P-01).",
    "for": [
     "cartographer",
     "reviewer"
@@ -116,8 +140,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "alcove-water",
-   "text": "The basin is filled as water and follows the outline with the neck (F003). The game map fills it grey-green and the data flags it as water at 140.2. In 3D its bottom looks like shaded stone, so an editor may judge it dry; it then needs a floor.",
    "applies_to": {
     "box": [
      1110,
@@ -126,6 +148,8 @@
      1176
     ]
    },
+   "id": "alcove-water",
+   "text": "The basin is filled as water and follows the outline with the neck (F003). The game map fills it grey-green and the data flags it as water at 140.2. In 3D its bottom looks like shaded stone, so an editor may judge it dry; it then needs a floor.",
    "for": [
     "cartographer",
     "reviewer"
@@ -135,8 +159,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-pocket",
-   "text": "A known difference: the game map carries the hall's north-west wall round a shallow bay out to about (968, 1008) and (1012, 966), where the floorplan cuts straight past it. The data shows a hole down to the shaft's rock there, about 14 yalms lower.",
    "applies_to": {
     "box": [
      966,
@@ -145,12 +167,51 @@
      1036
     ]
    },
+   "id": "hall-pocket",
+   "text": "A known difference: the game map carries the hall's north-west wall round a shallow bay out to about (968, 1008) and (1012, 966), where the floorplan cuts straight past it. The data shows a hole down to the shaft's rock there, about 14 yalms lower.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     770,
+     1155,
+     895,
+     1280
+    ]
+   },
+   "id": "west-stairs-dashes",
+   "text": "The pale dashes on the inner rim of the south-west spiral, from (813,1216) to (822,1200), are the remark west-stairs-go-on: they show that the steps go on to 158/2. The outer rim has none, as the remark says. The south-east spiral has none either: its inner rim is a closed wall all the way round, so dashes there would lie on that wall, and the remark names the west only.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     595,
+     770,
+     845,
+     845
+    ]
+   },
+   "id": "warp-name",
+   "text": "The platform in the north-west hall is a teleport to Middle Delkfutt's Tower (157), so that name stands beside it, type door, without an arrow (N-02). The platform's middle is (811,811) in the drawing and the brief, not (795,790) as the ticket has it. The name stands outside the hall because it does not fit inside, and on two lines to stay clear of the walls.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -203,6 +264,42 @@
    "outputs": {
     "decor.svg": "8fcb57865b080abc78fc65c7a6e3fc0b43a61c94",
     "labels.json": "b779739208da4e4700b9bea7df24a4ef4b8efa92"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6526a468fdd78a7acdadf9326062fab406071725",
+    "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606",
+    "edges.geojson": "6766903d13030efe35e43312cfcad2510936f5f1",
+    "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+    "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+    "trim.json": "96dd74d160c5831baa59394be15fb5e9ee593be8",
+    "walkable.geojson": "6a1ff067e02744460589d5a9f6b3b471cfe2cd09"
+   },
+   "outputs": {
+    "decor.svg": "8fcb57865b080abc78fc65c7a6e3fc0b43a61c94",
+    "labels.json": "0666fd9865fe12bed14f0ce5205e1c461a4603a6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6526a468fdd78a7acdadf9326062fab406071725",
+    "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606",
+    "edges.geojson": "6766903d13030efe35e43312cfcad2510936f5f1",
+    "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+    "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+    "trim.json": "96dd74d160c5831baa59394be15fb5e9ee593be8",
+    "walkable.geojson": "6a1ff067e02744460589d5a9f6b3b471cfe2cd09"
+   },
+   "outputs": {
+    "decor.svg": "5390f6feecc9e5c3808afd590fbde000eb52ca3a",
+    "labels.json": "eb9c33a00af89fdefa7f77a09b001a5008ce1c5a"
    }
   }
  ]
