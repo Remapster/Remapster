@@ -1,11 +1,13 @@
-# La'Loff Amphitheater (180/102), decorator, r0
+# La'Loff Amphitheater (180/102), decorator, r0 of the regeneration ticket
 
-There were no remarks and no findings. This map has no game map, so everything follows the texture map, the height map and the 3D views.
+There were no remarks and no open findings for the decorator. The ticket's remark (ticket-2026-12-31) is the cartographer's: the corridor's walls are now straight. This map has no game map, so everything follows the texture map and the height map.
 
-## Drawn
+## Changed
+- Corridor, F-9: both flights of steps now run from wall to wall on the straightened walls. The west flight has seven lines like the east one; the seventh was left out before because it ran along a pier that is no longer drawn. Its first line moved 2 px west, onto the first real step edge.
+
+## Kept as it was
 - Arena: the twelve-sided edge of the stage, its two low rails, and the steps between them.
-- Corridor: the two flights of steps on either side of the arch in F-9.
-- Exit label "Ru'Aun Gardens", moved to the stone door at the west end and wrapped to two lines. On one line it does not fit between the arrow and the frame.
+- Exit label "Ru'Aun Gardens" at the stone door at the west end, on two lines. The door did not change.
 
 ## Left out
 - Water: the data has none.
