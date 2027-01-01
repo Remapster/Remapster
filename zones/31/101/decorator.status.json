@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -21,12 +21,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "a06f285464f0ea281ef9d06a38ab16fee43dbb15",
+    "edges.geojson": "de42c5c80d1592681f456197a32266852984de13",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "b2e47cf4a1d756dc701a8701304595afadce689c",
+    "trim.json": "4a8ef331498109ee542b56f6f5b20bb16e59fee5",
+    "walkable.geojson": "50dc343c989ccd3220ee82d001b738d3e351e798"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-wood-round-arena",
-   "meant": true,
    "applies_to": {
     "box": [
      877,
@@ -35,6 +47,8 @@
      1290
     ]
    },
+   "id": "no-wood-round-arena",
+   "meant": true,
    "text": "Remark wood-round-the-arena: no wood is drawn, on purpose. The 3D views from the disc, in eight directions, show the gap and bare rock faces all round it. Trees and bushes stand only on top of the cliffs and high rock pillars, so rock and the gap stop people, not a wood. The remark asks for nothing in that case, and T-06 holds.",
    "for": [
     "reviewer"
@@ -44,7 +58,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "terrace-conifer",
    "applies_to": {
     "box": [
      872,
@@ -53,6 +66,7 @@
      1084
     ]
    },
+   "id": "terrace-conifer",
    "text": "One tall conifer stands on the east end of the west terrace and shows from the disc. It is left out, as T-06 keeps scenery to what a game map draws and this map has none. If it is wanted as a landmark, it is one conifer stencil.",
    "for": [
     "reviewer"
@@ -62,7 +76,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "cave-steps",
    "applies_to": {
     "box": [
      1277,
@@ -71,6 +84,7 @@
      1042
     ]
    },
+   "id": "cave-steps",
    "text": "The way from the disc to the lower cave is a few broad, uneven stone slabs. The stair lines keep the spacing of F-08, so there are more lines than slabs.",
    "for": [
     "reviewer"
@@ -82,6 +96,24 @@
   {
    "id": "no-labels",
    "text": "No labels on purpose: the brief lists no exit, and neither a game map nor the data here names a place.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cleft-ledges",
+   "applies_to": {
+    "box": [
+     738,
+     822,
+     790,
+     1207
+    ]
+   },
+   "text": "The four ledges in the side clefts of the west terrace (ledge-9 to ledge-12, ticket-2026-12-31, F001) are in the floorplan and lie on the height steps of heightmap.arena. They get no red arrow: nobody is known to reach the clefts, and stops.geojson lists no drop.",
    "for": [
     "reviewer"
    ],
