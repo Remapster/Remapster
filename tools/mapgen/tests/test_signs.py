@@ -198,15 +198,11 @@ class Step(Case):
         self.step({'signs': {SIGN('a'): {'number_at': [1100, 40]}}})                      # by hand it stands elsewhere
         self.assertNotIn('still covers', self.line)
 
-    def test_the_number_of_a_sign_moved_by_hand_is_placed_where_the_sign_stands_now(self):
-        """125/0 z3hu: what is in the way at the step's own place pushed the number off the middle at the other."""
-        free = self.step()['generated']['signs'][SIGN('a')]
-        x, y = (v / 4 for v in free['number_at'])
-        self.draw(decor=f'<g id="decorations"><path id="rock" class="rm-m-wall" d="M{x - 3},{y - 1} L{x + 9},{y - 1}"/></g>')
-        self.assertNotEqual(self.step()['generated']['signs'][SIGN('a')]['number_at'], free['number_at'])
-        self.step({'signs': {SIGN('a'): {'at': [1700, 1200], 'turn': 90}}})
-        got = S.standing(self.b, self.repo.root).signs[SIGN('a')]
-        np.testing.assert_allclose(got['number_at'], [1700, 1200 + S.OUT], atol=1)
+    def test_a_sign_moved_by_hand_leaves_the_place_of_the_step_as_it_was(self):
+        """Automatic again in the editor takes the step's own place back without a new run of it."""
+        was = self.step()['generated']['signs'][SIGN('a')]
+        self.assertEqual(self.step({'signs': {SIGN('a'): {'at': [1700, 1200], 'turn': 90}}})['generated']['signs'][SIGN('a')], was)
+        np.testing.assert_allclose(S.standing(self.b, self.repo.root).signs[SIGN('a')]['number_at'], [1700, 1200 + np.hypot(*np.subtract(was['number_at'], was['at']))], atol=1)
 
     def test_a_mirrored_symbol_takes_its_own_box(self):
         self.draw(decor='<g id="decorations"><use id="bush" href="#rm-bush-1" x="100" y="150" width="20" height="8" transform="translate(220 0) scale(-1 1)"/></g>')

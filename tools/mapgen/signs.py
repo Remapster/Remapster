@@ -381,26 +381,6 @@ def number_place(sign, taken, others=()):
     return [round(best[1]), round(best[2])]
 
 
-def put_numbers(doc, here, shape, bundle, repo='.'):
-    """`number_at` of the signs of `doc` that have an `n` and none yet. A sign moved by hand takes its number along, so the place is looked for
-    where it stands now and written as it is from the step's own place."""
-    signs, hand = doc['generated']['signs'], doc['by_hand'].get('signs') or {}
-    stand = Standing(doc, bundle, repo).signs
-    full = fine([*here, *(shapely.affinity.scale(bracket_box(s, shape), .25, .25, origin=(0, 0)) for s in stand.values())])
-    for i, s in stand.items():                                          # what has no number yet holds no place
-        if 'number_at' not in signs[i] and 'number_at' not in hand.get(i, {}):
-            s.pop('number_at', None)
-    for i, s in signs.items():
-        if 'n' not in s or 'number_at' in s:
-            continue
-        now = {**s, **{k: v for k, v in hand.get(i, {}).items() if k in ('at', 'turn', 'width')}}
-        x, y = number_place(now, full, [o for j, o in stand.items() if j != i])
-        if i in stand and 'number_at' not in hand.get(i, {}):
-            stand[i]['number_at'] = [x, y]
-        a, dx, dy = math.radians(s['turn'] - now['turn']), x - now['at'][0], y - now['at'][1]
-        s['number_at'] = [round(s['at'][0] + dx * math.cos(a) - dy * math.sin(a)), round(s['at'][1] + dx * math.sin(a) + dy * math.cos(a))]
-
-
 def numbers_on_something(signs, taken, shape):
     """The ids of the brackets whose number lies on a line, a symbol, a name, a bracket or another number, as `signs` stand on the map (Standing)."""
     mask = fine([*taken, *(shapely.affinity.scale(bracket_box(s, shape), .25, .25, origin=(0, 0)) for s in signs.values())])
@@ -686,10 +666,11 @@ def work_out(bundle, repo='.', hand=None, legend=True):
         told += doubts
         got['zones'] = {str(z): {'colour': c} for z, c in coloured(zones).items()} if doors is None else {str(z): {} for z in zones}
         brackets = [shapely.affinity.scale(bracket_box(s, shape), .25, .25, origin=(0, 0)) for s in got['signs'].values()]
+        full = fine([*here, *brackets])
         for i, s in got['signs'].items():
             if i in numbers:
                 s['n'] = numbers[i]
-        put_numbers(doc, here, shape, bundle, repo)
+                s['number_at'] = s.get('number_at') or number_place(s, full, [o for o in got['signs'].values() if o is not s])
         stand = Standing(doc, bundle, repo).signs
         told += [f'{i.removeprefix(MN.EXIT)}: its number still covers something, at {[round(v) for v in stand[i]["number_at"]]}' for i in numbers_on_something(stand, here, shape)]
         solid += [*brackets, *(Point(s['number_at'][0] / 4, s['number_at'][1] / 4).buffer(4) for s in got['signs'].values() if 'number_at' in s)]
