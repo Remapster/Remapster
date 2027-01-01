@@ -198,6 +198,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The bare edge is gone, but not by reaching farther east: I tried three such shapes, and each made the edge longer or stronger in the preview, as the fade is still strong near the end of the coast line. Instead coast.east now goes on along the real shore of the zone's geometry, from (1359,926) round a knoll to (1384,1008), and the sea ends at that line (S-04). At the new free end the colour has nearly faded out. The old part of the line is unchanged. The game map does not print the added part.",
+     "changed": [
+      "water.sea",
+      "coast.east"
+     ]
     }
    ]
   }
