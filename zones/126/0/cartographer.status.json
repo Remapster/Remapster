@@ -66,6 +66,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-31",
+   "what": "pending: the ends of ledge-6 and of the west cave's short arm moved by hand to fit Delkfutt's Tower, as the remark tower-hand-trace asks"
   }
  ],
  "handoff": [
@@ -135,13 +140,13 @@
     ]
    },
    "id": "tower-surroundings",
-   "text": "Delkfutt's Tower is a landmark still to be added at about (731, 768), radius 43. The context floor from (792, 768) runs on under its edge. The faint cliff lines north and south of it end on the tower's circle, at (754, 732) and (754, 804) (F007). The game map also has a lobe west of the tower: it is left out, because the west cave runs there and the data has no such ground.",
+   "text": "Delkfutt's Tower is a landmark on top of the drawing, traced from Spalose's hand-drawn tower (remark tower-hand-trace). The context floor from (792, 768) runs on under its edge. The faint cliff line north of it, ledge-5, runs on under the tower to (754, 732). The one south of it, ledge-6, ends on the corner of its foot at (767, 800). The west cave's short arm ends at x 689, 2 px before its floor in the data, so that it stays clear of the tower. The game map also has a lobe west of the tower: it is left out, because the west cave runs there and the data has no such ground.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
-   "by": "cartographer",
+   "by": "remy",
    "at": "2026-12-31"
   },
   {
@@ -359,6 +364,22 @@
    },
    "outputs": {
     "drawing.svg": "5a03b466af03c780e4936f423840a3e3ed4691a0"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-31",
+   "what": "the ends of ledge-6 and of the west cave's short arm moved by hand to fit Delkfutt's Tower, as the remark tower-hand-trace asks",
+   "inputs": {
+    "cartographer.feedback.json": "af9facb5d82017d9abd6f37a2d5bf4ccd6ba9cf6",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   },
+   "outputs": {
+    "drawing.svg": "42050b670bb58c679c9e8785099793f1b99926ac"
    }
   }
  ]

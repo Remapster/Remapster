@@ -67,6 +67,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-31",
+   "what": "pending: Delkfutt's Tower, traced by hand on 126/0, brought in from there"
   }
  ],
  "handoff": [
@@ -195,6 +200,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "tower-hand-trace",
+   "applies_to": {
+    "box": [
+     680,
+     626,
+     776,
+     802
+    ]
+   },
+   "text": "Delkfutt's Tower is a trace of Spalose's hand-drawn tower, as on the original 126/0, by Akaden's wish of 2026-12-31 (its remark tower-hand-trace). It hides a piece of the north-west cave from about x 702 to 757 on purpose, and the paper shape delkfutts-tower-back hides the cave's dashed lines between the spires.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "remy",
+   "at": "2026-12-31",
+   "meant": true
   }
  ],
  "pending": [
@@ -282,6 +306,24 @@
    },
    "outputs": {
     "decor.svg": "0a3a59c6a6620dadef162d08feaee07ed29d45d4",
+    "labels.json": "70acf04ce9fa74ec1d6c30342099987034c8fdc9"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-31",
+   "what": "Delkfutt's Tower, traced by hand on 126/0, brought in from there",
+   "inputs": {
+    "decorator.feedback.json": "18a6c251521c148ab45ebf8373e5142fd3a3937e",
+    "drawing.svg": "8250f743d59bc16fc211640a23f90a186025fad0",
+    "edges.geojson": "4cd437451cc74198b4e2223cbbfc83ee60c8f4b4",
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "b3c58f126e6f182986081e5175a84c857ec6db9d",
+    "trim.json": "06fc27bc2eb3b65430db238f6cb550f0a86cb4c9",
+    "walkable.geojson": "773bf2e10174ee69bc59b1c8febb3fae28a3cc6d"
+   },
+   "outputs": {
+    "decor.svg": "005c4ad91546be8bf0d73baba5bfc74f27c24906",
     "labels.json": "70acf04ce9fa74ec1d6c30342099987034c8fdc9"
    }
   }

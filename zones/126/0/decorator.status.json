@@ -104,26 +104,32 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-31",
+   "what": "pending: Delkfutt's Tower traced by hand from Spalose's hand-drawn tower, as the remark tower-hand-trace asks"
   }
  ],
  "handoff": [
   {
    "applies_to": {
     "box": [
-     688,
-     692,
-     774,
-     809
+     680,
+     626,
+     776,
+     802
     ]
    },
-   "id": "tower-shorter",
-   "text": "Delkfutt's Tower is drawn from the front by the remark tower-front-view: shorter than on the game map, so that it hides nothing of the north-west cave. It covers the end of the way in and the ends of ledge-5 and ledge-6 on purpose. In F007 these two ledges ended on the old circle; the tower that stood there is gone and its outline now lies over both ends.",
+   "id": "tower-hand-trace",
+   "text": "Delkfutt's Tower is a trace of Spalose's hand-drawn tower, by Akaden's wish (remark tower-hand-trace), so it differs from the game map on purpose. It hides a piece of the north-west cave from about x 702 to 757 (F-06, an exception for this map): the cave goes in behind it and comes out on the other side. The paper shape delkfutts-tower-back hides the cave's dashed lines between the spires. The tower also covers the end of the way in and the end of ledge-5. Ledge-6 ends on the corner of its foot, and the exit arrow starts 5 px further west than before, clear of the foot.",
    "for": [
     "reviewer"
    ],
    "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
+   "by": "remy",
+   "at": "2026-12-31",
+   "meant": true
   },
   {
    "applies_to": {
@@ -171,7 +177,7 @@
     ]
    },
    "id": "tower-labels",
-   "text": "Known departures from the label rules. Lower Delkfutt's Tower stands in three lines under its arrow, with the grid line y 832 in the gap between its first and second line: the land there is too narrow for two lines, and too low for three in one row. Delkfutt's Tower stands north of the cave, and its leader crosses both dashed sides of the cave and goes in between two spires. Nothing stands between Behemoth's Dominion and its arrow (F002).",
+   "text": "Known departures from the label rules. Lower Delkfutt's Tower stands in three lines under its arrow, with the grid line y 832 in the gap between its first and second line: the land there is too narrow for two lines, and too low for three in one row. Delkfutt's Tower stands north of the cave, and its leader ends at the tip of the left spire, not inside the tower, as the remark tower-hand-trace asks. Nothing stands between Behemoth's Dominion and its arrow (F002).",
    "for": [
     "reviewer"
    ],
@@ -387,6 +393,24 @@
    "outputs": {
     "decor.svg": "8e41a87e83fcb2861be0d25b0ce4d872d528ef0b",
     "labels.json": "a7e7e1b333f1ecc2d0329a55868f0a71a3bad3f1"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-31",
+   "what": "Delkfutt's Tower traced by hand from Spalose's hand-drawn tower, as the remark tower-hand-trace asks",
+   "inputs": {
+    "decorator.feedback.json": "3d8ff9b92af89b0f760c5e4ed56585ac81e084ac",
+    "drawing.svg": "42050b670bb58c679c9e8785099793f1b99926ac",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   },
+   "outputs": {
+    "decor.svg": "1a6bae632a1c94f1b91f65cec702169c755bfc30",
+    "labels.json": "00d5eb04bea9cac36f7492173e7bdd7279658207"
    }
   }
  ]
