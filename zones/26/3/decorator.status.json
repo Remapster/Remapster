@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e9ea31c374d5b60f5ce26fd8f2da21f1cb7f0e04",
+    "drawing.svg": "97abaf3ea59382886593f81d2a6110bc736a1082",
+    "edges.geojson": "73191e3527823e400bd93526a1ab76a698db32d1",
+    "features.geojson": "d0d093f420bbbab2700eee247ec77bb38cc3770a",
+    "frame.json": "2a1e875e0805e36b4f297fe63499c5a7266f6ae7",
+    "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91",
+    "walkable.geojson": "eda2d9803c2c3fe5324b8b8a5402c36cd288b34e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "south-exit-label",
-   "text": "The arrow and name for Sealion's Den stand at the south end of the tunnel, where the drawn way ends, not at the zone line at v 1158. The game map prints no name for this exit; the text comes from exits.json.",
    "applies_to": {
     "box": [
      900,
@@ -34,6 +51,8 @@
      1450
     ]
    },
+   "id": "south-exit-label",
+   "text": "The arrow and name for Sealion's Den stand at the south end of the tunnel, where the drawn way ends, not at the zone line at v 1158. The game map prints no name for this exit; the text comes from exits.json.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +61,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "plank-deck-plain",
-   "text": "The planks of the west ramp have no lines on purpose: lines across the climb would read as stairs, and the game map draws none there.",
    "applies_to": {
     "box": [
      960,
@@ -52,6 +69,8 @@
      1038
     ]
    },
+   "id": "plank-deck-plain",
+   "text": "The planks of the west ramp have no lines on purpose: lines across the climb would read as stairs, and the game map draws none there.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "north-door-line",
-   "text": "The game map draws a faint line across the north tunnel at the door _0q1. It is left out: the opening is the door (R-03 has no door symbols).",
    "applies_to": {
     "box": [
      1100,
@@ -70,12 +87,32 @@
      886
     ]
    },
+   "id": "north-door-line",
+   "text": "The game map draws a faint line across the north tunnel at the door _0q1. It is left out: the opening is the door (R-03 has no door symbols).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1006,
+     1088,
+     1262,
+     1140
+    ]
+   },
+   "id": "dynamis-label",
+   "text": "\"Dynamis - Tavnazia\" follows the remark dynamis-name. It stands on the paper east of the tunnel, because the tunnel is only about 26 px wide. It has no leader: the text starts about 14 px from the place it names. The game map prints no name there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -94,6 +131,24 @@
    "outputs": {
     "decor.svg": "7d903da6c21897375bef1f00dbbddbf36ccd60dc",
     "labels.json": "b2220c97dcccb5e1339a9cd924d38a1b47d992a6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e9ea31c374d5b60f5ce26fd8f2da21f1cb7f0e04",
+    "drawing.svg": "97abaf3ea59382886593f81d2a6110bc736a1082",
+    "edges.geojson": "73191e3527823e400bd93526a1ab76a698db32d1",
+    "features.geojson": "d0d093f420bbbab2700eee247ec77bb38cc3770a",
+    "frame.json": "2a1e875e0805e36b4f297fe63499c5a7266f6ae7",
+    "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91",
+    "walkable.geojson": "eda2d9803c2c3fe5324b8b8a5402c36cd288b34e"
+   },
+   "outputs": {
+    "decor.svg": "7d903da6c21897375bef1f00dbbddbf36ccd60dc",
+    "labels.json": "225ea1b65f71469ecb316b8076e1c22d175d42e1"
    }
   }
  ]
