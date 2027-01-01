@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "5bf6e0f6c13a5c3e87f54b673e0279015bdae29a",
+    "edges.geojson": "79302c1ae61ee1f9259c558cb3fca2d9c7580526",
+    "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+    "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+    "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced",
+    "walkable.geojson": "91edc66c281ad3d16852b1b6faeeea1774cf3ee4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -326,6 +344,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     783,
+     995,
+     1010,
+     1052
+    ]
+   },
+   "id": "hall-ledges-west",
+   "text": "ledge-41 and ledge-42 are rock steps about 2 yalm high (F008). Their inner ends stop in the open on purpose: past them the floor climbs evenly, and people walk round. No red arrow is needed.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1039,
+     911,
+     1244,
+     992
+    ]
+   },
+   "id": "hall-ledges-east",
+   "text": "ledge-43 and ledge-44 are rock steps about 2 yalm high (F008). ledge-44 stops in the open on purpose, where the floor climbs evenly. ledge-43 ends on the standing rock, as the drop runs right up to it; the way up goes round the east side of the rock, between it and the basin. Keep that narrow way clear. No red arrow is needed.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -373,6 +429,22 @@
    },
    "outputs": {
     "drawing.svg": "f8aad579ee6836390dec838997911a3368422924"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "5bf6e0f6c13a5c3e87f54b673e0279015bdae29a",
+    "edges.geojson": "79302c1ae61ee1f9259c558cb3fca2d9c7580526",
+    "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+    "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+    "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced",
+    "walkable.geojson": "91edc66c281ad3d16852b1b6faeeea1774cf3ee4"
+   },
+   "outputs": {
+    "drawing.svg": "e920672a2baac5b1f5081bdcfb093466d6348d0c"
    }
   }
  ]

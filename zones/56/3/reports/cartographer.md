@@ -1,8 +1,13 @@
-# Map 56/3 Periqia, regeneration run, round r0
+# Map 56/3 Periqia, regeneration run, round r1
 
 ## Feedback
 
-- **ticket-2026-12-31** (done): data-unreached is off ledge-t8a7b4, the line of the deck without stairs at (1103,1253), so it is as strong as the lines of the decks beside it. This takes back what F003 of the last run asked for. The handoff entry store-decks says so too. Nothing else in the drawing changed.
+- **ticket-2026-12-31** (done): data-unreached is off ledge-t8a7b4, the line of the deck without stairs at (1103,1253), so it is as strong as the lines of the decks beside it. This takes back what F003 of the last run asked for. The handoff entry store-decks says so too. The ticket changed nothing else.
+
+## Findings
+
+- **F008** (fixed): Four natural ledges, one along each step, each starting on the outer wall: ledge-41 (785,1043) to (813,1050), ledge-42 (1007,1008) to (979,997), ledge-43 (1041,979) to (1060,985), ledge-44 (1235,913) to (1242,941). The floor is unchanged. Three end in the open, where the heights turn to an even slope. One differs from the finding: ledge-43 ends on the standing rock wall-t7109d, not in the open at (1058,982). At x 1056 the ground is still 4.5 yalm below and 6.7 above, right beside the rock, so an open end would show a gap of 2 px where nobody gets up. The way up there goes round the east side of the rock, between it and the basin; it is open in the preview, and svgq reach finds nothing cut off.
+- **F009** (fixed): floor-15 and floor-14 have data-covered="yes". In the preview both ways past have dashed sides that fade out. No shape changed.
 
 ## Findings of the last run
 
@@ -23,3 +28,4 @@
 
 - The main floor of the tone is set to 18.33, though F001 asked to keep it. The colour of the main floor is the same.
 - The standing rocks, the columns and the cliffs in the round chambers are not on the game map. They are drawn because people walk round them.
+- The way between the standing rock and the basin at (1080,979) is drawn about 7 px wide from line to line. In the lowest trim the rock is narrower at its foot, so the real way is wider. The rock's outline is left as it was.
