@@ -98,6 +98,44 @@
     "whole": "beside the original, the game map, the texture and the floor: no further way, wall, road or water differs. All four exit arrows point out of their ways and each name is the nearest to its tip. Only the shut gates are missing"
    },
    "summary": "The new parts of this zone are in place and the rest is as on the original. What the ticket asks for is not drawn yet: the four gates on the ways to the exits stand shut in the game and still look open on the map."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T04:41Z",
+   "reviewed": {
+    "decor.svg": "11f6a4979f4426e8bc5c57369f20addfb4acd00f",
+    "drawing.svg": "0f868092cae8a200134658821672497e40d8c66c",
+    "labels.json": "c7d2377bb8c242a71aab85fa40c8a96bcb19eaf2",
+    "map.svg": "e14c85df32fdfd01382305349110f0b2c87b7654"
+   },
+   "coverage": {
+    "K-4": "two thin lines now close the gap of gate.rolanberry from block to block; walls and floor go on through, the rest is as before",
+    "J-5": "wall-3 is clean and closed, nothing changed",
+    "K-5": "road, rocks and walls as before, all clean",
+    "L-4": "the exit way fades out and its arrow starts past it, clear of lines",
+    "L-5": "wall-2 is one clean line, nothing changed",
+    "J-9": "road, rocks and walls as before, clean",
+    "K-9": "both ways at the south side stay open, road clean",
+    "J-10": "way to K-10 open, shore meets wall-9; unchanged",
+    "K-10": "two thin lines close the gap of gate.beadeaux; the loop of ways north of it is open and unchanged",
+    "L-9": "the narrow way bends through open and clean, unchanged",
+    "L-10": "east edge of the bay is one clean wall, unchanged",
+    "F-10": "roads, rocks and walls as before, clean",
+    "G-10": "road end and wall-8 as before, clean",
+    "F-11": "bay, its road and the fading way past the exit as before",
+    "G-11": "two thin lines close the gap of gate.grauberg-west; the way south of it goes on as before",
+    "H-10": "road and walls as before, clean",
+    "I-10": "road clear of the walls, shore of Hexmarsh as before",
+    "H-11": "two thin lines close the gap of gate.grauberg-east; walls and floor go on south of it",
+    "I-11": "way from the shore to the gate open, wall-9 meets the shore; unchanged",
+    "J-11": "Hexmarsh closed by its wall, name clear of it; unchanged",
+    "K-11": "the bend south of gate.beadeaux goes on with walls and floor, unchanged",
+    "L-11": "exit way fades out, its arrow starts past it, clear of lines",
+    "H-12": "way past the exit bends east and fades as before",
+    "I-12": "arrow south stands clear below the fading way, unchanged"
+   },
+   "summary": "The four gates on the ways to the exits now read as shut: two thin lines cross each gap from block to block, as the ticket and R-03 ask. Blocks, walls and floor are as before, and nothing new was found."
   }
  ],
  "findings": [
@@ -216,7 +254,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The four shut gates look like open gaps",
@@ -241,6 +279,13 @@
       "gate.grauberg-east-shut",
       "gate.beadeaux-shut"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "at zoom 16 each of the four gaps has two straight ink lines 1.5 px thick, 2.5 px apart, touching both blocks and sticking out past neither; the space between is plain and walls and floor go on through"
     }
    ]
   }
