@@ -20,48 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "b7358dc89926afb813b8cc121059d0793d14ce3a",
+    "drawing.svg": "159982504a75120b0ee9a0a2cffec808705d7240",
+    "edges.geojson": "813728fdf0e05a2f94972305d60e2b97c2d2920e",
+    "features.geojson": "d735801510d9503400319dd0136fedd315a445ed",
+    "frame.json": "32fb54387845f96be423d2c63c2ed9c8d0d5c201",
+    "trim.json": "406539ffd157d1a106e5b1e903090a56fea98290",
+    "walkable.geojson": "220fb1e2d648e4751a7ca3c2b29cf03d9d0082d1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-arrow-north",
-   "text": "The arrow and name of Cloister of Tides stand at the north end of the drawn way, not east of it as generated: the tunnel turns north there. To start the arrow at the end of the way, the label's anchor is moved from the exit (1152, 960) to (1209, 960). The exit itself has not moved.",
-   "applies_to": {
-    "box": [
-     1060,
-     740,
-     1360,
-     980
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "no-water-drawn",
-   "text": "No water is drawn on purpose. The data flags the dark bed in the north-east and six hollows as water, but the game map shows plain ground there (S-01), the texture shows pebbles, and the way to the exit runs along the bed.",
-   "applies_to": {
-    "box": [
-     928,
-     866,
-     1236,
-     1120
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "no-stairs-south",
-   "text": "The south tunnel climbs about 9 yalm to the passage. It is a smooth ramp with no treads in the texture, so it has no stair lines (F-08).",
    "applies_to": {
     "box": [
      812,
@@ -70,6 +51,8 @@
      1280
     ]
    },
+   "id": "no-stairs-south",
+   "text": "The south tunnel climbs about 9 yalm to the passage. It is a smooth ramp with no treads in the texture, so it has no stair lines (F-08).",
    "for": [
     "reviewer"
    ],
@@ -78,14 +61,14 @@
    "at": "2026-12-27"
   },
   {
-   "id": "boulder-left-out",
-   "text": "The rock mound at about (978, 1085), some 2 to 3 yalm high, is left out: the data has walkable floor over it, and the game map does not draw it.",
+   "id": "exit-arrow-north",
+   "text": "The arrow and name of Cloister of Tides stand at the north end of the drawn way, as the tunnel turns north there. To start the arrow there, the label's anchor is at (1217, 960), not at the exit (1152, 960), which has not moved. svgq.py labels says that the arrow starts 9 px beside its road: it measures to the floor of the bank, and the middle of the way is water. The arrow also lies along the vertical grid line at x 1216, because the middle of the way does.",
    "applies_to": {
     "box": [
-     960,
-     1068,
-     998,
-     1102
+     1060,
+     740,
+     1370,
+     980
     ]
    },
    "for": [
@@ -93,7 +76,62 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "water-filled",
+   "text": "The stream and four hollows are filled with rm-f-pond (ticket-2026-12-31, W-12), though the game map shows plain ground. The fill ends exactly on the cartographer's shore lines and on the rock wall between them. Past the exit it fades with the walls. The entry no-water-drawn of the last run no longer holds.",
+   "applies_to": {
+    "box": [
+     928,
+     860,
+     1232,
+     1122
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "two-small-hollows",
+   "text": "Two more hollows, about 9 square yalms each, at (966, 1011) and (1037, 1082), have water in the data and are left as plain floor, as the cartographer chose: they are about 12 px wide and below the 25 to 60 square yalms that the ticket names. If they are wanted, the cartographer has to cut them out of the floor first; the fill is then mine.",
+   "applies_to": {
+    "box": [
+     958,
+     1004,
+     1044,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "boulder",
+   "text": "A rock about 25 px across and 2 to 3 yalms high stands free in the cave at about (978, 1086). In the 3D view its sides look steep nearly all round, and the height map breaks off along most of its edge. W-08 (2026-12-30) asks for a closed outline with bare paper inside for a rock people walk round, also where the game map leaves it out. Against it: walkable.geojson and reachable.geojson run over its top, and a low mound people can walk over has no outline. I could not settle which it is, and have drawn nothing.",
+   "applies_to": {
+    "box": [
+     964,
+     1072,
+     994,
+     1102
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -112,6 +150,24 @@
    "outputs": {
     "decor.svg": "efd3023e9bff4b00f7b975533232d5a5dd53d1d0",
     "labels.json": "674fd0811528823921a3f2c3e0c56006ccd55385"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "b7358dc89926afb813b8cc121059d0793d14ce3a",
+    "drawing.svg": "159982504a75120b0ee9a0a2cffec808705d7240",
+    "edges.geojson": "813728fdf0e05a2f94972305d60e2b97c2d2920e",
+    "features.geojson": "d735801510d9503400319dd0136fedd315a445ed",
+    "frame.json": "32fb54387845f96be423d2c63c2ed9c8d0d5c201",
+    "trim.json": "406539ffd157d1a106e5b1e903090a56fea98290",
+    "walkable.geojson": "220fb1e2d648e4751a7ca3c2b29cf03d9d0082d1"
+   },
+   "outputs": {
+    "decor.svg": "66967b9de6367df86f8e2f20595c603fbc1fffd2",
+    "labels.json": "e353e26d14ad53070be994958a941c10da983044"
    }
   }
  ]
