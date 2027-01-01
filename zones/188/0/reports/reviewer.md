@@ -1,14 +1,14 @@
-# Review r0 of 188/0
+# Review r1 of 188/0
 
-One finding, medium, for the decorator: the labels Dynamis - Jeuno and Dynamis - Jeuno [D] came over from the original, where they name the ways into this zone. Here they name ways that do not exist. The rest is clean, and the remark quadrangle-pits-brown is still followed.
+No finding is left open. F001 is fixed: the labels Dynamis - Jeuno and Dynamis - Jeuno [D], taken over from the original, are gone with their leaders. Nothing else changed since r0. The remark quadrangle-pits-brown is still followed.
 
 ## Routes
 
 - Palace garden to the hall: H-5, H-6, H-7. The corridor reads as open, and the gallery as closed to the north. Nothing raised.
 - Hall to the Quadrangle: H-7, H-8. As on the original.
-- Quadrangle to the Upper Auction House: G-8, F-8, F-9. Stairs and the lower way are as on the original. The lower way ends at the dot of Dynamis - Jeuno [D], which reads as a way out: raised.
+- Quadrangle to the Upper Auction House: G-8, F-8, F-9. Stairs and the lower way are as on the original. The lower way ends at a plain closed landing; the name that made it look like a way out is gone (F001).
 - Quadrangle to the lower court: H-8, H-9. With the pits brown, the stairs and the court stand out as the way down. The three shut doors read as closed.
-- Quadrangle to the lifts: I-8, I-9, I-10. The way ends at the gold lift building. The covered way from the lower court joins it at I-9. The dot of Dynamis - Jeuno in it reads as a way out: raised.
+- Quadrangle to the lifts: I-8, I-9, I-10. The way ends at the gold lift building. The covered way from the lower court joins it at I-9. The name that made it look like a way out is gone (F001).
 - Quadrangle to the south gate: G-9, G-10, H-10, H-11. The way ends at a wall; the data has an unseen wall just behind it.
 
 ## What I am unsure of
