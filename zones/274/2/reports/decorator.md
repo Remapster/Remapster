@@ -1,16 +1,16 @@
-# Decorator, map 274/2, round r1
+# Decorator, map 274/2, round r0 (regeneration ticket of 2026-12-31)
 
-F004: fixed. Each of the four lift platforms has its own label Elevator, on the paper beside its way, as on 274/1.
+ticket-2026-12-31:
+1. Corridors and chambers: the cartographer's. The floorplan I got has them narrower. I only trimmed the outermost step in the far west chamber, whose ends ran along the chamber's new wall.
+2. East Elevator, I-8: done. "Ra'Kaznar Inner Court" stands under the word Elevator, in the same lettering, with one thin line to the lift. The name comes from the brief's table of exits.
+   - Three lines do not fit between the grid line at y 960 and the walls, so the word stands just above that line and the name just below it, as two labels.
+   - To make room, the north Elevator label moved to the west side of its corridor. It is also off the grid line that ran through its box.
+3. Recess at the west hall's west door: the cartographer's. It is in the floorplan, and nothing of mine touches it.
 
-Drawn:
-- The low steps of the raised floor in the far west chamber, as three stair lines.
-- Four labels, Elevator, one for each lift platform.
-
-Left out, after looking at the texture, the heights and the 3D view:
-- Water, buildings and names: the game map shows none on this map.
-- Stairs in the sloping corridors: they are smooth ramps.
-- The dark red crosses in the four diamond halls: people walk over them, and the game map does not draw them.
+The other three lifts lead to map 1 of this zone, so they keep the word alone.
+The exit label Woh Gates was placed by hand and is unchanged. I took the old note that the east hall's niche has no name out of the handoff, as it no longer holds.
 
 Unsure of:
-- The niche in the east hall may be a way out. The brief lists no exit there, so it has no name.
-- Whether the crosses should be drawn after all, as something to find the way by.
+- Whether the reviewer accepts the word and the zone's name as two labels with a grid line between them.
+- Whether the north Elevator label should move on 274/1 too, so that both maps match (Z-01).
+- Whether the dark red crosses in the diamond halls should be drawn after all. They are still left out.

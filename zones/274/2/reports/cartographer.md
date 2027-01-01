@@ -1,28 +1,31 @@
-# Cartographer's report, map 274/2, round r0
+# Cartographer's report, map 274/2, round r0 (regeneration ticket of 2026-12-31)
 
-There was no feedback and no finding to answer.
+## Remarks
 
-## What is drawn
+- **corridors-as-wide-as-map-1**: done. All corridors are 14 px wide on the same middle line, and all 33 chambers are 48 px across (floor-13 to floor-25). In F-4 the walls are now at y 469 and 483. The short way past the exit in L-8 is 14 px wide too. Doorways stay 12 px.
+- **ticket-2026-12-31**
+  1. Corridors and chambers: done, as above.
+  2. The name "Ra'Kaznar Inner Court" at the Elevator in I-8: the decorator's, not done here.
+  3. The recess at the west hall's west door: done, see F003.
 
-- 12 halls, 8 rings of four eight-sided chambers, the far west chamber, 4 diamond halls, the corridors between them and the lift shaft. All of it is laid stone: straight walls, laid floor.
-- The shapes repeat, so I measured each kind once in the pictures and the traced lines, and a script (`scratch/build.py`) set them at their measured places. I then compared the result with the walkable floor, the texture map and the game map.
-- The lift shaft is a pit with four light lift platforms.
+## Finding
 
-## Different from the game map, on purpose
+- **F003**: fixed. The wall steps out to x 514 from y 1021 to 1083, with floor in it. The doorway moved west with it and is still 12 px wide.
 
-- A wall with one door parts each of the four inner halls.
-- The walls of the square halls, and the short walls of the long halls, have the wall mass in their middle that people walk round.
-- The inner halls step in at their long sides, as the outer ones do. The two or three small steps there are one slanted line.
-- Doorways and hall mouths have their true width, narrower than the corridor.
+## Good to know
 
-## Left out
+- The outlines of the halls, the diamond halls and the lift platforms are as before, but for the recess. At the diamond halls the slanted walls run on 2 px to meet the narrower corridors.
+- At each doorway the wall steps in by 1 px on each side, from 14 to 12 px.
+- Checks: no loose ends, all floor in one piece, no door shut. `svgq finish` still names three lift and gate boxes and 35 small drops. The tallest, at the crosses in the diamond halls, are meant to have no line.
 
-- The plinth ends behind the hall corners, the relief on the shaft wall, the low blocks and posts inside the halls.
-- Small recesses in the west hall's west wall, and the low relief in the middle of the long sides of the outer halls.
-- Any line round the red crosses in the diamond halls: people walk across.
+## Kept from the last run
+
+- A wall with one door parts each of the four inner halls; the game map leaves it out.
+- The wall masses in the middle of the hall walls are drawn, as people walk round them.
+- No line stands round the red crosses in the diamond halls: people walk across.
 
 ## Unsure
 
-- The niche in the east hall's east wall may be an exit: a zone marker lies behind it. It is drawn closed, as no exit is listed.
-- The four lift platforms have no floor in the game's data. Their shape is from the picture.
-- The corridors include the sloping skirting, about 3 px on each side, which people mostly cannot walk on.
+- `walls.svg`, the traced lines, was not in the folder. I worked from the drawing, the texture map and the walkable floor, and could not compare with the traced lines.
+- I did not see 274/1; its measures are taken from the remark.
+- The walkable floor stops at x 521, so nobody walks in the new recess.
