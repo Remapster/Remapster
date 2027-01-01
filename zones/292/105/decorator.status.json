@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -39,12 +39,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "5096d59c62accb0447b56157fd25a3d5ca426d98",
+    "drawing.svg": "afe71ffafab056d03894fa158ad1fc566da74859",
+    "edges.geojson": "5a9ea42c223601a11928ef8adbf4cb0d54173c01",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "319a8e7168a9462583cbc0a1f84bd2075aba7ef1",
+    "trim.json": "dbb525a9024b75122a9c8257788c546a43a99fb2",
+    "walkable.geojson": "14ed663fc1b96636cd072ded845464beda2fb295"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "arena-is-closed",
-   "meant": true,
    "applies_to": {
     "box": [
      872,
@@ -53,6 +65,8 @@
      1690
     ]
    },
+   "id": "arena-is-closed",
+   "meant": true,
    "text": "The floor that `svgq.py reach` lists as an island is the arena itself: it has no exits, so its rim is closed (T-06). Its floor is plain grass within about 2 yalms of height, with no water, stairs, landmark or named place on it, so nothing is drawn there and labels.json is empty on purpose (N-01).",
    "for": [
     "reviewer"
@@ -62,7 +76,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "bamboo-drawn",
    "applies_to": {
     "box": [
      672,
@@ -71,9 +84,29 @@
      1896
     ]
    },
+   "id": "bamboo-drawn",
    "text": "The bamboo wood round the rim (wood.rim) is drawn because the remark bamboo-round-the-rim asks for it; it goes before T-06 here. Its outer edge follows the crowns in the 3D view. The outline runs over the arena on purpose: compose keeps the bamboo off the floor and the rim. The remark names maps 292/104 and 292/106 as the pattern; they are not in this sandbox, so please compare the depth and density of the wood with theirs.",
    "for": [
     "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "title-beside-the-wood",
+   "applies_to": {
+    "box": [
+     80,
+     80,
+     716,
+     201
+    ]
+   },
+   "text": "The wood stays whole, as the remark ticket-2026-12-31 allows: in the 3D view the grove is one ring without a gap, also on the north side, and the editor's remark bamboo-round-the-rim wants it all round the rim. The map may still have room for its title. In my preview the paper beside the wood is empty: with 16 px kept from the bamboo, a title of 80 % (558 x 105 px) fits in the top left corner (x 80 to 716, y 80 to 185), and also in the top right and both bottom corners. At full size (697 px) it fits in none of them. That does not agree with title.json, which finds no place even at 70 %. Neither title.json nor the title's program is in this sandbox, so I could not see why; please have the title's placement checked there (N-12) before the wood is cut.",
+   "for": [
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "decorator",
