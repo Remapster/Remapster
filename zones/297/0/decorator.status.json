@@ -43,12 +43,28 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "593959a95d9ff1605ee4bd6e355a281f42374ddc",
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "fb27e77f959fea9a252faf9c4daf31c6b69aca8d",
+    "frame.json": "eee88f228a227072ff50a66b76f5fa3617b53fd4",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "names-taken-out",
-   "text": "Four names of the original are gone on purpose (N-15): Grand Duke Palace, Embassy of San d'Oria, Embassy of Bastok and Embassy of Windurst. Nobody can go in here. The palace keeps its gold shape: mg view shows the building standing with its front door shut. The embassies had no shape of their own in the decor.",
    "applies_to": {
     "box": [
      884,
@@ -57,6 +73,8 @@
      1300
     ]
    },
+   "id": "names-taken-out",
+   "text": "Four names of the original are gone on purpose (N-15): Grand Duke Palace, Embassy of San d'Oria, Embassy of Bastok and Embassy of Windurst. Nobody can go in here. The palace keeps its gold shape: mg view shows the building standing with its front door shut. The embassies had no shape of their own in the decor.",
    "for": [
     "reviewer"
    ],
@@ -65,8 +83,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "hall-side-rooms-gold-kept",
-   "text": "The gold blocks west and east of the hall (hall.west-room, hall.east-room) are kept by N-15: a room people enter on the original but not here keeps its shape. Against that, the data and mg view have nothing behind the two shut doors, and E-11 would leave them out. There was nothing inside them to take out, and they have no name. If E-11 should win, delete the two shapes; the walls at x 947 and x 1101 already close the vestibules.",
    "applies_to": {
     "box": [
      902,
@@ -75,6 +91,8 @@
      845
     ]
    },
+   "id": "hall-side-rooms-gold-kept",
+   "text": "The gold blocks west and east of the hall (hall.west-room, hall.east-room) are kept by N-15: a room people enter on the original but not here keeps its shape. Against that, the data and mg view have nothing behind the two shut doors, and E-11 would leave them out. There was nothing inside them to take out, and they have no name. If E-11 should win, delete the two shapes; the walls at x 947 and x 1101 already close the vestibules.",
    "for": [
     "reviewer"
    ],
@@ -83,8 +101,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "corridor-steps-new",
-   "text": "New here: four stair lines at y 704 to 716. The upper corridor that covered this flight on the original is gone, so the steps now lie open. The floor climbs 1 yalm, from -3 to -2, and the texture and mg view show the treads.",
    "applies_to": {
     "box": [
      1008,
@@ -93,6 +109,8 @@
      718
     ]
    },
+   "id": "corridor-steps-new",
+   "text": "New here: four stair lines at y 704 to 716. The upper corridor that covered this flight on the original is gone, so the steps now lie open. The floor climbs 1 yalm, from -3 to -2, and the texture and mg view show the treads.",
    "for": [
     "reviewer"
    ],
@@ -101,8 +119,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "lifts-gold-kept",
-   "text": "The gold at the lifts stays as on the original (R-06), though the exit is gone. It covers the two alcoves with solid back walls that people can still step into. There is no exit name and no arrow.",
    "applies_to": {
     "box": [
      1155,
@@ -111,6 +127,8 @@
      1280
     ]
    },
+   "id": "lifts-gold-kept",
+   "text": "The gold at the lifts stays as on the original (R-06), though the exit is gone. It covers the two alcoves with solid back walls that people can still step into. There is no exit name and no arrow.",
    "for": [
     "reviewer"
    ],
@@ -119,8 +137,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "exit-name-tight",
-   "text": "The name of the way out, Ru'Lude Gardens (exit-rulude, F001), stands just below its floor and keeps about 2 px from wall-t46119, pillar-4 and wall-tdf4c2, not the 3 px of N-06. It crosses nothing. A place farther out keeps the 3 px, at box 841,1285 to 929,1340, with a leader, but it is some 170 px from the spot and its leader runs close past pillar-4, so it reads worse.",
    "applies_to": {
     "box": [
      738,
@@ -129,6 +145,8 @@
      1202
     ]
    },
+   "id": "exit-name-tight",
+   "text": "The name of the way out, Ru'Lude Gardens (exit-rulude, F001), stands just below its floor and keeps about 2 px from wall-t46119, pillar-4 and wall-tdf4c2, not the 3 px of N-06. It crosses nothing. A place farther out keeps the 3 px, at box 841,1285 to 929,1340, with a leader, but it is some 170 px from the spot and its leader runs close past pillar-4, so it reads worse.",
    "for": [
     "reviewer"
    ],
@@ -137,8 +155,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "places-without-change",
-   "text": "Places 2, 3, 4 and 9 of the brief's table needed nothing but the names taken out: the beds, stairs and porches of the plaza stand in this map's texture as on the original, and the decor had nothing at the south gate.",
    "applies_to": {
     "box": [
      884,
@@ -147,12 +163,32 @@
      1399
     ]
    },
+   "id": "places-without-change",
+   "text": "Places 2, 3, 4 and 9 of the brief's table needed nothing but the names taken out: the beds, stairs and porches of the plaza stand in this map's texture as on the original, and the decor had nothing at the south gate.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "dynamis-names-taken-out",
+   "applies_to": {
+    "box": [
+     1120,
+     1180,
+     1480,
+     1310
+    ]
+   },
+   "text": "Two more names of the original are gone on purpose (F002): Dynamis - Jeuno, at the covered way, and Dynamis - Jeuno [D], by the auction house. On 243/0 they name the ways into Dynamis (N-02). This map is Dynamis - Jeuno [D] itself, and its only exit is to Ru'Lude Gardens. A later regeneration from the original may bring them in again; they have to go again then.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -205,6 +241,23 @@
    "outputs": {
     "decor.svg": "37c87c580841cd358dc8754f1710b5d5fb2d9f56",
     "labels.json": "c036ef0e503f5276dd95ea32a67bb880411db8fe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "593959a95d9ff1605ee4bd6e355a281f42374ddc",
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "fb27e77f959fea9a252faf9c4daf31c6b69aca8d",
+    "frame.json": "eee88f228a227072ff50a66b76f5fa3617b53fd4",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   },
+   "outputs": {
+    "decor.svg": "37c87c580841cd358dc8754f1710b5d5fb2d9f56",
+    "labels.json": "b4da0715e7ff4e35ab04e834fcadc31c780b096f"
    }
   }
  ]

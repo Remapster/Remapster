@@ -17,3 +17,7 @@ There were no remarks and no findings. This map is an alternate of Ru'Lude Garde
 
 ## Round r1
 - F001: the way out has its name now, Ru'Lude Gardens, small and pale, just below its floor (F-9), with no arrow and no opening. A place farther out with a leader was tried and read worse.
+
+## Regeneration, round r0
+- F002: the names Dynamis - Jeuno and Dynamis - Jeuno [D] are taken out, with their leaders. They came in from the original, where they name the ways into Dynamis. Here the only way out is to Ru'Lude Gardens, and its name stays as it was.
+- Nothing else was changed. The unsure points above still hold. A later regeneration from the original may bring the two names in again.
