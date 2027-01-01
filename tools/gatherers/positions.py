@@ -1,6 +1,6 @@
 """Position sources for named entities, tried in the owner's policy order.
 
-    1. live_capture  own         capture JSON written in game (format: tools/gatherers/README.md)
+    1. live_capture  own         capture files written in game (formats: tools/gatherers/README.md)
     2. (client data) own         the RID chunk; zone lines read it directly (gatherers.zonelines)
     3. lsb_npc_at    fallback_2  LandSandBoat npcs.yaml `at`, only with --allow-lsb and a local checkout
 
@@ -15,6 +15,8 @@ from collections import defaultdict
 from dataclasses import dataclass
 
 import yaml
+
+from tools.capturedb import rcap
 
 log = logging.getLogger(__name__)
 
@@ -34,7 +36,8 @@ class Position:
 
 
 class LiveCaptures:
-    """Capture files: {"format": "remapster-capture/1", "client_version": ..., "entities": [...]}.
+    """Capture files: .json is {"format": "remapster-capture/1", "client_version": ..., "entities": [...]}, .txt is
+    remapster-capture/2, as players record it and as tools/capturedb exports what several of them agree on.
 
     The newest capture of an entity (by captured_at) wins. Captures join the DAT entity by id, exactly.
     """
@@ -44,25 +47,41 @@ class LiveCaptures:
         self.by_id = {}
         self.files = []
         for path in paths:
-            files = sorted(glob.glob(os.path.join(path, '*.json'))) if os.path.isdir(path) else [path]
+            files = sorted(f for f in glob.glob(os.path.join(path, '*')) if f.endswith(('.json', '.txt'))) if os.path.isdir(path) else [path]
             for f in files:
                 self._load(f)
 
     def _load(self, path):
-        with open(path, encoding='utf-8') as fh:
-            doc = json.load(fh)
-        if doc.get('format') != CAPTURE_FORMAT:
-            raise ValueError(f'{path}: format {doc.get("format")!r}, expected {CAPTURE_FORMAT!r}')
+        doc = self._version_2(path) if path.endswith('.txt') else self._version_1(path)
         self.files.append(path)
-        for i, e in enumerate(doc['entities']):
-            missing = [k for k in CAPTURE_FIELDS if k not in e]
-            if missing:
-                raise ValueError(f'{path}: entities[{i}] lacks {", ".join(missing)}')
+        for e in doc['entities']:
             key = (e['zone'], e['id'])
             old = self.by_id.get(key)
             if old is None or e['captured_at'] > old[0]['captured_at']:
                 self.by_id[key] = (e, doc.get('client_version'), os.path.basename(path))
         log.info('live capture %s: %d entities', path, len(doc['entities']))
+
+    @staticmethod
+    def _version_2(path):
+        """The NPCs and objects of a format 2 file, with the field names of format 1."""
+        with open(path, 'rb') as fh:
+            records, left_out = rcap.parse(fh.read())
+        if left_out:
+            log.warning('capture %s: %s', path, ', '.join(f'{n} x {why}' for why, n in left_out.items()))
+        return {'entities': [{'zone': r.zone, 'id': r.id, 'name': rcap.plain(r.name), 'x': r.x, 'y': r.y, 'z': r.z,
+                              'map_id': r.map, 'captured_at': r.time} for r in records if r.kind in ('npc', 'object')]}
+
+    @staticmethod
+    def _version_1(path):
+        with open(path, encoding='utf-8') as fh:
+            doc = json.load(fh)
+        if doc.get('format') != CAPTURE_FORMAT:
+            raise ValueError(f'{path}: format {doc.get("format")!r}, expected {CAPTURE_FORMAT!r}')
+        for i, e in enumerate(doc['entities']):
+            missing = [k for k in CAPTURE_FIELDS if k not in e]
+            if missing:
+                raise ValueError(f'{path}: entities[{i}] lacks {", ".join(missing)}')
+        return doc
 
     def lookup(self, entity, matcher, dat_same_name=()):
         hit = self.by_id.get((entity.zone, entity.id))
@@ -72,7 +91,7 @@ class LiveCaptures:
         if e['name'] != entity.name:
             log.warning('capture %s: zone %d id %d is %r, DAT says %r', fname, entity.zone, entity.id, e['name'], entity.name)
         return Position(e['x'], e['y'], e['z'], self.tier, self.name,
-                        f'{fname} {e["captured_at"]} client {client}', e.get('map_id'))
+                        f'{fname} {e["captured_at"]}' + (f' client {client}' if client else ''), e.get('map_id'))
 
 
 class LsbNpcs:
