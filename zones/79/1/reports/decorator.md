@@ -1,4 +1,15 @@
-# Decorator, 79/1, regeneration round r0 of 2027-01-01
+# Decorator, 79/1, regeneration round r1 of 2027-01-01
+
+- F008: Aht Urhgan Whitegate, where the runic portal of the camp leads, now has its name on the sea east of the camp, small and pale, with a leader and no arrow. The names and leaders of staging-point-name and leujaoam-sanctum-name are unchanged.
+- The tent of the camp moved 2 px west and 1 px north. Both dots in the camp are now clear of it, so the first doubt of round r0 is settled.
+- The two small ponds that the cartographer drew at the cleft, near 752,1224 and 755,1242, are filled with pond water.
+- Nothing else changed. All five remarks still hold.
+
+Unsure:
+- The dot stands at 1411,1170, where the texture shows four small posts round door _274. I take that for the portal; the brief's point, 1407,1158, is marked as not exact.
+- The leader is about 300 px long and passes between the two other names of the camp. There was no nearer free place.
+
+## Round r0 of 2027-01-01
 
 Nothing in decor.svg or labels.json changed in this round: the map already looks as all five remarks ask. No findings were open.
 

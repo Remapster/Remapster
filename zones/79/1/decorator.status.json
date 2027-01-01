@@ -81,6 +81,25 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "27da96d7c4780a13b1e51e4d35b5fe65eaf03ab1",
+    "drawing.svg": "a6aaaad78f4d4984281e98a2c2d789c3bc8bfff4",
+    "edges.geojson": "1ebf30f4d3f1aa5e70c901f272b1c6f919904236",
+    "features.geojson": "321f09256480211983ee6083646618dd2a3de115",
+    "frame.json": "a75a273b35e41d453081889413d384dd411a1acc",
+    "trim.json": "3907cc9e204f9d67c659565c9355231e53e2f875",
+    "walkable.geojson": "89c7230bef9cd55ef75efdcfb30f830d6802918e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -185,7 +204,7 @@
     ]
    },
    "id": "camp-and-tree",
-   "text": "One tent stands for the two of the camp, about 12 px south of them so that it stays inside the walls. The tree on the islet is the big tree of the data. The game map shows neither. The camp's gate is drawn too (remark camp-gate).",
+   "text": "One tent stands for the two of the camp, about 11 px south of them so that it stays inside the walls. The tree on the islet is the big tree of the data. The game map shows neither. The camp's gate is drawn too (remark camp-gate).",
    "for": [
     "reviewer"
    ],
@@ -259,9 +278,46 @@
      1280
     ]
    },
-   "text": "Meant: Azouph Isle Staging Point and Leujaoam Sanctum stand on the sea with a leader, where remarks staging-point-name and leujaoam-sanctum-name put them. So the label check reports water, the grid line y 1216 through Leujaoam Sanctum, the coast and wall-12 crossed, and a dot close to the tent. Leujaoam Sanctum has no exit arrow, as only an Assault leads through that way (N-01).",
+   "text": "Meant: Azouph Isle Staging Point and Leujaoam Sanctum stand on the sea with a leader, where remarks staging-point-name and leujaoam-sanctum-name put them. So the label check reports water, the grid line y 1216 through Leujaoam Sanctum, the coast and wall-12 crossed. Leujaoam Sanctum has no exit arrow, as only an Assault leads through that way (N-01).",
    "for": [
     "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "whitegate-portal",
+   "applies_to": {
+    "box": [
+     1404,
+     1160,
+     1950,
+     1220
+    ]
+   },
+   "text": "Meant: Aht Urhgan Whitegate, the zone the runic portal of the camp leads to (N-02, F008), stands on the sea with a leader of about 300 px. Nearer places are taken by the camp's two other names, their leaders and the bushes. The dot is at door _274 and the four posts round it in the texture, not at the inexact point of the brief.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "cleft-ponds-filled",
+   "applies_to": {
+    "box": [
+     744,
+     1218,
+     764,
+     1249
+    ]
+   },
+   "text": "The two cleft ponds of wall-81 and wall-82 are filled with pond water up to their wall lines. They have no thin edge, as the wall line is their edge.",
+   "for": [
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -355,6 +411,24 @@
    "outputs": {
     "decor.svg": "849074a3a3037c3f8e8739dffbe3f43cca5ff11f",
     "labels.json": "5aac39a1b39e37df50669f744062538e581c5309"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "27da96d7c4780a13b1e51e4d35b5fe65eaf03ab1",
+    "drawing.svg": "a6aaaad78f4d4984281e98a2c2d789c3bc8bfff4",
+    "edges.geojson": "1ebf30f4d3f1aa5e70c901f272b1c6f919904236",
+    "features.geojson": "321f09256480211983ee6083646618dd2a3de115",
+    "frame.json": "a75a273b35e41d453081889413d384dd411a1acc",
+    "trim.json": "3907cc9e204f9d67c659565c9355231e53e2f875",
+    "walkable.geojson": "89c7230bef9cd55ef75efdcfb30f830d6802918e"
+   },
+   "outputs": {
+    "decor.svg": "80390dc8a1c061b5f98d7b02b7a7027a2c321a4a",
+    "labels.json": "f495847544a3de60c13355e0f07fcf514d4d9980"
    }
   }
  ]
