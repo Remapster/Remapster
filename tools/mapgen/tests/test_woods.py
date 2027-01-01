@@ -3,6 +3,7 @@ import os
 import unittest
 
 import numpy as np
+from lxml import etree
 from shapely.geometry import Point, box
 
 from tools.mapgen import compose, joints as J, layout as LY, woods as W
@@ -99,6 +100,15 @@ class WoodTests(unittest.TestCase):
         self.assertGreater(wall.half.min() * 8, 2.2)
         for end in (0, -1):
             self.assertLess(np.hypot(*(wall.middle - thin.middle[end]).T).min(), 0.2)
+
+    def test_a_natural_line_paler_by_itself(self):
+        """`data-opacity` reaches the finished line; a line without it gets no opacity."""
+        root = etree.fromstring('<svg xmlns="http://www.w3.org/2000/svg"><g id="walls.gen.L0"/></svg>')
+        for fid, more in (('spur', {'data-opacity': '0.75'}), ('top', {})):
+            ln = J.Line((fid, 0, 0), [(0, 0), (60, 0)], 'wall', TOKENS, fid)
+            J.plan([ln], TOKENS)
+            compose.place_wall(root, etree.Element('path', {'id': fid, 'class': 'rm-m-wall', **more}), 0, [ln], TOKENS)
+        self.assertEqual({e.get('id'): e.get('opacity') for e in root[0]}, {'spur': '0.75', 'top': None})
 
 
 if __name__ == '__main__':
