@@ -1,24 +1,62 @@
 {
- "units": "px",
- "labels": [
-  {
-   "id": "floor.third",
-   "type": "place",
-   "anchor": {
-    "map": [
-     1024,
-     416
-    ]
-   },
-   "label": {
-    "text": "Third Floor",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center"
-   },
-   "note": "gamemap: printed at (1024, 416), as ~Third Floor~ under the title; same type and place as Basement on 184/15 (F005)"
-  }
- ]
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          1024,
+          416
+        ]
+      },
+      "id": "floor.third",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Third Floor"
+      },
+      "note": "gamemap: printed at (1024, 416), as ~Third Floor~ under the title; same type and place as Basement on 184/15 (F005)",
+      "type": "place"
+    },
+    {
+      "id": "warp.middle.g6",
+      "type": "door",
+      "anchor": {
+        "map": [
+          853,
+          811
+        ]
+      },
+      "label": {
+        "text": "Middle Delkfutt's Tower",
+        "align": "center",
+        "offset": [
+          0,
+          -54
+        ]
+      },
+      "note": "brief: exits table, the teleporter at G-6 leads to zone 157; ticket-2026-12-31. The game map prints no name here."
+    },
+    {
+      "id": "warp.middle.f10",
+      "type": "door",
+      "anchor": {
+        "map": [
+          811,
+          1237
+        ]
+      },
+      "label": {
+        "text": "Middle Delkfutt's Tower",
+        "align": "center",
+        "offset": [
+          0,
+          52
+        ]
+      },
+      "note": "brief: exits table, the teleporter at F-10 leads to zone 157; ticket-2026-12-31. The game map prints no name here."
+    }
+  ],
+  "units": "px"
 }
