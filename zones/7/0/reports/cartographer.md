@@ -1,38 +1,27 @@
-# Attohwa Chasm, 7/0, round r0 (fourth run)
+# Attohwa Chasm, 7/0, round r0 (fifth run)
 
 ## The remarks
-- tor-fine-lines: done. The ledges and the top of the Tor, and the edge of the plain round its foot, are traced anew from the heights, on quarter px. Half of the pieces are now over 2 px long (0.6 before), the middle turn is 29 degrees (51 before), and there are 1835 points instead of 6129. About a third of the turns are still over 40 degrees: ends of ledges, corners of the cracks, and a few places where vines hang over a ledge.
-- The spots to look at again:
-  - (1352,1134) to (1355,1142): the lowest ledge is there at -16 yalm, right under the ledge above. Its place is measured now; before, it came only from the remark.
-  - (1319,1035): the ledge touched the ground of the plain. It does not: a face of about 2 yalm lies between, and now shows.
-  - (1262,1044): a ledge was drawn that is not there. The plain ends at a cliff; the real ledge, at -7, runs about 2 px further east.
-  - (1377,1166): see F009.
-- tor-lowest-ledge, tor-small-steps: the tested ways are open. The floor also joins from the ground to the top.
-- All other remarks: still followed, nothing changed for them.
+- chasm-ends-narrow: done. Each end of the chasm now narrows to one point.
+  - North-west end (F-6), wall-t4a758: the sides come together from (836,744) and (832,758) and meet at (799,750).
+  - South end (H-10), wall-ta571c: from (1010,1228) and (994,1224), meeting at (976,1243).
+  - Both are still one closed line with the pit mark, and the fill shows in the preview. The bridges and the ledge ways did not change.
+- west-plain-step: done. The new ledge-5 runs from (755,1027) by (757,1029) and (756,1032) to (756,1035), where it ends on the small rock. Both rocks are as they were, and the ground south of them is open.
+- All other remarks: the drawing was not changed for them in this run.
 
 ## The findings
-- F008 and F009: fixed. See replies.json.
+None open.
 
 ## Changed on purpose
-- Where one ledge hangs over another, both cannot show at full width. In the east, north and west bays the lower one is drawn along the shared edge, and the upper one is narrower than it is.
-- Four strips at the Tor's foot that were drawn as ledges are gone or are ground of the plain now: floor-306, floor-434, floor-436, floor-437.
-- Outside the Tor only the two findings' shapes changed. The decorator's cliff lines and rock tone must be taken anew from the new edges.
+- Near its two points the chasm is narrower than the 12 px of W-12, as the remark asks.
+- Only these three shapes changed in the drawing. In the handoff, chasm-ends and west-plain-step are new, and the box of chasm-pit fits the new ends.
 
 ## Unsure
-- The way up above the lowest ledge comes from the heights. The remarks name only the lowest ledge and its two ways up as tested.
-- In the south bay the ledge at -9 goes on hidden under another, from (1291,1161) to about (1286,1169). The map does not show that part.
-- Vines hide the ground in places, most at (1252,1130), (1255,1068), (1305,1165) and (1359,1089). I carried the ledges through there along their run.
-- The ground meets the lowest ledge at (1257,1139), (1325,1175) and (1335,1179) too, by the heights. Nobody has tested these.
+- In the data the chasm is cut off straight at full width at both ends. The run of the sides between the places the remark names is mine, set by eye with the game map beside it.
+- The remark says that nobody got up at the step in F-8. It does not say whether people can jump down there. The handoff says that no red arrow is needed, as the way round the small rock is a few px away.
+- Still open from the last run: the way up the Tor above its lowest ledge comes from the heights, not from a test, and vines hide the ground in places. The handoff has the places.
 
 ## Reports
-- lint: 30 slivers (53 before), narrow ledges of the Tor.
+- lint: 30 slivers, narrow ledges of the Tor, as before.
 - reach: OK, what it lists is meant.
-- doors: none shut since the last round. The 20 it lists are miasmas.
-- drops: about 2250 places with no line, as before. I did not go through them one by one.
-
-# Round r1
-
-- F010: fixed. The tall rock at the Tor's north-west corner is no ground any more, and belongs to the Tor's foot.
-- F011: fixed. The stub at (765,971) is gone, and a smaller one like it at (759,973), which the finding did not name.
-- Nothing else changed. lint, reach, doors and drops read as in r0.
-- Unsure: nothing new.
+- doors: the same 20 as before; they are miasmas.
+- drops: 126 beside walked floor with no line, 127 before the new ledge. I did not go through them, as this run asks for two places only.
