@@ -19,3 +19,14 @@ Unsure of:
 - F005, fixed: Cid's Lab has the type region, 32 px, and fits in the hall with 3 px to spare.
 - The changed floorplan: the gold circles still cover the walls and floors beside them; nothing else of the decor had to change.
 - F006 (the corners in the outline round the west half) is for compose; the outline is still two smooth arcs in decor.svg.
+
+## Run of 2026-12-31, r0
+
+- Remark cid-dot, done: the dot of Cid's Lab is at (938,1027), in the middle of the lab. The leader is straight along y 1027 and goes in through the open door. The name has not moved.
+- The cartographer's handoff on the cannon, done: its channel is now filled as a pond, and its sides lie on the new wall-27, so that no second line runs beside it. The vault over its west end, the pointed stone end and the three blocks are drawn from the 3D view.
+- The new wall pieces at the step of the deck (x 1342) are the cartographer's. They meet the ends of the stairs' side walls, and the stairs stay open.
+- Nothing else has changed. This replaces "No water" and the line on the cannon in the first report above.
+
+Unsure of:
+- the water in the channel: only the brief's data has it, the game map and the 3D view show none
+- the three small blocks at the channel, which the game map does not draw

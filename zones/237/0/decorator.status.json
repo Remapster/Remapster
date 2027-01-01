@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d0d19b71d1b8d04d61fada6e6ff362a6b2d700a6",
+    "drawing.svg": "e42acd2ee54d4db9d5cb041aede10bdded06e0b1",
+    "edges.geojson": "7371bf453138ee5412219adaa6471658f3730665",
+    "features.geojson": "dde3f6e4fae3995c569884f6206dc094724f1169",
+    "frame.json": "8655809118c3ac28af861026d6035e8a0e7809a7",
+    "trim.json": "f85f388475ce055ad588d774577a626237ac376b",
+    "walkable.geojson": "9b4e7c4dcaaae2e88a35fb957f926c261b84c45d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lifts-unlabelled",
-   "text": "The two lifts are drawn as plain platforms without the label \"Elevator\". The smallest type is 88 px wide and the free hall beside each lift about 75 px; outside the building a leader would cross many lines. The game map does not name them either.",
    "applies_to": {
     "box": [
      834,
@@ -52,6 +69,8 @@
      1074
     ]
    },
+   "id": "lifts-unlabelled",
+   "text": "The two lifts are drawn as plain platforms without the label \"Elevator\". The smallest type is 88 px wide and the free hall beside each lift about 75 px; outside the building a leader would cross many lines. The game map does not name them either.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "exit-arrow",
-   "text": "The exit's own point (1004,1024) lies inside, where the way from the entrance hall meets the corridor. The arrow stands at the corridor's south end, where the drawn way ends. The north end is open too; one label serves both. The data does not say which end the game prefers.",
    "applies_to": {
     "box": [
      1003,
@@ -70,6 +87,8 @@
      1200
     ]
    },
+   "id": "exit-arrow",
+   "text": "The exit's own point (1004,1024) lies inside, where the way from the entrance hall meets the corridor. The arrow stands at the corridor's south end, where the drawn way ends. The north end is open too; one label serves both. The data does not say which end the game prefers.",
    "for": [
     "reviewer"
    ],
@@ -78,26 +97,24 @@
    "at": "2026-12-24"
   },
   {
-   "id": "cannon-is-a-trench",
-   "text": "What the brief calls the great cannon looks in the 3D view like a low-walled open trench with a stone cap at its east end. It is drawn as the game map draws it, filled with paper. The water the data flags in it is left out, because the game map shows none.",
    "applies_to": {
     "box": [
      1011,
-     1011,
-     1133,
-     1037
+     1005,
+     1135,
+     1043
     ]
    },
+   "id": "cannon-is-a-trench",
+   "text": "The great cannon is an open channel in the 3D view, and the brief lists it under \"Hollows with water\". It is filled as a pond, and its edge is the cartographer's wall-27. The game map and the 3D view show no water there: the fill rests on the brief alone. West of x 1062 a brick vault covers the channel, so that part has the paper colour, as a landmark. The three small blocks at x 1069 to 1081 and the pointed stone end are in the 3D view. What decor-check reports for the cannon and its blocks on wall-27 and wall-t282d0 is meant.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-31"
   },
   {
-   "id": "hull",
-   "text": "The long rounded line round the west half is on the game map and has no wall in the data. It is drawn as a landmark's outline, slightly wider in the west so that it clears the corner of the Blacksmiths' Guild.",
    "applies_to": {
     "box": [
      594,
@@ -106,6 +123,8 @@
      1153
     ]
    },
+   "id": "hull",
+   "text": "The long rounded line round the west half is on the game map and has no wall in the data. It is drawn as a landmark's outline, slightly wider in the west so that it clears the corner of the Blacksmiths' Guild.",
    "for": [
     "reviewer"
    ],
@@ -114,26 +133,24 @@
    "at": "2026-12-24"
   },
   {
-   "id": "cid-label-moved",
-   "text": "Cid's Lab is named in the hall before its door, not at the game map's place in the west: a leader from there would cross the furnace and more than six lines.",
    "applies_to": {
     "box": [
-     770,
-     998,
-     920,
-     1052
+     767,
+     990,
+     962,
+     1058
     ]
    },
+   "id": "cid-label-moved",
+   "text": "Cid's Lab is named in the hall before its door, not at the game map's place in the west: a leader from there would cross the furnace and more than six lines. Its dot is at (938,1027), as remark cid-dot asks. leaders reports it as 20.8 px off the data floor of room 300: that floor is only a sliver at (917,1040) to (923,1045), and the dot lies on the drawn floor of the lab. The leader crosses the dashed wall-4 at x 922 on its way in; the remark's place and straight line ask for that.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-31"
   },
   {
-   "id": "president-size",
-   "text": "The President's Office is a circle of 87 px radius, so that its edge lies on the drawn wall in the west; the game map's is about 82.",
    "applies_to": {
     "box": [
      1257,
@@ -142,6 +159,8 @@
      1111
     ]
    },
+   "id": "president-size",
+   "text": "The President's Office is a circle of 87 px radius, so that its edge lies on the drawn wall in the west; the game map's is about 82.",
    "for": [
     "reviewer"
    ],
@@ -150,8 +169,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "cannonry-size",
-   "text": "The Cannonries are circles of 31 px radius, 2 px more than F001 asks, because the bends of the walls beside them lie up to 30.4 px from the centres.",
    "applies_to": {
     "box": [
      1420,
@@ -160,6 +177,8 @@
      1175
     ]
    },
+   "id": "cannonry-size",
+   "text": "The Cannonries are circles of 31 px radius, 2 px more than F001 asks, because the bends of the walls beside them lie up to 30.4 px from the centres.",
    "for": [
     "reviewer"
    ],
@@ -201,6 +220,24 @@
    "outputs": {
     "decor.svg": "d718dc7644d31fa97d516bc7d9bf963f2cdf0c5b",
     "labels.json": "9764bf3ab41c97d6639a6c2e13b394d39f453959"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d0d19b71d1b8d04d61fada6e6ff362a6b2d700a6",
+    "drawing.svg": "e42acd2ee54d4db9d5cb041aede10bdded06e0b1",
+    "edges.geojson": "7371bf453138ee5412219adaa6471658f3730665",
+    "features.geojson": "dde3f6e4fae3995c569884f6206dc094724f1169",
+    "frame.json": "8655809118c3ac28af861026d6035e8a0e7809a7",
+    "trim.json": "f85f388475ce055ad588d774577a626237ac376b",
+    "walkable.geojson": "9b4e7c4dcaaae2e88a35fb957f926c261b84c45d"
+   },
+   "outputs": {
+    "decor.svg": "c545cadc1d6e4a0aca9fe2775f563179cee59a17",
+    "labels.json": "44c6217eaa548e717cee707e80ae668d8daa3010"
    }
   }
  ]
