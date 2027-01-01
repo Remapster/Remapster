@@ -84,6 +84,85 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1695",
+   "new_remarks": [
+    "cartographer:road-open-to-the-tunnel",
+    "decorator:ships",
+    "decorator:orlando-dot-middle"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "0a5a7d45af006627d68b3325c662d3b6781d6614",
+      "drawing.svg": "635f8175d15738cdbe66bc4ee0ee8e087f457200",
+      "labels.json": "779d8fc6d6b0c9007969b7ceeec545834effbb25",
+      "map.svg": "31a55d629fab484b677182cbf4f1d848c6e4f30a"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:road-open-to-the-tunnel": "498bc850882f",
+      "decorator:orlando-dot-middle": "b2f4ec2f8794",
+      "decorator:ships": "2c1389fed67d"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:road-open-to-the-tunnel",
+     "decorator:ships",
+     "decorator:orlando-dot-middle"
+    ],
+    "remarks": {
+     "cartographer:road-open-to-the-tunnel": "498bc850882f",
+     "decorator:ships": "2c1389fed67d",
+     "decorator:orlando-dot-middle": "b2f4ec2f8794"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+      "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+      "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "e9693125dffc3d09caf7ca6546e428925f70e071",
+      "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
+      "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+      "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+      "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
+      "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+     },
+     "decorator": {
+      "decorator.feedback.json": "d6a9c48a8eb6b8984b736ae50ce31b8437311d98",
+      "drawing.svg": "635f8175d15738cdbe66bc4ee0ee8e087f457200",
+      "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
+      "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+      "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+      "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
+      "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -106,6 +185,21 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 2 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1695; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

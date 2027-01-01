@@ -1,4 +1,15 @@
-# Mhaura, 249/0, round r1
+# Mhaura, 249/0
+
+## Run of 2026-12-31, round r0
+
+- Remark orlando-dot-middle: done. The dot of Orlando's Antiques moved from (910,1085) to (918,1098), the middle of its room. The leader runs straight there from (800,1022); its small bend near the room is gone. The name stays where it was.
+- Remark ships: the ferry was there already, as the remark asks, and is unchanged.
+- The road north of the Main Gate is the cartographer's. Its sides are now solid up to the rock in the drawing I got. The gate, the exit's name and its arrow still fit, so I changed nothing there.
+- Nothing else is changed. There were no findings to answer.
+
+Unsure: the leader of Orlando's Antiques crosses two lines, the room's outline and the terrace wall. The remark allows both, but the leader check still reports it.
+
+# Earlier run, round r1
 
 ## By hand, 2026-12-27
 
