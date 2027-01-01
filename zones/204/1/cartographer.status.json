@@ -42,6 +42,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "0354a933f74289928a6daaa9fec48abe054d52dc",
+    "edges.geojson": "cc41d747f100042a3a574585ac838d9c87663404",
+    "features.geojson": "2b33b7cd0d0262a8428fd052d2ca4235d93d6e1b",
+    "frame.json": "7f5506260aaddb5c6c0cef74d58ffde405d5992c",
+    "trim.json": "83041c9a7d0a06af29fad81d7c88f352480e631f",
+    "walkable.geojson": "b902d151e9ea91931a649a485368e44363de9ad0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -130,14 +148,14 @@
     ]
    },
    "id": "stair-room-north",
-   "text": "The two lines in the round room are the sides of a stair block. The way up starts open in the west at x 1336 (floor 24) and reaches the door at x 1374 (floor 28.5). Stairs climb from x 1336 to 1358, between y 826 and 838. The short lines at x 1374 are the sides of the 4 yalm door; lint calls them stubs.",
+   "text": "The two lines in the round room are the sides of a stair block. It is open in the west at x 1336 (floor 24) and reaches the door at x 1374 (floor 28.5). Stairs from x 1336 to 1358, between y 826 and 838, broken at x 1350, where ledge-49 runs across. The short lines at x 1374 are the sides of the 4 yalm door; lint calls them stubs.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -149,14 +167,14 @@
     ]
    },
    "id": "stair-room-south",
-   "text": "The same stair block and door as in the northern stair room: stairs from x 1336 to 1358, between y 1146 and 1158.",
+   "text": "The same stair block and door as in the northern stair room: stairs from x 1336 to 1358, between y 1146 and 1158, broken at x 1350, where ledge-50 runs across.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -349,17 +367,37 @@
    "applies_to": {
     "box": [
      1334,
-     824,
-     1376,
-     1160
+     820,
+     1422,
+     844
     ]
    },
-   "id": "broken-stairs",
-   "text": "Question for the editor: can people get up the broken stairs in the two eastern stair rooms, at (1350, 832) and (1350, 1152)? A step is broken out there, with rubble in the gap. The next step up is about 1.5 yalms high in the south and middle, but only about 0.9 on the north side, which is within the climb. stops.geojson has it as a drop to the west with no way back. No ledge is drawn, as it would say that nobody gets from this map up to the exits to Cloister of Frost and Qu'Bia Arena behind them. If people can only come down, each needs a ledge at x 1350 from wall to wall and an arrow to the west.",
+   "id": "ledge-stair-north",
+   "meant": true,
+   "text": "broken-stairs-ledges: ledge-49 runs right across the stair at x 1350, from side to side, on purpose. High side in the east, about 1.9 yalms. Tried in the game: people get down to the west, not up again. So reach finds the exit to Cloister of Frost (z5o8) cut off from the rest of the map, and that is right: people come in there and drop down, and nobody walks from the halls to it. Its floor and walls keep their full strength, as it has an exit (F-03). It needs a small red one-way arrow (E-09) pointing west, crossing at (1350, 832); the stair is 12 px wide from line to line, about 9 px free. Draw no rubble.",
    "for": [
-    "editor",
-    "reviewer",
-    "decorator"
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1334,
+     1140,
+     1452,
+     1208
+    ]
+   },
+   "id": "ledge-stair-south",
+   "meant": true,
+   "text": "broken-stairs-ledges: ledge-50 runs right across the stair at x 1350, from side to side, on purpose. High side in the east, about 1.9 yalms. Tried in the game: people get down to the west, not up again. So reach finds the exit to Qu'Bia Arena (z5o4) cut off from the rest of the map, and that is right: people come in there and drop down, and nobody walks from the halls to it. Its floor and walls keep their full strength, as it has an exit (F-03). It needs a small red one-way arrow (E-09) pointing west, crossing at (1350, 1152); the stair is 12 px wide from line to line, about 9 px free. Draw no rubble.",
+   "for": [
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -412,6 +450,22 @@
    },
    "outputs": {
     "drawing.svg": "ed684d95ca6d4be004ea50095c64825f58fb4f31"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "0354a933f74289928a6daaa9fec48abe054d52dc",
+    "edges.geojson": "cc41d747f100042a3a574585ac838d9c87663404",
+    "features.geojson": "2b33b7cd0d0262a8428fd052d2ca4235d93d6e1b",
+    "frame.json": "7f5506260aaddb5c6c0cef74d58ffde405d5992c",
+    "trim.json": "83041c9a7d0a06af29fad81d7c88f352480e631f",
+    "walkable.geojson": "b902d151e9ea91931a649a485368e44363de9ad0"
+   },
+   "outputs": {
+    "drawing.svg": "cc526ba50e150f3107d412ff1e0d77d24b7cb795"
    }
   }
  ]

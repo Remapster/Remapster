@@ -1,10 +1,11 @@
 # Report, 204/1, r0
 
-One new remark, no findings. Only the three arrows are new; water, fountain, stairs and labels are as they were.
+One new remark, no findings. New are the two arrows at the broken stairs, with the stair lines there moved to fit. Water, fountain, all other stairs, the three arrows at the rubble and the labels are as they were.
 
 ## Remarks
 
-- **rubble-arrows**: done. A small red one-way arrow crosses each of the three new ledge lines: E-8 at (672, 1083) pointing south, H-7 at (979, 864) pointing east, H-6 at (1043, 736) pointing east. The tail lies on the side with the rubble. Each is 18 px long, so that nearly 2 px of floor stay free on both sides of the head. In H-7 the arrow is 1 px off the spot in the remark, as the ledge line is. No name, no stones and no other sign there.
+- **broken-stairs-arrows**: done. A small red one-way arrow crosses each of the two new ledge lines, at (1350, 832) in K-7 and (1350, 1152) in K-9, pointing west. Each is 18 px long, the same size as those at the rubble. The five stair lines of each flight stay, now at x 1336, 1340, 1344, 1354 and 1358: one had lain right beside the new ledge line. The three that the arrow would run into have a gap there. No name and no other sign.
+- **rubble-arrows**: done in the last run, unchanged. The arrows cross at E-8 (672, 1083) pointing south, H-7 (979, 864) pointing east and H-6 (1043, 736) pointing east, each 18 px long.
 
 ## As before
 
@@ -15,7 +16,7 @@ One new remark, no findings. Only the three arrows are new; water, fountain, sta
 
 ## Unsure
 
-- The broken stairs in the two eastern stair rooms, at (1350, 832) and (1350, 1152): the data has a drop to the west with no way back. The cartographer asks the editors whether people can get up. Until that is answered they have no arrow. If people can only come down, each needs a ledge and an arrow to the west.
+- The arrows on the broken stairs are tight: the stair is 12 px wide from line to line, so less than 1 px of floor stays free on each side of the head, where the style guide (E-09) asks for about 2 px. At 16 px long a little over 1 px would stay free, but the arrows would be smaller than those at the rubble.
 - The eighth basin, at (795, 859), has water in the data but is not on the game map.
 - The arrows of Cloister of Frost and the southern Qu'Bia Arena point north, the way the drawn road ends; exits.json says east.
 - The stair lines on the way to Beaucedine Glacier stop where its walls begin to fade, because the lines themselves do not fade.
