@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -247,7 +247,33 @@
    "new_remarks": [
     "cartographer:lava-lakes"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "914503a9bb1030b7eba2c3f0fd311d76665e11e1",
+      "drawing.svg": "93cd64fa9d26fd3c41f97036d491ce4c9713991d",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "61e71a697086ce49a4a9ed6662d32c7aa4fb70c3"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "K-5/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "Ragged edge of the tone step in the north tunnel"
+      }
+     ],
+     "remarks": {
+      "cartographer:lava-lakes": "14a5badecdc8",
+      "cartographer:passage-at-gate-k5": "3712d76e3deb"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -258,7 +284,42 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:passage-at-gate-k5",
+     "cartographer:lava-lakes"
+    ],
+    "remarks": {
+     "cartographer:passage-at-gate-k5": "3712d76e3deb",
+     "cartographer:lava-lakes": "14a5badecdc8"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3b3206fd69259c1f9f080f63d94efc504b3c1a95",
+      "frame.json": "3b89576c754a1c9340c91966575ce82531eba8ef",
+      "walkable.geojson": "16ac6b2beb2f2021347cf9bd18a193cb4eedf94b"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "675f648cc7f697e3bf8af67e0951211be8f16e52",
+      "edges.geojson": "9d57800a5d7271bc9d8032af33039ed440d804ad",
+      "features.geojson": "3b3206fd69259c1f9f080f63d94efc504b3c1a95",
+      "frame.json": "3b89576c754a1c9340c91966575ce82531eba8ef",
+      "trim.json": "8be4252b352f945197cf33a85f782cfd7e153227",
+      "walkable.geojson": "16ac6b2beb2f2021347cf9bd18a193cb4eedf94b"
+     },
+     "decorator": {
+      "drawing.svg": "93cd64fa9d26fd3c41f97036d491ce4c9713991d",
+      "edges.geojson": "9d57800a5d7271bc9d8032af33039ed440d804ad",
+      "features.geojson": "3b3206fd69259c1f9f080f63d94efc504b3c1a95",
+      "frame.json": "3b89576c754a1c9340c91966575ce82531eba8ef",
+      "trim.json": "8be4252b352f945197cf33a85f782cfd7e153227",
+      "walkable.geojson": "16ac6b2beb2f2021347cf9bd18a193cb4eedf94b"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -311,6 +372,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #1761; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
