@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,20 +38,33 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "760eec97d9c5e78eedbaae7000ffc4cefce3b7b8",
+    "edges.geojson": "c0ec7c15a0dceb9841f70088b586e6b24fce6e6f",
+    "features.geojson": "9870fc183eee65c5523d9f4402f7b5f6c74a26c5",
+    "frame.json": "85c92299067903f53b2067f63c714386fff260d7",
+    "trim.json": "3a01cf8fd06011695c1495e1316d91cd0e78f370",
+    "walkable.geojson": "6a77fee840638e991e8194a6733e187a6b0c5b07"
+   }
   }
  ],
  "handoff": [
   {
+   "applies_to": {
+    "box": [
+     640,
+     640,
+     1280,
+     1370
+    ]
+   },
    "id": "decor-nearly-empty",
    "text": "decor.svg has only the one-way arrow of the north-east hall (F003), and labels.json is empty, on purpose. The game map draws only halls, round rooms and corridors here, with no landmark, no water, no gold and no name but the map's title, which compose adds. The brief lists no exit, no room and no water, and passages to other maps of the zone get no label (E-04).",
-   "applies_to": {
-    "box": [
-     640,
-     640,
-     1280,
-     1370
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -60,16 +73,16 @@
    "at": "2026-12-28"
   },
   {
+   "applies_to": {
+    "box": [
+     640,
+     640,
+     1280,
+     1370
+    ]
+   },
    "id": "no-treads",
    "text": "No stairs drawn. The climbing corridors and the ramp of the west hall show paving but no lines across the climb in the texture, and the 3D views of the north-west corridor and of the west hall show smooth slopes (F-08).",
-   "applies_to": {
-    "box": [
-     640,
-     640,
-     1280,
-     1370
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -78,8 +91,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hall-paving",
-   "text": "The pale squares, diamonds and bands on the floors of both halls in the texture are paving or low rims. The game map draws none of them, so they are left out.",
    "applies_to": {
     "box": [
      777,
@@ -88,6 +99,8 @@
      1331
     ]
    },
+   "id": "hall-paving",
+   "text": "The pale squares, diamonds and bands on the floors of both halls in the texture are paving or low rims. The game map draws none of them, so they are left out.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +109,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "tone-steps",
-   "text": "In the preview the floor changes tone at a hard edge in the middle of corridors that climb evenly: clearest at (668,1176) and (739,1248), fainter at (1180,920). The drawing has one floor shape and no line there and the decor has nothing, so it seems to come from the height tones of compose. It can be read as a step where there is none.",
    "applies_to": {
     "box": [
      660,
@@ -106,6 +117,8 @@
      1256
     ]
    },
+   "id": "tone-steps",
+   "text": "In the preview the floor changes tone at a hard edge in the middle of corridors that climb evenly: clearest at (668,1176) and (739,1248), fainter at (1180,920). The drawing has one floor shape and no line there and the decor has nothing, so it seems to come from the height tones of compose. It can be read as a step where there is none.",
    "for": [
     "reviewer"
    ],
@@ -114,8 +127,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "west-hall-no-arrows",
-   "text": "The two side ledges of the west hall are drops without a red arrow. The small arrow was tried on both: the floor above the edge is 7 to 15 px deep and the tail needs about 28 px, so it would cross the hall's wall (F003).",
    "applies_to": {
     "box": [
      800,
@@ -124,12 +135,32 @@
      1334
     ]
    },
+   "id": "west-hall-no-arrows",
+   "text": "The two side ledges of the west hall are drops without a red arrow, on purpose: the ramp in the same hall leads back up (E-09). Small arrows would not fit there either: the floor above the edge is 7 to 15 px deep and the tail needs about 28 px (F003).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arrow-stays",
+   "text": "The one-way arrow of the north-east hall stays at (1126,830), as the remark corner-ledge-on-the-drop says. ledge-t92829 now runs at x 1118, so the line passes behind the barbs of the arrow's head and no longer through its tail. The tail is on the high floor and the tip on the low one. The hall has no ramp or stairs between its two heights, so the exception of E-09 for halls does not apply.",
+   "applies_to": {
+    "box": [
+     1080,
+     808,
+     1150,
+     852
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
