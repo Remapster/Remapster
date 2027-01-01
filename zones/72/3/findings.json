@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/3",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -76,6 +76,33 @@
     "decorator:platform-stencil": "followed"
    },
    "summary": "Both changed remarks are followed: the red arrow into the low court is gone and the ledge is whole, and the three teleporter platforms are the stencil at the places and size asked for. Walls, doorways and stairs are clean and match the data and the game map. No findings."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T06:17Z",
+   "reviewed": {
+    "decor.svg": "78a203ab5bfa53c6b3c5a9dc7448cbff13361985",
+    "drawing.svg": "264c6ccf6fa31837b59fd2d82c983b96897d8c61",
+    "labels.json": "d58a6a7842e24b23eba3ffb9fbff7336a23d0f15",
+    "map.svg": "64e0a3300475e7504889fb6a015e36ab53b4bc76"
+   },
+   "coverage": {
+    "F-7": "west chamber and northwest corridor: walls join, the doorway at (832, 899) is open",
+    "F-8": "southwest corridor: corner joins, the doorway at (832, 957) is open",
+    "G-7": "north chamber and middle corridor: doorways at (867, 864) and (896, 893) are open, corners whole",
+    "G-8": "south chamber and way to the hall: doorways at (867, 992), (896, 963), (896, 1021) and the door at (928, 1056) are open",
+    "H-7": "north stairs: treads from wall to wall, door (1024, 960) open, north end closed at the shut door as in the data",
+    "H-8": "hall: corners join, both corridors open into it, four column bases on paper; the small name stands clear of the walls",
+    "G-9": "empty paper but for the west tip of the low terrace, which is pale; right",
+    "H-9": "low terrace: outer wall pale, ledge and hall walls full, floor kept, no arrow, as the ticket asks; both columns full, three platforms in place; tiny dark ends at the two joints with the ledge, raised",
+    "I-8": "east corridor: closed at its shut door, as on the game map; the small name runs over empty paper, clear of the walls",
+    "I-9": "empty paper, nothing missing by the game map or the data"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The ticket's wish is on the map: the outer wall of the low terrace is pale, while the ledge, the walls of the hall, the columns and the floor are as before, and no arrow came back. The rest is clean, every doorway is open and the walls join. One blemish, for compose: two tiny dark ends where the pale wall meets the ledge."
   }
  ],
  "findings": [
@@ -356,6 +383,38 @@
    "title": "The columns in the low court are missing",
    "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (996, 1126), (1052, 1126).",
    "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "role": "compose",
+   "cell": "H-9/a1",
+   "box": [
+    969,
+    1115,
+    1079,
+    1120
+   ],
+   "ids": [
+    "wall-t0a632",
+    "ledge-t0a632",
+    "wall-t0c9c4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The pale wall of the low terrace begins with a dark end",
+   "text": "At (971, 1118) and (1077, 1118), right under the ledge, the pale wall-tb9d71 begins with a piece in full ink, 3 px wide and about 2 px long below the ledge line. It shows at zoom 2 and closer. drawing.svg is right: wall-tb9d71 is one line with data-unreached. The dark pieces come from the corner fill that compose adds in map.svg to wall-t0a632, wall-t0c9c4 and ledge-t0a632: each has a short stroke from the joint 3.2 px down along the pale wall, in full strength. Right: where a full line meets a pale one (F-03), the corner fill stays on the full lines, and the pale wall is pale from the ledge on. Other maps with such a joint may have the same.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
