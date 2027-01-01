@@ -1,6 +1,14 @@
 # Decorator, Ro'Maeve 122/0, r0
 
-No remarks and no findings were open.
+This run is for the regeneration ticket of 2026-12-31. Only the gate's arch changed; all else is as in the run of 2026-12-28.
+
+## Remark and finding
+
+- **F002, and that part of ticket-2026-12-31**: fixed. The sides of `gate-arch` run straight up at x 1012 and 1036 from y 596 to 562. The dashes are half a px wider than the arch line, so `gate-fill` reaches 1.5 px past the middle of each side to cover them.
+- **F001 and F003** are the cartographer's. The preview shows both mended: the covered ways end at the halls' mouths, and the south edge at y 1452 is there on both sides.
+- **F004** is for compose. In the preview the dark patches on the walks are still there, at (295, 1070) and (148, 1060) and mirrored in the east. Nothing in the decor makes them; it is in the handoff.
+
+## What is on the map
 
 - **Water**: every pool with a drawn water edge is filled, in the pond colour, as on the game map.
 - **Landmarks**: the gate of the Hall of the Gods with its spire, the fountain on the north plaza, the dais in both round junctions.
@@ -10,6 +18,7 @@ No remarks and no findings were open.
 
 ## Unsure
 
+- Whether the finished map shows the shadows of F004 as the preview does.
 - The name Hall of the Gods and its arrow stand above the spire, not across it as on the game map. The arrow therefore starts far from the road's end.
 - Two terrace arcs have no step in the height map; they follow the game map.
 - The game map's thin lines across the plazas and in the inner court are left out: they would read as drops on floor people walk.

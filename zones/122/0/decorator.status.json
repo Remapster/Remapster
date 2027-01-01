@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "78f9525106a48d49bf2c1f934379391587926fb7",
+    "drawing.svg": "14e7dd87018ccc5da94d97729be727b84fd53028",
+    "edges.geojson": "2bf5597b532ae969f6acadd486023540257cef06",
+    "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+    "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+    "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961",
+    "walkable.geojson": "54ed657dc3e9a929692ef9af14e5ae20278fb025"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "north-arrow-above-spire",
-   "text": "The gate of the Hall of the Gods is drawn as on the game map, upright, with its spire up to y 376. The game map prints the exit's name across the spire. L-02 keeps the landmark whole, so the name and the arrow stand above the spire, and the arrow starts past the end of its road.",
    "applies_to": {
     "box": [
      880,
@@ -34,6 +51,8 @@
      630
     ]
    },
+   "id": "north-arrow-above-spire",
+   "text": "The gate of the Hall of the Gods is drawn as on the game map, upright, with its spire up to y 376. The game map prints the exit's name across the spire. L-02 keeps the landmark whole, so the name and the arrow stand above the spire, and the arrow starts past the end of its road.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +61,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gate-on-wall",
-   "text": "decor-check lists the gate, its two buttresses and the fountain's ring as lying on a drawn line. That is meant: the gate stands on the plaza's north wall, its buttresses reach over the floor as in the game, and the ring meets the basin's edge.",
    "applies_to": {
     "box": [
      890,
@@ -52,6 +69,8 @@
      812
     ]
    },
+   "id": "gate-on-wall",
+   "text": "decor-check lists the gate, its two buttresses and the fountain's ring as lying on a drawn line. That is meant: the gate stands on the plaza's north wall, its buttresses reach over the floor as in the game, and the ring meets the basin's edge.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ramps-without-lines",
-   "text": "No stairs at three slopes the cartographer named as stairs or a ramp: the two ways from the south plaza to the inner court and the slope at the north gate. Heights rise evenly there and the texture has no lines across, so they are ramps (F-08).",
    "applies_to": {
     "box": [
      890,
@@ -70,6 +87,8 @@
      1380
     ]
    },
+   "id": "ramps-without-lines",
+   "text": "No stairs at three slopes the cartographer named as stairs or a ramp: the two ways from the south plaza to the inner court and the slope at the north gate. Heights rise evenly there and the texture has no lines across, so they are ramps (F-08).",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "terrace-arcs",
-   "text": "The pale arcs on the land between the rings are the decorator's: the game map draws them. The height map shows the inner arc near y 1066 and the outer rim; for the arc at y 874 and the long one from (649, 993) to (486, 1230) it shows no step where they run, so those two follow the game map and the backs of the chambers.",
    "applies_to": {
     "box": [
      340,
@@ -88,6 +105,8 @@
      1370
     ]
    },
+   "id": "terrace-arcs",
+   "text": "The pale arcs on the land between the rings are the decorator's: the game map draws them. The height map shows the inner arc near y 1066 and the outer rim; for the arc at y 874 and the long one from (649, 993) to (486, 1230) it shows no step where they run, so those two follow the game map and the backs of the chambers.",
    "for": [
     "reviewer",
     "cartographer"
@@ -95,6 +114,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "hall-walk-shadows",
+   "text": "F004, which is for compose: in the decorator's preview of 2026-12-31 the walks round the sunken halls still have soft dark patches, at (295, 1070) and (148, 1060) and at the mirrored places in the east. Nothing in decor.svg makes them. Look at them in the finished map.",
+   "applies_to": {
+    "box": [
+     100,
+     1030,
+     310,
+     1120
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -113,6 +150,24 @@
    "outputs": {
     "decor.svg": "29f12729e97a038011af1751eee2055f8cfbd44d",
     "labels.json": "bdb6107ede6240ba83b5d58556dad11406a30c4d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "78f9525106a48d49bf2c1f934379391587926fb7",
+    "drawing.svg": "14e7dd87018ccc5da94d97729be727b84fd53028",
+    "edges.geojson": "2bf5597b532ae969f6acadd486023540257cef06",
+    "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+    "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+    "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961",
+    "walkable.geojson": "54ed657dc3e9a929692ef9af14e5ae20278fb025"
+   },
+   "outputs": {
+    "decor.svg": "9784eb098975b91502cc8cce598dd5c504613cb3",
+    "labels.json": "8e5b82a11ae59ec7f82a15ec4be685bf071b091c"
    }
   }
  ]
