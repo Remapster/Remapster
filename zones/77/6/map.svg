@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster" width="2048" height="2048" viewBox="0 0 512 512">
-<metadata><rm:mapgen map="77/6" zone="77" map_id="6" file_id="None" off_x="-584" off_y="48" scale="4" vectors="1" tool="tools/mapgen compose" drawing="a1cacbbb20e28966" tokens="7bd3bd0e937d16cc" level="none" edge="torn"/></metadata>
+<metadata><rm:mapgen map="77/6" zone="77" map_id="6" file_id="None" off_x="-584" off_y="48" scale="4" vectors="1" tool="tools/mapgen compose" drawing="a1cacbbb20e28966" tokens="86f60a35a8155a27" level="none" edge="torn"/></metadata>
 <defs><style id="rm-tokens">/* Generated from assets/style/tokens.json by tools/style/build.py. Change the tokens, not this block. */
 /* Strokes in px at 2048, for stencils and the preview: rm-s-NAME */
 .rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -15,6 +15,7 @@
 .rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
 .rm-s-jump{fill:none;stroke:#9c2f2a;stroke-width:6;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:12.6 6.9}
+.rm-s-barrier{fill:none;stroke:#432206;stroke-width:1.25;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
 .rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
@@ -35,6 +36,7 @@
 .rm-m-slope{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-m-wood{fill:none;stroke:#7e522e;stroke-width:0.375;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
 .rm-m-jump{fill:none;stroke:#9c2f2a;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:3.15 1.725}
+.rm-m-barrier{fill:none;stroke:#432206;stroke-width:0.3125;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-room_below{fill:none;stroke:#432206;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:1.25 0.75}
 .rm-m-grid{fill:none;stroke:#d9d0bb;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-ruler{fill:none;stroke:#b0888a;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
@@ -82,7 +84,11 @@
 .rm-f-wave_green{fill:#86c06c}
 .rm-f-wave_blue{fill:#4672bc}
 .rm-f-wave_purple{fill:#9a6fa8}
+.rm-f-mesh{fill:#dfc796}
+.rm-f-mesh_ground{fill:#a48557}
 .rm-f-one_way{fill:#9c2f2a}
+.rm-f-barrier{fill:#94452e}
+.rm-f-gate_locked{fill:#d8971a}
 .rm-f-one_way_light{fill:#fff3cf}
 .rm-c-paper{stroke:#edd08e}
 .rm-c-floor_built{stroke:#f1daa4}
@@ -123,7 +129,11 @@
 .rm-c-wave_green{stroke:#86c06c}
 .rm-c-wave_blue{stroke:#4672bc}
 .rm-c-wave_purple{stroke:#9a6fa8}
+.rm-c-mesh{stroke:#dfc796}
+.rm-c-mesh_ground{stroke:#a48557}
 .rm-c-one_way{stroke:#9c2f2a}
+.rm-c-barrier{stroke:#94452e}
+.rm-c-gate_locked{stroke:#d8971a}
 .rm-c-one_way_light{stroke:#fff3cf}
 /* Labels in px at 2048: rm-t-NAME */
 .rm-t-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:38px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
@@ -340,7 +350,11 @@
 <g id="buildings" inkscape:groupmode="layer" inkscape:label="buildings" clip-path="url(#rm-clip-torn)"><g id="buildings.gen">
 <g id="buildings.gen.blocks"/>
 <g id="buildings.gen.doors"/>
-<g id="buildings.gen.landmarks"><circle id="pillar-e-5-nw-1" class="rm-f-paper rm-m-building" cx="140.5" cy="148.5" r="1.25" data-area="hall-e-5"/>
+<g id="buildings.gen.landmarks"><circle id="pillar-g-3-nw" class="rm-f-paper rm-m-building" cx="208.75" cy="88.75" r="1.25" data-area="room-g-3"/>
+<circle id="pillar-g-3-ne" class="rm-f-paper rm-m-building" cx="223.25" cy="88.75" r="1.25" data-area="room-g-3"/>
+<circle id="pillar-g-3-sw" class="rm-f-paper rm-m-building" cx="208.75" cy="103.25" r="1.25" data-area="room-g-3"/>
+<circle id="pillar-g-3-se" class="rm-f-paper rm-m-building" cx="223.25" cy="103.25" r="1.25" data-area="room-g-3"/>
+<circle id="pillar-e-5-nw-1" class="rm-f-paper rm-m-building" cx="140.5" cy="148.5" r="1.25" data-area="hall-e-5"/>
 <circle id="pillar-e-5-nw-2" class="rm-f-paper rm-m-building" cx="145.25" cy="148.5" r="1.25" data-area="hall-e-5"/>
 <circle id="pillar-e-5-nw-3" class="rm-f-paper rm-m-building" cx="140.5" cy="153.25" r="1.25" data-area="hall-e-5"/>
 <circle id="pillar-e-5-ne-1" class="rm-f-paper rm-m-building" cx="163.5" cy="148.5" r="1.25" data-area="hall-e-5"/>
@@ -352,6 +366,10 @@
 <circle id="pillar-e-5-se-1" class="rm-f-paper rm-m-building" cx="163.5" cy="171.5" r="1.25" data-area="hall-e-5"/>
 <circle id="pillar-e-5-se-2" class="rm-f-paper rm-m-building" cx="158.75" cy="171.5" r="1.25" data-area="hall-e-5"/>
 <circle id="pillar-e-5-se-3" class="rm-f-paper rm-m-building" cx="163.5" cy="166.75" r="1.25" data-area="hall-e-5"/>
+<circle id="pillar-i-5-nw" class="rm-f-paper rm-m-building" cx="272.75" cy="152.75" r="1.25" data-area="room-i-5"/>
+<circle id="pillar-i-5-ne" class="rm-f-paper rm-m-building" cx="287.25" cy="152.75" r="1.25" data-area="room-i-5"/>
+<circle id="pillar-i-5-sw" class="rm-f-paper rm-m-building" cx="272.75" cy="167.25" r="1.25" data-area="room-i-5"/>
+<circle id="pillar-i-5-se" class="rm-f-paper rm-m-building" cx="287.25" cy="167.25" r="1.25" data-area="room-i-5"/>
 <circle id="round-pillar-k-7" class="rm-f-paper rm-m-building" cx="344" cy="224" r="1.5" data-area="room-k-7"/>
 <circle id="post-k-7-1" class="rm-f-ink_deco" cx="340.75" cy="222.25" r="0.625" data-area="room-k-7"/>
 <circle id="post-k-7-2" class="rm-f-ink_deco" cx="347.25" cy="222.25" r="0.625" data-area="room-k-7"/>
@@ -368,6 +386,10 @@
 <circle id="pillar-i-8-se-1" class="rm-f-paper rm-m-building" cx="291.5" cy="267.5" r="1.25" data-area="hall-i-8"/>
 <circle id="pillar-i-8-se-2" class="rm-f-paper rm-m-building" cx="286.75" cy="267.5" r="1.25" data-area="hall-i-8"/>
 <circle id="pillar-i-8-se-3" class="rm-f-paper rm-m-building" cx="291.5" cy="262.75" r="1.25" data-area="hall-i-8"/>
+<circle id="pillar-l-8-nw" class="rm-f-paper rm-m-building" cx="368.75" cy="248.75" r="1.25" data-area="room-l-8"/>
+<circle id="pillar-l-8-ne" class="rm-f-paper rm-m-building" cx="383.25" cy="248.75" r="1.25" data-area="room-l-8"/>
+<circle id="pillar-l-8-sw" class="rm-f-paper rm-m-building" cx="368.75" cy="263.25" r="1.25" data-area="room-l-8"/>
+<circle id="pillar-l-8-se" class="rm-f-paper rm-m-building" cx="383.25" cy="263.25" r="1.25" data-area="room-l-8"/>
 <circle id="round-pillar-k-9" class="rm-f-paper rm-m-building" cx="344" cy="288" r="1.5" data-area="room-k-9"/>
 <circle id="post-k-9-1" class="rm-f-ink_deco" cx="340.75" cy="289.75" r="0.625" data-area="room-k-9"/>
 <circle id="post-k-9-2" class="rm-f-ink_deco" cx="347.25" cy="289.75" r="0.625" data-area="room-k-9"/>
@@ -384,6 +406,14 @@
 <circle id="pillar-e-11-se-1" class="rm-f-paper rm-m-building" cx="163.5" cy="363.5" r="1.25" data-area="hall-e-11"/>
 <circle id="pillar-e-11-se-2" class="rm-f-paper rm-m-building" cx="158.75" cy="363.5" r="1.25" data-area="hall-e-11"/>
 <circle id="pillar-e-11-se-3" class="rm-f-paper rm-m-building" cx="163.5" cy="358.75" r="1.25" data-area="hall-e-11"/>
+<circle id="pillar-i-11-nw" class="rm-f-paper rm-m-building" cx="272.75" cy="344.75" r="1.25" data-area="room-i-11"/>
+<circle id="pillar-i-11-ne" class="rm-f-paper rm-m-building" cx="287.25" cy="344.75" r="1.25" data-area="room-i-11"/>
+<circle id="pillar-i-11-sw" class="rm-f-paper rm-m-building" cx="272.75" cy="359.25" r="1.25" data-area="room-i-11"/>
+<circle id="pillar-i-11-se" class="rm-f-paper rm-m-building" cx="287.25" cy="359.25" r="1.25" data-area="room-i-11"/>
+<circle id="pillar-g-13-nw" class="rm-f-paper rm-m-building" cx="208.75" cy="408.75" r="1.25" data-area="room-g-13"/>
+<circle id="pillar-g-13-ne" class="rm-f-paper rm-m-building" cx="223.25" cy="408.75" r="1.25" data-area="room-g-13"/>
+<circle id="pillar-g-13-sw" class="rm-f-paper rm-m-building" cx="208.75" cy="423.25" r="1.25" data-area="room-g-13"/>
+<circle id="pillar-g-13-se" class="rm-f-paper rm-m-building" cx="223.25" cy="423.25" r="1.25" data-area="room-g-13"/>
 </g>
 </g>
 <g id="buildings.art" inkscape:groupmode="layer" inkscape:label="buildings.art"/>
