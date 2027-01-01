@@ -181,7 +181,7 @@ class Places(Made):
 
     def test_one_whose_place_nobody_knows_or_that_shows_other_rooms_is_left_out(self):
         for key, image, why in (('242/0', '242_1.png', 'nothing says where it lies'), ('294/0', '294.png', 'nothing says where it lies'),
-                                ('275/2', '275_2.png', 'another part of the zone')):
+                                ('205/18', '205_7.png', 'nothing says for certain'), ('275/2', '275_2.png', 'another part of the zone')):
             self.assertIn(why, self.got('drawn', self.of_the_repository(key, image))['why'])
 
     def test_every_picture_that_the_old_addon_places_covers_the_middle_of_our_map(self):

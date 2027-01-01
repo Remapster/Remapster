@@ -160,10 +160,18 @@ def _old_entry(bundle):
     return next((m for m in mine if mid in (m['id'] if isinstance(m.get('id'), list) else [m.get('id')])), mine[0] if mine else None)
 
 
+def _shared(bundle):
+    """Whether another map of the zone has the same hand-drawn picture."""
+    image = zonefile.entry(bundle.map, bundle.repo)['image']
+    return sum(m.get('image') == image for m in zonefile.load(bundle.map.split('/')[0], bundle.repo)['maps']) > 1
+
+
 def _drawn(bundle):
     _drawn_file(bundle)
     frame = bundle.frame()
     how = transform(frame, _old_entry(bundle))
+    if how and frame['record']['file_id'] is not None and _shared(bundle) and placed(frame, *how) != WHOLE:
+        raise Missing('There is one for this map and another together, and nothing says for certain where it lies on this one.')       # 205/18
     if how is None and frame['record']['file_id'] is None:
         raise Missing('There is one, but nothing says where it lies on this map, which has a frame of our own.')
     at = placed(frame, *how) if how else WHOLE

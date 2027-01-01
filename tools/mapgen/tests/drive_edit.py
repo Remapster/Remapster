@@ -729,7 +729,7 @@ class Drive:
         self.chooser()
         self.ok('the filter is kept', [k for k, _ in self.rows()] == ['104/0'])
         b.call('Page.reload')
-        self.wait("typeof tabs !== 'undefined' && !!tab?.state", 'the page again', 30)
+        self.wait("typeof tab !== 'undefined' && !!tab?.state", 'the page again', 30)
         self.quiet()
         self.chooser()
         self.ok('also over a reload', [k for k, _ in self.rows()] == ['104/0'])
@@ -811,7 +811,7 @@ class Drive:
         b, js = self.b, self.js
         os.remove(os.path.join(self.repo, 'build/edit/work.json'))     # as in a folder where an older editor saved these
         b.call('Page.reload')
-        self.wait("typeof tabs !== 'undefined' && !!tab?.state", 'the page again', 30)
+        self.wait("typeof tab !== 'undefined' && !!tab?.state", 'the page again', 30)
         self.quiet()
         self.ok('a name the browser knows gets what is not committed, with its state', js("[by, workOf('230/0'), workOf('245/0'), workOf('104/0')]") == ['Spalose', 'saved', 'saved', 'composed'])
         self.ok('and the other gets nothing', js('Object.keys(START.work)') == ['Spalose'])
@@ -2131,7 +2131,7 @@ class Drive:
         from tools.mapgen import imgio
         from tools.mapgen.bundle import SETTINGS, Bundle
         b, js, path = self.b, self.js, os.path.join(self.repo, SETTINGS)
-        self.was_settings = data_of(path)
+        self.was_settings = path, data_of(path)
         self.away = tempfile.mkdtemp(prefix='drive-edit-others-')
         folder = os.path.join(self.away, 'drawn')
         os.mkdir(folder)
@@ -2249,19 +2249,32 @@ class Drive:
         self.shot('height')
 
     def others_gone(self):
-        from tools.mapgen.bundle import SETTINGS
-        b, js, path = self.b, self.js, os.path.join(self.repo, SETTINGS)
+        b, js = self.b, self.js
         b.key('Escape')
         self.ok('Esc goes back to the labels', not js('otherOn') and js("$('other').hidden && $('divider').hidden"))
-        os.remove(path) if self.was_settings is None else open(path, 'wb').write(self.was_settings)
-        shutil.rmtree(self.away)
-        if self.was_settings is None:
-            js("other.kind = 'drawn'")
-            b.key('d')
-            self.wait('!!tab.others && otherKind(tab)?.id === "height"', 'without the folders the height map is still there')
-            self.ok('the others are grey, each with its reason', js("[...document.querySelectorAll('#panel .files button')].map(e => e.disabled && e.title.length > 20)") == [True, True, True, False])
-            b.key('d')
+        with open(self.was_settings[0], 'w', encoding='utf-8') as fh:       # the game may come from the main checkout's settings all the same
+            json.dump({'workDir': os.path.join(self.away, 'none'), 'handDrawnMaps': os.path.join(self.away, 'none')}, fh)
+        js("other.kind = 'drawn'")
+        b.key('d')
+        self.wait('!asked && !!tab.others && !!otherFloor(tab)', 'without the folders D begins with a picture that is there')
+        self.ok('the hand-drawn map and the texture map are grey, each with its reason, and the height map is there',
+                js("[...document.querySelectorAll('#panel .files button')].map(e => e.disabled && e.title.length > 20).slice(1)") == [True, True, False])
+        b.key('d')
         self.ok('nothing was changed', js('tabs.every(t => !t.dirty)'))
+
+
+    was_settings = None
+
+    def settings_back(self):
+        """local.settings.json as it was before `others`, also when a step failed."""
+        if self.was_settings:
+            path, data = self.was_settings
+            if data is None:
+                os.remove(path)
+            else:
+                with open(path, 'wb') as fh:
+                    fh.write(data)
+            shutil.rmtree(self.away, ignore_errors=True)
 
 
 def main(what=Drive, doc=__doc__):
@@ -2306,6 +2319,7 @@ def main(what=Drive, doc=__doc__):
                 if sys.exc_info()[0]:
                     print('\n'.join(drive.b.errors))
                 drive.b.close()
+                drive.settings_back()
             server.stop()
     print(f'All steps {f"of part {a.part} " if a.part else ""}passed in {time.time() - T0:.0f} s. {made} screenshots in {shots}')
     if a.reset:
