@@ -1,10 +1,10 @@
-# Review r0, Ceizak Battlegrounds (261/0), regeneration ticket
+# Review r0, Ceizak Battlegrounds (261/0), regeneration ticket of 2026-12-31
 
-I looked at all 44 cells. Nothing is medium or worse. There is one new low finding for the decorator (the stencil of the giant tree), and F003, low, for compose, is still there.
+I looked at all 44 cells. There is no new finding. F004 is accepted; F003, low, for compose, is still open.
 
-- **Woods:** all 15 wood outlines are of tree-adoulin. The ten single trees are rm-tree, as the game map draws them unlike its woods.
-- **Banner:** the banner of Adoulin stands at full size on empty paper, north of the road to Western Adoulin. `svgq.py banner` says it covers nothing.
-- **arena-closed:** followed, both lines join wall-3 at both ends.
+- **Giant tree (F004, ticket-2026-12-31):** it is rm-tree-adoulin now. Its foot is at (963, 667), 6 px north of the point asked for, on the glade's floor. The crown is clear of wall-3; the trunk hides about 10 px of it.
+- **Floor:** all kept, also the glade past its block at H-6. `drawing.svg` is the same file as in the last review.
+- **Teleport in G-13:** no name. The brief marks it as a place where people only arrive, and N-02 gives those none.
 
 ## Routes
 
@@ -19,15 +19,18 @@ I looked at all 44 cells. Nothing is medium or worse. There is one new low findi
 
 ## What I am unsure of
 
-- **The giant tree.** The gallery's words on use are clear, but tree-adoulin is smaller than rm-canopy, so the tree would look less like a giant. The editors may prefer the large one.
+- **The teleport at (874, 1638).** Its mark was set by hand. If people do leave from there, it needs "Sih Gates" in the type door. An editor who knows the game can settle it.
+- **The glade's north wall.** The ticket wants it free; about 10 px stay behind the trunk. I accept that, as a free wall would put the tree about 32 px from its real place.
 - **F003.** I judge it by the picture and do not know which step of compose makes the fade. It may be meant for open ends.
-- **The south-middle wood (H-10).** It stops short of the south-east tip that the game map gives it. I accept the decorator's reason, that the crowns find no room between the walls.
 
 ## Looked at and left
 
 - lint: the loose ends of wall-23 and wall-26 are where the data ends.
 - doors: the five with no line stand in open ways, at the four rieve barriers and before the gate to Western Adoulin (handoff rieve-doors).
-- drops: the tallest listed are tree trunks and roots on the banks behind the drawn walls. I did not look at each of the 353. The two drops of the brief (F-7, J-9) are on those banks too.
+- drops: the tool lists 606, the tallest of them tree trunks and roots on the banks behind the drawn walls, as the last review found. I did not look at each. The two drops of the brief (F-7, J-9) are on those banks too.
 - Ground out of reach: the large parts of the brief are the banks behind the walls, drawn as land with woods and palms. The two mounds are closed outlines with no floor.
 - decor-check: the gate towers stand on the side walls on purpose; the road between them is open.
-- stops: the unseen walls lie in the three bays, along or just past the shore line.
+- stops: kept from the last review, as the walls and floors have not changed: the unseen walls lie in the three bays, along or just past the shore line.
+
+- The brief's hollow with water at (1474, 914) is 8 square yalms at the coast line, too small to draw as a pond.
+- South-middle wood (H-10): it stops short of the south-east tip of the game map; the decorator's handoff explains it, and it reads as a wood.
