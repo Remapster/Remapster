@@ -1,10 +1,12 @@
 # Icon coverage and entity sources
 
+**This sweep is of the first addon, as it was on 2026-12-14.** `addons/remapster/img` and `addons/remapster/metadata` below are folders of that addon. They are not in this repository, so the scripts named here that read them run only where somebody has put those folders back ([docs](../README.md)).
+
 This is a sweep of every marker icon in Remapster, with a category for each, and a check of how a gatherer could find the entities behind it. The machine-readable rules are in [`entity-rules.yaml`](entity-rules.yaml). This page is the evidence and the numbers.
 
 Data used (all read-only):
 
-- Remapster at this branch: `addons/remapster/metadata/markers/` (104 files), `addons/remapster/metadata/markers/transitions/` (350), `addons/remapster/img/markers/` (92 + 350 in `transitions/` + 21 in `big/`), `addons/remapster/metadata/zones/*.json` (4,122 placed markers), `addons/remapster/metadata/debug/`.
+- The first addon: `addons/remapster/metadata/markers/` (104 files), `addons/remapster/metadata/markers/transitions/` (350), `addons/remapster/img/markers/` (92 + 350 in `transitions/` + 21 in `big/`), `addons/remapster/metadata/zones/*.json` (4,122 placed markers), `addons/remapster/metadata/debug/`.
 - Retail client DATs on the owner's install (tables dated 2026-11-27): 332 zone entity-name lists (133,219 records) and the RID chunks of 256 zone model DATs.
 - LandSandBoat `base` at `fafc134a` (2026-12-13): `data/zones/*/npcs.yaml` (37,770 NPCs, 19,048 with a position), `zone.yaml` zone lines, helm and treasure point tables, NPC scripts.
 

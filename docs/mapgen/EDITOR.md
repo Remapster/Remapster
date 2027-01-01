@@ -29,7 +29,7 @@ Positions and sizes are px of the 2048 px map everywhere between server and page
 - `look.opacity`: the opacity of the letters, 0 to 1, in place of the style's.
 - `look.glow`: what its glow has of its own, any of `width_px` (0 to 20), `softness` (0, a hard edge, to 1.5: the share of the width over which it fades), `strength` (0 to 1) and `colour` (`#rrggbb`). On darker ground it is the paper round the label. A plain number, as older files have it, is a share of the usual strength (0 to 3).
 
-**The glow** (`glow.py`) of one stencil is in `data-glow` on its `<use>` in `decor.svg`: `width_px:9;strength:1`. That of all of a kind on the map is one value beside `labels`: `"glow": {"red-arrow": {"width_px": 6}, "place": {"strength": 0.8}}`. The kind of a label is its style or type, that of a stencil its name without the number at its end; both red arrows are `red-arrow`. Each value counts in this order: the thing's own, its kind's, the usual one of the tokens (`shading.label_glow`, `halo`, `red_arrow.glow`). `glow.merged`, `glow.full` and `glow.usual` do this, and `overKind` and `fullGlow` in the page.
+**The glow** (`glow.py`) of one stencil is in `data-glow` on its `<use>` in `decor.svg`: `width_px:9;strength:1`. That of all of a kind on the map is one value beside `labels`: `"glow": {"red-arrow": {"width_px": 6}, "place": {"strength": 0.8}}`. The kind of a label is its style or type, that of a stencil its name without the number at its end; both red arrows, the key, the sack and the flame spout are `red-arrow`. Each value counts in this order: the thing's own, its kind's, the usual one of the tokens (`shading.label_glow`, `halo`, `red_arrow.glow`). `glow.merged`, `glow.full` and `glow.usual` do this, and `overKind` and `fullGlow` in the page.
 
 What is out of range or no number stops nothing: compose takes the nearest that is allowed, or the style's, and `compose.label_problems` names it. For code: `draw.LOOK` and `glow.LIMITS` have the ranges, `draw.look_of(entry)` what counts of an entry, `compose.removed_labels(path)` the removed ids, `compose.ornaments(..., removed=ids)` the document without them, and `compose.halo` and `compose.glow_labels` take `glows` (`{ornament id: glow}`).
 
@@ -151,7 +151,7 @@ Our map against one other picture of it. The page asks for the list when a map i
 
 - **Height map**: `heightmap.L<k>.webp` of the map's folder, one for each level. **Texture map**: `texturemap.*` in the work root's cache, made smaller in memory. Both are in the map's own frame. A texture map in another scale than `frame.json` is not offered.
 - **Game map**: `gamemap.webp` of the cache, else decoded from the game (`ffxi_dir`). It is moved by the shift that `refs` measures, as in `ximap`. A map with a frame of ours has none (SPEC 32).
-- **Hand-drawn map**: the `image` of zone.json in the folder `handDrawnMaps`. It is placed by the transform that the old addon has for it (`bounds` in `zones/<zone>/first-addon.json`), else it lies in the frame of the game's record. A map with a frame of ours and no transform has none, since nothing says where it would lie; nor has one that shares its picture with another map and whose transform is not its frame (205/18).
+- **Hand-drawn map**: the `image` of zone.json in the folder `handDrawnMaps`. It is placed by the transform that the old addon has for it (`bounds` in `zones/<zone>/first-addon.json`), else it lies in the frame of the game's record. A map with a frame of ours and no transform has none, since nothing says where it would lie; nor has one that shares its picture with another map and whose transform is not its frame (205/18), and one whose picture shows another part of the zone (275/2).
 
 These pictures stay where they are. Nothing copies one into the checkout, a log or a pull request.
 
@@ -159,7 +159,7 @@ In the page the other picture is in `#other`, over the stage and moved with it. 
 
 ## Files outside git
 
-`build/edit/` of the checkout, whatever `workDir` says, so two checkouts never share a draft: `drafts/<zone>-<id>.json` (`{"map", "at", "state", "base"}`), `drafts/old/`, `open.json`, `show.json` (the map that `mg edit 230` asked for, until the page took it), `pics/<zone>-<id>/<stamp>/`, `composed/<zone>-<id>/job-<n>/` (`before.webp`, `after.webp`), `work.json` (whose changes, below), `github.json` and `sent.json` ("Sending"), `token` (kept, so that a page that was open goes on when the editor is started again), `server.json` (`{"url", "pid"}`: a second `mg edit` opens the page of the server that is there).
+`build/edit/` of the checkout, whatever `workDir` says, so two checkouts never share a draft: `drafts/<zone>-<id>.json` (`{"map", "at", "by", "n", "state", "base"}`), `drafts/old/`, `locks/` (one save of a map at a time), `open.json`, `show.json` (the map that `mg edit 230` asked for, until the page took it), `pics/<zone>-<id>/<stamp>/`, `composed/<zone>-<id>/job-<n>/` (`before.webp`, `after.webp`), `work.json` (whose changes, below), `github.json` and `sent.json` ("Sending"), `token` (kept, so that a page that was open goes on when the editor is started again), `server.json` (`{"url", "pid"}`: a second `mg edit` opens the page of the server that is there).
 
 ## Whose changes
 

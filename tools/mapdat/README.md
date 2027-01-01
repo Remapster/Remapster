@@ -12,10 +12,10 @@ mapdat replace ROM/17/24.DAT my-map.png out/ROM/17/24.DAT
 
 ## Replace a map
 
-1. **Find the file.** [`maps.tsv`](maps.tsv) says which DAT is which map: `100  0  West Ronfaure  ROM/17/24.DAT`. A map with something in the last column is shown from the file of another map.
+1. **Find the file.** [`maps.tsv`](maps.tsv) says which DAT is which map: `100  0  West Ronfaure  ROM/17/24.DAT  palette`. A map with something in the last column is shown from the file of another map.
 2. **Draw.** Your PNG has to be a square with the whole map in it. `extract` gives you the game's own at 512 px. Keep every place where it is there, as the game puts the player's marker by the zone's scale and not by the picture. What is transparent in your PNG is transparent in the game.
 3. **Make the new file** with `replace`. It reads what it wrote and says how far that is from your PNG: 1 to 2 of 255 on average is usual.
-4. **Load it with [XIPivot](https://github.com/HealsCodes/XIPivot),** which gives the game your file in place of its own, in Windower and Ashita. Put it into XIPivot's folder as `data/DATs/<a name>/ROM/17/24.DAT`. The game's folder stays as it is.
+4. **Load it with [XIPivot](https://github.com/HealsCodes/XIPivot),** which gives the game your file in place of its own, in Windower and Ashita. Put it into a folder of its own among XIPivot's packs, as `data/DATs/<a name>/ROM/17/24.DAT` in Windower or `polplugins/DATs/<a name>/ROM/17/24.DAT` in Ashita, and add that name to XIPivot's settings, as [for our DAT pack](../../docs/dat-pack-install.md#install). The game's folder stays as it is.
 
 mapdat never writes over a file that it reads, nor into the game's folder. It does replace a file that it made before, once it has read the new one back and found your picture in it.
 
@@ -94,6 +94,7 @@ What is not known: what the 10 before a palette and the four bytes at 77 stand f
 | `src/texture.rs`, `dxt3.rs`, `palette.rs` | the content of a texture's chunk. They know nothing of maps |
 | `src/map.rs` | what is special about a map: one texture, and the element that places it |
 | `src/picture.rs` | PNGs, making one smaller, and how far two are apart |
+| `src/lib.rs` | the parts above as a library, for `main.rs` and the tests |
 | `src/main.rs` | the commands, and which files are never written over |
 
 The tests make their own DATs, from the format above. Nothing of the game is in this repository.

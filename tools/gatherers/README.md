@@ -19,7 +19,7 @@ From the repo root:
 python3 -m tools.gatherers                         # every zone, client data only
 python3 -m tools.gatherers --zones 230,100-110 --icons 'homepoint_*' zone --dry-run
 python3 -m tools.gatherers --allow-lsb ~/src/lsb   # adds LSB positions; writes to build/gatherers-lsb/
-python3 -m unittest discover -s tools/gatherers/tests -t .
+./mgpy -m unittest discover -s tools/gatherers/tests -t .
 ```
 
 | option | meaning |
@@ -38,11 +38,11 @@ python3 -m unittest discover -s tools/gatherers/tests -t .
 
 A run writes the files of every zone it covers, removes one that has nothing any more, and writes the report. It replaces a file as a whole, so a run with `--icons` or `--gatherers` needs another `--out`; into `zones` it is refused.
 
-Dependencies: Python 3.8+ and PyYAML (`pip install pyyaml`, or `uv run --with pyyaml python3 -m tools.gatherers`). Nothing else.
+Dependencies: Python 3.8+ and PyYAML (`pip install pyyaml`, or `uv run --with pyyaml python3 -m tools.gatherers`). Nothing else. The tests and `moving.py` also need mapgen's packages, which `./mgpy` brings.
 
 ## Moving things
 
-`python -m tools.gatherers.moving [ZONE ...]` is a tool of its own. It writes `zones/<zone>/moving.generated.json`, the place of each door that the zone's `moving.json` names ([docs/zone-data.md](../../docs/zone-data.md#moving-things)), from the RID boxes. A door is on a map when floor of its heightmap, at a height that the box has, covers more than 5 percent of the ground from the box to 2.5 yalms around it. The tool stops for a door that the game's files do not have or that lies on no map. `--list` prints every door (`_`) and lift (`@`) of the zones instead, with size and maps. It also needs what mapgen needs, so run it with `./mgpy`.
+`./mgpy -m tools.gatherers.moving [ZONE ...]` is a tool of its own. It writes `zones/<zone>/moving.generated.json`, the place of each door that the zone's `moving.json` names ([docs/zone-data.md](../../docs/zone-data.md#moving-things)), from the RID boxes. A door is on a map when floor of its heightmap, at a height that the box has, covers more than 5 percent of the ground from the box to 2.5 yalms around it. The tool stops for a door that the game's files do not have or that lies on no map, unless `moving.json` gives its `maps`. `--list` prints every door (`_`) and lift (`@`) of the zones instead, with size and maps.
 
 ## Data sources and tiers
 
@@ -68,7 +68,7 @@ LSB-derived output must never be committed. `--allow-lsb` refuses an `--out` ins
 
 ## Live capture format
 
-Our addon [remapster_capture](https://github.com/Remapster/remapster_capture), for Windower 4 and Ashita v4, records such positions. **Its files cannot be read here yet.** Since version 2 it writes another format, `remapster-capture/2`, text with a record per line ([FORMAT.md](https://github.com/Remapster/remapster_capture/blob/master/FORMAT.md)). The reader in [`positions.py`](positions.py) knows only the format below, `remapster-capture/1`, of the addon's first version. To read the new one is planned.
+Our addon remapster_capture (not public yet), for Windower 4 and Ashita v4, records such positions. **Its files cannot be read here yet.** Since version 2 it writes another format, `remapster-capture/2`, text with a record per line. The reader in [`positions.py`](positions.py) knows only the format below, `remapster-capture/1`, of the addon's first version. To read the new one is planned.
 
 Copy files in the format below to `tools/gatherers/captures/` or pass `--captures`. They are tier `own`. A capture joins its DAT entity by `(zone, id)`. When several captures hold the same entity, the newest `captured_at` wins.
 
@@ -139,4 +139,4 @@ Zone-line "moved" results are mostly the art's convention: the icon sits at the 
 | [`cli.py`](cli.py) | the command line |
 | [`moving.py`](moving.py) | the places of moving things |
 
-New gatherers add a function to `gatherers.py` and an entry to `GATHERERS` in `cli.py`.
+New gatherers add a function to `gatherers.py` and, in `cli.py`, an entry to `GATHERERS` and a call in `main()`.

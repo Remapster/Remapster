@@ -1,6 +1,6 @@
 # Map style: stencils and style sheet
 
-Remapster is moving to SVG maps generated from the game's own data. Scripts produce the exact shapes; this folder and `assets/style/` say how to ink them so they look like Spalose's parchment maps. It is a draft for Spalose to edit. Nothing here is read by the addon yet.
+Remapster's maps are SVG maps generated from the game's own data. Scripts produce the exact shapes; this folder and `assets/style/` say how to ink them so they look like Spalose's parchment maps. It is a draft for Spalose to edit. The addon reads none of these files itself: mapgen and the tools in `tools/addon` do.
 
 | file | what it is |
 |---|---|
@@ -8,10 +8,10 @@ Remapster is moving to SVG maps generated from the game's own data. Scripts prod
 | [style guide](../../.claude/skills/remapster-style-guide/index.html) | How a finished map looks: every rule with a drawing, and the list of the classes. HTML pages, edited by hand; open them in a browser. [`guide.py`](../../tools/style/guide.py) checks them against the tokens, makes the picture sheets the roles look at, and packs the whole into one file to send around (`--one`). |
 | [`style-sheet.md`](style-sheet.md) | Where the values come from: line weights, palette, fills, shading, labels, layers, stencils. The rules on how a map looks are in the [style guide](../../.claude/skills/remapster-style-guide/index.html). |
 | [`tokens.json`](../../assets/style/tokens.json) | The same rules as data. Scripts read this; it is the one place to change a value. |
-| [`tokens.css`](../../assets/style/tokens.css) | CSS classes built from the tokens (`rm-s-*`, `rm-m-*`, `rm-f-*`, `rm-c-*`, `rm-t-*`). Generated. |
+| [`tokens.css`](../../assets/style/tokens.css) | CSS classes built from the tokens (`rm-s-*`, `rm-m-*`, `rm-f-*`, `rm-c-*`, `rm-t-*`, `rm-mt-*`). Generated. |
 | [`../../assets/stencils/`](../../assets/stencils/) | One SVG per stencil (tree, palm, compass...), `patterns.svg` for hatching, and `stencils.svg` with everything (generated). |
 | [`preview.svg`](../../assets/style/preview.svg) | Source of the preview. Generated. |
-| [`build.py`](../../tools/style/build.py) | Rebuilds `tokens.css`, the style block in every stencil, `stencils.svg`, the reference crops in `assets/examples/style/` and the preview. |
+| [`build.py`](../../tools/style/build.py) | Rebuilds `tokens.css`, the style block in every stencil, `title.svg` and `compass.svg`, `stencils.svg`, the stencil galleries and the preview. Where the hand-drawn maps are there, also the reference crops in `assets/examples/style/`. |
 | [`measure.py`](../../tools/style/measure.py), [`measured.json`](../../assets/style/measured.json) | How the colours and line widths were measured off `addons/remapster/img/maps`, which is not in this repository, and the result. |
 
 ## What to look at first
@@ -42,40 +42,40 @@ Keep the classes on the paths (`rm-f-tree`, `rm-s-detail`...); they are what tie
 
 ## Rebuilding
 
-From the repo root, with Python 3, Pillow and numpy:
+From the repo root. `mgpy` brings the Python packages that it needs:
 
 ```
-python3 -I tools/style/build.py --png
+./mgpy tools/style/build.py --png
 ```
 
 `--png` renders `preview.png` with `rsvg-convert`. The preview uses Crimson Pro and Uncial Antiqua (free, from Google Fonts); install them first or the labels fall back to another serif. The build stops with a message if a stencil and the tokens disagree.
 
-`python3 -I tools/style/measure.py` re-measures the art and prints JSON; `--crops DIR` saves each sample box so you can check what it measured.
+`python3 -I tools/style/measure.py` re-measures the art and prints JSON; `--crops DIR` saves each sample box so you can check what it measured. It needs the hand-drawn maps, which are not in this repository.
 
 ## Changes for Spalose
 
 Things the map generator changed in this folder. Each one is yours to accept or undo.
 
-- **`walls.art`** (build step 4 of the map generator, decided by the owner as Q12 of `docs/mapgen/SPEC.md`). The `walls` layer now has an `.art` sublayer like the other hand-editable layers, so you can redraw a wall by hand. `tokens.json` marks `walls` as `both` and the layer table in the style sheet says so. A redrawn wall does not hide the generated one by itself: list the generated element's id under `hidden` in `zones/<zone>/<id>/settings.json` (open question 11 below).
+- **`walls.art`** (build step 4 of the map generator, decided by the owner as Q12 of `docs/mapgen/SPEC-v1.md`). The `walls` layer now has an `.art` sublayer like the other hand-editable layers, so you can redraw a wall by hand. `tokens.json` marks `walls` as `both` and the layer table in the style sheet says so. A redrawn wall does not hide the generated one by itself: list the generated element's id under `hidden` in `zones/<zone>/<id>/settings.json` (open question 11 below).
 - **Height shading** (build step 5 of the map generator, section 10 of `docs/mapgen/SPEC.md`). This changes the rule that towns are flat. Your Lower Jeuno predates your height details and looks flat; your later maps do not. The generator now tints every floor from dark to light as it rises, multiplied over the floor fill:
-  - In towns and dungeons, each area between the drawn walls gets one flat tone from its median height, in 5 bands, and stairs get a ramp between the two tones they join. Fields get 12 bands, so they read as a smooth gradient.
+  - In towns and dungeons, each area between the drawn walls gets one flat tone from its median height, in 5 bands, and stairs get a ramp between the two tones they join. Fields got 12 bands, to read as a smooth gradient. Since 2026-12-23 the light in the open follows the height without steps, and since 2026-12-19 stairs have no ramp.
   - New tokens, all guesses to tune on Lower Jeuno: `shading.height` (`low` #5a3a1a, `high` #ffffff, `bands_town` 5, `bands_field` 12, `opacity` 0.35).
-  - The drop shadow under steep falls is gone again, with its tokens (the owner's decision of 2026-12-17): the height tone alone tells levels apart.
+  - The drop shadow under steep falls is gone again, with its tokens (the owner's decision of 2026-12-17): the height tone alone tells levels apart. Since 2026-12-23 there is a soft shadow at the foot of every drop (H-06, Spalose).
   - The `shading` layer moved from under `terrain` to just above it, so the tone multiplies over the floor fill instead of hiding under it. The hillshade (fields) moves with it.
-- **Water under the floor, and a fade** (section 23 of `docs/mapgen/SPEC.md`, decided by the owner on 2026-12-16). The `water` layer moved from above `shading` to just above `paper`, under `terrain`, so the floor and walkways lie over the water as in your harbour maps. Water that runs off into open sea fades out over `fills.water.fade_px` (64 px at 2048, a guess) along every edge that does not touch the floor, like the sea in your art.
+- **Water under the floor, and a fade** (section 23 of `docs/mapgen/SPEC.md`, decided by the owner on 2026-12-16). The `water` layer moved from above `shading` to just above `paper`, under `terrain`, so the floor and walkways lie over the water as in your harbour maps. Water that runs off into open sea fades out over `fills.water.fade_px` (64 px at 2048, a guess) along every edge that does not touch the floor, like the sea in your art. Since 2026-12-25 the open sea has a fade of its own, `fills.water.sea`: full colour at the coast, and gone by about 380 px from it.
 - **Height tone from the main floor** (same section). The street now keeps the plain floor colour; higher floors are lighter and lower floors darker. Lightening needs a new colour, `shading.height.light` (#ffffff at `light_opacity` 0.6, a guess), drawn in `terrain` because the multiplied `shading` layer can only darken. Southern San d'Oria's street was dark before this; it is plain now.
 - **A least scale for the height tone** (same section, the owner's decision of 2026-12-21). `shading.height.min_range`, 120 yalm, is Beaucedine Glacier's height: a map with less no longer runs through all the tones. `min_side` (0.25, a guess) is the least share of it for one side of the main floor.
 - **`rm-mt-*` label classes.** `build.py` now also writes each label class in map units (`rm-mt-exit` is `rm-t-exit` at a quarter of the size), for text inside the 512 viewBox of a generated map. The `rm-t-*` classes are unchanged.
 
 ## Open questions for Spalose
 
-Things I guessed. Each one is a value in `tokens.json` marked `"source": "guess"` or `"by eye"`.
+Things I guessed. Most are a value in `tokens.json` marked `"source": "guess"` or `"by eye"`.
 
 1. **Fonts.** What are the label, banner and sea-name faces? I matched Crimson Pro (semibold) and Uncial Antiqua by eye. And the handwriting face for notes?
 2. **Hillshade.** The art has none. I set a faint one (18%, light from the north-west) for fields only. Keep it, change the strength, or drop it? *Drop it (Spalose, 2026-12-23): H-03 in the style guide. Taken out.*
 3. **Snow, sand, lava.** The art uses the same ochre floor in snow and desert zones, and no map shows lava. Should generated maps add colour for these, or stay monochrome like the art?
-4. **Edge glow width.** About 20 px by eye. Is there a set width, and does it change between zones (Valkurm has almost none, Beaucedine a lot)?
-5. **Wobble.** 1.2 px offset, 3-5 px width, by eye. Too much, too little?
+4. **Edge glow width.** About 20 px by eye. Is there a set width, and does it change between zones (Valkurm has almost none, Beaucedine a lot)? *90 px, narrower in caves (Spalose, 2026-12-23): `ground_edge`.*
+5. **Wobble.** 1.2 px offset, 3-5 px width, by eye. Too much, too little? *Too much (Spalose, 2026-12-23): now 0.6 px, and 2.25 to 3 px wide.*
 6. **Ink shadow.** I read a soft shadow down and to the right under lines and labels. Is that a layer effect you use, and with what offset and blur?
 7. **Water edges.** Ponds have a thin dark edge, open sea none. Is 2 px at 60% right for ponds and rivers? Ripple colour `#5f6a4c` is invented.
 8. **Stencils not in the art:** conifer, rock, cliff-edge ticks, hut, ladder, ripple, crystal. Wanted at all, and if so, how should they look?

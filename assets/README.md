@@ -10,7 +10,7 @@
 | `targets/` | What a finished map is made into for one use of it, one file for each: `addon.json`, `bg-wiki.json` and `dat.json` (docs/mapgen/SPEC.md, sections 56 and 59). |
 | `datpack/` | `README.txt`, the page for players in the DAT pack ([docs/dat-pack.md](../docs/dat-pack.md)). |
 | `packs/` | `png.txt` and `svg.txt`, the `README.txt` of the PNG pack and the SVG pack (docs/mapgen/SPEC.md, section 61). |
-| `style/` | The map style as data: `tokens.json` is the one to edit; `tokens.css` and the preview sheet are built from it with `./mgpy tools/style/build.py --png`. `measured.json` is what `tools/style/measure.py` read off the art. The rules in words: [`docs/style/`](../docs/style/README.md). |
+| `style/` | The map style as data: `tokens.json` is the one to edit; `tokens.css`, the preview sheet and the two stencil galleries are built from it with `./mgpy tools/style/build.py --png`. `measured.json` is what `tools/style/measure.py` read off the art. The rules in words: [`docs/style/`](../docs/style/README.md). |
 | `examples/style/`, `examples/ornaments/` | Crops of the hand-drawn maps, for people. mapgen's agents never get them: its guards name `assets/examples`. |
 
 `paper/` and `markers/` are under [the licence of the art](../ART-LICENCE.md). `stencils/`, `ornaments/`, `edge/`, `targets/`, `examples/` and `style/` are under the licence of the code, the last two also where they show parts of the hand-drawn maps. So are the pictures of ships in the theme `paper`, as they are made from the stencils.
