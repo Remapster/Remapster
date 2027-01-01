@@ -3,8 +3,8 @@
 Writes geometry/features.geojson: one feature per RID box on this map, with its projected oriented rectangle, world
 centre and kind (door `_`, zone_line `z`, sub_area `m`, lift `@`, event `e`). A zone line carries its destination
 (the zone that holds its linked box), `role` departure, arrival or residential, and for departures the exit
-direction. Hand-placed and generated markers become `marker` points; where both exist the hand-placed one wins
-(owner's rule) and notes the generated one it replaced.
+direction. Hand-placed and generated markers, from the zone's files in zones/ (docs/zone-data.md), become `marker`
+points; where both exist the hand-placed one wins (owner's rule) and notes the generated one it replaced.
 
 Exit ornaments go into the `generated` section of zones/<zone>/<id>/ornaments.json (docs/ornaments/format.md): one
 `exit.zone_line` per destination cluster, one `exit.residential` per Mog House cluster, and one `exit.passage_stub`
@@ -27,7 +27,7 @@ from tools.gatherers.gatherers import RidLinks
 
 from . import collision, zonefile
 from .bundle import feature, zone_dir
-from .frame import n_maps, project, remapster_entry, zone_doc
+from .frame import n_maps, project, zone_doc
 from .imgio import atomic_write
 from .params import settings_path
 
@@ -189,17 +189,16 @@ def merge_markers(hand, gen):
 
 
 def load_markers(frame, repo='.'):
-    entry = remapster_entry(frame, repo)
-    if not entry:
-        return [], 2048
-    hand = [m for m in entry.get('markers') or () if 'x' in m and 'y' in m]
-    size = entry.get('width', 2048)
-    gen = []
-    for g in zonedata.generated(frame['zone'], repo):
-        if g['map'] == frame['map_id']:
-            x, y = (round(v * size / 512) for v in project(frame, g['x'], g['y']))
-            gen.append({**g, 'x': x, 'y': y, **({'zone': g['to']['zone']} if 'to' in g else {})})
-    return merge_markers(hand, gen), size
+    """The markers of the map, each where its place in the world (docs/zone-data.md) lies in the map's own frame: x, y in px of 2048.
+    One whose place nobody could convert has no map, and is left out."""
+    def here(entries):
+        out = []
+        for m in entries:
+            if m['map'] == frame['map_id']:
+                x, y = (round(v * 4) for v in project(frame, m['x'], m['y']))
+                out.append({**m, 'x': x, 'y': y, **({'zone': m['to']['zone']} if 'to' in m else {})})
+        return out
+    return merge_markers(here(zonedata.placed(frame['zone'], repo)), here(zonedata.generated(frame['zone'], repo)))
 
 
 # ---- features -----------------------------------------------------------------------------------------------------
@@ -257,9 +256,8 @@ def build(bundle, client, repo='.', write_repo=True):
         elif kind == 'sub_area':
             props['param'] = b.param
         feats.append(feature(f'{kind}.{b.id}', kind, box_map_polygon(frame, b), **props))
-    markers, size = load_markers(frame, repo)
-    for k, m in enumerate(markers):
-        p = Point(m['x'] * 512 / size, m['y'] * 512 / size)
+    for k, m in enumerate(load_markers(frame, repo)):
+        p = Point(m['x'] / 4, m['y'] / 4)
         props = {'marker': m['marker'], 'origin': m['origin']}
         if m.get('replaces'):
             props['replaces'] = m['replaces']

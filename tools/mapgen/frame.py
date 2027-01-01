@@ -136,16 +136,6 @@ def build(bundle, client, repo='.'):
     return frame
 
 
-def remapster_entry(frame, repo='.'):
-    """What the addon's metadata/zones/<zone>.json has on the map: its entry in `maps`, {} when Remapster has no such map."""
-    n = frame['remapster_map']
-    try:
-        maps = zone_doc(frame['zone'], repo).get('maps') or []
-    except FileNotFoundError:
-        return {}
-    return maps[n - 1] if n and n <= len(maps) else {}
-
-
 def project(frame, x, n):
     """World x/n (arrays or floats) -> map units u, v."""
     r, s = frame['record'], frame['s']
