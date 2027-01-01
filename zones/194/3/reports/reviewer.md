@@ -1,9 +1,17 @@
-# Review r0 after the zone review, map 194/3
+# Review r0 of the regeneration run, map 194/3
 
-Nothing is open. F002 and F003 are fixed. F001 is accepted: the tower's name stands by the drawing now, and the line under the title still says Map #3.
+No finding. The remark false-wall-label is followed: "False Wall" stands on the free paper south-east of the false wall, and its leader ends at the ring's wall line beside the stairs. `drawing.svg` and `decor.svg` are the same files as at the last review; only the labels changed.
 
-Unsure of:
+## Routes
 
-- The room at I-8 and the round room look cut off from the ring. The way in is a false wall (_5e3) below the entrance stairs, and the corridor behind it lies exactly under them, so the drawing cannot show it. R-07 allows no label, as neither the game map nor a remark names the door. The editors may want a note there.
-- The false walls _5e1 and _5e2 are 4.5 yalm wide in a corridor of 7.5. On the map they look as wide as the corridor (R-06). The difference is about 2 px on each side, so I did not raise it.
+- East Sarutabaruta to the ring: I-7, I-8, H-8. Down the north stairs, round the bend and west down to the ring's west side. The way reads as one flight; nothing raised.
+- Round the ring, past the four corner platforms: H-8, I-8, I-9, H-9. Its east side runs on under the stairs. Each platform has steps, so its drops need no red arrow.
+- Ring to the north chamber: H-8, H-7. Open at _5e1.
+- Ring to the south chamber: H-9. Open at _5e2.
+- Ring to the room under the stairs and the round room: I-8, J-8. The way in, _5e3, is hidden below the stairs; the new label now tells of it. From the room on, the way east is open.
+
+## Unsure of
+
+- The leader ends about 13 px south of the false wall itself, as the remark asks. A player may first try the wall beside the stairs and not the one below them.
+- The ways to the two chambers are false walls too (_5e1, _5e2). They have no label, as no remark asks for one and the game map names none (R-07). With one false wall named, the editors may want to say whether these two stay without.
 - The cross hall north of the exit stairs is floor in the data, past the zone line. It is left out, as on the game map. The data does not say whether players ever stand there.
