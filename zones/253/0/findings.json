@@ -165,6 +165,37 @@
     "cartographer:small-hollows-out": "followed: no line, fill or hole is left at any of the eight places, and floor-5 and floor-6 run on over them"
    },
    "summary": "The eight small hollows are gone without a trace, and what this zone lacks of the original is still left out. The map matches the zone at every listed place. Two blemishes are new, a narrow tunnel mouth in K-9 and a range of the game map missing in H-9; the tone seams on Thousandfall Ridge are left for compose."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T05:21Z",
+   "reviewed": {
+    "decor.svg": "81248b54fad93e61499736c51a6fa47670b86b7e",
+    "drawing.svg": "879e5b0f7ef4a1259ed32ed859df170754578051",
+    "labels.json": "3dbc3293e4bb356dd9dd3c61f884b172a73b3860",
+    "map.svg": "c1204074cf2b08e4a7dc328e58d24da25c39f9b7"
+   },
+   "coverage": {
+    "S1": "H-5, I-5 and I-6: even open field with no trace of the tunnels and holes; the outline is whole",
+    "S2": "the field of I-5 is clean; its way east in J-5 meets the dashed tunnel with an open mouth",
+    "S3": "J-5 to K-6: the tunnel runs on, its short closed arm in K-5 is right and has no arrow",
+    "S4": "Thousandfall Ridge: the closed tunnel ends in F-9 and G-9 and both red arrows are right; door _712 stands at the closed end in F-9, so its narrow opening is fine; of the tone seams only a thin strip at x=756 is left (F002)",
+    "S5": "the field in H-8 is closed all round, nothing is left of the pinnacle's tunnels; bearclaw-pinnacle is one clear range",
+    "S6": "bare land in I-7 and J-7, no exit arrow left; the name Bearclaw Pinnacle is clear",
+    "S7": "K-6 to L-7: the east field is even and its outline whole, no holes or dashes left",
+    "S8": "L-8: the field's south-east corner is closed, and the way south to the tunnel is open",
+    "S9": "H-9: the small range is there, a mirrored mountain of the same kind as its neighbours, touching nothing",
+    "S10": "J-10: the gully ends with its rounded foot, the ground south of it is open floor with no arrow",
+    "S11": "K-9: the mouth is 7 px wide and reads as open, in line with the dashed sides; the field is clean",
+    "S12": "F-12: the field is closed at its south-west corner, bare land behind it",
+    "whole": "beside the original only the tunnels, holes, exits, their names and arrows are gone and two things are new, the name Bearclaw Pinnacle and the range in H-9; fields, ranges and ways agree with the game map, and no further way or building shows in the data"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: wall-4 ends at (1466,1133) and wall-5 at (1466,1140), 7 px apart, with clear light between them on the finished map",
+    "decorator:ticket-2026-12-31": "followed: mountain-centre-2 stands in H-9 at about (966,1163), 11 px east of the spot named, clear of both closed tunnel ends, the field's edge and the range below it"
+   },
+   "summary": "Both changes of the ticket are on the map: the tunnel's mouth in K-9 reads as open, and the game map's small range stands in H-9. The map matches this zone at every listed place, and the eight small hollows are still gone. Most of the tone seams on Thousandfall Ridge are gone too; one narrow darker strip is left, for compose."
   }
  ],
  "findings": [
@@ -270,6 +301,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Not changed: the dark strip at (787,1070) and the straight edges at about x=755 and y=1172 are still on the ridge, though the top is an even 175.3 yalm at x=787 from y=1058 to 1090. For compose and the editors."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Much better: the dark strip at (787,1070) and the edge at y=1172 are gone, and the ridge top has one even tone. Left is a narrow, slightly darker strip at about x=756, from y=1050 to y=1120, on open floor with no wall beside it; the original has none there. It is now no more than a blemish, for compose and the editors."
     }
    ]
   },
@@ -446,7 +484,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The tunnel's mouth in K-9 is nearly shut by its own lines",
@@ -470,6 +508,13 @@
       "wall-5",
       "floor-2"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The two ends are 7 px apart, at (1466,1133) and (1466,1140), and narrow to points, so there is clear light between them at zoom 2 and zoom 8. The mouth lines up with the dashed sides to within 1 px, and reach no longer counts it as shut."
     }
    ]
   },
@@ -485,7 +530,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The game map's small range in H-9 is not drawn",
@@ -507,6 +552,13 @@
      "changed": [
       "mountain-centre-2"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "mountain-centre-2 stands in H-9, where the game map has its small range. Its west foot is clear of the closed tunnel end at (914,1168), and it touches neither the field's edge nor mountain-centre-1. The 11 px to the east are needed for that."
     }
    ]
   }
