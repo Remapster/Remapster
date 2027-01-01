@@ -95,6 +95,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-31",
+   "what": "pending: the bars across the two stone gates drawn by hand, as the remarks west-gate-one-way and south-gate-one-way ask"
   }
  ],
  "handoff": [
@@ -237,14 +242,15 @@
      1120
     ]
    },
-   "id": "gate-arrows",
-   "text": "The red one-way arrows in the two stone gates follow the remarks west-gate-one-way and south-gate-one-way: out from the road to the street. They are the small arrow, 65 % of its size, as each opening is only about 10 px wide. The gates stay open, as the remarks ask.",
+   "id": "gate-bars",
+   "text": "The two stone gates are closed to players: the bar of E-15 lies across each opening, as the remarks west-gate-one-way and south-gate-one-way ask since 2026-12-31. The red one-way arrows that stood there are gone on purpose. The wall in each opening stops people from the street only, but nobody can get behind the gates, so Akaden chose the bar. The gap in each gate wall stays, under the bar.",
    "for": [
     "reviewer"
    ],
    "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
+   "by": "remy",
+   "at": "2026-12-31",
+   "meant": true
   },
   {
    "applies_to": {
@@ -370,6 +376,24 @@
    },
    "outputs": {
     "decor.svg": "4030bd1b2c9c02a8f944c1742f0aa364714e87d2",
+    "labels.json": "d2ab9cf2754f7c0cf71be4916e8449d35fd22be2"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-31",
+   "what": "the bars across the two stone gates drawn by hand, as the remarks west-gate-one-way and south-gate-one-way ask",
+   "inputs": {
+    "decorator.feedback.json": "1d6137bebefc11b7b23fb32dd10517dd895403c8",
+    "drawing.svg": "b27613391311f817c33daae4e903a91fcf235b1a",
+    "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+    "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+    "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+    "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+    "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+   },
+   "outputs": {
+    "decor.svg": "361609843bafff973582a6aa9eedb43f6d529f38",
     "labels.json": "d2ab9cf2754f7c0cf71be4916e8449d35fd22be2"
    }
   }
