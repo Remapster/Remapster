@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "66/6",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -64,6 +64,38 @@
     "H-10": "unchanged: ledge-26 leaves the way open"
    },
    "summary": "The 26 footbridges and five conifers are in, and the halls now show how their corners join. All ways, ramps and passages are open and the walls join. Both open findings are fixed; no new ones."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:00Z",
+   "reviewed": {
+    "decor.svg": "a75708d2e67f25b7fdc7acb6d5187719652231e5",
+    "drawing.svg": "0fbc23cc7290454846723a19b4bb967f3591ca84",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "829851587da383176ea9edcd9828f2f82cf854bc"
+   },
+   "coverage": {
+    "H-5": "The tunnel turns east to the passage to 66/10; its solid sides fade out at the open end. Clean.",
+    "G-6": "Only the short way past door _1uu to 66/9, dashed under the gate and fading. Clean.",
+    "H-6": "Chamber with the open door to 66/9, tunnel south and a closed dead end at (1034,800), as the surveyor describes it. Walls join.",
+    "G-7": "The four bridges at (947,859), (921,879), (923,909) and (943,935) lie between open ledge ends, towards the hall too: raised. Terraces, cliff and tunnel join.",
+    "F-8": "Way to 66/3 dashed under door _1ug, open. The bridges at (815,1049) and (795,1074) have the same open ends: raised.",
+    "G-8": "Tunnels, both chambers and the ledges ledge-21 and ledge-22 are right; their free ends taper. Bridges at (909,1051) and (935,1071) open to the hall: raised. tree-1 clear of the lines.",
+    "H-7": "The ticket spot: at (1040,857) the ledge ends (1035,860) and (1044,860) are still apart, with the light bridge between them; the same at (1061,882), (1063,912) and (1037,932). Raised. The ramp between ledge-30 and ledge-34 is right, tree-2 clear.",
+    "I-7": "Bridges at (1139,923), (1113,943), (1168,921) and (1189,946) have open ends towards the hall: raised. Tunnel and terraces join.",
+    "H-8": "Bridges at (1075,987), (1049,1007), (1051,1037) and (1071,1062) have open ends: raised. Tunnels and ledge-23 are right.",
+    "I-8": "Bridges at (1190,1040) and (1165,1060) have open ends: raised. Ramp between ledge-13 and ledge-52, the low step ledge-20 and the east mouth are right; trees clear.",
+    "J-7": "Chamber with the passage to 66/10, sides solid and fading. The low rock steps on its west side stay out, as the handoff says. Clean.",
+    "J-8": "Tunnel fork with a closed dead end at (1249,1035). Clean.",
+    "F-9": "Bridges at (794,1104) and (819,1124) have open ends towards the hall: raised. Cliff and terraces join.",
+    "G-9": "Ramp between ledge-38 and ledge-42 is right. Bridges at (932,1101) and (912,1126) have open ends: raised. Chamber below with ledge-25 and the closed dead end is clean.",
+    "G-10": "Way past door _1uc to 66/4, open, dashed under the gate and fading. Clean.",
+    "H-9": "Door _1uh is open at (992,1088), tunnel, closed dead end at (1034,1120) and ledge-24 are right. Clean.",
+    "H-10": "Chamber with ledge-26 and the closed dead end at (1012,1248), way on to the east. Clean.",
+    "I-10": "Only the way past the passage to 66/5, open, solid sides, fading. Clean."
+   },
+   "summary": "The map reads well: three halls with terraces, tunnels between them and six open passages, as the data and the game map have them. The change the regeneration ticket asks for is not in it: all 26 small bridges still lie between open ledge ends. One finding for the cartographer; nothing else is wrong."
   }
  ],
  "findings": [
@@ -245,6 +277,77 @@
    "title": "The big trees of the halls are drawn on 66/9 only",
    "text": "66/9 has a conifer at each of the big trunks that stand on the floor of its yards (tree-1 to tree-6). The same trees stand here and are not drawn, so the two maps look like different places. Trees that grow in the dungeon itself are drawn (L-09, Z-01). The height map shows trunks as small rings at about (905, 1090), (1004, 895), (1152, 1038), (1170, 972). Check each in 3D and draw it as on 66/9, clear of the lines round it.",
    "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-7/c1",
+   "box": [
+    782,
+    846,
+    1198,
+    1140
+   ],
+   "ids": [
+    "ledge-t772d2.2",
+    "ledge-1",
+    "ledge-2",
+    "ledge-28",
+    "ledge-tbf7c3.2",
+    "ledge-3",
+    "ledge-30",
+    "ledge-4",
+    "ledge-t90d88.3",
+    "ledge-32",
+    "ledge-t82064.3",
+    "ledge-6",
+    "ledge-34",
+    "ledge-tc2ec1.1",
+    "ledge-10",
+    "ledge-7",
+    "ledge-8",
+    "ledge-t93a33.2",
+    "ledge-40",
+    "ledge-36",
+    "ledge-td553d.1",
+    "ledge-td553d.4",
+    "ledge-12",
+    "ledge-42",
+    "ledge-9",
+    "ledge-38",
+    "ledge-t7b1f3.1",
+    "ledge-16",
+    "ledge-48",
+    "ledge-t6aef1.3",
+    "ledge-46",
+    "ledge-50",
+    "ledge-45",
+    "ledge-14",
+    "ledge-44",
+    "ledge-t4b095.1",
+    "ledge-19",
+    "ledge-t4b095.4",
+    "ledge-13",
+    "ledge-15",
+    "ledge-18",
+    "ledge-52"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The 26 small bridges have no line along their edge towards the hall",
+   "text": "At each bridge the ledge line stops on both sides, so the light floor lies between two open line ends and the terrace edge looks broken. At (1040,857) the ends are (1035,860) and (1044,860). The height map has the bridge there about 4 yalm over the corner shelf, so its edge is a drop, and a bridge has solid edges (F-07, W-05). The regeneration ticket asks for the same and says that 66/1 to 66/5, 66/7 and 66/9 have this line (Z-01). Right: on walls, one solid rm-s-wall line along the bridge's inner edge, the long side towards the hall, that joins the two ledge ends and shares their end points. The bridge stays open at its two short ends, where people step on and off, and needs no line on the side of the cliff. The faint lines under it on walls-hidden and the light floors stay as they are. The free ends at the three ramps, at ledge-20 and in the tunnel chambers are right and stay open. The ends to join, north hall: (941,862) to (954,864), (924,877) to (926,887), (926,907) to (926,914), (940,932) to (951,929), (1035,860) to (1044,860), (1058,878) to (1058,886), (1060,908) to (1060,915), (1031,929) to (1042,930); south-west hall: (812,1052) to (821,1052), (902,1056) to (915,1054), (798,1070) to (798,1078), (932,1069) to (930,1079), (796,1100) to (796,1107), (930,1099) to (930,1106), (814,1122) to (825,1121), (905,1121) to (916,1124); east hall: (1133,926) to (1146,928), (1163,924) to (1172,924), (1116,941) to (1118,951), (1186,942) to (1186,950), (1069,990) to (1082,992), (1052,1005) to (1054,1015), (1054,1035) to (1054,1042), (1188,1036) to (1188,1043), (1068,1060) to (1079,1057), (1159,1057) to (1170,1058). Also in: G-7, I-7, F-8, G-8, H-8, I-8, F-9, G-9.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
