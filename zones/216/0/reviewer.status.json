@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -134,14 +134,65 @@
    "at": "2027-01-01",
    "why": "regeneration ticket #1932",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "678ec1a3585af00c8b417a6b9273ab1586760830",
+      "drawing.svg": "69b9b5524321919d2fd0480069990a5063a81a92",
+      "labels.json": "c35cc7901f95547b0ef964ac7c8473f3fa7ae172",
+      "map.svg": "7625edbd09bac5aede707b380d762b01e2bf862c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "K-7/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The marker verdical_conflux_1 lies outside the cove"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
    ],
    "done": [
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e8468082b370bbc4f7d60a0c8aac38d8a311a8d5",
+      "frame.json": "0852ebc7712b1c59ea9169a94d70e509dffe0175",
+      "walkable.geojson": "8304d1cd666ba602bc6dabc1bc725c93ffb7ff0c"
+     },
+     "cartographer": {
+      "edges.geojson": "b54eb9a90fcdb3080841c7e9b702f99decf3e6ca",
+      "features.geojson": "e8468082b370bbc4f7d60a0c8aac38d8a311a8d5",
+      "frame.json": "0852ebc7712b1c59ea9169a94d70e509dffe0175",
+      "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+      "walkable.geojson": "8304d1cd666ba602bc6dabc1bc725c93ffb7ff0c"
+     },
+     "decorator": {
+      "drawing.svg": "69b9b5524321919d2fd0480069990a5063a81a92",
+      "edges.geojson": "b54eb9a90fcdb3080841c7e9b702f99decf3e6ca",
+      "features.geojson": "e8468082b370bbc4f7d60a0c8aac38d8a311a8d5",
+      "frame.json": "0852ebc7712b1c59ea9169a94d70e509dffe0175",
+      "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+      "walkable.geojson": "8304d1cd666ba602bc6dabc1bc725c93ffb7ff0c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -179,6 +230,16 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 3 started: regeneration ticket #1932; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
