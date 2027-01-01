@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "894eb9d401a95d0af60d5b100eea13efb44dcbcf",
+    "drawing.svg": "1155772f6e2c698b762baac9902e6cb1bb191050",
+    "edges.geojson": "187dc91565c47f7df542aca2990cea0b4f400b9e",
+    "features.geojson": "05d15e16cb06f9c564fdd5501b404b8b35f40565",
+    "frame.json": "d1e800448f31c86a3044f5c06cb8d800aa0ea5f8",
+    "trim.json": "062d22cbc4e58e53c235f785f92d091f353d1fa7",
+    "walkable.geojson": "9288dbbd3df40bbf945f88e2b8f7c07ac85fa7f5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ground-cracks-drawn",
-   "text": "The branching brown lines in the narrow ways at G-8 and J-9 are flat cracks in the ground, not walls. The data's door _081 stands at the first one. The pictures show no closing there, so nothing marks it.",
    "applies_to": {
     "box": [
      850,
@@ -52,6 +69,8 @@
      1124
     ]
    },
+   "id": "ground-cracks-drawn",
+   "text": "The branching brown lines in the narrow ways at G-8 and J-9 are flat cracks in the ground, not walls. The data's door _081 stands at the first one. The pictures show no closing there, so nothing marks it.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "giant-bones",
-   "text": "The spines with ribs at H-10 and H-11 are two half-buried giant skeletons. They are in the texture map and in the 3D pictures.",
    "applies_to": {
     "box": [
      966,
@@ -70,6 +87,8 @@
      1430
     ]
    },
+   "id": "giant-bones",
+   "text": "The spines with ribs at H-10 and H-11 are two half-buried giant skeletons. They are in the texture map and in the 3D pictures.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "tall-plants-moved",
-   "text": "The palms stand for the eight tall broad-leaved plants with a trunk. Six are drawn, as eight would cover each other, and they stand up to about 45 px from their true places to stay clear of walls and bones. The palm is the nearest stencil, not an exact likeness.",
    "applies_to": {
     "box": [
      930,
@@ -88,7 +105,28 @@
      1382
     ]
    },
+   "id": "tall-plants-moved",
+   "text": "The palms stand for the eight tall broad-leaved plants with a trunk. Six are drawn, as eight would cover each other, and they stand up to about 45 px from their true places to stay clear of walls and bones. The palm is the nearest stencil, not an exact likeness.",
    "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arch-stays",
+   "text": "On remark ticket-2026-12-31: the pale cross at H-6 and I-6 is the natural rock arch overhead (floor-5, wall-6 to wall-9), not a change of ground. Seen from the floor looking up, its four legs stand against the sky. Please keep its outlines. The texture map and the 3D pictures show only earth, grass and bushes on the floor under it, no skeleton, so none is drawn there. The skeletons of this map lie at H-10 and H-11 and are drawn.",
+   "applies_to": {
+    "box": [
+     968,
+     652,
+     1160,
+     888
+    ]
+   },
+   "for": [
+    "cartographer",
     "reviewer"
    ],
    "units": "px",
@@ -129,6 +167,24 @@
    "outputs": {
     "decor.svg": "30cb267cff2546e08aac7a3742d175088b750e8d",
     "labels.json": "9aa301a38238f110ac1dc0c4abb813978d579017"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "894eb9d401a95d0af60d5b100eea13efb44dcbcf",
+    "drawing.svg": "1155772f6e2c698b762baac9902e6cb1bb191050",
+    "edges.geojson": "187dc91565c47f7df542aca2990cea0b4f400b9e",
+    "features.geojson": "05d15e16cb06f9c564fdd5501b404b8b35f40565",
+    "frame.json": "d1e800448f31c86a3044f5c06cb8d800aa0ea5f8",
+    "trim.json": "062d22cbc4e58e53c235f785f92d091f353d1fa7",
+    "walkable.geojson": "9288dbbd3df40bbf945f88e2b8f7c07ac85fa7f5"
+   },
+   "outputs": {
+    "decor.svg": "30cb267cff2546e08aac7a3742d175088b750e8d",
+    "labels.json": "c21f5ea507f4ec9046742469028439bfaa8d7541"
    }
   }
  ]

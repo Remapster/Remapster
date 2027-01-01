@@ -76,6 +76,54 @@
     "H-2": "the line under the title still says West Entrance, F003 stays open for the editors"
    },
    "summary": "The rock arch now reads as one light body over the arena, and the south-east tunnel has a clear end. The ways, walls and tunnels are as before and can be followed from Attohwa Chasm to both ends of the gully. Only the name under the title is left, a question for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:03Z",
+   "reviewed": {
+    "decor.svg": "30cb267cff2546e08aac7a3742d175088b750e8d",
+    "drawing.svg": "1155772f6e2c698b762baac9902e6cb1bb191050",
+    "labels.json": "c21f5ea507f4ec9046742469028439bfaa8d7541",
+    "map.svg": "055a78bbf1df7f5b6809f91d030d687f12b4d78e"
+   },
+   "coverage": {
+    "H-5": "north wall follows the cliff foot, the arch's north leg meets it, trees stand on the cliff; clean",
+    "I-5": "north end of the arena closed along the cliff, arch edge wall-7 meets the wall; clean",
+    "H-6": "the pale cross is the rock arch overhead (3D view from 1020,720), floor goes on under it, edges pale and joined; no skeleton in the texture map",
+    "I-6": "east leg of the arch meets the cliff, south leg ends on its rock foot; no skeleton on the floor; clean",
+    "G-6": "only trees on the cliff, no floor; clean",
+    "G-7": "the way narrows to the west bay, both sides closed and open along the way; clean",
+    "H-7": "terrace with its ledge, open on the south slope, its loose end is meant (terrace-ledge); walls joined",
+    "F-8": "west bay closed all round, open to the east; clean",
+    "G-8": "narrow way stays open from wall to wall; the flat crack in it is thinner and lighter than the walls; door _081 is left open and named in door-081",
+    "I-7": "rock foot of the arch closed with no floor inside, floor open all round it; clean",
+    "J-7": "east wall of the arena only, joined; clean",
+    "I-8": "way south-east open, west wall joined; clean",
+    "J-8": "the way narrows to the crack, both sides closed, open along the way; clean",
+    "J-9": "the flat crack lies in the open way, thinner than the walls; the way opens east into the basin; clean",
+    "G-9": "the way widens into the south-west basin, walls joined, open; clean",
+    "H-9": "east wall of the basin joined, palm clear of it; clean",
+    "G-10": "mouth of the west tunnel open, its dashed sides start at both wall ends; clean",
+    "H-10": "northern skeleton and palms stand on open floor and close no way",
+    "K-9": "basin floor with the steep rock closed and empty inside, way round it on both sides; low shelf at the north wall has no line (W-05)",
+    "L-9": "east wall of the basin joined; clean",
+    "K-10": "way runs south-east to the tunnel, walls joined; clean",
+    "L-10": "tunnel mouth open, its dashed sides start at both wall ends; clean",
+    "E-10": "tunnel sides dashed and apart, open toward the exit to Attohwa Chasm; clean",
+    "F-10": "north side of the tunnel dashed; clean",
+    "E-11": "south side of the tunnel dashed; clean",
+    "F-11": "south side of the tunnel dashed, way stays open; clean",
+    "G-11": "the tunnel's bend, both sides dashed and apart; clean",
+    "I-10": "east wall of the basin joined; clean",
+    "H-11": "south end closed, southern skeleton lies where the texture map has it; clean",
+    "I-11": "east wall of the basin's end joined; clean",
+    "L-11": "tunnel bend dashed, its end closed by the solid wall-5; clean"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The pale cross at H-6 and I-6 is a natural rock arch overhead, not a change of ground, and no skeleton lies under it, so the map rightly stays as it is there. The ways, walls and tunnels can be followed from Attohwa Chasm to both ends of the gully. Nothing new was found; only the line under the title is open, for the editors."
   }
  ],
  "findings": [
@@ -211,6 +259,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The title line is unchanged. It comes from zone.json, so the editors decide."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The title still says \"Map #1 - West Entrance\" over a map of the whole gully. It comes from zone.json, so the editors decide."
     }
    ]
   }
