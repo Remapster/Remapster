@@ -3018,6 +3018,9 @@ def ways(drawing, floor, walls, frame, tokens):
         if length < WAY_LEAST * WAY_GRID / 512:
             continue
         across = min(way.area / max(way.length / 2, 1e-6) * WAY_GRID / 512, length / 2)     # about its width
+        shut = dead_ends(way, far, [ln for ln in walls if not ln.is_closed and ln.distance(way) < near], near, win, across)
+        if shut.any():                            # the fade is that of the ends that lead on
+            length = far[inside & ~shut & np.isfinite(far)].max(initial=0)
         end = length - across / 2                                  # the end lies askew: all of it is faded out
         over = min(tokens['fills']['context'].get('fade_px', 64) * WAY_GRID / 2048, end / 2)
         ok = np.isfinite(far)
@@ -3026,7 +3029,7 @@ def ways(drawing, floor, walls, frame, tokens):
         if left > end - over:
             end = length - min(across, (length - left) / 2) / 2
             over = min(tokens['fills']['context'].get('fade_px', 64) * WAY_GRID / 2048, end - left)
-        grey = np.where(ok, np.clip((end - np.where(ok, far, 0)) / over, 0, 1), 1)
+        grey = np.where(ok & ~shut, np.clip((end - np.where(ok, far, 0)) / max(over, 1e-6), 0, 1), 1)
         rim = ndimage.distance_transform_edt(~ok) <= WAY_RIM * WAY_GRID / 512
         grey = nearest(grey, ok, rim & ~at)                        # on the lines beside it, not on the floor's
         grey[at] = 1
@@ -3037,9 +3040,65 @@ def ways(drawing, floor, walls, frame, tokens):
         line = shapely.line_merge(line) if line.geom_type == 'MultiLineString' else line
         for ln in getattr(line, 'geoms', [line]):
             if ln.geom_type == 'LineString' and ln.length:     # none where drawn walls run along all of it
-                sides += [(part, len(found)) for part in outward(ln, away, win, end) if part.length > 2 * near]
+                sides += [(part, len(found)) for part in outward(ln, away, win, end, nearest(shut, ok), walls) if part.length > 2 * near]
         found.append((way, [el for el, g in shapes if g.intersects(way)]))
     return found, sides, fades
+
+
+def dead_ends(way, far, walls, near, win, across):
+    """The pixels of a way in the arms that a drawn wall closes, from where they leave the rest of it; all of it where no end leads on
+    (193/14). `far`: how far each pixel lies from the exit (way_lengths), `across`: the way's width, in pixels. An open end may
+    have walls up to its corners (closed_end). `walls` are without closed lines, the edges of a pit or a pillar beside the way (26/2)."""
+    out = np.zeros(far.shape, bool)
+    if not walls:
+        return out
+    line, ok, step = way.exterior, np.isfinite(far), WAY_GRID // 512
+    p = shapely.get_coordinates(shapely.line_interpolate_point(line, np.arange(0, line.length, 0.25)))
+    drawn = shapely.union_all(walls)
+    _, (r, c) = ndimage.distance_transform_edt(~ok, return_indices=True)         # the pixel of the way at each point of its outline
+    y, x = (np.clip((p[:, a] * WAY_GRID / 512).astype(int) - win[b].start, 0, far.shape[b] - 1) for a, b in ((1, 0), (0, 1)))
+    at = r[y, x], c[y, x]
+    ends = []                                     # [(a pixel of it, whether it is closed)], the farthest first
+    for d in np.arange(far[ok].max() - across, 0, -step):
+        parts, n = ndimage.label(ok & (far > d), np.ones((3, 3)))
+        for i, box_ in enumerate(ndimage.find_objects(parts), 1):
+            part = parts[box_] == i
+            here = [shut for (a, b), shut in ends if parts[a, b] == i]
+            if not here:
+                top = np.where(part, far[box_], 0)
+                if top.max() - d < across - 1e-6:            # a corner, or not yet the whole end
+                    continue
+                here = [closed_end(way, p, (parts[at] == i) & (far[at] > top.max() - across / 2), drawn, near, across * 512 / WAY_GRID)]
+                a, b = np.unravel_index(top.argmax(), top.shape)
+                ends.append(((a + box_[0].start, b + box_[1].start), here[0]))
+            if all(here):
+                out[box_] |= part
+    return ok if ends and all(shut for _, shut in ends) else out
+
+
+def closed_end(way, outline, on, walls, near, across):
+    """Whether the `walls` run across an end of a way: where its middle line, and one on each side of that, meet its outline.
+    `outline`: points along the way's outline, `on`: which of them are the end's, `across`: the way's width. The lines go out square
+    from the one between the end's two sides."""
+    if on.all() or not on.any():
+        return False
+    first = int(np.flatnonzero(~on)[0])           # the outline goes round
+    on, outline = np.roll(on, -first), np.roll(outline, -first, axis=0)
+    runs = sorted((run[-1] - run[0], run[0], run[-1]) for o, g in itertools.groupby(range(len(on)), key=lambda i: on[i]) if o for run in [list(g)])
+    if len(runs) > 1 and runs[-2][0] > runs[-1][0] / 4:            # both sides of a way that comes back to the floor: no end (125)
+        return False
+    _, a, b = runs[-1]
+    p, q, tip = outline[a], outline[b], outline[(a + b) // 2]
+    wide, mid = math.dist(p, q), (p + q) / 2
+    if wide < across / 2:                         # a point, where the way is cut askew beside a wall (42/2)
+        return False
+    out = np.array([q[1] - p[1], p[0] - q[0]]) / wide
+    far = out * math.copysign(4 * (b - a + 1), out @ (tip - mid))
+    for start in (p + (q - p) * t for t in (0.25, 0.5, 0.75)):
+        met = LineString([start, start + far]).intersection(way.exterior)
+        if met.is_empty or walls.distance(nearest_points(Point(start), met)[1]) >= min(near, wide / 4):
+            return False
+    return True
 
 
 def way_near(frame):
@@ -3073,19 +3132,25 @@ def turns_away(way, walls, ground, near, away, win):
     return out
 
 
-def outward(line, away, win, end):
+def outward(line, away, win, end, shut, walls):
     """The parts of a way's outline that show, each from the exit outward: not the far edge, which is faded out. `away`:
-    how far the pixels of the window `win` lie from the exit; from `end` on nothing shows."""
+    how far the pixels of the window `win` lie from the exit; from `end` on nothing shows, but in an arm that is closed (`shut`,
+    dead_ends), where they go on to the wall that closes it."""
     n = max(int(line.length * 4), 2)
     m = np.linspace(0, line.length, n + 1)
     p = shapely.get_coordinates(line.interpolate(m)) * WAY_GRID / 512
-    far = away[np.clip(p[:, 1].astype(int) - win[0].start, 0, away.shape[0] - 1), np.clip(p[:, 0].astype(int) - win[1].start, 0, away.shape[1] - 1)]
-    out = []
-    for shows_, run in itertools.groupby(range(n + 1), key=lambda i: far[i] < end):
+    at = np.clip(p[:, 1].astype(int) - win[0].start, 0, away.shape[0] - 1), np.clip(p[:, 0].astype(int) - win[1].start, 0, away.shape[1] - 1)
+    far, closed, out = away[at], shut[at], []
+    for shows_, run in itertools.groupby(range(n + 1), key=lambda i: closed[i] or far[i] < end):
         run = list(run)
         if shows_ and len(run) > 1:
             part = substring(line, m[run[0]], m[run[-1]])
-            out.append(part if far[run[0]] <= far[run[-1]] else part.reverse())
+            part, last = (part, run[-1]) if far[run[0]] <= far[run[-1]] else (part.reverse(), run[0])
+            if closed[last]:
+                to = min((nearest_points(ln, Point(part.coords[-1]))[0] for ln in walls), key=Point(part.coords[-1]).distance)
+                if 0 < to.distance(Point(part.coords[-1])) <= 2 * LINE_NEAR:
+                    part = LineString([*part.coords, to.coords[0]])
+            out.append(part)
     return out
 
 
