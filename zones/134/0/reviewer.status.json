@@ -288,6 +288,124 @@
      }
     }
    }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1930",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "05fb86ffdb2d5231d068adc7528bb736596dff6d",
+      "drawing.svg": "7cabb20b1f63a03dbc1a534f6826fa38df04e9fd",
+      "labels.json": "e539a90b9e788fde31f8f7635824234e1c3e8192",
+      "map.svg": "1dfd8dce4e9d4e566b5242e0fd5d2e10a1e20374"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "F-12",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The way out to Beaucedine Glacier has the name of this map itself"
+      },
+      {
+       "id": "F004",
+       "role": "data",
+       "cell": "H-9",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "For the editors: three hollows are brown pits, but the data has water in them"
+      }
+     ],
+     "remarks": {
+      "cartographer:tower-rings-out": "dc710eef30eb",
+      "decorator:glacier-tower-stencil": "19a9190f643d"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "05fb86ffdb2d5231d068adc7528bb736596dff6d",
+      "drawing.svg": "7cabb20b1f63a03dbc1a534f6826fa38df04e9fd",
+      "labels.json": "e4cc5d6aa4617fe7f0167fa52f0208dc21acdd01",
+      "map.svg": "9f237ab9f1afd98c4700382a0878e3d2e187ed65"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "data",
+       "cell": "H-9",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "For the editors: three hollows are brown pits, but the data has water in them"
+      }
+     ],
+     "remarks": {
+      "cartographer:tower-rings-out": "dc710eef30eb",
+      "decorator:glacier-tower-stencil": "19a9190f643d"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:tower-rings-out",
+     "decorator:glacier-tower-stencil"
+    ],
+    "remarks": {
+     "cartographer:tower-rings-out": "dc710eef30eb",
+     "decorator:glacier-tower-stencil": "19a9190f643d"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+      "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+      "walkable.geojson": "e37eaf566ec4f17f3f2edcfa9b3e08f03823f00d"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "415b976d34bbb2e09a6711030ccfd47273626adf",
+      "edges.geojson": "0c2bd70cc54dd59d9a68bdb7b70dca599d6e01ee",
+      "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+      "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+      "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+      "walkable.geojson": "e37eaf566ec4f17f3f2edcfa9b3e08f03823f00d"
+     },
+     "decorator": {
+      "decorator.feedback.json": "44703c8b1106749e193f1074b56d0b70b40bd175",
+      "drawing.svg": "7cabb20b1f63a03dbc1a534f6826fa38df04e9fd",
+      "edges.geojson": "0c2bd70cc54dd59d9a68bdb7b70dca599d6e01ee",
+      "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+      "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+      "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+      "walkable.geojson": "e37eaf566ec4f17f3f2edcfa9b3e08f03823f00d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -355,6 +473,26 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 4 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 5 started: regeneration ticket #1930; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 completed: r1: no open medium+"
   }
  ]
 }
