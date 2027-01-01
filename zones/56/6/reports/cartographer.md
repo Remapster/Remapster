@@ -1,17 +1,16 @@
-# Report, map 56/6, Periqia, r1
+# Report, map 56/6, Periqia, r0 of the run of 2026-12-31
 
-There were no remarks. The findings of this round:
+- ticket-2026-12-31: done. `data-unreached` is off wall-76 (F-7) and wall-85 (H-10), so the two lofts without a stair have lines as strong as those of the other lofts. This takes back what F002 asked for in the last run. Their shapes and floors are as they were, and nothing else in the drawing changed.
+- The handoff entries `loft-no-stair-north` and `loft-no-stair-south` said that these lines are paler. They now say that they are as strong as the others, and why.
 
-- F001: the rock in the round cave has an outline, and the floor is cut out inside it.
-- F002: the two lofts without a stair have paler lines, as nobody can reach them.
-- F005: the way past to 56/2 has dashed sides, as on the other map.
+There were no open findings. The rest of this report is from the last run and still holds.
 
 ## What is drawn
 
 - All of the ground is rock, so floor and walls are natural. Only the lofts, the rope bridges and the two gates are built.
 - The outer walls and the rock pillars follow the height map of the `ground` trim, simplified. They lie along the traced lines but have ids of their own.
 - The cavern has the edges of its plateaus, two rope bridges on `floor-L1`, and five pools left out of the floor.
-- The six store chambers have their twelve lofts. Two of these have no stair in the data and are closed all round, with paler lines.
+- The six store chambers have their twelve lofts. Two of these have no stair in the data and are closed all round, with lines as strong as the others.
 - Three round chambers have the drop between their low and their high way, from the rock in the middle to the wall.
 - The passages to 56/2, 56/5 and 56/7 are open, with a short way past each.
 
