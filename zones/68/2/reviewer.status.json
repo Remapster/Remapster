@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -260,7 +260,50 @@
    "new_remarks": [
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "9af6a6af1d79eab5f4a5465989efcecaeae742b2",
+      "drawing.svg": "6f6c3fe1001464cecd5622ab782fc93b7092471d",
+      "labels.json": "871d29663ac9e24797ba81b498c92f5ea5629ca0",
+      "map.svg": "06a718e55d81fef5660349580cfcf5d8a2f891cd"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "E-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "Hard-edged tone patches at the bends where the shade changes"
+      },
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "H-9/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A wing of two one-way arrows lies on the ledge"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "J-8/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The arrow at ledge-ted1e2 starts on the ledge, not behind it"
+      }
+     ],
+     "remarks": {
+      "cartographer:bank-upper-step": "826a7211dd38",
+      "decorator:ticket-2026-12-31": "5d16bc38f45f",
+      "decorator:way-down-arrows": "55da0d9833cb"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -269,7 +312,45 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:bank-upper-step",
+     "decorator:way-down-arrows",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:bank-upper-step": "826a7211dd38",
+     "decorator:way-down-arrows": "55da0d9833cb",
+     "decorator:ticket-2026-12-31": "5d16bc38f45f"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+      "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+      "walkable.geojson": "a5ae525a3f87b2552928365b423f47b730472b13"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "62be85d9086b8aa766c1c4e67efb2c27c4ff8413",
+      "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+      "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+      "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+      "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+      "walkable.geojson": "a5ae525a3f87b2552928365b423f47b730472b13"
+     },
+     "decorator": {
+      "decorator.feedback.json": "d40b650fd7d5f72327d6ba5d28e1791c05590282",
+      "drawing.svg": "6f6c3fe1001464cecd5622ab782fc93b7092471d",
+      "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+      "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+      "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+      "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+      "walkable.geojson": "a5ae525a3f87b2552928365b423f47b730472b13"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -322,6 +403,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #1839; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
