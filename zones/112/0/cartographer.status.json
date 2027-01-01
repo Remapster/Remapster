@@ -53,6 +53,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "6fa65c0829f881b97143929639f3b6de6518e42f",
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -90,10 +108,10 @@
   },
   {
    "id": "outer-cliffs",
-   "text": "The lines in the group outer-cliffs stand on high land nobody reaches. They follow the game map and the rock, so their ends in the open are meant. The cliffs north of (620, 820) and round (550, 1068) are left out, as on the game map. They are pale on purpose (data-unreached, W-06), except the inner lines of the mesas and the height at (745, 1045) beside the field, which stay dark.",
+   "text": "The lines in the group outer-cliffs stand on high land nobody reaches. They follow the game map and the rock, so their ends in the open are meant. The cliffs north of (620, 820) and round (550, 1068) are left out, as on the game map. They are pale on purpose (data-unreached, W-06), and so are the closed ring wall-t0286c at (745, 1045) and the small ring wall-30 at (1152, 922) on the rock (ticket-2026-12-31). The ring wall-t0286c touches the field's dark edge near (746, 1026); the dark line lies on top. The inner lines of two mesas, wall-t38756, wall-tf0c29 and wall-29, stay dark: the ticket does not name them.",
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "id": "field-objects",
@@ -148,9 +166,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tunnel-end-1",
-   "meant": true,
-   "text": "The covered way goes on under the cliff wall-31, which lies on the land above it.",
    "applies_to": {
     "box": [
      1318,
@@ -159,6 +174,9 @@
      789
     ]
    },
+   "id": "tunnel-end-1",
+   "meant": true,
+   "text": "The covered way goes on under the cliff wall-31, which lies on the land above it.",
    "for": [
     "reviewer"
    ],
@@ -167,9 +185,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "tunnel-end-2",
-   "meant": true,
-   "text": "The covered way goes on under the cliff wall-23, which lies on the land above it.",
    "applies_to": {
     "box": [
      1130,
@@ -178,6 +193,9 @@
      697
     ]
    },
+   "id": "tunnel-end-2",
+   "meant": true,
+   "text": "The covered way goes on under the cliff wall-23, which lies on the land above it.",
    "for": [
     "reviewer"
    ],
@@ -186,9 +204,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "tunnel-end-3",
-   "meant": true,
-   "text": "The covered way goes on under the cliff wall-33, which lies on the land above it.",
    "applies_to": {
     "box": [
      1320,
@@ -197,6 +212,9 @@
      981
     ]
    },
+   "id": "tunnel-end-3",
+   "meant": true,
+   "text": "The covered way goes on under the cliff wall-33, which lies on the land above it.",
    "for": [
     "reviewer"
    ],
@@ -205,9 +223,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "tunnel-end-4",
-   "meant": true,
-   "text": "The covered way goes on under the cliff wall-35, which lies on the land above it.",
    "applies_to": {
     "box": [
      1129,
@@ -216,6 +231,9 @@
      1268
     ]
    },
+   "id": "tunnel-end-4",
+   "meant": true,
+   "text": "The covered way goes on under the cliff wall-35, which lies on the land above it.",
    "for": [
     "reviewer"
    ],
@@ -268,6 +286,22 @@
    },
    "outputs": {
     "drawing.svg": "2b29fe62132238b2c322e1c1b9285e40510f32d9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6fa65c0829f881b97143929639f3b6de6518e42f",
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   },
+   "outputs": {
+    "drawing.svg": "6112ec85fa2247289f5651cd3fc7e2c1b8d9a04b"
    }
   }
  ]
