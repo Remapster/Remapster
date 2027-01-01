@@ -195,6 +195,102 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1702",
+   "new_remarks": [
+    "decorator:western-adoulin-over-its-arrow"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "0fac2d2bb3f7477fe9d2bce95f09986ae43140bc",
+      "drawing.svg": "91c37f737b37de03e6bb4b795ac93eca29f77ea1",
+      "labels.json": "a06d4669514fd04acb669f6c310ed7a2a4bbd2c1",
+      "map.svg": "f6a50bdacb01c7fd6a66dfc983a64ea21a82f5b6"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:only-the-game-maps-halls": "4162932b460e",
+      "cartographer:out-arena": "1664eb6a1219",
+      "cartographer:out-east": "548ac0a365bc",
+      "cartographer:out-hall-h11": "e7c583b95ec6",
+      "cartographer:out-middle-east": "9cb73307b81e",
+      "cartographer:out-middle-west": "3ce1e81ebd72",
+      "cartographer:out-north": "6afb04c11ee4",
+      "cartographer:out-row5-east": "8c93fa023c6e",
+      "cartographer:out-row5-west": "f04cef22e0bb",
+      "decorator:western-adoulin-over-its-arrow": "50b6f1af3b07"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:only-the-game-maps-halls",
+     "cartographer:out-north",
+     "cartographer:out-hall-h11",
+     "cartographer:out-arena",
+     "cartographer:out-east",
+     "cartographer:out-middle-west",
+     "cartographer:out-middle-east",
+     "cartographer:out-row5-west",
+     "cartographer:out-row5-east",
+     "decorator:western-adoulin-over-its-arrow"
+    ],
+    "remarks": {
+     "cartographer:only-the-game-maps-halls": "4162932b460e",
+     "cartographer:out-north": "6afb04c11ee4",
+     "cartographer:out-hall-h11": "e7c583b95ec6",
+     "cartographer:out-arena": "1664eb6a1219",
+     "cartographer:out-east": "548ac0a365bc",
+     "cartographer:out-middle-west": "3ce1e81ebd72",
+     "cartographer:out-middle-east": "9cb73307b81e",
+     "cartographer:out-row5-west": "f04cef22e0bb",
+     "cartographer:out-row5-east": "8c93fa023c6e",
+     "decorator:western-adoulin-over-its-arrow": "50b6f1af3b07"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+      "frame.json": "6e89b121f57a6454c6ad4280fefaba0690c22465",
+      "walkable.geojson": "6ee9ebe38ad480db34395eb02be0f541939c0266"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "721470ecdaf3d5139bb3fb05c50938a7bd40be47",
+      "edges.geojson": "7dedebcd16cb1ae3e0af747eae1a2611a56268a8",
+      "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+      "frame.json": "6e89b121f57a6454c6ad4280fefaba0690c22465",
+      "trim.json": "e46b2d62628c4374844466a34fdccf1cb61ec0f9",
+      "walkable.geojson": "6ee9ebe38ad480db34395eb02be0f541939c0266"
+     },
+     "decorator": {
+      "decorator.feedback.json": "0ae322edefdd8f7a7314869e2378fb8959f0189b",
+      "drawing.svg": "91c37f737b37de03e6bb4b795ac93eca29f77ea1",
+      "edges.geojson": "7dedebcd16cb1ae3e0af747eae1a2611a56268a8",
+      "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+      "frame.json": "6e89b121f57a6454c6ad4280fefaba0690c22465",
+      "trim.json": "e46b2d62628c4374844466a34fdccf1cb61ec0f9",
+      "walkable.geojson": "6ee9ebe38ad480db34395eb02be0f541939c0266"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -227,6 +323,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1702; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

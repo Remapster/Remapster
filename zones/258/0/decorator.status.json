@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "0ae322edefdd8f7a7314869e2378fb8959f0189b",
+    "drawing.svg": "91c37f737b37de03e6bb4b795ac93eca29f77ea1",
+    "edges.geojson": "7dedebcd16cb1ae3e0af747eae1a2611a56268a8",
+    "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+    "frame.json": "6e89b121f57a6454c6ad4280fefaba0690c22465",
+    "trim.json": "e46b2d62628c4374844466a34fdccf1cb61ec0f9",
+    "walkable.geojson": "6ee9ebe38ad480db34395eb02be0f541939c0266"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "channel-water",
-   "meant": true,
    "applies_to": {
     "box": [
      280,
@@ -52,6 +69,8 @@
      1484
     ]
    },
+   "id": "channel-water",
+   "meant": true,
    "text": "The channels beside the walkways, the openings in the cross-shaped halls and the short pieces before the closed gates are filled as water. The data flags only small parts of them; the game map colours them green all along. The bare paper between the blocks is no channel and stays paper.",
    "for": [
     "reviewer",
@@ -62,8 +81,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "old-halls-gone",
-   "meant": true,
    "applies_to": {
     "box": [
      240,
@@ -72,6 +89,8 @@
      1560
     ]
    },
+   "id": "old-halls-gone",
+   "meant": true,
    "text": "By the remark only-the-game-maps-halls the water of all left-out halls is gone, and so are the water ring and the stairs of the round arena.",
    "for": [
     "reviewer"
@@ -81,7 +100,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-labels-moved",
    "applies_to": {
     "box": [
      100,
@@ -90,16 +108,16 @@
      1425
     ]
    },
-   "text": "All five exit names moved back towards where the game map prints them, as the halls in their way are gone; four are on one line again. They stand up to 67 px off the printed place, to lie between two grid lines. The south-east one moved most: the game map prints it across y 1344. Its arrow is short, so that the name stands at the arrow's head.",
+   "id": "exit-labels-moved",
+   "text": "All five exit names stand near where the game map prints them, four on one line. They are up to about 71 px off the printed place. Western Adoulin at 1113,676 is the farthest: it was moved left, over its own arrow, by the remark western-adoulin-over-its-arrow. The south-east one is 67 px off, as the game map prints it across y 1344. Its arrow is short, so that the name stands at the arrow's head.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "exit-steps-left-out",
    "applies_to": {
     "box": [
      840,
@@ -108,6 +126,7 @@
      1456
     ]
    },
+   "id": "exit-steps-left-out",
    "text": "The few steps at the outer ends of the five exit tunnels are not drawn: they lie where the way fades out.",
    "for": [
     "reviewer"
@@ -150,6 +169,24 @@
    "outputs": {
     "decor.svg": "0fac2d2bb3f7477fe9d2bce95f09986ae43140bc",
     "labels.json": "957fde02ac1d9f057e58408dad54f35bf8aefaec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "0ae322edefdd8f7a7314869e2378fb8959f0189b",
+    "drawing.svg": "91c37f737b37de03e6bb4b795ac93eca29f77ea1",
+    "edges.geojson": "7dedebcd16cb1ae3e0af747eae1a2611a56268a8",
+    "features.geojson": "d22ce4130ee45ee9925203b1cb30de4b08db7cc2",
+    "frame.json": "6e89b121f57a6454c6ad4280fefaba0690c22465",
+    "trim.json": "e46b2d62628c4374844466a34fdccf1cb61ec0f9",
+    "walkable.geojson": "6ee9ebe38ad480db34395eb02be0f541939c0266"
+   },
+   "outputs": {
+    "decor.svg": "0fac2d2bb3f7477fe9d2bce95f09986ae43140bc",
+    "labels.json": "a06d4669514fd04acb669f6c310ed7a2a4bbd2c1"
    }
   }
  ]
