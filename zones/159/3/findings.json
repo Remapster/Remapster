@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "159/3",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -62,6 +62,66 @@
     "J-9": "library hall unchanged, both doors open; clean"
    },
    "summary": "The garden is laid floor throughout now, and nothing else on the map changed. All ways are open, both exits are reached and all 12 doors are open. Two small blemishes stay open, both for compose."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:13Z",
+   "reviewed": {
+    "decor.svg": "335a410a12470d6edeac5e0c0a1096589c09ba4d",
+    "drawing.svg": "6d4f831ea6bc9a285c062aff183c53f65f5fed78",
+    "labels.json": "c06a189df5aca720f6f59629ce6deb82f72b20f7",
+    "map.svg": "70cab10956fb183107674861693f25956d9f6dc1"
+   },
+   "coverage": {
+    "F-7": "the way goes west, south and west again and fades out at x 755; nothing is left of the old bends west of it; arrow and name follow at y 941",
+    "I-8": "the pond's outer wall runs as garden-pond-wall says, water right up to it with no paper between; bank walls, walkway edge and both ledges stay; the ledges' north ends are still cut square (F002)",
+    "J-8": "corridor corner, both walls closed and straight",
+    "I-9": "two side chambers, each open at its door; corridor below is clear",
+    "J-9": "library hall, open at doors _mf4 and _mfa; the gaps lint names are the opening of _mfa, and the three 1.1 yalm drops are furniture, which has no line",
+    "J-6": "end chamber, open at door _4fx at its true width; jambs join",
+    "I-7": "square hall with its inner chamber open to the north (_4f1); ways west, east and south to the garden are open",
+    "J-7": "junction open on all three sides, round niche in the south wall closed",
+    "G-7": "way in with its curved stairs, both walls closed; tone steps from the high way in to the hall",
+    "H-7": "curved north stairs, drawn faint and clear of the walls",
+    "G-8": "west hall, inner chamber open to the west (_4f2), three ways open",
+    "H-8": "junction open north, south and west; round niche in the east wall closed",
+    "K-7": "ledge across the corridor with its small one-way arrow to the west, stairs east of it; the ledge fades only at the arrow's border, as E-09 has it",
+    "L-7": "corridor corner, walls closed",
+    "K-8": "four side chambers, each open at its door (_4f7 to _4fa), corridor clear",
+    "L-8": "east hall, inner chamber open to the east (_4f0), three ways open",
+    "G-9": "round junction and the niche south of it, closed at the end as the floor is",
+    "H-9": "curved south stairs, walls closed, faint stair lines",
+    "K-9": "the cave is true down to y 1205, but the south side of its last piece runs across the way instead of leaving it open to the south; new finding",
+    "L-9": "stairs down into the cave, floor changes from laid to natural at the last step, walls join",
+    "K-10": "exit arrow to Den of Rancor points south, clear of lines; it starts behind the line raised in K-9"
+   },
+   "remarks": {
+    "cartographer:garden-pond-wall": "followed: the wall has all the points of the remark, the water lies right up to it, and the bank's walls, the shore and both ledges are where they were",
+    "cartographer:west-exit-way-shorter": "followed: the way ends at x 755 between y 928 and 954 and fades out, its sides are solid, nothing is left west of it, and arrow and name stand at its end"
+   },
+   "summary": "Both remarks are followed: the pond reaches its outer wall, and the way past the exit to Yhoator Jungle ends at x 755 with its arrow and name. All doors and ways are open. One fault is left for the cartographer: the end of the cave to Den of Rancor has a wall line across most of the way."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T04:22Z",
+   "reviewed": {
+    "decor.svg": "335a410a12470d6edeac5e0c0a1096589c09ba4d",
+    "drawing.svg": "16561e71d4a82bf1e5870394cb3726937a77bfa9",
+    "labels.json": "d1f6e5101b05c35488aef370ab7fe477f8f7a888",
+    "map.svg": "6da4fbf38eaa98bdb37b4d30bd914916c85a1e61"
+   },
+   "coverage": {
+    "K-8": "unchanged: four side chambers open at their doors, corridor clear",
+    "L-8": "unchanged: east hall and inner chamber, three ways open",
+    "K-9": "the cave now ends open to the south at full width, both sides fade side by side, no line across and no seam to see (F004)",
+    "L-9": "stairs and cave as before, walls join",
+    "I-8": "unchanged: pond, water and walls as garden-pond-wall says; the ledges' north ends are still square (F002)",
+    "J-8": "unchanged: corridor corner, walls closed",
+    "J-9": "unchanged: library hall, open at doors _mf4 and _mfa; the lint gaps are the opening of _mfa, the 1.1 yalm drops are furniture"
+   },
+   "summary": "The cave to Den of Rancor now ends open to the south, with its arrow in the opening. Both remarks of the ticket are still followed, and all doors and ways are open. Only one low finding is left, for compose."
   }
  ],
  "findings": [
@@ -81,7 +141,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The arrow's light border washes out the ledge",
@@ -100,6 +160,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the middle of ledge-t5d4bd is still pale under the arrow's light border"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "E-09 lets a line fade where the arrow's light border crosses it; the ledge is dark on both sides of the arrow and reads as a ledge"
     }
    ]
   },
@@ -138,6 +205,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "the north ends of ledge-1 and ledge-2 still stop square at full width"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the north ends of ledge-1 (1127,992) and ledge-2 (1177,992) are still cut square at full width; for compose, low"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "nothing changed there: the north ends of ledge-1 and ledge-2 are still cut square at full width; for compose, low"
     }
    ]
   },
@@ -195,6 +276,55 @@
    "title": "The garden has patches of natural ground that the same garden on 159/1 and 159/2 does not have",
    "text": "The zone has three gardens of one kind: a paved terrace and walkway with a pond round it (159/1 F-9 to F-10, 159/2 G-8, 159/3 I-8). The texture shows the same moss over the paving in all three. 159/1 and 159/2 draw plain laid floor; only 159/3 lays floor-37 and floor-38 in the natural tone on it, with stepped edges, and they read as lower floor or a second path. One kind of thing has one drawing (Z-01), and the ground is laid stone with moss on it (F-01). Right: laid floor over the whole garden, as on the other two maps. The pond and its edge stay, and so do ledge-1 and ledge-2.",
    "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "K-9/c4",
+   "box": [
+    1386,
+    1196,
+    1432,
+    1224
+   ],
+   "ids": [
+    "floor-40"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "A wall line runs across the end of the cave to Den of Rancor",
+   "text": "The last side of floor-40 goes from (1427,1207) west to (1392,1220), so its wall turns the corner in full ink and runs across most of the way, and only a gap of about 12 px is left, facing west. The cave looks shut to the south, and the exit's arrow starts behind that line (E-01, E-02). Texture, height map and walkable floor all show the cave going on south at full width there, from x 1390 to x 1426 at y 1216, where the data ends. Right: the east side goes on south from about (1427,1196) to (1426,1216), the west side ends at (1390,1216), and the open end is the whole south side between them, so that both sides fade out alongside each other and the arrow starts in the opening. Keep the rest of the cave as it is.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The cave now ends open to the south: floor-40's east side goes from (1430,1190) by (1427,1196) to (1426,1216), its west side by (1391,1208) to (1390,1216), and no line runs across between them. In the preview both sides fade out alongside each other. With the end corrected alone, compose still drew a line along the south side, so the seam between floor-39 and floor-40 moved down to (1407,1183)-(1438,1181); wall-tf1dc9 goes on to (1407,1183) along the same points. The cave's shape north of that is as before.",
+     "changed": [
+      "floor-40",
+      "floor-39",
+      "wall-tf1dc9"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-40 ends open from (1390,1216) to (1426,1216), no line runs across, both sides fade out, and the arrow starts at the middle of the opening and points south"
+    }
+   ]
   }
  ]
 }
