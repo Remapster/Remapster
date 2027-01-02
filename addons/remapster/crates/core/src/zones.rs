@@ -132,6 +132,7 @@ mod tests {
     #[test]
     fn cells_are_those_that_the_game_writes() {
         let map = |scale, off_x, off_y| Map {
+            areas: Default::default(),
             route: false,
             file: String::new(),
             name: None,

@@ -146,6 +146,21 @@ fn nor_does_one_with_a_bridge() {
     }
 }
 
+/// Some rooms are hidden and some faint, on the minimap while that turns, and on the full map.
+#[test]
+fn nor_does_one_with_hidden_rooms() {
+    for (act, turns) in [(Action::Nothing, 0.05), (Action::ToggleFull, 0.0)] {
+        let mut g = Game::new(&PAPER.replace("fades = false", "fades = true"));
+        let still = Snapshot { zone: 13, ..snapshot(1, -272.0, 12.0, 0.0) };
+        g.settle(&still);
+        g.core.act(act);
+        g.moving.zone = 13;
+        g.moving.doors = vec![(Door(*b"_da0"), true), (Door(*b"_db0"), false)];
+        g.settle(&still);
+        quiet(&mut g, (0..400).rev().map(|i| Snapshot { heading: i as f32 * turns, ..still }));
+    }
+}
+
 /// The settings and the edit mode, with the mouse going over them, in both looks and with everything on the minimap.
 #[test]
 fn nor_does_one_with_the_settings_or_the_edit_mode() {

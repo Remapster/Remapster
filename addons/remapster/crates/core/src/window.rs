@@ -43,7 +43,7 @@ const GRIP: f32 = 64.0;
 /// The shortest title that still says something needs this width.
 const LEAST_TITLE: f32 = 260.0;
 /// The width of the grid's lines, in map units.
-const GRID_LINE: f32 = 0.5;
+pub const GRID_LINE: f32 = 0.5;
 
 pub struct Window {
     /// Pixels per pixel of a screen 1080 high, in the size that the player has chosen.

@@ -11,6 +11,7 @@ use crate::{
     menu::{self, Menu, Thing},
     moving, pack,
     pin_window::Around,
+    rooms::{self, Ground},
     scan::{Sight, Tip},
     sheet::{Icon, Pictures},
     state::{Action, Cell, Hold, Layer, Snapshot},
@@ -140,16 +141,24 @@ impl Core {
         }
         // Without the first tile the rest would lie on an empty sheet.
         if let Some((id, view)) = &shown
-            && draw_tiles(picture.list, window.map, &self.tiles, view, None)
+            && self.tiles.cells.iter().any(|c| self.tiles.picture(*c).is_some())
         {
             self.map_drawn = true;
-            window.grid(&mut picture, view, papered);
             let map = &self.index.zones[&id.zone].maps[&id.map];
             // A ship can come from beyond the sheet, where the window has something else.
             let ([x, y], side) = (view.place([0.0; 2]), pack::UNITS * view.pixels_per_unit);
             let (clip, tiles) = (window.map.and(Rect { x, y, w: side, h: side }), &self.tiles);
             let (height, scale) = (player.filter(|(home, _)| home == id).map(|_| now.at.height), window.screen_scale);
-            let parts = moving::On { list: picture.list, clip, view, map, tiles, mask: None, height, scale };
+            let seen = self.seen_of(*id);
+            let mut parts = moving::On { list: picture.list, clip, view, map, tiles, mask: None, height, scale, seen };
+            if let Some(seen) = seen {
+                let paper = papered.then_some(&self.paper);
+                rooms::draw(&mut parts, seen, &Ground::new(paper, theme, sheet, 1.0));
+            } else {
+                draw_tiles(parts.list, window.map, tiles, view, None);
+            }
+            window.grid(&mut picture, view, papered);
+            let parts = moving::On { list: picture.list, clip, view, map, tiles, mask: None, height, scale, seen };
             self.moving.draw(parts, *id, self.names.data_of(*id), self.clock, pictures, theme);
             window.beside(&mut picture, view);
             window.shade(&mut picture);

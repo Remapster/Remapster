@@ -41,6 +41,8 @@ pub struct Settings {
     pub faded: Option<f32>,
     /// The old paper behind the maps.
     pub paper: Option<bool>,
+    /// Nyzul Isle shows only the rooms that can be reached.
+    pub rooms: Option<bool>,
     pub cone: Option<bool>,
     pub cone_from: Option<ConeFrom>,
     pub tracking_continuity: Option<bool>,
@@ -136,6 +138,7 @@ impl Settings {
         over(&mut b.over, self.over);
         over(&mut b.fades, self.fades);
         over(&mut b.paper, self.paper);
+        over(&mut b.rooms, self.rooms);
         over(&mut b.cone, self.cone);
         over(&mut b.tracking_continuity, self.tracking_continuity);
         over(&mut b.hides_compass, self.hides_compass);
@@ -217,6 +220,7 @@ impl Settings {
         same(&mut self.fades, &b.fades);
         same(&mut self.faded, &b.faded);
         same(&mut self.paper, &b.paper);
+        same(&mut self.rooms, &b.rooms);
         same(&mut self.cone, &b.cone);
         same(&mut self.cone_from, &b.cone_from);
         same(&mut self.tracking_continuity, &b.tracking_continuity);
@@ -254,6 +258,7 @@ impl Settings {
             fades: self.fades.or(under.fades),
             faded: self.faded.or(under.faded),
             paper: self.paper.or(under.paper),
+            rooms: self.rooms.or(under.rooms),
             cone: self.cone.or(under.cone),
             cone_from: self.cone_from.or(under.cone_from),
             tracking_continuity: self.tracking_continuity.or(under.tracking_continuity),
@@ -338,6 +343,7 @@ impl Settings {
         r.section("game", |s| s.value("hide-compass", &mut self.hides_compass, some(flag)));
         r.section("maps", |s| {
             s.value("paper", &mut self.paper, some(flag));
+            s.value("rooms", &mut self.rooms, some(flag));
             s.value("cone", &mut self.cone, some(flag));
             s.value("cone-from", &mut self.cone_from, named(CONE_FROM));
         });
@@ -451,6 +457,7 @@ impl Settings {
         lines.extend(self.hides_compass.map(|hides| format!("hide-compass = {hides}")));
         section(&mut out, "game", &mut lines);
         lines.extend(self.paper.map(|paper| format!("paper = {paper}")));
+        lines.extend(self.rooms.map(|rooms| format!("rooms = {rooms}")));
         lines.extend(self.cone.map(|cone| format!("cone = {cone}")));
         lines.extend(self.cone_from.map(|from| format!("cone-from = \"{}\"", CONE_FROM[from as usize].0)));
         section(&mut out, "maps", &mut lines);
@@ -544,6 +551,7 @@ mod tests {
             fades: Some(true),
             faded: Some(0.25),
             paper: Some(false),
+            rooms: Some(false),
             cone: Some(false),
             cone_from: Some(ConeFrom::You),
             tracking_continuity: Some(true),

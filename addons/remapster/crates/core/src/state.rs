@@ -473,6 +473,8 @@ pub enum Action {
     },
     /// This way is up on the minimap from now on. `None`: the next one.
     Turn(Option<Turning>),
+    /// Nyzul Isle shows only the rooms that can be reached, or all of them.
+    ToggleRooms,
     /// What the camera sees shows on the maps, or not any more.
     ToggleCone,
     /// And begins here.

@@ -85,6 +85,7 @@ impl Core {
             Action::Turn(to) => {
                 self.change(|own, now| own.turns = Some(to.unwrap_or(now.behaviour.turns.next(true))));
             }
+            Action::ToggleRooms => self.change(|own, now| own.rooms = Some(!now.behaviour.rooms)),
             Action::ToggleCone => self.change(|own, now| own.cone = Some(!now.behaviour.cone)),
             Action::ConeFrom(from) => self.change(|own, _| own.cone_from = Some(from)),
             Action::ToggleLock => self.change(|own, now| own.locked = Some(!now.behaviour.locked)),

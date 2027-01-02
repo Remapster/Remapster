@@ -72,6 +72,8 @@ pub struct Behaviour {
     pub layers: ViewLayers,
     /// The maps lie on old paper, not on a flat colour.
     pub paper: bool,
+    /// On a floor of Nyzul Isle only the rooms show that can be reached, see `rooms`.
+    pub rooms: bool,
     /// What the camera sees shows on the maps.
     pub cone: bool,
     pub cone_from: ConeFrom,
@@ -103,6 +105,7 @@ impl Default for Behaviour {
             zoom: Zoom { min: 0.71, max: 32.0, start: [2.0; 4] },
             layers: ViewLayers { minimap: layers, full: layers },
             paper: true,
+            rooms: true,
             cone: true,
             cone_from: ConeFrom::Camera,
             tracking_continuity: false,

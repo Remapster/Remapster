@@ -57,6 +57,23 @@ const GASES: &str = r#", "moving": [{ "door": "_1sa", "move": "gas", "at": [252,
     { "door": "_1sb", "move": "gas", "at": [232, 196], "size": [1, 0.2] },
     { "door": "_1sc", "move": "gas", "at": [252, 196], "size": [1, 0.2] },
     { "door": "_1sd", "move": "gas", "at": [272, 196], "size": [1, 0.2] }] }"#;
+/// Rooms in two rows with a door between each and the next, clockwise from the left one at the top: the player is in the second.
+const ROOMS: &str = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path class=\"fill-paper\" fill='#edd08e' d='M0 0H512V512H0Z'/>\
+    <path class=\"fill-floor stroke-wall\" fill='#f5e1b1' stroke='#432206' stroke-width='2' d='M140 180H220V240H140ZM224 180H304V240H224ZM308 180H388V240H308Z\
+    M140 244H220V304H140ZM224 244H304V304H224ZM308 244H388V304H308Z'/>\
+    <path class=\"stroke-grid\" stroke='#d8d0bb' stroke-width='1' d='M0 188H512M0 220H512M0 252H512M0 284H512M0 316H512M152 0V512M184 0V512M216 0V512M248 0V512M280 0V512M312 0V512M344 0V512M376 0V512'/></svg>";
+const AREAS: &str = r#""areas": { "count": 6, "parts": [
+    { "of": [], "boxes": [[0, 0, 512, 177], [0, 307, 512, 205], [0, 177, 137, 130], [391, 177, 121, 130]] },
+    { "of": [0], "boxes": [[137, 177, 85, 65]] }, { "of": [1], "boxes": [[222, 177, 84, 65]] }, { "of": [2], "boxes": [[306, 177, 85, 65]] },
+    { "of": [3], "boxes": [[306, 242, 85, 65]] }, { "of": [4], "boxes": [[222, 242, 84, 65]] }, { "of": [5], "boxes": [[137, 242, 85, 65]] }],
+    "doors": [{ "door": "_1ra", "at": [222, 210], "joins": [0, 1] }, { "door": "_1rb", "at": [306, 210], "joins": [1, 2] },
+        { "door": "_1rc", "at": [348, 242], "joins": [2, 3] }, { "door": "_1rd", "at": [264, 242], "joins": [1, 4] },
+        { "door": "_1re", "at": [180, 242], "joins": [0, 5] }] }, "#;
+const ROOM_DOORS: &str = r#", "moving": [{ "door": "_1ra", "move": "gate", "at": [222, 210], "size": [8, 1], "turn": 1.5708, "seconds": 1 },
+    { "door": "_1rb", "move": "gate", "at": [306, 210], "size": [8, 1], "turn": 1.5708, "seconds": 1 },
+    { "door": "_1rc", "move": "gate", "at": [348, 242], "size": [8, 1], "turn": 0, "seconds": 1 },
+    { "door": "_1rd", "move": "gate", "at": [264, 242], "size": [8, 1], "turn": 0, "seconds": 1 },
+    { "door": "_1re", "move": "gate", "at": [180, 242], "size": [8, 1], "turn": 0, "seconds": 1 }] }"#;
 const NAMES: &str = r##"{ "format": 4, "labels": [
         { "id": "a", "class": "rm-mt-exit", "anchor": "middle", "rotate": 0, "opacity": 1, "on_tint": false, "priority": 3,
           "style": { "font-size": "12px" }, "lines": [{ "text": "The Fields", "x": 80, "y": 230, "font-size": null }] },
@@ -82,7 +99,7 @@ const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 /// Each with what the preview tool gets. What begins with "old" has the tone, what begins with "test" the look for tests, and what
 /// begins with "named" the map with the names of its colours. "bridge" has a bridge: after four seconds it is on its way up.
 /// "gate" has gates, and those that begin with "gate-" are close enough for their colour.
-const LOOKS: [(&str, &str); 41] = [
+const LOOKS: [(&str, &str); 46] = [
     ("bridge", "--turn you --close _1br,4"),
     ("bridge-full", "--full --close _1br,9"),
     ("bridge-dark", "--turn you --theme dark-clean/dark-clean --close _1br,9"),
@@ -102,6 +119,13 @@ const LOOKS: [(&str, &str); 41] = [
     ("gas", "--turn you --close _1sa,9 --close _1sb,9 --free _1sc"),
     ("gas-full", "--full --close _1sa,9 --close _1sb,9 --free _1sc"),
     ("gas-dark-full", "--full --theme dark-clean/dark-clean --close _1sa,9 --close _1sb,9 --free _1sc"),
+    // The door above the player is open, of the two behind it the right one is closed and the left one not known. An enemy is in the
+    // room to the right, to which the player knows no way.
+    ("rooms", "--turn you --free _1rd --shut _1rb"),
+    ("rooms-fade", "--turn you --free _1rd --shut _1rb --do fade"),
+    ("rooms-full", "--full --free _1rd --shut _1rb"),
+    ("rooms-foe-full", "--full --free _1rd --shut _1rb --foe 190,-50"),
+    ("rooms-dark-full", "--full --theme dark-clean/dark-clean --free _1rd --shut _1rb"),
     ("decks", "--full"),
     // The lists of the title. In the look for tests it is below the map, and they go up.
     ("decks-list", "--full --list map --mouse 230,55"),
@@ -161,7 +185,8 @@ fn the_looks_are_as_they_were() {
     // As the maps of Dynamis are in the pack: on the ground of their paper.
     let brown = MAP.replacen("#edd08e", "#b99e80", 1);
     let ship = DECKS.into_iter().fold(INDEX.to_string(), |index, (from, to)| index.replace(from, to));
-    let [bridge, gates, gases] = [BRIDGE, GATES, GASES].map(|moving| NAMES.replace(" }] }", &format!(" }}]{moving}")));
+    let [bridge, gates, gases, doors] =
+        [BRIDGE, GATES, GASES, ROOM_DOORS].map(|moving| NAMES.replace(" }] }", &format!(" }}]{moving}")));
     for (pack, index, map, data) in [
         ("pack", INDEX, MAP, NAMES),
         ("old", &old, &brown, NAMES),
@@ -170,6 +195,7 @@ fn the_looks_are_as_they_were() {
         ("bridge", INDEX, PORT, &bridge),
         ("gate", INDEX, PORT, &gates),
         ("gas", INDEX, PORT, &gases),
+        ("rooms", &INDEX.replace(r#""scale""#, &format!(r#"{AREAS}"scale""#)), ROOMS, &doors),
     ] {
         fs::create_dir_all(folder.join(pack)).unwrap();
         let files =
@@ -196,7 +222,7 @@ fn the_looks_are_as_they_were() {
                 copy(&Path::new(THEMES).join("chalk"), &player.join("themes/chalk")); // the map writes its own themes beside it
                 let mut tool = Command::new(env!("CARGO_BIN_EXE_rm-preview"));
                 tool.current_dir(folder); // where it leaves its own theme
-                let pack = ["old", "named", "decks", "bridge", "gate", "gas"]
+                let pack = ["old", "named", "decks", "bridge", "gate", "gas", "rooms"]
                     .into_iter()
                     .find(|pack| name.starts_with(pack))
                     .unwrap_or("pack");

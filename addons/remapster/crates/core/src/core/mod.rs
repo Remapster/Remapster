@@ -29,6 +29,7 @@ use crate::{
     panel::{self, Panel},
     paper::Paper,
     pin_window,
+    rooms::{Rooms, Seen},
     scale::Scale,
     scan::{Heard, Ready, Scan, Sight},
     settings::{Choice, Settings},
@@ -124,6 +125,7 @@ pub struct Core {
     dots: Dots,
     marks: Marks,
     moving: Moving,
+    rooms: Rooms,
     scan: Scan,
     pins: Board,
     /// Of the last snapshot: the game would open its own widescan here.
@@ -196,10 +198,16 @@ impl Core {
     pub fn crowd(&mut self, crowd: &Crowd) {
         let index = &self.index;
         self.dots.take(crowd, |s| index.map_at(crowd.zone, s.map, s.at), |id| index.has(id));
+        if let Some(home) = self.home().filter(|home| home.zone == crowd.zone && self.index.has_areas(home.zone)) {
+            let (index, map) = (&self.index, &self.index.zones[&home.zone].maps[&home.map]);
+            let on = |s: &state::Someone| index.map_at(home.zone, s.map, s.at) == Some(home.map);
+            self.rooms.look(self.clock, crowd, home, map, on);
+        }
     }
 
     /// How the doors near the player stand, before each frame.
     pub fn moving(&mut self, now: &state::Moving) {
+        let now = if self.index.has_areas(now.zone) { self.rooms.hear(self.clock, now) } else { now };
         self.moving.take(self.clock, now);
     }
 
@@ -407,6 +415,7 @@ impl Core {
             let map = index.map_at(now.zone, now.map, now.at);
             self.floor.see(self.clock, now.number, now.zone, map, |id| index.has(id));
         }
+        self.find_rooms(now);
         self.close_what_ended(now);
         // The compass has pictures only while it shows, and a tab of the settings can change that.
         if self.shows(Widget::Compass) == self.sheets.asked[Widget::Compass].items.is_empty() {
@@ -445,6 +454,23 @@ impl Core {
             }
         }
         self.settings_panel(now, list);
+    }
+
+    /// Also while nothing shows: what was seen on this floor counts later.
+    fn find_rooms(&mut self, now: &Snapshot) {
+        if !self.index.has_areas(now.zone) {
+            return self.rooms.leave();
+        }
+        let home = self.home().filter(|home| home.zone == now.zone);
+        let home = home.map(|id| (id, &self.index.zones[&id.zone].maps[&id.map]));
+        if self.rooms.walk(self.clock, now.zone, now.at, home, now.visible) {
+            self.moving.forget();
+        }
+    }
+
+    /// What shows of this map while some of its rooms are hidden.
+    fn seen_of(&self, map: MapId) -> Option<Seen> {
+        self.rooms.of(map).filter(|_| self.behaviour.rooms)
     }
 
     /// The menu, the panel and the edit mode end with what they are for. So nothing keeps the mouse that nobody can see.

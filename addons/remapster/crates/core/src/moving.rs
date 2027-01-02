@@ -5,6 +5,7 @@ use crate::{
     moving_art::{MovingArt, Part, Sizes, enlarge},
     pack::{Map, MapData, Mover, MoverKind, ShipKind},
     paint::{Paint, quad},
+    rooms::Seen,
     sheet::faint,
     state::{self, Cell, Door, Lift, Ship},
     theme::Theme,
@@ -43,6 +44,8 @@ const GAS_SPREADS: f32 = 1.0;
 const FADES: f64 = 0.3;
 /// More dashes than this on one side of a gate become longer ones.
 const DASHES: f32 = 40.0;
+/// The mark for a gate that nobody knows is at least so long and thick where rooms are hidden behind it, in pixels on a screen 1080 high.
+const MARK: [f32; 2] = [26.0, 9.0];
 /// How large the arrow of a lift is beside its platform.
 const ARROW: f32 = 0.6;
 /// And at least, in pixels on a screen 1080 high.
@@ -88,9 +91,16 @@ pub struct On<'a> {
     pub height: Option<f32>,
     /// Pixels per pixel of a screen 1080 high. All of this is a part of the map, so the size of the interface does not count.
     pub scale: f32,
+    /// What shows of the map while some of its rooms are hidden.
+    pub seen: Option<Seen>,
 }
 
 impl Moving {
+    /// The player is on another floor, where each door stands in its own way.
+    pub fn forget(&mut self) {
+        self.doors.clear();
+    }
+
     /// The player is on this map.
     pub fn see(&mut self, map: MapId, data: &MapData) {
         if self.of != Some(map) {
@@ -171,6 +181,10 @@ impl Moving {
                     pictures = true;
                 }
                 &MoverKind::Gate { turn, seconds } => {
+                    let sides = on.map.areas.doors.iter().find(|d| d.door == one.door).map(|d| d.sides());
+                    if on.seen.zip(sides).is_some_and(|(seen, sides)| seen.full & sides == 0) {
+                        continue;
+                    }
                     let long = one.size[0] * on.view.pixels_per_unit;
                     let thick = thickness(one, on.view.pixels_per_unit, on.scale);
                     let view = View::new([0.0; 2], on.view.place(one.at), 1.0, turn + on.view.turn());
@@ -186,9 +200,16 @@ impl Moving {
                         self.art.bar(&mut on, part, [long_now, thick], 1, &view, faint(WHITE, sure));
                     }
                     if sure < 1.0 {
-                        // The dashes of a plain line lie a little farther apart, or they would run into each other.
-                        let (part, each) =
-                            if far { (Part::GateUnknownFar, 1.25 * thick) } else { (Part::GateUnknown, thick) };
+                        // Where the rooms behind it depend on it, nobody must miss it. Else the dashes of a plain line lie a little
+                        // farther apart, or they would run into each other.
+                        let marked = on.seen.is_some() && sides.is_some();
+                        let least = if marked { MARK } else { [0.0; 2] }.map(|v| v * on.scale);
+                        let (long, thick) = (long.max(least[0]), thick.max(least[1]));
+                        let (part, each) = match (marked, far) {
+                            (true, _) => (Part::GateUnknownRooms, 0.85 * thick),
+                            (_, true) => (Part::GateUnknownFar, 1.25 * thick),
+                            (_, false) => (Part::GateUnknown, thick),
+                        };
                         let dashes = (long / each).round().clamp(1.0, DASHES) as usize;
                         self.art.bar(&mut on, part, [long, thick], dashes, &view, faint(WHITE, 1.0 - sure));
                     }
@@ -228,6 +249,9 @@ impl Moving {
                         let thick = thickness(one, 1.0 / pixel, on.scale);
                         enlarge(&mut sizes, Part::Gate, thick);
                         enlarge(&mut sizes, Part::GateUnknown, thick);
+                        if on.map.areas.doors.iter().any(|d| d.door == one.door) {
+                            enlarge(&mut sizes, Part::GateUnknownRooms, thick.max(MARK[1] * on.scale));
+                        }
                         let thin = thick.min(THICK_FAR * on.scale);
                         enlarge(&mut sizes, Part::GateFar, thin);
                         enlarge(&mut sizes, Part::GateUnknownFar, thin);
@@ -310,7 +334,7 @@ fn strength(away: f32) -> f32 {
 
 impl On<'_> {
     /// Whether any of what is there can be in view. `across`: how large it is at most, in map units.
-    fn shows(&self, at: [f32; 2], across: f32) -> bool {
+    pub fn shows(&self, at: [f32; 2], across: f32) -> bool {
         let ([x, y], c) = (self.view.place(at), self.clip.grown(across / 2.0 * self.view.pixels_per_unit));
         (c.x..=c.x + c.w).contains(&x) && (c.y..=c.y + c.h).contains(&y)
     }

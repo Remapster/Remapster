@@ -53,6 +53,27 @@ impl Paper {
         }
     }
 
+    /// Without it there is only its colour.
+    pub fn is_ready(&self) -> bool {
+        self.ready == PAPER_PARTS
+    }
+
+    /// A part of the sheet of the map, in map units, this strong. Only while that is there.
+    pub fn piece(&self, list: &mut DrawList, clip: Rect, view: &View, mask: Option<Rect>, of: Rect, strong: f32) {
+        const HALF: f32 = UNITS / 2.0;
+        for part in 0..PAPER_PARTS {
+            let quarter = Rect { x: f32::from(part % 2) * HALF, y: f32::from(part / 2) * HALF, w: HALF, h: HALF };
+            let piece = quarter.and(of);
+            if piece.w > 0.0 && piece.h > 0.0 {
+                let (border, share) = (1.0 / TILE as f32, (1.0 - 2.0 / TILE as f32) / HALF);
+                let [x, y] = [piece.x - quarter.x, piece.y - quarter.y].map(|v| border + v * share);
+                let part_of = Rect { x, y, w: piece.w * share, h: piece.h * share };
+                let paint = Paint { tex: Tex::Paper(part), part: part_of, color: faint(WHITE, strong), mask };
+                quad(list, clip, piece.corners().map(|c| view.place(c)), paint);
+            }
+        }
+    }
+
     /// Covers `clip` with the sheet of the map and, around it, with mirrored ones, whose edges fit. `under`: how strong the one is
     /// that lies under the tiles. False when it is not there: then there is only its colour.
     pub fn draw(&self, list: &mut DrawList, clip: Rect, view: &View, mask: Option<Rect>, under: f32) -> bool {
@@ -60,7 +81,7 @@ impl Paper {
         let cells = clip.corners().map(|corner| view.units(corner).map(|v| (v / HALF).floor()));
         let [left, top] = [0, 1].map(|n| cells.iter().map(|c| c[n]).fold(f32::INFINITY, f32::min));
         let [right, bottom] = [0, 1].map(|n| cells.iter().map(|c| c[n]).fold(f32::NEG_INFINITY, f32::max));
-        if self.ready < PAPER_PARTS || !(left > -FAR && top > -FAR && right < FAR && bottom < FAR) {
+        if !self.is_ready() || !(left > -FAR && top > -FAR && right < FAR && bottom < FAR) {
             return false;
         }
         // Without the border of the tiles.

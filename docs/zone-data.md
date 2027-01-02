@@ -15,6 +15,7 @@ What stands where in each zone, and where its exits lead. One file per kind of d
 | `zones/<zone>/floors.json` | the floor boxes made by hand, where a zone has them | people |
 | `zones/<zone>/moving.json` | the things of a zone that move and that the addon draws as they stand in the game, such as a drawbridge | people |
 | `zones/<zone>/moving.generated.json` | where each of them is, from the game's files | [`tools/gatherers/moving.py`](../tools/gatherers/README.md#moving-things); a new run replaces it, so never edit it |
+| `zones/<zone>/areas.generated.json` | only Nyzul Isle: the floor between its doors, from the finished maps and the file above | [`tools/addon/areas.py`](../tools/addon/README.md); a new run replaces it, so never edit it |
 | `zones/<zone>/jumps.json` | the places that players are carried between, where a zone has them ([SPEC 58](mapgen/SPEC.md)). Mapgen draws them | people |
 | `zones/<zone>/geometry_patch.json` | maps of a zone that the game does not have, from 101, and objects moved to another map (SPEC 32) | people, also with `mg cut` |
 | `zones/world.json` | the tree of regions, the zones' names, and the `theme` of a zone whose maps have colours of their own (`shadowreign`, `abyssea`, `dynamis`, `escha`, `woe`; SPEC 47) | people |
@@ -121,6 +122,8 @@ Gas has `"move": "gas"`: `{"door": "_071", "move": "gas"}`. `maps`, `x`, `y` and
 Ships have no name in the game. An entry `{"ship": "airship"}` puts every ship of the zone on its maps, or only on those in `maps`. It says what they look like: `airship`, `ferry` or `manaclipper`. The game says where each is, so a ship is not in the generated file.
 
 `moving.generated.json` has for each `door` its place (`x`, `y`, `z`), its `turn` clockwise in radians, its `size` east by north before the turn, and the `maps` it lies on: those with drawn floor beside it, at its height. A lift also has `floors`: for each map the heights at which the floor beside it lies, where people get on. After a change in `moving.json` run `./mgpy -m tools.gatherers.moving <zone>`. The map pack stops for a door that the generated file does not have.
+
+`areas.generated.json` says which rooms belong together in a zone where the addon hides those that nobody can reach. An area here is the floor of a map between doors: whoever is in it gets everywhere in it without a door. Each entry has the `map`, the number of the `area` on it from the top left on, the `doors` at it, and its floor as `rooms`, boxes in yalms: west, south, east, north. After a change to a drawing of zone 77 or to its `moving.json` run `python -m tools.addon.areas 77`. A test stops a file that is not of the newest drawings.
 
 ## World
 

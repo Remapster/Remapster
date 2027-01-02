@@ -20,6 +20,7 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 | `gate` | a gate or boulder that closes the way. The map makes it as long as the real one, see the guide |
 | `gate-unknown` | the mark for one that the game does not tell about, as it is too far away |
 | `gate-far`, `gate-unknown-far` | the same two on a map too far away for their edges and colours |
+| `gate-unknown-rooms` | the mark for a gate of Nyzul Isle while the map hides the rooms that nobody knows a way to. It is larger than the gate, and lies over the walls beside it |
 | `gas` | gas that comes and goes, and closes the way while it is there. As wide as the picture |
 | `gas-unknown` | the mark for gas that the game does not tell about, as it is too far away |
 | `gas-far`, `gas-unknown-far` | the same two where they are small, with fewer and bolder lines |
@@ -81,6 +82,7 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 | `theme`, `minimap`, `fullmap`, `row-compass` | the rows for the themes and for each part |
 | `shape`, `size`, `width`, `height` | shape and size of the minimap (`size` is also the interface size), width and height of the compass |
 | `over`, `fade`, `paper`, `track` | over the menus of the game, fades without the mouse, background picture, stop tracking when in sight |
+| `rooms` | the switch for the rooms of Nyzul Isle that nobody knows a way to |
 | `by-height`, `by-distance`, `row-hide-compass` | the switches of the compass |
 | `edit`, `save-all`, `reset` | move and resize, use for all characters, undo all changes |
 | `left`, `right`, `switch-on`, `switch-off` | the arrows beside a choice, and a switch |

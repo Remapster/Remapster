@@ -18,7 +18,7 @@ from shapely.geometry import Point
 from tools import zonedata
 from tools.mapgen import paper as mapgen_paper
 
-from . import paper
+from . import areas, paper
 from .kinds import Kinds
 from .rules import NEAR, PX, UNITS, Atlas, Stop, is_exit
 
@@ -346,7 +346,8 @@ def build(atlas, folder):
         numbers[m.key] = number_of(m, home)
         frame = atlas.frame_on(m)
         zone['maps'][m.id] = {'file': name, 'name': own or (None if NUMBER.match(line) else line or None), 'scale': frame.scale, 'off_x': frame.off_x, 'off_y': frame.off_y,
-                              'box': drawn_part(home, data), **({'route': True} if route(atlas.repo, name) else {})}
+                              'box': drawn_part(home, data), **({'route': True} if route(atlas.repo, name) else {}),
+                              **({'areas': parts} if (parts := areas.for_map(atlas, m)) else {})}
     if not drawn:
         raise Stop('no composed map, so no pack')
     for zone, about in zones.items():

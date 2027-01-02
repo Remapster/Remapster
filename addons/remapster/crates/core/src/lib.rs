@@ -36,6 +36,7 @@ pub mod parts;
 mod pin_window;
 pub mod pins;
 pub mod read;
+mod rooms;
 mod ruler;
 pub mod scale;
 pub mod scan;

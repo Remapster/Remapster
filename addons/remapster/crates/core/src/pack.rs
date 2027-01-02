@@ -11,11 +11,15 @@
 //! Every file is one zstd frame with its checksum, so a damaged file is found when it is unpacked.
 //! Map places are map units: 0 to 512 across the map, x right, y down.
 use crate::{
+    draw::Rect,
     map_look::Tone,
     state::{Door, Layer, World},
     work::MapId,
 };
-use serde::{Deserialize, Deserializer, de::IgnoredAny};
+use serde::{
+    Deserialize, Deserializer,
+    de::{Error, IgnoredAny},
+};
 use std::collections::BTreeMap;
 
 pub const FORMAT: u32 = 4;
@@ -235,9 +239,76 @@ pub struct Map {
     /// The part of the sheet that has the floor, the names and the exits, in map units. `None`: not known.
     #[serde(rename = "box")]
     pub drawn: Option<Bounds>,
+    /// Its floor between doors, in a zone whose rooms show only once they can be reached, see `rooms`. Empty in all others, in a pack from
+    /// before, and when it makes no sense: then the whole map shows.
+    #[serde(default, deserialize_with = "areas")]
+    pub areas: Areas,
     /// Whether the pack has a hand-drawn way for it, `route-7-0.png.zst`, which `Layer::Route` shows.
     #[serde(default, deserialize_with = "or_default")]
     pub route: bool,
+}
+
+/// Areas of a map, by their bits.
+pub type Set = u64;
+
+#[derive(Clone, Debug, Default, Deserialize, PartialEq)]
+pub struct Areas {
+    /// How many there are.
+    pub count: u32,
+    /// The whole sheet.
+    pub parts: Vec<Ground>,
+    pub doors: Vec<Between>,
+}
+
+/// The ground that belongs to the same areas: to one of them, to both beside a line that parts them, or to none beyond all floors.
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct Ground {
+    #[serde(deserialize_with = "set")]
+    pub of: Set,
+    pub boxes: Vec<Rect>,
+}
+
+/// A door between two areas, or within one that goes around it.
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
+pub struct Between {
+    pub door: Door,
+    pub at: [f32; 2],
+    joins: [u8; 2],
+}
+
+fn set<'de, D: Deserializer<'de>>(from: D) -> Result<Set, D::Error> {
+    let all = Vec::<u32>::deserialize(from)?;
+    let bit = |n: u32| 1u64.checked_shl(n).ok_or(D::Error::custom("more areas than there can be"));
+    all.into_iter().try_fold(0, |all, n| Ok(all | bit(n)?))
+}
+
+fn areas<'de, D: Deserializer<'de>>(from: D) -> Result<Areas, D::Error> {
+    Ok(or_none::<D, Areas>(from)?.filter(Areas::is_sound).unwrap_or_default())
+}
+
+impl Areas {
+    fn is_sound(&self) -> bool {
+        /// All are looked at while something is hidden. The pack tool stops at more.
+        const MANY: usize = 600;
+        let on_map = |v: &f32| (0.0..=UNITS).contains(v);
+        let boxes = || self.parts.iter().flat_map(|p| &p.boxes);
+        (1..=Set::BITS).contains(&self.count)
+            && boxes().count() <= MANY
+            && boxes().all(|b| [b.x, b.y, b.w, b.h].iter().all(on_map))
+            && self.parts.iter().all(|p| p.of.checked_shr(self.count).unwrap_or(0) == 0)
+            && self.doors.iter().all(|d| d.at.iter().all(on_map) && d.joins.iter().all(|n| u32::from(*n) < self.count))
+    }
+
+    /// Those that a place belongs to.
+    pub fn at(&self, place: [f32; 2]) -> Set {
+        self.parts.iter().find(|p| p.boxes.iter().any(|b| b.has(place))).map_or(0, |p| p.of)
+    }
+}
+
+impl Between {
+    pub fn sides(&self) -> Set {
+        self.joins.iter().fold(0, |all, n| all | 1 << n)
+    }
 }
 
 /// Left, top, right, bottom.
@@ -602,5 +673,42 @@ mod tests {
         assert_eq!(read(r#", "moving": "all of it""#), []);
         assert_eq!(read(&list(&vec![good; 200].join(","))).len(), 200);
         assert_eq!(read(&list(&vec![good; 201].join(","))), []);
+    }
+
+    #[test]
+    fn areas_make_sense_or_the_whole_map_shows() {
+        let good = r#"{ "count": 2, "parts": [{ "of": [], "boxes": [[0, 0, 512, 100]] }, { "of": [0], "boxes": [[0, 100, 200, 412]] },
+            { "of": [0, 1], "boxes": [[200, 100, 4, 412]] }, { "of": [1], "boxes": [[204, 100, 308, 412]] }],
+            "doors": [{ "door": "_abc", "at": [202, 300], "joins": [0, 1] }, { "door": "_abd", "at": [100, 300], "joins": [0, 0] }] }"#;
+        let read = |areas: &str| {
+            let map = r#"{ "file": "a", "name": null, "scale": 0.5, "off_x": 0, "off_y": 0, "areas": ALL }"#;
+            serde_json::from_str::<Map>(&map.replace("ALL", areas)).unwrap().areas
+        };
+        let areas = read(good);
+        assert_eq!([[50.0, 50.0], [50.0, 300.0], [202.0, 300.0], [300.0, 300.0]].map(|at| areas.at(at)), [0, 1, 3, 2]);
+        assert_eq!(areas.doors.iter().map(Between::sides).collect::<Vec<_>>(), [3, 1]);
+        for (from, to) in [
+            (r#""count": 2"#, r#""count": 1"#),
+            (r#""count": 2"#, r#""count": 0"#),
+            (r#""count": 2"#, r#""count": 65"#),
+            (r#""of": [1]"#, r#""of": [2]"#),
+            (r#""of": [1]"#, r#""of": [64]"#),
+            (r#""of": [1]"#, r#""of": [-1]"#),
+            ("[202, 300]", "[202, 1e39]"),
+            ("[202, 300]", "[202, 513]"),
+            ("[0, 1] }, {", "[0, 2] }, {"),
+            ("_abc", "_abcd"),
+            ("[0, 0, 512, 100]", "[0, 0, 512]"),
+            ("[0, 0, 512, 100]", "[0, 0, 512, -1]"),
+            (good, "[]"),
+            (good, "null"),
+        ] {
+            assert!(good.contains(from));
+            assert_eq!(read(&good.replacen(from, to, 1)), Areas::default(), "{to}");
+        }
+        let many = |n: usize| good.replacen("[0, 0, 512, 100]", &vec!["[0, 0, 1, 1]"; n].join(","), 1);
+        assert!(read(&many(597)).count == 2 && read(&many(598)).count == 0);
+        let every = r#"{ "count": 64, "parts": [{ "of": [63], "boxes": [[0, 0, 512, 512]] }], "doors": [] }"#;
+        assert_eq!(read(every).at([1.0; 2]), 1 << 63);
     }
 }

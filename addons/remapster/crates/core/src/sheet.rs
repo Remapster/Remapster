@@ -136,6 +136,7 @@ pub enum Icon {
     RowFade,
     RowPaper,
     RowTracked,
+    RowRooms,
     RowEdit,
     RowShare,
     RowReset,
@@ -215,7 +216,7 @@ impl Icon {
     }
 
     /// The file, the size and who needs it.
-    const ALL: [(Self, &str, Size, &[Widget]); 126] = [
+    const ALL: [(Self, &str, Size, &[Widget]); 127] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons, M),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons, M),
         (Self::Lock, "lock", |s| s.sizes.buttons, M),
@@ -304,6 +305,7 @@ impl Icon {
         (Self::RowFade, "fade", |s| s.menu.icons, F),
         (Self::RowPaper, "paper", |s| s.menu.icons, F),
         (Self::RowTracked, "track", |s| s.menu.icons, F),
+        (Self::RowRooms, "rooms", |s| s.menu.icons, F),
         (Self::RowEdit, "edit", |s| s.menu.icons, F),
         (Self::RowShare, "save-all", |s| s.menu.icons, F),
         (Self::RowReset, "reset", |s| s.menu.icons, F),
