@@ -67,7 +67,7 @@ impl Player {
 
     fn dots(&mut self, who: Vec<Someone>) -> usize {
         self.now.number += 1;
-        self.g.core.crowd(&Crowd { number: self.now.number, zone: 9, who, fallen: vec![] });
+        self.g.core.crowd(&Crowd { number: self.now.number, zone: 9, who });
         self.g.settle(&self.now);
         icons(&self.g.list, &self.g.wanted).iter().filter(|(name, _)| name == "dot-npc").count()
     }

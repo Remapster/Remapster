@@ -269,7 +269,7 @@ fn run() -> Result<(), String> {
     let mut end = f64::INFINITY;
     while quiet < 60 {
         now.number += 1;
-        core.crowd(&Crowd { number: now.number, zone: now.zone, who: who.clone(), fallen: vec![] });
+        core.crowd(&Crowd { number: now.number, zone: now.zone, who: who.clone() });
         let all = doors.iter().chain(&frees).copied().collect();
         core.moving(&Moving { zone: now.zone, doors: all, lifts: lifts.clone(), ships: ships.clone() });
         core.frame((now.number as f64 / 30.0 + clock).min(end), screen, &now, &mut list);

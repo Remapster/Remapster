@@ -39,7 +39,7 @@ impl Player {
         let mut who = crowd(12, 0.0);
         // So close that all are on the smallest minimap.
         who.iter_mut().for_each(|s| (s.at.east, s.at.north) = (s.at.east * 0.3, s.at.north * 0.3));
-        self.g.core.crowd(&Crowd { number: 1, zone: self.now.zone, who, fallen: vec![] });
+        self.g.core.crowd(&Crowd { number: 1, zone: self.now.zone, who });
         let more = self.g.frame(&self.now);
         self.g.core.hits(&mut self.hits);
         more

@@ -26,7 +26,6 @@ struct Player {
     now: Snapshot,
     list: u32,
     who: Vec<Someone>,
-    fallen: Vec<Someone>,
 }
 
 impl Player {
@@ -38,7 +37,7 @@ impl Player {
     fn with(look: &str, room: usize) -> Self {
         let g = Game::new(look);
         let now = Snapshot { zone: 13, ..snapshot(1, 0.0, 0.0, 0.0) };
-        let mut p = Self { g, now, list: 0, who: vec![], fallen: vec![] };
+        let mut p = Self { g, now, list: 0, who: vec![] };
         p.g.moving.zone = 13;
         p.stand(ROOMS[room]);
         p.g.settle(&p.now);
@@ -57,8 +56,7 @@ impl Player {
         for n in 0..(seconds * 60.0).round() as u32 {
             if n % 12 == 0 {
                 self.list += 1;
-                let (who, fallen) = (self.who.clone(), self.fallen.clone());
-                self.g.core.crowd(&Crowd { number: self.list, zone: self.now.zone, who, fallen });
+                self.g.core.crowd(&Crowd { number: self.list, zone: self.now.zone, who: self.who.clone() });
             }
             self.now.number += 1;
             self.g.frame(&self.now);
@@ -92,6 +90,23 @@ impl Player {
             doors: stand.iter().map(|(n, free)| (DOORS[*n], *free)).collect(),
             ..Default::default()
         };
+        self
+    }
+
+    /// So many seconds in which the addon reads neither doors nor enemies, and the player is in this room when it reads again. Before its
+    /// first frame and after its last one the game tells of the same things.
+    fn event(&mut self, to: Option<[f32; 2]>, seconds: f64) -> &mut Self {
+        self.now.visible = false;
+        self.after(0.02);
+        let (doors, who) = (std::mem::take(&mut self.g.moving.doors), std::mem::take(&mut self.who));
+        self.after(0.1);
+        if let Some(at) = to {
+            self.stand(at);
+        }
+        self.after(seconds);
+        self.now.visible = true;
+        self.after(0.02);
+        (self.g.moving.doors, self.who) = (doors, who);
         self
     }
 
@@ -163,9 +178,8 @@ fn a_door_stays_open_and_a_room_stays_there() {
     let mut p = Player::new(0);
     p.doors(&[(0, true)]).after(0.1);
     assert_eq!(p.rooms(), [Full, Full, Faint, Hidden]);
-    // The game forgets what is far away, and a wrong word of it counts for nothing.
+    // The game forgets what is far away.
     assert_eq!(p.doors(&[]).after(3.0).rooms(), [Full, Full, Faint, Hidden]);
-    assert_eq!(p.doors(&[(0, false)]).after(3.0).rooms(), [Full, Full, Faint, Hidden]);
     // A closed one that opens all the same.
     p.doors(&[(1, false)]).after(0.1);
     assert_eq!(p.rooms(), [Full, Full, Hidden, Hidden]);
@@ -186,13 +200,6 @@ fn an_enemy_shows_that_players_get_there() {
     assert_eq!(p.after(20.0).rooms(), [Full, Faint, Full, Faint]);
     p.doors(&[(1, true)]);
     assert_eq!(p.after(0.5).rooms(), [Full, Full, Full, Faint]);
-}
-
-#[test]
-fn a_dead_enemy_shows_it_as_well() {
-    let mut p = Player::new(0);
-    p.fallen = vec![foe(7, ROOMS[3])];
-    assert_eq!(p.after(0.5).rooms(), [Full, Faint, Faint, Full]);
 }
 
 #[test]
@@ -267,6 +274,105 @@ fn it_counts_while_nothing_shows() {
     assert_eq!(p.after(0.5).rooms(), [Hidden, Hidden, Faint, Full]);
 }
 
+/// The floor changes in an event, and when that is over the game still tells of the floor before.
+#[test]
+fn old_things_after_an_event_do_not_count() {
+    for seconds in [0.1, 0.5, 1.0, 1.6, 2.0, 2.5] {
+        let mut p = Player::new(0);
+        p.who = vec![foe(7, ROOMS[1])];
+        p.doors(&[(1, true), (2, false)]).after(1.0).event(Some(ROOMS[2]), seconds);
+        assert_eq!(p.after(2.8 - seconds).rooms(), [Hidden, Faint, Full, Faint], "{seconds}");
+        p.who.clear();
+        p.doors(&[]).after(0.3).doors(&[(1, false), (2, false)]);
+        assert_eq!(p.after(0.1).rooms(), [Hidden, Hidden, Full, Hidden], "{seconds}");
+        assert_eq!(p.after(20.0).rooms(), [Hidden, Hidden, Full, Hidden], "{seconds}");
+    }
+}
+
+/// Or the event lasts until the doors and the enemies of the new floor are there. A door that stands as before counts a little later.
+#[test]
+fn new_things_after_an_event_count() {
+    let mut p = Player::new(0);
+    p.who = vec![foe(7, ROOMS[1])];
+    p.doors(&[(1, true), (2, true)]).after(1.0).event(Some(ROOMS[3]), 4.0);
+    p.who = vec![foe(7, ROOMS[0]), foe(8, ROOMS[3])];
+    p.doors(&[(1, false), (2, true)]);
+    assert_eq!(p.after(0.5).rooms(), [Full, Faint, Faint, Full]);
+    assert_eq!(p.after(4.0).rooms(), [Full, Faint, Full, Full]);
+}
+
+/// A start 14 yalms from a door of which the game tells at once and without a break.
+#[test]
+fn a_door_near_the_start_is_not_missing() {
+    for known_before in [false, true] {
+        let mut p = Player::new(3);
+        if known_before {
+            p.doors(&[(0, false)]);
+        }
+        p.after(1.0).stand([-195.0, 12.0]);
+        p.doors(&[(0, false)]);
+        assert_eq!(p.after(7.0).rooms(), [Full, Faint, Hidden, Hidden]);
+        assert_eq!(p.after(60.0).rooms(), [Full, Hidden, Hidden, Hidden]);
+    }
+}
+
+/// Nobody can tell of a door in an event, however long it is.
+#[test]
+fn no_door_is_missing_in_an_event() {
+    let mut p = Player::new(3);
+    p.event(Some([-195.0, 12.0]), 20.0);
+    assert_eq!(p.after(3.0).rooms(), [Full, Faint, Hidden, Hidden]);
+    assert_eq!(p.event(None, 20.0).doors(&[(0, false)]).after(9.0).rooms(), [Full, Hidden, Hidden, Hidden]);
+}
+
+/// The next floor may begin where the player stands, without a jump. What tells of it is an open door that closed.
+#[test]
+fn an_open_door_that_closes_ends_the_floor() {
+    let mut p = Player::new(1);
+    p.who = vec![foe(7, ROOMS[3])];
+    p.doors(&[(0, true), (1, false)]).after(1.0);
+    assert_eq!(p.rooms(), [Full, Full, Faint, Full]);
+    p.event(Some([-85.0, 12.0]), 1.0).doors(&[(0, false), (1, false)]);
+    assert_eq!(p.after(0.5).rooms(), [Faint, Full, Faint, Hidden], "the last word of the old floor");
+    p.who.clear();
+    p.doors(&[]).after(2.0).doors(&[(0, false), (1, true)]);
+    assert_eq!(p.after(0.5).rooms(), [Hidden, Full, Full, Faint]);
+}
+
+/// As the game does it, with the times of the retail server: an open door closes, 3 seconds later the player is on the next floor, and after
+/// 2.5 more its doors and enemies are there.
+#[test]
+fn floor_after_floor() {
+    let mut p = Player::new(0);
+    // The start, the open door, and what shows.
+    let floors = [
+        (0, 0, [Full, Full, Hidden, Hidden]),
+        (3, 2, [Hidden, Hidden, Full, Full]),
+        (1, 1, [Hidden, Full, Full, Hidden]),
+        (2, 2, [Hidden, Hidden, Full, Full]),
+        (0, 1, [Full, Hidden, Hidden, Hidden]),
+    ];
+    for event in [None, Some(3.5), Some(5.0), Some(6.0)] {
+        for (start, open, shows) in floors {
+            let old = (p.g.moving.doors.clone(), p.who.clone());
+            match event {
+                Some(seconds) => _ = p.event(None, 2.9).event(Some(ROOMS[start]), seconds - 3.0),
+                None => _ = p.jump(start),
+            }
+            let since = event.map_or(0.0, |seconds| seconds - 3.0);
+            if since < 2.5 {
+                (p.g.moving.doors, p.who) = old;
+                p.after(2.3 - since).doors(&[]).who.clear();
+                p.after(0.2);
+            }
+            let stand = [0, 1, 2].map(|n| (n, n == open));
+            p.doors(&stand).who = vec![foe(7, ROOMS[start])];
+            assert_eq!(p.after(8.0).rooms(), shows, "{event:?}, start {start}");
+            p.after(5.0).doors(&[0, 1, 2].map(|n| (n, false)));
+        }
+    }
+}
+
 #[test]
 fn who_walks_through_a_door_has_both_rooms() {
     let mut p = Player::new(0);
@@ -282,7 +388,8 @@ fn without_word_of_the_doors_the_whole_map_shows() {
     assert_eq!(p.rooms(), [Full, Faint, Hidden, Hidden]);
     assert_eq!(p.after(4.0).rooms()[2], Hidden, "the game may need a moment");
     assert_eq!(p.after(3.0).rooms(), ALL);
-    assert_eq!(p.jump(3).after(3.0).rooms(), ALL, "in this zone it stays so");
+    assert_eq!(p.walk(ROOMS[0]).rooms(), ALL, "on this floor it stays so");
+    assert_eq!(p.jump(3).after(3.0).rooms(), [Hidden, Hidden, Faint, Full], "the next one may go better");
     // With word of it all is well.
     let mut p = Player::new(0);
     p.doors(&[(0, false)]).walk([-190.0, 12.0]);
@@ -364,6 +471,10 @@ fn other_maps_are_whole() {
     p.now.map = Some(1);
     p.g.settle(&p.now);
     assert_eq!(p.after(1.0).rooms(), ALL);
+    // From there also the map that they came from.
+    p.g.core.act(Action::Go(rm_core::work::MapId { zone: 13, map: 0 }));
+    p.g.settle(&p.now);
+    assert_eq!(p.after(0.5).rooms(), ALL);
     (p.now.zone, p.now.map, p.g.moving.zone) = (9, Some(0), 9);
     p.g.settle(&p.now);
     assert_eq!(p.after(1.0).rooms(), ALL);

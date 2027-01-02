@@ -72,7 +72,7 @@ impl Player {
     fn see(&mut self, who: &[Someone]) {
         for _ in 0..2 {
             self.list += 1;
-            self.g.core.crowd(&Crowd { number: self.list, zone: self.now.zone, who: who.to_vec(), fallen: vec![] });
+            self.g.core.crowd(&Crowd { number: self.list, zone: self.now.zone, who: who.to_vec() });
             self.frames(12);
         }
     }

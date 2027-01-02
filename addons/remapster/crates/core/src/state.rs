@@ -167,8 +167,6 @@ pub struct Crowd {
     /// The zone they are in. In any other one the list is worth nothing.
     pub zone: u16,
     pub who: Vec<Someone>,
-    /// The monsters that lie there dead and are about to fade. No dot is for them.
-    pub fallen: Vec<Someone>,
 }
 
 /// The name of a door or a lift in the game's files. No two in a zone have the same.

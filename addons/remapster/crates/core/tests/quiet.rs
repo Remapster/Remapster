@@ -191,7 +191,7 @@ fn nor_does_the_compass() {
         g.settle(&still);
         let packet = Packet::At { index: 7, at: rm_core::state::World { east: 300.0, ..still.at } };
         g.core.hear(&Heard { packet, zone: 9, at: still.at, jobs: Default::default() });
-        let list = |number| Crowd { number, zone: 9, who: crowd(200, 0.0), fallen: vec![] };
+        let list = |number| Crowd { number, zone: 9, who: crowd(200, 0.0) };
         // The first round is that of a list that nobody has seen.
         for round in 0..3 {
             g.core.crowd(&list(round));
@@ -228,7 +228,7 @@ fn nor_does_the_view_cone() {
 /// With a new list of 200 characters five times a second, who all walk, and some of them to another floor.
 #[test]
 fn nor_does_a_crowd() {
-    let list = |i: usize| Crowd { number: i as u32, zone: 9, who: crowd(200, i as f32 * 0.2), fallen: vec![] };
+    let list = |i: usize| Crowd { number: i as u32, zone: 9, who: crowd(200, i as f32 * 0.2) };
     let lists: Vec<_> = (0..60).map(list).collect();
     let who: Vec<&[Someone]> = lists.iter().map(|l| &l.who[..]).collect();
     assert!(who.windows(2).all(|w| w[0] != w[1]));

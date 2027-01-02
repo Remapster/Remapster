@@ -463,7 +463,7 @@ impl Core {
         }
         let home = self.home().filter(|home| home.zone == now.zone);
         let home = home.map(|id| (id, &self.index.zones[&id.zone].maps[&id.map]));
-        if self.rooms.walk(self.clock, now.zone, now.at, home) {
+        if self.rooms.walk(self.clock, now.zone, now.at, home, now.visible) {
             self.moving.forget();
         }
     }

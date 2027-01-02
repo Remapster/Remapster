@@ -397,7 +397,7 @@ fn a_pin_lies_over_the_others_and_under_the_party_and_the_target() {
         for number in 1..3 {
             let who = who.clone();
             p.g.core.act(Action::ToggleLayer(ViewKind::Minimap, Layer::Npcs));
-            p.g.core.crowd(&Crowd { number, zone: 9, who, fallen: vec![] });
+            p.g.core.crowd(&Crowd { number, zone: 9, who });
             (0..12).for_each(|_| p.frame());
         }
         let pins = p.g.list.batches.iter().position(|b| b.tex == Tex::Pins).unwrap();

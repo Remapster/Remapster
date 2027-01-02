@@ -281,7 +281,7 @@ pub extern "system" fn standin_crowd(to: &mut [Row; 300], list: &mut [u32; 3]) {
     }
     *list = [crowd.number, crowd.zone.into(), crowd.who.len() as u32];
 }
-static CROWD: Mutex<Crowd> = Mutex::new(Crowd { number: 0, zone: 0, who: Vec::new(), fallen: Vec::new() });
+static CROWD: Mutex<Crowd> = Mutex::new(Crowd { number: 0, zone: 0, who: Vec::new() });
 
 pub fn note_crowd(crowd: &Crowd) {
     if let Ok(mut last) = CROWD.lock() {
