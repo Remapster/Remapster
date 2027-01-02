@@ -893,9 +893,8 @@ impl Session {
         let mut table = self.snapshot.visible.then(|| Table::new(d)).flatten();
         self.snapshot.target = table.as_ref().and_then(Table::target);
         // On Windower nobody has asked yet. Once for each snapshot.
-        if let Some(table) = &mut table {
-            self.snapshot.map = self.snapshot.map.or_else(|| table.map_at(self.snapshot.at));
-            self.snapshot.time = self.snapshot.time.or_else(|| table.time());
+        if let (None, Some(table)) = (self.snapshot.map, &mut table) {
+            self.snapshot.map = table.map_at(self.snapshot.at);
         }
         let place = (self.snapshot.zone, self.snapshot.map);
         if self.listed.0 != place {

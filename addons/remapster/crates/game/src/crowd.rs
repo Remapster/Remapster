@@ -12,7 +12,7 @@ use crate::{
     people::{Character, Game, Me, PLACES, known_name},
     win,
 };
-use rm_core::state::{Door, Name, Time, World};
+use rm_core::state::{Door, Name, World};
 
 /// Places in the game's character, `entity_t` in Ashita's entity.h. The game's code uses each of them in the same way.
 mod character {
@@ -102,12 +102,6 @@ impl Table {
         };
         // The live one first: the server may have given it another name, and its dot has that one.
         of_character().or_else(|| name_in_zone(index))
-    }
-
-    /// The game's own time.
-    pub fn time(&self) -> Option<Time> {
-        // SAFETY: a `Table` is only there on the game's own thread and while the player is in the world.
-        unsafe { client::sky() }.0
     }
 
     /// The player stands on something that moves, where the game opens no map window.

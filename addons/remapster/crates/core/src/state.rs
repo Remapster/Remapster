@@ -645,6 +645,9 @@ mod tests {
                 assert_eq!((day + 4) / 7, u32::from(id), "{lit} percent");
                 let picture = names[usize::from(id)].1;
                 assert_eq!(Time::from_clock(day * 3456).map(|t| t.moon), Some(picture), "{lit} percent");
+                let week = (day % 8) as u8;
+                let windowers = Time::age(*lit as u8, week, (day / 7) as u8).and_then(|age| Time::new(0, week, age));
+                assert_eq!(windowers.map(|t| t.moon), Some(picture), "{lit} percent, from Windower's numbers");
             }
         }
     }
