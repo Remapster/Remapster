@@ -57,7 +57,7 @@ REACH = 160                          # a zone line belongs to the way past an ex
 SIDES = 28                           # so far round the end of a way its sides say how it runs
 DOOR = 60                            # a door that far from a zone line is still its own
 WIDE = 15, 72                        # between the arms: the least, as the file has it, and the most
-NUMBER_ASIDE = 21                    # beside a sign, how far its middle stands from the arm
+NUMBER_ASIDE = 21                    # beside the arrow of a label, how far its middle stands from it
 NUMBER, OUT = 30, 24                 # the size of a number, and how far its middle stands from the end of the way
 LETTERS, LINE, ROW, PAD, SAMPLE, GAP = 34, 36, 42, 14, 70, 26           # the legend: its letters, from line to line, a row, the edge, the way in it, to the name
 NOTCH, INNER = 14, 6                 # its cut-in corners, and how far inside the second line runs
@@ -68,6 +68,8 @@ CLEAR = 4                            # round a name at a mark
 BACK = 24                            # so far from the end of its way a sign goes back towards the exit, off a line, a wall or a shore
 LIGHT = 1.5                          # map units: so far round a bracket no line runs, for its light
 PAST = 9                             # where a way is not faded, its sign stands so far past the zone line
+FARTHEST, ALONG = 36, 12             # behind a bracket: so far from the end of the way at most, and so far along the bar from its middle
+TOUCH = 2                            # squares of CELL: with so little of its margin on something a number at a bracket stays in the middle
 OWN = 34                             # so near to a number no other number stands
 FAR = 40                             # a name that lies farther from its mark has a leader (style guide N-10)
 CELL = 4
@@ -269,9 +271,9 @@ def end_ways(signs, found, fades, floor, near, walls=()):
 
 # ---- the places ------------------------------------------------------------------------------------------------------------
 
-def ink(bundle, repo='.', without=()):
+def ink(bundle, repo='.', without=(), mirrored=False):
     """(the lines, the symbols and what is written) that a number or a name keeps clear of, in map units; floor is free. `without`: the ids
-    of labels that make way."""
+    of labels that make way. `mirrored`: a mirrored symbol has its own box too, not a circle round it."""
     from . import compose as C
     from . import draw as D
     from . import woods
@@ -283,9 +285,9 @@ def ink(bundle, repo='.', without=()):
         for e in (e for top in els for e in top.iter() if isinstance(e.tag, str)):
             tag = etree.QName(e).localname
             if tag == 'use':
-                if e.get('width') and not e.get('transform'):
-                    x, y, w, h = (float(e.get(k) or 0) for k in ('x', 'y', 'width', 'height'))
-                    solid.append(box(x, y, x + w, y + h))
+                if e.get('width') and (mirrored or not e.get('transform')):
+                    w, h = (float(e.get(k) or 0) for k in ('width', 'height'))
+                    solid.append(shapely.Polygon([SR.use_point(e, c) for c in ((0, 0), (w, 0), (w, h), (0, h))]))
                 else:
                     name = (e.get('href') or e.get(SR.XLINK) or '').removeprefix('#rm-')
                     solid.append(SR.use_point(e, anchors.get(name, (0, 0))).buffer(sizes.get(name, 40) / 8))
@@ -342,26 +344,51 @@ def side_step(turn, by, along=0):
     return along * c - by * s, along * s + by * c
 
 
-def number_place(sign, taken, others=()):
-    """The middle of a sign's number: level with its sign, behind the bracket or beside it, and off that only as far as it must for a place
-    where it covers nothing; where there is none, where it covers least. `others`: the other signs, whose numbers it keeps away from."""
-    half, own, best = sign['width'] / 2 + NUMBER_ASIDE, sign['at'], None
+def number_steps(sign):
+    """Where the number of a sign may stand, [(cost, px along its way, px to the side)]. At a bracket behind its bar, the side away from the way,
+    never beside an arm: in its middle, else farther out, else a little along the bar (Spalose, 2026-12-31). At the arrow of a label behind it or beside it."""
+    if sign.get('kind') != 'arrow':
+        return [(.6 * (a - OUT) + (b != 0) * 20 + abs(b), a, b) for a in range(OUT, FARTHEST + 1, 4) for b in range(-ALONG, ALONG + 1, 4)]
+    half, out = sign['width'] / 2 + NUMBER_ASIDE, []
     for a in range(-24, 53, 4):
         for b in range(-round(half) - 16, round(half) + 17):
             behind, beside = a - OUT, abs(b) - half
-            if behind < 0 and beside < 0 or b % 4 and beside:
+            if (behind >= 0 or beside >= 0) and not (b % 4 and beside):
+                out.append((min(behind * .6 + abs(b) * .5 if behind >= 0 else 99, 6 + abs(a - 4) * .5 + beside * .6 if beside >= 0 else 99), a, b))
+    return out
+
+
+def number_place(sign, taken, others=()):
+    """The middle of a sign's number: the first of `number_steps` where it covers nothing; where there is none, where it covers least, at a
+    bracket in the middle of its bar. `others`: the other signs, whose numbers it keeps away from."""
+    own, best = sign['at'], None
+    for cost, a, b in number_steps(sign):
+        if best is not None and cost >= best[0]:
+            continue
+        dx, dy = side_step(sign['turn'], b, a)
+        x, y = own[0] + dx, own[1] + dy
+        on = under(taken, x, y, sign.get('n') or 0)
+        if sign.get('kind') == 'arrow':
+            cost += 8 * on
+        elif on > TOUCH:
+            if b:                                                       # out of the middle only for a free place
                 continue
-            cost = min(behind * .6 + abs(b) * .5 if behind >= 0 else 99, 6 + abs(a - 4) * .5 + beside * .6 if beside >= 0 else 99)
-            if best is not None and cost >= best[0]:
-                continue
-            dx, dy = side_step(sign['turn'], b, a)
-            x, y = own[0] + dx, own[1] + dy
-            cost += 8 * under(taken, x, y, sign.get('n') or 0)
-            for o in others:
-                cost += 40 * (math.dist((x, y), o['at']) < math.hypot(dx, dy) + 4) + 40 * ('number_at' in o and math.dist((x, y), o['number_at']) < OWN)
-            if best is None or cost < best[0]:
-                best = cost, x, y
+            cost += 40 + 8 * on
+        for o in others:
+            cost += 40 * (math.dist((x, y), o['at']) < math.hypot(dx, dy) + 4) + 40 * ('number_at' in o and math.dist((x, y), o['number_at']) < OWN)
+        if best is None or cost < best[0]:
+            best = cost, x, y
     return [round(best[1]), round(best[2])]
+
+
+def numbers_on_something(signs, taken, shape):
+    """The ids of the brackets whose number lies on a line, a symbol, a name, a bracket or another number, as `signs` stand on the map (Standing)."""
+    mask = fine([*taken, *(shapely.affinity.scale(bracket_box(s, shape), .25, .25, origin=(0, 0)) for s in signs.values())])
+    placed = {i: s for i, s in signs.items() if s.get('n') is not None and 'number_at' in s}
+    ink = {i: box(x - w, y - 10, x + w, y + 10) for i, s in placed.items() for (x, y), w in [(s['number_at'], 8 if s['n'] < 10 else 14)]}
+    return [i for i, b in ink.items() if not placed[i].get('kind')
+            and (mask[tuple(slice(max(round(v), 0), round(w)) for v, w in ((b.bounds[1], b.bounds[3]), (b.bounds[0], b.bounds[2])))].sum() > CELL ** 2
+                 or any(b.intersects(o) for j, o in ink.items() if j != i))]
 
 
 def number_over(foot, over, aside, taken, n=0):
@@ -630,7 +657,7 @@ def work_out(bundle, repo='.', hand=None, legend=True):
         told.append(f'{sum(len(lines) for lines, _ in zones.values())} ways into {", ".join(map(C.zone_namer(repo), zones))}, but the doors that are their signs are not in the drawing yet')
         zones = {}
     ids = {i for lines, _ in zones.values() for i in lines}
-    here, solid = ink(bundle, repo, without={*ids, *(n['id'] for n in names(bundle))})
+    here, solid = ink(bundle, repo, without={*ids, *(n['id'] for n in names(bundle))}, mirrored=bool(zones) and doors is None)      # doors: as Spalose approved them
     here += solid
     shape = Sign(repo)
     if zones:
@@ -644,6 +671,8 @@ def work_out(bundle, repo='.', hand=None, legend=True):
             if i in numbers:
                 s['n'] = numbers[i]
                 s['number_at'] = s.get('number_at') or number_place(s, full, [o for o in got['signs'].values() if o is not s])
+        stand = Standing(doc, bundle, repo).signs
+        told += [f'{i.removeprefix(MN.EXIT)}: its number still covers something, at {[round(v) for v in stand[i]["number_at"]]}' for i in numbers_on_something(stand, here, shape)]
         solid += [*brackets, *(Point(s['number_at'][0] / 4, s['number_at'][1] / 4).buffer(4) for s in got['signs'].values() if 'number_at' in s)]
     others = ornaments_of(bundle, repo)
     if called := place_names(bundle, here, [*solid, *others], repo):

@@ -162,16 +162,58 @@ class Step(Case):
         sign = {'at': [400, 400], 'turn': 0, 'width': 15}
         nothing = S.fine([])
         self.assertEqual(S.number_place(sign, nothing), [400 + S.OUT, 400])
-        # a closed line, thin as walls are
-        ring = compose.Polygon([(106, 80), (140, 80), (140, 120), (106, 120)]).exterior.buffer(.4)
+        # a closed line, thin as walls are, too long to go round: farther out, still in the middle of the bar
+        ring = compose.Polygon([(103.5, 80), (105, 80), (105, 120), (103.5, 120)]).exterior.buffer(.4)
         x, y = S.number_place(sign, S.fine([ring]))
         self.assertEqual(S.under(S.fine([ring]), x, y), 0)
-        self.assertLess(np.hypot(x - 400, y - 400), 50)
+        self.assertTrue(424 < x <= 400 + S.FARTHEST and y == 400, (x, y))
         # another sign under it: not between the two, nor beside the other's number (79/2)
-        other = {'at': [430, 440], 'turn': 0, 'width': 15, 'number_at': [430, 405]}
+        other = {'at': [430, 440], 'turn': 0, 'width': 15, 'number_at': [440, 425]}
         x, y = S.number_place(sign, nothing, [other])
-        self.assertGreater(np.hypot(x - 430, y - 405), S.OWN - 1)
+        self.assertGreater(np.hypot(x - 440, y - 425), S.OWN - 1)
         self.assertLess(np.hypot(x - 400, y - 400), np.hypot(x - 430, y - 440))
+
+    def test_a_number_stands_behind_the_bar_and_never_beside_an_arm(self):
+        """Spalose, 2026-12-31: always on the broad flat side. Farther out first, then a little along the bar, but not round to an arm."""
+        for turn in (0, 90, 135, -100):
+            for width in S.WIDE:
+                sign = {'at': [800, 800], 'turn': turn, 'width': width}
+                for some in ([], [compose.box(195, 195, 230, 230)], [compose.box(150, 150, 250, 250)]):
+                    off = np.subtract(S.number_place(sign, S.fine(some)), 800)
+                    a = np.radians(turn)
+                    out, along = off @ (np.cos(a), np.sin(a)), off @ (-np.sin(a), np.cos(a))
+                    self.assertTrue(S.OUT - 1 <= out <= S.FARTHEST + 1 and abs(along) <= S.ALONG + 1, (turn, width, out, along))
+        sign = {'at': [400, 400], 'turn': 0, 'width': 15}
+        x, y = S.number_place(sign, S.fine([compose.box(104, 90, 125, 99)]))              # all of one half behind the bar: along it to the other
+        self.assertTrue(x == 424 and 400 < y <= 400 + S.ALONG, (x, y))
+
+    def test_a_number_that_still_covers_something_is_named(self):
+        self.step()
+        self.assertNotIn('still covers', self.line)
+        x = WAYS['a'][0]
+        self.draw(walls=''.join(f'<path id="wall.{n}" class="rm-m-wall" d="M{x + n},5 L{x + n},50"/>' for n in range(6, 40, 2)))
+        s = self.step()['generated']['signs'][SIGN('a')]
+        self.assertGreater(s['number_at'][0], s['at'][0])
+        self.assertIn('a: its number still covers something', self.line)
+        self.step({'signs': {SIGN('a'): {'number_at': [1100, 40]}}})                      # by hand it stands elsewhere
+        self.assertNotIn('still covers', self.line)
+
+    def test_a_sign_moved_by_hand_leaves_the_place_of_the_step_as_it_was(self):
+        """Automatic again in the editor takes the step's own place back without a new run of it."""
+        was = self.step()['generated']['signs'][SIGN('a')]
+        self.assertEqual(self.step({'signs': {SIGN('a'): {'at': [1700, 1200], 'turn': 90}}})['generated']['signs'][SIGN('a')], was)
+        np.testing.assert_allclose(S.standing(self.b, self.repo.root).signs[SIGN('a')]['number_at'], [1700, 1200 + np.hypot(*np.subtract(was['number_at'], was['at']))], atol=1)
+
+    def test_a_mirrored_symbol_takes_its_own_box(self):
+        self.draw(decor='<g id="decorations"><use id="bush" href="#rm-bush-1" x="100" y="150" width="20" height="8" transform="translate(220 0) scale(-1 1)"/></g>')
+        for mirrored in (True, False):
+            g = min(S.ink(self.b, self.repo.root, mirrored=mirrored)[1], key=lambda g: g.distance(compose.shapely.Point(110, 154)))
+            self.assertEqual(g.equals(compose.box(100, 150, 120, 158)), mirrored)
+
+    def test_the_number_at_the_arrow_of_a_label_stands_beside_it(self):
+        """105/0 z2xk: Spalose meant the brackets."""
+        x, y = S.number_place({'kind': 'arrow', 'at': [400, 400], 'turn': -90, 'width': 15}, S.fine([compose.box(98, 80, 102, 99)]))
+        self.assertGreater(abs(x - 400), 25)
 
     def test_what_stands_inside_a_closed_line_is_taken_too(self):
         """79/2 z27g: the ground inside a line round the bushes took them away, and a number lay on them."""
