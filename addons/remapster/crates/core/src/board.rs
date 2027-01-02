@@ -1,7 +1,7 @@
 //! The pins as they show: those of the file with what the player did since, their pictures, and where there is room for their
 //! names. What is on the maps by itself is in `labels` and `marks`.
 use crate::{
-    draw::{Argb, DrawList, Pixels, Rect, Tex, Upload},
+    draw::{Argb, DrawList, Pixels, Rect, Tex, Upload, length},
     labels::{Free, Labels},
     map_look::Tone,
     minimap::even,
@@ -391,7 +391,7 @@ impl Board {
     /// The pin here, the one on top, with its place on the screen.
     pub fn at(&self, s: Shown, [x, y]: [f32; 2]) -> Option<(u32, [f32; 2])> {
         let near = self.half() * 0.9;
-        let all = self.on(s).filter(|(_, at)| (at[0] - x).hypot(at[1] - y) < near);
+        let all = self.on(s).filter(|(_, at)| length(at[0] - x, at[1] - y) < near);
         all.last().map(|(own, at)| (own.number, at))
     }
 

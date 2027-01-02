@@ -6,7 +6,7 @@
 use crate::{
     behaviour::Behaviour,
     dots::Dots,
-    draw::{Rect, WHITE},
+    draw::{Rect, WHITE, length},
     minimap::{along, even},
     scale::Scale,
     scan::{Scan, Tip, Tracked},
@@ -207,7 +207,7 @@ fn one(
 ) -> Option<One> {
     let (bar, b, me) = (&theme.bar, a.behaviour, a.now.at);
     let (east, north) = (at.east - me.east, at.north - me.north);
-    let far = east.hypot(north);
+    let far = length(east, north);
     let to_side = wrapped(east.atan2(north) - a.camera);
     if !far.is_finite() || !to_side.is_finite() {
         return None;

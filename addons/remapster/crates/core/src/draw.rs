@@ -11,6 +11,14 @@ use std::ops::Range;
 pub type Argb = u32;
 pub const WHITE: Argb = 0xFFFF_FFFF;
 
+/// How long the way is that goes so far to the side and so far down. Not `f32::hypot`, which calls Microsoft's C runtime: the one that
+/// GitHub links takes 130 ns for it, an older one 7, and the minimap needs hundreds of them in a frame. The result is the same, as an
+/// f64 has room for the squares of any f32.
+pub fn length(x: f32, y: f32) -> f32 {
+    let (x, y) = (f64::from(x), f64::from(y));
+    (x * x + y * y).sqrt() as f32
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Rect {
     pub x: f32,
@@ -153,6 +161,14 @@ impl DrawList {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_length_is_what_hypot_says() {
+        let all = [0.0, -0.0, f32::from_bits(1), f32::MIN_POSITIVE, 1e-20, 0.1, -3.0, 4.0, 511.7, 1e20, f32::MAX];
+        for (x, y) in all.into_iter().flat_map(|x| all.map(|y| (x, y))) {
+            assert_eq!(length(x, y), x.hypot(y), "{x} {y}");
+        }
+    }
 
     #[test]
     fn a_part_begins_at_any_vertex() {

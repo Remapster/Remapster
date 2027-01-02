@@ -1,6 +1,6 @@
 //! What the mouse and the keys do to the map, decided at once on the launcher's thread from the last `Hits`.
 use crate::{
-    draw::Rect,
+    draw::{Rect, length},
     state::{Action, Chord, Hold, Key},
 };
 
@@ -27,7 +27,7 @@ impl Area {
 
     pub fn has(&self, [x, y]: [f32; 2]) -> bool {
         let (x, y) = ((x - self.middle[0]) / self.half[0], (y - self.middle[1]) / self.half[1]);
-        if self.round { x.hypot(y) < 1.0 } else { x.abs().max(y.abs()) < 1.0 && !(x + y).is_nan() }
+        if self.round { length(x, y) < 1.0 } else { x.abs().max(y.abs()) < 1.0 && !(x + y).is_nan() }
     }
 }
 
@@ -133,7 +133,7 @@ impl Hits {
         let all = if self.menu.is_some() { &self.choices } else { &self.buttons };
         let under = || all.iter().rev().filter(|b| b.area.has(at));
         let found = |b: &&Button| matches!(b.does, Action::Track(_) | Action::Ring(_));
-        let far = |b: &&Button| (b.area.middle[0] - at[0]).hypot(b.area.middle[1] - at[1]);
+        let far = |b: &&Button| length(b.area.middle[0] - at[0], b.area.middle[1] - at[1]);
         let top = under().next()?;
         let nearest = || under().filter(found).min_by(|a, b| far(a).total_cmp(&far(b)));
         Some(if found(&top) { nearest()? } else { top }.does)

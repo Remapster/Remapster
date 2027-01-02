@@ -1,7 +1,7 @@
 //! Draws what shows at a zoom, and says what is under the mouse.
 use super::{Found, Item, Labels, Leader, Sprite, Start, faded, place::crosses};
 use crate::{
-    draw::{Argb, DrawList, Rect, Tex, WHITE},
+    draw::{Argb, DrawList, Rect, Tex, WHITE, length},
     input::{Area, Button},
     paint::{Paint, quad},
     sheet::{Icon, Pictures, Sheet},
@@ -135,7 +135,7 @@ impl Leader {
         for s in self.points.windows(2) {
             let [a, b] = [place(s[0]), place(s[1])];
             let along = [b[0] - a[0], b[1] - a[1]];
-            let length = along[0].hypot(along[1]);
+            let length = length(along[0], along[1]);
             if length > 0.0 {
                 let [x, y] = [-along[1], along[0]].map(|v| v / length * 2.0 * self.half);
                 let corners = [[a[0] - x, a[1] - y], [b[0] - x, b[1] - y], [b[0] + x, b[1] + y], [a[0] + x, a[1] + y]];

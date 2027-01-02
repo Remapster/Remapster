@@ -1,6 +1,6 @@
 //! The box with the name of somebody.
 use crate::{
-    draw::{Rect, WHITE},
+    draw::{Rect, WHITE, length},
     input::Area,
     panel::written,
     scan::Tip,
@@ -11,7 +11,7 @@ use crate::{
 
 /// The one that is nearest to the mouse, as with a click. Of two that are as near the first.
 pub fn nearest(tips: [Option<Tip>; 3], mouse: Option<[f32; 2]>) -> Option<Tip> {
-    let far = |t: &Tip| mouse.map_or(0.0, |m| (t.at[0] - m[0]).hypot(t.at[1] - m[1]));
+    let far = |t: &Tip| mouse.map_or(0.0, |m| length(t.at[0] - m[0], t.at[1] - m[1]));
     tips.into_iter().flatten().min_by(|a, b| far(a).total_cmp(&far(b)))
 }
 

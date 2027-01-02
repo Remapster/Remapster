@@ -1,6 +1,6 @@
 //! Where everything of the minimap is on a screen of one size, and the pictures that have to be drawn for it.
 use crate::{
-    draw::Rect,
+    draw::{Rect, length},
     input::Area,
     parts::{Edge, Part, Place, Shape, Spot},
     scale::Scale,
@@ -151,7 +151,7 @@ impl Layout {
     /// line. So it is always seen, always in the right direction, and it slides around them as the map turns.
     pub fn north_spot(&self, angle: f32, size: f32) -> [f32; 2] {
         let ([cx, cy], [x, y]) = (self.view.middle(), self.on_rim(angle, [size; 2]));
-        self.free_spot(angle, (x - cx).hypot(y - cy), size, None)
+        self.free_spot(angle, length(x - cx, y - cy), size, None)
     }
 
     /// Where the mark goes of somebody who is farther away that way: just inside the rim, clear of all that sits on it.
@@ -166,7 +166,7 @@ impl Layout {
     pub fn holds(&self, at: [f32; 2], half: f32) -> bool {
         let ([cx, cy], room) = (self.view.middle(), self.view.w / 2.0 - half);
         let [x, y] = [at[0] - cx, at[1] - cy];
-        if self.shape == Shape::Circle { x.hypot(y) <= room } else { x.abs().max(y.abs()) <= room }
+        if self.shape == Shape::Circle { length(x, y) <= room } else { x.abs().max(y.abs()) <= room }
     }
 
     /// The place this far from the middle, or as far as something of this size gets that way before anything is in its way.
@@ -180,7 +180,7 @@ impl Layout {
             let near = |r: f32| {
                 let x = ((dx * r + cx - middle[0]).abs() - (half[0] - round)).max(0.0);
                 let y = ((dy * r + cy - middle[1]).abs() - (half[1] - round)).max(0.0);
-                x.hypot(y) < round + away
+                length(x, y) < round + away
             };
             // In steps of a pixel, from the middle out, up to the rim.
             if let Some(r) = (0..=most as u32).map(|r| r as f32).find(|r| near(*r)) {

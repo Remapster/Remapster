@@ -1,6 +1,6 @@
 //! Draws what moves on a map as it stands in the game, over the finished map, which has every way open.
 use crate::{
-    draw::{DrawList, Rect, WHITE},
+    draw::{DrawList, Rect, WHITE, length},
     map_look::Tone,
     moving_art::{MovingArt, Part, Sizes, enlarge},
     pack::{Map, MapData, Mover, MoverKind, ShipKind},
@@ -146,7 +146,7 @@ impl Moving {
         };
         let mut pictures = false;
         for one in all {
-            if !on.shows(one.at, one.size[0].hypot(one.size[1])) {
+            if !on.shows(one.at, length(one.size[0], one.size[1])) {
                 continue;
             }
             match &one.kind {
