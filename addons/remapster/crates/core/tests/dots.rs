@@ -42,7 +42,7 @@ impl Player {
 
     fn see(&mut self, who: Vec<Someone>) {
         self.list += 1;
-        self.g.core.crowd(&Crowd { number: self.list, zone: self.now.zone, who });
+        self.g.core.crowd(&Crowd { number: self.list, zone: self.now.zone, who, fallen: vec![] });
     }
 
     /// The same list twice and time to get there, so that it is what counts.
@@ -361,7 +361,7 @@ fn nobody_shows_who_was_there_before() {
     p.frames(1);
     assert!(p.names().is_empty(), "another zone");
     // A list for the zone that they left comes late.
-    p.g.core.crowd(&Crowd { number: 999, zone: 9, who: who.to_vec() });
+    p.g.core.crowd(&Crowd { number: 999, zone: 9, who: who.to_vec(), fallen: vec![] });
     p.frames(1);
     assert!(p.names().is_empty());
 }
@@ -451,7 +451,7 @@ fn time_of_a_crowd() {
             let who = (i % 12 == 0).then(|| crowd(count, i as f32 / 60.0));
             p.now.number += 1;
             p.now.target = Some(990);
-            let list = who.map(|who| Crowd { number: i + 1, zone: 9, who });
+            let list = who.map(|who| Crowd { number: i + 1, zone: 9, who, fallen: vec![] });
             p.g.clock += 1.0 / 60.0;
             let start = std::time::Instant::now();
             list.iter().for_each(|l| p.g.core.crowd(l));

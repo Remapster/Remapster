@@ -122,6 +122,13 @@ pub fn is_shown(index: u16, c: &Character, me: Me, drawn: impl FnOnce() -> Optio
     drawn().is_some_and(|[a, b]| a & 0x80 == 0 && b & 1 == 0)
 }
 
+/// Whether this is a monster that lies there dead, and that the game would show to the player else.
+fn is_fallen(index: u16, c: &Character, me: Me, drawn: impl FnOnce() -> Option<[u8; 2]>) -> bool {
+    matches!(c.status, 2 | 3)
+        && kind(c.spawn) == Kind::Monster
+        && is_shown(index, &Character { status: 0, ..*c }, me, drawn)
+}
+
 pub fn kind(spawn: u32) -> Kind {
     let on_our_side = spawn & (PET | IN_PARTY | IN_ALLIANCE) != 0; // pets and trusts can count as monsters
     if spawn & PLAYER != 0 {
@@ -244,6 +251,7 @@ impl Watcher {
                 self.floors.fill(Floor::default());
             }
             crowd.who.clear();
+            crowd.fallen.clear();
             crowd.number = crowd.number.wrapping_add(changed.into());
             return changed;
         };
@@ -259,9 +267,15 @@ impl Watcher {
     fn list(&mut self, game: &impl Game, crowd: &mut Crowd) {
         crowd.number = crowd.number.wrapping_add(1);
         crowd.who.clear();
+        crowd.fallen.clear();
         let me = game.me();
         for (index, floor) in (0..).zip(&mut self.floors) {
-            let Some(c) = game.character(index).filter(|c| is_shown(index, c, me, || game.drawn(c))) else {
+            let shows = |c: &Character| is_shown(index, c, me, || game.drawn(c));
+            let fallen = |c: &Character| is_fallen(index, c, me, || game.drawn(c));
+            let c = game
+                .character(index)
+                .and_then(|c| Some((c, if shows(&c) { false } else { fallen(&c).then_some(true)? })));
+            let Some((c, fallen)) = c else {
                 // They may come back somewhere else.
                 floor.id = 0;
                 continue;
@@ -269,7 +283,8 @@ impl Watcher {
             if floor.id != c.id {
                 *floor = Floor { id: c.id, ..Default::default() };
             }
-            crowd.who.push(Someone {
+            let list = if fallen { &mut crowd.fallen } else { &mut crowd.who };
+            list.push(Someone {
                 index,
                 kind: kind(c.spawn),
                 group: group(index, c.spawn, me),
@@ -282,14 +297,15 @@ impl Watcher {
 
     /// Asks for the floors of a few, the urgent ones first, and all in turn. They are in the next list.
     fn ask_for_floors(&mut self, seconds: f64, game: &mut impl Game, crowd: &Crowd) {
-        let mut left = FLOORS;
+        let (mut left, count) = (FLOORS, crowd.who.len() + crowd.fallen.len());
         for urgent in [true, false] {
-            for _ in 0..crowd.who.len() {
+            for _ in 0..count {
                 if left == 0 {
                     return;
                 }
-                self.turn = (self.turn + 1) % crowd.who.len();
-                let Someone { index, at, .. } = crowd.who[self.turn];
+                self.turn = (self.turn + 1) % count;
+                let one = crowd.who.get(self.turn).unwrap_or_else(|| &crowd.fallen[self.turn - crowd.who.len()]);
+                let Someone { index, at, .. } = *one;
                 let floor = &mut self.floors[usize::from(index)];
                 if floor.is_due(seconds, crowd.number, at, urgent) {
                     floor.hear(Answer { map: game.map_at(at), seconds, list: crowd.number, at });
@@ -616,6 +632,29 @@ mod tests {
     }
 
     #[test]
+    fn dead_monsters_are_on_a_list_of_their_own() {
+        let mut l = Look::at(town(5));
+        let change = |l: &mut Look, index, change: fn(&mut Character)| change(l.town.who.get_mut(&index).unwrap());
+        // One is dead already when it is seen first, the others are no monsters or nobody would see them.
+        change(&mut l, 1, |c| c.status = 3);
+        change(&mut l, 2, |c| (c.status, c.spawn) = (3, 0x02));
+        change(&mut l, 3, |c| (c.status, c.spawn) = (3, 0x110));
+        change(&mut l, 4, |c| (c.status, c.distance) = (3, 2500.0));
+        (0..4).for_each(|_| l.list());
+        let fallen = |l: &Look| l.crowd.fallen.iter().map(|w| (w.index, w.kind, w.map)).collect::<Vec<_>>();
+        assert_eq!(fallen(&l), [(1, Kind::Monster, Some(4))]);
+        assert!(l.crowd.who.iter().map(|w| w.index).eq([5]));
+        // One that dies keeps its map.
+        change(&mut l, 5, |c| c.status = 2);
+        l.list();
+        assert_eq!(fallen(&l), [(1, Kind::Monster, Some(4)), (5, Kind::Monster, Some(4))]);
+        assert!(l.crowd.who.is_empty());
+        l.town.who.clear();
+        l.list();
+        assert!(l.crowd.fallen.is_empty());
+    }
+
+    #[test]
     fn a_rider_in_a_crowd_keeps_their_dot() {
         let mut l = Look::at(town(200));
         (0..12).for_each(|_| l.list());
@@ -691,7 +730,7 @@ mod tests {
             name: Name::new("Goblin Bounty Hunter"),
             ..Default::default()
         };
-        let mut crowd = Crowd { number: 1, zone: 100, who: vec![one; 13] };
+        let mut crowd = Crowd { number: 1, zone: 100, who: vec![one; 13], fallen: vec![] };
         // Two whom the map does not show either.
         crowd.who.insert(3, Someone { map: Some(3), ..one });
         crowd.who.insert(3, Someone { map: None, ..one });

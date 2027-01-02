@@ -12,6 +12,7 @@ use crate::{
     paint::{Paint, quad},
     panel::part_name,
     parts::{Part, Shape},
+    rooms::{self, Ground},
     scale::Scale,
     scan::{Sight, Tip},
     sheet::{Icon, Pictures, faint, weather_name},
@@ -169,13 +170,19 @@ impl Core {
             let color = faint(theme.colour(Tint::Paper).premultiplied(), under);
             quad(list, clip, mask.corners(), Paint { tex: Tex::Mask, part: whole, color, mask: None });
         }
-        draw_tiles(list, clip, &self.tiles, &view, Some(mask));
         if let Some(data) = self.names.data_of(id) {
             self.marks.see(id, data, &self.index);
             self.moving.see(id, data);
         }
         let (tiles, height, scale) = (&self.tiles, Some(now.at.height), layout.screen_scale);
-        let parts = moving::On { list, clip, view: &view, map, tiles, mask: Some(mask), height, scale };
+        let seen = self.seen_of(id);
+        let mut parts = moving::On { list, clip, view: &view, map, tiles, mask: Some(mask), height, scale, seen };
+        if let Some(seen) = seen {
+            let paper = self.papered(Widget::Minimap).then_some(&self.paper);
+            rooms::draw(&mut parts, seen, &Ground::new(paper, theme, sheet, self.strength));
+        } else {
+            draw_tiles(parts.list, clip, tiles, &view, Some(mask));
+        }
         let of = self.pictures_of(self.pins_of[Widget::Minimap]);
         self.moving.draw(parts, id, None, self.clock, of, theme);
         let layers = self.behaviour.layers.minimap;

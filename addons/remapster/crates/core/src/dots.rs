@@ -320,7 +320,7 @@ mod tests {
         let mut dots = Dots::default();
         let on = [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 7].into_iter().zip(1..).map(|(map, number)| {
             let who = vec![Someone { map: Some(map), ..Default::default() }];
-            dots.take(&Crowd { number, zone: 20, who }, |s| s.map, |id| Some(id.map != 0));
+            dots.take(&Crowd { number, zone: 20, who, fallen: vec![] }, |s| s.map, |id| Some(id.map != 0));
             dots.all[0].on.map(|id| id.map)
         });
         let [one, none] = [Some(1), None];
@@ -334,7 +334,7 @@ mod tests {
         let mut on = |map| {
             number += 1;
             let who = vec![Someone { map: Some(map), ..Default::default() }];
-            dots.take(&Crowd { number, zone: 100, who }, |s| s.map, |_| None);
+            dots.take(&Crowd { number, zone: 100, who, fallen: vec![] }, |s| s.map, |_| None);
             dots.all[0].on.map(|id| id.map)
         };
         assert_eq!([on(0), on(1)], [Some(0), Some(1)]);

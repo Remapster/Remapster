@@ -9,7 +9,7 @@ const OURS: &str = include_str!("../../../data/words.toml");
 
 named! {
     /// Those of the layers are in the order of `Layer`.
-    Word, 124:
+    Word, 125:
     Travel "travel", Shops "shops", Npcs "npcs", Monsters "monsters", Players "players", Party "party", Pins "pins", Route "route",
     Back "back", Pin "pin", Unpin "unpin", Maximize "maximize", Restore "restore", Close "close", Centre "centre", Here "here", NoMap "no-map", Map "map", Zone "zone", HereToo "same-map",
     CentreHere "centre-here", Copy "copy", Open "open", Details "details", HideTravel "hide-travel", HideShops "hide-shops",
@@ -26,7 +26,7 @@ named! {
     HideCompass "hide-compass", NotAvailable "not-available",
     // What the compass has around it, clockwise from north.
     N "n", NE "ne", E "e", SE "se", S "s", SW "sw", W "w", NW "nw",
-    Scan "scan", NoScan "no-scan", Level "level", Continuity "tracking-continuity",
+    Scan "scan", NoScan "no-scan", Level "level", Continuity "tracking-continuity", Rooms "rooms",
     AddPin "add-pin", EditPin "edit-pin", DeletePin "delete-pin", NoRoom "no-room", NoPins "no-pins", Name "name",
     // In the order of the symbols.
     EasyPrey "easy-prey", DecentChallenge "decent-challenge", EvenMatch "even-match", Tough "tough", VeryTough "very-tough",

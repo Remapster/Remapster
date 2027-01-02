@@ -5,6 +5,7 @@
 //! Nothing has to be clipped: the core never sends a triangle that leaves its view or the screen.
 
 use crate::widget::Widget;
+use serde::Deserialize;
 use std::ops::Range;
 
 /// A colour as 0xAARRGGBB, premultiplied. Multiplies the texture.
@@ -19,12 +20,20 @@ pub fn length(x: f32, y: f32) -> f32 {
     (x * x + y * y).sqrt() as f32
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq)]
+/// In the map pack it is a list of the four.
+#[derive(Clone, Copy, Debug, Default, Deserialize, PartialEq)]
+#[serde(from = "[f32; 4]")]
 pub struct Rect {
     pub x: f32,
     pub y: f32,
     pub w: f32,
     pub h: f32,
+}
+
+impl From<[f32; 4]> for Rect {
+    fn from([x, y, w, h]: [f32; 4]) -> Self {
+        Self { x, y, w, h }
+    }
 }
 
 impl Rect {

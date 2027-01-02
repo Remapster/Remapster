@@ -146,6 +146,21 @@ fn nor_does_one_with_a_bridge() {
     }
 }
 
+/// Some rooms are hidden and some faint, on the minimap while that turns, and on the full map.
+#[test]
+fn nor_does_one_with_hidden_rooms() {
+    for (act, turns) in [(Action::Nothing, 0.05), (Action::ToggleFull, 0.0)] {
+        let mut g = Game::new(&PAPER.replace("fades = false", "fades = true"));
+        let still = Snapshot { zone: 13, ..snapshot(1, -272.0, 12.0, 0.0) };
+        g.settle(&still);
+        g.core.act(act);
+        g.moving.zone = 13;
+        g.moving.doors = vec![(Door(*b"_da0"), true), (Door(*b"_db0"), false)];
+        g.settle(&still);
+        quiet(&mut g, (0..400).rev().map(|i| Snapshot { heading: i as f32 * turns, ..still }));
+    }
+}
+
 /// The settings and the edit mode, with the mouse going over them, in both looks and with everything on the minimap.
 #[test]
 fn nor_does_one_with_the_settings_or_the_edit_mode() {
@@ -176,7 +191,7 @@ fn nor_does_the_compass() {
         g.settle(&still);
         let packet = Packet::At { index: 7, at: rm_core::state::World { east: 300.0, ..still.at } };
         g.core.hear(&Heard { packet, zone: 9, at: still.at, jobs: Default::default() });
-        let list = |number| Crowd { number, zone: 9, who: crowd(200, 0.0) };
+        let list = |number| Crowd { number, zone: 9, who: crowd(200, 0.0), fallen: vec![] };
         // The first round is that of a list that nobody has seen.
         for round in 0..3 {
             g.core.crowd(&list(round));
@@ -213,7 +228,7 @@ fn nor_does_the_view_cone() {
 /// With a new list of 200 characters five times a second, who all walk, and some of them to another floor.
 #[test]
 fn nor_does_a_crowd() {
-    let list = |i: usize| Crowd { number: i as u32, zone: 9, who: crowd(200, i as f32 * 0.2) };
+    let list = |i: usize| Crowd { number: i as u32, zone: 9, who: crowd(200, i as f32 * 0.2), fallen: vec![] };
     let lists: Vec<_> = (0..60).map(list).collect();
     let who: Vec<&[Someone]> = lists.iter().map(|l| &l.who[..]).collect();
     assert!(who.windows(2).all(|w| w[0] != w[1]));

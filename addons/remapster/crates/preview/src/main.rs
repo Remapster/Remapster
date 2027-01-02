@@ -58,6 +58,7 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --details        and then shows the details of that marker
   --crowd COUNT    made-up characters around the player; the first four are the party, the seventh
                    is the pet, and the ninth the target
+  --foe X,Y        an enemy so many yalms to the east and north of the player; several times for several
   --watch NAME     watches a name; those of the crowd are Name0, Name1 and so on
   --scan AGE       a widescan so many seconds ago, from where the player stands, with made-up results: 1 to 60, all monsters
                    but every fourth
@@ -70,6 +71,7 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --lift DOOR,HEIGHT,WAY   a lift such as @6l0 is so high, in yalms, and runs up, down or not at all: 1, -1 or 0
   --close DOOR,AGE a door of the game such as _6ke, open until then, has closed so many seconds ago: a bridge goes up, a gate closes, gas comes. The last AGE is that of all
   --free DOOR      a door of the game such as _472 whose way is free
+  --shut DOOR      a door of the game such as _k5m that is closed and was never open
   --layer NAME     switches a layer on or off, in both views; the route only on the full map";
 
 static GAME: OnceLock<PathBuf> = OnceLock::new();
@@ -101,6 +103,7 @@ fn run() -> Result<(), String> {
     let (mut themes, mut player, mut time, mut weather) = (PathBuf::new(), PathBuf::new(), None, None);
     let (mut scan, mut track, mut moved) = (None, None, [0.0; 2]);
     let (mut camera, mut sees, mut menu_open) = (None, None, false);
+    let mut foes = Vec::new();
     let (mut pins, mut has_pins, mut chooses, mut types) = (0, false, false, None::<String>);
     let mut lists = None::<String>;
     let (mut scrolled, mut region) = (0, None);
@@ -173,6 +176,7 @@ fn run() -> Result<(), String> {
                 last.push(Action::OpenMenu(place(&all.next().ok_or(USAGE)?)?));
                 chooses = true;
             }
+            "--foe" => foes.push(place(&all.next().ok_or(USAGE)?)?),
             "--type" => types = Some(all.next().ok_or(USAGE)?),
             "--moved" => moved = place(&all.next().ok_or(USAGE)?)?,
             "--ship" => {
@@ -199,7 +203,9 @@ fn run() -> Result<(), String> {
                 doors.push((Door::try_from(name.to_string())?, true));
                 closes = Some(age.parse::<f64>().map_err(|_| USAGE)?);
             }
-            "--free" => frees.push((Door::try_from(all.next().ok_or(USAGE)?)?, true)),
+            kind @ ("--free" | "--shut") => {
+                frees.push((Door::try_from(all.next().ok_or(USAGE)?)?, kind == "--free"));
+            }
             "--layer" => {
                 let layer = Layer::from_name(&all.next().ok_or(USAGE)?).ok_or(USAGE)?;
                 let views =
@@ -245,7 +251,11 @@ fn run() -> Result<(), String> {
     then.extend((0..clicks.unsigned_abs()).map(|_| click));
     then.append(&mut last);
 
-    let who: Vec<_> = (0..count).map(|i| someone(i, &now)).collect();
+    let foe = |(index, [x, y]): (u16, [f32; 2])| {
+        let at = World { east: now.at.east + x, north: now.at.north + y, ..now.at };
+        Someone { index, kind: Kind::Monster, at, map: now.map, name: Name::new("Foe"), ..Default::default() }
+    };
+    let who: Vec<_> = (0..count).map(|i| someone(i, &now)).chain((900..).zip(foes).map(foe)).collect();
     now.game_window = game_window;
     rm_raster::skin::read_with(|n| std::fs::read(GAME.get()?.join(format!("ROM/0/{}.DAT", 13 + n))).ok());
     let mut worker = Worker::new(Folders { maps: pack.into(), themes, settings: player });
@@ -259,7 +269,7 @@ fn run() -> Result<(), String> {
     let mut end = f64::INFINITY;
     while quiet < 60 {
         now.number += 1;
-        core.crowd(&Crowd { number: now.number, zone: now.zone, who: who.clone() });
+        core.crowd(&Crowd { number: now.number, zone: now.zone, who: who.clone(), fallen: vec![] });
         let all = doors.iter().chain(&frees).copied().collect();
         core.moving(&Moving { zone: now.zone, doors: all, lifts: lifts.clone(), ships: ships.clone() });
         core.frame((now.number as f64 / 30.0 + clock).min(end), screen, &now, &mut list);

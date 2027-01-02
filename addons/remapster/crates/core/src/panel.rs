@@ -141,6 +141,7 @@ impl PanelState<'_> {
                 f(Row::Choice(Word::ConeFrom, Icon::RowConeFrom, Value::Word(from), does));
                 let on = Some(b.tracking_continuity);
                 f(Row::One(Word::Continuity, Icon::RowTracked, on, Action::ToggleContinuity));
+                f(Row::One(Word::Rooms, Icon::RowRooms, Some(b.rooms), Action::ToggleRooms));
             }
             Tab::Full => {
                 f(Row::One(Word::Maximize, Icon::RowMaximize, Some(b.maximized), Action::ToggleMaximized));

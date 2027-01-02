@@ -73,24 +73,29 @@ pub const DRAWN: [[f32; 4]; 3] = [[10.0, 180.0, 330.0, 490.0], [230.0, 220.0, 27
 /// Two zones: 9 with the maps 0 and 1, 10 with the map 0. The world's origin is the middle of each map. Zone 11 has a name only.
 /// Of the maps of zone 12 only a part is drawn, as `DRAWN` says.
 pub fn index() -> Done {
-    index_of("")
+    index_of("", AREAS)
+}
+
+/// The same with other areas on 13-0.
+pub fn index_with_rooms(areas: &str) -> Done {
+    index_of("", areas)
 }
 
 /// The same with two tones: the zones 10 and 11 are of Dynamis.
 pub fn themed() -> Done {
-    index_of(r##""tones": { "10": "dynamis", "11": "dynamis" },"##)
+    index_of(r##""tones": { "10": "dynamis", "11": "dynamis" },"##, AREAS)
 }
 
-fn index_of(tones: &str) -> Done {
+fn index_of(tones: &str, areas: &str) -> Done {
     let map = r#"{ "file": "a", "name": null, "scale": 0.5, "off_x": -256, "off_y": -256 }"#;
     let of = |file: &str| map.replace(r#""a""#, &format!("{file:?}"));
     let part = |file: &str, drawn: [f32; 4]| of(file).replace(" }", &format!(r#", "box": {drawn:?} }}"#));
     let [corner, tiny, all] = [part("a", DRAWN[0]), part("b", DRAWN[1]), part("c", DRAWN[2])];
-    let upstairs = of("b");
+    let (upstairs, rooms) = (of("b"), map.replace(" }", &format!(r#", "areas": {areas} }}"#)));
     let parts = format!(r#"{{ "0": {corner}, "1": {tiny}, "2": {all} }}"#);
     let zones = format!(
         r#"{{ "9": {{ "type": "dungeon", "maps": {{ "0": {map}, "1": {upstairs} }} }}, "10": {{ "type": "city", "maps": {{ "0": {map} }} }},
-            "12": {{ "type": "dungeon", "maps": {parts} }} }}"#
+            "12": {{ "type": "dungeon", "maps": {parts} }}, "13": {{ "type": "dungeon", "maps": {{ "0": {rooms}, "1": {upstairs} }} }} }}"#
     );
     Done::Index(
         serde_json::from_str(&format!(
@@ -105,6 +110,17 @@ fn index_of(tones: &str) -> Done {
         .unwrap(),
     )
 }
+
+/// On 13-0 four rooms in a row, each 90 units or 180 yalms wide, from 76 to 436 across the map and from 200 to 300 down. The next one is
+/// behind a door, in the middle of a line of 4 units. Beyond them there is nothing.
+pub const AREAS: &str = r#"{ "count": 4, "parts": [
+    { "of": [], "boxes": [[0, 0, 512, 200], [0, 300, 512, 212], [0, 200, 76, 100], [436, 200, 76, 100]] },
+    { "of": [0], "boxes": [[76, 200, 88, 100]] }, { "of": [0, 1], "boxes": [[164, 200, 4, 100]] },
+    { "of": [1], "boxes": [[168, 200, 86, 100]] }, { "of": [1, 2], "boxes": [[254, 200, 4, 100]] },
+    { "of": [2], "boxes": [[258, 200, 86, 100]] }, { "of": [2, 3], "boxes": [[344, 200, 4, 100]] },
+    { "of": [3], "boxes": [[348, 200, 88, 100]] }],
+    "doors": [{ "door": "_da0", "at": [166, 250], "joins": [0, 1] }, { "door": "_db0", "at": [256, 250], "joins": [1, 2] },
+        { "door": "_dc0", "at": [346, 250], "joins": [2, 3] }] }"#;
 
 /// On 9-0, from 170 to 230 down the map. It takes five seconds.
 const BRIDGE: &str = r#"{ "door": "_9ab", "move": "bridge", "at": [256, 200], "size": [20, 60], "under": [-1, 0], "arm": 40, "seconds": 5 }"#;
@@ -145,6 +161,14 @@ fn data(map: MapId) -> MapData {
     let moving = match (map.zone, map.map) {
         (9, 0) => [BRIDGE, LIFT].join(","),
         (9, 1) => [&LIFT.replace("[10]", "[10], \"round\": true"), GATE, GAS].join(","),
+        (13, 0) => {
+            let gate = |(door, x)| {
+                format!(
+                    r#"{{ "door": "{door}", "move": "gate", "at": [{x}, 250], "size": [4, 1], "turn": 1.5708, "seconds": 1 }}"#
+                )
+            };
+            [("_da0", 166), ("_db0", 256), ("_dc0", 346)].map(gate).join(",")
+        }
         _ => String::new(),
     };
     let text = format!(

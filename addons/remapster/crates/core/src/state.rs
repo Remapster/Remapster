@@ -167,6 +167,8 @@ pub struct Crowd {
     /// The zone they are in. In any other one the list is worth nothing.
     pub zone: u16,
     pub who: Vec<Someone>,
+    /// The monsters that lie there dead and are about to fade. No dot is for them.
+    pub fallen: Vec<Someone>,
 }
 
 /// The name of a door or a lift in the game's files. No two in a zone have the same.
@@ -473,6 +475,8 @@ pub enum Action {
     },
     /// This way is up on the minimap from now on. `None`: the next one.
     Turn(Option<Turning>),
+    /// Nyzul Isle shows only the rooms that can be reached, or all of them.
+    ToggleRooms,
     /// What the camera sees shows on the maps, or not any more.
     ToggleCone,
     /// And begins here.

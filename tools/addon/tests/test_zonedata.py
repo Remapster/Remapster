@@ -13,7 +13,8 @@ MADE = {'gatherer', 'tier', 'source', 'ref', 'entity', 'map_by'}
 FIELDS = {D.MARKERS: PLACE | SAID, D.EXITS: PLACE | SAID | {'to', 'way'}, D.SEEN: {'marker', 'map', 'x', 'y', 'z', 'old_floor'},
           D.GENERATED_EXITS: PLACE - {'old_floor', 'old_x', 'old_y'} | MADE | {'to'}, D.GENERATED_MARKERS: PLACE | MADE,
           D.MOVING: {'door', 'ship', 'move', 'size', 'turn', 'under', 'seconds', 'maps', 'x', 'y', 'floors', 'round'},
-          D.GENERATED_MOVING: {'door', 'maps', 'x', 'y', 'z', 'turn', 'size', 'floors'}}
+          D.GENERATED_MOVING: {'door', 'maps', 'x', 'y', 'z', 'turn', 'size', 'floors'},
+          D.GENERATED_AREAS: {'map', 'area', 'doors', 'rooms'}}
 BOX = {'scale', 'x_offset', 'y_offset', 'x1', 'x2', 'y1', 'y2', 'z1', 'z2', 'note'}
 
 
@@ -38,6 +39,9 @@ class Files(unittest.TestCase):
                     self.assertTrue(e['boxes'] and all(set(b) <= BOX for b in e['boxes']), where)
                     continue
                 self.assertLessEqual(set(e), FIELDS[name], where)
+                if name == D.GENERATED_AREAS:
+                    self.assertTrue(e['map'] in self.maps[zone] and e['doors'] and all(w < a and s < n for w, s, a, n in e['rooms']), where)
+                    continue
                 if name in (D.MOVING, D.GENERATED_MOVING):
                     self.assertLessEqual(set(e.get('maps', ())), self.maps[zone], where)
                     continue

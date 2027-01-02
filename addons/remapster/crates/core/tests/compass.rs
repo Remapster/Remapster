@@ -52,7 +52,7 @@ impl Player {
     fn see(&mut self, who: &[Someone]) {
         for _ in 0..2 {
             self.list += 1;
-            self.g.core.crowd(&Crowd { number: self.list, zone: self.now.zone, who: who.to_vec() });
+            self.g.core.crowd(&Crowd { number: self.list, zone: self.now.zone, who: who.to_vec(), fallen: vec![] });
             self.frames(12);
         }
     }
@@ -546,7 +546,7 @@ fn time_of_a_crowd() {
         for i in 0..6000_u32 {
             let turn = i as f32 / 600.0;
             let who = (0..200).map(|n| around(n, f32::from(n) * 0.1 + turn, 5.0 + f32::from(n) / 5.0)).collect();
-            let list = (i % 12 == 0).then_some(Crowd { number: 100 + i, zone: 9, who });
+            let list = (i % 12 == 0).then_some(Crowd { number: 100 + i, zone: 9, who, fallen: vec![] });
             (p.now.number, p.now.camera, p.g.clock) = (p.now.number + 1, Some(turn), p.g.clock + 1.0 / 60.0);
             let start = std::time::Instant::now();
             list.iter().for_each(|l| p.g.core.crowd(l));
