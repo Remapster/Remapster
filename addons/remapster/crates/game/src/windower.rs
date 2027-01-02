@@ -143,7 +143,7 @@ unsafe extern "C" fn start(l: State) -> c_int {
 }
 
 /// `state(visible, zone, map or -1, x, y, z, facing, menu open, name, minute of the day, day, how much of the moon is
-/// lit, the weeks since it was new, weather, fallen)`, in Windower's own numbers.
+/// lit, its phase, weather, fallen)`, in Windower's own numbers.
 unsafe extern "C" fn state(l: State) -> c_int {
     run(Entry::State, (), || {
         // SAFETY: Lua's own state.
@@ -166,7 +166,7 @@ unsafe extern "C" fn state(l: State) -> c_int {
             me: c.name(9),
             time: c
                 .small(11)
-                .and_then(|day| Time::new(c.number(10) as u16, day, Time::age(c.small(12)?, c.small(13)?)?)),
+                .and_then(|day| Time::new(c.number(10) as u16, day, Time::age(c.small(12)?, day, c.small(13)?)?)),
             weather: c.small(14).and_then(Weather::new),
             fallen: c.truth(15),
             ..Default::default()

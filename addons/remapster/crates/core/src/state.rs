@@ -98,10 +98,15 @@ impl Time {
         Self::new((second * 5 / 12) as u16, (day % 8) as u8, (day % 84) as u8)
     }
 
-    /// The days since the new moon, from how much of it is lit, in percent, and the weeks since it was new.
-    pub fn age(lit: u8, weeks: u8) -> Option<u8> {
+    /// The days since the new moon, from how much of it is lit, in percent, the day of the week, and Windower's number of the phase.
+    /// That number counts the weeks since the new moon, while the game changes the name of the phase four days earlier. Should
+    /// Windower ever do so too, two days come out wrong: 90 percent before the full moon is taken for the 90 after it, and 10 percent
+    /// before the new moon for the 10 after it.
+    pub fn age(lit: u8, day: u8, phase: u8) -> Option<u8> {
         let days = (f32::from(lit) * 0.42).round() as u8;
-        (lit <= 100 && weeks < 12).then(|| if weeks < 6 { days } else { (84 - days) % 84 })
+        // Both count the same days, and 4 divides both 8 and 84. So an odd day of the moon says by itself which half it is in.
+        let waxes = if days % 2 == 1 { days % 4 == day % 4 } else { phase < 6 };
+        (lit <= 100 && phase < 12).then(|| if waxes { days } else { (84 - days) % 84 })
     }
 }
 
@@ -617,23 +622,59 @@ mod tests {
 
     #[test]
     fn the_moon_is_the_one_that_the_game_names() {
-        // What the game writes: the name of the phase, and how much of it is lit.
-        let moon = |lit, weeks| Time::new(0, 0, Time::age(lit, weeks)?).map(|t| t.moon);
-        let names = [
-            ("New Moon", 0, [(10, 11), (0, 0), (5, 0)]),
-            ("Waxing Crescent", 1, [(7, 0), (24, 1), (38, 2)]),
-            ("First Quarter Moon", 2, [(40, 2), (50, 3), (55, 3)]),
-            ("Waxing Gibbous", 3, [(57, 3), (71, 4), (88, 5)]),
-            ("Full Moon", 4, [(90, 5), (100, 6), (95, 6)]),
-            ("Waning Gibbous", 5, [(93, 6), (76, 7), (62, 8)]),
-            ("Last Quarter Moon", 6, [(60, 8), (50, 9), (45, 9)]),
-            ("Waning Crescent", 7, [(43, 9), (26, 10), (12, 11)]),
-        ];
-        for (name, picture, seen) in names {
-            assert_eq!(seen.map(|(lit, weeks)| moon(lit, weeks)), [Some(picture); 3], "{name}");
+        // The days since the new moon on which the game begins each of its twelve names, and our picture for it.
+        let names =
+            [(80, 0), (3, 1), (10, 1), (17, 2), (24, 3), (31, 3), (38, 4), (45, 5), (52, 5), (59, 6), (66, 7), (73, 7)];
+        for (id, (first, picture)) in names.into_iter().enumerate() {
+            for day in (first..first + 7).map(|day| day % 84) {
+                assert_eq!(Time::from_clock(day * 3456).map(|t| t.moon), Some(picture), "phase {id}, day {day}");
+            }
         }
-        assert_eq!([moon(101, 0), moon(50, 12)], [None; 2]);
-        assert_eq!(Time::from_clock(40 * 3456).map(|t| t.moon), Some(4));
+        // What a player read while the moon waxed: how much of it is lit, and the number of the name. 4 and 5 have the same name, so
+        // which of the two it was is a guess.
+        let read: [(u8, &[u32]); 5] = [
+            (2, &[38]),
+            (3, &[40]),
+            (4, &[60, 62, 64, 67, 69, 71]),
+            (5, &[74, 79, 81, 83, 86, 88]),
+            (6, &[90, 93, 95, 98]),
+        ];
+        for (id, all) in read {
+            for lit in all {
+                let day = (0..42).find(|day| lit_on(*day) == *lit).unwrap();
+                assert_eq!((day + 4) / 7, u32::from(id), "{lit} percent");
+                let picture = names[usize::from(id)].1;
+                assert_eq!(Time::from_clock(day * 3456).map(|t| t.moon), Some(picture), "{lit} percent");
+                let week = (day % 8) as u8;
+                let windowers = Time::age(*lit as u8, week, (day / 7) as u8).and_then(|age| Time::new(0, week, age));
+                assert_eq!(windowers.map(|t| t.moon), Some(picture), "{lit} percent, from Windower's numbers");
+            }
+        }
+    }
+
+    /// How much of the moon is lit so many days after the new moon, in percent.
+    fn lit_on(day: u32) -> u32 {
+        (day.min(84 - day) * 100 + 21) / 42
+    }
+
+    #[test]
+    fn windower_s_numbers_give_the_same_time_as_the_clock() {
+        // Over all days of the week and the moon. `early`: how many days before the week ends its number of the phase changes.
+        let wrong = |early| {
+            let differs = |day: &u32| {
+                let (moon, week) = (day % 84, (day % 8) as u8);
+                let age = Time::age(lit_on(moon) as u8, week, ((moon + early) / 7 % 12) as u8);
+                age.and_then(|age| Time::new(0, week, age)) != Time::from_clock(day * 3456)
+            };
+            let mut days: Vec<_> = (0..168).filter(differs).map(|day| day % 84).collect();
+            days.sort();
+            days.dedup();
+            days
+        };
+        assert!(wrong(0).is_empty(), "as Windower has it");
+        assert_eq!(wrong(4), [38, 80], "if it has the game's own");
+        assert_eq!([lit_on(38), lit_on(80)], [90, 10]);
+        assert_eq!([Time::age(101, 0, 0), Time::age(50, 0, 12)], [None; 2]);
     }
 
     #[test]
