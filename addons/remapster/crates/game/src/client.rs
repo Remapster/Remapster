@@ -179,7 +179,7 @@ fn find_sky(start: usize, code: &[u8]) -> Option<Sky> {
     Some(Sky { now: start + now, weather: number(code, weather + 2)? })
 }
 
-/// The game's time and weather, for a launcher that does not tell them.
+/// The game's time and weather.
 ///
 /// # Safety
 /// Only on the game's own thread, while the player is in a zone.

@@ -176,8 +176,9 @@ struct Windower : Launcher {
         if (!lua.count) return;
         if (!settled) settled = call("start").number;
         const State& s = state;
+        // Another time than the game's own clock has, so that a test can tell which of them counts.
         call("state", {truth(s.visible), number(s.zone), number(s.map), number(s.east), number(s.north), number(-s.height), number(s.facing), truth(s.menu_open),
-                       text("Tester"), number(754), number(6), number(71), number(4), number(7)});
+                       text("Tester"), number(100), number(2), number(24), number(1), number(7)});
         for (Value v = call("sends"); v.kind == Value::Text; v = call("sends")) outbox.push_back({v.text[0] & 0xFF, Bytes(v.text, v.text + v.length)});
         for (Value v = call("line"); v.kind == Value::Text; v = call("line")) chat.push_back(v.text);
         for (Value v = call("console"); v.kind == Value::Text; v = call("console")) console.push_back(v.text);
@@ -830,7 +831,7 @@ static void test_state() {
     char me[24];
     get_me(me);
     CHECK(!strcmp(me, "Tester"), "the character is known: %s", me);
-    CHECK(s[11] == 754 && s[12] == 6 && s[13] == 3 && s[14] == 7, "minute %g, day %g, moon %g, weather %g", s[11], s[12], s[13], s[14]);
+    CHECK(s[14] == 7, "weather %g", s[14]);
     state = {};
     state.facing = -3.14159265f / 2;
 }
@@ -975,8 +976,9 @@ static void add_people() {
 }
 static void clear_people() { std::fill(table, table + 0x900, nullptr), *own_index = 0, *target_object = nullptr; }
 
-// Windower's own answer can be that for somebody else, so the game itself is asked, on the thread that draws.
-static void test_which_map() {
+// Windower's own map can be that of somebody else, and its phase of the moon is not the game's. So the game itself is asked, on the thread
+// that draws.
+static void test_map_and_time() {
     const State before = state;
     *own_index = ME;
     add(ME, "Myself", 0xD).Distance = 0;
@@ -987,6 +989,7 @@ static void test_which_map() {
     snapshot(s);
     CHECK(s[2] == 7, "the game says which map it is, not its launcher: %g", s[2]);
     CHECK(asked[0] == 1.5f && asked[1] == -8.25f && asked[2] == -2.5f, "it is asked at the right place");
+    CHECK(s[11] == 754 && s[12] == 6 && s[13] == 3, "its clock counts too: minute %g, day %g, moon %g", s[11], s[12], s[13]);
     set_map(-1);
     frame(), frame();
     snapshot(s);
@@ -2307,6 +2310,7 @@ static void test_unknown_game() {
     frame(), frame();
     snapshot(s);
     CHECK(s[2] == 5, "the launcher's number of the map counts then: %g", s[2]);
+    if (dynamic_cast<Windower*>(launcher)) CHECK(s[11] == 100 && s[12] == 2 && s[13] == 1, "and its time: minute %g, day %g, moon %g", s[11], s[12], s[13]);
     state.map = 1, set_map(1);
     const auto it = in_game<int(*)[11]>("settings")[18];
     it[1] = 18, it[2] = 3, it[7] = 7, frame(), frame();
@@ -2387,7 +2391,7 @@ int main(int argc, char** argv) {
     test_mouse();
     test_quiet_frames();
     test_commands();
-    test_which_map();
+    test_map_and_time();
     test_people();
     test_doors();
     test_lifts();
